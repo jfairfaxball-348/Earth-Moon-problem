@@ -1,0 +1,17 @@
+{
+  "core_root": "peeled core 0",
+  "unique_minimal_core_edges": 177,
+  "exceptional_edge_deletions": [
+    [
+      2,
+      25
+    ],
+    [
+      2,
+      27
+    ]
+  ],
+  "witnesses_total": 708,
+  "nodes": 4,
+  "sha256": "25448145a42d202e91f6c0661e156487d1412ae6a81a937b9f2df2e88f4bb86f"
+}
