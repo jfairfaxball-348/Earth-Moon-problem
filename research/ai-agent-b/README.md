@@ -16,6 +16,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-05 | Joining a universal clique to a direct series–parallel rim expansion cannot give a biplanar ten-colour witness. | [Palette proof and elementary density certificates](2026-12-05-apex-series-parallel/README.md) |
 | 2026-12-05 | Universal-clique joins of subdivided K₄ rims reduce to three open labelled geometries. All apex cliques of size at least two are ruled out. | [Complete profile replay, 19 frontier classes, and 16 geometry exclusions](2026-12-05-apex-k4/README.md) |
 | 2026-12-05 | Exhaustive two-fill geometry checks rule out both 26-vertex apex K₄-rim frontier graphs. Only the 24-vertex lead 0 remains open in that family. | [2,748 fill cases and standalone replay](2026-12-05-apex-k4-two-fill/README.md) |
+| 2026-12-05 | The last apex K₄-rim lead cannot split with either original page already triangulated. The one-fill-plus-two-fill mode remains open. | [3,130 triangle-completion orbits](2026-12-05-apex-k4-three-fill/README.md) |
 
 ## Where to pick up
 
