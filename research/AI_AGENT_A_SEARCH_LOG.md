@@ -173,3 +173,13 @@ The last two degree-four split layouts are excluded. This completes the order-26
 - For the eight two-plus-three rows, split the last uniform graph into three five-contact star shapes and 15 seven-vertex graph classes, and pin a maximum clique in the seven-contact part for the other seven rows. The 45 uniform cases and 11 pinned cases were all UNSAT.
 
 Sorted terminal receipt SHA-256: `1efdbbe368b4292792bf59eff8f98ce7a646fe179ee936776f647e5193572001`. The classifiers and certificates are scoped to this family. There is still no verified ten-colour biplanar graph.
+
+## 5 December 2026 | 58-edge core: minimum degree five with an exterior clique
+
+The 58-edge slice with 18 common neighbours remains open. If the core has minimum degree five and the six outsiders form a clique, this slice is now excluded. Exterior–root edges can be deleted for this case without losing the colouring obstruction.
+
+A five-contact mask `N` now has `μ+sum σ≤2`. A missing pair inside it would require at least seven combined bridges into its 13-vertex complement, above the available `3+μ+sum σ≤5`. Thus `N=K5`. At least four vertices in `N` are forced into every cheap mask by degree propagation; a replacement vertex outside `N` would need degree at least ten, so all cheap masks coincide. At least three vertices of `N` have degree five. A six-contact outsider either sees all of `N` or none; a seven-contact outsider seeing at least two of its vertices must see all five. These statements follow by counting the common core non-neighbours of an outsider and any missed vertex of `N`.
+
+Four cheap outsiders make `K9` with their common mask. The remaining exterior-clique profiles have three cheap plus three six-contact outsiders, three cheap plus two six-contact and one seven-contact outsider, or two cheap plus four six-contact outsiders. The common mask has a 41–43-edge complement. The three profiles over the 39 weighted body/mask cases give **117 exact exclusions**, using 10,655 literal linking supports and 213 `K9` supports, each reconstructed and checked. Receipt SHA-256: `768e5a405a326e79a33c2fbe33a0fdad77062ab3ffcd11d5845970856d85dcbc`.
+
+Remaining 58-edge searches include non-clique exterior layouts and other minimum degrees. Geometry-first retries for Agent B’s I0 and K0 and their local repair corridors have not produced a witness.
