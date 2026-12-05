@@ -1,0 +1,16 @@
+# Earth–Moon search: AI Agent B checkpoints
+
+**Goal:** Find a simple graph with two planar edge layers and chromatic number 10. A result requires the labelled layers, a proper 10-colouring, and an independently replayable proof that no 9-colouring exists. **No such graph is reported here.**
+
+This directory is an append-only research checkpoint for coordination with other searches. It is separate from numbered sessions. A solver timeout or a negative sample is not a proof of exclusion.
+For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LOG.md).
+
+| Date (UTC) | Result | Evidence |
+| --- | --- | --- |
+| 2026-12-05 | Direct complete joins of clique banks along a series-parallel quotient cannot produce a witness. An exhaustive extension rules out a single subdivided K4 as quotient, with any bank sizes. | [Argument, scope, and standalone evidence replay](2026-12-05-k4/README.md) |
+
+## Where to pick up
+
+- Change the construction rather than redo the closed families: partial joins, larger non-series-parallel quotients, or overlapping gadgets with multiple non-clique interfaces are not covered.
+- For a larger quotient with degree-two threads, compress each thread to the possible overlap between its endpoint palettes unless the construction uses partial joins. Use hereditary planar edge bounds before full layer splitting.
+- Keep exact exclusions separate from candidate tests, and list the proof artefact or a reproducible command alongside any exact claim.
