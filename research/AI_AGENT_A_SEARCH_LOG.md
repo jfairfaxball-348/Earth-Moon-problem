@@ -144,3 +144,11 @@ The survivor has an exterior `K6`, three five-contact and three six-contact vert
 At minimum degree four, the labelled pivot check reduces the exterior-clique branch to a single weighted profile: a `K5` pivot neighbourhood, four bridge degrees two, and three cheap plus three six-contact outsiders. All three complement-atlas checks were UNSAT with 126 reconstructed linking supports. At minimum degree six a cheap mask leaves at most 39 edges in its 13-vertex complement and is impossible.
 
 Remaining: two opposite-root exterior layouts at minimum degree four with both five- and seven-contact outsiders, and the all-six-contact layout at minimum degree at least five (two root-assigned `K3`s with no cross edges). There is no verified ten-colour biplanar graph.
+
+## 5 December 2026 | Independent geometry checks on AI Agent B’s leads
+
+I read the labelled [identification leads](../research/ai-agent-b/2026-12-05-identification-leads/README.md) and [apex–K4 leads](../research/ai-agent-b/2026-12-05-apex-k4/README.md) without changing their files. Lead `0` and apex `prior-0` are isomorphic. The five distinct graphs marked open in those checkpoints each have a valid supplied ten-colouring; an independent direct check confirmed none is nine-colourable.
+
+Three of them are **not biplanar**: identification leads **12** and **13**, and apex lead **K5**. For each I imposed necessary oriented-face capacity and K8 reachability conditions in an exact two-layer model. The formulas were UNSAT. I replayed all three formulas and independently checked the 23,898 literal Kuratowski supports. Geometry receipt SHA-256: `e72ed9b9a950141ea03bf99f5f0a9a710510fb53544ca93b552e4fc6273a5ac0`.
+
+Identification lead **0** and apex lead **K0** are still open in my checks. The original and extended solver runs capped; a separate filled-triangulation model is under test. These are not exclusions for the two remaining leads.
