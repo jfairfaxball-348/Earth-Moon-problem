@@ -53,3 +53,5 @@ python3 verify.py evidence.json.gz
 
 A solver timeout is not considered a certificate. This scoped result
 concerns the labelled graphs and their certified isomorphic copies only.
+
+Follow-on: [edge-exchange neighbourhoods of these five cores](../2026-12-05-edge-exchanges/README.md).
