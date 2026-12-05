@@ -44,3 +44,5 @@ python3 -c 'import gzip,json,pathlib; a=json.loads(gzip.decompress(pathlib.Path(
 python3 fill_tuple_orbits.py lead0.json --out triple-deck.json
 python3 verify_03.py triple-deck.json
 ```
+
+Follow-on: the [final one-red/two-blue checkpoint](../2026-12-05-apex-k4-one-two-fill/README.md) closes the remaining mode and completes the exclusion for this construction family.

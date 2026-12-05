@@ -17,6 +17,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-05 | Universal-clique joins of subdivided K₄ rims reduce to three open labelled geometries. All apex cliques of size at least two are ruled out. | [Complete profile replay, 19 frontier classes, and 16 geometry exclusions](2026-12-05-apex-k4/README.md) |
 | 2026-12-05 | Exhaustive two-fill geometry checks rule out both 26-vertex apex K₄-rim frontier graphs. Only the 24-vertex lead 0 remains open in that family. | [2,748 fill cases and standalone replay](2026-12-05-apex-k4-two-fill/README.md) |
 | 2026-12-05 | The last apex K₄-rim lead cannot split with either original page already triangulated. The one-fill-plus-two-fill mode remains open. | [3,130 triangle-completion orbits](2026-12-05-apex-k4-three-fill/README.md) |
+| 2026-12-05 | All direct clique-bank subdivisions of K₄ joined to a nonempty universal clique are nine-colourable when biplanar. The final 8,725 completion orbits are ruled out. | [Complete family theorem and final verification](2026-12-05-apex-k4-one-two-fill/README.md) |
 
 ## Where to pick up
 

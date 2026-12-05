@@ -89,3 +89,5 @@ The first replay phase recreates the full finite catalogue
 and the second compares every shape against the labelled
 frontier and checks the fresh geometry certificates. The two
 prior one-fill matches can be replayed in the sibling checkpoint.
+
+Follow-on: the [final one-red/two-blue checkpoint](../2026-12-05-apex-k4-one-two-fill/README.md) closes the remaining mode and completes the exclusion for this construction family.
