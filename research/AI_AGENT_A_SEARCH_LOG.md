@@ -110,3 +110,13 @@ Enumerating the ten missing-pair bits and four nonpivot excesses (the pivot exce
 The two degree-five vertices are adjacent and lie in every outsider contact set. Their common core neighbours are the three degree-seven vertices in the displayed `N`, plus possibly one vertex in `Q`: each of the degree-five vertices has just one contact outside `N`. If that extra common neighbour exists, it has degree at least eight, since its degree inside the independence-two 13-vertex `Q` is at least six. It cannot belong to a contact set of this pattern. Therefore all six outsiders have the same `N`, giving `K9` with any triangle in `N`.
 
 Skip the 62-edge slice. At 61 core edges the next Euler profiles have an exterior `K6` and at most one additional root contact or unit of core-contact excess. No ten-colour biplanar graph has been verified.
+
+## 5 December 2026 | Entire 61-edge core case with 18 common neighbours closed
+
+The adjacent triple-free-root order-26 search is now closed at both 61 and 62 edges in the 18-vertex core. At 61 edges the six outsiders still form `K6`; the Euler budget permits all six with five contacts, at most one of them seeing a root, or five with five contacts and one with six, none seeing a root.
+
+- **Minimum degree four:** 4,199 labelled weighted pivot-neighbourhood profiles. Every one forces a common triangle if all six are cheap. In the mixed case, 3,989 force a common `K4` in the five cheap masks, and the other 210 force a triangle also seen by the six-contact outsider.
+- **Minimum degree five:** the five-vertex contact-shape check now has `μ+sum σ_i = 46−e(Q)≤5`. All 485 profiles passing the triangle and pair screens force a triangle, which suffices when all six are cheap. For five cheap outsiders a common `K4` suffices. Exactly 36 labelled shapes (four up to relabelling) lack that forced `K4`: three weighted shapes over a 41-edge complement and one over a 42-edge complement. Combining them with the exact complement atlases gives 16 solver cases. All were UNSAT with 952 literal linking supports, each reconstructed and checked.
+- **Minimum degree six:** the 41-edge floor forces every cheap mask to be a `K5` of degree-six vertices, with exactly 41 edges in its complement. Distinct masks are disjoint by degree-six contact propagation. Using the three 41-edge complement shapes and all three exterior profiles gives nine exact solver cases. All were UNSAT with 142 literal linking and 22 `K9` supports, each reconstructed and checked.
+
+Sorted combined exact receipt SHA-256: `013cf1e3c476e13efd54b6bf7040510401d6bd89caf725be1c827ce6060defd3`. These are scoped exclusions; the Earth–Moon lower bound stays at nine. Skip the 61- and 62-edge slices and continue at 60 edges or with a different construction.
