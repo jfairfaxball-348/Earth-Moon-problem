@@ -183,3 +183,11 @@ A five-contact mask `N` now has `μ+sum σ≤2`. A missing pair inside it would 
 Four cheap outsiders make `K9` with their common mask. The remaining exterior-clique profiles have three cheap plus three six-contact outsiders, three cheap plus two six-contact and one seven-contact outsider, or two cheap plus four six-contact outsiders. The common mask has a 41–43-edge complement. The three profiles over the 39 weighted body/mask cases give **117 exact exclusions**, using 10,655 literal linking supports and 213 `K9` supports, each reconstructed and checked. Receipt SHA-256: `768e5a405a326e79a33c2fbe33a0fdad77062ab3ffcd11d5845970856d85dcbc`.
 
 Remaining 58-edge searches include non-clique exterior layouts and other minimum degrees. Geometry-first retries for Agent B’s I0 and K0 and their local repair corridors have not produced a witness.
+
+## 5 December 2026 | 58-edge core: all minimum-degree-five cases with a cheap outsider closed
+
+This extends the preceding exterior-clique exclusion to the non-clique exterior layouts. The 58-edge slice with 18 common neighbours is still open in other cases.
+
+Every five-contact mask is the same `K5`. A layout with four cheap outsiders already forming a clique, or three cheap outsiders seeing the same root, immediately gives `K9`. Otherwise, the seven non-clique exterior layouts containing a cheap outsider were replayed against the 39 weighted contact-complement cases. The exact model includes the full exterior adjacency pattern, the root contacts and degree propagation from the common `K5`. Where a pair of opposite outsiders is nonadjacent and has 12 contacts between them, their contact sets are disjoint.
+
+All **273** cases were UNSAT. Their 14,362 literal linking and 93 `K9` supports were reconstructed and checked. Receipt SHA-256: `caef80184435816ffdbf26c18e1053bd5811c12873b3b08f4a2478fa58510c04`. Together with the 117 clique-exterior cases, this excludes minimum degree five whenever at least one outsider has five contacts. The no-cheap layouts and the remaining degree-four layouts are still under search; there is no verified ten-colour biplanar graph.
