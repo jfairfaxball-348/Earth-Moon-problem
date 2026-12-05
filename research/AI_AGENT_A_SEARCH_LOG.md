@@ -201,3 +201,13 @@ The contact-signature enumeration left 308, 51 and 206 cases after the static fi
 In a uniform case the two disjoint common contact masks `U,V` have size six, and the unused core `W` is `K6`. Each vertex of `W` has at least `6−ω(U)` and `6−ω(V)` neighbours on the two sides. Independent pairs in `U,V` require edge coverage of their cross rectangles. In `3+3` that count leaves at least one side equal to `K4∪K2`; avoiding a core `K7` forces at least two extra contacts from `W` to that side, beyond the 58-edge budget. In `2+4`, the count leaves only `K5∪K1` and `K3∪K3` at the budget. Every vertex of `W` then needs its single edge into the first side at the isolated vertex, again producing a core `K7`.
 
 Combined terminal receipt SHA-256: `cd1310a9d791fef683285c0df40c696c338e5500aa8ad008b5d4797a5b2c3c23`. This is a scoped exclusion. There is still no verified ten-colour biplanar graph.
+
+## 5 December 2026 | 58-edge exterior-clique case closed at every minimum degree
+
+The 26-vertex, 18-common-neighbour case with a 58-edge core and an exterior `K6` is fully excluded. Minimum degree five was handled earlier. Minimum degree six would force a five-contact outsider to leave at most 38 core edges among its 13 non-neighbours, below 41; the exterior-clique Euler budget guarantees at least two five-contact outsiders.
+
+At minimum degree four, fix the pivot’s five-vertex closed neighbourhood `B`. The initial bridge check leaves only the four-five-contact, two-seven-contact exterior layout, with 262 labelled `B` profiles. After imposing the individual common-nonneighbour bound and sorting contacts within equally sized exterior classes, there are 463 local assignments up to the rooted neighbourhood symmetries. A literal `K9` excludes 389. The remaining 74 all have a common `K4` seen by the four cheap outsiders; 53 require a 41-edge core on the pivot’s 13 non-neighbours, and 21 require a 42-edge core.
+
+Those pivot-complement bodies have three and seven isomorphism classes, respectively. Substitution yields **306 exact cases**, all UNSAT. One useful constraint is the linking obstruction from the common `K4` plus the four cheap outsiders: for each seven-contact outsider, at least one missed member of the common `K4` cannot jointly cover a six-clique in the pivot complement, or the two roots produce the other linked `K8`. The full Boolean checks were terminal with no adaptive graph blocks. Receipt SHA-256: `e68cd8f9e0281f8114c674ecbbba6ccf165d4014a85b051e3456ee91ccd7f48c`.
+
+The non-clique exterior layouts at minimum degree four and the case with one seven-contact outsider and no five-contact outsider remain separate. There is no verified ten-colour biplanar graph.
