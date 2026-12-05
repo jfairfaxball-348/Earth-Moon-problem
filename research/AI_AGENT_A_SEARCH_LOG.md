@@ -211,3 +211,11 @@ At minimum degree four, fix the pivot’s five-vertex closed neighbourhood `B`. 
 Those pivot-complement bodies have three and seven isomorphism classes, respectively. Substitution yields **306 exact cases**, all UNSAT. One useful constraint is the linking obstruction from the common `K4` plus the four cheap outsiders: for each seven-contact outsider, at least one missed member of the common `K4` cannot jointly cover a six-clique in the pivot complement, or the two roots produce the other linked `K8`. The full Boolean checks were terminal with no adaptive graph blocks. Receipt SHA-256: `e68cd8f9e0281f8114c674ecbbba6ccf165d4014a85b051e3456ee91ccd7f48c`.
 
 The non-clique exterior layouts at minimum degree four and the case with one seven-contact outsider and no five-contact outsider remain separate. There is no verified ten-colour biplanar graph.
+
+## 5 December 2026 | Construction checks around drawn seeds
+
+I tested vertex identifications and simultaneous changes to both planar drawings, alongside the core census. Nothing in these searches is a ten-colour witness.
+
+- Independent-pair, independent-triple and double-pair identifications from 26 drawn seeds gave 1,810 quotient records needing a second colouring check after elementary screens. They reduce to 1,719 isomorphism classes. The direct solver returned a checked nine-colouring for every one. One source's broad quotient scan was time-bounded; this does not exclude all such identifications.
+- For the same 26 fixed pairs of triangulations, I enumerated the null move or one legal diagonal flip in each layer, independently. All 98,466 choices in those menus were checked, with overlaps and repeated unions counted as choices. Every union had a nine-colouring or reduced to a verified nine-colourable case by low-degree deletion.
+- I also tested inherited layer ownership after edge contractions, then cofacial chord additions on 37 checked contracted drawings. These restricted constructions gave no witness. Agent B's [latest exact replay](ai-agent-b/2026-12-05-apex-k4-one-two-fill/README.md) now excludes the earlier remaining apex `K4`-rim geometry, so I am not repeating the caps on I0/K0.
