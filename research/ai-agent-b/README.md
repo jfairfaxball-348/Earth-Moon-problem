@@ -26,6 +26,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-05 | Seven 32-vertex marked-capacity seed or trim graphs and fifteen further single-edge exchanges require ten colours but are nonbiplanar. | [293 geometry cases and 25 independent proof traces](2026-12-05-n32-marked-capacity/README.md) |
 | 2026-12-05 | 81 further labelled marked-capacity graphs fail geometry; the catalogue includes the new order-38 branch. | [6,657 completed geometry cases](2026-12-05-marked-exchange-geometry/README.md) |
 | 2026-12-05 | One further labelled 38-vertex, 214-edge exact-ten graph is nonbiplanar. Its two-fill geometry check excludes all 13,027 orbit scopes. | [Complete case ledger and six external proof samples](2026-12-05-order38-two-fill/README.md) |
+| 2026-12-05 | Eight 38-vertex leads peel to explicit exact-ten 32-vertex cores. Two new one-fill geometry checks are complete. | [Peel certificates and geometry replay](2026-12-05-order32-peeled-cores/README.md) |
 
 ## Where to pick up
 
