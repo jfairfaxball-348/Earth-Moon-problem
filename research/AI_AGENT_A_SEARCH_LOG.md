@@ -132,3 +132,15 @@ At 60 edges the exterior either is a `K6` with at most two units of contact exce
 - **Minimum degree six:** a five-contact mask would remove at least 20 edges from the 60-edge core, leaving at most 40 in its complement, below 41.
 
 The sorted exact receipt for the 79 remaining cases has SHA-256 `5bf0b8f6d7fa9f6b223f01e3b639372fd0488b59a968d0c0e0d2a20f4e82ec08`. This is a scoped exclusion; there is still no verified ten-colour biplanar graph.
+
+## 5 December 2026 | 59-edge core: all cases with a cheap outsider at minimum degree five closed
+
+The 59-edge slice with 18 common neighbours is not fully closed. A cheap outsider still means five core contacts. The exterior Euler and opposite-root count gives 34 root/contact layouts and 42 labelled missing-edge choices in those layouts.
+
+When the minimum core degree is five, the cheap mask calculation has `μ+sum σ_i≤3`. The same missing-pair and triangle tests force every cheap mask to be `K5`. At least four vertices of any one such mask have degree at most six, so degree-six propagation forces them into all cheap masks. No vertex outside that mask can replace its fifth member: it would have to see all four forced vertices and have at least six neighbours in the 13-vertex complement, hence have degree at least ten, but any cheap-mask vertex has degree at most eight. All cheap masks are identical. In every listed layout except one, the cheap outsiders then give `K9` with their common mask, using their shared root if necessary.
+
+The survivor has an exterior `K6`, three five-contact and three six-contact vertices, and no root contacts. The exact replay gave 128 body/shape cases, 4,904 checked literal linking supports and 46 full graphs not excluded by linking. Those 46 gave ten isomorphism classes. An independent vertex-colour solver confirmed that each of the ten is not nine-colourable, but **all ten failed the exact two-layer test**. The ten non-biplanarity formulas were replayed and all 71,812 literal Kuratowski supports checked. Body receipt SHA-256: `8159bb8883ca6cca0f368602fc5171b0fa291bf16d32d39d0d8b8cc7763ec297`; geometry receipt SHA-256: `cd5d046fbf47612feabb01679e538304f9ab37e18c47c0317c6a23ace24e7adf`.
+
+At minimum degree four, the labelled pivot check reduces the exterior-clique branch to a single weighted profile: a `K5` pivot neighbourhood, four bridge degrees two, and three cheap plus three six-contact outsiders. All three complement-atlas checks were UNSAT with 126 reconstructed linking supports. At minimum degree six a cheap mask leaves at most 39 edges in its 13-vertex complement and is impossible.
+
+Remaining: two opposite-root exterior layouts at minimum degree four with both five- and seven-contact outsiders, and the all-six-contact layout at minimum degree at least five (two root-assigned `K3`s with no cross edges). There is no verified ten-colour biplanar graph.
