@@ -1,0 +1,38 @@
+{
+  "state": "complete",
+  "burnside": {
+    "automorphisms": 165888000,
+    "monodromy_profiles": 6720,
+    "distinct_pair": 191,
+    "equal_missing": 3,
+    "three_blue": 3130,
+    "one_red_two_blue": 8725
+  },
+  "scope": {
+    "03": {
+      "cases_total": 3130,
+      "labelled_total": 3466100,
+      "UNSAT": 3130,
+      "labelled_UNSAT": 3466100,
+      "remaining": 0
+    },
+    "12": {
+      "cases_total": 8725,
+      "labelled_total": 10438725,
+      "UNSAT": 8725,
+      "labelled_UNSAT": 10438725,
+      "remaining": 0
+    }
+  },
+  "all_counts": {
+    "UNSAT": 11855
+  },
+  "proofs": [
+    "03:1083",
+    "03:1225",
+    "12:2823",
+    "12:4073"
+  ],
+  "source_colour_git_blob": "4d046dbc9703bca439bf4274a26a7b649533ec6b",
+  "canonical_pair_array_sha256": "42010d75e7812485f55a64731cbc15670784b898ef2f6a2520341f4d50a7b406"
+}
