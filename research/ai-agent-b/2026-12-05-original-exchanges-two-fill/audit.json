@@ -1,0 +1,106 @@
+[
+  {
+    "label": "E2",
+    "n": 26,
+    "edges": 142,
+    "state": "complete",
+    "expected_cases": 4938,
+    "counts": {
+      "UNSAT": 4938
+    },
+    "unseen": 0,
+    "rounds": 0,
+    "distinct_orbits": 2456,
+    "repeated_orbits": 26,
+    "labelled_scope_counts": {
+      "02": 52650,
+      "11": 52833
+    },
+    "proved": [
+      "02:2283",
+      "02:2302",
+      "11:1207",
+      "11:119"
+    ],
+    "archive_sha256": "4c2d01291907cad4b0b28f40583c7012881db6ea1142defb5340d8b8558a4399",
+    "colour_source_git_blob": "66e5301f06a50b31746ec28c50bb158e791eeb38"
+  },
+  {
+    "label": "E3",
+    "n": 26,
+    "edges": 142,
+    "state": "complete",
+    "expected_cases": 4938,
+    "counts": {
+      "UNSAT": 4938
+    },
+    "unseen": 0,
+    "rounds": 0,
+    "distinct_orbits": 2456,
+    "repeated_orbits": 26,
+    "labelled_scope_counts": {
+      "02": 52650,
+      "11": 52833
+    },
+    "proved": [
+      "02:509",
+      "02:2301",
+      "11:1530",
+      "11:119"
+    ],
+    "archive_sha256": "06be00ba7ce8379446396935be8eec7dd0ff64eaf9b51181dfc80686af6e2bc9",
+    "colour_source_git_blob": "66e5301f06a50b31746ec28c50bb158e791eeb38"
+  },
+  {
+    "label": "E5",
+    "n": 26,
+    "edges": 142,
+    "state": "complete",
+    "expected_cases": 4938,
+    "counts": {
+      "UNSAT": 4938
+    },
+    "unseen": 0,
+    "rounds": 0,
+    "distinct_orbits": 2456,
+    "repeated_orbits": 26,
+    "labelled_scope_counts": {
+      "02": 52650,
+      "11": 52833
+    },
+    "proved": [
+      "02:1255",
+      "02:2302",
+      "11:268",
+      "11:119"
+    ],
+    "archive_sha256": "3589d18d006b36386cacb83e8cd19d32b34ad9624d303a4c658cef7fba929546",
+    "colour_source_git_blob": "66e5301f06a50b31746ec28c50bb158e791eeb38"
+  },
+  {
+    "label": "E6",
+    "n": 26,
+    "edges": 142,
+    "state": "complete",
+    "expected_cases": 3620,
+    "counts": {
+      "UNSAT": 3620
+    },
+    "unseen": 0,
+    "rounds": 0,
+    "distinct_orbits": 1799,
+    "repeated_orbits": 22,
+    "labelled_scope_counts": {
+      "02": 52650,
+      "11": 52833
+    },
+    "proved": [
+      "02:1513",
+      "02:1650",
+      "11:1010",
+      "11:610"
+    ],
+    "archive_sha256": "0a3d046439b4f4b0203909d59a91e0cabffbb544bc20fcf63c195e3a0465d7b6",
+    "colour_source_git_blob": "66e5301f06a50b31746ec28c50bb158e791eeb38"
+  }
+]
