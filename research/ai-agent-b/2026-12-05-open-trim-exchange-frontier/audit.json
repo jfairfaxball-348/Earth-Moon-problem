@@ -1,0 +1,52 @@
+{
+  "graphs": [
+    {
+      "file": "two-edge-trim.json",
+      "parent_core": 0,
+      "remove": [
+        [
+          2,
+          25
+        ],
+        [
+          2,
+          27
+        ]
+      ],
+      "add": [],
+      "edges": 177,
+      "three_fill_orbit_counts": [
+        72101,
+        213307
+      ],
+      "labelled_fill_counts": [
+        20214480,
+        60801345
+      ],
+      "automorphism_count": 119439360
+    },
+    {
+      "file": "marked-exchange.json",
+      "parent_core": 5,
+      "remove": [
+        [
+          6,
+          15
+        ]
+      ],
+      "add": [
+        [
+          2,
+          15
+        ]
+      ],
+      "edges": 178
+    }
+  ],
+  "inherited_bans": [
+    8,
+    150
+  ],
+  "status": "geometry open for both graphs",
+  "source_of_orbit_counts": "independent Burnside and abstract incidence patterns, labelled weights sum exactly"
+}
