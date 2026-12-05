@@ -14,6 +14,8 @@ are the earlier 24-vertex lead 0 and the two labelled
 26-vertex, 142-edge graphs K0 and K5 in the archive.
 No Earth–Moon witness is claimed.
 
+Follow-on: the [exhaustive two-fill checkpoint](../2026-12-05-apex-k4-two-fill/README.md) rules out K0 and K5, leaving only lead 0 in this family.
+
 ## Finite reduction
 
 Let (a) be the apex size and (q=9-a) the number of available
