@@ -9,6 +9,8 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | --- | --- | --- |
 | 2026-12-05 | Direct complete joins of clique banks along a series-parallel quotient cannot produce a witness. An exhaustive extension rules out a single subdivided K4 as quotient, with any bank sizes. | [Argument, scope, and standalone evidence replay](2026-12-05-k4/README.md) |
 
+| 2026-12-05 | The direct complete-join construction on a single subdivided K₃,₃ quotient also cannot produce a witness, for any bank sizes. | [Factored finite check and standalone replay](2026-12-05-k33/README.md) |
+
 ## Where to pick up
 
 - Change the construction rather than redo the closed families: partial joins, larger non-series-parallel quotients, or overlapping gadgets with multiple non-clique interfaces are not covered.
