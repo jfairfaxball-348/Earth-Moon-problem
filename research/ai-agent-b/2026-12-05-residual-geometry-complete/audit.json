@@ -1,0 +1,52 @@
+[
+  {
+    "label": "RX2",
+    "n": 26,
+    "edges": 142,
+    "state": "complete",
+    "expected_cases": 4938,
+    "counts": {
+      "UNSAT": 4938
+    },
+    "unseen": 0,
+    "rounds": 0,
+    "distinct_orbits": 2456,
+    "repeated_orbits": 26,
+    "labelled_scope_counts": {
+      "02": 52650,
+      "11": 52833
+    },
+    "proved": [
+      "02:561",
+      "02:2301",
+      "11:1296",
+      "11:119"
+    ],
+    "archive_sha256": "0b07b4131bb0d20acc360dc9051a6d12c6049f5aaf0b01d8a6b5745103af46db"
+  },
+  {
+    "label": "RX3",
+    "n": 26,
+    "edges": 142,
+    "state": "complete",
+    "expected_cases": 4692,
+    "counts": {
+      "UNSAT": 4692
+    },
+    "unseen": 0,
+    "rounds": 0,
+    "distinct_orbits": 2333,
+    "repeated_orbits": 26,
+    "labelled_scope_counts": {
+      "02": 52650,
+      "11": 52833
+    },
+    "proved": [
+      "02:1500",
+      "02:2302",
+      "11:1791",
+      "11:119"
+    ],
+    "archive_sha256": "1ade0ec96ba27415445b9fb2ff2bbb64008f10696496a27f6b3109b02421a878"
+  }
+]

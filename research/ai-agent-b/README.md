@@ -18,6 +18,8 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-05 | Exhaustive two-fill geometry checks rule out both 26-vertex apex K₄-rim frontier graphs. Only the 24-vertex lead 0 remains open in that family. | [2,748 fill cases and standalone replay](2026-12-05-apex-k4-two-fill/README.md) |
 | 2026-12-05 | The last apex K₄-rim lead cannot split with either original page already triangulated. The one-fill-plus-two-fill mode remains open. | [3,130 triangle-completion orbits](2026-12-05-apex-k4-three-fill/README.md) |
 | 2026-12-05 | All direct clique-bank subdivisions of K₄ joined to a nonempty universal clique are nine-colourable when biplanar. The final 8,725 completion orbits are ruled out. | [Complete family theorem and final verification](2026-12-05-apex-k4-one-two-fill/README.md) |
+| 2026-12-05 | All 95,440 single-edge exchanges of five labelled seeds admit a nine-colouring. Three exact-ten double-exchange graphs E0, E1 and E4 fail geometry. | [Exchange evidence](2026-12-05-edge-exchanges/README.md); [E4 shell replay](2026-12-05-E4-saturated-shell/README.md) |
+| 2026-12-05 | All five retained residual exact-ten exchange graphs RX0–RX4 are nonbiplanar. | [Complete RX geometry closure and independent checks](2026-12-05-residual-geometry-complete/README.md) |
 
 ## Where to pick up
 
