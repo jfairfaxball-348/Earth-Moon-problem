@@ -191,3 +191,13 @@ This extends the preceding exterior-clique exclusion to the non-clique exterior 
 Every five-contact mask is the same `K5`. A layout with four cheap outsiders already forming a clique, or three cheap outsiders seeing the same root, immediately gives `K9`. Otherwise, the seven non-clique exterior layouts containing a cheap outsider were replayed against the 39 weighted contact-complement cases. The exact model includes the full exterior adjacency pattern, the root contacts and degree propagation from the common `K5`. Where a pair of opposite outsiders is nonadjacent and has 12 contacts between them, their contact sets are disjoint.
 
 All **273** cases were UNSAT. Their 14,362 literal linking and 93 `K9` supports were reconstructed and checked. Receipt SHA-256: `caef80184435816ffdbf26c18e1053bd5811c12873b3b08f4a2478fa58510c04`. Together with the 117 clique-exterior cases, this excludes minimum degree five whenever at least one outsider has five contacts. The no-cheap layouts and the remaining degree-four layouts are still under search; there is no verified ten-colour biplanar graph.
+
+## 5 December 2026 | 58-edge core: all six-contact exteriors closed
+
+At 58 edges and 18 common neighbours, all 26-vertex cases with six core contacts at every outsider are now excluded. The Euler budget permits opposite-root groups of two and four with no cross edges, or groups of three and three with at most one cross edge. The seven-contact case is separate.
+
+The contact-signature enumeration left 308, 51 and 206 cases after the static filters for `2+4`, `3+3` with no cross edge, and `3+3` with one cross edge, respectively. For the one-cross-edge layout a shared core contact is possible only for the endpoints of that edge; the enumerator keeps that incidence type separately. The only two terminal profiles not settled by the Boolean core-edge model or its pinned six-vertex checks were the uniform no-cross cases.
+
+In a uniform case the two disjoint common contact masks `U,V` have size six, and the unused core `W` is `K6`. Each vertex of `W` has at least `6−ω(U)` and `6−ω(V)` neighbours on the two sides. Independent pairs in `U,V` require edge coverage of their cross rectangles. In `3+3` that count leaves at least one side equal to `K4∪K2`; avoiding a core `K7` forces at least two extra contacts from `W` to that side, beyond the 58-edge budget. In `2+4`, the count leaves only `K5∪K1` and `K3∪K3` at the budget. Every vertex of `W` then needs its single edge into the first side at the isolated vertex, again producing a core `K7`.
+
+Combined terminal receipt SHA-256: `cd1310a9d791fef683285c0df40c696c338e5500aa8ad008b5d4797a5b2c3c23`. This is a scoped exclusion. There is still no verified ten-colour biplanar graph.
