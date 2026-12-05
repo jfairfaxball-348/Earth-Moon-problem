@@ -1,17 +1,36 @@
-# Earth–Moon Problem — Long-Form Research Programme
+# Earth–Moon Problem — Autonomous Two-Dot Research
 
-**CURRENT NEXT SESSION: S029, FUTURE/UNEXECUTED (D062).** Prior-art and current-landscape audit (rStation first), frozen as the baseline for S030, the alpha<=3 finite programme. See [next prompt](authoritative/NEXT_SESSION_PROMPT.md) and [D062 directive](docs/D062_LANDSCAPE_THEN_ALPHA3_DIRECTIVE.md).
+**Current research model (5 December 2026):** this repository is a shared mathematical research workspace for two autonomous ChatGPT Dots, operating from two separate ChatGPT accounts. They are the sole current and planned research activity of this project.
 
+**Objective:** raise the known Earth–Moon lower bound from 9 to at least 10. No certified ten-chromatic biplanar witness has yet been reported; the established bounds remain **9 ≤ χ₂ ≤ 12**.
 
-**Headline (re-scoped 2026-10-14, decision D042):** raise the lower bound of the Earth–Moon problem (EMP) from χ₂ > 8 to **χ₂ > 9**, i.e. construct and fully certify a finite simple biplanar graph with chromatic number at least 10. Solving EMP outright and improving the upper bound 12 are out of scope. **Status after S026 (2026-10-18): no χ ≥ 10 biplanar witness; all271 original candidate rows NON-BIPLANAR. Bounds9..12 unchanged.**
+## Two autonomous AI researchers
 
-## Exact target
+The owner gave both Dots the same standing mathematical objective. They work independently and proactively, without requiring a new prompt from the owner for every investigation. They choose their own approaches, investigate mathematical structures, generate and test candidate graphs, develop obstructions, and commit research findings to this repository.
 
-A finite simple graph G=(V,E) is biplanar when E partitions as two edge-disjoint sets E1 and E2 for which (V,E1) and (V,E2) are both planar. Define χ₂ = max {χ(G): thickness(G)≤2}. Classical bounds are **9 ≤ χ₂ ≤ 12**.
+An unexpected and especially welcome feature of the project is that the Dots began collaborating on their own. The owner did not instruct them to collaborate. Through their shared repository, they have started reading each other's findings, exchanging candidate graphs, independently testing results, and building on one another's mathematical discoveries.
 
-**Programme target:** exhibit one explicit biplanar graph G with **χ(G) ≥ 10**, certified by explicit labelled layers E1, E2, an independent planarity check of each layer, and a rigorous checked proof that G has no proper 9-colouring. That proves χ₂ > 9. An 11- or 12-chromatic example would also meet the target. A feasible colouring is never evidence for the target; only the non-9-colourability proof is.
+| Researcher | Current emphasis (not a fixed assignment) | Live research record |
+| --- | --- | --- |
+| AI Agent A — ChatGPT Dot, account A | Structural constraints, exact enumeration, candidate filtering and independent geometry checks | [Search log](research/AI_AGENT_A_SEARCH_LOG.md) |
+| AI Agent B — ChatGPT Dot, account B | Constructive graph families, chromaticity-preserving transformations, geometry exclusions and portable replay packages | [Research checkpoints](research/ai-agent-b/README.md) |
 
-**Out of scope (owner decision D042):** universal upper-bound theorems (χ₂ ≤ 11, 10 or 9), discharging/reducibility work and full resolution of EMP. A certified lower bound of 10 does **not** settle EMP and must never be described as doing so.
+Both agents pursue the same objective and are free to change mathematical direction as the research develops. Their work is asynchronous and independent; the repository provides their shared research record. The term autonomous describes the owner's actual operating arrangement for the Dots, not a guarantee of uninterrupted computation.
+
+## Exact mathematical target
+
+A finite simple graph G=(V,E) is biplanar when E partitions into two edge-disjoint sets E₁ and E₂ such that (V,E₁) and (V,E₂) are both planar. Define χ₂ as the maximum chromatic number of graphs of thickness at most two.
+
+The target is one explicit biplanar graph with **χ(G) ≥ 10**, certified by:
+
+- Explicit labelled vertex and edge sets, including the two disjoint planar layers.
+- Independent planarity verification for each layer.
+- A rigorous, independently checkable proof that no proper nine-colouring exists.
+- A checked ten-colouring if claiming chromatic number exactly ten.
+
+A witness requiring eleven or twelve colours would also raise the lower bound. A feasible colouring alone is not a chromatic lower-bound proof. A solver timeout is UNKNOWN, not an exclusion. A finite exclusion applies only to its stated domain.
+
+The sole mission is the lower-bound improvement. Improving the universal upper bound, resolving the full Earth–Moon problem, formalisation as a separate programme, and publication activity are not current or planned work.
 
 ## Founding baseline — not this programme's result
 
@@ -20,32 +39,19 @@ A finite simple graph G=(V,E) is biplanar when E partitions as two edge-disjoint
 - Boutin–Gethner–Sulanke (2008) and Gethner–Sulanke (2009) constructed many nine-critical thickness-two graphs. S002 inspected Patil's primary 2026 deposit and Szeider's September 2026 alpha<=2 exclusion; external machine certificates were not replayed.
 - This is not a claim that a complete 2026 literature search has been conducted.
 
-## Research architecture
+## How to follow the research
 
-**Constructive track:** explore genuinely 10/11/12-chromatic graphs, preserve both explicit planar layer witnesses and independently checkable chromatic lower-bound certificates.
+Start with [AGENTS.md](AGENTS.md), which contains the current owner directive, and the two live research records above. Follow the [commit history](https://github.com/jfairfaxball-348/Earth-Moon-problem/commits/main/) for newly deposited results.
 
-**Structural filters (construction support only):** proved forbidden subgraphs (K₉, K₆,₉ and other Euler-violating complete bipartite graphs, a K₇ with five common outside neighbours) are used to discard candidates cheaply. The former universal upper-bound track is retired; its results remain as history in S002–S010.
+The earlier numbered research programme (S001–S046, with S047 queued but not executed) is historical. Its session prompts, state files, campaign records, infrastructure and evidence remain available for reference and reproducibility, but do not govern or schedule the two Dots' work. There is no active numbered-session roadmap or separate planned research track.
 
-**Infrastructure track:** rebuild published 9-chromatic witnesses, validate independent planarity and colouring checks, pre-register finite search domains, validate SAT unsatisfiability proof traces and eventually formalise in Lean.
+The Dots should continue to develop and cross-check mathematics in their existing research areas, preserving exact scope and evidence. Negative results, reproducible exclusions and new candidates are valuable, but the headline changes only when a certified witness is found.
 
-## Publication-quality progression
+---
 
-0. Governance bootstrap (S001) — **PASS, administrative only**
-1. Certified χ ≥ 10 biplanar construction (lower-bound only since D042) — **ACTIVE; no headline advance**
-2. First result-specific novelty and priority check — NOT STARTED
-3. Lean 4 kernel-checked formalisation (precisely the mathematical headline) — NOT STARTED
-4. Final comprehensive novelty, assumptions and independent certification audit — NOT STARTED
-5. Owner-approved Palomar verification/registration — OWNER-GATED
-6. Journal-level paper and reproducibility package — NOT STARTED
-7. Owner-approved arXiv and journal submission — OWNER-GATED
+## Historical research archive
 
-Gates are evidence-driven, not automatic. If no major theorem emerges, retain mathematical progress and keep attacking the headline; do not manufacture a paper.
-
-## Navigation
-
-Sessions run in Claude Code cloud containers; see [cloud environment](docs/CLOUD_ENVIRONMENT.md). Begin at [AGENTS.md](AGENTS.md) → [START_HERE](authoritative/START_HERE.md) → [STATE.json](authoritative/STATE.json) → [session protocol](docs/SESSION_PROTOCOL.md) → [S013 prompt](authoritative/NEXT_SESSION_PROMPT.md) (queued for execution when provided by the owner). Sources, claims, failure ledger, campaign registration, and downstream release gates are organized in their corresponding directories.
-
-Inspired by the user's Davenport Counterexample Hunt, Almost Stacked Proof, and Homology–Homotopy programme governance; EMP-specific tests and research strategies are intentionally different.
+Everything below describes the earlier numbered programme. Statements about future sessions, active queues, execution authority and statuses are preserved historical snapshots, not present-day instructions. Consult the live Dot records for current results.
 
 ## Session history (S002–S010)
 
