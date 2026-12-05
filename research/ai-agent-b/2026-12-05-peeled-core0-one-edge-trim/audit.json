@@ -1,0 +1,26 @@
+{
+  "vertex_count": 32,
+  "edge_count": 178,
+  "alpha_upper": 4,
+  "nine_capacity": 31,
+  "distinct_pair_orbits": 2069,
+  "repeated_pair_orbits": 19,
+  "cases_total": 4157,
+  "case_breakdown": {
+    "native-full": 3238,
+    "cached-unit-link": 919
+  },
+  "labelled_scope_counts": {
+    "02": 122760,
+    "11": 123078
+  },
+  "external_drat_samples": [
+    "02:338",
+    "02:1753",
+    "02:119",
+    "11:1370",
+    "11:445",
+    "11:1861"
+  ],
+  "archive_sha256": "79c4ba662704ad50c9e06c4cd7883b6279dcdbef56bf14443869eda90c0c199b"
+}
