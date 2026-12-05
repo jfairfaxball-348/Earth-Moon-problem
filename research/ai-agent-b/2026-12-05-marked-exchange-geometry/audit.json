@@ -1,0 +1,649 @@
+{
+  "state": "complete",
+  "counts": {
+    "raw_seen": 84,
+    "complete": 81,
+    "fill_cases": 6657,
+    "geometry_pending": 3
+  },
+  "rows": [
+    {
+      "id": "wide-raw-0",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "wide-raw-1",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "wide-raw-10",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 175
+    },
+    {
+      "id": "wide-raw-11",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 158
+    },
+    {
+      "id": "wide-raw-12",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 157
+    },
+    {
+      "id": "wide-raw-13",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 133
+    },
+    {
+      "id": "wide-raw-14",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 175
+    },
+    {
+      "id": "wide-raw-15",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 118
+    },
+    {
+      "id": "wide-raw-16",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 118
+    },
+    {
+      "id": "wide-raw-17",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 194
+    },
+    {
+      "id": "wide-raw-18",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 175
+    },
+    {
+      "id": "wide-raw-19",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 175
+    },
+    {
+      "id": "wide-raw-2",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "wide-raw-20",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 175
+    },
+    {
+      "id": "wide-raw-21",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 97
+    },
+    {
+      "id": "wide-raw-22",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 157
+    },
+    {
+      "id": "wide-raw-23",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "wide-raw-24",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "wide-raw-25",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "wide-raw-26",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "wide-raw-27",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "wide-raw-28",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "wide-raw-29",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "wide-raw-3",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "wide-raw-30",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "wide-raw-31",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "wide-raw-32",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "wide-raw-33",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "wide-raw-4",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "wide-raw-5",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "wide-raw-6",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "wide-raw-7",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "wide-raw-8",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "wide-raw-9",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "double-raw-0",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "double-raw-1",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "double-raw-10",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "double-raw-11",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "double-raw-12",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "double-raw-13",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "double-raw-14",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "double-raw-15",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 66
+    },
+    {
+      "id": "double-raw-16",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 194
+    },
+    {
+      "id": "double-raw-17",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 194
+    },
+    {
+      "id": "double-raw-18",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 124
+    },
+    {
+      "id": "double-raw-19",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 194
+    },
+    {
+      "id": "double-raw-2",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "double-raw-20",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 175
+    },
+    {
+      "id": "double-raw-21",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 175
+    },
+    {
+      "id": "double-raw-22",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 175
+    },
+    {
+      "id": "double-raw-23",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 194
+    },
+    {
+      "id": "double-raw-24",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 194
+    },
+    {
+      "id": "double-raw-25",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 158
+    },
+    {
+      "id": "double-raw-26",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 105
+    },
+    {
+      "id": "double-raw-27",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 157
+    },
+    {
+      "id": "double-raw-28",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 175
+    },
+    {
+      "id": "double-raw-29",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 175
+    },
+    {
+      "id": "double-raw-3",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "double-raw-30",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 175
+    },
+    {
+      "id": "double-raw-31",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 175
+    },
+    {
+      "id": "double-raw-32",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 175
+    },
+    {
+      "id": "double-raw-33",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 194
+    },
+    {
+      "id": "double-raw-34",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "double-raw-35",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "double-raw-36",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 194
+    },
+    {
+      "id": "double-raw-37",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 175
+    },
+    {
+      "id": "double-raw-38",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 175
+    },
+    {
+      "id": "double-raw-39",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 175
+    },
+    {
+      "id": "double-raw-4",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "double-raw-40",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 175
+    },
+    {
+      "id": "double-raw-41",
+      "n": 32,
+      "edges": 179,
+      "deficit": 1,
+      "cases": 175
+    },
+    {
+      "id": "double-raw-5",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "double-raw-6",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "double-raw-7",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "double-raw-8",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "double-raw-9",
+      "n": 32,
+      "edges": 180,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "larger-r5-raw-0",
+      "n": 38,
+      "edges": 216,
+      "deficit": 0,
+      "cases": 1
+    },
+    {
+      "id": "larger-r5-raw-1",
+      "n": 38,
+      "edges": 215,
+      "deficit": 1,
+      "cases": 80
+    },
+    {
+      "id": "larger-r5-raw-2",
+      "n": 38,
+      "edges": 215,
+      "deficit": 1,
+      "cases": 92
+    },
+    {
+      "id": "larger-r5-raw-3",
+      "n": 38,
+      "edges": 215,
+      "deficit": 1,
+      "cases": 134
+    },
+    {
+      "id": "larger-r5-raw-4",
+      "n": 38,
+      "edges": 215,
+      "deficit": 1,
+      "cases": 62
+    }
+  ],
+  "external_samples": [
+    {
+      "id": "double-raw-5",
+      "fill": null
+    },
+    {
+      "id": "double-raw-30",
+      "fill": [
+        12,
+        20
+      ]
+    },
+    {
+      "id": "larger-r5-raw-0",
+      "fill": null
+    },
+    {
+      "id": "larger-r5-raw-2",
+      "fill": [
+        3,
+        30
+      ]
+    },
+    {
+      "id": "wide-raw-6",
+      "fill": null
+    },
+    {
+      "id": "wide-raw-17",
+      "fill": [
+        2,
+        10
+      ]
+    },
+    {
+      "id": "double-raw-14",
+      "fill": null
+    },
+    {
+      "id": "double-raw-33",
+      "fill": [
+        20,
+        21
+      ]
+    },
+    {
+      "id": "larger-r5-raw-3",
+      "fill": [
+        1,
+        24
+      ]
+    }
+  ],
+  "parts": {
+    "part-00.json.gz": {
+      "graphs": 40,
+      "sha256": "ae38f5a790278c4c2f28ec0d5aa30d413669fbdbbaace75d52cc37b1df61234a"
+    },
+    "part-01.json.gz": {
+      "graphs": 10,
+      "sha256": "a9547e2f8d023471694e594a76f28829e109e8e12bf977650aac2dbfe8a2f9ed"
+    },
+    "part-02.json.gz": {
+      "graphs": 10,
+      "sha256": "bfdabf92a2816934b16c49098509a438e212d2eabf7017298dd1bdc572a928fb"
+    },
+    "part-03.json.gz": {
+      "graphs": 21,
+      "sha256": "84227594d39576bada520e883bc57a16ad7afea8eee17f9cc02cf7afd1e3bcdb"
+    }
+  }
+}

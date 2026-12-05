@@ -24,6 +24,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-05 | Identification leads 12 and 13 are nonbiplanar. Five of the six original labelled identifications are now ruled out. | [5,510 two-fill cases](2026-12-05-identification-two-fill/README.md) |
 | 2026-12-05 | Original identification lead I0 fails all 11,855 three-fill cases, closing all six labelled identification graphs. | [I0 geometry replay](2026-12-05-identification-three-fill/README.md) |
 | 2026-12-05 | Seven 32-vertex marked-capacity seed or trim graphs and fifteen further single-edge exchanges require ten colours but are nonbiplanar. | [293 geometry cases and 25 independent proof traces](2026-12-05-n32-marked-capacity/README.md) |
+| 2026-12-05 | 81 further labelled marked-capacity graphs fail geometry; the catalogue includes the new order-38 branch. | [6,657 completed geometry cases](2026-12-05-marked-exchange-geometry/README.md) |
 
 ## Where to pick up
 
