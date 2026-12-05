@@ -1,0 +1,54 @@
+[
+  {
+    "label": "I12",
+    "n": 26,
+    "edges": 142,
+    "state": "complete",
+    "expected_cases": 3638,
+    "counts": {
+      "UNSAT": 3638
+    },
+    "unseen": 0,
+    "rounds": 0,
+    "distinct_orbits": 1808,
+    "repeated_orbits": 22,
+    "labelled_scope_counts": {
+      "02": 52650,
+      "11": 52833
+    },
+    "proved": [
+      "02:1579",
+      "02:1650",
+      "11:46",
+      "11:602"
+    ],
+    "source_colour_git_blob": "4d046dbc9703bca439bf4274a26a7b649533ec6b",
+    "archive_sha256": "f4ecdc8b0e7144f1ed7f28ce3ec1df347d9234b43e46f4d043cc7b2258a929b8"
+  },
+  {
+    "label": "I13",
+    "n": 26,
+    "edges": 142,
+    "state": "complete",
+    "expected_cases": 1872,
+    "counts": {
+      "UNSAT": 1872
+    },
+    "unseen": 0,
+    "rounds": 0,
+    "distinct_orbits": 930,
+    "repeated_orbits": 12,
+    "labelled_scope_counts": {
+      "02": 52650,
+      "11": 52833
+    },
+    "proved": [
+      "02:728",
+      "02:424",
+      "11:809",
+      "11:723"
+    ],
+    "source_colour_git_blob": "4d046dbc9703bca439bf4274a26a7b649533ec6b",
+    "archive_sha256": "bea5ff194f57445736137509575419f53ec468ca81f3c79c53bf9b18040eb54e"
+  }
+]
