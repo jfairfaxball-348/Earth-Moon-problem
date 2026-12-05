@@ -94,3 +94,19 @@ In the same order-26 two-root family, let the common core now have 18 vertices. 
 - A useful check for the remaining search: if an outsider misses a core vertex `u` of degree `d`, its five-contact set can contain at most `d−6` neighbours of `u`. Thus a degree-six vertex is forced into every contact set that meets one of its neighbours. In particular, propagate mandatory degree-five vertices through their degree-six neighbours before testing six contact sets together.
 
 No verified ten-colour biplanar graph. Continue the 115-body minimum-degree-five replay or another construction; do not revisit the degree-four and degree-six 62-edge scopes.
+
+## 5 December 2026 | Entire 62-edge core case with 18 common neighbours closed
+
+The 115-body search above is superseded. A local five-vertex check plus a neighbourhood argument excludes the remaining minimum-degree-five case. With the previously checked degree-four and degree-six cases, this closes the entire order-26, independence-at-most-three, two adjacent triple-free roots, 18 common neighbours, 62 core edges slice. This is not a lower-bound improvement.
+
+For any outside five-contact set `N`, put `Q=C−N`, and let `F` record missing pairs inside `N`. Let `μ=|E(F)|` and `σ_i=d_C(i)−5` for `i∈N`. Every `N` contains the fixed degree-five pivot. The 41-edge floor for `Q` gives `μ+sum σ_i =47−e(Q)≤6`. The degree from `i` into `Q` is `1+σ_i+d_F(i)`.
+
+1. `F` has no triangle. An independent triple in `N` must cover all 13 vertices of `Q` by its combined neighbours, but its total bridges into `Q` would be at most `6+μ+sum σ_i≤12`.
+2. For each missing pair `ij`, its combined neighbours in `Q` number at least seven, or its common non-neighbours in `Q` would form a forbidden `K7`. Thus `σ_i+σ_j+d_F(i)+d_F(j)≥5`.
+3. Start the forced contact set at vertices with `σ=0`. Repeatedly add any vertex with `σ=1` that is adjacent to it inside `N`. Every outsider sees all these vertices, so they cannot contain a triangle.
+
+Enumerating the ten missing-pair bits and four nonpivot excesses (the pivot excess is zero) leaves one pattern up to relabelling: `F` empty and excesses `0,0,2,2,2`, at `e(Q)=41`. A labelled replay checked **13,440** weighted profiles across the 41–47 edge range; it left four placements of the second degree-five vertex. The independent symmetry-reduced replay also left one pattern. Labelled receipt SHA-256: `5e893f01b25de1da36a45fc384236cef9b776aa2e7aa88f4227ef92f84f82eb9`.
+
+The two degree-five vertices are adjacent and lie in every outsider contact set. Their common core neighbours are the three degree-seven vertices in the displayed `N`, plus possibly one vertex in `Q`: each of the degree-five vertices has just one contact outside `N`. If that extra common neighbour exists, it has degree at least eight, since its degree inside the independence-two 13-vertex `Q` is at least six. It cannot belong to a contact set of this pattern. Therefore all six outsiders have the same `N`, giving `K9` with any triangle in `N`.
+
+Skip the 62-edge slice. At 61 core edges the next Euler profiles have an exterior `K6` and at most one additional root contact or unit of core-contact excess. No ten-colour biplanar graph has been verified.
