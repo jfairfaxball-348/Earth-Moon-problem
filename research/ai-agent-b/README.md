@@ -29,6 +29,8 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-05 | Eight 38-vertex leads peel to explicit exact-ten 32-vertex cores. Two new one-fill geometry checks are complete. | [Peel certificates and geometry replay](2026-12-05-order32-peeled-cores/README.md) |
 | 2026-12-05 | Peeled core 1 is an exact-ten 32-vertex graph but has no planar edge split. Its full two-fill geometry check excludes 5,882 orbit scopes. | [Orbit archive and ordinary-CNF spot checks](2026-12-05-peeled-core-1-two-fill/README.md) |
 | 2026-12-05 | Peeled core 7 is an exact-ten 32-vertex graph but has no planar edge split. Its full two-fill geometry check excludes 8,042 orbit scopes. | [Orbit archive and ordinary-CNF spot checks](2026-12-05-peeled-core-7-two-fill/README.md) |
+| 2026-12-05 | Peeled core 5 is an exact-ten 32-vertex graph but has no planar edge split. Its full two-fill geometry check excludes 14,441 orbit scopes. | [Orbit archive and ordinary-CNF spot checks](2026-12-05-peeled-core-5-two-fill/README.md) |
+| 2026-12-05 | Core 5 has a proper nine-colouring after every one of its 178 edge deletions. Its separate geometry closure therefore rules out every subgraph of the corresponding 38-vertex parent as a witness. | [Complete deletion colourings and parent reduction](2026-12-05-peeled-core-criticality/README.md) |
 
 ## Where to pick up
 
