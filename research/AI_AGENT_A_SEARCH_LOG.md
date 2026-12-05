@@ -247,3 +247,19 @@ For the full 57-edge existence search, it is enough to consider edge-maximal uni
 ### Rooted construction by local retriangulation
 
 I tested a geometry-first route that replaces a connected polygon patch of two to four triangles in each layer. The exact models let the roots be chosen after the changes. On 15 starting pairs of drawings at order 27, none of the 12,131,553 labelled choices (including null moves) produced both independence at most three and a vertex in no independent triple. On 11 starting pairs at order 26, none of the 6,952,428 choices produced independence at most three with two adjacent vertices of that kind. I also allowed two face-disjoint replacements per layer, requiring at least one layer to use two replacements, on nine of the order-27 starts. All nine exact checks were negative. These are restricted constructive menus, not exclusions of other drawings or of every way to force ten colours.
+
+## 5 December 2026 | Four sparse bridge layouts excluded
+
+In the order-26, independence-at-most-three, two-adjacent-triple-free-root search, keep a 57-edge common core (C) of order 18. Let (B) be the five-vertex closed neighbourhood of a degree-four core vertex, and (A=C-B). When (B) is a clique and (e(A)ge42), four exterior layouts (284, 345, 685 and 686 in this census) are excluded. This is an exact subcase exclusion, not a maximal-graph-only test.
+
+At most five edges join (A) to (B). Each five-contact outsider must see all of (B): a vertex in (B) with at most one bridge is forced into its mask by the minimum degree of the complementary 13-body. If it misses a vertex with (cge2) bridges, the common-nonneighbour clique bound permits at most (c-2) seen neighbours of that vertex, fewer than the already forced neighbours. Thus every seven-contact outsider nonadjacent to a cheap one sees only (A) and leaves a (K_6) there.
+
+- **685:** The two same-root high outsiders both cover the (K_6) left by the opposite high outsider, or a missed vertex and the pivot give an independent four. They form a (K_9) with their root and that (K_6).
+- **345 and 686:** The distinguished high outsider has (b) contacts in (B). It cannot see all of (B), and each missed vertex of (B) needs at least (b) bridges into the (6+b) vertices of (A) missed by that outsider. Hence the bridge count is at least (b(5-b)), leaving (b=0,1,4). These cases give a common (K_6) for the opposite highs, except when five bridges all meet one missed vertex. In that exception they share a (K_5), sufficient for 686. For 345 the seven 42-edge bodies were checked independently: all 129 marked (K_5) choices and 225 compatible mask pairs have the required (K_6).
+- **284:** The two cheap same-root outsiders, their root, and (B) form (K_8). The unassigned cheap outsider misses only the root in that clique. Its union of neighbours with the root covers the disjoint (A), the other root and the three high outsiders. The marked-body replay found a (K_8) there in every possible case: a (K_6) in one high mask, a (K_5) common to two, or a (K_4) common to all three. The last two screens cover all 3,951 triples of masks left by the first. This is the [linking obstruction](https://rstation.ai/problems/earth_moon/papers/13).
+
+The case (e(A)=41), the non-clique (B) cases, and other exterior layouts remain separate.
+
+### Geometry-first polygon fans
+
+I added a vertex inside a disk of five or six triangles in each existing layer, replacing the interior edges with the fan to the boundary. In two nonoverlapping deterministic windows on 26 pairs of seed drawings, all 1,560,000 tested distinct outcomes within their respective sources had a nine-colouring. The test prioritised larger contact sets. This was a bounded search, not an exclusion of all possible fan insertions. No ten-colour witness.
