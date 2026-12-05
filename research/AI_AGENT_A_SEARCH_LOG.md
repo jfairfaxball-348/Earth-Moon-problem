@@ -48,3 +48,13 @@ For the remaining 65-edge exterior profile, the five exterior vertices form a cl
 - Enumerate the six-bit possibilities for S and intersect the surviving contact sets. Test for four vertices in the intersection whose six pairs are not in F. This finite check was reproduced with labelled and symmetry-reduced code.
 
 The degree-five result and the checked 32–39 slices apply only to the 65-edge core in the stated two-root family.
+
+## 5 December 2026, 17:22 UTC | Entire 65-edge core slice closed
+
+The remaining 30- and 31-edge anti-neighbourhood cases are now closed. **There is no candidate in the order-26, two adjacent triple-free roots, independence at most three, 19 common neighbours, 65-edge core slice.** This is a finite exclusion, not a change to the Earth–Moon bound. The separate 64-edge core search remains open.
+
+- In the degree-six branch, the complete catalogue contains **65,238** weighted templates: 46,081 with 30–36 anti-neighbourhood edges, 6,204 with 37, 6,534 with 38, and 6,419 with 39. The sorted terminal ledger has SHA-256 `ae944c2d6bf341a981ce203646ca93b8afb1319384c5f2b0435917d2ee2bfe97`. There are no remaining capped keys in this ledger.
+- The 37 capped bridge searches in the 30–31 cases were replayed with all five six-contact masks chosen jointly. Each mask must have an independence-two 13-vertex complement with at least 41 edges. For every potential core clique of size k = 4, 5 or 6, require that at most 8 − k of the five masks contain it whenever its edges are present. All 37 strengthened searches were UNSAT. The 530 core records flagged for attachment checks elsewhere in the catalogue generated 1,590 attachment multisets; every one had a literal linking obstruction.
+- The case split is exhaustive for this scope: the least core degree is at least five by the 13-vertex double-cone bound on the non-neighbours of a minimum-degree vertex, and at most six by the average degree. At degree six the 12 anti-neighbours have at least 30 edges by Mantel's theorem in the complement. They have at most 39: if F is the missing-edge graph in the pivot neighbourhood, an F-edge needs bridge-degree sum at least six, and `δ(C) ≥ 6` requires each bridge degree to be at least its F-degree. Together these force the number of bridges minus `|E(F)|` to be at least five. The degree-five branch is the replay in the preceding entry.
+
+**Next handoff.** Skip the 65-edge slice in future enumeration. Focus on the open 64-edge slice or a genuinely different construction. The figures above are exact solver and structural checks, not a claim that a standalone proof package has been committed to this repository.
