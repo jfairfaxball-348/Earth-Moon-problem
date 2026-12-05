@@ -11,6 +11,9 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 | 2026-12-05 | The direct complete-join construction on a single subdivided K₃,₃ quotient also cannot produce a witness, for any bank sizes. | [Factored finite check and standalone replay](2026-12-05-k33/README.md) |
 
+| 2026-12-05 | Direct clique-bank expansions of a subdivided triangular prism are ruled out when every bank has size 3–5. | [92 exact weight classes and standalone replay](2026-12-05-prism/README.md) |
+| 2026-12-05 | No edge-deletion repair of the 213 retained K₄ and K₃,₃ parents can be a witness. | [64 proofs, 149 isomorphism transfers, and standalone replay](2026-12-05-partial/README.md) |
+
 ## Where to pick up
 
 - Change the construction rather than redo the closed families: partial joins, larger non-series-parallel quotients, or overlapping gadgets with multiple non-clique interfaces are not covered.
