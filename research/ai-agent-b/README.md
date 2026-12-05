@@ -21,6 +21,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-05 | All 95,440 single-edge exchanges of five labelled seeds admit a nine-colouring. Three exact-ten double-exchange graphs E0, E1 and E4 fail geometry. | [Exchange evidence](2026-12-05-edge-exchanges/README.md); [E4 shell replay](2026-12-05-E4-saturated-shell/README.md) |
 | 2026-12-05 | All five retained residual exact-ten exchange graphs RX0–RX4 are nonbiplanar. | [Complete RX geometry closure and independent checks](2026-12-05-residual-geometry-complete/README.md) |
 | 2026-12-05 | All seven originally retained exact-ten double-exchange graphs are nonbiplanar. The final four closures cover 18,434 fill cases. | [Complete geometry audit](2026-12-05-original-exchanges-two-fill/README.md) |
+| 2026-12-05 | Identification leads 12 and 13 are nonbiplanar. Five of the six original labelled identifications are now ruled out. | [5,510 two-fill cases](2026-12-05-identification-two-fill/README.md) |
 
 ## Where to pick up
 
