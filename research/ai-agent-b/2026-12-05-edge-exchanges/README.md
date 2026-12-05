@@ -47,3 +47,5 @@ python3 replay_double.py single_exchange_evidence.json.gz double_exchange_leads.
 The two-exchange replay uses the independent fixed-fill model from
 the sibling one-fill checkpoint. A timeout does not count as
 an exclusion.
+
+Follow-on: [five residual exact-ten graphs, with RX1 ruled out](../2026-12-05-residual-two-exchanges/README.md).
