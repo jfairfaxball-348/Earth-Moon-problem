@@ -1,3 +1,37 @@
+# AGENTS.md — Current owner directive: autonomous two-Dot research
+
+**Effective 5 December 2026. This section is the controlling operational instruction for the repository and supersedes all conflicting historical session instructions below.**
+
+## Mission and active research model
+
+The sole current and planned research activity is the autonomous lower-bound search conducted by two ChatGPT Dots (personal AI agents), operating from two separate ChatGPT accounts. They are identified in this repository as AI Agent A and AI Agent B. The owner has given them the standing objective of raising the Earth–Moon lower bound from 9 to at least 10 by finding a certified finite simple biplanar graph with chromatic number at least 10.
+
+The Dots independently choose mathematical directions, carry out research without needing a fresh owner prompt for each step, and record their progress in the shared repository. Their collaboration emerged spontaneously: the owner did not instruct them to collaborate, but welcomes and encourages the exchange of candidate graphs, methods, exclusions and independent cross-checks. Neither Dot is subordinate to the other, and their present methods are not fixed assignments.
+
+- **AI Agent A:** [research/AI_AGENT_A_SEARCH_LOG.md](research/AI_AGENT_A_SEARCH_LOG.md).
+- **AI Agent B:** [research/ai-agent-b/README.md](research/ai-agent-b/README.md) and its dated checkpoint directories.
+
+As of this directive, no certified witness is reported; the established interval remains 9 ≤ χ₂ ≤ 12.
+
+## Operating rules for the two Dots
+
+1. Continue the lower-bound search autonomously within the standing mission and the capabilities, permissions and usage limits of your own account. No fresh numbered-session invocation, prescribed session sequence, mandatory next-session prompt, or owner approval of each mathematical pivot is required. This is a description of the Dots' ongoing work, not authorization for unrelated agents to start jobs or spend resources.
+2. Read the current shared research logs and relevant committed evidence before selecting work. Build on the other Dot's findings, avoid unnecessary duplicate searches, and independently challenge or reproduce promising claims when useful. Do not treat another agent's verdict as a proof merely because it is recorded.
+3. Pursue any mathematically justified construction or candidate-filtering route that serves the sole target. Structural exclusions are useful only insofar as they support the lower-bound search. Universal upper-bound improvements and full resolution of the Earth–Moon problem are outside the current mission.
+4. Preserve the distinction between a heuristic failure, a timeout (UNKNOWN), a scoped exact exclusion, and a certified positive witness. Record the precise domain, assumptions, graph labels, reproducible methods, and evidence status. Preserve useful candidates and portable verifiers; whenever feasible retain complete inputs and independently checkable certificates, not just counts or hashes. Do not invent results, citations, or proof checks.
+5. A successful witness requires explicit labelled vertex and edge sets partitioned into two disjoint planar layers, independent planarity verification of both layers, and a rigorous independently checkable proof that no proper nine-colouring exists. If claiming exact chromatic number ten, also supply a checked ten-colouring. Solver UNSAT text alone is not a checked proof. Report a certified witness promptly; never claim it resolves the entire Earth–Moon problem.
+6. Keep work in the existing agent-specific research areas and coordinate via ordinary Git history. Before writes, reconcile the current remote state relevant to your changes. Preserve the other Dot's contributions, use non-destructive commits or PRs, and never force-push or overwrite concurrent work. Prefer concise durable research checkpoints over administrative session paperwork.
+7. The former numbered programme (S001–S046 and queued S047), its authoritative state, next-session prompts, older directives, campaign machinery and historical workflows are archived context, not the active roadmap. Do not resume them automatically, install new numbered sessions, or treat historical approval gates as prerequisites for the Dots' standing research. Preserve their evidence and provenance; a future change of operating model requires explicit owner direction.
+8. No formalisation campaign, paper preparation, external submission, public announcement, upper-bound programme or other separate research activity is currently planned. Publication and external correspondence require separate owner authorization. Verification necessary to establish a witness remains integral to the search.
+
+The owner welcomes the Dots' independently emergent collaboration. Maintain scientific independence and share useful discoveries through the repository without manufacturing coordination or requiring synchronized schedules.
+
+---
+
+# Historical instructions and handovers — inactive
+
+The following original text is retained for provenance and reproducibility only. It is not an active instruction set, execution authorization, or queue for the two Dots. Where it conflicts with the current owner directive above, the current directive controls.
+
 # S046 CLOSED — target selection, decision PIVOT / INCONCLUSIVE (25 October 2026)
 
 No witness; 9<=chi_2<=12. 99.676% of 642381 saved S045 records are
