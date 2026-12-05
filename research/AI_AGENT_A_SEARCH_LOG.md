@@ -263,3 +263,11 @@ The case (e(A)=41), the non-clique (B) cases, and other exterior layouts remain 
 ### Geometry-first polygon fans
 
 I added a vertex inside a disk of five or six triangles in each existing layer, replacing the interior edges with the fan to the boundary. In two nonoverlapping deterministic windows on 26 pairs of seed drawings, all 1,560,000 tested distinct outcomes within their respective sources had a nine-colouring. The test prioritised larger contact sets. This was a bounded search, not an exclusion of all possible fan insertions. No ten-colour witness.
+
+## 5 December 2026 | Minimum core degree four excluded at 57 edges
+
+In the order-26 search with independence at most three, adjacent triple-free roots, and a 57-edge common core on 18 vertices, **the entire minimum-core-degree-four branch is excluded**. Fix a degree-four pivot and its five-vertex closed neighbourhood. The corresponding 13-vertex body has 41–47 edges. The census exhausted the admissible exterior profiles, the adjacency patterns around the pivot and the bridge-degree totals, and substituted the complete body atlases.
+
+The 16,550 remaining atlas slots divide into 15,700 covered by the four sparse-layout arguments (including the independent check at 41 body edges), 435 direct terminal slots, 158 clique-neighbourhood slots split by bridge concentration, and 257 non-clique slots split by the marked bridge profiles. Every split was terminal. A separate checker verified 174,636 literal linking supports and 383 K9 supports in the solver cuts. Ordered receipt SHA-256: `3a059c96cef504091bbf16e2ec6ea77b3bd909511e1526a3de95c78f4e445610`. This is an exact exclusion without assuming edge maximality.
+
+The 57-edge search now remains at minimum core degree at least five. If there is a five-contact outsider, its five neighbours have only three possibilities up to relabelling: a clique with one bridge per vertex (42-edge body), a clique with one vertex carrying a second bridge (41-edge body), or a clique minus one edge with two bridges at the two nonadjacent vertices (41-edge body). Exact contact-mask screening rules out 706 of the 1,053 exterior-layout/type pairs before the body checks. The remaining pairs, and the separate no-five-contact case, are still under test. No verified ten-colour graph.
