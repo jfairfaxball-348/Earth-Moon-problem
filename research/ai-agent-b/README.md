@@ -317,6 +317,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | Two real nonflag cross contacts convert the four-flag donor host to an exact NAND while leaving two flags free. | [14-label graph and conditional quotient proofs](2026-12-06-cross-contact-nand/README.md) |
 | 2026-12-06 | A real 45-vertex positive clause acquires a NAND between two alternatives through one fold and one cross edge. | [Labelled construction, planar replay and 38 colourings](2026-12-06-positive-clause-cross-nand/README.md) |
 | 2026-12-06 | Seven routed edges give a physical 14-vertex root with three overlapping NANDs and eight feasible flag assignments. | [Labelled pages and exact proof](2026-12-06-path-of-three-nands/README.md) |
+| 2026-12-06 | Two real positive families can be made to compete: 53- and 54-vertex drawings each physically exclude two cross-family choices. | [Two controls and checked single-choice tables](2026-12-06-two-competing-positive-families/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
