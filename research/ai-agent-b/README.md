@@ -194,6 +194,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | A disk Euler bound closes arbitrarily many 2-degenerate new labels in one simple old face per page when boundary lengths sum to at most eleven. | [Proof and certified face-length check](2026-12-06-single-disk-degeneracy-bound/README.md) |
 | 2026-12-06 | All specified triangulated four-ring placements close on the fixed old drawings; one palette extends to 441,134 distinct high-degree supports. | [Exact Hall and missing-diagonal checks](2026-12-06-exact-four-face-rings/README.md) |
 
+| 2026-12-06 | One literal old nine-palette extends to arbitrary forest growth distributed over all faces of any of the 163 fixed order-38 drawings. | [Unbounded two-list certificate](2026-12-06-unbounded-forest-fixed-drawings/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
