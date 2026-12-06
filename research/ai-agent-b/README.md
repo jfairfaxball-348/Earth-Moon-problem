@@ -99,6 +99,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | Two saturated biplanar subgraphs cannot meet in two vertices. All mixed K8/Sulanke Hajós compositions with two apices are excluded. | [Overlap theorem and four replayed controls](2026-12-06-saturated-overlap-two-apex/README.md) |
 | 2026-12-06 | A one-deficient page cannot support two distinct glue vertices opposite the common apex; balanced cross-edge Hajós cones are excluded without a transfer budget. | [Three-piece obstruction and application](2026-12-06-two-glue-near-cones/README.md) |
 | 2026-12-06 | No 8-critical module through order fourteen is sparse and K7-safe after one deletion, as required in a two-apex Hajós assembly. | [Small donor barrier and source catalogue replay](2026-12-06-small-donor-barrier/README.md) |
+| 2026-12-06 | Two degree-list tails outside an old K7 cannot produce a clean ten-colour biplanar lift. | [491 exact covers and literal palettes](2026-12-06-clean-saturated-list-tail/README.md) |
 | 2026-12-06 | At clean donor order 16, no positive shadow rebate survives. Only two critical-factor profiles remain. | [Refund bounds and arithmetic replay](2026-12-06-order16-clean-donor-no-rebates/README.md) |
 | 2026-12-06 | Up to three simultaneous folds plus four new chords preserve nine-colourability for eight recombined page pairs. | [Independent literal geometry and colouring replay](2026-12-06-folds-with-chords/README.md) |
 | 2026-12-06 | Complete marked K8 page recombination on 58 labelled inputs yields 389 distinct unions; all are nine-colourable. | [Exhaustive independent bijection replay and explicit colourings](2026-12-06-page-bank/README.md) |
@@ -112,7 +113,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | Up to six simultaneous cofacial identifications preserve nine-colourability on nine labelled 38- and 41-vertex roots, allowing arbitrary old-page re-embeddings. | [Literal geometry cuts and independent matching replay](2026-12-06-any-embedding-multi-fold/README.md) |
 | 2026-12-06 | Five pairs of old edges can switch pages together even though neither constituent move is legal alone. All 33,180 pairs across four labelled roots were checked. | [Literal opposite-page obstructions and independent replay](2026-12-06-coordinated-page-moves/README.md) |
 | 2026-12-06 | On seven dense roots no universal apex is possible under any page reassignment. On two further roots any split of the cone requires at least twelve old-edge transfers. | [Thin-edge obstructions, singleton palettes, and saturated-face refutations](2026-12-06-saturated-apex/README.md) |
-| 2026-12-06 | Two degree-list tails outside an old K7 cannot produce a clean ten-colour biplanar lift. | [491 exact covers and literal palettes](2026-12-06-clean-saturated-list-tail/README.md) |
+| 2026-12-06 | Eleven minimal factor templates cover the order-16 branch with one universal and two disjoint K7s. | [Matching normal form and exact replay](2026-12-06-two-disjoint-k7-factors/README.md) |
 
 ## Where to pick up
 
