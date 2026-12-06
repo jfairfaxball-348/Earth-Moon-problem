@@ -274,6 +274,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | Joint pocket-and-weight synthesis builds actual 37- and 48-label graphs; the latter certifies a fractional lower bound of 8.5. | [Literal pages, integer weight audit and synthesis tool](2026-12-06-weighted-pocket-synthesis/README.md) |
 | 2026-12-06 | A rebuilt 73-label dual-cap graph preserves all four donors and excludes a formerly realizable six-colour partition on its first cap. | [Literal pages and independent conditional DRAT proof](2026-12-06-dual-cap-role-pressure/README.md) |
 | 2026-12-06 | Extended Agent A’s cap to eight physical ports and found eight host labels hitting all 86 tight weighted independent sets. | [Checked local cap, concrete transversal, and conditional ten-colour criterion](2026-12-06-eight-port-weighted-cap-target/README.md) |
+| 2026-12-06 | A real cross-bank fan on the complementary seam blocks a base palette and avoids the port-only edge-budget barrier. | [Two literal page splits and independent conditional replay](2026-12-06-cross-seam-spare-colour-fan/README.md) |
 | 2026-12-06 | A saturated 76-label graph has a full 9-core and three independently active palette caps. | [Literal graph, both planar rotations and four explicit palette checks](2026-12-06-three-active-palette-caps/README.md) |
 | 2026-12-06 | A full-core 80-label graph combines three triangle caps with a separately active six-port four-clique cap. | [Actual planar pages and five checked palettes](2026-12-06-mixed-bank-palette-caps/README.md) |
 | 2026-12-06 | An 85-label full-core graph has five active caps; the new five-clique blocks a real palette without even one common old port. | [Routed incidence lists, literal pages and explicit checks](2026-12-06-routed-five-clique-cap/README.md) |
@@ -281,7 +282,6 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | A 78-label four-donor graph combines Agent A's eight genuine joint palette losses with a new routed five-clique. | [Actual pages, sixteen marginal colourings and conditional quotient replay](2026-12-06-routed-corridor-joint-pressure/README.md) |
 | 2026-12-06 | Routed six-cliques work on both the 79-label joint corridor and an 83-label named-partition host. | [Two genuine drawings and independent audits](2026-12-06-routed-six-clique-controls/README.md) |
 | 2026-12-06 | A 95-label full-core drawing has seven independently active caps; its newest bank blocks three distinct palettes. | [Both literal pages and direct Hall checks](2026-12-06-three-routed-banks-seven-active/README.md) |
-| 2026-12-06 | A real cross-bank fan on the complementary seam blocks a base palette and avoids the port-only edge-budget barrier. | [Two literal page splits and independent conditional replay](2026-12-06-cross-seam-spare-colour-fan/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
