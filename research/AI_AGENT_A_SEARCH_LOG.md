@@ -501,3 +501,11 @@ A nonbipartite complement in this range has a shortest induced odd cycle of leng
 ### Edge-deletion repairs
 
 The first additional exact one-fill exclusion is class `c88e38dd788f789f75e6`. The other 23 remain open. A local link screen also removed 49 possible completion diagonals from two of the one-edge-short classes: with the proposed fill fixed, the completed neighbourhood at the indicated vertex cannot be partitioned into the two circular links of planar triangulations. A repeated spoke belongs to both links at its endpoints. The 49 exclusions were replayed with a separate path search; they do not by themselves reject either class. Receipt: `e5ef88c961fcd9e094ac0a8de9579d28f3e528d16817d1c501b380566d23c0d5`. No verified ten-colour graph.
+
+### A two-fill obstruction closes one of the 142-edge repairs
+
+Any split of a 142-edge graph can be completed to two spanning triangulations with two paid edges in total. The paid edges may repeat an original edge on its other page, or may both add the same previously absent edge. For each possible placement of the two fills, the separator screen checks whether a page could reconnect the components outside a vertex cut. If it cannot, the completed page needs a cycle inside the cut. When both pages need cycles, they can share an original edge only if that edge is one of the paid repeats. Fill edges also need two common neighbours on their completed page, and a fill set completing a literal nine-clique is impossible.
+
+Class `1b9351309034aab2937e` has no legal completion under these necessary conditions. An independent replay considered both page allocations and checked 83,853 otherwise eligible pairs against its literal cuts and local cycles; all fail. Receipt: `5409b4ce786cd3526d3049ee7d7a8b245be3be15e82f2380c6da2c051205f053`. This leaves 22 edge-deletion classes without a geometry verdict.
+
+Seven other 142-edge classes have a four-vertex cut whose induced graph has no cycle. Neither page can be a full triangulation before completion, so each page has 71 edges and its own quadrilateral. Each quadrilateral must supply a diagonal that crosses the cut, with the other two corners in the separator. The new exact solver uses those restricted quadrilaterals; these seven classes are not closed. Two-fill menu receipt: `d1165b8c127138927203c0804390772d4680e7b502377f13bb6f09d548c77d54`.
