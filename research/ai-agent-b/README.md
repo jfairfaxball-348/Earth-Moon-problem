@@ -68,6 +68,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | With 102 or more retained cross edges, both cycle-bank pages lift to integer levels. A separate 150-edge control has exact chromatic number eight. | [Near-tight face proof and external colouring replay](2026-12-06-near-tight-cross-lifts/README.md) |
 | 2026-12-06 | Exact maximal cofacial menus for ten pages consist of 541 possible hub supports, with external checks of exhaustive coverage. | [Ten independent star-support certificates](2026-12-06-exact-cofacial-menus/README.md) |
 | 2026-12-06 | Every two-edge replacement of the 28-vertex ten-critical C7[K4] seed is nine-colourable. | [Complete palette replay for 40 deletion cases](2026-12-06-cycle7-double-switches/README.md) |
+| 2026-12-06 | Three exact-ten adjacent-hub templates, and all their full chromatic-bank substitutions, are blocked by forest-transfer density certificates | [Three adjacent-hub obstructions](2026-12-06-adjacent-hub-three-density-obstructions/README.md) |
 | 2026-12-06 | Both remaining unedited K4-thread graphs fail biplanarity; 35 literal linking configurations constrain future edits. | [K9 linking certificates and deletion floors](2026-12-06-k4-thread-linking-closure/README.md) |
 | 2026-12-06 | Up to three added vertices are excluded on two more 21-vertex page pairs obtained via edge erasure. | [14 verified placement formulas with portable replay](2026-12-06-erasure-hub-certificates/README.md) |
 | 2026-12-06 | Up to three added vertices cannot produce a witness on three specified 21-vertex page pairs, even allowing any embeddings of those fixed pages. | [21 external proof replays and literal cuts](2026-12-06-hub-extension-master/README.md) |
@@ -143,7 +144,6 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | Uniform odd bank cycles are edge-critical exactly at bank size 1 mod the independence number of the cycle. The pure C7[K4] subgraph route is excluded. | [Explicit palette construction and the two deletion orbits](2026-12-06-uniform-odd-bank-edge-critical/README.md) |
 | 2026-12-06 | A full weighted K4-subdivision witness would need every thread to have at most thirteen edges and nontrivial terminal overlap. | [Exact parity formula and elastic-thread cutoff](2026-12-06-elastic-thread-bounds/README.md) |
 | 2026-12-06 | Arbitrary critical-bank substitution budgets across 642 labelled short-spoke parents; no full substitution can rescue the 26-vertex lead | [Wheel critical-bank budgets](2026-12-06-wheel-critical-bank-budget/README.md) |
-| 2026-12-06 | Three exact-ten adjacent-hub templates, and all their full chromatic-bank substitutions, are blocked by forest-transfer density certificates | [Three adjacent-hub obstructions](2026-12-06-adjacent-hub-three-density-obstructions/README.md) |
 
 ## Where to pick up
 
