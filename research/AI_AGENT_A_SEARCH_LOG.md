@@ -1281,3 +1281,20 @@ Z@GQ@p?_A@w@NoL?_BaCPSid?Co?_??h?AAG_F?AeCOOA_WO@@??C?_OA?Og
 ```
 
 Starting from the same three order-27 face pairs, I also allowed a disk-based vertex split about **different** old vertices in the two pages. Across **2,022,196** labelled pairs of split choices, all but 2,402 duplicate-free cases were screened by a direct degree or small-core test (or identified with a checked case). The remaining **2,402** all received literal proper nine-colourings. A separate drawing replay reconstructed the actual page faces for each of those cases and checked the graph against its palette. This closes that growth operation on these fixed face pairs only. No biplanar ten-colour witness; the lower bound remains 9.
+
+### 6 December: final six-insert menu, cross-donor alignments, and three more 26-vertex slices
+
+The order-30 fixed menu is closed through **six inserts**, with arbitrary deletions of old edges. The earlier factored K10 proof handles that branch. Of the remaining exact-six optimistic overlays, 94 needed something other than a literal nine-colouring; each has a verified degree-below-nine peel to at most 19 labels, so it cannot contain a biplanar ten-critical subgraph. The separate exact-size replay checked 2,480,519 recursion nodes. This completes the six-insert closure on all five original menus; the seventh insert is still only covered under the previously stated no-K9 condition on the optimistic overlay.
+
+I also crossed the first page of each of two order-27 donors with the second page of the other. As in the preceding section, page 2 alone permutes labels **2,6,11,13,14,16,22,26**. The shared checker and a separate concrete replay verified all **80,640** alignments as properly nine-colourable, with none pending or unresolved. Ordered graph6 pages, following each digest prefix:
+
+```text
+27 7f199a83ae4ec5c6
+Z?ThGGA?GC?C??AO^s?@gBOOAgC?DC?CC|@_??go@WgC?CAGmKAg?GT_?OI?
+Z@_qPhWqAOhE@?H?_AbhEVgDIG??????D??G???AC?P???YaDGT_??ooA?Qw
+27 1f1d32a8b8e89148
+Z?W?gCACgD?xYRCoLDOMGGOoopk??C??A?CB_??w?[B_?oD?oC????N???L?
+Z@GQ@p?_A@wBNoL?_BaCPSid?Co?_??h?AAG_D?AeCOOA_WO@@??C?_OA?Og
+```
+
+In the 48-core-edge two-root search, six-gap J=5, seven-gap J=4, and the seven-gap one-nonclique 30-edge-body slices closed. Pinned cores / verified links / checked proper-nine cases: **29,002 / 2,608,738 / 176,026**, **25,598 / 2,661,455 / 28,761**, and **117,312 / 626,011 / 10,990**. Separate literal replay checked 65,945, 19,016 and 3,749 canonical palette representatives. No certified witness; the lower bound is still 9.
