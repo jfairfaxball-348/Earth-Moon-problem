@@ -1,0 +1,2 @@
+28 150 3 225 450 8
+transfer cases: 11326 persistent cuts: 10993 new transfer cuts: 257 eight-colour covers: 76 new chord cuts: 4568
