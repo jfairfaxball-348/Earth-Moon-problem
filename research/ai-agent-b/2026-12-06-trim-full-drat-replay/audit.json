@@ -1,0 +1,12 @@
+{
+  "externally_verified": 2681,
+  "unknown_or_unverified": 0,
+  "ordinary_encoding": "sequential counters, static necessary face model",
+  "solver": "Glucose 4 via python-sat",
+  "check_program": "DRAT-trim",
+  "check_program_sha256": "0bb1880bf543d497c0fa0e6adc4acd5a497cd12ec0df381eaf3c9f57d534818b",
+  "python_sat": "1.8.dev24",
+  "networkx": "3.7",
+  "proof_fingerprint_manifest_sha256": "09cddee9f8b9ad418f2c291de2193f23356510e0b8ac09ef08e63dd972b4cfa0",
+  "compressed_manifest_sha256": "36265a2d29c63e6d5aa6e4c9abd56033f0ed8b4de66e6cff7dc5611514219562"
+}
