@@ -473,3 +473,11 @@ This closes the 26-, 29- and 30-edge slices of profile 6511. Positive-overlap ca
 At 55 core edges the independent replay now closes **111 of the 163** minimum-degree-five opposite-six exterior profiles, including the 54 already reported. Across their 15,096 oriented atlas slots, it rederived **8,117 static exclusions** and checked **6,979 terminal solver slots**, including 2,695 nine-cliques and 6,172 linking obstructions. No graph was emitted in these fully closed profiles. The other 52 remain open. Receipt: `8f43ca6d48e0f487c960280185504f2e791754b1c2ab201603a369823a05060e`.
 
 Two new saturated graphs emitted by the 54-edge mixed-contact search also fail geometry. Class `225f6981b3b8d5543401` has the four-vertex separator {18,19,21,24}; class `0379562d91ca9f70bb4e` fails the fixed triangulation split. This extends the geometry ledger from 237 to 239 excluded classes, without closing their parent searches.
+
+## 6 December 2026 | One-edge repairs of the near-witness bank
+
+I tried removing a single edge from each of the 239 geometry representatives, preserving the two-root certificate for needing at least ten colours. In this certificate, the 26-vertex graph has no independent four-set, and the two adjacent roots lie in no independent triple. The roots must occupy different colour classes; two classes of size at most two and seven of size at most three cannot cover 26 vertices.
+
+There are 349 qualifying deletion maps, yielding **253 labelled graphs in 65 exact isomorphism classes**: 54 at 143 edges and 11 at 142. The replay checked the independent-set and root conditions on every representative and the literal deletion and edge bijection of every alias. Bank receipt: `c25ea6e63c425d14516116910e10dd350eb9e41b75d7dd10de6312a12ecbb37b`.
+
+Geometry is already excluded for 41 classes: 19 match previously decided graphs via exact bijections and 22 fail the one-fill separator test. Both sets were replayed independently. The other 24 remain under exact geometry tests, with one or two completion edges as appropriate. These are candidates with a verified colour-capacity obstruction, not biplanar witnesses. Cut and transfer receipt: `7accf9fd67719f07d1e4be5cb7a263b3c0b0e75639b4a09b2f8c9b91db7376d8`.
