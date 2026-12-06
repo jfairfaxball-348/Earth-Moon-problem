@@ -143,6 +143,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | Uniform odd bank cycles are edge-critical exactly at bank size 1 mod the independence number of the cycle. The pure C7[K4] subgraph route is excluded. | [Explicit palette construction and the two deletion orbits](2026-12-06-uniform-odd-bank-edge-critical/README.md) |
 | 2026-12-06 | A full weighted K4-subdivision witness would need every thread to have at most thirteen edges and nontrivial terminal overlap. | [Exact parity formula and elastic-thread cutoff](2026-12-06-elastic-thread-bounds/README.md) |
 | 2026-12-06 | Arbitrary critical-bank substitution budgets across 642 labelled short-spoke parents; no full substitution can rescue the 26-vertex lead | [Wheel critical-bank budgets](2026-12-06-wheel-critical-bank-budget/README.md) |
+| 2026-12-06 | Every biplanar subgraph of the three adjacent-hub leads is nine-colourable, proved by 325 essential density contacts | [Protected density contacts](2026-12-06-two-hub-essential-density/README.md) |
 
 ## Where to pick up
 
