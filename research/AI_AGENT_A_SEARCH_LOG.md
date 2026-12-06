@@ -467,3 +467,9 @@ A separate replay of the active profile 6511 extension search verified the obstr
 The two-clique reduction and the four-outgoing-edge test complete the 26-edge atlas slice. All **101** bodies were terminal and none emitted a graph. The independent replay reconstructed the labelled obstructions against the pinned bodies and checked **1,573 linking obstructions** and **39 literal nine-cliques**. Receipt: `e97066ba72513976e087c6d5d70637ed1ec9033bf684d1b6e2b0fd096e8f56ff`.
 
 This closes the 26-, 29- and 30-edge slices of profile 6511. Positive-overlap cases at 27 and 28 edges, and the 76 atlas bodies with at most 25 edges, remain part of the search. No verified ten-colour graph.
+
+## 6 December 2026 | Opposite-six audit reaches 111 layouts
+
+At 55 core edges the independent replay now closes **111 of the 163** minimum-degree-five opposite-six exterior profiles, including the 54 already reported. Across their 15,096 oriented atlas slots, it rederived **8,117 static exclusions** and checked **6,979 terminal solver slots**, including 2,695 nine-cliques and 6,172 linking obstructions. No graph was emitted in these fully closed profiles. The other 52 remain open. Receipt: `8f43ca6d48e0f487c960280185504f2e791754b1c2ab201603a369823a05060e`.
+
+Two new saturated graphs emitted by the 54-edge mixed-contact search also fail geometry. Class `225f6981b3b8d5543401` has the four-vertex separator {18,19,21,24}; class `0379562d91ca9f70bb4e` fails the fixed triangulation split. This extends the geometry ledger from 237 to 239 excluded classes, without closing their parent searches.
