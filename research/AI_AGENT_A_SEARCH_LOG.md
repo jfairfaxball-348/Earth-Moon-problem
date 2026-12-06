@@ -2407,3 +2407,13 @@ Overlap input (corresponding port lists are matched position by position; page l
 ```
 
 </details>
+
+**Full-core cap control at order 70.** Starting from the four-donor 67-label two-page graph above, I opened real disks for the three-face cap, refilled both pages, then used degree-repair flips preserving all four Sulanke donors and all 24 required cap edges. The result has **204+204 disjoint planar edges and minimum degree nine across all 70 labels**, including all seven ports and all three new bank labels. The literal nine-colouring in the receipt, together with any surviving Sulanke donor, makes this an exact-nine graph. Its 67-label induced host has a verified literal nine-colouring using **seven distinct port colours**; that specific palette provably cannot extend across the cap. This is an actual colour restriction on the host, not merely a hypothetical assignment. There is also a nine-colouring of the capped graph using only four port colours, so it is still a construction seed, not a witness.
+
+<details><summary>Literal 70-label delta relative to the preceding audited four-donor 67-label graph</summary>
+
+```json
+{"n":70,"ports":[26,28,29,31,49,50,52],"bank":[67,68,69],"erase_from_pages":[[[13,24],[13,25],[13,33],[13,35],[13,50],[24,29],[24,30],[24,33],[27,29],[27,51],[29,31],[29,34],[31,35],[33,50],[35,53],[42,50]],[[1,43],[1,46],[21,22],[24,46],[26,28],[26,32],[27,53],[28,49],[28,52],[28,54],[29,32],[29,35],[52,57]]],"append_to_pages":[[[12,42],[12,49],[24,53],[24,54],[24,69],[25,49],[25,69],[26,32],[26,67],[26,68],[28,52],[28,67],[28,69],[29,67],[30,52],[31,69],[33,67],[34,69],[36,54],[49,69],[50,67],[50,68],[50,69],[67,68],[67,69]],[[6,24],[6,38],[26,69],[28,68],[29,68],[29,69],[31,67],[31,68],[32,68],[34,36],[35,68],[38,47],[49,67],[49,68],[50,57],[51,68],[52,67],[52,68],[52,69],[53,63],[54,69],[68,69]]],"colouring9":"6463418720553536541870021018124203386606708543211134053376365184200458","retained_Q_donor_indices_zero_based":[0,1,2,3],"minimum_degree":9,"host_without_bank_colour9_rainbow":"3515176204387317308265140802124357874617175432088458671736365402188"}
+```
+
+</details>
