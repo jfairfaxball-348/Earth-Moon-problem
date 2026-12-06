@@ -1,0 +1,20 @@
+# The disjoint mixed compact 11+12 family is nine-colourable
+
+Take the specified [eleven-label pentagon control](../2026-12-06-eleven-label-nine-critical-control/README.md) and [twelve-label nine-colour control](../2026-12-06-compact-nine-colour-control/README.md) as vertex-disjoint induced subgraphs. Add arbitrary edges between them, and allow arbitrary re-embedding and redistribution of their internal edges between pages. **If the resulting 23-label graph is biplanar, it is nine-colourable.** There is no lower-bound witness in this family.
+
+The total edge capacity is 126, leaving at most 17 cross edges after the 50 and 59 fixed old edges. The twelve-label control remains connected on each page (at least 29 of its edges lie there). By the [pentagon rim-smoothing argument](../2026-12-06-mixed-rim-smoothing/README.md), this connected donor reaches at most two consecutive rim vertices per page. Therefore at least one of the five old rim labels has no cross edge. The previous five explicit exact-ten graphs were excluded separately; this proof covers the entire remaining contact family, not just those examples.
+
+## Exact reduction
+
+* The variables describe labelled cross edges. The total and one-to-three-label capacity bounds follow from the two-page Euler bound, applied to the whole graph or the induced union of one donor and the specified labels in the other. Further necessary clauses exclude a biplanar K9 and the independently [excluded pentagon joined to a seven-bank missing one edge](../2026-12-06-compact-saturated-core/README.md). [Forest/single-cycle separators](../2026-12-06-cycle-separator-compact-k8/README.md) constrain capacity whenever deleting the old selected labels separates the other donor. Lexicographic constraints select a possible representative: a lexicographic minimum under donor automorphisms satisfies all the transposition constraints.
+* There are five and six normalized old nine-colour partitions. For each of **17** selected pairs the formula requires a failure of the compatibility matching between their nine classes. A class pair is blocked exactly when there is a cross edge between its classes. Hall failure requires a rectangle of blocked entries of size (s(10-s)); only (s=1,2,8,9) fit within 17 distinct cross edges. Any graph not nine-colourable must fail every one of these 17 tests; using only a subset of the 30 possible pairs is a relaxation.
+* The receipt records 13 [one-deficit corner-bound](../2026-12-06-near-saturated-boundary-budget/README.md) cuts and eight [dense-core boundary-cycle](../2026-12-06-dense-core-cycle-boundary/README.md) cuts. Each is checked on the literal labelled seed. The associated cardinality constraint applies to any graph with the same certified core density (or with density still above the theorem's threshold, for the cycle cuts), whose boundary is a subset of the certified boundary and adds no boundary edge. Deleting boundary vertices or edges cannot increase either bound on the corner count or cycle rank. The formula otherwise allows a change in that hypothesis or enough global deficit. No colour or planarity timeout is encoded as an exclusion.
+
+These necessary conditions for a biplanar non-nine-colourable graph have a **785,015-clause externally verified DRAT refutation**. The proof-generating run had SHA-256 `edf92c4f75fe26b1eee4a07c9e71653e056fdf138a9fbbb046492c033774db67` for its DRAT text; the check does not require bytewise equality for solvers of different versions.
+
+## Reproduce
+
+    python -m pip install networkx python-sat
+    python check.py /absolute/path/to/drat-trim --out /tmp/mixed-compact-replay
+
+The script reads the two existing donor records and the small literal cut receipt, validates the selected palettes and cut hypotheses, constructs the formula, generates the DRAT, and invokes the independent checker. The temporary proof can exceed 500 MB. Use `--seconds` for a cap on generation only; no proof is claimed on timeout. The theorem does not cover donor deletions, shared labels, or other orders or roots.

@@ -261,6 +261,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | Four 23-label exact-ten mixed compact leads fail the pentagon rim bound; the remaining branch must leave a rim label untouched. | [Literature lemma applied to four literal leads](2026-12-06-mixed-rim-smoothing/README.md) |
 | 2026-12-06 | A topology-first order-37 scout tracks exact independent-five changes under planar flips. | [Literal 210-edge control, exact recount and runnable scout](2026-12-06-compact-independent-five-scout/README.md) |
 | 2026-12-06 | Two compact 11-label donors sharing exactly one vertex cannot force ten on their 21-label union. | [Port-colour matching and three independent DRAT replays](2026-12-06-compact-one-vertex-overlap/README.md) |
+| 2026-12-06 | The disjoint compact 11- and 12-label donors cannot force ten under any biplanar cross-edge pattern. | [Rim constraint, 21 certified geometry cuts and external DRAT replay](2026-12-06-mixed-donors-all-links/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
