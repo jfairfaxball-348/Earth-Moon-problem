@@ -237,6 +237,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [Cooperative eighth-transfer star domains](./2026-12-06-cooperative-eight-star-domains/README.md): every one of the 79 cooperative eighth transfers admits one universal palette for arbitrary independent growth and old page re-embedding.
 - [Left growth with one new page triangle](./2026-12-06-left-one-page-triangle/README.md): preserves different terminal colours with otherwise arbitrary new growth, including arbitrary old re-embedding; two-colour reserve certificate included.
 - [Fixed bowtie and diamond growth](./2026-12-06-fixed-bowtie-and-diamond/README.md): same old palettes extend all these new components on the 163 fixed drawings. Exact face and literal wheel replays included.
+- [Fixed books on one new edge](./2026-12-06-fixed-edge-books/README.md): the same old palette extends any number of new triangles sharing one hinge, on the 163 fixed drawings.
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
