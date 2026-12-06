@@ -1,0 +1,19 @@
+verified literal transports 3489 open 0 hosts 1487
+s VERIFIED 0 90 vars=18811 clauses=13213
+s VERIFIED 90 180 vars=19043 clauses=9172
+s VERIFIED 180 270 vars=19027 clauses=8714
+s VERIFIED 270 360 vars=19029 clauses=8339
+s VERIFIED 360 450 vars=19060 clauses=9486
+s VERIFIED 450 540 vars=19023 clauses=8491
+s VERIFIED 540 630 vars=18962 clauses=7684
+s VERIFIED 630 720 vars=19058 clauses=8964
+s VERIFIED 720 810 vars=18891 clauses=8011
+s VERIFIED 810 900 vars=19025 clauses=8127
+s VERIFIED 900 990 vars=19065 clauses=9194
+s VERIFIED 990 1080 vars=18965 clauses=8653
+s VERIFIED 1080 1170 vars=19013 clauses=8490
+s VERIFIED 1170 1260 vars=18878 clauses=8320
+s VERIFIED 1260 1350 vars=18772 clauses=9672
+s VERIFIED 1350 1440 vars=18545 clauses=6368
+s VERIFIED 1440 1487 vars=9662 clauses=2376
+augmentation ledger verified 3489 0
