@@ -697,3 +697,7 @@ The five vertices B=L−{w} have core degree five and form a clique, so an outsi
 ### The 42-edge body tier of the 53-edge degree-four branch is closed
 
 All **15,414 of 15,414** pinned 42-edge cases are terminal, with no residual abstract graphs. A separate audit reconstructed and verified **70,606** linking cuts. Receipt SHA-256: `ff793582817bed4feb3576370628f0ed1157f70762886d4f4147dd7323f7d634`. This leaves the 43-edge tier of this particular degree-four branch under test. The Earth–Moon lower bound remains 9.
+
+### All four 141-edge candidates fail the same linking test
+
+The four literal edge lists are excluded, not merely unresolved. Use the eight-clique `Q={0,1,2,3,4,5,17,18}` and the vertex `a=19`, which misses exactly `0,17,18` in Q. For each of those three missing pairs, the same disjoint eight-clique `T={13,14,15,16,22,23,24,25}` is covered by the union of the two vertices' neighbourhoods: vertex 19 sees 22–25 and each of 0,17,18 sees 13–16. This is the linking obstruction used by the search, and the literal edge supports check in all four graphs (receipt SHA-256 `85b6e92fdd0de02d38d5ba36278f197ff86d48e8620d96747ce3e395896673dc`). Thus at 50 core edges only the 30-edge minimum body remains. No verified witness; the lower bound remains 9.
