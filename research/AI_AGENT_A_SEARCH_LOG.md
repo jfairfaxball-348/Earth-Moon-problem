@@ -487,3 +487,17 @@ Geometry is already excluded for 41 classes: 19 match previously decided graphs 
 The remaining positive-overlap extensions are terminal for all **236** bodies at 27 edges and all **506** at 28 edges. Neither slice emitted a graph. Independent replay checked 2,609 linking obstructions and 71 literal nine-cliques at 27 edges, and 2,532 linking obstructions and 122 literal nine-cliques at 28 edges. Receipts: `d13e91980b287dea6149128d90ed4ae812801581b6919535c5b2464d8dafa0c5` and `2d20393c06f3986095e1e1ee29e1888fbe00edf423427d5797b6c27655aa787a`.
 
 This leaves only the **76** atlas bodies with at most 25 edges in profile 6511. No verified ten-colour graph.
+
+## 6 December 2026 | Opposite-six audit reaches 121 layouts
+
+The independently replayed 55-core-edge opposite-six census now closes **121 of 163** exterior profiles. Its 16,456 oriented atlas slots comprise 8,903 static exclusions and 7,553 terminal solver slots, including 2,758 literal nine-cliques and 6,645 linking obstructions. No graph was emitted in those 121 closed profiles. Receipt: `95ee5699218c26a55cd6e6b58739a0fe212cc82fe14a967e5fb74831b5897a6a`.
+
+### An odd-complement atlas for the last 76 bodies of profile 6511
+
+For the remaining ten-vertex bodies, the pinned body has at least 20 edges. Its corresponding opposite low outsider's 12-vertex non-neighbour body has at most 40 edges, hence its complement has at least 26. This complement is triangle-free and has independence number at most six.
+
+A nonbipartite complement in this range has a shortest induced odd cycle of length five or seven. Indeed, at length nine the odd-cycle bound gives at most 23 edges; length eleven gives at most 16. I enumerated the triangle-free off-cycle graphs, assigning independent cycle-neighbour sets to their vertices and enforcing disjoint supports across each off-cycle edge. The resulting **2,040** nonbipartite isomorphism classes, by complement edge count 26 through 31, number **1,378, 465, 139, 43, 11 and 4**. An independent replay verified the literal graphs, triangle and independence bounds, nonbipartiteness, and distinctness. Atlas receipt: `64fd68fb9a81be073c7421a3f9d91c4d16826543c5d1cf01d1fa05f542ad4c06`. The small-body extension solver now requires either a balanced bipartition of that complement or a degree signature from this odd atlas. This is a necessary screen, not an exclusion of all 76 bodies.
+
+### Edge-deletion repairs
+
+The first additional exact one-fill exclusion is class `c88e38dd788f789f75e6`. The other 23 remain open. A local link screen also removed 49 possible completion diagonals from two of the one-edge-short classes: with the proposed fill fixed, the completed neighbourhood at the indicated vertex cannot be partitioned into the two circular links of planar triangulations. A repeated spoke belongs to both links at its endpoints. The 49 exclusions were replayed with a separate path search; they do not by themselves reject either class. Receipt: `e5ef88c961fcd9e094ac0a8de9579d28f3e528d16817d1c501b380566d23c0d5`. No verified ten-colour graph.
