@@ -1,0 +1,16 @@
+{
+  "state": "complete",
+  "stats": {
+    "ordered_oriented_pairs": 9040,
+    "compatible_k8_maps": 1400,
+    "actual_page_pairs": 1024,
+    "edge_overlap_rejections": 376
+  },
+  "solves": {
+    "archive_SAT": 288,
+    "SAT": 101
+  },
+  "proven": 389,
+  "unknown": 0,
+  "seconds": 2.13035144999958
+}
