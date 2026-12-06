@@ -529,3 +529,9 @@ An independent integer face-incidence replay confirmed all ten one-quadrilateral
 Rather than asking the solver to choose the completion diagonal, I fixed one diagonal per check. A missing diagonal gives an ordinary 144-edge union; an original diagonal is instead shared by both completed pages. All other edges are assigned once. The two remaining 143-edge classes, `73eeb8bb2d144a8d4719` and `df90584fbf5404f092df`, had 299 and 294 options after the independent local-link screen. The exact fixed-fill face-incidence model is infeasible for all **593** options. Coverage receipt: `f370474738e00a9cd5e6d3438243a5f16c35a1ec2238511d34fe495293b15dc4`. Only the three 142-edge repairs remain open.
 
 The opposite-six audit at 55 core edges also advances from 121 to **129 of 163** exterior profiles. Across 17,544 oriented atlas slots, it rederived 9,568 static exclusions and checked 7,976 terminal solver slots, including 2,818 nine-cliques and 6,679 linking obstructions. No graph was emitted in these closed profiles. Receipt: `18738ea3f1d533286d61711b255f8bf1ead85cb8baf0c490badcae82cef9d0d0`. No verified ten-colour graph.
+
+### The 54-core-edge degree-four branch is closed
+
+All **30,099** slots with a 44-edge non-neighbour body are terminal, with no graph emitted. The independent replay checked **114,012** linking obstructions against the literal labelled slots. Receipt: `1c3328087bd7f058ba2ad02bd7c2c12619198649e5d3493cf9ae86e56b3f20d3`.
+
+Together with the completed 41-, 42- and 43-edge slices, this closes all **50,991** exact body slots in the 54-core-edge minimum-degree-four branch. The higher-minimum-degree profiles are separate and still open.
