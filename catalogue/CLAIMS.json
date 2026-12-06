@@ -180,7 +180,7 @@
     "sources": [
       "SRC-0024"
     ],
-    "note": "DRAT-verified non-9-colourability (bag and vertex CNFs) plus checked 10-colourings; for FCptO also a hand proof N<=27-w5 for 9-colourings. Biplanarity of all of them is UNKNOWN."
+    "note": "DRAT-verified non-9-colourability (bag and vertex CNFs) plus checked 10-colourings; for FCptO also a hand proof N<=27-w5 for 9-colourings. All 103 graphs belong to the original 271-row corpus and are non-biplanar by CLM-0094 (validation/S025/TRANSFER_271.json), conditional only on K9 having thickness 3 (classical, SRC-0014; programme DRAT re-verified in the S025 smoke run)."
   },
   {
     "id": "CLM-0022",

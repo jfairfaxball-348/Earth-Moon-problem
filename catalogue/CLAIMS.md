@@ -168,7 +168,7 @@ The 13 order-7 survivors (base FCptO = K4 with the three edges at one vertex sub
 
 Sources: SRC-0024.
 
-DRAT-verified non-9-colourability (bag and vertex CNFs) plus checked 10-colourings; for FCptO also a hand proof N<=27-w5 for 9-colourings. Biplanarity of all of them is UNKNOWN.
+DRAT-verified non-9-colourability (bag and vertex CNFs) plus checked 10-colourings; for FCptO also a hand proof N<=27-w5 for 9-colourings. All 103 graphs belong to the original 271-row corpus and are non-biplanar by CLM-0094 (validation/S025/TRANSFER_271.json), conditional only on K9 having thickness 3 (classical, SRC-0014; programme DRAT re-verified in the S025 smoke run).
 
 ## CLM-0022 — COMPUTED_EXACT
 
