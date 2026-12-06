@@ -302,6 +302,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | Two triangles and a path can each be joined in pairs but fail a common three-way extension on two old exteriors. | [Literal pages, pair completions and list replay](2026-12-06-two-triangles-and-path-ternary/README.md) |
 | 2026-12-06 | Removing any one of three interpiece link groups restores a full colouring on each of two actual fixed exteriors. | [Six literal ablations on the new two-page drawing](2026-12-06-three-necessary-heterogeneous-links/README.md) |
 | 2026-12-06 | Four pieces need only four groups of external links; each group is essential on all 26 of Agent A's recorded exteriors. | [Actual refilled pages and 208 literal replays](2026-12-06-four-piece-lean-interaction/README.md) |
+| 2026-12-06 | A real new terminal sees seven colours of Agent A's eight-clique and survives in the 97-vertex nine-core. | [Actual pages and both whole-board terminal choices](2026-12-06-seven-anchor-terminal/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
