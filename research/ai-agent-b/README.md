@@ -122,6 +122,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | The full two-disjoint-K7 clean branch is excluded, including all old-edge supergraphs and the complete 55–57-edge range. | [Exhaustive literal extensions and 2,566 colour checks](2026-12-06-close-two-k7-clean-lifts/README.md) |
 | 2026-12-06 | Eleven minimal factor templates cover the order-16 branch with one universal and two disjoint K7s. | [Matching normal form and exact replay](2026-12-06-two-disjoint-k7-factors/README.md) |
 | 2026-12-06 | Uniform odd bank cycles are edge-critical exactly at bank size 1 mod the independence number of the cycle. The pure C7[K4] subgraph route is excluded. | [Explicit palette construction and the two deletion orbits](2026-12-06-uniform-odd-bank-edge-critical/README.md) |
+| 2026-12-06 | Even-rim threaded wheels excluded in full generality by signed fan constraints; exact overlap-interval test also handles odd rims | [Even-rim wheel theorem](2026-12-06-even-rim-wheel-exclusion/README.md) |
 
 ## Where to pick up
 
