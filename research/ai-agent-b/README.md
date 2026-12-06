@@ -181,6 +181,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | Four exact-ten overlapping-hub leads fail literal geometry; three obstructions survive arbitrary full bank replacements | [Overlapping-hub density checks](2026-12-06-overlapping-hub-density-obstructions/README.md) |
 | 2026-12-06 | Complete five-port clique-augmentation closure for the 21- and 33-vertex roots; all six-subsets rainbow on the 38-vertex root | [Three port-augmentation closures](2026-12-06-five-port-k9free-closure/README.md) |
 | 2026-12-06 | Four literal page-extension families exclude ten, including three roots with up to two old page transfers | [Four exact page-extension closures](2026-12-06-page-extension-exact/README.md) |
+| 2026-12-06 | All specified triangulated four-ring placements close on the fixed old drawings; one palette extends to 441,134 distinct high-degree supports. | [Exact Hall and missing-diagonal checks](2026-12-06-exact-four-face-rings/README.md) |
 
 ## Where to pick up
 
