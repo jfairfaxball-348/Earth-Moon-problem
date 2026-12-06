@@ -1394,3 +1394,7 @@ g_a`@E_hNG[PgxGKO?E??_?I??e?Pk??a??zC??C_?_a???C??Bo?CBa?ABiO???q@??BG???AO???aO
 ```
 
 No certified witness; the lower bound remains 9.
+
+**Larger-group replay.** On the order-35 page pair above (third structural-table row, digest beginning `3b43b66c18bd`), the ordered moving group `25,33,10,6,8,9,14,17,21,22,24` is closed. Its **39,916,800** alignments were covered by **7,920** disjoint structural prefixes in **9,032** visits. Only ordinary degree peeling and the order-twenty theorem were needed. No colouring calls or unresolved prefixes.
+
+On the final order-33 structural-table pair (digest beginning `91ddf8d193c2`), the ten-label group `16,22,9,14,15,18,19,27,29,32` is likewise closed. Its **3,628,800** alignments were covered by **4,608** structural prefixes in **5,357** visits, again with no colouring calls; prefixes covering **2,844,720** alignments used a degree-nine block reduction. Each larger group includes its previously checked eight-label subgroup, so those earlier counts are not additional. These are exact limits for the two fixed page pairs and groups, not a general planarity or colouring result.
