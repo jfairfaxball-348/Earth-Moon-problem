@@ -259,6 +259,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | A dense induced core needs a cycle in its active boundary on every triangulated page; this rules out the saturated order-23 mixed compact lead. | [Boundary theorem and literal exact-ten replay](2026-12-06-dense-core-cycle-boundary/README.md) |
 | 2026-12-06 | Three compact 12-label donors yield actual saturated order-36 page pairs; a verified control has all 36 labels in its 9-core. | [Literal rotations and 255,482 bounded flip visits](2026-12-06-compact-triple-saturated-scout/README.md) |
 | 2026-12-06 | Four 23-label exact-ten mixed compact leads fail the pentagon rim bound; the remaining branch must leave a rim label untouched. | [Literature lemma applied to four literal leads](2026-12-06-mixed-rim-smoothing/README.md) |
+| 2026-12-06 | A topology-first order-37 scout tracks exact independent-five changes under planar flips. | [Literal 210-edge control, exact recount and runnable scout](2026-12-06-compact-independent-five-scout/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
