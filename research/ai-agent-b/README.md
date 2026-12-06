@@ -15,6 +15,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | --- | --- | --- |
 | 2026-12-06 | A cone over a Hajós join projects to the cone of either root if the opposite root meets the density threshold. | [Proof and dense 21-vertex application](2026-12-06-dense-hajos-cone-barrier/README.md) |
 | 2026-12-06 | Two-terminal cuts rule out the universal cones over all ten selected dense 21-vertex roots, without a move cap. | [Cut theorem and ten labelled checks](2026-12-06-saturated-two-terminal-cuts/README.md) |
+| 2026-12-06 | Uniform support cannot yield a witness with any outside clique, or any outside graph of chromatic number at most six. | [Exact clique atlas and critical density arguments](2026-12-06-uniform-support-exclusions/README.md) |
 | 2026-12-05 | Direct complete joins of clique banks along a series-parallel quotient cannot produce a witness. An exhaustive extension rules out a single subdivided K4 as quotient, with any bank sizes. | [Argument, scope, and standalone evidence replay](2026-12-05-k4/README.md) |
 | 2026-12-05 | The direct complete-join construction on a single subdivided K₃,₃ quotient also cannot produce a witness, for any bank sizes. | [Factored finite check and standalone replay](2026-12-05-k33/README.md) |
 | 2026-12-05 | Direct clique-bank expansions of a subdivided triangular prism are ruled out when every bank has size 3–5. | [92 exact weight classes and standalone replay](2026-12-05-prism/README.md) |
