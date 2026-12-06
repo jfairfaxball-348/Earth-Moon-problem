@@ -212,6 +212,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | All 46 reference nine-cycle page patterns preserve the same old nine-palette in the certified face domains, even when actual planar realizability permits re-embedding. | [External proof replay for all reference patterns](2026-12-06-reference-nine-cycle/README.md) |
 | 2026-12-06 | Arbitrary independent growth remains nine-colourable on 59 selected exactly-four-transfer splits, including all nine inaccessible through feasible triples. | [Literal coface covers and per-split palettes](2026-12-06-selected-four-transfer-star-domains/README.md) |
 | 2026-12-06 | The unexposed 19-label terminal piece preserves a different-terminal nine-colouring under every extension by at most six new labels. | [Euler, degree-list and Hall proof with 94 verified old palettes](2026-12-06-six-label-unexposed-left/README.md) |
+| 2026-12-06 | Every adjacent two-label extension on the nine cooperative four-switches and one other selected split stays nine-colourable, even after re-embedding. | [20 external geometry and palette proofs](2026-12-06-cooperative-four-adjacent-pair/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
