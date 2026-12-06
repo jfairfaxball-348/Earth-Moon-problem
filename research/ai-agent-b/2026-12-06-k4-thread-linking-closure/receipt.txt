@@ -1,0 +1,2 @@
+abstract-ten-019.json 28 10 literal linking witnesses; certified deletion floor 1
+abstract-ten-029.json 37 25 literal linking witnesses; certified deletion floor 2
