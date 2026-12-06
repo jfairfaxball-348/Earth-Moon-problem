@@ -298,6 +298,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | A full-core drawing retains three older bank witnesses and 49 prior blocks while rejecting 139 actual Kempe repairs. | [Labelled pages and direct list replay](2026-12-06-balanced-kempe-pressure/README.md) |
 | 2026-12-06 | Exact whole-graph projection drops from 336 to 294 triples per ring partition after the new link; the four-hue path leaves this particular projection unchanged. | [Full proper witnesses for all allowable patterns](2026-12-06-exact-donor-triangle-projection/README.md) |
 | 2026-12-06 | Three actual routed links couple a cross-bank triangle and a sparse path; each is essential on one fixed exterior. | [Literal pages, list domains and edge ablations](2026-12-06-wire-triangle-essential-links/README.md) |
+| 2026-12-06 | Two geometric folds preserve all three old whole-board link ablations on a 98-label drawing. | [Mapped pages and literal ablation witnesses](2026-12-06-folds-retain-three-link-ablation/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
