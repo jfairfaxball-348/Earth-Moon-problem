@@ -1,0 +1,1 @@
+{'scopes': 107, 'palettes': 3876, 'exact_palette_covered': 107, 'all_deletion_orbits': 107, 'triples_per_scope': 1848224, 'nine_set_occupancies': 3535}
