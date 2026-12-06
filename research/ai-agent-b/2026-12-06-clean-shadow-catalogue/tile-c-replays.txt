@@ -1,0 +1,2 @@
+complete index 7595 visited 7595 rim 7017780 legal 3491251 lower_planar 3375 full_checks 297373 pattern 180 seconds 0.879434
+complete index 7595 visited 7595 rim 7017780 legal 3491251 lower_planar 3375 full_checks 297373 pattern 180 seconds 0.944358
