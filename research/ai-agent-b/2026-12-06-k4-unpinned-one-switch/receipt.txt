@@ -1,0 +1,2 @@
+28 6 eligible deletions 1380 legal old-edge/new-edge switches checked
+37 0 eligible deletions 0 legal old-edge/new-edge switches checked

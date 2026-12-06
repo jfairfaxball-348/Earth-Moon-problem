@@ -1,0 +1,4 @@
+Gallai forests: 3767 labelled, 23 representatives
+Counter({'forest_list_sets': 31255, 'adjacency_scopes': 1514, 'critical': 485})
+Counter({'zero_group_covers': 557, 'retained_K8': 481, '8critical_factors': 7})
+76 literal palettes verified
