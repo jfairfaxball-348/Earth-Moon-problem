@@ -1,0 +1,2 @@
+68 [1, 8, 11, 12, 13, 14, 15, 17, 18]
+{"alignments": 362880, "colours": 9, "colourable": 35784, "unresolved": 0, "pending": 327096}
