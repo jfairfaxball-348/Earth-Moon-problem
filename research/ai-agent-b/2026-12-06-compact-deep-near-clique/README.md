@@ -1,0 +1,31 @@
+# Compact order 21: four, nine and ten missing exterior edges
+
+Retain the induced [12-label compact control](../2026-12-06-compact-nine-colour-control/README.md) and add nine labels. Their internal graph cannot be missing exactly four, nine or ten edges in a biplanar non-nine-colourable graph. This supplements the [zero-through-three closure](../2026-12-06-compact-twentyone-near-clique/README.md); it does not settle every remaining edge shape.
+
+Use the published order-20 result as in the preceding checkpoint, so a non-nine-colourable order-21 graph has minimum degree at least nine. Each outside vertex has at most seven old contacts, since the old control plus one label has planar capacity 66 and already 59 edges. For any old nine-colouring it therefore has at least two colours. If $s$ edges are missing from the outside K9, the total excess over degree nine at the outside labels is at most $10-s$: with $I=36-s$ inside edges and $C$ contacts, $I+C\le55$ and the excess is $2I+C-81$.
+
+## Nine or ten missing edges
+
+Call an outside vertex surplus if its total degree exceeds nine. When there are at most two surplus vertices, colour them first using their lists of size at least two. Each other vertex then has a list at least its degree in the remaining outside graph. This gives a useful general test: if each component left after the surplus deletion has a block that is neither a clique nor an odd cycle, the [degree-choosability theorem](https://www.renyi.hu/~p_erdos/1980-07.pdf#page=19) extends the colouring.
+
+With ten missing edges there are no surplus vertices. The outside graph has 26 edges, minimum internal degree at least two and is connected (a separation with both sides at least three would miss at least 18 edges). It cannot be a Gallai tree, meaning a connected graph all of whose blocks are cliques or odd cycles. A block of order eight would have to be a clique and use 28 edges. Otherwise write each block size as $b+1$ with $b\le6$. The block contributions $b$ sum to eight, so their total edges are at most $\binom{7}{2}+\binom{3}{2}=24$.
+
+With nine missing edges the same argument works if there is no surplus. Otherwise remove the single surplus vertex $v$ after colouring it. The remaining eight-vertex outside graph has minimum degree at least one and at least 19 edges; disconnection would allow at most $\binom{6}{2}+1=16$. If it is a Gallai tree it must be a K7 with an attached leaf $w$: with all blocks of order at most six its edge count is at most $\binom{6}{2}+\binom{3}{2}=18$, and a K8 exceeds the original 27 edges. Internal degree at least two gives the edge $vw$. The degree of $v$ is five, so it sees four vertices of the K7, including or excluding $w$'s neighbour. These two shapes have externally replayed DRAT exclusions.
+
+## Four missing edges
+
+Ten of the eleven unlabeled four-edge missing graphs have externally replayed exclusions using the preceding compact atlas. The remaining missing star makes the outside graph a K8 plus a vertex $v$ with four neighbours in it. Let $q$ count the old neighbours of $v$. Then $5\le q\le7$. Once we colour the old root and $v$, the K8 has at most $27-q\le22$ contacts to that coloured part and each of its rows has at least two contacts. Thus only a full eight-row Hall failure is possible: any proper subset of $d$ rows would require $d(8-d)\ge7$ extra contacts, and at most six exist.
+
+At least one K8 row has exactly two contacts in the coloured part. Every old label except 10 can have a singleton colour in an old palette, and then keeps its singleton by choosing a different one of the at least two colours left for $v$. If such a label is one of a size-two row's contacts, its colour cannot be common to all K8 rows: that would join the singleton to the K8 and form K9. Consequently, in a nonextendible graph each size-two row contacts exactly 10 and $v$.
+
+Fix any old palette. Write $a$ for old 10's colour. If $v$ can take $a$, a size-two row sees only one colour and Hall holds. Otherwise every one of the four K8 vertices not adjacent to $v$ must see $a$ and every colour available to $v$, since each possible choice for $v$ requires the full Hall failure. This needs at least $10-q$ contacts at each of those four rows and at least two at each of the other four. In fact it needs $11-q$ if $v$'s old contacts are not rainbow, since then its available list has at least $10-q$ colours instead of $9-q$.
+
+For $q=5$ or 6 the first bound already exceeds $27-q$. For $q=7$ it exhausts the budget of 20, with all four $v$-neighbours contacting 10 and $v$, and each of the four nonneighbours having exactly three contacts. The seven old contacts of $v$ must be rainbow in every old palette, hence form a clique: each old nonedge can be made equal (a rim pair in an ordinary palette, 10–11 in an ordinary palette, 0–10 in the switched palette). At least one of the four size-three rows avoids old 10, or 10 joins the whole K8. That row must contain both 0 and 11 to see 10's colour in both ordinary and switched palettes. In an ordinary palette isolating 0 and in the switched palette isolating 11, respectively, those singleton colours must be available to $v$, so its support contains neither 0 nor 11. To see 10's colour at all, it must then contain 10 itself.
+
+A seven-clique containing 10 is either 10 plus all five ordinary singleton bank vertices and one rim vertex, or 10 plus four of those bank vertices and two adjacent rim vertices. In the first case the two colours available to $v$ are both rim colours. The size-three row already has 0 and 11, so its third member must be a rim vertex that, together with 0 and $v$'s supported rim vertex, is rainbow in every ordinary palette. The rim has no triangle. In the second case the third member must be the omitted bank label, and 0 must avoid the colours of both supported rim vertices in every ordinary palette. That would make 0 adjacent to both ends of a rim edge, also impossible. This closes the missing-star case without geometry enumeration.
+
+## Replay
+
+    python check.py /path/to/drat-trim
+
+Requires networkx and python-sat. Use --pick to select one entry in the receipt. The star case and the ten-missing case are the hand arguments above.
