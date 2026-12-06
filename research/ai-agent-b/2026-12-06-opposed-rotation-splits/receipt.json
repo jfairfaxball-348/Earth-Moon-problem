@@ -1,0 +1,1 @@
+{"state": "bounded", "stats": {"literal-splits": 21050, "core-too-small": 2509, "literal-palette-extension": 17143, "all-given-palettes-blocked": 1398, "nine-SAT": 1398, "new-split-seeds": 105}, "orders": {"68": 2635, "49": 1192, "321": 3981, "23": 163, "67": 1682, "50": 1116, "322": 9170, "323": 1111}, "best": [137, 1, 9, -102]}
