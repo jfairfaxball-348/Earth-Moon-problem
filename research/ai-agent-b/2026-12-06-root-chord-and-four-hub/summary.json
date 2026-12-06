@@ -1,0 +1,30 @@
+{
+  "roots": {
+    "chords-00": {
+      "n": 21,
+      "template_count": 4,
+      "edges_by_page": [
+        51,
+        48
+      ]
+    },
+    "chords-01": {
+      "n": 21,
+      "template_count": 4,
+      "edges_by_page": [
+        51,
+        48
+      ]
+    },
+    "chords-02": {
+      "n": 21,
+      "template_count": 4,
+      "edges_by_page": [
+        50,
+        50
+      ]
+    }
+  },
+  "templates": 12,
+  "shards": 3
+}
