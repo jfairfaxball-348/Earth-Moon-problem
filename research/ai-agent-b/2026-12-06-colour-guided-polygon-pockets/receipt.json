@@ -1,0 +1,1 @@
+{"state": "stopped-to-prioritise-fixed-port-relations", "stats": {"disk-families": 21, "max-disks": 28, "max-options": 541, "seeded-palette-cuts": 126, "literal-designs": 6408, "nine-SAT": 6408, "learned-palette-cuts": 6408, "finite-deck-closed": 4}, "best": [66, -14, 56]}
