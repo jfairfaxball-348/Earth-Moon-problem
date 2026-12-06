@@ -206,6 +206,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | All 983 feasible third-transfer splits are nine-colourable with one new vertex, even after re-embedding. Only one split lacks a verified palette for arbitrary independent growth. | [Final 589-split atlas and exact replay](2026-12-06-third-transfer-stars-tail/README.md) |
 | 2026-12-06 | Exactly 4,569 four-edge old transfers remain planar on both pages; nine cannot be reached through any feasible three-edge subset. | [Complete literal atlas and independent replay](2026-12-06-four-transfer-atlas38/README.md) |
 | 2026-12-06 | All 276 tight nine-cycle face scopes preserve nine colours under the fixed rotations, covering 2,256 page patterns; 40 one-unit-slack scopes remain separate. | [Path-triangulation proof and exhaustive finite replay](2026-12-06-saturated-nine-cycle-faces/README.md) |
+| 2026-12-06 | Every reference triangle page assignment stays nine-colourable in the certified face domains. One actual fixed-palette blocker needs a second palette. | [Four exact list-reachability DRAT checks](2026-12-06-reference-triangle-palettes/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
