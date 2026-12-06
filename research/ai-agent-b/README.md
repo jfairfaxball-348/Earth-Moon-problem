@@ -252,6 +252,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | Two fixed compact 11-label donors cannot force ten through annular links in their literal rotations. | [65,536 socket choices and 44,317,975 staircase pairs](2026-12-06-double-compact-annular/README.md) |
 | 2026-12-06 | Left K8 growth with exactly three old contacts at every new label preserves different terminals. | [132 literal palettes and independent DRAT replay](2026-12-06-left-k8-three-contacts/README.md) |
 | 2026-12-06 | Two disjoint 12-label compact controls remain nine-colourable under every biplanar pattern of cross edges. | [All-embedding weighted matching proof](2026-12-06-double-twelve-all-links/README.md) |
+| 2026-12-06 | Disjoint 11-label donors need at least 16 cross edges to obstruct nine; 30 additional chosen rotated socket pairs are closed. | [Palette argument, literal drawings and 896,727,775 completed staircase checks](2026-12-06-double-eleven-rotated-frontier/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
