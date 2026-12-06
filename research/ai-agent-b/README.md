@@ -217,6 +217,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | Every biplanar assembly of 434 observed isolated/pair graft types stays nine-colourable, with repeated units and mixed source splits allowed. | [Exact weighted 153-palette replay](2026-12-06-observed-matching-portfolios/README.md) |
 | 2026-12-06 | On the reference and three named old assignments, triangle-free new pages reduce to at most 13–14 labels even under arbitrary old re-embedding. | [Embedding-invariant facial-triangle bounds](2026-12-06-invariant-triangle-face-kernel/README.md) |
 | 2026-12-06 | Expanded the arbitrary-repetition matching catalogue to 1,679 observed patterns; none of their biplanar assemblies need ten colours. | [388-palette weighted cover and literal replay](2026-12-06-expanded-observed-matching-portfolios/README.md) |
+| 2026-12-06 | Exactly 17,495 five-edge transfers remain planar on both pages out of 2,118,000,528 assignments; ten have no feasible four-edge subset. | [Literal prefix exclusions and complete independent replay](2026-12-06-five-transfer-atlas38/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
