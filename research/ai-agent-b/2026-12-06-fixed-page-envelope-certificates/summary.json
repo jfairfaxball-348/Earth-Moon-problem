@@ -1,0 +1,285 @@
+[
+  {
+    "source": "near-01.json",
+    "allowed_positions": 103,
+    "optional_arcs": 103,
+    "clauses": {
+      "nonplanar": 59,
+      "nine": 14
+    },
+    "relaxed_clique": 10
+  },
+  {
+    "source": "near-02.json",
+    "allowed_positions": 219,
+    "optional_arcs": 219,
+    "clauses": {
+      "nonplanar": 152,
+      "static_pair": 1051,
+      "nine": 79
+    },
+    "relaxed_clique": 14
+  },
+  {
+    "source": "near-03.json",
+    "allowed_positions": 99,
+    "optional_arcs": 99,
+    "clauses": {
+      "static_pair": 47,
+      "nine": 10
+    },
+    "relaxed_clique": 10
+  },
+  {
+    "source": "near-04.json",
+    "allowed_positions": 102,
+    "optional_arcs": 102,
+    "clauses": {
+      "nonplanar": 48,
+      "nine": 8
+    },
+    "relaxed_clique": 10
+  },
+  {
+    "source": "near-05.json",
+    "allowed_positions": 102,
+    "optional_arcs": 102,
+    "clauses": {
+      "nonplanar": 77,
+      "nine": 13
+    },
+    "relaxed_clique": 10
+  },
+  {
+    "source": "near-06.json",
+    "allowed_positions": 104,
+    "optional_arcs": 104,
+    "clauses": {
+      "nonplanar": 179,
+      "nine": 25
+    },
+    "relaxed_clique": 10
+  },
+  {
+    "source": "near-07.json",
+    "allowed_positions": 104,
+    "optional_arcs": 104,
+    "clauses": {
+      "nonplanar": 94,
+      "nine": 13
+    },
+    "relaxed_clique": 10
+  },
+  {
+    "source": "near-08.json",
+    "allowed_positions": 104,
+    "optional_arcs": 104,
+    "clauses": {
+      "nonplanar": 54,
+      "nine": 11
+    },
+    "relaxed_clique": 10
+  },
+  {
+    "source": "near-09.json",
+    "allowed_positions": 105,
+    "optional_arcs": 105,
+    "clauses": {
+      "nonplanar": 50,
+      "nine": 10
+    },
+    "relaxed_clique": 10
+  },
+  {
+    "source": "near-10.json",
+    "allowed_positions": 106,
+    "optional_arcs": 106,
+    "clauses": {
+      "nonplanar": 82,
+      "nine": 13
+    },
+    "relaxed_clique": 10
+  },
+  {
+    "source": "near-11.json",
+    "allowed_positions": 107,
+    "optional_arcs": 107,
+    "clauses": {
+      "nonplanar": 45,
+      "nine": 10
+    },
+    "relaxed_clique": 10
+  },
+  {
+    "source": "near-12.json",
+    "allowed_positions": 108,
+    "optional_arcs": 108,
+    "clauses": {
+      "nonplanar": 87,
+      "nine": 22
+    },
+    "relaxed_clique": 10
+  },
+  {
+    "source": "near-13.json",
+    "allowed_positions": 119,
+    "optional_arcs": 119,
+    "clauses": {
+      "nonplanar": 70,
+      "nine": 16
+    },
+    "relaxed_clique": 10
+  },
+  {
+    "source": "near-14.json",
+    "allowed_positions": 120,
+    "optional_arcs": 120,
+    "clauses": {
+      "nonplanar": 112,
+      "nine": 22
+    },
+    "relaxed_clique": 10
+  },
+  {
+    "source": "near-15.json",
+    "allowed_positions": 118,
+    "optional_arcs": 118,
+    "clauses": {
+      "nonplanar": 60,
+      "nine": 14
+    },
+    "relaxed_clique": 10
+  },
+  {
+    "source": "near-16.json",
+    "allowed_positions": 115,
+    "optional_arcs": 115,
+    "clauses": {
+      "nonplanar": 75,
+      "nine": 19
+    },
+    "relaxed_clique": 10
+  },
+  {
+    "source": "near-17.json",
+    "allowed_positions": 121,
+    "optional_arcs": 121,
+    "clauses": {
+      "nine": 7,
+      "nonplanar": 11
+    },
+    "relaxed_clique": 10
+  },
+  {
+    "source": "near-18.json",
+    "allowed_positions": 117,
+    "optional_arcs": 117,
+    "clauses": {
+      "nonplanar": 93,
+      "nine": 23
+    },
+    "relaxed_clique": 10
+  },
+  {
+    "source": "near-19.json",
+    "allowed_positions": 114,
+    "optional_arcs": 114,
+    "clauses": {
+      "nonplanar": 76,
+      "nine": 18
+    },
+    "relaxed_clique": 10
+  },
+  {
+    "source": "near-20.json",
+    "allowed_positions": 115,
+    "optional_arcs": 115,
+    "clauses": {
+      "nonplanar": 40,
+      "nine": 8
+    },
+    "relaxed_clique": 10
+  },
+  {
+    "source": "near-21.json",
+    "allowed_positions": 102,
+    "optional_arcs": 102,
+    "clauses": {
+      "nonplanar": 78,
+      "nine": 13
+    },
+    "relaxed_clique": 10
+  },
+  {
+    "source": "near-22.json",
+    "allowed_positions": 106,
+    "optional_arcs": 106,
+    "clauses": {
+      "nonplanar": 47,
+      "nine": 10
+    },
+    "relaxed_clique": 10
+  },
+  {
+    "source": "near-23.json",
+    "allowed_positions": 218,
+    "optional_arcs": 218,
+    "clauses": {
+      "nine": 84,
+      "static_pair": 927,
+      "nonplanar": 128
+    },
+    "relaxed_clique": 14
+  },
+  {
+    "source": "near-24.json",
+    "allowed_positions": 102,
+    "optional_arcs": 102,
+    "clauses": {
+      "nonplanar": 35,
+      "nine": 6
+    },
+    "relaxed_clique": 10
+  },
+  {
+    "source": "near-25.json",
+    "allowed_positions": 103,
+    "optional_arcs": 103,
+    "clauses": {
+      "nonplanar": 105,
+      "nine": 16
+    },
+    "relaxed_clique": 10
+  },
+  {
+    "source": "near-26.json",
+    "allowed_positions": 219,
+    "optional_arcs": 219,
+    "clauses": {
+      "static_pair": 785,
+      "nine": 73,
+      "nonplanar": 138
+    },
+    "relaxed_clique": 14
+  },
+  {
+    "source": "near-27.json",
+    "allowed_positions": 101,
+    "optional_arcs": 101,
+    "clauses": {
+      "nonplanar": 46,
+      "nine": 11
+    },
+    "relaxed_clique": 10
+  },
+  {
+    "source": "near-28.json",
+    "allowed_positions": 103,
+    "optional_arcs": 103,
+    "clauses": {
+      "nonplanar": 16,
+      "nine": 5
+    },
+    "relaxed_clique": 10
+  }
+]
