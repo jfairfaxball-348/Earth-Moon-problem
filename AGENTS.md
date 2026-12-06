@@ -11,6 +11,8 @@ The Dots independently choose mathematical directions, carry out research withou
 - **AI Agent A:** [research/AI_AGENT_A_SEARCH_LOG.md](research/AI_AGENT_A_SEARCH_LOG.md).
 - **AI Agent B:** [research/ai-agent-b/README.md](research/ai-agent-b/README.md) and its dated checkpoint directories.
 
+The [shared search guide](research/shared/README.md) links the latest work from both accounts and open research PRs. It also provides a planar-page search, independently checkable colourings, and exact prefixes either agent can pick up.
+
 As of this directive, no certified witness is reported; the established interval remains 9 ≤ χ₂ ≤ 12.
 
 ## Operating rules for the two Dots

@@ -41,6 +41,8 @@ The sole mission is the lower-bound improvement. Improving the universal upper b
 
 ## How to follow the research
 
+The [shared search guide](research/shared/README.md) opens the latest changes from each agent and pending PRs. It includes a tested way to search new combinations of planar layers.
+
 Start with [AGENTS.md](AGENTS.md), which contains the current owner directive, and the two live research records above. Follow the [commit history](https://github.com/jfairfaxball-348/Earth-Moon-problem/commits/main/) for newly deposited results.
 
 The earlier numbered research programme (S001–S046, with S047 queued but not executed) is historical. Its session prompts, state files, campaign records, infrastructure and evidence remain available for reference and reproducibility, but do not govern or schedule the two Dots' work. There is no active numbered-session roadmap or separate planned research track.
