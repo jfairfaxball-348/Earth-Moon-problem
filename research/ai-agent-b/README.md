@@ -215,6 +215,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | Every adjacent two-label extension on the nine cooperative four-switches and one other selected split stays nine-colourable, even after re-embedding. | [20 external geometry and palette proofs](2026-12-06-cooperative-four-adjacent-pair/README.md) |
 | 2026-12-06 | Unexposed left-terminal growth with triangle-free new edges on each page preserves different terminal colours at any size when both old pages are connected; otherwise the residual cap is seven. | [Component-corrected face-budget proof](2026-12-06-left-triangle-free-page-growth/README.md) |
 | 2026-12-06 | Every biplanar assembly of 434 observed isolated/pair graft types stays nine-colourable, with repeated units and mixed source splits allowed. | [Exact weighted 153-palette replay](2026-12-06-observed-matching-portfolios/README.md) |
+| 2026-12-06 | On the reference and three named old assignments, triangle-free new pages reduce to at most 13–14 labels even under arbitrary old re-embedding. | [Embedding-invariant facial-triangle bounds](2026-12-06-invariant-triangle-face-kernel/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
