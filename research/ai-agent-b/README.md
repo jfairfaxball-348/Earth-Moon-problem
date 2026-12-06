@@ -130,7 +130,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | A connected degree-nine addition cannot raise the bound from an induced nine-critical root. Any minimal connected witness extension needs a degree-ten new vertex. | [Degree-list and end-block proof](2026-12-06-connected-degree-barrier/README.md) |
 | 2026-12-06 | All full clique expansions of K4-minor-free quotients are excluded, including nested series-parallel networks with unequal bank sizes. | [Exact composition of terminal palette intervals](2026-12-06-series-parallel-palette-paths/README.md) |
 | 2026-12-06 | C5 bank substitutions into 40 labelled K4 thread arrangements are excluded by portable geometry checks | [C5 substitution audit](2026-12-06-nonclique-c5-substitution-audit/README.md) |
-| 2026-12-06 | All specified triangulated four-ring placements close on the fixed old drawings; one palette extends to 441,134 distinct high-degree supports. | [Exact Hall and missing-diagonal checks](2026-12-06-exact-four-face-rings/README.md) |
+| 2026-12-06 | Actual star growth defeats the inherited face-ring palette in 15 checked layouts, but alternative nine-colourings remain. | [Literal Hall blockers and ordered palette replays](2026-12-06-hall-blocking-star-controls/README.md) |
 | 2026-12-06 | One old palette extends to every high-degree triangular-sector placement on the listed rotations. | [Hall replay and low-degree reduction](2026-12-06-exact-triangle-face-rings/README.md) |
 | 2026-12-06 | All single stars and coupled adjacent pairs in the specified 163 old-page drawings are nine-colourable. | [Literal rotations, support atlas and independent replay](2026-12-06-exact-two-face-stars/README.md) |
 | 2026-12-06 | Alternate two-transfer drawings of the clique-six root support up to four newly surviving mesh vertices in checked controls. | [Literal old transfers, new faces and colouring replays](2026-12-06-transfer-face-mesh-controls/README.md) |
@@ -181,6 +181,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | Four exact-ten overlapping-hub leads fail literal geometry; three obstructions survive arbitrary full bank replacements | [Overlapping-hub density checks](2026-12-06-overlapping-hub-density-obstructions/README.md) |
 | 2026-12-06 | Complete five-port clique-augmentation closure for the 21- and 33-vertex roots; all six-subsets rainbow on the 38-vertex root | [Three port-augmentation closures](2026-12-06-five-port-k9free-closure/README.md) |
 | 2026-12-06 | Four literal page-extension families exclude ten, including three roots with up to two old page transfers | [Four exact page-extension closures](2026-12-06-page-extension-exact/README.md) |
+| 2026-12-06 | All specified triangulated four-ring placements close on the fixed old drawings; one palette extends to 441,134 distinct high-degree supports. | [Exact Hall and missing-diagonal checks](2026-12-06-exact-four-face-rings/README.md) |
 
 ## Where to pick up
 
