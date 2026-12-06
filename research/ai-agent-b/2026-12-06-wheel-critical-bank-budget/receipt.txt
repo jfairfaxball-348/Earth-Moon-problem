@@ -1,0 +1,3 @@
+{'parents': 642, 'no_nontrivial_order': 46, 'nontrivial_profiles': 1704, 'nonpositive_rates': 30, 'has_nontrivial_orders': 141, 'all_orders_excluded': 425}
+five-rim-single-thread {'parents': 61, 'no_nontrivial_order': 14, 'nontrivial_profiles': 15, 'nonpositive_rates': 30, 'has_nontrivial_orders': 5, 'all_orders_excluded': 12}
+two-shallow-arms {'parents': 581, 'all_orders_excluded': 413, 'nontrivial_profiles': 1689, 'has_nontrivial_orders': 136, 'no_nontrivial_order': 32}
