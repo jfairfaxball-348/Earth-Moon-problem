@@ -1,0 +1,32 @@
+[
+  {
+    "family": "A-two-interior",
+    "n": 12,
+    "edges": 60,
+    "cnf": 5925,
+    "clauses": 12834,
+    "automorphisms": 11,
+    "sha": "e00f0a7bd2007c50f7f36e179d128e688a84b0fe4fd51c1676c1bd0a987df820",
+    "state": "verified"
+  },
+  {
+    "family": "B-separate-endpoints",
+    "n": 13,
+    "edges": 66,
+    "cnf": 6779,
+    "clauses": 15108,
+    "automorphisms": 17,
+    "sha": "3d4498d9a6c3e825a496bbb426d7f7adcc222c7b516405531b15cc548f8a98f2",
+    "state": "verified"
+  },
+  {
+    "family": "D-two-interior-shared-endpoints",
+    "n": 13,
+    "edges": 66,
+    "cnf": 6597,
+    "clauses": 14250,
+    "automorphisms": 11,
+    "sha": "98910cd3175b55365d748f1f4875efefab78e52feabb0cd687fb595ff1e0b972",
+    "state": "verified"
+  }
+]
