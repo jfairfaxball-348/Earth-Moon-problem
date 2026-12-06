@@ -1,0 +1,842 @@
+[
+  {
+    "source": "near-01.json",
+    "order": 45,
+    "edges": 235,
+    "colour_pair_deficit": 93,
+    "bound_from_size": 10,
+    "exact_best_switch_exponent": 16,
+    "pack": [
+      [
+        0,
+        6,
+        6
+      ],
+      [
+        2,
+        8,
+        4
+      ],
+      [
+        3,
+        4,
+        4
+      ],
+      [
+        5,
+        7,
+        6
+      ]
+    ]
+  },
+  {
+    "source": "near-02.json",
+    "order": 45,
+    "edges": 234,
+    "colour_pair_deficit": 96,
+    "bound_from_size": 10,
+    "exact_best_switch_exponent": 18,
+    "pack": [
+      [
+        0,
+        1,
+        5
+      ],
+      [
+        2,
+        4,
+        6
+      ],
+      [
+        3,
+        8,
+        4
+      ],
+      [
+        5,
+        7,
+        7
+      ]
+    ]
+  },
+  {
+    "source": "near-03.json",
+    "order": 45,
+    "edges": 233,
+    "colour_pair_deficit": 94,
+    "bound_from_size": 11,
+    "exact_best_switch_exponent": 15,
+    "pack": [
+      [
+        0,
+        6,
+        5
+      ],
+      [
+        1,
+        7,
+        5
+      ],
+      [
+        2,
+        5,
+        5
+      ],
+      [
+        4,
+        8,
+        4
+      ]
+    ]
+  },
+  {
+    "source": "near-04.json",
+    "order": 45,
+    "edges": 233,
+    "colour_pair_deficit": 100,
+    "bound_from_size": 11,
+    "exact_best_switch_exponent": 16,
+    "pack": [
+      [
+        1,
+        5,
+        5
+      ],
+      [
+        2,
+        8,
+        4
+      ],
+      [
+        3,
+        4,
+        5
+      ],
+      [
+        6,
+        7,
+        6
+      ]
+    ]
+  },
+  {
+    "source": "near-05.json",
+    "order": 45,
+    "edges": 233,
+    "colour_pair_deficit": 100,
+    "bound_from_size": 11,
+    "exact_best_switch_exponent": 16,
+    "pack": [
+      [
+        1,
+        2,
+        5
+      ],
+      [
+        3,
+        5,
+        5
+      ],
+      [
+        4,
+        8,
+        4
+      ],
+      [
+        6,
+        7,
+        6
+      ]
+    ]
+  },
+  {
+    "source": "near-06.json",
+    "order": 45,
+    "edges": 231,
+    "colour_pair_deficit": 98,
+    "bound_from_size": 11,
+    "exact_best_switch_exponent": 17,
+    "pack": [
+      [
+        0,
+        8,
+        4
+      ],
+      [
+        1,
+        2,
+        5
+      ],
+      [
+        3,
+        7,
+        5
+      ],
+      [
+        5,
+        6,
+        7
+      ]
+    ]
+  },
+  {
+    "source": "near-07.json",
+    "order": 45,
+    "edges": 231,
+    "colour_pair_deficit": 96,
+    "bound_from_size": 11,
+    "exact_best_switch_exponent": 16,
+    "pack": [
+      [
+        1,
+        7,
+        5
+      ],
+      [
+        2,
+        8,
+        5
+      ],
+      [
+        3,
+        5,
+        5
+      ],
+      [
+        4,
+        6,
+        5
+      ]
+    ]
+  },
+  {
+    "source": "near-08.json",
+    "order": 45,
+    "edges": 231,
+    "colour_pair_deficit": 100,
+    "bound_from_size": 11,
+    "exact_best_switch_exponent": 17,
+    "pack": [
+      [
+        0,
+        7,
+        5
+      ],
+      [
+        1,
+        5,
+        5
+      ],
+      [
+        2,
+        8,
+        5
+      ],
+      [
+        4,
+        6,
+        6
+      ]
+    ]
+  },
+  {
+    "source": "near-09.json",
+    "order": 45,
+    "edges": 231,
+    "colour_pair_deficit": 99,
+    "bound_from_size": 11,
+    "exact_best_switch_exponent": 17,
+    "pack": [
+      [
+        0,
+        7,
+        6
+      ],
+      [
+        1,
+        5,
+        5
+      ],
+      [
+        2,
+        8,
+        5
+      ],
+      [
+        4,
+        6,
+        5
+      ]
+    ]
+  },
+  {
+    "source": "near-10.json",
+    "order": 45,
+    "edges": 231,
+    "colour_pair_deficit": 98,
+    "bound_from_size": 11,
+    "exact_best_switch_exponent": 19,
+    "pack": [
+      [
+        0,
+        5,
+        7
+      ],
+      [
+        1,
+        3,
+        6
+      ],
+      [
+        4,
+        6,
+        6
+      ],
+      [
+        7,
+        8,
+        4
+      ]
+    ]
+  },
+  {
+    "source": "near-11.json",
+    "order": 45,
+    "edges": 231,
+    "colour_pair_deficit": 97,
+    "bound_from_size": 11,
+    "exact_best_switch_exponent": 17,
+    "pack": [
+      [
+        0,
+        5,
+        7
+      ],
+      [
+        2,
+        3,
+        5
+      ],
+      [
+        4,
+        6,
+        5
+      ],
+      [
+        7,
+        8,
+        4
+      ]
+    ]
+  },
+  {
+    "source": "near-12.json",
+    "order": 45,
+    "edges": 233,
+    "colour_pair_deficit": 95,
+    "bound_from_size": 11,
+    "exact_best_switch_exponent": 15,
+    "pack": [
+      [
+        0,
+        4,
+        5
+      ],
+      [
+        1,
+        6,
+        6
+      ],
+      [
+        2,
+        5,
+        4
+      ],
+      [
+        7,
+        8,
+        4
+      ]
+    ]
+  },
+  {
+    "source": "near-13.json",
+    "order": 45,
+    "edges": 233,
+    "colour_pair_deficit": 98,
+    "bound_from_size": 11,
+    "exact_best_switch_exponent": 16,
+    "pack": [
+      [
+        0,
+        2,
+        5
+      ],
+      [
+        1,
+        6,
+        6
+      ],
+      [
+        4,
+        5,
+        5
+      ],
+      [
+        7,
+        8,
+        4
+      ]
+    ]
+  },
+  {
+    "source": "near-14.json",
+    "order": 45,
+    "edges": 233,
+    "colour_pair_deficit": 100,
+    "bound_from_size": 11,
+    "exact_best_switch_exponent": 17,
+    "pack": [
+      [
+        0,
+        5,
+        6
+      ],
+      [
+        1,
+        6,
+        6
+      ],
+      [
+        2,
+        8,
+        4
+      ],
+      [
+        4,
+        7,
+        5
+      ]
+    ]
+  },
+  {
+    "source": "near-15.json",
+    "order": 45,
+    "edges": 233,
+    "colour_pair_deficit": 100,
+    "bound_from_size": 11,
+    "exact_best_switch_exponent": 17,
+    "pack": [
+      [
+        0,
+        5,
+        6
+      ],
+      [
+        1,
+        8,
+        5
+      ],
+      [
+        2,
+        6,
+        5
+      ],
+      [
+        4,
+        7,
+        5
+      ]
+    ]
+  },
+  {
+    "source": "near-16.json",
+    "order": 45,
+    "edges": 233,
+    "colour_pair_deficit": 101,
+    "bound_from_size": 11,
+    "exact_best_switch_exponent": 16,
+    "pack": [
+      [
+        0,
+        6,
+        6
+      ],
+      [
+        1,
+        8,
+        6
+      ],
+      [
+        3,
+        5,
+        3
+      ],
+      [
+        4,
+        7,
+        5
+      ]
+    ]
+  },
+  {
+    "source": "near-17.json",
+    "order": 45,
+    "edges": 233,
+    "colour_pair_deficit": 98,
+    "bound_from_size": 11,
+    "exact_best_switch_exponent": 17,
+    "pack": [
+      [
+        0,
+        6,
+        6
+      ],
+      [
+        1,
+        3,
+        6
+      ],
+      [
+        2,
+        4,
+        5
+      ],
+      [
+        7,
+        8,
+        4
+      ]
+    ]
+  },
+  {
+    "source": "near-18.json",
+    "order": 45,
+    "edges": 233,
+    "colour_pair_deficit": 97,
+    "bound_from_size": 11,
+    "exact_best_switch_exponent": 17,
+    "pack": [
+      [
+        0,
+        6,
+        6
+      ],
+      [
+        1,
+        4,
+        6
+      ],
+      [
+        2,
+        5,
+        4
+      ],
+      [
+        7,
+        8,
+        5
+      ]
+    ]
+  },
+  {
+    "source": "near-19.json",
+    "order": 45,
+    "edges": 233,
+    "colour_pair_deficit": 96,
+    "bound_from_size": 11,
+    "exact_best_switch_exponent": 16,
+    "pack": [
+      [
+        0,
+        2,
+        5
+      ],
+      [
+        1,
+        3,
+        5
+      ],
+      [
+        4,
+        6,
+        5
+      ],
+      [
+        7,
+        8,
+        5
+      ]
+    ]
+  },
+  {
+    "source": "near-20.json",
+    "order": 45,
+    "edges": 233,
+    "colour_pair_deficit": 100,
+    "bound_from_size": 11,
+    "exact_best_switch_exponent": 18,
+    "pack": [
+      [
+        0,
+        4,
+        6
+      ],
+      [
+        1,
+        6,
+        7
+      ],
+      [
+        2,
+        5,
+        4
+      ],
+      [
+        7,
+        8,
+        5
+      ]
+    ]
+  },
+  {
+    "source": "near-21.json",
+    "order": 45,
+    "edges": 236,
+    "colour_pair_deficit": 98,
+    "bound_from_size": 10,
+    "exact_best_switch_exponent": 16,
+    "pack": [
+      [
+        0,
+        6,
+        5
+      ],
+      [
+        1,
+        4,
+        5
+      ],
+      [
+        2,
+        3,
+        6
+      ],
+      [
+        7,
+        8,
+        4
+      ]
+    ]
+  },
+  {
+    "source": "near-22.json",
+    "order": 45,
+    "edges": 236,
+    "colour_pair_deficit": 96,
+    "bound_from_size": 10,
+    "exact_best_switch_exponent": 16,
+    "pack": [
+      [
+        0,
+        7,
+        4
+      ],
+      [
+        1,
+        6,
+        6
+      ],
+      [
+        3,
+        5,
+        5
+      ],
+      [
+        4,
+        8,
+        5
+      ]
+    ]
+  },
+  {
+    "source": "near-23.json",
+    "order": 45,
+    "edges": 233,
+    "colour_pair_deficit": 103,
+    "bound_from_size": 11,
+    "exact_best_switch_exponent": 17,
+    "pack": [
+      [
+        0,
+        6,
+        4
+      ],
+      [
+        2,
+        7,
+        6
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        8,
+        4
+      ]
+    ]
+  },
+  {
+    "source": "near-24.json",
+    "order": 45,
+    "edges": 233,
+    "colour_pair_deficit": 100,
+    "bound_from_size": 11,
+    "exact_best_switch_exponent": 17,
+    "pack": [
+      [
+        0,
+        7,
+        5
+      ],
+      [
+        2,
+        6,
+        5
+      ],
+      [
+        3,
+        5,
+        6
+      ],
+      [
+        4,
+        8,
+        5
+      ]
+    ]
+  },
+  {
+    "source": "near-25.json",
+    "order": 45,
+    "edges": 233,
+    "colour_pair_deficit": 101,
+    "bound_from_size": 11,
+    "exact_best_switch_exponent": 17,
+    "pack": [
+      [
+        0,
+        8,
+        5
+      ],
+      [
+        1,
+        7,
+        5
+      ],
+      [
+        3,
+        6,
+        6
+      ],
+      [
+        4,
+        5,
+        5
+      ]
+    ]
+  },
+  {
+    "source": "near-26.json",
+    "order": 45,
+    "edges": 234,
+    "colour_pair_deficit": 99,
+    "bound_from_size": 10,
+    "exact_best_switch_exponent": 17,
+    "pack": [
+      [
+        0,
+        2,
+        5
+      ],
+      [
+        3,
+        5,
+        6
+      ],
+      [
+        4,
+        8,
+        4
+      ],
+      [
+        6,
+        7,
+        6
+      ]
+    ]
+  },
+  {
+    "source": "near-27.json",
+    "order": 45,
+    "edges": 236,
+    "colour_pair_deficit": 93,
+    "bound_from_size": 10,
+    "exact_best_switch_exponent": 16,
+    "pack": [
+      [
+        0,
+        5,
+        5
+      ],
+      [
+        1,
+        6,
+        6
+      ],
+      [
+        2,
+        8,
+        4
+      ],
+      [
+        3,
+        4,
+        5
+      ]
+    ]
+  },
+  {
+    "source": "near-28.json",
+    "order": 45,
+    "edges": 232,
+    "colour_pair_deficit": 99,
+    "bound_from_size": 11,
+    "exact_best_switch_exponent": 17,
+    "pack": [
+      [
+        0,
+        6,
+        6
+      ],
+      [
+        1,
+        3,
+        7
+      ],
+      [
+        4,
+        5,
+        3
+      ],
+      [
+        7,
+        8,
+        5
+      ]
+    ]
+  }
+]
