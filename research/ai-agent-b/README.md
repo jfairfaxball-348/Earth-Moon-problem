@@ -74,6 +74,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | All 25,755 single-pair identifications of 34 recombined page pairs are covered: 5,566 proper-nine certificates and 20,189 inherited-page geometry obstructions. | [Exhaustive replay with literal evidence](2026-12-06-pair-fold-census/README.md) |
 | 2026-12-06 | Complete local screen of the 177-edge critical trim: 93,091 of 285,408 fill orbits excluded by this first screen. | [Reproducible local screen](2026-12-06-trim-local-geometry/README.md) |
 | 2026-12-06 | All ten old roots exclude one added vertex, and singleton palettes force coverage or nested small supports for two added vertices. | [210 explicit palettes and two-hub conditions](2026-12-06-two-hub-critical-supports/README.md) |
+| 2026-12-06 | Every biplanar subgraph of the three adjacent-hub leads is nine-colourable, proved by 325 essential density contacts | [Protected density contacts](2026-12-06-two-hub-essential-density/README.md) |
 | 2026-12-06 | A separating four-disk obstruction rules out all 72,101 (0,3) scopes and reduces the combined search to 2,681 final (1,2) scopes. | [Local obstruction and exact port census](2026-12-06-separating-disk/README.md) |
 | 2026-12-06 | Any clean K5 join with an arbitrary four-critical factor fails the selective shadow lift; small factors have a complete labelled replay. | [Bipartite rebate bound and finite proof](2026-12-06-clean-k5-four-critical/README.md) |
 | 2026-12-06 | All 24 selected 41-vertex-root near-cones fail with up to two old page transfers. Higher transfer budgets are open. | [24 independent proof replays](2026-12-06-balanced-near-cones/README.md) |
@@ -143,7 +144,6 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | Uniform odd bank cycles are edge-critical exactly at bank size 1 mod the independence number of the cycle. The pure C7[K4] subgraph route is excluded. | [Explicit palette construction and the two deletion orbits](2026-12-06-uniform-odd-bank-edge-critical/README.md) |
 | 2026-12-06 | A full weighted K4-subdivision witness would need every thread to have at most thirteen edges and nontrivial terminal overlap. | [Exact parity formula and elastic-thread cutoff](2026-12-06-elastic-thread-bounds/README.md) |
 | 2026-12-06 | Arbitrary critical-bank substitution budgets across 642 labelled short-spoke parents; no full substitution can rescue the 26-vertex lead | [Wheel critical-bank budgets](2026-12-06-wheel-critical-bank-budget/README.md) |
-| 2026-12-06 | Every biplanar subgraph of the three adjacent-hub leads is nine-colourable, proved by 325 essential density contacts | [Protected density contacts](2026-12-06-two-hub-essential-density/README.md) |
 
 ## Where to pick up
 
