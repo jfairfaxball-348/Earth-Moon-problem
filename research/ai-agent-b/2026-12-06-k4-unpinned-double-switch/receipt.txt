@@ -1,0 +1,2 @@
+Counter({'addition_branches': 106308, 'linking_excluded': 7354, 'eligible_deletions': 3673})
+0 potential edit patterns not covered []
