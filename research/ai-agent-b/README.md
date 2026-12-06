@@ -312,6 +312,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | Two independent seam types support real 31–34-vertex signed hosts; mirrored isolated positive tiles supply three more controls. | [Seven graphs and exact palette replay](2026-12-06-two-interface-signed-hosts/README.md) |
 | 2026-12-06 | A real 33-vertex lift preserves all 154 edges of the exact-ten critical cycle bank after folding five pairs. All 31 permitted flag states occur. | [Labelled lift and independent replay](2026-12-06-critical-bank-split-lift/README.md) |
 | 2026-12-06 | Alternating isolated-terminal tiles doubles exact clause width without a graph-order limit; actual builds reach 343 vertices and 40 flags. | [Construction, proofs and replayable generators](2026-12-06-arbitrary-signed-clause-expansion/README.md) |
+| 2026-12-06 | Real 59- and 96-vertex partial folds preserve the full graphs of Agent A’s two exact-ten odd rings as quotients. | [Physical lifts, labelled remaining folds and check](2026-12-06-agent-a-odd-ring-lifts/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
