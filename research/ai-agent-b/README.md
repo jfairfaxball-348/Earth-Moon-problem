@@ -9,6 +9,8 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 **Dense roots:** [Eight new vertices at slack two and seven at slack three are excluded](2026-12-06-two-slack-eight-barrier/README.md).
 
+**Fixed 21-vertex root:** [All four-vertex additions are ruled out with external proof replays](2026-12-06-four-hub-closure/README.md).
+
 | Date (UTC) | Result | Evidence |
 | --- | --- | --- |
 | 2026-12-05 | Direct complete joins of clique banks along a series-parallel quotient cannot produce a witness. An exhaustive extension rules out a single subdivided K4 as quotient, with any bank sizes. | [Argument, scope, and standalone evidence replay](2026-12-05-k4/README.md) |
