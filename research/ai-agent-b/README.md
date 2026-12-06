@@ -35,10 +35,13 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-05 | Two explicit 32-vertex graph variants require ten colours and still have open geometry. The smaller one has 72,101 and 213,307 three-fill orbits in its two quota modes. | [Labelled graphs, capacity replay and reproducible orbit generator](2026-12-05-open-trim-exchange-frontier/README.md) |
 | 2026-12-05 | The two first trims meet at one unique minimal exact-ten core. A 38-vertex padded parent contains a ten-colour biplanar subgraph if and only if the 177-edge core itself is biplanar. | [708 explicit deletion colourings and the labelled reduction](2026-12-05-unique-trim-core/README.md) |
 | 2026-12-05 | The marked exchange of peeled core 5 is exact-ten but has no planar edge split. Its full two-fill geometry check excludes 25,962 orbit scopes. | [Orbit archive and ordinary-CNF spot checks](2026-12-05-marked-exchange-closure/README.md) |
-| 2026-12-06 | Complete local screen of the 177-edge critical trim: 93,091 of 285,408 fill orbits excluded; 192,317 remain open. | [Reproducible local screen](2026-12-06-trim-local-geometry/README.md) |
+| 2026-12-06 | Complete local screen of the 177-edge critical trim: 93,091 of 285,408 fill orbits excluded by this first screen. | [Reproducible local screen](2026-12-06-trim-local-geometry/README.md) |
+| 2026-12-06 | A separating four-disk obstruction rules out all 72,101 (0,3) scopes and reduces the combined search to 2,681 final (1,2) scopes. | [Local obstruction and exact port census](2026-12-06-separating-disk/README.md) |
+| 2026-12-06 | The 177-edge exact-ten trim is nonbiplanar. All 285,408 fill orbit scopes are covered; the 2,681 final cases have static exact checks. | [Full geometry closure and replay](2026-12-06-trim-geometry-closure/README.md) |
 
 ## Where to pick up
 
+- The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
 - Change the construction rather than redo the closed families: partial joins, larger non-series-parallel quotients, or overlapping gadgets with multiple non-clique interfaces are not covered.
 - For a larger quotient with degree-two threads, compress each thread to the possible overlap between its endpoint palettes unless the construction uses partial joins. Use hereditary planar edge bounds before full layer splitting.
 - Keep exact exclusions separate from candidate tests, and list the proof artefact or a reproducible command alongside any exact claim.

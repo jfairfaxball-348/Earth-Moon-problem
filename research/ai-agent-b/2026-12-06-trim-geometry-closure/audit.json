@@ -1,0 +1,40 @@
+{
+  "status": "complete",
+  "modes": {
+    "03": {
+      "total": 72101,
+      "labelled_total": 20214480,
+      "separating-disk": 51866,
+      "separating-disk_labelled": 16619148,
+      "inherited-forbidden-fill": 4809,
+      "inherited-forbidden-fill_labelled": 964344,
+      "cached-unit-link": 15426,
+      "cached-unit-link_labelled": 2630988
+    },
+    "12": {
+      "total": 213307,
+      "labelled_total": 60801345,
+      "separating-disk": 137770,
+      "separating-disk_labelled": 40383890,
+      "cached-unit-link": 58550,
+      "cached-unit-link_labelled": 12848715,
+      "native-full": 2681,
+      "native-full_labelled": 4669260,
+      "inherited-forbidden-fill": 14306,
+      "inherited-forbidden-fill_labelled": 2899480
+    }
+  },
+  "remaining_after_two_screens": 2681,
+  "case_order_sha256": {
+    "03": "bc76d2705c9ffd40a7e2146b7d960d3fb229b80bce3bbf1bd2b4810b63702a34",
+    "12": "8bd8cc57360042e26fe42a489411c938a7d950848f848b9dff110b06bbed8b08"
+  },
+  "external_drat_samples": [
+    "12:171387",
+    "12:195457",
+    "12:205550",
+    "12:68329",
+    "12:68733",
+    "12:9066"
+  ]
+}
