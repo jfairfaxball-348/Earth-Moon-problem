@@ -1,0 +1,18 @@
+{
+  "state": "complete",
+  "start_colourable": 35784,
+  "counts": {
+    "new-visited": 16880,
+    "resumed-prefixes": 123,
+    "new-covered": 327096
+  },
+  "receipt": {
+    "alignments": 362880,
+    "colours": 9,
+    "colourable": 362880,
+    "unresolved": 0,
+    "pending": 0
+  },
+  "pending_prefixes": 0,
+  "proof_verified": true
+}
