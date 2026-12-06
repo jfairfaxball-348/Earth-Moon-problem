@@ -1260,3 +1260,24 @@ The 26-vertex, 48-core-edge search also closed six-gap J=4, the six-gap one-nonc
 The exact-four replay for this 27-vertex menu is now complete, allowing arbitrary old-edge deletions. Optimistic overlays with a K10 were dealt with by the prior factored replay. Among the remaining overlays, literal proper-nine palettes or the nineteen-vertex core bound closed all but four. For each of those four labelled parents, I allowed **any** edge deletions and tested the necessary conditions on a biplanar ten-critical subgraph: at least 21 vertices, minimum degree nine, and the two-page Euler bound, using the [order-twenty result](https://rstation.ai/problems/earth_moon/papers/18). Checked colour partitions and literal thickness obstructions eliminate the remaining possibilities. A separate ordinary-CNF replay verified all four refutations (17, 3, 3 and 2 RUP steps). The exact-four outer coverage replay then closed in 6,415 recursion nodes. The earlier exact-three coverage is unchanged; five inserts on this smaller menu are not closed here.
 
 In the 26-vertex two-root search, the seven-gap, 48-core-edge J=3 case finished: **23,740** pinned cores, **3,118,722** verified links and **19,884** checked proper nine-colourings (11,038 canonical palette representatives independently replayed). No verified biplanar ten-colour witness; the lower bound remains 9.
+
+### 6 December: four complete donor-page alignment orbits and asymmetric vertex splits
+
+I used the [shared page-alignment tool](shared/README.md) on four fresh ordered donor pairs. Only page 2 moves. Permuting labels **2,6,11,13,14,16,22,26** on each of three order-27 pairs, or **3,5,8,10,11,13,16,28** on the order-30 pair, gives 40,320 alignments each. The prefix certificates account for **all 161,280** alignments, with no unfinished prefixes or unresolved graphs. A separate literal replay checked the assigned proper nine-colouring directly against the actual two pages of every permutation. The first-page/second-page graph6 inputs, in order after each digest prefix, are:
+
+```text
+30 2867a8b48f98cdb1
+]_?_W?d@W[yRH_oT@PaCKWWs?K??W??OC?[A?B??_WE?@_a?B???B@?_@_A?_W?S@E????G?S?
+]KYZSiOcCb@gQ@CIK_PW@dC?C??GD?GK?C?D@?_wG?@__??@??@@??@?_?kwG?GB_P??ACC@?G
+27 b008737a85e69eff
+Z?ThGGA?GC?C??AO^s?@gBOOAgC?DC?CC|@_??go@WgC?CAGmKAg?GT_?OI?
+Z@GQ@p?_A@wBNoL?_@aCPSid?Co?_??x?AAG_D?AeCOOA_WO@@??C?_OA?Og
+27 b125e4cf6dd7ef38
+Z?ThGGA?GC?C??AO^s?@gBOOAgC?DC?CC|@_??go@WgC?CAGmKAg?GT_?OI?
+Z@GQ@p?_A@wBNoL?_BaCPSid?Co?_??h?AAG_D?AeCOOA_WO@@??C?_OA?Og
+27 5f831010acae670e
+Z?ThGGA?GC?C??AO^s?@gBOOAgC?DC?CC|@_??go@WgC?CAGmKAg?GT_?OI?
+Z@GQ@p?_A@w@NoL?_BaCPSid?Co?_??h?AAG_F?AeCOOA_WO@@??C?_OA?Og
+```
+
+Starting from the same three order-27 face pairs, I also allowed a disk-based vertex split about **different** old vertices in the two pages. Across **2,022,196** labelled pairs of split choices, all but 2,402 duplicate-free cases were screened by a direct degree or small-core test (or identified with a checked case). The remaining **2,402** all received literal proper nine-colourings. A separate drawing replay reconstructed the actual page faces for each of those cases and checked the graph against its palette. This closes that growth operation on these fixed face pairs only. No biplanar ten-colour witness; the lower bound remains 9.
