@@ -256,6 +256,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | Actual 22-label compact-donor triangulation flips produce a checked control with a 21-label 9-core. | [224,791 accepted visits, literal rotations and standalone scout](2026-12-06-compact-saturated-flip-scout/README.md) |
 | 2026-12-06 | The twelve-label compact root plus nine outside labels missing at most three internal edges cannot force ten. | [Complete order-21 near-clique atlas and regenerated DRAT](2026-12-06-compact-twentyone-near-clique/README.md) |
 | 2026-12-06 | On the compact 12+9 order-21 branch, exactly four, nine or ten missing outside edges are now excluded. | [Contact-budget star proof, degree-choosability reduction and DRAT replay](2026-12-06-compact-deep-near-clique/README.md) |
+| 2026-12-06 | A dense induced core needs a cycle in its active boundary on every triangulated page; this rules out the saturated order-23 mixed compact lead. | [Boundary theorem and literal exact-ten replay](2026-12-06-dense-core-cycle-boundary/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
