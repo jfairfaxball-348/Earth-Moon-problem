@@ -1,0 +1,1 @@
+chi 8 VERIFIED: 33 vertices 176 edges; 231 variables 1958 clauses; ed4346bfcd431f7aff4647ca38fafc996998bb35c40166d9cd8dcf082dbd2843

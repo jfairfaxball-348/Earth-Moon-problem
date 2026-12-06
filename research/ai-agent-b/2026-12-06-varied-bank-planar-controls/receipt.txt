@@ -1,0 +1,6 @@
+{'n': 33, 'cross_union': 118, 'overlap': 6, 'pages': [62, 56], 'diagonals': [0, 0]}
+{'n': 27, 'cross_union': 100, 'overlap': 0, 'pages': [50, 50], 'diagonals': [0, 0]}
+{'n': 29, 'cross_union': 108, 'overlap': 0, 'pages': [54, 54], 'diagonals': [0, 0]}
+{'n': 33, 'cross_union': 117, 'overlap': 7, 'pages': [93, 83], 'diagonals': [31, 28]}
+{'n': 27, 'cross_union': 97, 'overlap': 3, 'pages': [75, 71], 'diagonals': [25, 24]}
+{'n': 29, 'cross_union': 107, 'overlap': 1, 'pages': [80, 79], 'diagonals': [26, 26]}
