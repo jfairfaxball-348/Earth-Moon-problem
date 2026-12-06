@@ -807,3 +807,11 @@ If neither half has singleton contacts, one vertex of each half must see all of 
 Only nonclique masks remain in (51,30).
 
 For the preceding 50-edge proof, an independent enumeration of the five-mask missing graphs and bridge-degree allocations recovered only the stated star cases after the pair-cover and disjoint-pair tests. Receipt SHA-256 `479c52c2622bb5ae9bbdc1cc738872a6a6061eb8d9bf9a34dd15d328a65ad108`.
+
+## 6 December 2026, 05:42 UTC: all orientations of profile 1429 are closed
+
+The last outstanding orientation, slot 75, is exact UNSAT. Reconstructed its 848 linking cuts, 1,138 literal previously excluded graphs and 4,492 explicitly isomorphic excluded graphs. Each isomorphism was checked as a vertex permutation preserving the literal edge set, not merely as a hash match. Slot 76 was also replayed against 353 links and 400 excluded graphs. Receipts: `7eab07e16c77a6e24efccbc423b481c746dc915dd2f93683e7b3be2a81efef4b` (75), `da466bf6ea17381cc1d16cb3d2656104fe56e363a4c4afb5e802a8e01d21f82a` (76). The full profile audit covered all **136 orientations** and reconstructed the static contact tables, 7,195 links, 61 literal K9 supports, 1,318 literal geometry blocks and 4,712 permutation-backed blocks: `dc142cfc19c415fe1d177643c84c73f5b234ff1c15899551bdeeffc099f2bd27`. This brings the 55-edge opposite-six front to **162 of 163** closed profiles; 1415 remains in progress.
+
+### New saturated candidate bank: all 39 exact classes ruled out
+
+The 382 newly generated labels from the seven-five-contact branch and 279 labels from profile 1415 reduced by explicit edge-preserving permutations to 14 and 25 distinct classes respectively. The 14 seven-five-contact classes failed the exact two-triangulation split. Of the 25 opposite-six classes, 13 have checked four-vertex separators and 12 failed the exact split. No candidate in this bank is a witness. Representative bank SHA-256 `c5809802e510fd95ed96eac8c1034d1c656c0130aa3362612f9fd7e8fb85b762`; terminal ledger `f27f55cf4d85bc14a14f14606cd800f8c6736c23b66edcf0889a3fd17fe2a219`. These are exclusions of the emitted graphs, not of their parent search branches. The lower bound remains 9.
