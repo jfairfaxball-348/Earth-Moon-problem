@@ -280,6 +280,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | A 90-label graph has six separately active caps; one set of routed contacts blocks two inequivalent palettes. | [Both planar pages and direct colour replays](2026-12-06-two-routed-caps-six-active/README.md) |
 | 2026-12-06 | A 78-label four-donor graph combines Agent A's eight genuine joint palette losses with a new routed five-clique. | [Actual pages, sixteen marginal colourings and conditional quotient replay](2026-12-06-routed-corridor-joint-pressure/README.md) |
 | 2026-12-06 | Routed six-cliques work on both the 79-label joint corridor and an 83-label named-partition host. | [Two genuine drawings and independent audits](2026-12-06-routed-six-clique-controls/README.md) |
+| 2026-12-06 | A full-core 95-label redraw blocks seven palettes that previously coloured the entire graph, keeping all six older caps active. | [Before/after literal Hall check](2026-12-06-rewired-bank-against-live-palettes/README.md) |
 | 2026-12-06 | A 95-label full-core drawing has seven independently active caps; its newest bank blocks three distinct palettes. | [Both literal pages and direct Hall checks](2026-12-06-three-routed-banks-seven-active/README.md) |
 | 2026-12-06 | On the full-core 95-label drawing, the newest bank blocks at least 120 locally distinct palettes; each other bank blocks at least 75. | [Independent local-partition and colouring replay](2026-12-06-seven-bank-local-palette-census/README.md) |
 ## Where to pick up
