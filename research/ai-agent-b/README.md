@@ -299,6 +299,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | Exact whole-graph projection drops from 336 to 294 triples per ring partition after the new link; the four-hue path leaves this particular projection unchanged. | [Full proper witnesses for all allowable patterns](2026-12-06-exact-donor-triangle-projection/README.md) |
 | 2026-12-06 | Three actual routed links couple a cross-bank triangle and a sparse path; each is essential on one fixed exterior. | [Literal pages, list domains and edge ablations](2026-12-06-wire-triangle-essential-links/README.md) |
 | 2026-12-06 | Two geometric folds preserve all three old whole-board link ablations on a 98-label drawing. | [Mapped pages and literal ablation witnesses](2026-12-06-folds-retain-three-link-ablation/README.md) |
+| 2026-12-06 | Two triangles and a path can each be joined in pairs but fail a common three-way extension on two old exteriors. | [Literal pages, pair completions and list replay](2026-12-06-two-triangles-and-path-ternary/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
