@@ -1441,3 +1441,30 @@ Adding label **20** instead to the original 11-label group makes the common peel
 Separately, the six-gap, exactly-one-nonclique, **31-edge pinned-body** slice finished in the 26-vertex two-root family with sixteen common vertices and 48 core edges. The complete replay checked **250,420** pinned cores, **1,347,700** links, **36** labelled proper-nine cases and **26** distinct literal palettes, with no unresolved case in this slice.
 
 No certified ten-colour biplanar witness; the lower bound remains 9.
+
+## 6 December 2026, 14:10 UTC | Larger page-alignment split and dense paired flips
+
+**Order 33, same labelled donor as the previous entry.** Enlarge the movable group to `[20,13,16,22,9,14,15,18,19,27,29,32,3,4,23]` (the order of the first three assigned sources in this replay is **20, 13, 16**, irrespective of group order). The slice fixing 20 is the prior 14! closure. Excluding it, the checked capacity peel closed **512,052,710,400 alignments** across **444 pairwise-disjoint prefixes**; **1,479 three-image prefixes**, accounting for **708,443,366,400 alignments**, remain open under this test. Start at each possible image of 20 other than 20; recompute the preceding entry's upper-degree peel on each partial bijection. Return the full factorial count when the live set empties; otherwise branch over all unused images of 13 and then 16, stopping after the third assignment. Each recorded successful peel was checked using literal admissible source/target sets and an independent degree calculation. In particular, the entire `20 → 19` slice closes in 13 rounds, without branching: `19 | 17 | 26 | 28 | 24 | 8,21,25 | 7,11 | 5,6,10 | 12 | 2 | 0,1,30,31 | 3,4,9,13,14 | 15,16,18,20,22,23,27,29,32`. The previously reported smaller `20 → 19` slice is included here, not additional. These are counts of labelled alignments, not distinct graph isomorphism classes.
+
+**Constructive companion.** For each of six pairs of labelled 33-vertex triangulations below, make exactly one legal diagonal flip in each layer, with their flip menus determined independently in the two original embeddings. Check only unions with at least 183 edges and minimum degree at least nine. Of **25,192** flip pairs, **9,566** per-donor distinct unions met the filters. All had proper nine-colourings. An independent replay reconstructed the flip menus from rotation systems, re-applied the filters, and verified all 9,566 vertex partitions against the literal edges. No claim is made for candidates outside the filters. Within the filtered domain the counts for H0–H5 respectively were `1765, 1885, 1210, 1963, 1954, 789`.
+
+Exact graph6 inputs: pair F with each H row (all labels kept as encoded).
+```text
+F `OK?w{E?g???GBw?[@W????C??O??G??k??U???o??D???Y?k???C???Q??W?_oE??E?{??OhRT~??@ZK??C??RLK
+H0 `nrw??@??F?\o???????B?CW?@??BqCKA@^H_?qG?Bw?A@C??AD_??L_?@`??O@???PA??@GOCg???EcOB?_?@K__
+H1 `nrw??@??F?\o??C?A??a_Vo?O??OQCKO?P__Cu??aW??H???OD_?AD_?G`??AH@?C@A??@GCCg???EcOU???Oc_O
+H2 `nrw??@??F?\o??C?A??A_Vo?O??OO?b??P`_Cq??aW??J???SD_?AD_?G`??a?_?C@???PD?kg???EcOS?@AEG?@
+H3 `nrw??@??F?\o???????@?CG??aCK??AQ@]i_?mG?By_A@C??AD_??L_?D_??AAO??PA??@L?kg???EcOD???G?_@
+H4 `nrw??@??F?\o???????A?C[??_CO??AA@]g_?iG?By_A@C??AD_??L_?D_??@?o??@Q??@L?kg???EcOD?@AE?_@
+H5 `nrw??@??F?\o????A?????W??iCK??AQ@]i_?eG?`q_A?D??CF_??L_?Ch??AA???B???@L?{g???EcOD???G?_@
+```
+
+**Order 26, eight exterior gaps.** In the earlier two-root family with sixteen common vertices and 48 core edges, keep exactly five core contacts per outsider. Traverse the 69 triangle-free eight-gap types up to relabelling, with a canonical gap carrying the two pinned five-masks. Gap endpoints have disjoint masks, with the six uncovered core vertices forming a clique. The total is 141 edges; when deleting a core clique of size (k), the required contribution from its unpinned exterior contacts is at least `4*k - 3 - binom(k,2) - core_cut - pinned_contacts` by the Euler bound after deletion. The following three **pinned atlas slices** completed. All surviving literal palette records replayed with no unresolved outcome:
+
+| Atlas slice | Core entries | Link rejections | Literal proper-nine cases | Palette representatives |
+| --- | ---: | ---: | ---: | ---: |
+| Generic clique pins, 9 cross edges between the pins | 19,973 | 24,695 | 307 | 109 |
+| Generic clique pins, 0 cross edges between the pins | 4,950 | 1,087,209 | 51,649 | 16,138 |
+| Exactly one nonclique pin, complementary 33-edge body | 107,630 | 413,386 | 20,112 | 10,449 |
+
+No certified ten-colour biplanar witness; the lower bound remains 9.
