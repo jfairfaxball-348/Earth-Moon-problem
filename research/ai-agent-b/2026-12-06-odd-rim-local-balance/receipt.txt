@@ -1,0 +1,1 @@
+{'tested': 8200, 'all_proper_fans': 5715, 'margin_and_fans': 5291, 'short_rim_nonvacuous': 1703}
