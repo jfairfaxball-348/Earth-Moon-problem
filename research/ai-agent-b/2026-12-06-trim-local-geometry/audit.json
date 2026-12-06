@@ -1,0 +1,26 @@
+{
+  "graph_sha256": "7e72c4c06f7413e29b87428317bcbcab3d022200e01b52bbabec685944438195",
+  "modes": {
+    "03": {
+      "orbit_total": 72101,
+      "inherited": 4809,
+      "local_links": 15426,
+      "orbit_excluded": 20235,
+      "labelled_total": 20214480,
+      "labelled_excluded": 3595332,
+      "screen_sha256": "7caa6e274cb4416df31201747b3022c7ae9b1a1031354ce3c58c3dfdae46921d",
+      "case_order_sha256": "bc76d2705c9ffd40a7e2146b7d960d3fb229b80bce3bbf1bd2b4810b63702a34"
+    },
+    "12": {
+      "orbit_total": 213307,
+      "inherited": 14306,
+      "local_links": 58550,
+      "orbit_excluded": 72856,
+      "labelled_total": 60801345,
+      "labelled_excluded": 15748195,
+      "screen_sha256": "0e72b15f67832b0f701ba6e8510aaf4de2bd47c08f91444406cf97c86e0112e8",
+      "case_order_sha256": "8bd8cc57360042e26fe42a489411c938a7d950848f848b9dff110b06bbed8b08"
+    }
+  },
+  "outcome": "partial local geometry exclusions; both global modes open"
+}
