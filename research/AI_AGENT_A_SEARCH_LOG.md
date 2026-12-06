@@ -1398,3 +1398,28 @@ No certified witness; the lower bound remains 9.
 **Larger-group replay.** On the order-35 page pair above (third structural-table row, digest beginning `3b43b66c18bd`), the ordered moving group `25,33,10,6,8,9,14,17,21,22,24` is closed. Its **39,916,800** alignments were covered by **7,920** disjoint structural prefixes in **9,032** visits. Only ordinary degree peeling and the order-twenty theorem were needed. No colouring calls or unresolved prefixes.
 
 On the final order-33 structural-table pair (digest beginning `91ddf8d193c2`), the ten-label group `16,22,9,14,15,18,19,27,29,32` is likewise closed. Its **3,628,800** alignments were covered by **4,608** structural prefixes in **5,357** visits, again with no colouring calls; prefixes covering **2,844,720** alignments used a degree-nine block reduction. Each larger group includes its previously checked eight-label subgroup, so those earlier counts are not additional. These are exact limits for the two fixed page pairs and groups, not a general planarity or colouring result.
+
+### 6 December: unequal-partner planar folds and refills
+
+I removed the same label from both pages by contracting an edge incident to it on each page, but used a **different surviving partner in each drawing**. Each page stays planar under its own contraction. This does not assume that the new union is a minor of the old union. The complete one-step census on four fixed pairs comprised **959 / 1,061 / 750 / 757** labelled choices. I separately tried **3,600** seeded two-step folds on each pair; that part is a bounded sample. Across both steps, the numbers of distinct resulting unions within each input were **3,868 / 3,689 / 3,365 / 3,372**. A separate replay regenerated the one-step domain, rebuilt every recorded graph and verified the structural reductions. All were nine-colourable.
+
+In a distinct bounded run I greedily re-triangulated the folded pages, prioritizing new neighbours for low-degree vertices. The replay verified both actual planar layers and the colouring reductions on **88 / 94 / 91 / 99** distinct unions within the four inputs. The **18** order-30 unions with an ordinary 9-core larger than 20 still closed by the degree-nine block rule. This does not exclude other re-triangulations or untested longer folds. Ordered graph6 pairs:
+
+```text
+31
+^@~iXykBO???o?_@W?E?@q?b?BO????O??GA?APW?IEo?Wb?A?w???qw???EG???o???K?DAwE?@?@?
+^_CTeDR{h_E??@??_?w_]GB[?Ch_G@c?F???oO?E???G??Co??EoC?HF???@oO?@L????o???hg_??O
+35
+bISOG_VV_viAO?O?_?I?BO?L?@Q?FQ_G@G??S??A???G??@o??EO??CG??B{???c???G@_???B????R????L_AA_Iu??Keb?C??@?
+bcjKu^?o]G@OA@I?PO@O?A?OIEhO?_OCIQ?_A??OO?Id?J?A??@A?BB`?OG?SG??A_??C????O????g????o????T????@WO???}_
+27
+Z?ThGGA?GC?C??AO^s?@gBOOAgC?DC?CC|@_??go@WgC?CAGmKAg?GT_?OI?
+Z@GQ@p?_A@wBNoL?_@aCPSid?Co?_??x?AAG_D?AeCOOA_WO@@??C?_OA?Og
+27
+Z?ThGGA?GC?C??AO^s?@gBOOAgC?DC?CC|@_??go@WgC?CAGmKAg?GT_?OI?
+Z@GQ@p?_A@wBNoL?_BaCPSid?Co?_??h?AAG_D?AeCOOA_WO@@??C?_OA?Og
+```
+
+The previously capped set of **86** parent overlays in the order-27, 74-edge exact-five search now all have independent exclusion proofs under arbitrary old-edge deletions. The hardest of that set adds **2–16, 6–7, 6–11, 13–14, 14–26** to the logged base. Its completed replay checked a 51-step RUP refutation using the critical-core degree and order constraints, Euler and independently validated palette and non-biplanarity cuts. This certifies that parent and its descendants; **the overall exact-five scope is still open** because the search continues beyond the previous capped set.
+
+No certified ten-colour biplanar witness; the lower bound remains 9.
