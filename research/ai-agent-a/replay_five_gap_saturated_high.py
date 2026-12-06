@@ -39,9 +39,93 @@ def atlas48(j):
  return list(M.values())
 
 
-from replay_five_to_seven_sparse import gaps,work
 from replay_four_gap_saturated import atlas_bodies
 from concurrent.futures import ProcessPoolExecutor
+
+def all_triangle_free(n):
+ S=[()]
+ for k in range(n):
+  U={}
+  for E0 in S:
+   G=set(map(tuple,E0))
+   for m in range(1<<k):
+    N=tuple(bits(m))
+    if not G.isdisjoint(combinations(N,2)):continue
+    E=G|{(v,k)for v in N}
+    z=canon(k+1,E);assert z is not None
+    U.setdefault(z[0],z[0])
+  S=list(U)
+ return S
+def outsider_gaps():
+ P={}
+ for E in all_triangle_free(8):
+  if not E:continue
+  a,b=E[0];R=(a,b,*[u for u in range(8)if u not in (a,b)])
+  Q=tuple(sorted(ed(18+R.index(a),18+R.index(b))for a,b in E))
+  assert Q[0]==(18,19)
+  P.setdefault(len(E),[]).append(Q)
+ return P
+
+def work(q):
+ GAPS,i,(t,E0)=q;E=set(map(tuple,E0));N=Counter();out=[]
+ def ms(U):return sum(1<<u for u in U)
+ c={k:[ms(Q)for Q in combinations(C,k)if set(combinations(Q,2))<=E]for k in range(1,8)}
+ if c[7]:return i,t,{'CORE_K7':1},[]
+ tris=[ms(Q)for Q in combinations(C,3)if E.isdisjoint(combinations(Q,2))]
+ M={ms(U):U for U in combinations(C,5)if all(ms(U)&r for r in tris)}
+ a,b=ms(A),ms(B)
+ assert a in M and b in M
+ opp={u:set()for u in M}
+ for s in c[6]:
+  W=tuple(v for v in C if not s>>v&1)
+  for Q in combinations(W,5):
+   u=ms(Q);v=65535^s^u
+   if u in M and v in M:
+    opp[u].add(v);opp[v].add(u)
+ # At most two total edges below the 144 cap.
+ limit=[]
+ for k in (4,5,6):
+  for s in c[k]:
+   q=4*k-k*(k-1)//2-sum(((s>>u)^(s>>v))&1 for u,v in E)
+   q-=(s&a).bit_count()+(s&b).bit_count()
+   if q>0:limit.append((s,q))
+ qf=[(s,9-k-int(s&a==s)-int(s&b==s))for k in range(1,7)for s in c[k]]
+ qf=[(s,q)for s,q in qf if q<=6]
+ for kind,gaps in enumerate(GAPS):
+  involved={u for g in gaps for u in g}
+  if t==0 and len(involved)!=5:continue
+  V=tuple(u for u in X[2:]if u in involved)+tuple(u for u in X[2:]if u not in involved)
+  head={18:a,19:b}
+  P0=set(combinations(X,2))-set(gaps)|{R}|set(product(C,R))
+  def rec(k,m0,lim,k9):
+   if k==6:
+    if any(q>0 for q in lim):
+     N[kind,'EULER']+=1;return
+    # No-D completions give K9 for these J ranges, but no such filter
+    # is needed for enumerator correctness once the core atlas applies.
+    H=E|P0|{(u,x)for x,s in head.items()for u in M[s]};assert len(H)==144
+    L,w=linked(26,H)
+    if L:
+     assert verify(L,w[0]);N[kind,'LINK']+=1;return
+    N[kind,'COLOUR']+=1
+    out.append(dict(edges=sorted(H),scope=[i,kind]))
+    return
+   x=V[k];Z=set(M)
+   for v,s in head.items():
+    if ed(x,v)in gaps:Z.intersection_update(opp[s])
+   W=sorted(Z)
+   for s in W:
+    if t==0 and x in involved and s not in (a,b):continue
+    if x not in involved and s<m0:continue
+    if any(q==1 and s&h==h for q,(h,_)in zip(k9,qf)):
+     N[kind,'K9_PREFIX']+=1;continue
+    L=tuple(q-(s&w).bit_count()for (w,_),q in zip(limit,lim))
+    if any(q>min(w.bit_count(),5)*(5-k)for (w,_),q in zip(limit,L)):
+     N[kind,'EULER_PREFIX']+=1;continue
+    K=tuple(q-int(s&w==w)for (w,_),q in zip(qf,k9))
+    head[x]=s;rec(k+1,s if x not in involved else 0,L,K);del head[x]
+  rec(0,0,tuple(b for a,b in limit),tuple(b for a,b in qf))
+ return i,t,{f'{k}:{s}':v for (k,s),v in N.items()},out
 
 def both_nonclique():
  info={}
@@ -66,9 +150,9 @@ def main():
  import sys
  k=sys.argv[1]
  if k=='both':both_nonclique();return
- j=int(k);Z=atlas48(j);G=gaps(5);T=Counter();C0={}
+ j=int(k);Z=atlas48(j);G=outsider_gaps()[5];T=Counter();C0={}
  with ProcessPoolExecutor(3)as p:
-  for _,_,c,out in p.map(work,((G,48,i,q)for i,q in enumerate(Z)),chunksize=2):
+  for _,_,c,out in p.map(work,((G,i,q)for i,q in enumerate(Z)),chunksize=2):
    T.update(c)
    for q in out:
     E=set(map(tuple,q['edges']));s,P=canon(26,E)
@@ -79,6 +163,8 @@ def main():
     R=dict(zip(Q,P));assert {ed(R[u],R[v])for u,v in E1}==E
     assert sorted(R[v]for L in K for v in L)==list(range(26))
     assert all(ed(R[u],R[v])not in E for L in K for u,v in combinations(L,2))
- print('final',j,len(Z),sum(v for k,v in T.items()if k.endswith(':LINK')),
-       sum(v for k,v in T.items()if k.endswith(':COLOUR')),len(C0))
+ observed=(len(Z),sum(v for k,v in T.items()if k.endswith(':LINK')),
+           sum(v for k,v in T.items()if k.endswith(':COLOUR')),len(C0))
+ assert observed=={9:(63,22123,8111,1485),10:(6,0,0,0)}[j],observed
+ print('final',j,*observed)
 if __name__=='__main__':main()
