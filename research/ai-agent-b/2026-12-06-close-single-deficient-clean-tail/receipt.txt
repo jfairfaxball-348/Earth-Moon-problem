@@ -1,0 +1,1 @@
+Counter({'input_list_assignments': 6144, 'zero_group_covers': 2452, 'retained_K8': 2224, 'critical_assignments': 1066, 'proper_nine_checks': 228, 'representatives': 43, '8critical_factors': 30, 'nonempty_profiles': 14, 'low_edge_two_K7_representatives': 13})
