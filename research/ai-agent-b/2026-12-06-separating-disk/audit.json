@@ -1,0 +1,87 @@
+{
+  "state": "complete gate",
+  "graph_sha256": "7e72c4c06f7413e29b87428317bcbcab3d022200e01b52bbabec685944438195",
+  "local_block": "K6 join C4",
+  "shore": [
+    24,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "ports": [
+    0,
+    1,
+    25,
+    26
+  ],
+  "required_fill_union_size": 134,
+  "portal_diagonals": [
+    [
+      0,
+      25
+    ],
+    [
+      1,
+      26
+    ]
+  ],
+  "orbit_bijections": 25,
+  "coverage": {
+    "03": {
+      "total": 72101,
+      "labelled_total": 20214480,
+      "excluded_by_disk_gate": 72101,
+      "labelled_excluded_by_disk_gate": 20214480,
+      "newly_excluded_by_disk_gate": 51866,
+      "labelled_newly_excluded_by_disk_gate": 16619148,
+      "overlap_with_prior": 20235
+    },
+    "12": {
+      "total": 213307,
+      "labelled_total": 60801345,
+      "excluded_by_disk_gate": 205755,
+      "labelled_excluded_by_disk_gate": 53107199,
+      "newly_excluded_by_disk_gate": 137770,
+      "labelled_newly_excluded_by_disk_gate": 40383890,
+      "survives_disk_gate": 7552,
+      "labelled_survives_disk_gate": 7694146,
+      "survivor_already_excluded": 4871,
+      "survivor_already_excluded_weight": 3024886,
+      "overlap_with_prior": 67985
+    }
+  },
+  "zero_inner": {
+    "all": 429,
+    "unavailable_diagonal": 132,
+    "literal_nonplanar_blue": 297
+  },
+  "one_inner": {
+    "all": 1287,
+    "missing_diagonal": 372,
+    "nonplanar_blue": 915
+  },
+  "two_inner": {
+    "coincident_cross_sector_diagonal": 462,
+    "repeated_labelled_graphs": 462,
+    "distinct_graphs": 4620,
+    "missing_diagonal": 1260,
+    "nonplanar_blue": 3360
+  },
+  "three_inner": {
+    "degenerate": 12378,
+    "distinct_graphs": 17676,
+    "missing_diagonal": 4568,
+    "nonplanar_blue": 13108,
+    "repeated_labelled_graphs": 4092
+  },
+  "balanced_disk": {
+    "labelled_port_profiles": 50625,
+    "port_profiles_up_to_bank_relabel": 132,
+    "nonplanar_blue_cross_profiles": 123,
+    "planar_blue_cross_profiles": 9,
+    "blue_nonplanar": 11505,
+    "red_not_four_disk": 780
+  }
+}
