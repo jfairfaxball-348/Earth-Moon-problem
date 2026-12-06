@@ -1,0 +1,94 @@
+{
+  "roots": [
+    {
+      "root": "root-00",
+      "triangle_free_supports_without_independent_triple": 2146,
+      "palette_counts": [
+        84,
+        8
+      ],
+      "obstructing": 0
+    },
+    {
+      "root": "root-01",
+      "triangle_free_supports_without_independent_triple": 2104,
+      "palette_counts": [
+        9,
+        64
+      ],
+      "obstructing": 0
+    },
+    {
+      "root": "root-02",
+      "triangle_free_supports_without_independent_triple": 1875,
+      "palette_counts": [
+        15,
+        175
+      ],
+      "obstructing": 0
+    },
+    {
+      "root": "root-03",
+      "triangle_free_supports_without_independent_triple": 1930,
+      "palette_counts": [
+        15,
+        210
+      ],
+      "obstructing": 0
+    },
+    {
+      "root": "root-04",
+      "triangle_free_supports_without_independent_triple": 1786,
+      "palette_counts": [
+        9,
+        72
+      ],
+      "obstructing": 0
+    },
+    {
+      "root": "root-05",
+      "triangle_free_supports_without_independent_triple": 1793,
+      "palette_counts": [
+        15,
+        72
+      ],
+      "obstructing": 0
+    },
+    {
+      "root": "root-06",
+      "triangle_free_supports_without_independent_triple": 1975,
+      "palette_counts": [
+        9,
+        120
+      ],
+      "obstructing": 0
+    },
+    {
+      "root": "root-07",
+      "triangle_free_supports_without_independent_triple": 1972,
+      "palette_counts": [
+        8,
+        72
+      ],
+      "obstructing": 0
+    },
+    {
+      "root": "root-08",
+      "triangle_free_supports_without_independent_triple": 2102,
+      "palette_counts": [
+        9,
+        72
+      ],
+      "obstructing": 0
+    },
+    {
+      "root": "root-09",
+      "triangle_free_supports_without_independent_triple": 1972,
+      "palette_counts": [
+        9,
+        72
+      ],
+      "obstructing": 0
+    }
+  ]
+}
