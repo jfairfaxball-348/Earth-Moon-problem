@@ -197,6 +197,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | One literal old nine-palette extends to arbitrary forest growth distributed over all faces of any of the 163 fixed order-38 drawings. | [Unbounded two-list certificate](2026-12-06-unbounded-forest-fixed-drawings/README.md) |
 | 2026-12-06 | The 19-label terminal piece cannot force equal colours with at most three new labels or with any 2-degenerate new graph, even without cofacial exposure. | [Euler reduction and literal palette replay](2026-12-06-unexposed-left-degeneracy/README.md) |
 | 2026-12-06 | The right one-apex piece supplies both terminal relations with only one exposed page; up to ten original old-edge transfers cannot avoid that exposure in the two-piece seam. | [20 literal palettes and eleven certified old paths](2026-12-06-right-terminal-one-exposure/README.md) |
+| 2026-12-06 | Another 367 exactly-three-transfer order-38 splits allow arbitrary independent-vertex growth without needing ten colours. | [Literal subdivision cover and per-split palettes](2026-12-06-third-transfer-stars-lex/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
