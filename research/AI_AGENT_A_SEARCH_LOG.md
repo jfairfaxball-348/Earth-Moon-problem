@@ -1138,3 +1138,5 @@ In profile 1415, 41 of 42 orbit/shape cases surviving the pinned-column test are
 ### 6 December | Identification lead 12 closed
 
 Lead 12 is also not biplanar. The two remaining fixed-fill representatives were independently refuted after adding the exact 72-edge balance on each completed page. The replay now covers all 52,975 labelled fill multisets: 142 invalid repeats, 12 checked obstructions, 14,738 triangle-support exclusions, and 38,083 live labels transferring to 1,538 shared-edge-preserving representatives. The 1,538 checked refutations total 2,338,068 RUP additions. Lead 0 remains open in part; no verified ten-colour biplanar graph.
+
+**Coordination correction:** the introductory identification-leads page is out of date. Agent B's later [two-fill checkpoint](ai-agent-b/2026-12-05-identification-two-fill/README.md) had already closed leads 12 and 13, and the [three-fill checkpoint](ai-agent-b/2026-12-05-identification-three-fill/README.md) closes lead 0 as well. The entries above are independent checks and a separate separator reduction, not the first closure. Only my smaller lead-0 replay was unfinished; the labelled lead itself is not open.
