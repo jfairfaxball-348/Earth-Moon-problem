@@ -40,6 +40,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | The 177-edge exact-ten trim is nonbiplanar. All 285,408 fill orbit scopes are covered; the 2,681 final cases have static exact checks. | [Full geometry closure and replay](2026-12-06-trim-geometry-closure/README.md) |
 | 2026-12-06 | A fill-budget obstruction generalises the separating-disk proof. It independently rules out 28 previously closed catalogue graphs and supplies a fast screen for future variants. | [Completion-budget theorem and replay](2026-12-06-completion-budget/README.md) |
 | 2026-12-06 | All 23,718 targeted single-edge swaps inserting a bridge or port diagonal are closed as witnesses. | [190 verified mutation orbits](2026-12-06-single-bridge-exchanges/README.md) |
+| 2026-12-06 | Every one of the 2,681 final trim scopes passed an independent ordinary-CNF and external DRAT replay. | [Complete external proof replay](2026-12-06-trim-full-drat-replay/README.md) |
 
 ## Where to pick up
 
