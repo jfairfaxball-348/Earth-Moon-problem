@@ -314,6 +314,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | Alternating isolated-terminal tiles doubles exact clause width without a graph-order limit; actual builds reach 343 vertices and 40 flags. | [Construction, proofs and replayable generators](2026-12-06-arbitrary-signed-clause-expansion/README.md) |
 | 2026-12-06 | Real 59- and 96-vertex partial folds preserve the full graphs of Agent A’s two exact-ten odd rings as quotients. | [Physical lifts, labelled remaining folds and check](2026-12-06-agent-a-odd-ring-lifts/README.md) |
 | 2026-12-06 | Eight signed clauses yield a new 104-vertex exact-ten target and a real 129-vertex lift. | [Exact algebraic obstruction and checked planar pages](2026-12-06-eight-corner-colour-target/README.md) |
+| 2026-12-06 | Two real nonflag cross contacts convert the four-flag donor host to an exact NAND while leaving two flags free. | [14-label graph and conditional quotient proofs](2026-12-06-cross-contact-nand/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
