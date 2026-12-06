@@ -113,7 +113,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | Five pairs of old edges can switch pages together even though neither constituent move is legal alone. All 33,180 pairs across four labelled roots were checked. | [Literal opposite-page obstructions and independent replay](2026-12-06-coordinated-page-moves/README.md) |
 | 2026-12-06 | On seven dense roots no universal apex is possible under any page reassignment. On two further roots any split of the cone requires at least twelve old-edge transfers. | [Thin-edge obstructions, singleton palettes, and saturated-face refutations](2026-12-06-saturated-apex/README.md) |
 | 2026-12-06 | Eleven minimal factor templates cover the order-16 branch with one universal and two disjoint K7s. | [Matching normal form and exact replay](2026-12-06-two-disjoint-k7-factors/README.md) |
-| 2026-12-06 | No full clique expansion of any path or cycle can be both biplanar and ten-chromatic, for arbitrary bank sizes. | [Weighted palette formula and exact cross-edge obstructions](2026-12-06-cycle-clique-expansions-closed/README.md) |
+| 2026-12-06 | No full clique expansion of any outerplanar quotient can be both biplanar and ten-chromatic, for arbitrary bank sizes. | [Weighted palettes, cross-edge obstructions and clique gluing](2026-12-06-cycle-clique-expansions-closed/README.md) |
 
 ## Where to pick up
 

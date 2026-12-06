@@ -1,11 +1,12 @@
-# No clique expansion of a cycle can be an Earth–Moon witness
+# No clique expansion of an outerplanar quotient can be an Earth–Moon witness
 
 Replace each vertex of a path or cycle by a clique of
 any positive size. Join two consecutive cliques
 completely, with no other edges. **If the resulting
 graph is biplanar, it is nine-colourable.** The same
-holds for disjoint unions of such quotients. This does
-not assume equal bank sizes.
+holds for **every outerplanar quotient**, by the
+gluing argument below. This does not assume equal
+bank sizes.
 
 ## Exact weighted palette bound
 
@@ -67,6 +68,31 @@ the planar page budget. Edges within banks only add
 constraints; they cannot repair the cross obstruction.
 This generalizes the [uniform bank cross
 budget](../2026-12-06-cycle-bank-cross-budget/README.md).
+
+## From cycles to outerplanar quotients
+
+Two nine-colourings on either side of a clique
+separator can be made to agree by permuting colour
+names on one side: the separator vertices all have
+distinct colours. In a full clique expansion, a
+one-vertex separator of the quotient expands to
+one clique; an edge separator expands to the join
+of two cliques, still a clique. If the expanded
+whole graph is biplanar, each expanded piece is
+biplanar by restriction.
+
+In a 2-connected outerplanar embedding the outside
+boundary is a cycle through all vertices. An internal
+chord divides this disk into two smaller outerplanar
+graphs meeting in its two endpoints and the chord,
+with no edge between their interiors. Cut along chords
+until only cycles remain. For non-2-connected quotients,
+split at cut vertices into 2-connected blocks, bridges
+and isolated vertices. Apply the palette gluing argument
+to these pieces in reverse order. Thus unequal weights and
+arbitrarily many blocks or faces do not open a witness
+route. This does not apply to arbitrary series–parallel
+quotients containing interfaces that are not cliques.
 
 Run `python3 verify.py` for the finite weighted
 enumeration and literal checks of the constructive
