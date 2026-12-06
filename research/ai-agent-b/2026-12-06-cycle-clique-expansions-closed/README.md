@@ -1,0 +1,75 @@
+# No clique expansion of a cycle can be an Earth–Moon witness
+
+Replace each vertex of a path or cycle by a clique of
+any positive size. Join two consecutive cliques
+completely, with no other edges. **If the resulting
+graph is biplanar, it is nine-colourable.** The same
+holds for disjoint unions of such quotients. This does
+not assume equal bank sizes.
+
+## Exact weighted palette bound
+
+For an odd cycle of length 2r+1≥5 with positive bank
+sizes wᵢ and total N, its chromatic number is
+
+    max(maxᵢ(wᵢ + wᵢ₊₁), ceil(N/r)).
+
+The adjacent clique and the independent-set bound give
+the lower bound. For the upper bound, let k be an
+integer meeting both inequalities. At least one adjacent
+sum is strictly below k: if all are tight, the odd cycle
+makes all weights k/2, whose total exceeds rk. Remove
+one unit from each bank in the r-bank independent set
+that alternates from just beyond the slack edge. It
+meets every edge except that edge. The new demands
+satisfy both inequalities with k replaced by k−1: every
+tight edge lost a unit, and the total fell by r. If all
+demands are still positive, repeat. If a bank reaches
+zero, the positive demands lie in paths. A path can be
+coloured greedily from one end by assigning each bank
+any required number of colours not used by its preceding
+bank. The adjacent sums and single-bank sizes suffice.
+The final colour in each induction step goes to the
+independent set whose demands were reduced.
+
+Even cycles need only the adjacent-clique bound: give
+one bipartition prefix palettes and the other suffix
+palettes from the same k-colour list. For triangles
+the whole graph is a clique.
+
+## Biplanar consequence
+
+For a claimed ten-colour witness on an odd cycle, each
+adjacent sum is at most eight, since K₉ is not biplanar.
+Thus 9r+1≤N≤4(2r+1). The inequality rules out r≥4.
+The case r=3 forces N=28 and all adjacent sums eight,
+so all seven banks have size four.
+The cross-only graph has 112 edges. It is triangle-free
+and two planar pages can hold at most 4N−8=104 of
+its edges.
+
+For r=2 there are just N=19 or 20. At 20 every adjacent
+sum is eight and all sizes are four. At 19 the total
+adjacent deficit from eight is two. Up to the cycle's
+symmetries it is concentrated at one edge or distributed
+on two edges at distance one or two. Solving the odd
+cyclic equations gives the four rows below.
+
+| Clique sizes around the cycle | N | Cross edges | Maximum across two planar pages |
+|---|---:|---:|---:|
+| (3,3,5,3,5) | 19 | 69 | 68 |
+| (3,4,4,3,5) | 19 | 70 | 68 |
+| (3,4,4,4,4) | 19 | 72 | 68 |
+| (4,4,4,4,4) | 20 | 80 | 72 |
+
+Cross edges alone are triangle-free, so all four violate
+the planar page budget. Edges within banks only add
+constraints; they cannot repair the cross obstruction.
+This generalizes the [uniform bank cross
+budget](../2026-12-06-cycle-bank-cross-budget/README.md).
+
+Run `python3 verify.py` for the finite weighted
+enumeration and literal checks of the constructive
+palette argument. This excludes full clique expansions;
+it does not exclude edited constructions that delete
+some original cross edges and add other edges or gadgets.
