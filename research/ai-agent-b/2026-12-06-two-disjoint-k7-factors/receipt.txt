@@ -1,0 +1,2 @@
+Counter({'shapes': 99, 'not_vertexcritical': 44, 'not_relatively_edgecritical': 20, 'factored_decks': 19, 'different_components': 16, 'transpose_aliases': 8})
+Counter({(55, 1): 5, (55, 2): 1, (59, 2): 1, (56, 1): 1, (57, 1): 1, (58, 1): 1, (59, 1): 1})
