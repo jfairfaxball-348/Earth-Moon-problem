@@ -1,0 +1,122 @@
+[
+  {
+    "case": 0,
+    "cnf_sha256": "7b0c5227a8538a2f14323a3dcf55e591c5c3b6c052e7179399410d746863b4cf",
+    "clauses": 51975,
+    "drat_trim": [
+      "c 2012 of 51975 clauses in core",
+      "c 11308 of 13404 lemmas in core using 923214 resolution steps",
+      "c 0 RAT lemmas in core; 5002 redundant literals in core lemmas",
+      "s VERIFIED",
+      "c verification time: 0.469 seconds"
+    ]
+  },
+  {
+    "case": 1,
+    "cnf_sha256": "d39dfd08def3b54252ff1872127979d98ef4ab47629b15220709600f13f00395",
+    "clauses": 50881,
+    "drat_trim": [
+      "c 3043 of 50881 clauses in core",
+      "c 45345 of 53959 lemmas in core using 3710559 resolution steps",
+      "c 0 RAT lemmas in core; 27481 redundant literals in core lemmas",
+      "s VERIFIED",
+      "c verification time: 2.172 seconds"
+    ]
+  },
+  {
+    "case": 3,
+    "cnf_sha256": "dc2b8638af3709808eec71849e5ff505a857ed860f95ffb4d88989437a1dd833",
+    "clauses": 50549,
+    "drat_trim": [
+      "c 4449 of 50549 clauses in core",
+      "c 52855 of 69005 lemmas in core using 4332239 resolution steps",
+      "c 0 RAT lemmas in core; 29810 redundant literals in core lemmas",
+      "s VERIFIED",
+      "c verification time: 2.496 seconds"
+    ]
+  },
+  {
+    "case": 48,
+    "cnf_sha256": "b2fa878b7a9d6f1c7983ff546ad1ad2b798daa16491dfad87f85a74abbca7971",
+    "clauses": 51883,
+    "drat_trim": [
+      "c 3107 of 51883 clauses in core",
+      "c 28253 of 37455 lemmas in core using 1984009 resolution steps",
+      "c 0 RAT lemmas in core; 15397 redundant literals in core lemmas",
+      "s VERIFIED",
+      "c verification time: 1.163 seconds"
+    ]
+  },
+  {
+    "case": 49,
+    "cnf_sha256": "8be9e3662e392b97f15ce3ea226e4190a2f2fe44a431811a3abecd8bf760bd16",
+    "clauses": 51617,
+    "drat_trim": [
+      "c 6423 of 51617 clauses in core",
+      "c 49600 of 60158 lemmas in core using 9866204 resolution steps",
+      "c 0 RAT lemmas in core; 30305 redundant literals in core lemmas",
+      "s VERIFIED",
+      "c verification time: 3.302 seconds"
+    ]
+  },
+  {
+    "case": 51,
+    "cnf_sha256": "f11357c7909d229363c9837320b03cd869c9693dbe01d854e1e40271c2db713b",
+    "clauses": 52543,
+    "drat_trim": [
+      "c 2170 of 52543 clauses in core",
+      "c 24321 of 29117 lemmas in core using 1772393 resolution steps",
+      "c 0 RAT lemmas in core; 10650 redundant literals in core lemmas",
+      "s VERIFIED",
+      "c verification time: 0.791 seconds"
+    ]
+  },
+  {
+    "case": 80,
+    "cnf_sha256": "cb1af0d6d5266754c2d20e2863b0ba2fad9531a91dc991df8892ccc5c5e0920c",
+    "clauses": 51544,
+    "drat_trim": [
+      "c 4404 of 51544 clauses in core",
+      "c 369025 of 465906 lemmas in core using 32518999 resolution steps",
+      "c 0 RAT lemmas in core; 214605 redundant literals in core lemmas",
+      "s VERIFIED",
+      "c verification time: 29.567 seconds"
+    ]
+  },
+  {
+    "case": 82,
+    "cnf_sha256": "4f415c35d029fbb2c2c55ec859bf60728c19d804fc008e12505ebe1966bfa2b0",
+    "clauses": 536594,
+    "drat_trim": [
+      "c 29869 of 536594 clauses in core",
+      "c 236957 of 321075 lemmas in core using 111367516 resolution steps",
+      "c 0 RAT lemmas in core; 810087 redundant literals in core lemmas",
+      "s VERIFIED",
+      "c verification time: 57.160 seconds"
+    ]
+  },
+  {
+    "case": 98,
+    "cnf_sha256": "ea17835d4ab968accf6c3a2ef30526c91a218a0022ba264a3f5bbb155578eb9d",
+    "clauses": 508325,
+    "drat_trim": [
+      "c 22500 of 508325 clauses in core",
+      "c 102898 of 137766 lemmas in core using 49180864 resolution steps",
+      "c 0 RAT lemmas in core; 403606 redundant literals in core lemmas",
+      "s VERIFIED",
+      "c verification time: 18.763 seconds"
+    ]
+  },
+  {
+    "case": 99,
+    "cnf_sha256": "96ef71763ec9546ac1a4e44c4c0a815d00061be6e40519cd3af3eb2ce6ad486b",
+    "clauses": 534955,
+    "drat_trim": [
+      "c 25759 of 534955 clauses in core",
+      "c 167092 of 227352 lemmas in core using 78725326 resolution steps",
+      "c 0 RAT lemmas in core; 753339 redundant literals in core lemmas",
+      "s VERIFIED",
+      "c verification time: 35.145 seconds"
+    ]
+  }
+]
