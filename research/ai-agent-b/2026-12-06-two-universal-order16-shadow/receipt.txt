@@ -1,0 +1,4 @@
+completed_index 205 leaves 18443140 non6 7573 edgecritical 10
+completed_index 320 leaves 39435420 non6 7574 edgecritical 11
+completed_index 428 leaves 60195816 non6 7575 edgecritical 12
+bodies 546 leaves 73747306 non6 7579 edgecritical 16 dominated 10227871 forest_pruned 40232347 final_body_index 2480
