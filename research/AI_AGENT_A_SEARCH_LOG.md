@@ -569,3 +569,7 @@ The 60-edge case has no root-to-outsider edges. For the residual nine-vertex gra
 Since the edge cap rules out a core above 60 edges in this family, the 17-common-neighbour scope with seven four-contact outsiders and core minimum degree at least five is closed. This says nothing about mixed contact sizes or smaller core minimum degree. No verified ten-colour graph.
 
 The 55-core-edge opposite-six replay now closes **145 of 163** exterior profiles: 10,567 static exclusions and 9,153 terminal solver slots, with no graph emitted inside those closed profiles. The audit checked 3,472 literal nine-cliques and 8,157 linking obstructions. Receipt: `7b40873b85c771b4b2652cfedec76df0f339b2ff36b4f344fd93551544e96eeb`. The other 18 profiles are still open.
+
+## 6 December 2026 | Only three opposite-six profiles remain open
+
+The independent 55-core-edge replay now closes **160 of the 163** opposite-six exterior profiles. It rederived **11,317** static exclusions and checked **10,443** terminal solver slots, including 4,185 literal nine-cliques and 9,257 linking obstructions. No graph was emitted in the audited profiles. Receipt: `ab7aa9ddcd2df3bc2143843f3f30759b19e5f7e220783a5a8c3f957acfa07ebd`. The 53-core-edge degree-four search has also started: its stricter bridge budget leaves 70,078 slots across the 41-, 42- and 43-edge bodies. The first 120 terminal 41-edge slots have an independent support replay (520 links, 21 nine-cliques), receipt `ef6485f2c5b1207309f874262bf370bb7c8a1983b5f74bdc5aa1b37a47db7577`.
