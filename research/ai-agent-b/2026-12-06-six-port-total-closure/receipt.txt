@@ -1,0 +1,2 @@
+21 {'rainbow': 53342, 'literal': 372, 'relabelled': 550} {'representatives': 251, 'proof_branch_nodes': 17081, 'palettes': 26403}
+33 {'rainbow': 1107383, 'literal': 151, 'relabelled': 34} {'representatives': 121, 'proof_branch_nodes': 849, 'palettes': 6972}
