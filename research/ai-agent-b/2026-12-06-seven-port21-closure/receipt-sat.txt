@@ -1,0 +1,2 @@
+21 7 {'literal': 7042, 'rainbow': 109172, 'relabelled': 66} host proofs: 578
+s VERIFIED 65212 56189
