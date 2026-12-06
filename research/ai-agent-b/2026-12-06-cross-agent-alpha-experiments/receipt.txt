@@ -1,0 +1,1 @@
+verified {'alignment': 22, 'polish': 22, 'exchange': 12} min_independent_four_sets {27: 32, 28: 151, 30: 516}
