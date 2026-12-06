@@ -1500,3 +1500,53 @@ Replay six-sets (each character is one base-36 vertex label, e.g. a=10; spaces s
 For the F/H0 and F/H1 pairs only, an additional legal flip on either page was completely checked from every already accepted two-flip parent. The two domains generated **474,510** legal third moves. After retaining at least 183 edges, minimum degree nine, and deduplicating within each donor, there were **162,846** labelled unions. Of those, **132,921** inherit a proper parent palette and **29,925** have fresh proper nine-colourings. A separate replay reconstructed the menus from rotations and checked the inherited/fresh split and all fresh partitions. This closes the stated third moves from accepted parents; it does not cover paths going through a parent that failed either of the filters.
 
 No certified ten-colour biplanar witness; the lower bound remains 9.
+
+## 6 December 2026, 14:40 UTC | Five-port constraints and a certified nine-colour donor
+
+**Five ports in the same cyclic order on both pages.** This sharpens [Agent B's common-face threshold](ai-agent-b/2026-12-06-common-face-port-threshold/README.md). Add the five boundary edges at no cost to planarity, putting each shortcut in its named face. The five possible diagonals have crossing graph a 5-cycle. In a patch, all old diagonals are drawn on the *other* side of the named faces, so at most four can be present: the crossing cycle cannot be split between two noncrossing classes. In the reserved faces any four diagonals can be added, since deleting one vertex from the crossing cycle leaves a path.
+
+Suppose two patches have no common nine-colour port partition and no local chord or cofacial-contraction witness. Then exactly one patch allows five distinct port colours. In fact, a patch with an old diagonal can fill all four others and must allow that rainbow partition. A patch with no rainbow must consequently be a bare pentagon and allow every one of the five single-diagonal identifications as a colour partition (fill the other four diagonals). If neither patch has a rainbow they share those partitions. If both have a rainbow they already match.
+
+The rainbow patch must therefore forbid every single-diagonal pattern. For each of its missing diagonals, the endpoints can be identified in both pages along the two reserved faces. Unless this alone gives a local witness, the resulting nine-colouring lifts to a port pattern that merges that pair. It must also merge **a disjoint, crossing, missing diagonal**, since a pentagon has no independent triple. Thus the missing diagonals in the rainbow patch have no isolated vertex in the crossing cycle. It must exhibit double-merge patterns covering all its missing diagonals (at least three double patterns in the bare/bare case). This keeps only **31 of 961** ordered diagonal profiles after the local tests: bare/bare, and 15 possible nonempty proper missing sets on one side, with either orientation. The 31 are possible abstract profiles, not found patches.
+
+There is also an exterior-degree test for the rainbow side. In any double-merge partition there are six colours unused on the five ports. For each unused colour and each merged pair, a two-colour component must connect the endpoints; else exchanging colours in only one endpoint's component would produce a forbidden single-merge partition. Every endpoint of a missing diagonal on that side consequently needs at least **six distinct nonport neighbours**. This is necessary, not sufficient. In a concrete test, carved same-order five-port faces on two independently certified nine-chromatic order-25 donors, with at most four face-edge deletions per page, at most seven total, boundaries of length at most eight, and one transposition on page two matching the four shared ports. All **1,052** resulting donor-distinct patch records (730 and 322) had a checked literal nine-colouring rainbow on the ports. Those patches cannot supply the bare, rainbow-forbidden side under any cyclic identification.
+
+**Geometry-first alignment on the saturated order-25 donor.** Both original 25-label donors have a checked nine-colouring and independent no-eight RUP proofs (2,039 steps for the sparse 124-edge donor and 1,933 for the saturated donor below). On the saturated donor, the first and second pages each have 69 edges. Kept all labels outside the group `[9,15,1,2,3,5,6,7,8,10,13,16,17,20,21,22,23,24]` fixed, and required at least 136 edges and minimum degree nine in the union. A cheap overlap/degree matching bound gave 21 nonempty two-image prefixes when fixing images of 9 then 15; it was used as a relaxed pruning guide, not proof of the final count. Exact enumeration and an independent search without Hall pruning reconstructed the same **7,860** alignments. All gave distinct labelled unions with exactly 136 edges and all had literal proper eight-or-fewer colourings (2,138 with six, 5,492 with seven, 230 with eight in the saved receipts). Full minimum degree is only a scope condition; the original saturated donor has lower-degree vertices and is not among these unions. A separate bounded run, with a 14-label group and without the minimum-degree condition, tested 3,500 further actual alignments with at least 137 edges; all had checked at-most-eight palettes. Neither test is an exclusion of arbitrary embeddings or orders.
+
+Exact saturated donor inputs, graph6:
+```text
+X?W?gCACgD?xyRCoLDOEGGOoopk?K??[A?EA??__?GE??OZ@`C?
+X@_qPhWqAOxE@?H?oAbhEFgDIG??`C?`DA?O_C?OC?pO?c??C?o
+```
+
+**Replays from the earlier lanes.** The previous **162,846** third-flip unions on order 33 all in fact admit proper eight-colourings: 132,925 inherited and 29,921 fresh literal partitions, independently replayed. The dense independent-six obstruction also extended from the prior 15-label group to **16 labels** by releasing label 8. On the whole enlarged group, at least 184 edges and minimum degree nine force independence number at least six. The independently rebuilt formula used 576 six-sets, 14,944 variables and 42,480 clauses; it included no palette cuts and its **157,578** RUP clauses checked. The 18-label extension timed out and remains open. The following are the 336 additional six-sets for the 16-label replay, in base 36 as above:
+```text
+038afn 038bfn 038bnr 038brw 039bfn 039jst 03aiot 03aiqt 03ajkq 03amnr 03biqr 048air 048ajr 048anr
+048bjq 048bqr 049ais 049ist 04afno 04aiqr 04ajqr 04biqr 04biqt 04bnqr 06hmnr 078fiq 078fmn 078fnq
+078hmr 078iqt 078ist 078jqr 078jqt 078jst 078knr 078mnq 078mnr 078nqr 07fmnq 07hmnr 07hnot 07mnqr
+08afiq 08afmn 08ahmr 08aiqt 08aist 08aknr 08amnq 08amnr 08bfnq 08biqt 08bist 08bjqr 08bjqt 08bjst
+08bknr 08bmnr 08bnqr 0afmnq 0ahmnr 0amnqr 0bhnot 138afl 138afn 138afp 138bfl 138bfn 138bfp 138blr
+138bnr 138brw 139bfl 139bfn 13bfip 13biqr 148bjp 148bjq 148bqr 14aflq 14bflq 14bhlr 14biqr 14biqt
+14blmr 14blqr 14blrw 14bnqr 16ghnt 16gjkp 178fnq 178ghp 178hlr 178jmp 178knr 178lmr 178mnr 178nqr
+179flm 17flmq 17hnot 18aghp 18ajmp 18aknr 18almr 18amnr 18bfnq 18bghp 18bjmp 18bknr 18blmr 18bmnr
+18bnqr 19bflm 1aflmq 1bflmq 1bhnot 1ghnot 238afl 239afl 239bfl 239bfn 239jst 23afnp 23ahnp 23ahnr
+23aiot 23aiqt 23ajkq 23ajot 23ajqt 23amnr 23anot 23bfip 23biqr 23bjqt 26fmnp 26ghnt 26gjkp 26hlmr
+278fip 278fiq 278flm 278flq 278fmn 278fmp 278fnp 278fnq 278ghp 278hlr 278hmp 278hmr 278hnp 278hnr
+278iqt 278jkp 278jmp 278jqr 278jqt 278knr 278lqr 278lrw 278nqr 278nqt 279flm 27flmq 27fmno 27fmnp
+27hlmr 27hnot 27lmqr 28afiq 28aflq 28afmp 28afnp 28aghp 28ahlr 28ahmp 28ahnp 28ahnr 28ajkp 28ajmp
+28ajqt 28aknr 28alqr 28alrw 28anqr 28anqt 28bfnq 28bghp 28biqt 28bjmp 28bknr 28bnqt 29bflm 2bhnot
+2ghnot 359adf 359adl 359adn 359adw 359afl 359bdf 359bdl 359bdn 359bdw 359bef 359bel 359bew 359bfl
+359bfn 359cdf 359cdn 359cfi 359cht 359chw 359cis 359cjs 359cjt 359cst 359dfl 359djt 359dlt 359dnt
+359jst 35adfl 35adfo 35adfp 35adjq 35adlr 35adnr 35adow 35aiot 35aiqt 35ajkq 35bdqr 35beow 35beqw
+35bfip 35biqr 35cdqr 35cdqt 35cfip 35ciot 35ciqr 35ciqt 35cjkq 35cjqt 35djqr 35djqt 38adkl 38adkw
+38ajqt 38anqt 38beip 38beiq 38beit 38beqt 38biqt 38bnqt 38ciqt 39cdfi 39cdfm 39cdfn 39cdit 39cdmn
+39cdnt 39cfmn 39cghw 39chnt 39cist 39cjms 39ckns 39cmns 39cnst 39dflm 39dfmn 39eflm 3adjkq 3ajkqr
+3bdkqr 3bekow 3bekqw 3cdkqr 3cgjkq 459dhl 459dhw 459djs 459dls 48adfl 48adfm 48adfn 48adfp 48afiq
+48afmp 48afmq 48agjp 48agjq 48agkl 48agkn 48aglt 48aglw 48agnp 48agnq 48ajkp 48ajkq 48befp 48bejm
+48bejp 48bejq 48bekq 48bemp 48bemq 48bjmp 48ehmr 48ehnr 48emqr 48enqr 49cdfm 49cdfn 49cdgh 49cdgi
+49cdhw 49cdis 49cdit 49cdjm 49cdks 49cdmn 49cdnt 49cdst 49cfmn 49cghm 49cist 49cjks 49ckns 49cnst
+```
+
+The order-26 eight-gap generic clique-pin slice with **one** cross edge between the pins also completed: 11,126 core entries, 2,020,528 link rejections, 46,461 literal proper-nine cases, and 19,220 distinct palette representatives. All palettes replayed, with no unresolved graph in this slice. This does not close the other pin atlases.
+
+No certified ten-colour biplanar witness; the lower bound remains 9.
