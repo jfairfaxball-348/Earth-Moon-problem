@@ -240,6 +240,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [Fixed books on one new edge](./2026-12-06-fixed-edge-books/README.md): the same old palette extends any number of new triangles sharing one hinge, on the 163 fixed drawings.
 - [Cooperative eighth-transfer pairs](./2026-12-06-cooperative-eight-adjacent-pair/README.md): all 158 split/page scopes stay nine-colourable after one adjacent pair, under arbitrary old re-embedding.
 - [Left growth with two new page triangles](./2026-12-06-left-two-page-triangle-reduction/README.md): arbitrary old re-embedding still preserves different terminal colours when the two new-induced pages contain at most two triangles combined.
+| 2026-12-06 | Saturated or one-deficit cores force a two-page corner budget on external attachments; the first exact-ten right quotient cannot split. | [Boundary proof and labelled replay](2026-12-06-near-saturated-boundary-budget/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
