@@ -1,0 +1,1 @@
+15000 exact interval checks, 12668 long loose threads, 1020 short palette reductions
