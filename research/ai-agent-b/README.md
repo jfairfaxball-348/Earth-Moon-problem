@@ -225,6 +225,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [Colour-aware odd-cycle occupancy](./2026-12-06-colour-aware-odd-cycle-occupancy/README.md): closes all 2,934 seven-cycle drawing/page patterns with the same old palette; only twelve five-cycle patterns survive the relaxation. Independent replay included.
 - [Alternate fixed-drawing palette](./2026-12-06-fixed-five-alternate-palette/README.md): closes all 5-, 7- and 9-cycles on fixed drawings 125 and 130; eight five-cycle patterns remain, on 47 and 50.
 - [Fixed-drawing unicyclic theorem](./2026-12-06-all-fixed-unicyclic-except-triangles/README.md): any number of new trees and unicyclic components without triangles extend in every one of the 163 fixed rotations, using one palette per drawing.
+- [Cooperative six-transfer star domains](./2026-12-06-cooperative-six-star-domains/README.md): one universal old nine-palette for every cooperative six-transfer assignment, covering arbitrary independent growth and old page re-embedding.
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
