@@ -1,0 +1,2 @@
+59 15 1 Counter({'forest_list_sets': 9475, 'adjacency_scopes': 1113, 'critical': 15}) Counter({'group_covers': 140, 'retained_K8': 115, '8critical_factors': 1}) 25
+60 1005 9 Counter({'forest_list_sets': 17000, 'adjacency_scopes': 1757, 'critical': 1005}) Counter({'group_covers': 710, 'retained_K8': 589, '8critical_factors': 9}) 121
