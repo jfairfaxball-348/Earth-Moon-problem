@@ -1,0 +1,217 @@
+{
+  "state": "finished",
+  "counts": {
+    "distinct_pair_tests": 25755,
+    "existing_nine": 5509,
+    "fixed_page_nonplanar": 20163,
+    "single_shared_edge_impossible": 26,
+    "new_colour_SAT": 57
+  },
+  "seconds": 8.49387920800018,
+  "families": [
+    {
+      "source": "sweep-1206-0140-recombined/pages/new-page-pair-00.json",
+      "possibilities": 754,
+      "records": 754,
+      "result": "complete"
+    },
+    {
+      "source": "sweep-1206-0140-recombined/pages/new-page-pair-01.json",
+      "possibilities": 758,
+      "records": 758,
+      "result": "complete"
+    },
+    {
+      "source": "sweep-1206-0140-recombined/pages/new-page-pair-02.json",
+      "possibilities": 757,
+      "records": 757,
+      "result": "complete"
+    },
+    {
+      "source": "sweep-1206-0140-recombined/pages/new-page-pair-03.json",
+      "possibilities": 756,
+      "records": 756,
+      "result": "complete"
+    },
+    {
+      "source": "sweep-1206-0140-recombined/pages/new-page-pair-04.json",
+      "possibilities": 758,
+      "records": 758,
+      "result": "complete"
+    },
+    {
+      "source": "sweep-1206-0140-recombined/pages/new-page-pair-05.json",
+      "possibilities": 759,
+      "records": 759,
+      "result": "complete"
+    },
+    {
+      "source": "sweep-1206-0140-recombined/pages/new-page-pair-06.json",
+      "possibilities": 758,
+      "records": 758,
+      "result": "complete"
+    },
+    {
+      "source": "sweep-1206-0140-recombined/pages/new-page-pair-07.json",
+      "possibilities": 759,
+      "records": 759,
+      "result": "complete"
+    },
+    {
+      "source": "sweep-1206-0140-recombined/pages/new-page-pair-08.json",
+      "possibilities": 760,
+      "records": 760,
+      "result": "complete"
+    },
+    {
+      "source": "sweep-1206-0140-recombined/pages/new-page-pair-09.json",
+      "possibilities": 757,
+      "records": 757,
+      "result": "complete"
+    },
+    {
+      "source": "sweep-1206-0140-recombined/pages/new-page-pair-10.json",
+      "possibilities": 757,
+      "records": 757,
+      "result": "complete"
+    },
+    {
+      "source": "sweep-1206-0140-recombined/pages/new-page-pair-11.json",
+      "possibilities": 759,
+      "records": 759,
+      "result": "complete"
+    },
+    {
+      "source": "sweep-1206-0140-recombined/pages/new-page-pair-12.json",
+      "possibilities": 757,
+      "records": 757,
+      "result": "complete"
+    },
+    {
+      "source": "sweep-1206-0140-recombined/pages/new-page-pair-13.json",
+      "possibilities": 757,
+      "records": 757,
+      "result": "complete"
+    },
+    {
+      "source": "sweep-1206-0140-recombined/pages/new-page-pair-14.json",
+      "possibilities": 757,
+      "records": 757,
+      "result": "complete"
+    },
+    {
+      "source": "sweep-1206-0140-recombined/pages/new-page-pair-15.json",
+      "possibilities": 757,
+      "records": 757,
+      "result": "complete"
+    },
+    {
+      "source": "sweep-1206-0140-recombined/pages/new-page-pair-16.json",
+      "possibilities": 757,
+      "records": 757,
+      "result": "complete"
+    },
+    {
+      "source": "sweep-1206-0140-recombined/pages/new-page-pair-17.json",
+      "possibilities": 759,
+      "records": 759,
+      "result": "complete"
+    },
+    {
+      "source": "sweep-1206-0140-recombined/pages/new-page-pair-18.json",
+      "possibilities": 758,
+      "records": 758,
+      "result": "complete"
+    },
+    {
+      "source": "sweep-1206-0140-recombined/pages/new-page-pair-19.json",
+      "possibilities": 757,
+      "records": 757,
+      "result": "complete"
+    },
+    {
+      "source": "sweep-1206-0140-recombined/pages/new-page-pair-20.json",
+      "possibilities": 757,
+      "records": 757,
+      "result": "complete"
+    },
+    {
+      "source": "sweep-1206-0140-recombined/pages/new-page-pair-21.json",
+      "possibilities": 757,
+      "records": 757,
+      "result": "complete"
+    },
+    {
+      "source": "sweep-1206-0140-recombined/pages/new-page-pair-22.json",
+      "possibilities": 757,
+      "records": 757,
+      "result": "complete"
+    },
+    {
+      "source": "sweep-1206-0140-recombined/pages/new-page-pair-23.json",
+      "possibilities": 757,
+      "records": 757,
+      "result": "complete"
+    },
+    {
+      "source": "sweep-1206-0140-recombined/pages/new-page-pair-24.json",
+      "possibilities": 757,
+      "records": 757,
+      "result": "complete"
+    },
+    {
+      "source": "sweep-1206-0140-recombined/pages/new-page-pair-25.json",
+      "possibilities": 758,
+      "records": 758,
+      "result": "complete"
+    },
+    {
+      "source": "sweep-1206-0140-recombined/pages/new-page-pair-26.json",
+      "possibilities": 757,
+      "records": 757,
+      "result": "complete"
+    },
+    {
+      "source": "sweep-1206-0140-recombined/pages/new-page-pair-27.json",
+      "possibilities": 757,
+      "records": 757,
+      "result": "complete"
+    },
+    {
+      "source": "sweep-1206-0140-recombined/pages/new-page-pair-28.json",
+      "possibilities": 757,
+      "records": 757,
+      "result": "complete"
+    },
+    {
+      "source": "sweep-1206-0140-recombined/pages/new-page-pair-29.json",
+      "possibilities": 760,
+      "records": 760,
+      "result": "complete"
+    },
+    {
+      "source": "sweep-1206-0140-recombined/pages/new-page-pair-30.json",
+      "possibilities": 759,
+      "records": 759,
+      "result": "complete"
+    },
+    {
+      "source": "sweep-1206-0140-recombined/pages/new-page-pair-31.json",
+      "possibilities": 757,
+      "records": 757,
+      "result": "complete"
+    },
+    {
+      "source": "sweep-1206-0140-recombined/pages/new-page-pair-32.json",
+      "possibilities": 757,
+      "records": 757,
+      "result": "complete"
+    },
+    {
+      "source": "sweep-1206-0140-recombined/pages/new-page-pair-33.json",
+      "possibilities": 757,
+      "records": 757,
+      "result": "complete"
+    }
+  ]
+}
