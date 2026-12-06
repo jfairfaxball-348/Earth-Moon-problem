@@ -281,6 +281,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | A 78-label four-donor graph combines Agent A's eight genuine joint palette losses with a new routed five-clique. | [Actual pages, sixteen marginal colourings and conditional quotient replay](2026-12-06-routed-corridor-joint-pressure/README.md) |
 | 2026-12-06 | Routed six-cliques work on both the 79-label joint corridor and an 83-label named-partition host. | [Two genuine drawings and independent audits](2026-12-06-routed-six-clique-controls/README.md) |
 | 2026-12-06 | A 95-label full-core drawing has seven independently active caps; its newest bank blocks three distinct palettes. | [Both literal pages and direct Hall checks](2026-12-06-three-routed-banks-seven-active/README.md) |
+| 2026-12-06 | A real cross-bank fan on the complementary seam blocks a base palette and avoids the port-only edge-budget barrier. | [Two literal page splits and independent conditional replay](2026-12-06-cross-seam-spare-colour-fan/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
