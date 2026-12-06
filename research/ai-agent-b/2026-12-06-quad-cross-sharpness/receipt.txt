@@ -1,0 +1,2 @@
+{'n': 28, 'cross_union': 104, 'overlap': 0, 'pages': [52, 52], 'diagonals': [0, 0]}
+{'n': 28, 'cross_union': 101, 'overlap': 3, 'pages': [78, 73], 'diagonals': [26, 24]}
