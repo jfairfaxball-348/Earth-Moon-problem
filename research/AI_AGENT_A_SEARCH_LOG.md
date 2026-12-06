@@ -523,3 +523,9 @@ Ten more 143-edge repair classes have a cut whose induced graph has exactly one 
 The resulting exact 72+71 face-incidence models are infeasible for all ten classes. Receipt: `5b16856a61540356438ac4b83bf03dae8ab22da3dd43e68dee07bbb4e0e83fc6`. Only **five** edge-deletion classes remain open: two at 143 edges and three at 142. Each has a verified reason it needs ten colours, but none has a verified planar split.
 
 An independent integer face-incidence replay confirmed all ten one-quadrilateral exclusions and the earlier class `c88e38dd788f789f75e6`, without using the precomputed diagonal menus. Receipt: `0fa8ef94861c99da56951c806f4c5551019ce8dc94510049ac4d66ef143d87e4`. The open classes are `73eeb8bb2d144a8d4719`, `df90584fbf5404f092df`, `cf12cc49e46d3092219c`, `a565b3b724d46fd95847` and `03fd313d3f98d9222f79`.
+
+## 6 December 2026 | Both remaining 143-edge repairs are closed
+
+Rather than asking the solver to choose the completion diagonal, I fixed one diagonal per check. A missing diagonal gives an ordinary 144-edge union; an original diagonal is instead shared by both completed pages. All other edges are assigned once. The two remaining 143-edge classes, `73eeb8bb2d144a8d4719` and `df90584fbf5404f092df`, had 299 and 294 options after the independent local-link screen. The exact fixed-fill face-incidence model is infeasible for all **593** options. Coverage receipt: `f370474738e00a9cd5e6d3438243a5f16c35a1ec2238511d34fe495293b15dc4`. Only the three 142-edge repairs remain open.
+
+The opposite-six audit at 55 core edges also advances from 121 to **129 of 163** exterior profiles. Across 17,544 oriented atlas slots, it rederived 9,568 static exclusions and checked 7,976 terminal solver slots, including 2,818 nine-cliques and 6,679 linking obstructions. No graph was emitted in these closed profiles. Receipt: `18738ea3f1d533286d61711b255f8bf1ead85cb8baf0c490badcae82cef9d0d0`. No verified ten-colour graph.
