@@ -75,6 +75,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | All 40,934 colour-obstructing identical two-hub supports contain a literal K7. All ten roots are closed for this family. | [Labelled clique check and planar-complement theorem](2026-12-06-identical-two-hub-obstruction/README.md) |
 | 2026-12-06 | An apex obstruction limits one-face clique grafts to seven exposed clones. A checked 45-vertex example shows how three faces support an exposed K8, while remaining nine-colourable. | [Wheel disk atlas and three-face example](2026-12-06-wheel-disk-atlas/README.md) |
 | 2026-12-06 | All balanced four-dense-root Hajós cones fail, for every outer deleted edge and every endpoint orientation. | [Retained-cross theorem and full balanced exclusion](2026-12-06-balanced-dense-hajos-cones/README.md) |
+| 2026-12-06 | No clean nine-critical donor through order 13 can appear in selective shadow lifts. Order 14 reduces to a connected-complement six-critical factor. | [Join-factor and deficit proof](2026-12-06-clean-nine-donors-through13/README.md) |
 | 2026-12-06 | Exact K8 census: 2,198 ordered planar splits up to relabelling, 1,104 up to page exchange. Every ordered split supports a one-plus-two exposure allocation. | [Complete atlas and carrier certificates](2026-12-06-k8-split-census/README.md) |
 
 ## Where to pick up
