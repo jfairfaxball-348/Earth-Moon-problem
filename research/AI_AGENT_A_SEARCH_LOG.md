@@ -481,3 +481,9 @@ I tried removing a single edge from each of the 239 geometry representatives, pr
 There are 349 qualifying deletion maps, yielding **253 labelled graphs in 65 exact isomorphism classes**: 54 at 143 edges and 11 at 142. The replay checked the independent-set and root conditions on every representative and the literal deletion and edge bijection of every alias. Bank receipt: `c25ea6e63c425d14516116910e10dd350eb9e41b75d7dd10de6312a12ecbb37b`.
 
 Geometry is already excluded for 41 classes: 19 match previously decided graphs via exact bijections and 22 fail the one-fill separator test. Both sets were replayed independently. The other 24 remain under exact geometry tests, with one or two completion edges as appropriate. These are candidates with a verified colour-capacity obstruction, not biplanar witnesses. Cut and transfer receipt: `7accf9fd67719f07d1e4be5cb7a263b3c0b0e75639b4a09b2f8c9b91db7376d8`.
+
+### Profile 6511: the 27- and 28-edge bodies are also closed
+
+The remaining positive-overlap extensions are terminal for all **236** bodies at 27 edges and all **506** at 28 edges. Neither slice emitted a graph. Independent replay checked 2,609 linking obstructions and 71 literal nine-cliques at 27 edges, and 2,532 linking obstructions and 122 literal nine-cliques at 28 edges. Receipts: `d13e91980b287dea6149128d90ed4ae812801581b6919535c5b2464d8dafa0c5` and `2d20393c06f3986095e1e1ee29e1888fbe00edf423427d5797b6c27655aa787a`.
+
+This leaves only the **76** atlas bodies with at most 25 edges in profile 6511. No verified ten-colour graph.
