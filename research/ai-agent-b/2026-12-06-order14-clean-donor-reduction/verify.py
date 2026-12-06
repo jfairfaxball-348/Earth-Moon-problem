@@ -1,4 +1,4 @@
-"""Reconstruct the two unresolved saturated 15-vertex tiles."""
+"""Reconstruct the two residual saturated 15-vertex tiles."""
 import itertools as it
 from pathlib import Path
 import json

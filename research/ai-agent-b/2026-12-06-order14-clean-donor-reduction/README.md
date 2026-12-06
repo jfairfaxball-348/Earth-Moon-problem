@@ -1,84 +1,96 @@
-# Only two saturated geometries remain at clean donor order fourteen
+# No clean selective-shadow donor through order fourteen
 
-The preceding [small-donor theorem](../2026-12-06-clean-nine-donors-through13/README.md)
-reduces order fourteen to (K_3ee H), with (H) a six-critical
-graph on eleven vertices with connected complement. The present
-result reduces it further to just two labelled saturated tiles
-on fifteen vertices. **Their biplanarity is not decided here.**
+The [small-donor theorem](../2026-12-06-clean-nine-donors-through13/README.md)
+leaves one order-14 case: the join of a universal three-clique and a
+6-vertex-critical graph H on eleven vertices with connected complement.
+The argument below reduces this case to two explicit 15-vertex saturated
+graphs. The accompanying exact planar-split refutations exclude both.
 
-Write (m=|E(H)|). The bare clean cone has deficit (29-m),
-and (mge29) by the
-[Kostochka–Yancey bound](https://arxiv.org/abs/1209.1050).
-Only independent groups inside (H) can refund any deficit.
-As in the [refund lemma](../2026-12-06-clean-k4-five-critical/README.md),
-two unaffected vertices with distinct neighbourhoods show
-that every such group of size (sge4) refunds at most (s-4).
-In (H) after at most one edge deletion no independent set can
-have size six: two unaffected members would both have degree
-at least five and could only see the same five outside
-neighbours. A refund therefore requires a five-vertex group
-and returns at most one unit. There cannot be two disjoint
-five-vertex groups: they plus one leftover vertex would give
-three colours after deletion, and even restoring the one edge
-would give at most four, not six. Thus (mle30).
+Write m for the edge count of H. The bare clean cone has Euler slack
+29 − m, and [Kostochka–Yancey](https://arxiv.org/abs/1209.1050) gives m ≥ 29.
+Only independent groups inside H can refund deficit. Two unaffected
+members have distinct neighbourhoods in H, each of size at least five,
+and see all three universal vertices. Their combined neighbourhood
+therefore has size at least nine. The two-page bipartite edge bound
+then shows a group of size s ≥ 4 refunds at most s − 4
+([the refund argument](../2026-12-06-clean-k4-five-critical/README.md)).
+In H with at most one edge removed there cannot be an independent
+set of size six: two unaffected members would have to see the same
+five outside neighbours. Thus a refund requires a group of five
+and returns at most one unit. Two disjoint five-groups and the one
+leftover vertex would give three colours after deletion, or at most
+four on restoration of one edge, contradicting χ(H) = 6. So m ≤ 30.
 
 ## Thirty edges give no donor
 
-At (m=30) a five-vertex independent group in the clean factor
-is required. If the group was independent in the original
-factor, its six-vertex complement must have chromatic number
-at least five. That demands ten internal edges on the complement
-and at least 25 incident edges on the group, exceeding 30.
+If m = 30 there must be a five-vertex independent group after
+deletion. If it was already independent in H, its six-vertex
+complement had chromatic number at least five. That demands ten
+internal edges and at least 25 additional edges incident to the
+group, exceeding 30.
 
-So the deleted edge must join two members (x,y) of the
-five-vertex group, and that is its sole original edge. The
-complement has chromatic number at least four. The old graph
-has at least 24 edges incident with the group, by summing its
-five minimum degrees and subtracting the one internal edge.
-At (m=30) equality is forced: the complement is a (K_4)
-plus two isolated vertices, and (x,y) both had degree five.
+So the removed edge joins two group members x and y. The group
+has that sole old edge, and at least 24 old incident edges by
+minimum degree five. The complement needs at least four colours.
+Equality in the count is forced: its six edges are a K₄ plus two
+isolates, and both x and y have old degree five.
 
-In every proper four-colouring of the complement, both (x)
-and (y) must see all four colours. Otherwise one can give
-one endpoint a missing colour and the other endpoint and the
-three independent group members the fifth colour. This would
-be a five-colouring of the whole factor. Because the two
-isolates can be coloured arbitrarily, both (x,y) must
-therefore see all four actual (K_4) vertices. Together
-with their own edge this forms a proper (K_6) subgraph,
-contradicting vertex-criticality at order eleven.
+In every proper 4-colouring of the complement, each of x and y
+must see all four colours. Otherwise give that endpoint a missing
+colour and the other endpoint and the other three group members
+a fifth colour. Since the isolates may be coloured arbitrarily,
+both x and y must see all four actual K₄ vertices. They form a K₆
+with those vertices, contrary to 6-vertex-criticality at order 11.
 
-## Twenty-nine edges leave exactly two tile candidates
+## Twenty-nine edges give two tiles
 
-At (m=29), equality holds in the
+At m = 29 equality holds in the
 [Kostochka–Yancey extremal theorem](https://kostochk.web.illinois.edu/docs/submit/cca18y.pdf).
-A minimally edge-critical spanning factor must retain all
-29 edges by the same lower bound, so the equality theorem
-applies. The eleven-vertex factor is an Ore composition of
-two (K_6) copies. Its two forms split the five incident edges
-of the split vertex into parts (1+4) or (2+3).
+A minimally edge-critical spanning factor retains all 29 edges
+by the same lower bound. The only 6-Ore factor on eleven vertices
+composes two K₆ copies. On the split side, the five incident edges
+are partitioned 1+4 or 2+3.
 
-Both forms have independence number two and contain two
-vertex-disjoint (K_5) subgraphs (one from the edge side,
-one from the split side). If an original edge is deleted
-anywhere other than between two vertices of the universal
-(K_3), the clean donor still has an old (K_8). Since the
-original independence number is two, every local independent
-group has size at most three and can cost zero only if it
-contains both endpoints of the deleted edge. Thus one
-independent neutral group is the most that can be selected.
-An old (K_8) with at most one selected vertex gives a
-literal (K_9) with the apex, replacing that vertex by its
-shadow if necessary. This cannot be biplanar.
+Both factors have independence number two and contain two disjoint
+K₅ subgraphs. If the old deletion is not within the universal
+three-clique, a K₈ survives. No positive refund is possible:
+original independence number two allows groups of size at most
+three after one deletion. A neutral group must contain the two
+deleted endpoints, so there can be at most one. It intersects the
+intact K₈ in at most one vertex. The apex and that clique (using
+the shadow in place of the affected vertex if needed) form a
+literal K₉, impossible in two planar pages.
 
-The only candidate deletion is between two universal vertices.
-After it, the independence number is still two and every
-group costs strictly positive deficit, because the minimum
-degree remains eight. So there are no shadows. The two
-remaining saturated geometries are exactly
-(K_2eeoverline{K_2}ee H) for the two splits above.
-The checker reconstructs their labelled 78 edges and verifies
-they have no literal (K_9). They require a separate planar
-split decision, not the clique obstruction alone.
+If the deleted edge is within the universal three-clique, the
+repaired donor still has independence number two and minimum
+degree eight. Every possible group therefore costs slack, of
+which there is none. The two remaining graphs, after adding the
+apex, are the join of H with K₄ minus one edge. They have 15
+vertices, 78 edges, and no K₉.
 
-Run `python3 verify.py` to emit and verify both exact edge lists.
+## Exact geometric replay
+
+Each page of a planar split would attain 39 edges, so each page
+would be a triangulation. The replay uses a variable per edge for
+its page, then independent triangle variables for each page. Each
+selected face uses only page edges; each page edge has exactly
+two selected incident triangles. This is a necessary relaxation;
+it need not recognize every spherical embedding.
+
+The checker verifies each listed nonplanar edge set by
+suppressing its degree-two subdivision vertices and checking
+K₅ or K₃,₃ on the remaining labelled vertices. Such a set may not
+lie entirely in either page. True labelled transpositions and
+page exchange optionally break symmetry: a global lexicographic
+maximum of a valid split's orbit obeys every lex comparison.
+The resulting ordinary CNFs are unsatisfiable, with independent
+external DRAT checks. Thus there are no surviving order-14 clean
+donors in this specific selective-shadow construction.
+
+Run `python3 verify.py` to reconstruct the tiles. Install
+`python-sat` and run `python3 replay.py --drat /path/to/drat-trim`
+to rebuild both CNFs, solve with proof logging and verify externally.
+The evidence is a construction-specific exclusion, not a general
+statement about 14- or 15-vertex biplanar graphs.
+
+The checked formula hashes and literal-cut counts are recorded in [receipt.txt](receipt.txt).

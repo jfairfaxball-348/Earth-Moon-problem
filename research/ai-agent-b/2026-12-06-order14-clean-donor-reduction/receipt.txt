@@ -1,0 +1,4 @@
+tile 1: 8126 vars, 17347 clauses, 14 true transpositions, 10 literal exclusions, sha256 cd852e0f4a3fa0db89808cd20e1d9ab4625940589e5e0e10b99bdc794f662053: VERIFIED
+tile 2: 8040 vars, 17075 clauses, 12 true transpositions, 40 literal exclusions, sha256 d0b84c29bac42e8552f87e6a57ac9200bbcf3ca3586ef9fef39185b5af54ce40: VERIFIED
+Both ordinary proofs were replayed by an external DRAT checker.
+The listed hashes are of the reconstructed DIMACS CNFs.
