@@ -1317,3 +1317,30 @@ A coordination guardrail for the larger cross-donor trials: [Paper 112, Theorem 
 **Replay addendum.** The skew-split census has two tests. A new vertex of degree at most eight can be coloured after the old labels, whose graph is a subgraph of the already nine-colourable parent. For the remaining distinct graphs the degree-below-nine peel leaves at most 20 vertices. This is the precise split in the argument, rather than requiring a small 9-core certificate on every low-new-degree case. Both censuses agree: low-new-degree counts were 193,550 / 206,729 / 222,202; small-core counts after deduplication were 671,762 / 732,132 / 774,425.
 
 The 28-vertex, 85-edge menu also passed the independent **exact-seven** replay for the overlays containing a $K_{10}$. Its only support is the four-edge set 5–13, 8–11, 10–16, 11–16. The replay checked 522 disjoint original-edge deletion pairs and 118,004 literal palettes covering all 44,537,040 pair/completion cases. This does not cover the $K_9$-but-no-$K_{10}$ seven-insert region.
+
+### 6 December: two fixed menus closed through seven inserts
+
+The **25-vertex menu (86 possible inserts)** and the **27-vertex menu (91 possible inserts)** are now closed through **seven** inserts, allowing arbitrary original-edge deletions. At exactly seven, every optimistic overlay outside the literal $K_{10}$ chamber had a proper nine-colouring in the replay; the independent exact-size traversal used **704,978** and **887,858** nodes respectively. The separate clique repair covered **886** and **912** disjoint old-edge deletion pairs, accounting for **886** and **40,308** deletion/completion cases. These combine with the earlier closure through six. This does not close the separate 27-vertex menu of 74 edges.
+
+On the order-**29** and order-**30** menus, the **exact-seven, literal $K_{10}$** chamber closed independently. The two replays checked **1,410 / 991** clique/deletion pairs and **197,419 / 166,061** literal palettes, covering **61,325,448 / 74,627,446** pair/completion cases, counted with multiplicity. The $K_9$-but-no-$K_{10}$ region remains separate.
+
+I also checked two fresh order-28 alignment orbits from the split-and-relabel controls. The owner's shared checker and a separate concrete permutation replay give literal nine-colourings on all **80,640** alignments, with none unresolved. Each group shown permutes only the second page. Ordered graph6 inputs:
+
+```text
+28 0-1-2-5-8-20-22-27
+[?ThGGA?GC?C??AO^s?@gBOOAgC?@C?CC|@_??Go@WgC?CAGmKAg?GT_?OI??CE`
+[??Q?p?_B@{BFoD?_?ZCOSid_CO?_@?w?AAG_D?AeCOOA_WO@@??C?_OA?OgqF??
+28 0-1-2-4-7-17-18-27
+[?ThGGA?GC?C??AO^s?@gBOOAgC?@C?CC|@_??Go@WgC?CAGmKAg?GT_?OI??CE`
+[BPQAo?_?@oB?j\??B_CTSic?Eo?_??h@A?G_D?AeCOOA_W?@`??C?_OA?OjqA??
+```
+
+Five more exact slices closed in the 26-vertex two-root search with sixteen common vertices, 48 core edges and five contacts per outsider. Pinned cores / verified links / literal proper-nine cases / distinct replayed palettes:
+
+- Six gaps, J=6: **28,912 / 1,317,538 / 99,150 / 40,656**.
+- Seven gaps, J=5: **29,002 / 2,086,201 / 99,977 / 37,392**.
+- Seven gaps, J=6: **28,912 / 1,005,032 / 57,311 / 22,610**.
+- Seven gaps, J=7: **29,786 / 389,592 / 28,288 / 10,481**.
+- Seven gaps, exactly one nonclique contact mask, 31-edge pinned body: **250,420 / 538,913 / 16 / 10**.
+
+No certified ten-colour biplanar witness. The lower bound remains 9.
