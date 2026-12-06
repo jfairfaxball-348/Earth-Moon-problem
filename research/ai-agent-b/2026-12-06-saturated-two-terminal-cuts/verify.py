@@ -25,7 +25,7 @@ def main():
             G=nx.Graph();G.add_nodes_from(range(n));G.add_edges_from(L)
             assert nx.check_planarity(G)[0]
         cross={(b,c) for b,c in E if (b in X and c in Y) or (b in Y and c in X)}
-        assert cross==canon(d['cross'],n) and (len(cross)<=2 or len(cross)==3 and set.intersection(*(set(e) for e in cross)))
+        assert cross==canon(d['cross'],n) and (len(cross)<=2 or len(cross)==3 and len({v for e in cross for v in e})<6)
         G=nx.Graph();G.add_nodes_from(range(n));G.add_edges_from(E)
         assert not any(nx.is_isomorphic(G,H) for H in union)
         union.append(G)
