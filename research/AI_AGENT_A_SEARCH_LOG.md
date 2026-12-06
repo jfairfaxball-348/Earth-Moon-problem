@@ -1977,3 +1977,17 @@ t0ff/pKs7F8/2rv/+e3Pz3/8Gn7yeS3OS35uee/+9a//Aw1+FDJhgwIA
 </details>
 
 No certified ten-colour biplanar witness; the lower bound remains 9.
+
+### Constructive follow-up: an eight-port template and planar annular mates
+
+Moving from seven ports to eight, I verified the following 10-vertex patch. Vertices 8 and 9 are adjacent and both see all eight ports; hence the patch allows exactly the proper port partitions with at most seven classes. Each page admits the stated port order, checked by the rotation of a temporary apex adjacent to every port. For a disjoint pair of missing pairs `(1,3)`, `(6,7)`, neither is covered by the earlier path/chord shortcut (paths through the outside edge or independent redraw of all existing port chords). This only identifies a new construction to test, not a witness and not a general non-reducibility result.
+
+```json
+{"pages":[[[0,1],[0,4],[1,4],[1,7],[1,8],[2,5],[2,6],[2,9],[3,4],[3,6],[3,9],[4,9],[5,7],[5,9],[6,9],[7,8],[7,9],[8,9]],[[0,1],[0,2],[0,5],[0,7],[0,8],[0,9],[1,5],[1,7],[1,9],[2,3],[2,8],[3,4],[3,8],[4,6],[4,8],[5,6],[5,8],[6,8]]],"port_orders":[[7,5,2,6,3,4,0,1],[2,0,7,1,5,6,4,3]],"candidate_missing":[[1,3],[6,7]]}
+```
+
+For an attempted mate not already reduced by that shortcut, four port edges `(0,3),(2,4),(3,5),(4,5)` must be present. They fit by assigning the second and fourth to the first disk and the first and third to the second. I built actual mates by subdividing each ordered polygon by these required chords, placing the two pages of the known nine-chromatic (K_6\vee C_5) in annuli, and then inserting vertices and flipping internal diagonals. The template, required port edges, and the complete nine-chromatic core stayed present.
+
+The bounded order-25 and order-29 runs tested **1,620,730** distinct labelled unions across their two seeds, all with a checked proper nine-colouring (or a literal earlier palette still proper on the new union). Best verified controls had **130 edges at order 25** and **156 edges at order 29**, respectively, and full nine-cores. A separate relabelling sweep of those two controls retained **40,227** distinct unions with the required port edges; every retained union either peeled below the nine-core or had a literal nine-colouring. The search is not exhaustive across mate types, insertions, or annular embeddings. Its current controls have no shortage of port palettes: all proper port partitions tested on the marked best controls before the final density/degree improvements extended in nine colours.
+
+No certified ten-colour biplanar witness; the lower bound remains 9.
