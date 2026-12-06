@@ -271,6 +271,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | Built a 301-label carrier with 20 promoted colour roles and 12 new cofacial contacts, preserving both pages. | [Literal replay and exact promoted-role audit](2026-12-06-constructive-promoted-ports/README.md) |
 | 2026-12-06 | Opposed rotation cuts build a literal 322-label graph whose adjacent new roles block a concrete parent palette. | [Both planar rotations and explicit blocked-palette replay](2026-12-06-opposed-rotation-splits/README.md) |
 | 2026-12-06 | A 325-label two-page overlap shares six roles while the isolated bank lies outside the first-page socket. | [Asymmetric embedding reconstruction and exact palette audit](2026-12-06-asymmetric-six-role-overlap/README.md) |
+| 2026-12-06 | Joint pocket-and-weight synthesis builds actual 37- and 48-label graphs; the latter certifies a fractional lower bound of 8.5. | [Literal pages, integer weight audit and synthesis tool](2026-12-06-weighted-pocket-synthesis/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
