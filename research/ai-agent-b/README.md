@@ -203,6 +203,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | Every seven-cycle page assignment on the reference drawing preserves nine colours under the certified old face domains, with branches allowed. | [Eighteen independently replayed geometry proofs](2026-12-06-reference-odd-heptagon/README.md) |
 | 2026-12-06 | All unicyclic growth with an odd cycle of length at least eleven preserves nine colours on the 163 fixed drawings; the same face bound closes 1,314 nine-cycle edge-count scopes. | [Euler face-occupancy proof and independent replay](2026-12-06-odd-cycle-face-occupancy/README.md) |
 | 2026-12-06 | On the 163 fixed drawings, any witness with triangle-free new edges on each page reduces to at most ten new labels; 152 drawings give a cap of nine or less. | [Face/degree kernel theorem and exact caps](2026-12-06-triangle-free-page-kernel/README.md) |
+| 2026-12-06 | All 983 feasible third-transfer splits are nine-colourable with one new vertex, even after re-embedding. Only one split lacks a verified palette for arbitrary independent growth. | [Final 589-split atlas and exact replay](2026-12-06-third-transfer-stars-tail/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
