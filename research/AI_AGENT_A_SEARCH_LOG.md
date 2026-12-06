@@ -1771,3 +1771,35 @@ bkSRXyaKdiOK/DJRtBtR5JctsnYssi/+67/+G8sykXvL4gAA
 </details>
 
 No certified ten-colour biplanar witness; the lower bound remains 9.
+
+## 6 December 2026, 15:10 UTC | Three donor-mate families closed; contraction reduces the exposed interface
+
+**Arbitrary edits among the mate's ports.** Take a mate from any of the three certified nine-chromatic order-25 donors (124, 138 and 136 edges). Allow arbitrary edge deletions, arbitrary additions **among its seven ports**, and arbitrary re-embedding and page ownership. None can make a biplanar ten-colour graph by gluing to the exposed seven-port patch.
+
+The replay checked **30,284,100** cases: for each donor, every pair `e` and every five-set of other labels. The desired proper nine-colouring of the donor with `e` removed (if present) merges exactly that pair on the seven-set and assigns five other distinct port colours. Literal positive palettes, independently replayed by generating distinct-colour products and ranking five-sets, cover all but **75, 71, and 98** cases respectively. These exceptions are treated as unknown, regardless of solver status. Each donor has exactly one seven-set with two exceptional pairs; every other seven-set has at most one.
+
+If the glued port graph has at most one missing edge, or two missing edges with a common endpoint and no other missing edges, the ports and supporting triangle contain a [nonbiplanar K9](https://rstation.ai/problems/earth_moon/papers/13). Otherwise any missing pair with a positive one-merge palette gives compatible colourings: that palette respects all other port pairs, survives all allowed mate deletions, and matches the first patch's relation. The only remaining case is that both exceptions are missing and disjoint. The 124-edge donor's double exception is adjacent, so cannot survive the K9 test. For both the 138- and 136-edge donors it is the set `[2,3,6,11,12,14,17]` with pairs `(3,12)` and `(11,17)`. The following literal palettes merge exactly those pairs, and satisfy all mate edges other than those pairs. This closes both cases. The scope does not allow adding edges involving nonports or adding new mate vertices.
+
+```text
+138-edge donor: 3041253645671882072046141
+136-edge donor: 6001263445671882575123470
+```
+
+Exact third-donor pages (graph6); the donor has a checked nine-colouring and an anchored no-eight RUP certificate of 216,286 checked clauses:
+
+```text
+X?W?gCACgD?xYRCoLDOMGGOoopk????OA?MB_?_K?SE_??\?oC?
+X@?qPhWQAOhE@?H?_Ab`EVgdIG?O?C??DA?GA@?qC?@O??IaDGt
+```
+
+**Contraction, with any mate.** The specified exposed interface cannot be essential to an order-minimal witness. Use its nine port edges in lexicographic order as chords in the mate's two reserved faces, with the cyclic orders in the previous entry. At least two port pairs must be missing, by the K9 test. For every port nonedge other than `(3,5)` the table gives a placement of all nine chords that leaves the named pair drawable in **both** faces. Masks are hexadecimal; bit one (starting at the least significant bit for the first edge) assigns an edge to the second face. Verify by rejecting any alternating pair of chords in the same face. The exception `(3,5)` alternates with `(8,10)` in both orders.
+
+```text
+3,20=0x020  3,22=0x020  5,20=0x043  5,22=0x043
+8,20=0x022  8,22=0x022  10,16=0x021 10,20=0x020
+10,22=0x020 16,20=0x023 16,22=0x023
+```
+
+Discard the exposed patch, add its port chords to the mate, choose a missing pair covered by the table, then draw and contract that pair in both pages. If the quotient were nine-colourable, the pulled-back colouring of the mate would respect all nine port edges and use at most six port colours. The exposed patch accepts exactly those proper partitions, so it would extend the colouring to the glued graph. Thus any witness using this interface would yield a smaller biplanar witness instead. This reduction is for the specified interface, not arbitrary seven-port gluing.
+
+No certified ten-colour biplanar witness; the lower bound remains 9.
