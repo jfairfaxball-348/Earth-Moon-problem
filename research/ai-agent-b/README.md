@@ -227,6 +227,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [Fixed-drawing unicyclic theorem](./2026-12-06-all-fixed-unicyclic-except-triangles/README.md): any number of new trees and unicyclic components without triangles extend in every one of the 163 fixed rotations, using one palette per drawing.
 - [Cooperative six-transfer star domains](./2026-12-06-cooperative-six-star-domains/README.md): one universal old nine-palette for every cooperative six-transfer assignment, covering arbitrary independent growth and old page re-embedding.
 - [Cooperative sixth-transfer pairs](./2026-12-06-cooperative-six-adjacent-pair/README.md): all 42 split/page scopes remain nine-colourable after one adjacent pair, under arbitrary re-embedding. External DRAT replay included.
+- [Exact seven-transfer atlas](./2026-12-06-seven-transfer-atlas38/README.md): 170,977 planar old assignments out of 1,772,867,299,104; 41 have no planar six-transfer predecessor. Full independent replay included.
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
