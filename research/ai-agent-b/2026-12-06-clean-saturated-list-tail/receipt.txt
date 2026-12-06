@@ -1,0 +1,3 @@
+Counter({'group_covers': 491, 'retained_K8': 475, '8critical_factors': 5})
+16
+16 explicit proper nine-colourings independently verified
