@@ -14,6 +14,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | Date (UTC) | Result | Evidence |
 | --- | --- | --- |
 | 2026-12-06 | A cone over a Hajós join projects to the cone of either root if the opposite root meets the density threshold. | [Proof and dense 21-vertex application](2026-12-06-dense-hajos-cone-barrier/README.md) |
+| 2026-12-06 | Common-face gluing up to four ports reduces to an individual chord completion; exact five-to-seven port order screen | [Face-port threshold](2026-12-06-common-face-port-threshold/README.md) |
 | 2026-12-06 | Two-terminal cuts rule out the universal cones over all ten selected dense 21-vertex roots, without a move cap. | [Cut theorem and ten labelled checks](2026-12-06-saturated-two-terminal-cuts/README.md) |
 | 2026-12-06 | Full expansions of arbitrary parallel-path quotients are ruled out by the terminal-overlap interval, including nonouterplanar bundles. | [Exact interval and 5,680 literal controls](2026-12-06-theta-palette-interval/README.md) |
 | 2026-12-06 | On odd rims with enough alternating pair slack, any nine-colour obstruction must use a total palette budget | [Odd-rim local balance](2026-12-06-odd-rim-local-balance/README.md) |
@@ -30,6 +31,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-05 | Joining a universal clique to a direct series–parallel rim expansion cannot give a biplanar ten-colour witness. | [Palette proof and elementary density certificates](2026-12-05-apex-series-parallel/README.md) |
 | 2026-12-05 | Universal-clique joins of subdivided K₄ rims reduce to three open labelled geometries. All apex cliques of size at least two are ruled out. | [Complete profile replay, 19 frontier classes, and 16 geometry exclusions](2026-12-05-apex-k4/README.md) |
 | 2026-12-05 | Exhaustive two-fill geometry checks rule out both 26-vertex apex K₄-rim frontier graphs. Only the 24-vertex lead 0 remains open in that family. | [2,748 fill cases and standalone replay](2026-12-05-apex-k4-two-fill/README.md) |
+| 2026-12-06 | Strong forest certificate excludes the last overlap hub template under all full replacements and forces 17 deletions | [Last overlap forest certificate](2026-12-06-overlap-last-forest-certificate/README.md) |
 | 2026-12-06 | A surviving clean order-16 donor must leave at least 20 edges outside every K7; the nineteen-edge case is fully excluded. | [Two-deficient Gallai forests and 557 exact covers](2026-12-06-clean-nineteen-edge-tail/README.md) |
 | 2026-12-06 | The 28-vertex cycle bank C7[K4] is ten-critical. All 34,496 labelled single-edge replacements preserve a proper nine-colouring. | [Two palette orbits and standalone replay](2026-12-06-cycle7-single-switches/README.md) |
 | 2026-12-05 | The last apex K₄-rim lead cannot split with either original page already triangulated. The one-fill-plus-two-fill mode remains open. | [3,130 triangle-completion orbits](2026-12-05-apex-k4-three-fill/README.md) |
@@ -41,6 +43,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | Nonempty selective shadows fail through four edge replacements of each spanning-critical dense root. Five replacements leave 354 exact neighbourhood profiles. | [Criticality bounds and independent enumeration](2026-12-06-shadow-root-robustness/README.md) |
 | 2026-12-05 | All five retained residual exact-ten exchange graphs RX0–RX4 are nonbiplanar. | [Complete RX geometry closure and independent checks](2026-12-05-residual-geometry-complete/README.md) |
 | 2026-12-06 | Two-deficient 20-edge clean tails are excluded, leaving only the 60-edge, three-deficient profile at that tail size. | [Exact list census and 850 clean covers](2026-12-06-clean-twenty-edge-two-deficient/README.md) |
+| 2026-12-06 | Every five-subset of the 38-vertex root is rainbow in some nine-colouring; only six unexplored sets on the order-33 root | [Five-port rainbow cover](2026-12-06-five-port-rainbow-cover/README.md) |
 | 2026-12-06 | Two specified root 00 triple repairs fail externally checked geometry. The independent root 01 prefilter removes 177,381 addition triples and forces a deletion on 19,600 of its survivors. | [Both DRAT replays and the root 01 prefilter](2026-12-06-three-switch-external/README.md) |
 | 2026-12-05 | All seven originally retained exact-ten double-exchange graphs are nonbiplanar. The final four closures cover 18,434 fill cases. | [Complete geometry audit](2026-12-05-original-exchanges-two-fill/README.md) |
 | 2026-12-05 | Identification leads 12 and 13 are nonbiplanar. Five of the six original labelled identifications are now ruled out. | [5,510 two-fill cases](2026-12-05-identification-two-fill/README.md) |
@@ -73,6 +76,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | Exact maximal cofacial menus for ten pages consist of 541 possible hub supports, with external checks of exhaustive coverage. | [Ten independent star-support certificates](2026-12-06-exact-cofacial-menus/README.md) |
 | 2026-12-06 | Every two-edge replacement of the 28-vertex ten-critical C7[K4] seed is nine-colourable. | [Complete palette replay for 40 deletion cases](2026-12-06-cycle7-double-switches/README.md) |
 | 2026-12-06 | Three exact-ten adjacent-hub templates, and all their full chromatic-bank substitutions, are blocked by forest-transfer density certificates | [Three adjacent-hub obstructions](2026-12-06-adjacent-hub-three-density-obstructions/README.md) |
+| 2026-12-06 | Order-33 six-port closure for 1,107,405 sets, leaving exactly 163 targeted supersets | [Order-33 six-port reduction](2026-12-06-six-port33-reduction/README.md) |
 | 2026-12-06 | Both remaining unedited K4-thread graphs fail biplanarity; 35 literal linking configurations constrain future edits. | [K9 linking certificates and deletion floors](2026-12-06-k4-thread-linking-closure/README.md) |
 | 2026-12-06 | Up to three added vertices are excluded on two more 21-vertex page pairs obtained via edge erasure. | [14 verified placement formulas with portable replay](2026-12-06-erasure-hub-certificates/README.md) |
 | 2026-12-06 | Up to three added vertices cannot produce a witness on three specified 21-vertex page pairs, even allowing any embeddings of those fixed pages. | [21 external proof replays and literal cuts](2026-12-06-hub-extension-master/README.md) |
@@ -152,7 +156,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | A full weighted K4-subdivision witness would need every thread to have at most thirteen edges and nontrivial terminal overlap. | [Exact parity formula and elastic-thread cutoff](2026-12-06-elastic-thread-bounds/README.md) |
 | 2026-12-06 | Arbitrary critical-bank substitution budgets across 642 labelled short-spoke parents; no full substitution can rescue the 26-vertex lead | [Wheel critical-bank budgets](2026-12-06-wheel-critical-bank-budget/README.md) |
 | 2026-12-06 | Four exact-ten overlapping-hub leads fail literal geometry; three obstructions survive arbitrary full bank replacements | [Overlapping-hub density checks](2026-12-06-overlapping-hub-density-obstructions/README.md) |
-| 2026-12-06 | Order-33 six-port closure for 1,107,405 sets, leaving exactly 163 targeted supersets | [Order-33 six-port reduction](2026-12-06-six-port33-reduction/README.md) |
+| 2026-12-06 | Complete five-port clique-augmentation closure for the 21- and 33-vertex roots; all six-subsets rainbow on the 38-vertex root | [Three port-augmentation closures](2026-12-06-five-port-k9free-closure/README.md) |
 
 ## Where to pick up
 

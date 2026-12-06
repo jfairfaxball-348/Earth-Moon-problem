@@ -1,0 +1,4 @@
+21 {'rainbow': 20247, 'augmented_subgraph_cover': 102} 5-vertex sets
+33 {'rainbow': 237330, 'augmented_subgraph_cover': 6} 5-vertex sets
+38 {'rainbow': 2760681} 6-vertex sets
+{'exact_covers': 52, 'isomorphic': 43} logical branch nodes: 16558
