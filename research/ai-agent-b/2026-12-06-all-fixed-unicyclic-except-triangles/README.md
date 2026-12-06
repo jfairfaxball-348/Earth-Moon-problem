@@ -1,0 +1,9 @@
+# Fixed drawings: any number of tree or triangle-free unicyclic components
+
+Keep all 193 edges of the labelled order-38 root and one of its 163 fixed paired sphere rotations. The union is nine-colourable after adding any number of new components that are trees or unicyclic with a cycle other than a triangle. Old contacts can vary across all vertices and all components. No edges may run between the new components. Re-embedding the old pages outside these fixed rotations or using a new component with several cycles is not covered.
+
+The common old nine-palette gives two lists on every drawing. The [colour-aware occupancy census](../2026-12-06-colour-aware-odd-cycle-occupancy/README.md) leaves twelve C5 patterns on old drawings 47, 50, 125 and 130, and none on the other 159. On those 159 drawings use the common palette throughout, including for [all C9 patterns](../2026-12-06-near-saturated-nine-cycle-faces/README.md). On each of the four exceptional drawings use the listed alternate palette throughout. The checker verifies the new palette is proper on all old edges, leaves at least two colours after every cross-page face pair, and closes all C5, C7 and C9 page patterns there. A palette can depend on the old drawing but does not depend on the new growth.
+
+The [empty-old-face bound](../2026-12-06-odd-cycle-face-occupancy/README.md) also applies to these alternates: it requires only a two-list palette, and excludes an equal common two-list on odd cycles of length at least eleven. Even cycles, trees, attached branches, and distinct components extend with the same chosen old palette. This is a finite-family extension theorem, not an increase in the Earth–Moon lower bound.
+
+    python check.py ../2026-12-06-exact-two-face-stars/certificate.json.gz palettes.json ../2026-12-06-colour-aware-odd-cycle-occupancy/check.py
