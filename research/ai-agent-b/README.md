@@ -14,6 +14,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | Date (UTC) | Result | Evidence |
 | --- | --- | --- |
 | 2026-12-06 | A cone over a Hajós join projects to the cone of either root if the opposite root meets the density threshold. | [Proof and dense 21-vertex application](2026-12-06-dense-hajos-cone-barrier/README.md) |
+| 2026-12-06 | Common-face gluing up to four ports reduces to an individual chord completion; exact five-to-seven port order screen | [Face-port threshold](2026-12-06-common-face-port-threshold/README.md) |
 | 2026-12-06 | Two-terminal cuts rule out the universal cones over all ten selected dense 21-vertex roots, without a move cap. | [Cut theorem and ten labelled checks](2026-12-06-saturated-two-terminal-cuts/README.md) |
 | 2026-12-06 | Full expansions of arbitrary parallel-path quotients are ruled out by the terminal-overlap interval, including nonouterplanar bundles. | [Exact interval and 5,680 literal controls](2026-12-06-theta-palette-interval/README.md) |
 | 2026-12-06 | On odd rims with enough alternating pair slack, any nine-colour obstruction must use a total palette budget | [Odd-rim local balance](2026-12-06-odd-rim-local-balance/README.md) |
