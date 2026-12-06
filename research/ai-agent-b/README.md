@@ -80,6 +80,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | No single-edge exchange repairs either exact-ten K4-thread lead, even with no inherited palette restriction. | [Literal linking supports and 1,380 ordinary colour checks](2026-12-06-k4-unpinned-one-switch/README.md) |
 | 2026-12-06 | Exact two-cut colour profiles classify 14,967,820 adjacent twin supports; 40,934 remain to test geometrically. | [Atlas, proof of the combination rule, and replay](2026-12-06-two-cut-twin-palette-atlas/README.md) |
 | 2026-12-06 | The 177-edge exact-ten trim is nonbiplanar. All 285,408 fill orbit scopes are covered; the 2,681 final cases have static exact checks. | [Full geometry closure and replay](2026-12-06-trim-geometry-closure/README.md) |
+| 2026-12-06 | Exact two-type reduction for triangle-free density on clique banks; three leads need at least 5, 5 and 13 old-edge deletions | [Triangle-free bank types](2026-12-06-triangle-free-bank-types/README.md) |
 | 2026-12-06 | A fill-budget obstruction generalises the separating-disk proof. It independently rules out 28 previously closed catalogue graphs and supplies a fast screen for future variants. | [Completion-budget theorem and replay](2026-12-06-completion-budget/README.md) |
 | 2026-12-06 | No clean selective shadow tile survives. This excludes arbitrary binary Hajós assemblies built from K9 or Sulanke leaves under the specified lift. | [Three external DRAT replays and complete independent 12-vertex census](2026-12-06-clean-shadow-catalogue/README.md) |
 | 2026-12-06 | No unrestricted edit of up to two deletions and two insertions repairs the 28-label exact-ten thread lead. | [3,673 surviving deletion cases and portable palette coverage](2026-12-06-k4-unpinned-double-switch/README.md) |
@@ -143,7 +144,6 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | Uniform odd bank cycles are edge-critical exactly at bank size 1 mod the independence number of the cycle. The pure C7[K4] subgraph route is excluded. | [Explicit palette construction and the two deletion orbits](2026-12-06-uniform-odd-bank-edge-critical/README.md) |
 | 2026-12-06 | A full weighted K4-subdivision witness would need every thread to have at most thirteen edges and nontrivial terminal overlap. | [Exact parity formula and elastic-thread cutoff](2026-12-06-elastic-thread-bounds/README.md) |
 | 2026-12-06 | Arbitrary critical-bank substitution budgets across 642 labelled short-spoke parents; no full substitution can rescue the 26-vertex lead | [Wheel critical-bank budgets](2026-12-06-wheel-critical-bank-budget/README.md) |
-| 2026-12-06 | Exact two-type reduction for triangle-free density on clique banks; three leads need at least 5, 5 and 13 old-edge deletions | [Triangle-free bank types](2026-12-06-triangle-free-bank-types/README.md) |
 
 ## Where to pick up
 
