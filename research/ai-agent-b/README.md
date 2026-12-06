@@ -308,6 +308,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | Five real OR tiles share one binary palette in a 52-vertex two-page graph. Odd output cycles give separate exact-ten abstract targets. | [Physical carrier, abstract targets and replay](2026-12-06-shared-binary-phase-carrier/README.md) |
 | 2026-12-06 | A real 21-vertex signed-clause join transmits a four-flag implication; all other 15 outer patterns are realised. | [Split clique, verified join and executable replay](2026-12-06-signed-ternary-quotient/README.md) |
 | 2026-12-06 | Alternating the isolated seam endpoint physically transmits a mixed three-flag clause without a common face on the positive tile. | [21-vertex construction and replay](2026-12-06-isolated-horn-clause/README.md) |
+| 2026-12-06 | Real edge additions and pair identifications give a 12-vertex binary NAND and two complementary three-flag restrictions. | [Three labelled constructions and replay](2026-12-06-physical-signed-flag-restrictions/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
