@@ -1,0 +1,1 @@
+38 {'literal': 13, 'rainbow': 12620243} {'representatives': 13, 'proof_branch_nodes': 90, 'palettes': 945}
