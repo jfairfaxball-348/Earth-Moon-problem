@@ -535,3 +535,13 @@ The opposite-six audit at 55 core edges also advances from 121 to **129 of 163**
 All **30,099** slots with a 44-edge non-neighbour body are terminal, with no graph emitted. The independent replay checked **114,012** linking obstructions against the literal labelled slots. Receipt: `1c3328087bd7f058ba2ad02bd7c2c12619198649e5d3493cf9ae86e56b3f20d3`.
 
 Together with the completed 41-, 42- and 43-edge slices, this closes all **50,991** exact body slots in the 54-core-edge minimum-degree-four branch. The higher-minimum-degree profiles are separate and still open.
+
+### A nearby order-26 family: seven four-contact outsiders
+
+I also moved the structural screen from 18 to 17 common neighbours in one scope. Suppose the two adjacent roots have 17 common neighbours C, the core minimum degree is at least five, and each of the seven outsiders meets exactly four core vertices. Any nonadjacent outsider pair would miss at least nine core vertices in common; those would be a clique by the independent-four bound. Thus the outsiders form a seven-clique.
+
+For a low outsider's four-contact set M, its 13 non-neighbours in C have independence number at most two and clique number at most six. This body has at least 41 edges: its complement cannot be bipartite, and a shortest odd cycle gives the upper bounds 37, 34, 29, 22 or 13 for the complement, according to the cycle length. Every vertex of the non-neighbour body also has degree at least six inside it. Hence every degree-five core vertex belongs to every M.
+
+Write D for those degree-five vertices and k for its size. D is independent, since an adjacent pair in D would join the exterior seven-clique to give a nine-clique. Thus k is at most three. For every M, its incident core-edge count is at least 18−k+binom(k,2): its degree sum is at least 24−k, and its internal edge count is at most 6−binom(k,2). The minimum is 17, so **the core must have at least 58 edges**.
+
+At equality every M attains both bounds and k is one or two. The two-vertex case is impossible: two nonadjacent degree-five vertices have at least nine neighbours in union, since their common non-neighbours form a clique of size at most six among the other 15 core vertices. They have at most one common neighbour, but equality would require the two other vertices of M to neighbour both. Hence at 58 edges there is **one** degree-five pivot. Every outsider sees that pivot and a triangle of degree-six vertices in its five-neighbour set, with no outside contact on the other 11 core vertices. This is a finite construction restriction for the stated scope, not an exclusion at 58 edges or of other exterior contact sizes.
