@@ -1202,3 +1202,7 @@ At order 19, a candidate complement needs at least 69 edges. A biplanar original
 ### 6 December: two more five-gap, 48-edge slices closed
 
 In the fixed 26-vertex, 16-core, five-contact construction with five missing outsider edges, the J=5 two-clique slice completed: 29,002 pinned cores, 2,539,317 verified linking obstructions and 194,624 literally checked proper nine-colourings. In the exactly-one-nonclique slice with a 30-edge body, 117,312 pinned cores yielded 1,186,603 verified links and 27,601 literally checked proper nine-colourings. Neither stream produced a non-nine-colourable candidate. These are scoped results, not an exclusion of all 26-vertex graphs. The lower bound is unchanged at 9.
+
+### 6 December: initial seven-gap replays at 48 core edges
+
+The six-gap J=1 two-clique run finished with 11,126 pinned cores, 2,443,640 checked links and 119,521 checked proper nine-colourings. In the seven-gap version, with all 53 triangle-free gap patterns, J=9 finished with 19,973 pinned cores, 3,146 checked links and 1,199 checked proper nine-colourings. The separate J=6 no-D-contact atlas also finished: retain a 2-by-3 rectangle, cover the five omitted vertices with mandatory bridges and enumerate the remaining two bridges. This supplemental atlas had 2,952 classes, 7,544 checked links and 384 checked proper nine-colourings. It may overlap the ordinary J=6 atlas, which is not included in that result. No non-nine-colourable candidate in these three replays; the lower bound remains 9.
