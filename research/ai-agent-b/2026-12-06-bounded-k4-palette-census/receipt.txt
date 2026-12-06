@@ -1,0 +1,2 @@
+Counter({'total_cross_bound': 219863, 'palettes_called': 154812, 'nine_feasible': 154735, 'cycle_prefix': 45680, 'euler_prefix': 16179, 'non9_profiles': 77})
+Counter({'literal_products': 211, 'literal_to_audit': 161, 'failed_density_or_cycle': 47, 'literal_alias': 3})
