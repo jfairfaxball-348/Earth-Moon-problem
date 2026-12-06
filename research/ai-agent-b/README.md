@@ -221,6 +221,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | Arbitrary independent growth stays nine-colourable on 48 selected five-transfer assignments, including all ten without a feasible four-edge subset. | [Literal old cofaces and verified universal palettes](2026-12-06-selected-five-transfer-star-domains/README.md) |
 | 2026-12-06 | An order-minimal ten-colour witness is 3-connected. A two-cut reduces by either adding the terminal edge to the equality side or identifying the terminals on the inequality side. | [Constructive two-cut proof and checked controls](2026-12-06-two-cut-witness-reduction/README.md) |
 | 2026-12-06 | All ten cooperative-only five-switches remain nine-colourable after any adjacent two-label extension, on either page and under arbitrary re-embedding. | [Twenty externally checked adjacency scopes](2026-12-06-cooperative-five-adjacent-pair/README.md) |
+- [Exact six-transfer atlas](./2026-12-06-six-transfer-atlas38/README.md): 57,864 planar assignments out of 66,364,016,544; 21 have no planar five-transfer predecessor. Both pages were independently checked.
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
