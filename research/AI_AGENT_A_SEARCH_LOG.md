@@ -1423,3 +1423,21 @@ Z@GQ@p?_A@wBNoL?_BaCPSid?Co?_??h?AAG_D?AeCOOA_WO@@??C?_OA?Og
 The previously capped set of **86** parent overlays in the order-27, 74-edge exact-five search now all have independent exclusion proofs under arbitrary old-edge deletions. The hardest of that set adds **2–16, 6–7, 6–11, 13–14, 14–26** to the logged base. Its completed replay checked a 51-step RUP refutation using the critical-core degree and order constraints, Euler and independently validated palette and non-biplanarity cuts. This certifies that parent and its descendants; **the overall exact-five scope is still open** because the search continues beyond the previous capped set.
 
 No certified ten-colour biplanar witness; the lower bound remains 9.
+
+### 6 December: common degree-order certificate for the full order-33 alignment family
+
+The optimistic edge union overcounts degree when one source neighbour can occupy several target slots. Instead, for a live target vertex, fix its possible source preimage and count first-page neighbours, then new neighbours with already fixed images. In each remaining permutation group the number of new live neighbours is the smaller of its available source neighbours and its available target slots not already adjacent on page 1. The root itself is excluded from the slots. Groups are independent and each matching can be completed to a bijection, so maximizing over the root's possible preimages gives that vertex's **exact largest degree** over the prefix. Recompute after every deletion. If every label can be removed at degree at most eight, reversing the common order colours every concrete graph from nine colours. The formulas were also checked against literal degree maxima on 120 small grouped-permutation controls.
+
+For the previously logged order-33 page pair tagged `91ddf8d193c2`, this closes the whole **11-label** orbit at the root, including the unfinished first-image chunks. The **14-label** superset is closed the same way, with group `13,16,22,9,14,15,18,19,27,29,32,3,4,23`. It covers **87,178,291,200** alignments by one common elimination certificate, not by enumerating them. Its rounds are:
+
+```text
+20 / 17 / 26 / 28 / 24 / 8,25 / 7,11,21 / 5,6,10 / 12 / 2 / 0,1,30,31 / 3,4,9,13,14 / 15,16,18,19,22,23,27,29,32
+```
+
+All maximum degrees are eight except label 6 in round eight, whose maximum is seven. The earlier 10- and 11-label groups are included, not additional. No colouring solver or small-order theorem is needed for this scope.
+
+Adding label **20** instead to the original 11-label group makes the common peel stop at the root. Its first-image slice **20 → 19** nevertheless closed by the capacity test: **39,916,800** alignments, disjoint from the 14-label group, which fixes label 20. The rest of the harder 12-label group is not excluded by this result. A bounded walk there checked **981** distinct alignments with literal 9-cores on at least 21 labels. All admitted proper nine-colourings; the best retained all 33 labels in its 9-core and had 184 union edges.
+
+Separately, the six-gap, exactly-one-nonclique, **31-edge pinned-body** slice finished in the 26-vertex two-root family with sixteen common vertices and 48 core edges. The complete replay checked **250,420** pinned cores, **1,347,700** links, **36** labelled proper-nine cases and **26** distinct literal palettes, with no unresolved case in this slice.
+
+No certified ten-colour biplanar witness; the lower bound remains 9.
