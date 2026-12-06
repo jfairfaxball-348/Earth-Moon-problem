@@ -200,6 +200,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | Another 367 exactly-three-transfer order-38 splits allow arbitrary independent-vertex growth without needing ten colours. | [Literal subdivision cover and per-split palettes](2026-12-06-third-transfer-stars-lex/README.md) |
 | 2026-12-06 | The unexposed 19-label terminal piece preserves a different-terminal nine-colouring for any 3-degenerate growth and all extensions by at most five labels. | [Degree-list proof and literal clique covers](2026-12-06-unexposed-three-degenerate-left/README.md) |
 | 2026-12-06 | Every five-cycle page assignment on the reference drawing preserves nine colours under the certified old face domains, with branches allowed. | [Eight independent DRAT geometry checks](2026-12-06-reference-odd-pentagon/README.md) |
+| 2026-12-06 | Every seven-cycle page assignment on the reference drawing preserves nine colours under the certified old face domains, with branches allowed. | [Eighteen independently replayed geometry proofs](2026-12-06-reference-odd-heptagon/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
