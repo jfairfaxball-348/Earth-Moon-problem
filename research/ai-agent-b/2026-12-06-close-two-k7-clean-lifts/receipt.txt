@@ -1,0 +1,2 @@
+Counter({'cleared_group_roles': 2880, 'cleared_K8': 2708, 'extra_needing_palette': 2394, 'extra_density': 1304, 'initial_needing_palette': 172, 'extra_K9': 102, 'unremoved_group_roles': 81, 'unremoved_K8': 81})
+2566 literal proper nine-colourings checked using 192 palettes
