@@ -112,6 +112,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | Up to six simultaneous cofacial identifications preserve nine-colourability on nine labelled 38- and 41-vertex roots, allowing arbitrary old-page re-embeddings. | [Literal geometry cuts and independent matching replay](2026-12-06-any-embedding-multi-fold/README.md) |
 | 2026-12-06 | Five pairs of old edges can switch pages together even though neither constituent move is legal alone. All 33,180 pairs across four labelled roots were checked. | [Literal opposite-page obstructions and independent replay](2026-12-06-coordinated-page-moves/README.md) |
 | 2026-12-06 | On seven dense roots no universal apex is possible under any page reassignment. On two further roots any split of the cone requires at least twelve old-edge transfers. | [Thin-edge obstructions, singleton palettes, and saturated-face refutations](2026-12-06-saturated-apex/README.md) |
+| 2026-12-06 | Anchored cut disks allow simultaneous planar spokes and chords; 32 exact scopes preserve their seed colour bounds. | [Literal embeddings and independent palette replay](2026-12-06-disk-seam-palettes/README.md) |
 
 ## Where to pick up
 
