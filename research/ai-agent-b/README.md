@@ -230,6 +230,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [Exact seven-transfer atlas](./2026-12-06-seven-transfer-atlas38/README.md): 170,977 planar old assignments out of 1,772,867,299,104; 41 have no planar six-transfer predecessor. Full independent replay included.
 - [All fixed-drawing unicyclic growth](./2026-12-06-all-fixed-unicyclic/README.md): one old palette on each of the 163 paired rotations extends across arbitrary tree and unicyclic components, including triangles.
 - [Exact eight-transfer atlas](./2026-12-06-eight-transfer-atlas38/README.md): 462,954 planar assignments out of 41,219,164,704,168; 79 have no feasible seven-transfer predecessor. Independent Boyer–Myrvold replay included.
+- [Fixed bipartite component families](./2026-12-06-fixed-two-hub-components/README.md): all K(2,m) and K(3,3) components with arbitrary attached trees extend the same old palettes on the 163 fixed drawings.
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
