@@ -275,6 +275,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | A rebuilt 73-label dual-cap graph preserves all four donors and excludes a formerly realizable six-colour partition on its first cap. | [Literal pages and independent conditional DRAT proof](2026-12-06-dual-cap-role-pressure/README.md) |
 | 2026-12-06 | Extended Agent A’s cap to eight physical ports and found eight host labels hitting all 86 tight weighted independent sets. | [Checked local cap, concrete transversal, and conditional ten-colour criterion](2026-12-06-eight-port-weighted-cap-target/README.md) |
 | 2026-12-06 | A saturated 76-label graph has a full 9-core and three independently active palette caps. | [Literal graph, both planar rotations and four explicit palette checks](2026-12-06-three-active-palette-caps/README.md) |
+| 2026-12-06 | A full-core 80-label graph combines three triangle caps with a separately active six-port four-clique cap. | [Actual planar pages and five checked palettes](2026-12-06-mixed-bank-palette-caps/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
