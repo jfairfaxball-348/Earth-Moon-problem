@@ -243,6 +243,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | Saturated or one-deficit cores force a two-page corner budget on external attachments; the first exact-ten right quotient cannot split. | [Boundary proof and labelled replay](2026-12-06-near-saturated-boundary-budget/README.md) |
 | 2026-12-06 | Both exposed pages on the right 21-label piece preserve equal terminals after any two new labels. | [Quotient proof, six checked geometry cuts, and independent DRAT replay](2026-12-06-right-two-label-quotient/README.md) |
 | 2026-12-06 | Three independent new labels on the right 21-label piece cannot force distinct terminals if both pages expose the pair. | [Exact palette-mask audit](2026-12-06-right-three-independent-quotient/README.md) |
+| 2026-12-06 | Left K8 growth of minimum new degree nine preserves different terminals if it has any heavy row, or at least two light rows. | [Hall reduction and exact 13,862-group replay](2026-12-06-left-k8-heavy-palette/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
