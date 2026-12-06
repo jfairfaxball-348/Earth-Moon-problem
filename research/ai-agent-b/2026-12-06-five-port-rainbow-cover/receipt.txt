@@ -1,0 +1,2 @@
+{'archived_palettes': 131, 'covered_subsets': 501942, 'unresolved_or_non_rainbow': 0}
+{'archived_palettes': 72, 'covered_subsets': 237330, 'unresolved_or_non_rainbow': 6}
