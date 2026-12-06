@@ -234,6 +234,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [Cooperative seventh-transfer star domains](./2026-12-06-cooperative-seven-star-domains/README.md): one old nine-palette for every cooperative seventh assignment, extending arbitrarily many independent labels even with old page re-embedding.
 - [Cooperative seventh-transfer pairs](./2026-12-06-cooperative-seven-adjacent-pair/README.md): all 82 split/page scopes stay nine-colourable after one adjacent pair, under arbitrary old re-embedding.
 - [Left terminal extension theorem](./2026-12-06-left-all-triangle-free-page-growth/README.md): arbitrary triangle-free-on-each-page new growth preserves different terminal colours, including the previously unresolved seven-label case and arbitrary old re-embedding.
+- [Cooperative eighth-transfer star domains](./2026-12-06-cooperative-eight-star-domains/README.md): every one of the 79 cooperative eighth transfers admits one universal palette for arbitrary independent growth and old page re-embedding.
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
