@@ -94,6 +94,45 @@ arbitrarily many blocks or faces do not open a witness
 route. This does not apply to arbitrary series–parallel
 quotients containing interfaces that are not cliques.
 
+## Uniform banks on arbitrary quotients
+
+A second consequence does **not** assume an outerplanar
+quotient: equal bank sizes t≥3 cannot give a witness.
+The cases t≥5 are immediate: a quotient edge would
+produce a clique of size at least ten, and otherwise
+the banks are disjoint cliques. For t=4, any triangle
+also gives a forbidden clique. Any longer quotient
+cycle on h banks has a triangle-free subgraph of cross
+edges with 16h edges on 4h labels, beyond the two-page
+bound 16h−8. Thus the quotient is a forest.
+
+For t=3 a triangle again gives K₉. More generally,
+whenever **all** bank sizes are at least three and the
+expansion is biplanar, the quotient is triangle-free
+and 2-degenerate. To see this, suppose a quotient
+subgraph has minimum degree three. Its triangle-free
+cross edges number
+
+    Σ_(uv) w_u w_v
+      = (1/2) Σ_u w_u Σ_(v adjacent to u) w_v
+      ≥ (9/2) Σ_u w_u,
+
+past the two-page bound. Hence no such subgraph exists.
+A 2-degenerate quotient is 3-colourable, which gives a
+proper nine-colouring when each bank has size three.
+Nonuniform banks of size at least three might still
+require more than nine; the degeneracy bound is only
+a necessary restriction on those quotients.
+
+Even equal banks of size two cannot work when the
+quotient is triangle-free: a quotient with no proper
+four-colouring would contain a subgraph of minimum
+degree at least four. Its triangle-free cross edges
+would number at least 8h on 2h labels, beyond 8h−8.
+Thus any remaining equal-size-two witness would need
+a quotient having triangles and requiring at least
+five colours.
+
 Run `python3 verify.py` for the finite weighted
 enumeration and literal checks of the constructive
 palette argument. This excludes full clique expansions;
