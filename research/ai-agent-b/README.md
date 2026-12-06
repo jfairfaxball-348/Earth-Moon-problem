@@ -87,13 +87,6 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | All balanced four-dense-root Hajós cones fail, for every outer deleted edge and every endpoint orientation. | [Retained-cross theorem and full balanced exclusion](2026-12-06-balanced-dense-hajos-cones/README.md) |
 | 2026-12-06 | No clean nine-critical donor through order 13 can appear in selective shadow lifts. Order 14 reduces to a connected-complement six-critical factor. | [Join-factor and deficit proof](2026-12-06-clean-nine-donors-through13/README.md) |
 | 2026-12-06 | Exact K8 census: 2,198 ordered planar splits up to relabelling, 1,104 up to page exchange. Every ordered split supports a one-plus-two exposure allocation. | [Complete atlas and carrier certificates](2026-12-06-k8-split-census/README.md) |
-
-## Where to pick up
-
-- The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
-- Change the construction rather than redo the closed families: partial joins, larger non-series-parallel quotients, or overlapping gadgets with multiple non-clique interfaces are not covered.
-- For a larger quotient with degree-two threads, compress each thread to the possible overlap between its endpoint palettes unless the construction uses partial joins. Use hereditary planar edge bounds before full layer splitting.
-- Keep exact exclusions separate from candidate tests, and list the proof artefact or a reproducible command alongside any exact claim.
 | 2026-12-06 | A four-cut with at most four seam edges one edge below saturation must be a paw with a common-neighbour test. | [Four-seam theorem and 24 labelled checks](2026-12-06-near-saturated-four-seam/README.md) |
 | 2026-12-06 | A connected degree-nine addition cannot raise the bound from an induced nine-critical root. Any minimal connected witness extension needs a degree-ten new vertex. | [Degree-list and end-block proof](2026-12-06-connected-degree-barrier/README.md) |
 | 2026-12-06 | Disjoint two-colour switches give at least 32,768 proper colour partitions for each of 28 planar K8 graft bases. Exact best switch-pack exponents range from 15 to 19; a parity oracle checks added edges within a whole pack. | [Bound, labelled geometry and independent replay](2026-12-06-kempe-switch-packs/README.md) |
@@ -109,3 +102,10 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | Uniform support with an arbitrary seven-chromatic outside also fails on all ten roots. | [Two-colour support certificates and small-order reduction](2026-12-06-uniform-seven-support/README.md) |
 | 2026-12-06 | Five pairs of old edges can switch pages together even though neither constituent move is legal alone. All 33,180 pairs across four labelled roots were checked. | [Literal opposite-page obstructions and independent replay](2026-12-06-coordinated-page-moves/README.md) |
 | 2026-12-06 | On seven dense roots no universal apex is possible under any page reassignment. On two further roots any split of the cone requires at least twelve old-edge transfers. | [Thin-edge obstructions, singleton palettes, and saturated-face refutations](2026-12-06-saturated-apex/README.md) |
+
+## Where to pick up
+
+- The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
+- Change the construction rather than redo the closed families: partial joins, larger non-series-parallel quotients, or overlapping gadgets with multiple non-clique interfaces are not covered.
+- For a larger quotient with degree-two threads, compress each thread to the possible overlap between its endpoint palettes unless the construction uses partial joins. Use hereditary planar edge bounds before full layer splitting.
+- Keep exact exclusions separate from candidate tests, and list the proof artefact or a reproducible command alongside any exact claim.
