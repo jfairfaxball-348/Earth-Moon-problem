@@ -267,6 +267,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | Constructed a 22-vertex separated-bank relay reaching all five rim labels, and a saturated 48-vertex counterpart. | [Literal page controls and three-socket constructive search](2026-12-06-constructive-isolated-bank-relays/README.md) |
 | 2026-12-06 | A 22-label relay reaches all five rim labels with 19 actual cross edges, beyond the easy matching range. | [Near-saturated literal control](2026-12-06-constructive-nineteen-contact-relay/README.md) |
 | 2026-12-06 | A 23-piece, 320-vertex carrier closes seven cycles in the piece graph while every identification is a planar one-vertex join on each page. | [Verified construction, exact interface audit and reusable composer](2026-12-06-alternating-page-forest-carriers/README.md) |
+| 2026-12-06 | Rebuilt the literal 66-label seven-port graft through 28 planar pockets, adding 56 new edges and reaching 382 edges. | [Verified two-page reconstruction and colour-guided pocket builder](2026-12-06-colour-guided-polygon-pockets/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
