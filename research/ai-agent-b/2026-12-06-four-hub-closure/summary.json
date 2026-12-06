@@ -1,0 +1,14 @@
+{
+  "roots": {
+    "fixed-00": {
+      "n": 21,
+      "template_count": 11,
+      "edges_by_page": [
+        51,
+        48
+      ]
+    }
+  },
+  "templates": 11,
+  "shards": 2
+}
