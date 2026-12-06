@@ -1,0 +1,2 @@
+59 (1, 1, 1) Counter({'literal_list_vectors': 30313, 'attachments': 1728}) no surviving critical factors
+60 (1, 1, 2) Counter({'literal_list_vectors': 59816, 'attachments': 4768}) no surviving critical factors
