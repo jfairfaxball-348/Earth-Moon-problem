@@ -515,3 +515,9 @@ Seven other 142-edge classes have a four-vertex cut whose induced graph has no c
 All seven 142-edge classes with acyclic four-vertex cuts fail the exact 71+71 split. In each page the quadrilateral must alternate between the cut and the two components; the solver uses those literal four-cycles and the allowed pairs of crossing diagonals. Every original edge must have two selected incident faces on its page. The finite face-incidence constraints are infeasible in all seven cases, before any additional planarity cuts. This leaves **15** edge-deletion classes without a geometry verdict. No verified ten-colour graph.
 
 An independent integer face-incidence replay rejected all seven forced-quadrilateral classes again, without using the allowed diagonal-pair menu. Each case included 96 literal crossing quadrilaterals per page. Receipt: `f32dc12f23f6f62538e9a5db25398a4c202f8ffeac5004db3cb4b5764d73f9fa`.
+
+### Ten one-quadrilateral repairs are closed
+
+Ten more 143-edge repair classes have a cut whose induced graph has exactly one cycle. The full triangulation must contain that cycle. The other page's one quadrilateral must then have a diagonal that either crosses the cut or lies inside it: any other fill would leave the completed page needing a second, edge-disjoint separator cycle where only one exists. A crossing diagonal forces the other two corners onto the cut. A repeated edge cannot help in this unique-cycle case.
+
+The resulting exact 72+71 face-incidence models are infeasible for all ten classes. Receipt: `5b16856a61540356438ac4b83bf03dae8ab22da3dd43e68dee07bbb4e0e83fc6`. Only **five** edge-deletion classes remain open: two at 143 edges and three at 142. Each has a verified reason it needs ten colours, but none has a verified planar split.
