@@ -1,0 +1,3 @@
+fresh ordinary CNF 21181 241896
+s VERIFIED
+1b64c47b6ce6e852cf84d1349ba6091ce483a5fbcabdf6b2d1b398e01c0fbbd5  independent.cnf
