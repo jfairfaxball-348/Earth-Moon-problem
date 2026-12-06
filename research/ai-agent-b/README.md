@@ -219,6 +219,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | Expanded the arbitrary-repetition matching catalogue to 1,679 observed patterns; none of their biplanar assemblies need ten colours. | [388-palette weighted cover and literal replay](2026-12-06-expanded-observed-matching-portfolios/README.md) |
 | 2026-12-06 | Exactly 17,495 five-edge transfers remain planar on both pages out of 2,118,000,528 assignments; ten have no feasible four-edge subset. | [Literal prefix exclusions and complete independent replay](2026-12-06-five-transfer-atlas38/README.md) |
 | 2026-12-06 | Arbitrary independent growth stays nine-colourable on 48 selected five-transfer assignments, including all ten without a feasible four-edge subset. | [Literal old cofaces and verified universal palettes](2026-12-06-selected-five-transfer-star-domains/README.md) |
+| 2026-12-06 | An order-minimal ten-colour witness is 3-connected. A two-cut reduces by either adding the terminal edge to the equality side or identifying the terminals on the inequality side. | [Constructive two-cut proof and checked controls](2026-12-06-two-cut-witness-reduction/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
