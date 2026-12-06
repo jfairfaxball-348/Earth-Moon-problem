@@ -208,6 +208,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | All 276 tight nine-cycle face scopes preserve nine colours under the fixed rotations, covering 2,256 page patterns; 40 one-unit-slack scopes remain separate. | [Path-triangulation proof and exhaustive finite replay](2026-12-06-saturated-nine-cycle-faces/README.md) |
 | 2026-12-06 | Every reference triangle page assignment stays nine-colourable in the certified face domains. One actual fixed-palette blocker needs a second palette. | [Four exact list-reachability DRAT checks](2026-12-06-reference-triangle-palettes/README.md) |
 | 2026-12-06 | All nine-cycle growth on the 163 fixed drawings preserves nine colours under the same old palette. The 40 one-unit-slack cases close, with arbitrary attached trees allowed. | [343 checked page patterns and the one-unit deficit argument](2026-12-06-near-saturated-nine-cycle-faces/README.md) |
+| 2026-12-06 | Arbitrarily many independent new labels remain nine-colourable on all 1,164 feasible old assignments through three transfers, even under arbitrary re-embedding. | [Last literal palette, verified over 54,391 contact pairs](2026-12-06-independent-stars-through-three/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
