@@ -42,6 +42,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | All 23,718 targeted single-edge swaps inserting a bridge or port diagonal are closed as witnesses. | [190 verified mutation orbits](2026-12-06-single-bridge-exchanges/README.md) |
 | 2026-12-06 | Every one of the 2,681 final trim scopes passed an independent ordinary-CNF and external DRAT replay. | [Complete external proof replay](2026-12-06-trim-full-drat-replay/README.md) |
 | 2026-12-06 | An apex obstruction limits one-face clique grafts to seven exposed clones. A checked 45-vertex example shows how three faces support an exposed K8, while remaining nine-colourable. | [Wheel disk atlas and three-face example](2026-12-06-wheel-disk-atlas/README.md) |
+| 2026-12-06 | Exact K8 census: 2,198 ordered planar splits up to relabelling, 1,104 up to page exchange. Every ordered split supports a one-plus-two exposure allocation. | [Complete atlas and carrier certificates](2026-12-06-k8-split-census/README.md) |
 
 ## Where to pick up
 

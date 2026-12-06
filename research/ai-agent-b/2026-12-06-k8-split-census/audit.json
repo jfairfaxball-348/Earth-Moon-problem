@@ -1,0 +1,51 @@
+{
+  "ordered_isomorphism_classes": 2198,
+  "self_complementary": 10,
+  "page_swap_classes": 1104,
+  "labelled_ordered": 66121776,
+  "compressed_atlas_sha256": "9b38e563d5c3a7b84d9dfd93b5a7ccc011cf8dde99e89bf492ed4cc892d80ee9",
+  "red_edge_histogram": {
+    "10": 14,
+    "11": 67,
+    "12": 242,
+    "13": 472,
+    "14": 608,
+    "15": 472,
+    "16": 242,
+    "17": 67,
+    "18": 14
+  },
+  "atlas_at_order_seven": {
+    "types": 1044,
+    "labelled": 2097152,
+    "edge_count_histogram": {
+      "0": 1,
+      "1": 1,
+      "2": 2,
+      "3": 5,
+      "4": 10,
+      "5": 21,
+      "6": 41,
+      "7": 65,
+      "8": 97,
+      "9": 131,
+      "10": 148,
+      "11": 148,
+      "12": 131,
+      "13": 97,
+      "14": 65,
+      "15": 41,
+      "16": 21,
+      "17": 10,
+      "18": 5,
+      "19": 2,
+      "20": 1,
+      "21": 1
+    }
+  },
+  "exhaustive_replay_counts": {
+    "viable_7_splits": 600,
+    "labelled_extensions_checked": 74222,
+    "planar_extensions": 24324
+  }
+}
