@@ -2231,3 +2231,6 @@ If r has cross degree eight or nine, make r singleton in A and choose B to proje
 In all cases a compatible free pair extends. This leaves only (8,6) and (7,7) at apex degree fourteen.
 
 </details>
+
+
+**18:08 UTC completion of the annular census.** The complementary 1,641 unordered socket pairs now pass the same independent literal-only replay, bringing coverage to **all 2,346 pairs** among the 68 frozen sockets in the radius-one catalogue. Across all pairs, **16,329,381,392** page-layout occurrences at apex degree 9–14 were covered by **178,748** checked palettes (counts before deduplicating unions across page pairs, and with palettes counted per scope). Together with the degree bounds above, this closes the stated two-simple-annular-cavity construction on this entire catalogue. A cavity on only one page, with the apex in a separate donor face on the other, and different donor decompositions are separate scopes.
