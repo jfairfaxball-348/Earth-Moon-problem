@@ -1,0 +1,1132 @@
+{
+  "counts": {
+    "peeled": {
+      "scanned": 8,
+      "with_disk_separator": 5,
+      "proved_nonbiplanar": 2
+    },
+    "marked": {
+      "scanned": 81,
+      "with_disk_separator": 26,
+      "proved_nonbiplanar": 26
+    }
+  },
+  "details": [
+    {
+      "n": 32,
+      "edges": 178,
+      "total_deficit": 2,
+      "required_per_page": 1,
+      "cover_bound_exact": true,
+      "example_access_set": [
+        [
+          0,
+          25
+        ]
+      ],
+      "separators": [
+        {
+          "shore": [
+            24,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "ports": [
+            0,
+            1,
+            25,
+            26
+          ],
+          "escape_arcs": 134
+        }
+      ],
+      "literal_exclusion": false,
+      "group": "peeled",
+      "id": 1,
+      "graph_sha256": "a9bfe612715867939a5c62655c1544b07ae3baa2483dad744889e4c4b07685be"
+    },
+    {
+      "n": 32,
+      "edges": 179,
+      "total_deficit": 1,
+      "required_per_page": 1,
+      "cover_bound_exact": true,
+      "example_access_set": [
+        [
+          0,
+          29
+        ]
+      ],
+      "separators": [
+        {
+          "shore": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            31
+          ],
+          "ports": [
+            0,
+            1,
+            29,
+            30
+          ],
+          "escape_arcs": 134
+        }
+      ],
+      "literal_exclusion": true,
+      "group": "peeled",
+      "id": 3,
+      "graph_sha256": "cb0b5894f2232eb0437f36487f3c5adaaf28efe9c401cfdf69953b364698dbfc"
+    },
+    {
+      "n": 32,
+      "edges": 178,
+      "total_deficit": 2,
+      "required_per_page": 1,
+      "cover_bound_exact": true,
+      "example_access_set": [
+        [
+          0,
+          25
+        ]
+      ],
+      "separators": [
+        {
+          "shore": [
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "ports": [
+            0,
+            1,
+            24,
+            25
+          ],
+          "escape_arcs": 134
+        }
+      ],
+      "literal_exclusion": false,
+      "group": "peeled",
+      "id": 5,
+      "graph_sha256": "0a9873231a7f7c591a274b956dfc68057753b0f6a236a27ea32c9320f0385b92"
+    },
+    {
+      "n": 32,
+      "edges": 179,
+      "total_deficit": 1,
+      "required_per_page": 1,
+      "cover_bound_exact": true,
+      "example_access_set": [
+        [
+          0,
+          25
+        ]
+      ],
+      "separators": [
+        {
+          "shore": [
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "ports": [
+            0,
+            1,
+            24,
+            25
+          ],
+          "escape_arcs": 134
+        }
+      ],
+      "literal_exclusion": true,
+      "group": "peeled",
+      "id": 6,
+      "graph_sha256": "4fe416cd6468fcf26b43220f8dd216ad5ea80b258f8b6882f72def6678fd5467"
+    },
+    {
+      "n": 32,
+      "edges": 178,
+      "total_deficit": 2,
+      "required_per_page": 1,
+      "cover_bound_exact": true,
+      "example_access_set": [
+        [
+          0,
+          25
+        ]
+      ],
+      "separators": [
+        {
+          "shore": [
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "ports": [
+            0,
+            1,
+            24,
+            25
+          ],
+          "escape_arcs": 134
+        }
+      ],
+      "literal_exclusion": false,
+      "group": "peeled",
+      "id": 7,
+      "graph_sha256": "a2895332c57b098d903ed77fc26d1377e96d15f12230384b9ed3409b95bcbf89"
+    },
+    {
+      "n": 32,
+      "edges": 179,
+      "total_deficit": 1,
+      "required_per_page": 1,
+      "cover_bound_exact": true,
+      "example_access_set": [
+        [
+          0,
+          28
+        ]
+      ],
+      "separators": [
+        {
+          "shore": [
+            24,
+            25,
+            26,
+            27,
+            29,
+            30
+          ],
+          "ports": [
+            0,
+            1,
+            28,
+            31
+          ],
+          "escape_arcs": 134
+        }
+      ],
+      "literal_exclusion": true,
+      "group": "marked",
+      "id": "wide-raw-10",
+      "graph_sha256": "8ff5e85a0c52c3a5b059542aa104f85db38c10760c9e8dabbce07db3ae0e0188"
+    },
+    {
+      "n": 32,
+      "edges": 179,
+      "total_deficit": 1,
+      "required_per_page": 1,
+      "cover_bound_exact": true,
+      "example_access_set": [
+        [
+          0,
+          28
+        ]
+      ],
+      "separators": [
+        {
+          "shore": [
+            24,
+            25,
+            26,
+            27,
+            29,
+            30
+          ],
+          "ports": [
+            0,
+            1,
+            28,
+            31
+          ],
+          "escape_arcs": 134
+        }
+      ],
+      "literal_exclusion": true,
+      "group": "marked",
+      "id": "wide-raw-11",
+      "graph_sha256": "f43cdfb299c2da0a59a57ab99d417cd5502363176f9efe62b567c773da854f60"
+    },
+    {
+      "n": 32,
+      "edges": 179,
+      "total_deficit": 1,
+      "required_per_page": 1,
+      "cover_bound_exact": true,
+      "example_access_set": [
+        [
+          0,
+          31
+        ]
+      ],
+      "separators": [
+        {
+          "shore": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            30
+          ],
+          "ports": [
+            0,
+            1,
+            29,
+            31
+          ],
+          "escape_arcs": 134
+        }
+      ],
+      "literal_exclusion": true,
+      "group": "marked",
+      "id": "wide-raw-12",
+      "graph_sha256": "99646e3439f04b04403c1d7640902cfa38c879158c407a4af31dae8bba84987a"
+    },
+    {
+      "n": 32,
+      "edges": 179,
+      "total_deficit": 1,
+      "required_per_page": 1,
+      "cover_bound_exact": true,
+      "example_access_set": [
+        [
+          0,
+          31
+        ]
+      ],
+      "separators": [
+        {
+          "shore": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            30
+          ],
+          "ports": [
+            0,
+            1,
+            29,
+            31
+          ],
+          "escape_arcs": 134
+        }
+      ],
+      "literal_exclusion": true,
+      "group": "marked",
+      "id": "wide-raw-14",
+      "graph_sha256": "2aa6884d3ada12e3f2165a299ae655551e9b28200ce994882e3f78de50aa4c50"
+    },
+    {
+      "n": 32,
+      "edges": 179,
+      "total_deficit": 1,
+      "required_per_page": 1,
+      "cover_bound_exact": true,
+      "example_access_set": [
+        [
+          0,
+          31
+        ]
+      ],
+      "separators": [
+        {
+          "shore": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            30
+          ],
+          "ports": [
+            0,
+            1,
+            29,
+            31
+          ],
+          "escape_arcs": 134
+        }
+      ],
+      "literal_exclusion": true,
+      "group": "marked",
+      "id": "wide-raw-15",
+      "graph_sha256": "d922aee6c69e0b904820c6bc3887830932917774154dfae25d32957e4eafefb2"
+    },
+    {
+      "n": 32,
+      "edges": 179,
+      "total_deficit": 1,
+      "required_per_page": 1,
+      "cover_bound_exact": true,
+      "example_access_set": [
+        [
+          0,
+          31
+        ]
+      ],
+      "separators": [
+        {
+          "shore": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            30
+          ],
+          "ports": [
+            0,
+            1,
+            29,
+            31
+          ],
+          "escape_arcs": 134
+        }
+      ],
+      "literal_exclusion": true,
+      "group": "marked",
+      "id": "wide-raw-16",
+      "graph_sha256": "920a4eeb9f58ade490c547c9a3a9e1683d01bb038c666ed7c6c9d4e1c7286f8e"
+    },
+    {
+      "n": 32,
+      "edges": 179,
+      "total_deficit": 1,
+      "required_per_page": 1,
+      "cover_bound_exact": true,
+      "example_access_set": [
+        [
+          0,
+          31
+        ]
+      ],
+      "separators": [
+        {
+          "shore": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            30
+          ],
+          "ports": [
+            0,
+            1,
+            29,
+            31
+          ],
+          "escape_arcs": 134
+        }
+      ],
+      "literal_exclusion": true,
+      "group": "marked",
+      "id": "wide-raw-20",
+      "graph_sha256": "e18bed37e2134b4efaf2a64a5a934e3344f04a67571c44d3a42b1c667a2d64b4"
+    },
+    {
+      "n": 32,
+      "edges": 179,
+      "total_deficit": 1,
+      "required_per_page": 1,
+      "cover_bound_exact": true,
+      "example_access_set": [
+        [
+          0,
+          31
+        ]
+      ],
+      "separators": [
+        {
+          "shore": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            30
+          ],
+          "ports": [
+            0,
+            1,
+            29,
+            31
+          ],
+          "escape_arcs": 134
+        }
+      ],
+      "literal_exclusion": true,
+      "group": "marked",
+      "id": "wide-raw-21",
+      "graph_sha256": "982d42086e317a8f56a57fb0fe4c848297e9fe383b2987138699757955a96580"
+    },
+    {
+      "n": 32,
+      "edges": 179,
+      "total_deficit": 1,
+      "required_per_page": 1,
+      "cover_bound_exact": true,
+      "example_access_set": [
+        [
+          0,
+          31
+        ]
+      ],
+      "separators": [
+        {
+          "shore": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            30
+          ],
+          "ports": [
+            0,
+            1,
+            29,
+            31
+          ],
+          "escape_arcs": 134
+        }
+      ],
+      "literal_exclusion": true,
+      "group": "marked",
+      "id": "wide-raw-22",
+      "graph_sha256": "e60bf4301e466ff4cda434c94407dac0ee66c8071cbce0e0a47c5842e6204592"
+    },
+    {
+      "n": 32,
+      "edges": 179,
+      "total_deficit": 1,
+      "required_per_page": 1,
+      "cover_bound_exact": true,
+      "example_access_set": [
+        [
+          0,
+          28
+        ]
+      ],
+      "separators": [
+        {
+          "shore": [
+            24,
+            25,
+            26,
+            27,
+            29,
+            30
+          ],
+          "ports": [
+            0,
+            1,
+            28,
+            31
+          ],
+          "escape_arcs": 134
+        }
+      ],
+      "literal_exclusion": true,
+      "group": "marked",
+      "id": "double-raw-15",
+      "graph_sha256": "bf97bfbb4167f01894eb029dd38aa4c827db6576e5150d752222fa44a10db084"
+    },
+    {
+      "n": 32,
+      "edges": 179,
+      "total_deficit": 1,
+      "required_per_page": 1,
+      "cover_bound_exact": true,
+      "example_access_set": [
+        [
+          0,
+          28
+        ]
+      ],
+      "separators": [
+        {
+          "shore": [
+            24,
+            25,
+            26,
+            27,
+            29,
+            30
+          ],
+          "ports": [
+            0,
+            1,
+            28,
+            31
+          ],
+          "escape_arcs": 134
+        }
+      ],
+      "literal_exclusion": true,
+      "group": "marked",
+      "id": "double-raw-16",
+      "graph_sha256": "5510183cce4a4c4a6d572c641c2fa65c2db08adb6a035ae333efbb870f1e8198"
+    },
+    {
+      "n": 32,
+      "edges": 179,
+      "total_deficit": 1,
+      "required_per_page": 1,
+      "cover_bound_exact": true,
+      "example_access_set": [
+        [
+          0,
+          28
+        ]
+      ],
+      "separators": [
+        {
+          "shore": [
+            24,
+            25,
+            26,
+            27,
+            29,
+            30
+          ],
+          "ports": [
+            0,
+            1,
+            28,
+            31
+          ],
+          "escape_arcs": 134
+        }
+      ],
+      "literal_exclusion": true,
+      "group": "marked",
+      "id": "double-raw-17",
+      "graph_sha256": "91b586e0a329dfb3dd462bf343667fe3a246ce4d69041458967817b3f96fc0d3"
+    },
+    {
+      "n": 32,
+      "edges": 179,
+      "total_deficit": 1,
+      "required_per_page": 1,
+      "cover_bound_exact": true,
+      "example_access_set": [
+        [
+          0,
+          28
+        ]
+      ],
+      "separators": [
+        {
+          "shore": [
+            24,
+            25,
+            26,
+            27,
+            29,
+            30
+          ],
+          "ports": [
+            0,
+            1,
+            28,
+            31
+          ],
+          "escape_arcs": 134
+        }
+      ],
+      "literal_exclusion": true,
+      "group": "marked",
+      "id": "double-raw-18",
+      "graph_sha256": "5e262e61b971e071634172e15fc199747d47fe72fc3102a0cbcd93ece9d782f9"
+    },
+    {
+      "n": 32,
+      "edges": 179,
+      "total_deficit": 1,
+      "required_per_page": 1,
+      "cover_bound_exact": true,
+      "example_access_set": [
+        [
+          0,
+          31
+        ]
+      ],
+      "separators": [
+        {
+          "shore": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            30
+          ],
+          "ports": [
+            0,
+            1,
+            29,
+            31
+          ],
+          "escape_arcs": 134
+        }
+      ],
+      "literal_exclusion": true,
+      "group": "marked",
+      "id": "double-raw-21",
+      "graph_sha256": "a1d66ffdb22e26d6dcd770b5f082ee15d1d8c502b683047a484156cf85576b3e"
+    },
+    {
+      "n": 32,
+      "edges": 179,
+      "total_deficit": 1,
+      "required_per_page": 1,
+      "cover_bound_exact": true,
+      "example_access_set": [
+        [
+          0,
+          31
+        ]
+      ],
+      "separators": [
+        {
+          "shore": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            30
+          ],
+          "ports": [
+            0,
+            1,
+            29,
+            31
+          ],
+          "escape_arcs": 134
+        }
+      ],
+      "literal_exclusion": true,
+      "group": "marked",
+      "id": "double-raw-25",
+      "graph_sha256": "a2720d03c6a783eced2819ad4c94eb41a2eba089d62ba25b3e684058aef5b7d9"
+    },
+    {
+      "n": 32,
+      "edges": 179,
+      "total_deficit": 1,
+      "required_per_page": 1,
+      "cover_bound_exact": true,
+      "example_access_set": [
+        [
+          0,
+          31
+        ]
+      ],
+      "separators": [
+        {
+          "shore": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            30
+          ],
+          "ports": [
+            0,
+            1,
+            29,
+            31
+          ],
+          "escape_arcs": 134
+        }
+      ],
+      "literal_exclusion": true,
+      "group": "marked",
+      "id": "double-raw-26",
+      "graph_sha256": "e720789d08e8bd4a75e54309ac3a1cedf113cf961abfdbd69e8bc763aad3fa07"
+    },
+    {
+      "n": 32,
+      "edges": 179,
+      "total_deficit": 1,
+      "required_per_page": 1,
+      "cover_bound_exact": true,
+      "example_access_set": [
+        [
+          0,
+          31
+        ]
+      ],
+      "separators": [
+        {
+          "shore": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            30
+          ],
+          "ports": [
+            0,
+            1,
+            29,
+            31
+          ],
+          "escape_arcs": 134
+        }
+      ],
+      "literal_exclusion": true,
+      "group": "marked",
+      "id": "double-raw-27",
+      "graph_sha256": "26ee8aa5b997ed42cb78bb2705bac6725fe2bc59276892447c7d3e47d461ae60"
+    },
+    {
+      "n": 32,
+      "edges": 179,
+      "total_deficit": 1,
+      "required_per_page": 1,
+      "cover_bound_exact": true,
+      "example_access_set": [
+        [
+          0,
+          31
+        ]
+      ],
+      "separators": [
+        {
+          "shore": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            30
+          ],
+          "ports": [
+            0,
+            1,
+            29,
+            31
+          ],
+          "escape_arcs": 134
+        }
+      ],
+      "literal_exclusion": true,
+      "group": "marked",
+      "id": "double-raw-28",
+      "graph_sha256": "4f0fb96148c144fa08771dab0cf7812dadbb3806d2976f597a639d44cff8defe"
+    },
+    {
+      "n": 32,
+      "edges": 179,
+      "total_deficit": 1,
+      "required_per_page": 1,
+      "cover_bound_exact": true,
+      "example_access_set": [
+        [
+          0,
+          31
+        ]
+      ],
+      "separators": [
+        {
+          "shore": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            30
+          ],
+          "ports": [
+            0,
+            1,
+            29,
+            31
+          ],
+          "escape_arcs": 134
+        }
+      ],
+      "literal_exclusion": true,
+      "group": "marked",
+      "id": "double-raw-29",
+      "graph_sha256": "9352c0990b10c544da04b94454ac107df49182fc56b171340c8d823b73b2161a"
+    },
+    {
+      "n": 32,
+      "edges": 179,
+      "total_deficit": 1,
+      "required_per_page": 1,
+      "cover_bound_exact": true,
+      "example_access_set": [
+        [
+          0,
+          31
+        ]
+      ],
+      "separators": [
+        {
+          "shore": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            30
+          ],
+          "ports": [
+            0,
+            1,
+            29,
+            31
+          ],
+          "escape_arcs": 134
+        }
+      ],
+      "literal_exclusion": true,
+      "group": "marked",
+      "id": "double-raw-31",
+      "graph_sha256": "ccb4cb4b9a692ada3af8edd1366d6531195eb828551dbe074af96c19a0a27c94"
+    },
+    {
+      "n": 32,
+      "edges": 179,
+      "total_deficit": 1,
+      "required_per_page": 1,
+      "cover_bound_exact": true,
+      "example_access_set": [
+        [
+          0,
+          31
+        ]
+      ],
+      "separators": [
+        {
+          "shore": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            30
+          ],
+          "ports": [
+            0,
+            1,
+            29,
+            31
+          ],
+          "escape_arcs": 134
+        }
+      ],
+      "literal_exclusion": true,
+      "group": "marked",
+      "id": "double-raw-36",
+      "graph_sha256": "3b3c057f2b4526bcfa62ef8e237dc7e60b4bbd87c977027a34da0c0de8417c2a"
+    },
+    {
+      "n": 32,
+      "edges": 179,
+      "total_deficit": 1,
+      "required_per_page": 1,
+      "cover_bound_exact": true,
+      "example_access_set": [
+        [
+          0,
+          31
+        ]
+      ],
+      "separators": [
+        {
+          "shore": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            30
+          ],
+          "ports": [
+            0,
+            1,
+            29,
+            31
+          ],
+          "escape_arcs": 134
+        }
+      ],
+      "literal_exclusion": true,
+      "group": "marked",
+      "id": "double-raw-38",
+      "graph_sha256": "eb39f8599b1c8a89530a2163b9b560bf337299e055bd76b0e9b7be0b10ddcdf5"
+    },
+    {
+      "n": 32,
+      "edges": 179,
+      "total_deficit": 1,
+      "required_per_page": 1,
+      "cover_bound_exact": true,
+      "example_access_set": [
+        [
+          0,
+          31
+        ]
+      ],
+      "separators": [
+        {
+          "shore": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            30
+          ],
+          "ports": [
+            0,
+            1,
+            29,
+            31
+          ],
+          "escape_arcs": 134
+        }
+      ],
+      "literal_exclusion": true,
+      "group": "marked",
+      "id": "double-raw-40",
+      "graph_sha256": "0d8c8ee1d94d04849cab1f60873eb0127cd5104b2015ccaee1f6c01dda440062"
+    },
+    {
+      "n": 32,
+      "edges": 179,
+      "total_deficit": 1,
+      "required_per_page": 1,
+      "cover_bound_exact": true,
+      "example_access_set": [
+        [
+          0,
+          28
+        ]
+      ],
+      "separators": [
+        {
+          "shore": [
+            24,
+            25,
+            26,
+            27,
+            29,
+            30
+          ],
+          "ports": [
+            0,
+            1,
+            28,
+            31
+          ],
+          "escape_arcs": 134
+        }
+      ],
+      "literal_exclusion": true,
+      "group": "marked",
+      "id": "double-raw-41",
+      "graph_sha256": "aad5e34918f52d44937db8de9f090bfedfbb3ce4ac88f59dc2d8e7f0f2045303"
+    },
+    {
+      "n": 38,
+      "edges": 215,
+      "total_deficit": 1,
+      "required_per_page": 1,
+      "cover_bound_exact": true,
+      "example_access_set": [
+        [
+          0,
+          31
+        ]
+      ],
+      "separators": [
+        {
+          "shore": [
+            30,
+            33,
+            34,
+            35,
+            36,
+            37
+          ],
+          "ports": [
+            0,
+            1,
+            31,
+            32
+          ],
+          "escape_arcs": 170
+        }
+      ],
+      "literal_exclusion": true,
+      "group": "marked",
+      "id": "larger-r5-raw-1",
+      "graph_sha256": "01ed15050dfd4b13bb368bcec2637eb24dbd72436e5b8c609586a9f1efeb8b4d"
+    },
+    {
+      "n": 38,
+      "edges": 215,
+      "total_deficit": 1,
+      "required_per_page": 1,
+      "cover_bound_exact": true,
+      "example_access_set": [
+        [
+          0,
+          35
+        ]
+      ],
+      "separators": [
+        {
+          "shore": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            37
+          ],
+          "ports": [
+            0,
+            1,
+            35,
+            36
+          ],
+          "escape_arcs": 170
+        }
+      ],
+      "literal_exclusion": true,
+      "group": "marked",
+      "id": "larger-r5-raw-3",
+      "graph_sha256": "1e57c799b01719a5637e0aabccd0894f23f43a1e2e5f8478379836c5f0477337"
+    }
+  ]
+}
