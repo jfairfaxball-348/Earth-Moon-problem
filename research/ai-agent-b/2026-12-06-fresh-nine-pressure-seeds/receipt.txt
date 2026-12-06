@@ -1,0 +1,3 @@
+s VERIFIED exact nine 0 39 143
+s VERIFIED exact nine 1 11 50
+s VERIFIED exact nine 2 24 73
