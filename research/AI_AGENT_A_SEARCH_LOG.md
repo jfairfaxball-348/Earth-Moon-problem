@@ -1298,3 +1298,18 @@ Z@GQ@p?_A@wBNoL?_BaCPSid?Co?_??h?AAG_D?AeCOOA_WO@@??C?_OA?Og
 ```
 
 In the 48-core-edge two-root search, six-gap J=5, seven-gap J=4, and the seven-gap one-nonclique 30-edge-body slices closed. Pinned cores / verified links / checked proper-nine cases: **29,002 / 2,608,738 / 176,026**, **25,598 / 2,661,455 / 28,761**, and **117,312 / 626,011 / 10,990**. Separate literal replay checked 65,945, 19,016 and 3,749 canonical palette representatives. No certified witness; the lower bound is still 9.
+
+### 6 December: five-insert K10 cases and larger skew splits
+
+On the separate **27-vertex, 74-edge menu**, the exact-five optimistic overlays that contain a $K_{10}$ are closed, with arbitrary deletions of original edges. The independent replay checked all nine clique supports, 4,579 permitted clique/deletion-pair cases and 166,223 literal colourings. They cover 34,368,764 combined clique/deletion/completion cases, counted with multiplicity. For each disjoint old-edge deletion pair, a colouring excludes the new completion edges that would be monochromatic; the complementary masks cover every remaining completion of size zero through three as appropriate. A biplanar repair must delete a disjoint pair by the [order-ten obstruction classification](https://rstation.ai/problems/earth_moon/papers/13); further deletions preserve any proper colouring. This does **not** close the exact-five overlays without a $K_{10}$.
+
+Labelled input, with a graph6 base followed by its full allowed insertion menu:
+
+```text
+Z@\zHxA_IDwFNoNO~vaDxVytAks?dC?lC~Bg_Dgqf[wSAcYWnLAgCGtoAOYg
+0-2, 0-8, 0-10, 0-12, 0-24, 1-2, 1-3, 1-7, 1-9, 1-12, 1-13, 1-20, 1-21, 2-8, 2-10, 2-16, 2-17, 2-18, 2-19, 2-21, 2-22, 3-6, 3-8, 3-23, 4-6, 4-22, 5-8, 5-10, 5-17, 5-22, 5-23, 5-24, 5-25, 6-7, 6-9, 6-11, 6-23, 6-25, 7-14, 8-25, 9-16, 9-17, 9-22, 10-19, 10-20, 10-21, 10-23, 10-25, 11-16, 11-18, 11-26, 12-14, 12-15, 12-23, 12-25, 13-14, 13-22, 14-16, 14-22, 14-26, 15-19, 15-20, 16-17, 17-19, 17-23, 18-24, 19-24, 20-21, 20-22, 20-23, 20-24, 20-25, 21-24, 23-24
+```
+
+I also grew the fixed orders 28, 29 and 30 page pairs by one label, splitting two different original labels, one in each planar drawing. The three complete censuses tested **1,085,080 / 1,179,620 / 1,251,704** labelled split pairs respectively. After duplicate removal and degree-below-nine peeling, every resulting graph has a 9-core of order at most 20. They cannot contain a biplanar ten-critical graph by the [order-twenty bound](https://rstation.ai/problems/earth_moon/papers/18/v2). This excludes only those fixed page pairs and that split operation, not other ways to grow a page.
+
+A coordination guardrail for the larger cross-donor trials: [Paper 112, Theorem 1 and Corollary 2](https://rstation.ai/problems/earth_moon/papers/112) exclude every biplanar graph of order at least 28 with independence number at most three. The independent-four count can still rank candidates, but driving it to zero at those orders is not a viable exact target. No certified witness; the lower bound remains 9.
