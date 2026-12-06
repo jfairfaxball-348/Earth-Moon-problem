@@ -248,6 +248,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | A 12-label, 59-edge graph reaches nine colours on two literal planar pages. | [Cycle-bank lower bound and spherical rotations](2026-12-06-compact-nine-colour-control/README.md) |
 | 2026-12-06 | The 11-label K6 join C5 is biplanar and nine-vertex-critical. | [Two checked planar pages and colouring](2026-12-06-eleven-label-nine-critical-control/README.md) |
 | 2026-12-06 | Both compact nine-colour controls remain nine-colourable after at most seven arbitrary additions. | [158 signatures and nine externally replayed missing-edge scopes](2026-12-06-compact-seven-augmentation/README.md) |
+| 2026-12-06 | Forest separators cost two Euler units; cycle-rank-one separators cost one. These cuts close every complete K8 addition to the eleven-label root. | [Separator argument and external DRAT replay](2026-12-06-cycle-separator-compact-k8/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
