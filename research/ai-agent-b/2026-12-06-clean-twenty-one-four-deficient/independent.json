@@ -1,0 +1,183 @@
+[
+  {
+    "representative": 0,
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "counts": {
+      "connected_attachments": 8035,
+      "old_list_vectors": 121033,
+      "exact_list_obstruction_checks": 143
+    }
+  },
+  {
+    "representative": 1,
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "counts": {
+      "connected_attachments": 1401,
+      "old_list_vectors": 73925,
+      "exact_list_obstruction_checks": 2
+    }
+  },
+  {
+    "representative": 2,
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ]
+    ],
+    "counts": {
+      "connected_attachments": 445,
+      "old_list_vectors": 38241
+    }
+  },
+  {
+    "representative": 3,
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "counts": {
+      "connected_attachments": 444,
+      "old_list_vectors": 40325,
+      "exact_list_obstruction_checks": 142
+    }
+  },
+  {
+    "representative": 4,
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "counts": {
+      "connected_attachments": 445,
+      "old_list_vectors": 54562,
+      "exact_list_obstruction_checks": 1
+    }
+  },
+  {
+    "representative": 5,
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "counts": {
+      "connected_attachments": 115,
+      "old_list_vectors": 21293
+    }
+  },
+  {
+    "representative": 6,
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "counts": {
+      "connected_attachments": 115,
+      "old_list_vectors": 29734,
+      "exact_list_obstruction_checks": 16
+    }
+  },
+  {
+    "representative": 7,
+    "edges": [
+      [
+        0,
+        1
+      ]
+    ],
+    "counts": {
+      "connected_attachments": 26,
+      "old_list_vectors": 9042
+    }
+  },
+  {
+    "representative": 8,
+    "edges": [],
+    "counts": {
+      "connected_attachments": 5,
+      "old_list_vectors": 2885
+    }
+  }
+]
