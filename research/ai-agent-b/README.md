@@ -279,6 +279,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | An 85-label full-core graph has five active caps; the new five-clique blocks a real palette without even one common old port. | [Routed incidence lists, literal pages and explicit checks](2026-12-06-routed-five-clique-cap/README.md) |
 | 2026-12-06 | A 90-label graph has six separately active caps; one set of routed contacts blocks two inequivalent palettes. | [Both planar pages and direct colour replays](2026-12-06-two-routed-caps-six-active/README.md) |
 | 2026-12-06 | A 78-label four-donor graph combines Agent A's eight genuine joint palette losses with a new routed five-clique. | [Actual pages, sixteen marginal colourings and conditional quotient replay](2026-12-06-routed-corridor-joint-pressure/README.md) |
+| 2026-12-06 | Routed six-cliques work on both the 79-label joint corridor and an 83-label named-partition host. | [Two genuine drawings and independent audits](2026-12-06-routed-six-clique-controls/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
