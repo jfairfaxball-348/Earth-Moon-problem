@@ -1,0 +1,29 @@
+{
+  "roots": {
+    "root-1": {
+      "order": 21,
+      "edges_by_page": [
+        51,
+        48
+      ]
+    },
+    "root-2": {
+      "order": 21,
+      "edges_by_page": [
+        51,
+        48
+      ]
+    },
+    "root-3": {
+      "order": 21,
+      "edges_by_page": [
+        50,
+        50
+      ]
+    }
+  },
+  "templates": 21,
+  "geometry": 10370,
+  "palette_seeds": 240,
+  "shards": 7
+}
