@@ -1,0 +1,764 @@
+{
+  "roots": [
+    {
+      "root": "root-00",
+      "n": 21,
+      "counts": [
+        {
+          "k": 2,
+          "lo": 8,
+          "hi": 12,
+          "tested": 1496782,
+          "pressure": 6100,
+          "clique": 6100,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 3,
+          "lo": 7,
+          "hi": 10,
+          "tested": 966416,
+          "pressure": 16662,
+          "clique": 16662,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 4,
+          "lo": 6,
+          "hi": 8,
+          "tested": 374034,
+          "pressure": 13822,
+          "clique": 13822,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 5,
+          "lo": 5,
+          "hi": 7,
+          "tested": 190893,
+          "pressure": 25264,
+          "clique": 25264,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 6,
+          "lo": 4,
+          "hi": 6,
+          "tested": 80598,
+          "pressure": 28714,
+          "clique": 28714,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 7,
+          "lo": 3,
+          "hi": 5,
+          "tested": 27664,
+          "pressure": 20718,
+          "clique": 20718,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 8,
+          "lo": 2,
+          "hi": 4,
+          "tested": 7525,
+          "pressure": 7339,
+          "clique": 7339,
+          "cut": 0,
+          "survivors": 0
+        }
+      ]
+    },
+    {
+      "root": "root-01",
+      "n": 21,
+      "counts": [
+        {
+          "k": 2,
+          "lo": 8,
+          "hi": 12,
+          "tested": 1496782,
+          "pressure": 6156,
+          "clique": 6156,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 3,
+          "lo": 7,
+          "hi": 10,
+          "tested": 966416,
+          "pressure": 16949,
+          "clique": 16949,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 4,
+          "lo": 6,
+          "hi": 8,
+          "tested": 374034,
+          "pressure": 14167,
+          "clique": 14167,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 5,
+          "lo": 5,
+          "hi": 7,
+          "tested": 190893,
+          "pressure": 25944,
+          "clique": 25944,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 6,
+          "lo": 4,
+          "hi": 6,
+          "tested": 80598,
+          "pressure": 29389,
+          "clique": 29389,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 7,
+          "lo": 3,
+          "hi": 5,
+          "tested": 27664,
+          "pressure": 20868,
+          "clique": 20868,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 8,
+          "lo": 2,
+          "hi": 4,
+          "tested": 7525,
+          "pressure": 7336,
+          "clique": 7336,
+          "cut": 0,
+          "survivors": 0
+        }
+      ]
+    },
+    {
+      "root": "root-02",
+      "n": 21,
+      "counts": [
+        {
+          "k": 2,
+          "lo": 8,
+          "hi": 12,
+          "tested": 1496782,
+          "pressure": 190,
+          "clique": 190,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 3,
+          "lo": 7,
+          "hi": 10,
+          "tested": 966416,
+          "pressure": 5452,
+          "clique": 5452,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 4,
+          "lo": 6,
+          "hi": 8,
+          "tested": 374034,
+          "pressure": 7869,
+          "clique": 7869,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 5,
+          "lo": 5,
+          "hi": 7,
+          "tested": 190893,
+          "pressure": 19437,
+          "clique": 19437,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 6,
+          "lo": 4,
+          "hi": 6,
+          "tested": 80598,
+          "pressure": 25976,
+          "clique": 25976,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 7,
+          "lo": 3,
+          "hi": 5,
+          "tested": 27664,
+          "pressure": 19909,
+          "clique": 19909,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 8,
+          "lo": 2,
+          "hi": 4,
+          "tested": 7525,
+          "pressure": 7289,
+          "clique": 7289,
+          "cut": 0,
+          "survivors": 0
+        }
+      ]
+    },
+    {
+      "root": "root-03",
+      "n": 21,
+      "counts": [
+        {
+          "k": 2,
+          "lo": 8,
+          "hi": 12,
+          "tested": 1496782,
+          "pressure": 190,
+          "clique": 190,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 3,
+          "lo": 7,
+          "hi": 10,
+          "tested": 966416,
+          "pressure": 5441,
+          "clique": 5441,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 4,
+          "lo": 6,
+          "hi": 8,
+          "tested": 374034,
+          "pressure": 7472,
+          "clique": 7472,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 5,
+          "lo": 5,
+          "hi": 7,
+          "tested": 190893,
+          "pressure": 18311,
+          "clique": 18311,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 6,
+          "lo": 4,
+          "hi": 6,
+          "tested": 80598,
+          "pressure": 24911,
+          "clique": 24911,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 7,
+          "lo": 3,
+          "hi": 5,
+          "tested": 27664,
+          "pressure": 19774,
+          "clique": 19774,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 8,
+          "lo": 2,
+          "hi": 4,
+          "tested": 7525,
+          "pressure": 7289,
+          "clique": 7289,
+          "cut": 0,
+          "survivors": 0
+        }
+      ]
+    },
+    {
+      "root": "root-04",
+      "n": 21,
+      "counts": [
+        {
+          "k": 2,
+          "lo": 8,
+          "hi": 12,
+          "tested": 1496782,
+          "pressure": 5474,
+          "clique": 5474,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 3,
+          "lo": 7,
+          "hi": 10,
+          "tested": 966416,
+          "pressure": 15620,
+          "clique": 15620,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 4,
+          "lo": 6,
+          "hi": 8,
+          "tested": 374034,
+          "pressure": 13452,
+          "clique": 13452,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 5,
+          "lo": 5,
+          "hi": 7,
+          "tested": 190893,
+          "pressure": 25284,
+          "clique": 25284,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 6,
+          "lo": 4,
+          "hi": 6,
+          "tested": 80598,
+          "pressure": 29114,
+          "clique": 29114,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 7,
+          "lo": 3,
+          "hi": 5,
+          "tested": 27664,
+          "pressure": 20184,
+          "clique": 20184,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 8,
+          "lo": 2,
+          "hi": 4,
+          "tested": 7525,
+          "pressure": 7297,
+          "clique": 7297,
+          "cut": 0,
+          "survivors": 0
+        }
+      ]
+    },
+    {
+      "root": "root-05",
+      "n": 21,
+      "counts": [
+        {
+          "k": 2,
+          "lo": 8,
+          "hi": 12,
+          "tested": 1496782,
+          "pressure": 2860,
+          "clique": 2860,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 3,
+          "lo": 7,
+          "hi": 10,
+          "tested": 966416,
+          "pressure": 11300,
+          "clique": 11300,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 4,
+          "lo": 6,
+          "hi": 8,
+          "tested": 374034,
+          "pressure": 11422,
+          "clique": 11422,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 5,
+          "lo": 5,
+          "hi": 7,
+          "tested": 190893,
+          "pressure": 23484,
+          "clique": 23484,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 6,
+          "lo": 4,
+          "hi": 6,
+          "tested": 80598,
+          "pressure": 28329,
+          "clique": 28329,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 7,
+          "lo": 3,
+          "hi": 5,
+          "tested": 27664,
+          "pressure": 20130,
+          "clique": 20130,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 8,
+          "lo": 2,
+          "hi": 4,
+          "tested": 7525,
+          "pressure": 7291,
+          "clique": 7291,
+          "cut": 0,
+          "survivors": 0
+        }
+      ]
+    },
+    {
+      "root": "root-06",
+      "n": 21,
+      "counts": [
+        {
+          "k": 2,
+          "lo": 8,
+          "hi": 12,
+          "tested": 1496782,
+          "pressure": 2860,
+          "clique": 2860,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 3,
+          "lo": 7,
+          "hi": 10,
+          "tested": 966416,
+          "pressure": 11300,
+          "clique": 11300,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 4,
+          "lo": 6,
+          "hi": 8,
+          "tested": 374034,
+          "pressure": 11422,
+          "clique": 11422,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 5,
+          "lo": 5,
+          "hi": 7,
+          "tested": 190893,
+          "pressure": 23484,
+          "clique": 23484,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 6,
+          "lo": 4,
+          "hi": 6,
+          "tested": 80598,
+          "pressure": 28329,
+          "clique": 28329,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 7,
+          "lo": 3,
+          "hi": 5,
+          "tested": 27664,
+          "pressure": 20533,
+          "clique": 20533,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 8,
+          "lo": 2,
+          "hi": 4,
+          "tested": 7525,
+          "pressure": 7317,
+          "clique": 7317,
+          "cut": 0,
+          "survivors": 0
+        }
+      ]
+    },
+    {
+      "root": "root-07",
+      "n": 21,
+      "counts": [
+        {
+          "k": 2,
+          "lo": 8,
+          "hi": 12,
+          "tested": 1496782,
+          "pressure": 6156,
+          "clique": 6156,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 3,
+          "lo": 7,
+          "hi": 10,
+          "tested": 966416,
+          "pressure": 16949,
+          "clique": 16949,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 4,
+          "lo": 6,
+          "hi": 8,
+          "tested": 374034,
+          "pressure": 14167,
+          "clique": 14167,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 5,
+          "lo": 5,
+          "hi": 7,
+          "tested": 190893,
+          "pressure": 25944,
+          "clique": 25944,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 6,
+          "lo": 4,
+          "hi": 6,
+          "tested": 80598,
+          "pressure": 29389,
+          "clique": 29389,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 7,
+          "lo": 3,
+          "hi": 5,
+          "tested": 27664,
+          "pressure": 20595,
+          "clique": 20595,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 8,
+          "lo": 2,
+          "hi": 4,
+          "tested": 7525,
+          "pressure": 7324,
+          "clique": 7324,
+          "cut": 0,
+          "survivors": 0
+        }
+      ]
+    },
+    {
+      "root": "root-08",
+      "n": 21,
+      "counts": [
+        {
+          "k": 2,
+          "lo": 8,
+          "hi": 12,
+          "tested": 1496782,
+          "pressure": 5474,
+          "clique": 5474,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 3,
+          "lo": 7,
+          "hi": 10,
+          "tested": 966416,
+          "pressure": 15620,
+          "clique": 15620,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 4,
+          "lo": 6,
+          "hi": 8,
+          "tested": 374034,
+          "pressure": 13452,
+          "clique": 13452,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 5,
+          "lo": 5,
+          "hi": 7,
+          "tested": 190893,
+          "pressure": 25284,
+          "clique": 25284,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 6,
+          "lo": 4,
+          "hi": 6,
+          "tested": 80598,
+          "pressure": 29114,
+          "clique": 29114,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 7,
+          "lo": 3,
+          "hi": 5,
+          "tested": 27664,
+          "pressure": 20873,
+          "clique": 20873,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 8,
+          "lo": 2,
+          "hi": 4,
+          "tested": 7525,
+          "pressure": 7337,
+          "clique": 7337,
+          "cut": 0,
+          "survivors": 0
+        }
+      ]
+    },
+    {
+      "root": "root-09",
+      "n": 21,
+      "counts": [
+        {
+          "k": 2,
+          "lo": 8,
+          "hi": 12,
+          "tested": 1496782,
+          "pressure": 5474,
+          "clique": 5474,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 3,
+          "lo": 7,
+          "hi": 10,
+          "tested": 966416,
+          "pressure": 15620,
+          "clique": 15620,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 4,
+          "lo": 6,
+          "hi": 8,
+          "tested": 374034,
+          "pressure": 13452,
+          "clique": 13452,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 5,
+          "lo": 5,
+          "hi": 7,
+          "tested": 190893,
+          "pressure": 25284,
+          "clique": 25284,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 6,
+          "lo": 4,
+          "hi": 6,
+          "tested": 80598,
+          "pressure": 29114,
+          "clique": 29114,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 7,
+          "lo": 3,
+          "hi": 5,
+          "tested": 27664,
+          "pressure": 20613,
+          "clique": 20613,
+          "cut": 0,
+          "survivors": 0
+        },
+        {
+          "k": 8,
+          "lo": 2,
+          "hi": 4,
+          "tested": 7525,
+          "pressure": 7319,
+          "clique": 7319,
+          "cut": 0,
+          "survivors": 0
+        }
+      ]
+    }
+  ]
+}
