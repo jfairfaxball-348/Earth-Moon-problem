@@ -1,0 +1,154 @@
+{
+  "roots": [
+    {
+      "root": "root-00",
+      "supports": 6100,
+      "density": 3398,
+      "separator": 0,
+      "survivors": 2702,
+      "examples": {
+        "1": [
+          511,
+          2047,
+          67,
+          66
+        ]
+      }
+    },
+    {
+      "root": "root-01",
+      "supports": 6156,
+      "density": 3454,
+      "separator": 0,
+      "survivors": 2702,
+      "examples": {
+        "1": [
+          511,
+          2047,
+          68,
+          66
+        ]
+      }
+    },
+    {
+      "root": "root-02",
+      "supports": 190,
+      "density": 190,
+      "separator": 0,
+      "survivors": 0,
+      "examples": {
+        "1": [
+          2043,
+          2047,
+          70,
+          66
+        ]
+      }
+    },
+    {
+      "root": "root-03",
+      "supports": 190,
+      "density": 190,
+      "separator": 0,
+      "survivors": 0,
+      "examples": {
+        "1": [
+          2043,
+          2047,
+          70,
+          66
+        ]
+      }
+    },
+    {
+      "root": "root-04",
+      "supports": 5474,
+      "density": 3158,
+      "separator": 0,
+      "survivors": 2316,
+      "examples": {
+        "1": [
+          511,
+          2047,
+          68,
+          66
+        ]
+      }
+    },
+    {
+      "root": "root-05",
+      "supports": 2860,
+      "density": 1702,
+      "separator": 0,
+      "survivors": 1158,
+      "examples": {
+        "1": [
+          2015,
+          2047,
+          70,
+          66
+        ]
+      }
+    },
+    {
+      "root": "root-06",
+      "supports": 2860,
+      "density": 1702,
+      "separator": 0,
+      "survivors": 1158,
+      "examples": {
+        "1": [
+          511,
+          2047,
+          68,
+          66
+        ]
+      }
+    },
+    {
+      "root": "root-07",
+      "supports": 6156,
+      "density": 3454,
+      "separator": 0,
+      "survivors": 2702,
+      "examples": {
+        "1": [
+          767,
+          2047,
+          68,
+          66
+        ]
+      }
+    },
+    {
+      "root": "root-08",
+      "supports": 5474,
+      "density": 3158,
+      "separator": 0,
+      "survivors": 2316,
+      "examples": {
+        "1": [
+          511,
+          2047,
+          68,
+          66
+        ]
+      }
+    },
+    {
+      "root": "root-09",
+      "supports": 5474,
+      "density": 3158,
+      "separator": 0,
+      "survivors": 2316,
+      "examples": {
+        "1": [
+          511,
+          2047,
+          68,
+          66
+        ]
+      }
+    }
+  ]
+}
