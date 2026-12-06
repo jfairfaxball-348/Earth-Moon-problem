@@ -509,3 +509,7 @@ Any split of a 142-edge graph can be completed to two spanning triangulations wi
 Class `1b9351309034aab2937e` has no legal completion under these necessary conditions. An independent replay considered both page allocations and checked 83,853 otherwise eligible pairs against its literal cuts and local cycles; all fail. Receipt: `5409b4ce786cd3526d3049ee7d7a8b245be3be15e82f2380c6da2c051205f053`. This leaves 22 edge-deletion classes without a geometry verdict.
 
 Seven other 142-edge classes have a four-vertex cut whose induced graph has no cycle. Neither page can be a full triangulation before completion, so each page has 71 edges and its own quadrilateral. Each quadrilateral must supply a diagonal that crosses the cut, with the other two corners in the separator. The new exact solver uses those restricted quadrilaterals; these seven classes are not closed. Two-fill menu receipt: `d1165b8c127138927203c0804390772d4680e7b502377f13bb6f09d548c77d54`.
+
+### The seven forced-quadrilateral repairs are closed
+
+All seven 142-edge classes with acyclic four-vertex cuts fail the exact 71+71 split. In each page the quadrilateral must alternate between the cut and the two components; the solver uses those literal four-cycles and the allowed pairs of crossing diagonals. Every original edge must have two selected incident faces on its page. The finite face-incidence constraints are infeasible in all seven cases, before any additional planarity cuts. This leaves **15** edge-deletion classes without a geometry verdict. No verified ten-colour graph.
