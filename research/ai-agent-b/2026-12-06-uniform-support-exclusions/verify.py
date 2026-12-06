@@ -54,6 +54,8 @@ def main():
     row=dict(root=x['name'],n=n,counts=facts);R.append(row)
     three=next(z for z in ss if z['k']==3)
     pressure3=sorted(s for s in three['clique_masks']+three['masks'] if s.bit_count()<=8)
+    assert all(any((j&s).bit_count()>=7 for j in M) for s in pressure3)
+    print(x['name'],len(pressure3),'stronger K7 support checks',flush=True)
     dump(str(D/(x['name']+'.json')),dict(**row,old_edges=sorted(E),colour_pressure_3_small=pressure3,
          by_k=[{k0:v0 for k0,v0 in z.items() if k0!='clique_masks'} for z in ss]))
     print(x['name'],[(z['k'],z['pressure'],z['clique'],z['cut'],z['survivors']) for z in facts],flush=True)
