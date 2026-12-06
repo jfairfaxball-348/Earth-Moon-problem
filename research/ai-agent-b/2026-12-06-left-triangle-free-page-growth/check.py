@@ -1,4 +1,4 @@
-"""Check the numerical old-slack hypotheses for the eight-label reduction."""
+"""Check the numerical old-slack hypotheses for the seven-label reduction."""
 import gzip,json,sys
 from pathlib import Path
 q=json.loads(Path(sys.argv[1]).read_text())['root']
@@ -9,4 +9,4 @@ assert E=={(I[x],I[y]) for i in (1,2) for x,y in r[f'edges_part{i}'] if x in I a
 assert [L[i] for i in q['ports']]==[7,8]
 s=6*n-12-len(E);assert s==7 and s%3
 k=s//3;assert k==2
-print('old slack',s,'total old excess-component cap',k,'connected-old new cap',s-1,'general new cap',s-1+k)
+print('old slack',s,'total old excess-component cap',k,'connected-old new cap',s-2,'general new cap',s-2+k)
