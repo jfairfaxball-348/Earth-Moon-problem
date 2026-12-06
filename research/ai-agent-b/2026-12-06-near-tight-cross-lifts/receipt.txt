@@ -1,0 +1,2 @@
+{'n': 28, 'cross_union': 101, 'overlap': 3, 'pages': [76, 74], 'diagonals': [24, 25]}
+n 28 edges 150 regular CNF 196 1666 sha256 c8128b95a153166a3665756399d57e0d06521969a707e92b4e91d2ea841cb5f7 chi 8 VERIFIED
