@@ -1,0 +1,92 @@
+{
+  "candidate_found": false,
+  "scope": "named pilots, not unique-graph or global coverage",
+  "trials": [
+    {
+      "family": "pure distinct sectors",
+      "scope": "bounded, not an exhaustive class exclusion",
+      "state": "budget",
+      "totals": {
+        "layouts": 9608240,
+        "families": 565,
+        "colour_SAT": 6
+      },
+      "local_totals": {
+        "layouts": 9608240,
+        "known_Hall_extension": 935973,
+        "low_clone_degree": 8672261,
+        "colour_SAT": 6
+      },
+      "roots_tried": 6
+    },
+    {
+      "family": "clone-only chord master",
+      "scope": "bounded, not an exhaustive class exclusion",
+      "state": "checkpoint before voluntary interruption",
+      "totals": {
+        "low_possible_degree": 9297,
+        "families_checked": 6900,
+        "no_clone_chords": 587,
+        "list_SAT": 54
+      },
+      "local_totals": {
+        "palette_cuts": 10895,
+        "master_UNSAT": 6900,
+        "list_SAT": 54,
+        "direct_colour_cut": 33
+      },
+      "roots_tried": 5
+    },
+    {
+      "family": "dual clone/scaffold chord master with repeated wedges",
+      "scope": "bounded, not an exhaustive class exclusion",
+      "state": "budget",
+      "totals": {
+        "low_possible_degree": 15973,
+        "families_checked": 3441,
+        "list_SAT": 1620,
+        "no_clone_chords": 1913
+      },
+      "local_totals": {
+        "palette_cuts": 13399,
+        "master_UNSAT": 3441,
+        "list_SAT": 1620,
+        "direct_colour_cut": 1056
+      },
+      "roots_tried": 7
+    },
+    {
+      "family": "pure interior K7 with repeated wedges",
+      "scope": "bounded, not an exhaustive class exclusion",
+      "state": "budget",
+      "totals": {
+        "layouts": 5863840,
+        "families": 344,
+        "colour_SAT": 7
+      },
+      "local_totals": {
+        "layouts": 5863840,
+        "low_clone_degree": 5518632,
+        "known_Hall_extension": 345201,
+        "colour_SAT": 7
+      },
+      "roots_tried": 7
+    },
+    {
+      "family": "two-centre wheel replacements",
+      "scope": "bounded, not an exhaustive class exclusion",
+      "state": "budget",
+      "totals": {
+        "layouts": 1420856,
+        "colour_SAT": 58
+      },
+      "local_totals": {
+        "layouts": 1420856,
+        "low_clone_degree": 1066756,
+        "nine_by_two_hall_tests": 354042,
+        "colour_SAT": 58
+      },
+      "roots_tried": 4
+    }
+  ]
+}

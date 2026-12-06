@@ -41,6 +41,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | A fill-budget obstruction generalises the separating-disk proof. It independently rules out 28 previously closed catalogue graphs and supplies a fast screen for future variants. | [Completion-budget theorem and replay](2026-12-06-completion-budget/README.md) |
 | 2026-12-06 | All 23,718 targeted single-edge swaps inserting a bridge or port diagonal are closed as witnesses. | [190 verified mutation orbits](2026-12-06-single-bridge-exchanges/README.md) |
 | 2026-12-06 | Every one of the 2,681 final trim scopes passed an independent ordinary-CNF and external DRAT replay. | [Complete external proof replay](2026-12-06-trim-full-drat-replay/README.md) |
+| 2026-12-06 | An apex obstruction limits one-face clique grafts to seven exposed clones. A checked 45-vertex example shows how three faces support an exposed K8, while remaining nine-colourable. | [Wheel disk atlas and three-face example](2026-12-06-wheel-disk-atlas/README.md) |
 
 ## Where to pick up
 
