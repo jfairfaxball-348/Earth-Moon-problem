@@ -291,6 +291,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | A 95-label cumulative redraw retains 17 earlier blocks and eliminates 52 further whole-graph palettes. | [Literal pages and independent cumulative replay](2026-12-06-fifty-two-live-palette-redraw/README.md) |
 | 2026-12-06 | Three full-core drawings combine anchored/cross-bank triangles with previously active odd or Hall banks. | [Literal coexistence certificates and page replays](2026-12-06-anchored-triangle-coexistence/README.md) |
 | 2026-12-06 | A full-core 100-label redraw uses a sparse parity path to block a previously legal whole-graph colouring. | [Two drawings and direct list-colouring replay](2026-12-06-survivor-directed-parity-path/README.md) |
+| 2026-12-06 | The two triangles of an existing donor clique can extend separately but not together under new conditional palette pressure. | [Actual full-core drawing and both half-colourings](2026-12-06-donor-own-two-halves/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
