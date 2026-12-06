@@ -1468,3 +1468,35 @@ H5 `nrw??@??F?\o????A?????W??iCK??AQ@]i_?eG?`q_A?D??CF_??L_?Ch??AA???B???@L?{g??
 | Exactly one nonclique pin, complementary 33-edge body | 107,630 | 413,386 | 20,112 | 10,449 |
 
 No certified ten-colour biplanar witness; the lower bound remains 9.
+
+### Dense 15-label scope: independent six-sets; next flips
+
+For the 15-label donor above, **every union with at least 184 edges and minimum degree nine has an independent set of six vertices**. The two earlier common peels exclude full minimum degree nine when `20 → 19` or `20 → 20`. On all other images of 20, an independently rebuilt Boolean formula enforced the bijection, at most two overlaps of the 93-edge pages, minimum degree nine, and at least one edge in each six-set listed below. The last constraints are necessary for independence number at most five. No nine-colour palette cuts appear in this proof: the inputs are edges, degrees, and the stated six-sets only. Use one variable per possible source-to-target assignment and exactly-one per row and column. Each image-edge indicator is the OR of all compatible endpoint assignments producing it; count page intersections and distinct added neighbours from these indicators, not from the number of assignments. The rebuilt formula (13,180 variables; 37,047 clauses) was refuted by **58,423 independently checked RUP clauses**. This excludes the low-independence search slice, not all high-density alignments or any other page pair. The next constructive test releases labels occurring frequently in these six-sets.
+
+Replay six-sets (each character is one base-36 vertex label, e.g. a=10; spaces separate sets):
+```text
+038fiq 038fmn 038fmq 038fnq 038ist 038jks 038jmq 038jqr 038jst 039afi 039afn 03afmn
+03afmo 03afmq 03afno 03afnq 03ajot 03ajqr 03anot 03bfmn 03bfmo 03bfno 03bjmq 03bjot
+03bjst 048fiq 048fmn 048fmq 048fnq 048ghn 048hnr 048hrw 048ist 048jks 048jqr 048jst
+048kns 048kqr 048mns 048nqr 048nst 048qrw 049ahw 04afmn 04afmo 04afmq 04afnq 04aghn
+04ahno 04ahot 04ahow 04ahrw 04ajko 04ajks 04ajot 04ajst 04akno 04akns 04akow 04akqr
+04amns 04anot 04anst 04aqrw 04bfio 04bfiq 04bfmn 04bfmo 04bfmq 04biot 04bist 04bjko
+04bjmo 04bjqr 079fmn 079ist 079jks 079jst 079kns 07fmno 07jkqr 07jmqr 07kqrw 08jkqr
+08jmqr 08kqrw 09afmn 09ajst 09akns 09bist 09bjst 0afmno 0ajkqr 0akqrw 0bjmqr 138fnp
+138jmq 138jst 138lrw 13afno 13afnp 13bfno 13bfnp 13bjmq 13bjst 13blrw 148fip 148fiq
+148flq 148fmq 148ghp 148hlm 148hlr 148hlw 148ist 148jmp 148jqr 148klq 148kls 148lmq
+148lms 148lqr 148lqw 148lrw 14aghp 14bghp 14bjmo 14bjmp 16hlmr 16hlrw 179hlw 179ist
+179jst 179kls 179klw 179lms 17hlmr 17hlrw 17jmqr 17klqr 17klqw 17lmqr 17lqrw 18hlmr
+18hlrw 18jmqr 18klqr 18klqw 18lmqr 18lqrw 19ajst 19akls 19bist 19bjst 1aklqr 1bklqr
+238fip 238fiq 238fnp 238fnq 238ist 238jkp 238jkr 238jks 238jst 239afi 239afn 239ahw
+239ajs 239bis 239bjs 23bjst 26ghnp 26hlrw 26klrw 279fmn 279hlm 279hlw 279ist 279jms
+279jst 279kls 279klw 279lms 279lst 27ghnp 27hlrw 27jkqr 27klqr 27klqw 27knqr 27kqrw
+28ghnp 28jkqr 28klqr 28klqw 28knqr 2aghnp 35adhp 35adhw 35adkp 35adks 35behp 35beip
+35beis 35bejq 35eist 38chmp 38chmr 38chrw 38cjkp 38cjkq 38dhrw 38ehmp 38eist 38ejkq
+38eknq 3adhrw 3behmp 3bejkq 48cdfi 48cdfm 48cdfn 48cdfq 48cdhm 48cdhp 48cdhw 48cdjk
+48cdjp 48cdjq 48cdjr 48cfip 48cfiq 48cfmn 48cfmq 48cfnp 48chmr 48chrw 48ciqr 48cist
+```
+
+For the F/H0 and F/H1 pairs only, an additional legal flip on either page was completely checked from every already accepted two-flip parent. The two domains generated **474,510** legal third moves. After retaining at least 183 edges, minimum degree nine, and deduplicating within each donor, there were **162,846** labelled unions. Of those, **132,921** inherit a proper parent palette and **29,925** have fresh proper nine-colourings. A separate replay reconstructed the menus from rotations and checked the inherited/fresh split and all fresh partitions. This closes the stated third moves from accepted parents; it does not cover paths going through a parent that failed either of the filters.
+
+No certified ten-colour biplanar witness; the lower bound remains 9.
