@@ -1,0 +1,1 @@
+30 2 Counter({'literal_list_vectors': 187164, 'attachments': 2744, 'critical': 30}) Counter({'group_covers': 162, 'retained_K8': 132, '8critical_factors': 2}) 30

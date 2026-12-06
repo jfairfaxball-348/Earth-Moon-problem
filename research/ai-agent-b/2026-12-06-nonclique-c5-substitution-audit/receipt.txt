@@ -1,0 +1,1 @@
+40 literal parent arrangements Counter({'Euler_excluded': 1646, 'literal_budget_fitting': 15}) Counter({'K9-linking': 7, 'triangle-free-density': 2})
