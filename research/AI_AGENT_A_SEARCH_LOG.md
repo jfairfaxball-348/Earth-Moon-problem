@@ -2031,3 +2031,17 @@ Exact recount of the 19-block optima gave **65** matrices at each maximal mask. 
 **Search use.** These Hall conditions are now part of the actual graph generator, before checking general nine-colourability and the two planar layers. In addition, 1,492 concrete scaffold-plus-donor bases were screened with a fixed reference rainbow palette: all their optimistic unions of individually planar, reference-palette-preserving additions already had checked nine-colourings. That closes those fixed-base addition menus, not deletions or other reference palettes. The two denser synthesis branches are still bounded attempts, not exclusions.
 
 No certified ten-colour biplanar witness; the lower bound remains 9.
+
+### A face constraint for anchoring a nine-chromatic core
+
+**Five cofacial clique ports with six common private neighbours allow at most five private-private edges. The bound is sharp.** Here the five ports must be cofacial in each page, not necessarily in the same order. In particular, an intact `K6 join C5` cannot serve as a mate with five of its clique vertices on the common interface. This rules out anchoring through those five colours, but does not rule out the earlier annular constructions with the core entirely private.
+
+Add a virtual apex adjacent to all five ports in each page; retain just the bipartite edges between the ports and the six private vertices plus the apex. The 30 cross edges and ten apex spokes saturate the two planar bipartite budgets of 20. Both graphs must therefore be quadrangulations. Each private vertex has two or three neighbours in each page; precisely three have each degree in the first page. No two degree-three vertices can have identical neighbourhoods (together with the apex they would give (K_{3,3})); the other page gives the analogous test on the degree-two masks.
+
+There are **14,400** choices of the two sets of three distinct masks. Relabelling the five ports and exchanging pages leaves **90** representatives. Verified Kuratowski subdivisions exclude **85** at the bipartite stage. In each of the remaining five, each page has exactly one possible quadrilateral face set, even in the relaxed enumeration requiring only that every bipartite edge occur in two face cycles. Four fail because the clique edge `03` is not a diagonal of any selected face. The remaining type multiset is `[3,5,7,10,11,21]` (five-bit neighbourhood masks); of **288** ways to place the ten distinct clique diagonals in its 20 face slots, at most **five distinct private diagonals** remain available. No face permits both diagonals. The following literal pages attain five private edges; adding a virtual vertex adjacent to ports 0–4 is checked planar in both pages.
+
+```json
+{"n":11,"pages":[[[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[0,9],[0,10],[1,2],[1,3],[1,5],[1,7],[1,8],[1,9],[2,4],[2,6],[2,7],[2,10],[3,8],[3,9],[4,10],[5,9],[6,7],[8,9]],[[0,8],[1,4],[1,6],[1,10],[2,3],[2,5],[2,8],[2,9],[3,4],[3,5],[3,6],[3,7],[3,10],[4,5],[4,6],[4,7],[4,8],[4,9],[5,7],[6,10]]],"private_edges":[[5,7],[5,9],[6,7],[6,10],[8,9]],"order":[[4,2,1,3,0],[1,3,2,0,4]]}
+```
+
+No certified ten-colour biplanar witness; the lower bound remains 9.
