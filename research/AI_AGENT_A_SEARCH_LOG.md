@@ -461,3 +461,9 @@ Thus there is always a six-clique T inside the pinned high contact set. For disj
 At 25 edges the nearest exceptional case is also finite. A nonbipartite, triangle-free 12-vertex complement with 31 edges attains equality in the shortest-odd-cycle bound. It must consist of a five-cycle, a complete bipartite 3+4 graph off the cycle, and exactly two nonadjacent cycle contacts per off-cycle vertex. Contact supports across the 3+4 sides must be disjoint. Enumerating the two multisets of cycle contacts gives 35 literal choices and **four** exact isomorphism classes, with distinct degree sequences; all four have independence number six. This classifies the exceptional 31-edge complement, not the smaller complements. Receipt: `4223c09c52eaa6ac919289f01515b19991f0d86b7c8c16d86fce26108afdecaf`.
 
 A separate replay of the active profile 6511 extension search verified the obstruction clauses in **428** completed pins: 275 at 28 edges, 144 at 27, and 9 at 26. It checked 2,880 linking obstructions and 107 literal nine-cliques. Receipt: `4265378fd2eea421ac17f780e58537811933f9eb7a4d73577873df99248b83ef`. No ten-colour witness.
+
+## 6 December 2026 | Profile 6511: all 101 bodies at 26 edges are closed
+
+The two-clique reduction and the four-outgoing-edge test complete the 26-edge atlas slice. All **101** bodies were terminal and none emitted a graph. The independent replay reconstructed the labelled obstructions against the pinned bodies and checked **1,573 linking obstructions** and **39 literal nine-cliques**. Receipt: `e97066ba72513976e087c6d5d70637ed1ec9033bf684d1b6e2b0fd096e8f56ff`.
+
+This closes the 26-, 29- and 30-edge slices of profile 6511. Positive-overlap cases at 27 and 28 edges, and the 76 atlas bodies with at most 25 edges, remain part of the search. No verified ten-colour graph.
