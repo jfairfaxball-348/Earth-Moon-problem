@@ -1,0 +1,4 @@
+Counter({'assignments': 2531, 'colourable': 2238, 'literal_critical': 209, 'misses_clique_criticality': 84})
+Counter({0: 186, 1: 15, 7: 5, 5: 3})
+Counter({'zero_group_covers': 741, 'retained_K8': 695, '8critical_factors': 9})
+46 remaining lifts properly nine-coloured
