@@ -1,0 +1,1 @@
+fixed-eight.json 104 185 292 1 all-fillings-8-colourable
