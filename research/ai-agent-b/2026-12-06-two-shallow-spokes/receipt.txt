@@ -1,0 +1,1 @@
+581 literal graphs, no unresolved: {'K9-linking': 297, 'isomorphic': 279, 'triangle-free-excess': 5}
