@@ -286,6 +286,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | A second full-core redraw retains four previous palette blocks and removes six additional whole-graph palettes. | [Literal cumulative repair and independent replay](2026-12-06-cumulative-live-palette-repair/README.md) |
 | 2026-12-06 | On the full-core 95-label drawing, the newest bank blocks at least 120 locally distinct palettes; each other bank blocks at least 75. | [Independent local-partition and colouring replay](2026-12-06-seven-bank-local-palette-census/README.md) |
 | 2026-12-06 | A stronger cumulative redraw keeps six earlier blocks and excludes eighteen prior full-graph palettes. | [Literal two-page graph and direct replay](2026-12-06-eighteen-live-palette-repair/README.md) |
+| 2026-12-06 | A 95-label cumulative redraw retains 17 earlier blocks and eliminates 52 further whole-graph palettes. | [Literal pages and independent cumulative replay](2026-12-06-fifty-two-live-palette-redraw/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
