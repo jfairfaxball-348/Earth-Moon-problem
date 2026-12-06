@@ -251,6 +251,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | Forest separators cost two Euler units; cycle-rank-one separators cost one. These cuts close every complete K8 addition to the eleven-label root. | [Separator argument and external DRAT replay](2026-12-06-cycle-separator-compact-k8/README.md) |
 | 2026-12-06 | Two fixed compact 11-label donors cannot force ten through annular links in their literal rotations. | [65,536 socket choices and 44,317,975 staircase pairs](2026-12-06-double-compact-annular/README.md) |
 | 2026-12-06 | Left K8 growth with exactly three old contacts at every new label preserves different terminals. | [132 literal palettes and independent DRAT replay](2026-12-06-left-k8-three-contacts/README.md) |
+| 2026-12-06 | Two disjoint 12-label compact controls remain nine-colourable under every biplanar pattern of cross edges. | [All-embedding weighted matching proof](2026-12-06-double-twelve-all-links/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
