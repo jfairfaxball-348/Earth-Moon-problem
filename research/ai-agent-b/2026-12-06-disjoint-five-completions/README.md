@@ -1,22 +1,26 @@
-# Two disjoint complete five-port fills on the order-21 root
+# Disjoint five-port fills on the order-21 root
 
-Choose any two disjoint five-sets of the supplied labelled root,
-complete each to a clique, and retain all original edges. Every
-resulting graph that is biplanar has a proper nine-colouring.
+Choose up to five labels in each of two disjoint marked sets of the
+supplied labelled root. Retain every original edge and add any
+contacts internal to either set. Every resulting biplanar graph is
+nine-colourable, including partial fills.
 
-The independent replay selects literal marked sets, enforces the
-whole completed edge set and the necessary biplanar Euler edge cap,
-then asks for an augmentation not excluded by the archived proper
-nine-colour palettes or the literal K9 obstructions. A palette blocks
-only completions that it properly colours; a literal K9 blocks only
-completions containing all its edges. K9 is not biplanar by the
+The independent master selects literal marked sets, enforces the
+permitted edge placements and the necessary biplanar Euler cap, and
+asks for an augmentation not excluded by explicit proper nine-colour
+palettes or literal K9 obstructions. A palette blocks only augmentations
+it properly colours. A literal K9 blocks only augmentations containing
+all its edges: K9 is not biplanar by the
 [planar-complement theorem](https://doi.org/10.1090/S0002-9904-1962-10850-7).
-The resulting master has 2,135 variables and 4,841 clauses, and its
-refutation was independently checked by DRAT-trim.
+The partial-fill master has 2,135 variables and 5,733 clauses. The
+earlier complete-fill master has 2,135 variables and 4,841 clauses.
+Both refutations were independently checked by DRAT-trim.
 
-    python3 replay.py root21.json full21.json --out proof --checker /path/to/drat-trim
+    python3 replay.py root21.json partial21.json.gz --partial --out partial-proof --checker /path/to/drat-trim
+    python3 replay.py root21.json full21.json --out full-proof --checker /path/to/drat-trim
 
-This is a simultaneous two-window scope; neither window is assumed to
-be a face in the original drawing, and the proof does not fix a
-re-embedding. It does not automatically cover partial fills, old-edge
-deletions, new vertices, or different roots.
+Two smaller disjoint sets can be extended to disjoint five-sets among
+the 21 labels. Neither marked set is assumed to be a face, and the
+proof does not fix a re-embedding. The original edge set must be
+retained: the result does not cover old-edge deletions, inter-set
+contacts, new vertices, or different roots.

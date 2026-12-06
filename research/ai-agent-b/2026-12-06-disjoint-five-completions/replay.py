@@ -1,5 +1,5 @@
 """Independently rebuild a global two-port clique coverage refutation."""
-import argparse,itertools as I,json,subprocess,threading
+import argparse,gzip,itertools as I,json,subprocess,threading
 from pathlib import Path
 from pysat.card import CardEnc,EncType
 from pysat.formula import CNF
@@ -40,7 +40,7 @@ def build(g,q,partial=False):
 def main():
  p=argparse.ArgumentParser();p.add_argument('graph',type=Path);p.add_argument('status',type=Path);p.add_argument('--partial',action='store_true')
  p.add_argument('--seconds',type=float,default=35);p.add_argument('--out',type=Path,required=True);p.add_argument('--checker',default='em-checkers/drat-trim');a=p.parse_args()
- a.out.mkdir(exist_ok=True,parents=True);q=json.load(open(a.status));g=json.load(open(a.graph));F=build(g,q,a.partial)
+ a.out.mkdir(exist_ok=True,parents=True);q=json.loads(gzip.decompress(a.status.read_bytes()) if a.status.suffix=='.gz' else a.status.read_bytes());g=json.load(open(a.graph));F=build(g,q,a.partial)
  C=a.out/'master.cnf';F.to_file(str(C))
  with Solver(name='g4',bootstrap_with=F.clauses,with_proof=True) as s:
   t=threading.Timer(a.seconds,s.interrupt);t.daemon=True;t.start()
