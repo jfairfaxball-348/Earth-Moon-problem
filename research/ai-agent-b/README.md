@@ -277,6 +277,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | A saturated 76-label graph has a full 9-core and three independently active palette caps. | [Literal graph, both planar rotations and four explicit palette checks](2026-12-06-three-active-palette-caps/README.md) |
 | 2026-12-06 | A full-core 80-label graph combines three triangle caps with a separately active six-port four-clique cap. | [Actual planar pages and five checked palettes](2026-12-06-mixed-bank-palette-caps/README.md) |
 | 2026-12-06 | An 85-label full-core graph has five active caps; the new five-clique blocks a real palette without even one common old port. | [Routed incidence lists, literal pages and explicit checks](2026-12-06-routed-five-clique-cap/README.md) |
+| 2026-12-06 | A 90-label graph has six separately active caps; one set of routed contacts blocks two inequivalent palettes. | [Both planar pages and direct colour replays](2026-12-06-two-routed-caps-six-active/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
