@@ -14,7 +14,6 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | Date (UTC) | Result | Evidence |
 | --- | --- | --- |
 | 2026-12-06 | A cone over a Hajós join projects to the cone of either root if the opposite root meets the density threshold. | [Proof and dense 21-vertex application](2026-12-06-dense-hajos-cone-barrier/README.md) |
-| 2026-12-06 | All 24 selected 41-vertex-root near-cones fail with up to two old page transfers. Higher transfer budgets are open. | [24 independent proof replays](2026-12-06-balanced-near-cones/README.md) |
 | 2026-12-05 | Direct complete joins of clique banks along a series-parallel quotient cannot produce a witness. An exhaustive extension rules out a single subdivided K4 as quotient, with any bank sizes. | [Argument, scope, and standalone evidence replay](2026-12-05-k4/README.md) |
 | 2026-12-05 | The direct complete-join construction on a single subdivided K₃,₃ quotient also cannot produce a witness, for any bank sizes. | [Factored finite check and standalone replay](2026-12-05-k33/README.md) |
 | 2026-12-05 | Direct clique-bank expansions of a subdivided triangular prism are ruled out when every bank has size 3–5. | [92 exact weight classes and standalone replay](2026-12-05-prism/README.md) |
@@ -49,6 +48,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | All 25,755 single-pair identifications of 34 recombined page pairs are covered: 5,566 proper-nine certificates and 20,189 inherited-page geometry obstructions. | [Exhaustive replay with literal evidence](2026-12-06-pair-fold-census/README.md) |
 | 2026-12-06 | Complete local screen of the 177-edge critical trim: 93,091 of 285,408 fill orbits excluded by this first screen. | [Reproducible local screen](2026-12-06-trim-local-geometry/README.md) |
 | 2026-12-06 | A separating four-disk obstruction rules out all 72,101 (0,3) scopes and reduces the combined search to 2,681 final (1,2) scopes. | [Local obstruction and exact port census](2026-12-06-separating-disk/README.md) |
+| 2026-12-06 | All 24 selected 41-vertex-root near-cones fail with up to two old page transfers. Higher transfer budgets are open. | [24 independent proof replays](2026-12-06-balanced-near-cones/README.md) |
 | 2026-12-06 | The 177-edge exact-ten trim is nonbiplanar. All 285,408 fill orbit scopes are covered; the 2,681 final cases have static exact checks. | [Full geometry closure and replay](2026-12-06-trim-geometry-closure/README.md) |
 | 2026-12-06 | A fill-budget obstruction generalises the separating-disk proof. It independently rules out 28 previously closed catalogue graphs and supplies a fast screen for future variants. | [Completion-budget theorem and replay](2026-12-06-completion-budget/README.md) |
 | 2026-12-06 | All 23,718 targeted single-edge swaps inserting a bridge or port diagonal are closed as witnesses. | [190 verified mutation orbits](2026-12-06-single-bridge-exchanges/README.md) |
