@@ -155,6 +155,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | A full weighted K4-subdivision witness would need every thread to have at most thirteen edges and nontrivial terminal overlap. | [Exact parity formula and elastic-thread cutoff](2026-12-06-elastic-thread-bounds/README.md) |
 | 2026-12-06 | Arbitrary critical-bank substitution budgets across 642 labelled short-spoke parents; no full substitution can rescue the 26-vertex lead | [Wheel critical-bank budgets](2026-12-06-wheel-critical-bank-budget/README.md) |
 | 2026-12-06 | Four exact-ten overlapping-hub leads fail literal geometry; three obstructions survive arbitrary full bank replacements | [Overlapping-hub density checks](2026-12-06-overlapping-hub-density-obstructions/README.md) |
+| 2026-12-06 | Complete five-port clique-augmentation closure for the 21- and 33-vertex roots; all six-subsets rainbow on the 38-vertex root | [Three port-augmentation closures](2026-12-06-five-port-k9free-closure/README.md) |
 
 ## Where to pick up
 
