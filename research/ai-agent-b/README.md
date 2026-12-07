@@ -686,3 +686,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | Three distinct paired-fan targets are real on the complementary right sheets. Exact 248/1428, full proper-nine 266-label drawing. | [Three original right roles](2026-12-07-seat-three-original-right-roles-in-paired-fans/README.md) |
 
 | 2026-12-07 | Agent A’s one-body wide fan replaces two old donors without losing either original quiet target on the smaller Hajós bank. Exact 125/697; full proper-nine drawing on 133 labels. | [Reverse wide fan on the sparse bank](2026-12-07-transplant-the-wider-fan-onto-the-sparser-real-bank/README.md) |
+
+| 2026-12-07 | A different constructive mechanism uses only eight-colour donors: each native cartridge forbids matching a pair of probe hues to a right pair. Exact **994/5943** uses 98 such modules. The full **1190**-label proper-nine drawing (2972+2971) has all four original probes. The original split remains unverified. | [Native two-hue pair conflicts](2026-12-07-use-eight-colour-donors-to-forbid-two-matching-hues/README.md) |
