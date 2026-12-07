@@ -634,3 +634,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | Replace the borrowed-colour exception by two literal collar edges. Exact-ten 30/165 has all target edges in a 36-label proper-nine drawing; only six reserve copies remain. | [Real collar edges and smaller donors](2026-12-07-keep-the-collar-edges-to-remove-the-singleton/README.md) |
 
 | 2026-12-07 | A non-clique eight-colour palette and two native two-hole donors give exact 34/182, 34/184, 34/186. All edges drawn in 38-label proper-nine lifts; only four reserves are copied. | [Compact non-clique palette](2026-12-07-use-two-quiet-holes-on-the-nonclique-palette/README.md) |
+
+| 2026-12-07 | A native seven-colour palette supports three real probes (exact 45/248, proper-nine 49[125+123]); exact 33/184 has one fully shared donor role in a 36-label drawing. A real contact replaces three spokes in exact 30/163. | [Real probes, shared corners and one-contact surgery](2026-12-07-draw-the-seven-palette-and-share-a-real-donor-corner/README.md) |
