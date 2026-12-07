@@ -546,6 +546,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 | 2026-12-07 | Draw six genuinely separate row inlets. The exact 133/725 mixed crossbar is closed; private replacements need new geometric slack. | [Literal inlets and capacity proof](2026-12-07-separate-the-row-inlet/README.md) |
 | 2026-12-07 | Peel two fresh exact-ten terminal shapes down to 28/149 and 28/150; each has a literal 31-label lift. | [Two replayed core targets](2026-12-07-peel-the-terminal-rims/README.md) |
+| 2026-12-07 | Combine A’s disconnected centre with B’s separated inlet. Route seven real spokes at column 15 while retaining the ten at hub 12. | [442-label drawing and replay](2026-12-07-route-the-disconnected-column/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
