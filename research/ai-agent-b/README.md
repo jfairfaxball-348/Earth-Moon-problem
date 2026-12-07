@@ -524,6 +524,8 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 | 2026-12-07 | On the same real 69-edge sleeve, build forked and serial exact-ten 35/191 and 42/232 frames, with checked literal lifts. | [Four labelled drawings and Ore proof](2026-12-07-fork-the-virtual-apex-frame/README.md) |
 
+| 2026-12-07 | Retain the woven 111-edge subdrawing but replace the fully guarded terminal with a second true virtual seat; exact 44/246 and 44/247. | [Fixed-page path check and replacement targets](2026-12-07-woven-second-virtual-centre/README.md) |
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
