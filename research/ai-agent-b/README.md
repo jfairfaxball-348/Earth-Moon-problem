@@ -348,6 +348,9 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 **Shared anchor cliques (7 December):** [Three real contact-replacement drawings with 2–4 shared anchors](2026-12-07-multi-anchor-contact/README.md). The local terminal paths must use a shared old vertex. All actual lifts still admit nine colours.
 
+
+**Nested shared-anchor stars (7 December):** [Three actual drawings replace two donor contacts through one shared clique](2026-12-07-nested-anchor-star/README.md). Opposite-sheet placement guarantees local isolation. The 57/288 drawing is still proper nine; its 50/288 exact-ten quotient has no certified planar split.
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
