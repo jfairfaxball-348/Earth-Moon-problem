@@ -369,6 +369,9 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 **Spare-capacity nesting (7 December):** [58- and 59-vertex lighter nested drawings, and a 103-vertex seven-guard relay](2026-12-07-spare-capacity-nesting/README.md). The smaller quotients retain capacity beyond the refuted saturated case. The literal graphs still have proper nine-colourings.
 
+**Diamond shared aperture (7 December):** [A four-anchor diamond donor and one real seam closure](2026-12-07-diamond-shared-aperture/README.md). The physical lift drops from 59 to 58 labels, preserving all 294 edges of its 51-label exact-ten quotient; the literal graphs still admit nine colours.
+
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
