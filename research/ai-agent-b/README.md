@@ -498,6 +498,8 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 | 2026-12-07 | Move whole avatar contacts while keeping a rim omission. Two 41-label literal lifts project to distinct 37/204 exact-ten targets. Marked three obsolete fixed images closed, and reduced A’s retargeted copy to 39 labels. | [Labelled retargets and correction](2026-12-07-guard-centres-rim-omissions/README.md) |
 
+| 2026-12-07 | Build scalable literal exact-nine donors around a real hinge, with distinct openings on both sheets after its removal. | [Hajós drawings and replay](2026-12-07-hajos-hinge-per-layer/README.md) |
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
