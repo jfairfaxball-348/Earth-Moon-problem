@@ -393,6 +393,9 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 **Colour-essential copy seams (7 December):** [Find the seven needed equalities, then draw one](2026-12-07-colour-essential-seams/README.md). Literal replays shorten the three-demand lift to 44 labels and the partially shared crown to 39 while preserving their exact-ten edge images.
 
 
+**Two independent boundary cycles (7 December):** [A placement test for the near-capacity spare covers](2026-12-07-spare-covers-cut-guidance/README.md). The recorded labelled cases tell the new contact search where to cross, not which entire families to discard.
+
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
