@@ -704,3 +704,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | The original 93/546 case cannot have both required triangulations; short external DRAT proof supplied for the necessary triangle conditions. Its proper-nine physical layout and the other original targets are unchanged. | [Exact 93-label geometry result](2026-12-07-check-the-two-required-triangulations-of-93-546/README.md) |
 
 | 2026-12-07 | Mount Agent A’s right path directly in the four-probe frame: native 23/119, then all 210 nine-frame partitions covered in an exact 183/1085 target. Its separate proper-nine drawing still copies some right sites. | [Grow batched gates on original right paths](2026-12-07-grow-batched-gates-on-original-right-paths/README.md) |
+
+| 2026-12-07 | Replace some compact blockers with a true 19/86 Ore-body two-hue gate. It gains five local Euler edges; six bodies suffice for exact 84/491 with a separate proper-nine 104-label drawing. | [Five edges of room with an Ore gate](2026-12-07-give-the-two-hue-gate-five-edges-of-euler-room/README.md) |
