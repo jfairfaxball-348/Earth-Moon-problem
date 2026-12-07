@@ -336,6 +336,9 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 **Cyclically overlapping guards (7 December):** [Six actual path/cycle drawings and exact-ten quotients](2026-12-07-cyclic-virtual-stars/README.md). The path uses a different two-donor construction for Agent A's omission graph; the six-cycle attaches its leaves around one literal triangle. No witness yet.
 
+
+**Cooperative donor edge (7 December):** [36-vertex bridge and improved 46-vertex cyclic lift](2026-12-07-cooperative-donor-edge/README.md). A single literal inter-donor edge forces an additional virtual difference; the physical drawings still take nine colours.
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
