@@ -662,3 +662,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | A genuine private four-cycle or five-cycle crosses all three donors on the sheet that also contains all three actual probes and their spoke contacts. Exact 56/312 and 56/313 have full proper-nine 64-label drawings. | [Private circuits through the roomier bank](2026-12-07-draw-a-real-private-circuit-through-the-roomier-body/README.md) |
 
 | 2026-12-07 | A native six-colour linked-diamond bank supports four actual probes forming a same-sheet K4. Exact 57/318 and 57/319 have complete 64-label proper-nine drawings. | [Native four-probe tetrahedron](2026-12-07-put-a-real-probe-tetrahedron-over-a-six-hue-palette/README.md) |
+
+| 2026-12-07 | The roomy donor shares two distinct real private vertices, one with each compact donor. Exact 54/309 has a complete proper-nine 62-label drawing; both shared roles are literal single vertices. | [Two real shared sites across three donors](2026-12-07-share-two-actual-private-sites-between-three-native-bodies/README.md) |
