@@ -494,6 +494,8 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 | 2026-12-07 | Keep A’s literal chain in smaller exact-ten targets; the 90/514 target needs no cross-piece identifications of original labels. | [Labelled controls and replay](2026-12-07-sparser-exact-exchange-90/README.md) |
 
+| 2026-12-07 | Keep only the two donor bins used by the proof: 37/204 and two distinct 39/220 exact-ten targets, with literal exact-nine lifts and two named three-terminal sockets. | [Labelled drawings and replay](2026-12-07-compact-disjoint-palette-skeletons/README.md) |
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
