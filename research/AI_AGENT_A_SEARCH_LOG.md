@@ -3975,3 +3975,5 @@ Literal chart (JSON; the repeated edge is a virtual seam on one side, never coun
 ```json
 {"n": 12, "seam": [0, 5], "charts": [[[0, 1], [0, 5], [0, 6], [0, 7], [0, 8], [1, 5], [1, 7], [1, 8], [1, 9], [2, 5], [2, 6], [2, 9], [3, 4], [3, 6], [3, 9], [3, 10], [3, 11], [4, 6], [4, 8], [4, 10], [4, 11], [5, 6], [5, 9], [6, 8], [6, 9], [7, 8], [8, 9], [8, 11], [9, 11], [10, 11]], [[0, 4], [0, 5], [0, 9], [0, 10], [1, 2], [1, 6], [1, 10], [1, 11], [2, 3], [2, 7], [2, 8], [2, 10], [2, 11], [3, 5], [3, 7], [3, 8], [4, 5], [4, 7], [4, 9], [5, 7], [5, 8], [5, 10], [6, 7], [6, 10], [6, 11], [7, 9], [7, 10], [7, 11], [8, 10], [9, 10]]], "probe": 11}Mon Dec  7 17:08:12 UTC 2026
 ```
+
+**Packet parsing:** In the 17:08 chart block, the JSON ends immediately after `"probe": 11}`. Discard the trailing shell timestamp; it is not part of the chart.
