@@ -534,7 +534,9 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 | 2026-12-07 | Private leaves force a constituent cone; unextended shared hinges need too many fills. Genuine Hajós replacement leaves give exact 102/592 and 112/651 with checked lifts. | [Cone proof and three physical drawings](2026-12-07-private-leaf-cone-reduction/README.md) |
 
-| 2026-12-07 | Spread six residual branches across three native hinges; exact 82/474 with checked disjoint separator-cycle allocation and a literal lift. | [Labelled compact repair](2026-12-07-distribute-residual-hinges/README.md) |
+| 2026-12-07 | Closed: the exact distributed-hinge 82/474 target has compatible separator cycles but cannot supply both facial corners for all fills. | [Labelled compact repair](2026-12-07-distribute-residual-hinges/README.md) |
+
+| 2026-12-07 | Require both triangular corners of every fill. Close distributed 82/474; draw complete partial fill scaffolds for exact 92/533 and 112/651. | [Obstruction, checked lift and bridge charts](2026-12-07-two-corners-per-fill/README.md) |
 
 ## Where to pick up
 

@@ -1,5 +1,7 @@
 # Distribute the six residual branches over three native hinges
 
+> **Correction:** The exact target is nonbiplanar. The cycle allocation below is valid, but a fill between different hinges lacks two face corners; matching on equal hinges requires both pages to use the same real spokes. See [two corners per fill](../2026-12-07-two-corners-per-fill/README.md). The exact ten-word and 94-label proper-nine lift remain valid.
+
 The [common-hinge reduction](../2026-12-07-private-leaf-cone-reduction/README.md) shows why six branch cuts cannot all use the same hinge with only six filling edges. If each page has just three fills, its branch pairing must close a separator cycle for every pair. A single common hinge makes each pair demand a triangle using that hinge’s real edges to the two residual pivots, so both pages cannot meet the demands.
 
 Instead assign the six leaves to central hinge labels **0, 5, 5, 0, 8, 8**, respectively in pivot order **7, 4, 6, 9, 3, 11**. All three candidate hinges are actual covered K6 vertices of the central donor. The first geometry lead uses one genuine Hajós-stretched leaf, so the **new 82/474 target** still needs six fills; neither the vertex set of a nine-donor nor the colour contradiction was sacrificed. The projected graph has exact ten, with an independently checked upper word, and passes all induced Euler bounds.
