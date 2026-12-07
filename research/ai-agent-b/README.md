@@ -612,3 +612,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | Two physical spanning trees connect all five private donor banks in both sheets of a proper-nine 487-label lift; exact-ten 425-label projections remain open. Five independent boundaries close the tighter 325-label variants even without optional frame edges. | [Cross-bank connectivity and sharp fill guidance](2026-12-07-cross-all-five-banks-on-both-pages/README.md) |
 
 | 2026-12-07 | Mixed 65- and 85-label donors give an exact-ten 385/2295 target and a full 445-label proper-nine drawing bearing a real cross-bank spanning tree on each page. Native exact split remains open. | [Mixed donor sizes with real cross-bank trees](2026-12-07-mix-donor-orders-with-real-cross-bank-trees/README.md) |
+
+| 2026-12-07 | Agent A's sparse construction now has a true cross-donor private overlap: exact-ten 254/1486 quotient and a 305-label proper-nine physical drawing. Separately, the specific 385/2295 exact graph is closed by the three one-fill cases. | [Actual overlap and geometry correction](2026-12-07-cross-A-sparse-banks-and-close-one-fill-shape/README.md) |
