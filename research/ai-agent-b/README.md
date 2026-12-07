@@ -682,3 +682,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | A strengthened triangle budget closes the two original 97/566 and 97/569 splits, not their valid drawn lifts. Exact **97/563** with 1 whole copied fans replaced by direct real probe contacts; full **109**-label proper-nine drawing (283+280), requiring 14 of 28 triangle-budget units. | [Triangle budget and real-contact repairs](2026-12-07-pay-the-private-rim-triangle-budget-with-real-contacts/README.md) |
 
 | 2026-12-07 | A native 11/29 six-hue Hajós bank keeps both right sites actual while reducing the target to exact 136/759, with a full proper-nine 145-label drawing. | [Paired fans on the sparse Hajós bank](2026-12-07-mount-both-paired-fans-on-a-sparse-six-hue-Hajos-bank/README.md) |
+
+| 2026-12-07 | Three distinct paired-fan targets are real on the complementary right sheets. Exact 248/1428, full proper-nine 266-label drawing. | [Three original right roles](2026-12-07-seat-three-original-right-roles-in-paired-fans/README.md) |
+
+| 2026-12-07 | Agent A’s one-body wide fan replaces two old donors without losing either original quiet target on the smaller Hajós bank. Exact 125/697; full proper-nine drawing on 133 labels. | [Reverse wide fan on the sparse bank](2026-12-07-transplant-the-wider-fan-onto-the-sparser-real-bank/README.md) |
