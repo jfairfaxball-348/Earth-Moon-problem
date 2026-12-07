@@ -6724,3 +6724,134 @@ jBvxuWHnyxk5aoifu/+izv1Bi2ZdV5MethrwWt3WRm2pjawGVJ2jOkZUn+m8bHVcp9dv9eBwK+65nrIG
 j/+epfuf/fNd2rnLFb9qc4Z13VCj+qbvm/nzgSXq1vhkWmm2elB67jlnSzBk7zO3bqm//4+//eFv//kfP37Trh9/+Ke//ecf/vfv
 //0P//rLPeO3d4t//uUPf/7T7//1jz9+c/vv/wNNBgfyjSgBAA==
 ```
+
+## 7 December 23:10 UTC wake: use two independent reserve obligations, or three true shield probes
+
+**A positive native two-state cartridge.** On labels 0–9 take the complete graph minus `0–8` and `1–9`. The two pages have **21+22** edges, with a literal nine-word and explicit planar rotations. The body on 0–7 is a clique. In nine colours each body must match the hue of probe 8 at its sole reserve 0, or that of probe 9 at its sole reserve 1. If neither match occurred, the eight-clique could use neither of two distinct probe hues.
+
+Three cartridges sharing the probes give an **exact 26/133** target: make a triangle of the first reserves and a separate triangle of the second reserves. Each triangle pays for at most one cartridge in any nine-word. The two triangles use all six actual original reserve positions in the **30-label, 61+72-edge proper-nine drawing**, with twelve contacts transferred onto the actual probe labels rather than their copies. The original 26-label graph is **not** biplanar, for the following attachment reason; this topology is a reusable positive control, not a witness.
+
+*Two-terminal attachment rule.* In one sheet let two private modules intersect just at terminals p,q, which can be made cofacial in each module. Suppose a reserve a in each module cannot be made cofacial with p. An edge between the two reserves is impossible in that sheet. If either reserve reaches p by a path internal to its own module except for p, avoiding q, the edge concatenates with that path and supplies the forbidden a–p edge in the other module by contraction. If neither does, each reserve is in a component behind q (it cannot be in a component disconnected from both terminals, since then a,p would be cofacial). The edge now supplies a–q in the other module. That makes a and q cofacial within the q-attached component. Glue that component at q with p,q on a common face in the remainder, contradicting the obstruction to a–p. This proof concerns existence of embeddings, not a single chosen embedding.
+
+In the compact cartridge, filling either missing edge gives a K9 subgraph, so its associated pair cannot be made cofacial in either page of any legitimate split (see [Tutte's K9 theorem](https://www.cambridge.org/core/journals/canadian-mathematical-bulletin/article/nonbiplanar-character-of-the-complete-9graph/36A18B25C18B9FF5788D5AE19B2D961D)). One page carries the real p–q edge. In the other, a module either disconnects p from q, or contains a p–q path; any path in a second module supplies a coface to the first. At most one module can lack the p,q coface. The first-reserve triangle has an edge between the two nonexceptional modules; it cannot be drawn on either page. Do not spend time resplitting this unchanged compact original. The useful constructive escape is a genuine shared donor region, not only a terminal pair, or a donor for which one missing contact is completable without inducing K9.
+
+**Three literal shields, only four one-hue gates.** Extending [B's two universal outside probes](ai-agent-b/2026-12-07-let-two-actual-probes-see-the-whole-right-bank/README.md) in the other direction: take a literal six-hue right bank K3 joined to C5, with three mutually adjacent true universal probes and an adjacent fourth probe q. In nine colours q is forced into a right-bank hue. Then there is no need for all two-hue clashes: for each uncovered right vertex r, an actual shield vertex p belongs to a private nine-chromatic K6 joined to C5. The fourth probe q sees the rest of that body except a reserve set H, and r sees all of H. This rules out q matching r. The shield's p is an actual anchor in the body; this does not invoke a cone over an entirely external donor.
+
+The checked target is **52/297**, with all four probes actual, four direct right contacts and four exact one-hue gates. The separate **56-label proper-nine drawing** uses pages **148+149** and one copied right position per gate. Both originals here have a proper ten-word and a structural no-nine proof. No new lower bound. To continue constructively, use [B's successful prelaid right paths](ai-agent-b/2026-12-07-grow-batched-gates-on-original-right-paths/README.md): grow the right frame around native reserve seats, rather than trying to fold the four remaining copies into a frame already drawn. The shield gate can consume its one right contact on different phases, or anchor at different real shield vertices.
+
+The gzipped JSON receipt below includes all labelled edges, rotations, literal colour words and projections; the Python replay is included. No solver or library is needed for replay. Save the text blocks as `positive.b64` and `verify.py`, then run `base64 -d positive.b64 > positive.json.gz; python verify.py positive.json.gz`.
+
+```text
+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
+R8pHykfKR8pHykfKJ8olyiXKJcolyiXKJcpl8mfyZ/Jn8mfyZ/IX8hXyFfIV8hXyTfw+8b2Sbza+xNCCEE2aSDNpIZ1IK+lsFH5A
+KfqJlI+Uj5SPlI+Uj5SPlI+UT5RLlEuUS5RLlEuUS5TL5M/kz+TP5M/kz+Qv5CvkK+Qr5Cvkm/h94nsl32x8gDCHixenBBgXEQnx
+AgHGNWRxEVIQBRAT/C4wcIoClsrV5Zhvcf5GIF+F8Fv3HYy85zH3Uhzc3ue2OHcjrvU4dhKvLsSpFp/24lGLIzfiymk8Eb3EvLbx
+Yy9unMeH3NK3FgdO/P8FP/9W/05/vOevm3++7Ie3flfUCX7Xk17ww83/7vnbE/9623+e+k3ZZ4yz9ZN7/nHrB6vJr/3diZ+74M9u
++S/6mz1/1PxVRn9bf1PY3vzOxs/cX0mKLqRD1zKfiykPcx1mIkxdfm/Owjq9JR3bqsBpInE1hYj0JufQ/xTur8B9qy6tEDxR+hpZ
+7yHpDYI+Q8g7yLgj4U1NoSPWLbJ9K6KlB9lDqA2RXkaeW6Q50rP4xcNskWdDnHsIsyHDG0jxFCEm8xBniHAPCZ4jvu5hGrI7QXQX
+kNstpEaPsYe8GjIzD7NFVoXtDWG9AVE1JLWHnE6Q0m0kdIqAEj3HFvHsIZ0toqkqr1Dm4/EVUOb78BU/M3g9fvuovzOobvhyfH36
+z2P/KcIPdqF07eJI+vublrrTuuXl+ZdvH1ol/HSQuDPI1fsnDoLg1luuDDLvDHL1GouDLF/repDxfBTJ7S8Pc/U+jMMsXzfDHJZO
+7/VXH9+Onx//qCuzP/3V0P/t+gfBo9dJJpQbZlRKCoodevWdraQgrdYSyVXQosUOLVzo09oS2jx/fWFX5o0PF8RLbUW7j2iuqK4k
+PEf+0Cay4pLwJeF+tzr7Oc9oP/bhD3Js0Any+LEPphQxrG/VmJv1GI/f5YzQztzU1xR61vveGGCcZq4wSLXYjNt0u2dmNuSxgIrf
+9HRNwhHjkn9ETSC19IIK5D32Vq+uTXtQU6Ei60KteOCtOtXLCMUqV/jPzqh7LvgsIODmASZcW8/9jgtX4MD4qICU1Y9JaDmK5yWg
+otyAjoNfMoS5h3TkGfCPVpxghA+edQzY2exWPzvRPutSW2Ih4mABXi//He9VVlclQPHYd61lunGVEyxFEEB7nNLkWlpht/n6i6AD
+cw+3yijsxKw21UK95hfGjdJUjuiguJY8aH7gWpaCcVVBFMWrY1U32oI6/K3voRWuN4MvQKalAXOP40gqwLdkCQkq1NMKvZNFZy3E
+VwwU+NaylAldBEc/CLTOsDmrXo94V+ze4X5i3Srik6YNDhaRF4Q/ssKRW2YBD9DgfYDxxOVA1H5iD9rYbB2dmYXaW3Qtr4COHJB3
+WT5WbSUwSeQJWgDNVnsZsebc4plFuNkBYelhqn5ZAEeI9qiSJvizSmuaGD9iKxgl1u+C/ZTwPtuEJ5Z8eSGufDTsVmS1OrJpIMx3
+5M/9Kn5o6K05oWBrv3gwYFEbBEDwZ1C2QEokA2Tcr1uBi5vBolDXUfaqEFhgp5EVQd9q5SjptvsCKwVTemz13rCYd2w1PB0qqsUG
+VH0bHB9hxLHnHWZkqRloWQA4vQmwMAwngylAoJnc3FN6YHT42uR6MVnxNk210C5TT/a1z4ohA71Gg/2TlYzduBjK1C1obNboF+Oz
+bQTMhiEhKMJyG24eWf/L7SZAj9jA+QSRrMrYD0O1MnaQjRXo6MTrqsXRNbQOAVXvhEA0IxY1uA1I5Xs63WwX+pL9AqPnxZgD+qhu
+hbIzPEmH5fADeZXWVwwU+NZQ/oQuuicJ/PFR4I9KYIgHQ91JC7W//eV/SF8L8e8uAAA=
+
+```
+
+```python
+"""Audits the labelled charts, target structure, pages, and literal colour words."""
+import sys,json,gzip,itertools as it
+from pathlib import Path
+def e(a,b):return tuple(sorted((a,b)))
+def edges(S):return set(map(tuple,S))
+def K(S):return set(it.combinations(sorted(S),2))
+def join(C,A,B):return edges(C)|K(A)|{e(u,v)for u,v in it.product(A,B)}
+def pentjoin(E,S,k):
+ A={v for v in S if sum(v in f for f in E)==len(S)-1};B=S-A;Q=E&K(B)
+ assert len(A)==k and len(B)==5 and len(Q)==5 and all(sum(v in f for f in Q)==2 for v in B) and E==join(Q,A,B)
+def planar(n,W,Q):
+ assert all(0<=u<v<n for u,v in W)and len(Q)==n
+ assert all(len(L)==len(set(L)) and all(0<=v<n and u in Q[v] for v in L) for u,L in enumerate(Q))
+ T={(u,v)for u,L in enumerate(Q)for v in L};assert {e(a,b)for a,b in T}==W
+ unseen=T.copy();f=sum(not L for L in Q)
+ while unseen:
+  a,b=start=min(unseen)
+  while (a,b)in unseen:
+   unseen.remove((a,b));A=Q[b];a,b=b,A[(A.index(a)+1)%len(A)]
+  assert (a,b)==start
+  f+=1
+ c=0;unseen=set(range(n))
+ while unseen:
+  c+=1;R=[unseen.pop()]
+  while R:
+   for b in set(Q[R.pop()])&unseen:R.append(b);unseen.remove(b)
+ assert n-len(W)+f==2*c
+def word(w,n,W,k):
+ assert len(w)==n and all(0<=c<k for c in w)and all(w[a]!=w[b]for a,b in W)
+def assembly(z):
+ n=z['n'];J=z['map'];P=list(map(edges,z['pages']));E=edges(z['edges']);V=P[0]|P[1]
+ assert set(J)==set(range(n)) and not P[0]&P[1] and len(E)==len(V) and E=={e(J[u],J[v])for u,v in V}
+ for W,Q in zip(P,z['rotations']):planar(len(J),W,Q)
+ word(z['ten'],n,E,10);word(z['nine'],len(J),V,9)
+ return E,P
+p=Path(sys.argv[1]);o=json.loads(gzip.decompress(p.read_bytes()) if p.suffix==".gz" else p.read_text())
+c=o["cartridge"];P=list(map(edges,c["pages"]));V=P[0]|P[1];a,=c["X"];b,=c["Y"]
+assert a!=b and V==K(range(10))-{(a,8),(b,9)} and not P[0]&P[1]
+for W,Q in zip(P,c['rotations']):planar(10,W,Q)
+word(c['nine'],10,V,9)
+# In any nine-word, either p equals its sole donor non-neighbour or q does.
+print('native cartridge:',len(V),list(map(len,P)),(a,b))
+z=o['rail'];E,P=assembly(z);F={(0,1)};S=[];T=[];R=set()
+for B in z['body']:
+ D=set(B['D']);a,b=B['a'],B['b'];assert len(D)==8 and not D&R and a!=b and {a,b}<=D
+ S.append(a);T.append(b);R|=D;F|=K(D)|{e(0,u)for u in D-{a}}|{e(1,u)for u in D-{b}}
+assert len(S)==len(T)==3 and R==set(range(2,26)) and z['n']==26
+assert E==F|K(S)|K(T) and all(z['map'].count(v)==1 for v in R) and K(S)|K(T)<=P[0]|P[1]
+# Each of three cartridges needs one match. Each triangle allows at most one such match.
+print('dual-rail target/drawing:',z['n'],len(E),len(z['map']),list(map(len,P)),len(z['exposed']))
+z=o['shield'];E,P=assembly(z);F=edges(z['frame']);S=set(range(3));q=11;R=set(range(3,11))
+pentjoin(F&K(R),R,3)
+assert K(S|{q})|{e(u,v)for u,v in it.product(S,R)}<=F<=E
+A={r for r in R if e(q,r)not in F};live=S|{q}|R;actual=[]
+U=F.copy()
+for G in z['gates']:
+ D=set(G['D']);H=set(G['H']);p=G['p'];r=G['target'];assert r in A and p in S and D&live=={p} and H<=D-{p}
+ C=E&K(D);pentjoin(C,D,6)
+ U|=C|{e(q,v)for v in D-H}|{e(r,v)for v in H}
+ live|=D;A.remove(r)
+ if G['native']:actual.append(r);assert z['map'].count(r)==1
+assert not A and live==set(range(z['n'])) and U==E and sorted(actual)==sorted(z['native'])
+# Three shield hues avoid the >=6 right hues. The fourth probe must match one right hue in nine.
+# That is a direct edge or the corresponding 9-chromatic donor would entirely miss the hue.
+print('triple-shield target/drawing:',z['n'],len(E),len(z['map']),list(map(len,P)),actual)
+```
