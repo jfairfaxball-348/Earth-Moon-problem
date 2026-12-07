@@ -47,11 +47,11 @@ def network(z):
 
 def many(z):
  q=z['donor'];W,N=network(q);P,E,K=atom(q['seed'])
- assert W==[set(map(tuple,V))for V in q['layered_hajos_body']]and N==131 and len(set.union(*W))==641
+ assert W==[set(map(tuple,V))for V in q['layered_hajos_body']]and N==14+13*len(q['hajos_steps'])
  color(q['hajos_word'],9,N,set.union(*W))
  A=q['actual_split_port_map'];M={int(u):v for u,v in q['body_to_private_map'].items()}
- assert len(A)==5 and M.keys()==set(range(N))-{w for w,u,v in A}
- Z=set(range(196));D=[];C=[];H=set.union(*W);early=set(range(70))
+ arms=len(A);n=q['n'];assert arms*2==1+len(q['hajos_steps']) and M.keys()==set(range(N))-{w for w,u,v in A}
+ Z=set(range(n));D=[];C=[];H=set.union(*W);early=set(range(14*arms))
  assert set(M.values())==Z-early
  for j in (0,1):
   M0={**M,**{h:(a if j==0 else b)for h,a,b in A}}
@@ -62,15 +62,15 @@ def many(z):
    B|={e(u+14*k,v+14*k)for u,v in P[j]if (u,v)!=(2,3)}
   D.append(B|W0)
  assert C==[set(map(tuple,W0))for W0 in q['split_port_parts']]
- assert D==pages(q)and n_is(q,196)and len(set.union(*D))==961
- plane(D,196);color(q['colouring9'],9,196,set.union(*D));assert max(map(len,nx.find_cliques(nx.Graph(sorted(set.union(*D))))))<=7
- g=z['universal'];assert g==196 and z['n']==197
- E0=set(map(tuple,z['edges']));assert E0==set.union(*D)|{e(g,u)for u in range(196)}and len(E0)==1157
- color(z['colouring10'],10,197,E0);assert max(map(len,nx.find_cliques(nx.Graph(sorted(E0)))))==8
- B=set.union(*C);V0={u for f in B for u in f};assert len(B)+len(V0)==777 and 6*N-6==780
+ assert D==pages(q)and len(set.union(*D))==len(H)+64*arms
+ plane(D,n);color(q['colouring9'],9,n,set.union(*D));assert max(map(len,nx.find_cliques(nx.Graph(sorted(set.union(*D))))))<=7
+ g=z['universal'];assert g==n and z['n']==n+1
+ E0=set(map(tuple,z['edges']));assert E0==set.union(*D)|{e(g,u)for u in range(n)}and len(E0)==len(H)+64*arms+n
+ color(z['colouring10'],10,n+1,E0);assert max(map(len,nx.find_cliques(nx.Graph(sorted(E0)))))==8
+ B=set.union(*C);V0={u for f in B for u in f};assert len(B)+len(V0)==z['central_piece_edges'] and 6*N-6==z['central_inactive_port_combined_cap']
  for h,a,b in A:
   assert all(any(u in f for f in B)for u in (a,b))
- print('actual donor',196,list(map(len,D)),'and exact-ten cone',197,1157,'central edges',777,'capacity',780)
+ print('actual donor',n,list(map(len,D)),'and exact-ten cone',n+1,len(E0),'central edges',z['central_piece_edges'],'capacity',z['central_inactive_port_combined_cap'])
 
 def n_is(q,n):return q['n']==n
 
@@ -79,7 +79,7 @@ def run(f):
  if 'donor' not in z:
   P,n=network(z);assert P==pages(z)and n==z['n'];color(z['colouring9'],9,n,set.union(*P))
   print('exact-nine, no K8:',n,list(map(len,P)));return
- if z['n']==197:return many(z)
+ if z['n'] in (197,314):return many(z)
  q=z['donor'];W,N=network(q);assert N==53 and W==[set(map(tuple,V))for V in q['hajos_pages']]
  color(q['hajos_word'],9,N,set.union(*W))
  P,E,K=atom(q['seed']);a,b=q['local_deleted_edge'];s,t=q['split_roles'];d={int(u):v for u,v in q['local_original_to_private'].items()}
