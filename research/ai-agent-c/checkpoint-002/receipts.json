@@ -1,0 +1,137 @@
+{
+  "global_record": 336,
+  "target": 345,
+  "local": [
+    {
+      "z": 10,
+      "original": 103,
+      "improved": 104,
+      "restored": [
+        [
+          8,
+          19
+        ],
+        [
+          11,
+          20
+        ],
+        [
+          21,
+          26
+        ]
+      ],
+      "missing": [
+        [
+          8,
+          12
+        ],
+        [
+          22,
+          24
+        ]
+      ],
+      "seed": 53
+    },
+    {
+      "z": 44,
+      "original": 102,
+      "improved": 105,
+      "restored": [
+        [
+          0,
+          50
+        ],
+        [
+          0,
+          60
+        ],
+        [
+          44,
+          49
+        ],
+        [
+          54,
+          58
+        ]
+      ],
+      "missing": [
+        [
+          57,
+          60
+        ]
+      ],
+      "seed": 54
+    }
+  ],
+  "runs": {
+    "rebuild": {
+      "steps": 20000,
+      "tests": [
+        170492,
+        233087,
+        261529,
+        253117
+      ]
+    },
+    "global_stars": {
+      "steps": 80000,
+      "tests": [
+        99564,
+        119518,
+        138390,
+        156080
+      ]
+    },
+    "local_stars": {
+      "steps": 160000,
+      "tests": [
+        199416,
+        272384,
+        236622,
+        236286
+      ]
+    },
+    "ports": {
+      "steps": 120000,
+      "tests": [
+        293568,
+        292812,
+        292748,
+        397508
+      ]
+    },
+    "walk": {
+      "status": "interrupted",
+      "models_lower_bound": 112000,
+      "cuts_lower_bound": 642540
+    },
+    "pair_scopes": {
+      "UNSAT": 2,
+      "CAP": 4,
+      "UNKNOWN": 45
+    },
+    "frame_masks": {
+      "solver_UNSAT": 8,
+      "models": 876,
+      "cuts": 1691
+    },
+    "assembly": {
+      "fixed_union_nonplanar": 8,
+      "solver_UNSAT": 4
+    },
+    "hybrid_delete": {
+      "EXHAUSTED": 8,
+      "nodes": [
+        4636,
+        3131,
+        3946,
+        8426,
+        3279,
+        3076,
+        6166,
+        5816
+      ]
+    }
+  },
+  "status": "full graph UNKNOWN"
+}
