@@ -698,3 +698,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | Join right vertex 0 and a donor clique site on Agent A’s compact four-probe construction. Exact 75/428; full proper-nine 81-label drawing keeps that guard and each probe real. | [Literal clique guard on A’s compact target](2026-12-07-share-a-literal-clique-guard-on-As-compact-four-probe-target/README.md) |
 
 | 2026-12-07 | Two actual adjacent probes see the full seven-colour right bank, leaving only one probe pair for the eight-colour conflict bodies. Exact 93/546 needs eight bodies and has a full proper-nine 110-label drawing. | [Two original universal outside probes](2026-12-07-let-two-actual-probes-see-the-whole-right-bank/README.md) |
+
+| 2026-12-07 | Five new literal probe–right contacts make twenty two-hue bodies redundant. Exact 301/1793 drops to 101/591, with nine remaining bodies and a full proper-nine 120-label drawing. | [Real contacts remove whole bodies](2026-12-07-replace-whole-two-hue-bodies-with-real-shell-contacts/README.md) |
