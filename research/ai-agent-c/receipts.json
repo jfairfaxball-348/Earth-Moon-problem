@@ -1,0 +1,125 @@
+{
+  "ejection": {
+    "seeds": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "steps": 20000,
+    "tests": [
+      131226,
+      131402,
+      131277,
+      130966
+    ],
+    "best": 336
+  },
+  "permutation": {
+    "seeds": [
+      11,
+      12,
+      13,
+      14
+    ],
+    "steps": 1500,
+    "tests": [
+      46650,
+      46449,
+      47275,
+      46441
+    ],
+    "best": 336
+  },
+  "five_transfer": {
+    "cap": 50000,
+    "depth": 5,
+    "exhausted": {
+      "1": 16010,
+      "15": 11961
+    },
+    "capped": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "interrupted": [
+      11,
+      12,
+      13,
+      14,
+      16,
+      17
+    ]
+  },
+  "separation": [
+    {
+      "scope": "full",
+      "models": 106,
+      "cuts": 212,
+      "status": "CAP"
+    },
+    {
+      "scope": "insert (7,8)",
+      "models": 596,
+      "cuts": 1192,
+      "status": "CAP"
+    },
+    {
+      "scope": "insert (27,31)",
+      "models": 578,
+      "cuts": 1156,
+      "status": "CAP"
+    }
+  ],
+  "multi": [
+    {
+      "edge": [
+        0,
+        50
+      ],
+      "models": 227,
+      "cuts": 4889
+    },
+    {
+      "edge": [
+        8,
+        19
+      ],
+      "models": 274,
+      "cuts": 5799
+    },
+    {
+      "edge": [
+        27,
+        31
+      ],
+      "models": 246,
+      "cuts": 5576
+    },
+    {
+      "edge": [
+        44,
+        49
+      ],
+      "models": 243,
+      "cuts": 5096
+    },
+    {
+      "edge": [
+        54,
+        58
+      ],
+      "models": 253,
+      "cuts": 5225
+    }
+  ],
+  "status": "UNKNOWN"
+}

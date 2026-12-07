@@ -1,0 +1,8 @@
+# Temporary Agent C — exact 61/345 completion
+Owner-directed one-target investigation, 2026-12-07. No change to the two Dots' directions. Current best: 336/345 (170+166), independently checked. Full geometry UNKNOWN.
+
+Input: Agent A b8b9a7a711efb3f52321a829f67c645e60bc8a3e and shared replay 3cfe3bfd33226dd1ffb13a75819cf9705298f3d8. The packet is the original partial chart, not the full graph by itself; certificate.json lists its nine omitted target edges and a new checked ten-word. Run `python replay.py` in this directory with NetworkX. It generates the full literal graph, rotations and separation premises, verifies the baseline and every minimized obstruction, and checks a short structural proof of exact ten (see SEARCH_LOG.md).
+
+C++ with Boost headers: `g++ -O3 -std=c++17 search.cpp -o search`; `./search 1 20000 < graph.txt`. Compile transfer.cpp and swap.cpp similarly. Transfer arguments: job 0..17 (two pages per missing edge, sorted order), transfer budget, node cap. Swap arguments: seed and steps. C++ Boost oracle: `g++ -O3 -std=c++17 -shared -fPIC oracle.cpp -o oracle.so`. All searches retain original vertex labels. A non-improving run is not a nonbiplanarity proof. Solver-based experiments are scoped and not independently proof-logged. Further solver scripts will be appended separately.
+
+Shared constructive direction: use the all-length separation encoding from SEARCH_LOG.md as an incremental SAT strengthening, and allow optional edges in large neighborhoods instead of insisting on all 336 incumbent edges. The full target remains open.

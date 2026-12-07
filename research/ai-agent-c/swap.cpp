@@ -1,0 +1,7 @@
+#define main heuristic_main
+#include "search.cpp"
+#undef main
+int lookup[61][61];
+vector<int> augment(vector<int> s){vector<int> v;for(int i=0;i<m;i++)if(s[i]==2)v.push_back(i);shuffle(v.begin(),v.end(),rng);for(int i:v){int p=rng()%2;s[i]=p;if(!obstruction(s,p).empty()){s[i]=1-p;if(!obstruction(s,1-p).empty())s[i]=2;}}return s;}
+vector<int> permute_page(vector<int> s,int p,vector<int> perm){auto q=s;for(int i=0;i<m;i++)if(s[i]==p)q[i]=2;for(int i=0;i<m;i++)if(s[i]==p){int j=lookup[perm[E[i].first]][perm[E[i].second]];if(j>=0&&q[j]==2)q[j]=p;}return q;}
+int main(int argc,char**argv){int seed=atoi(argv[1]),steps=atoi(argv[2]);rng.seed(seed);cin>>n>>m;memset(lookup,-1,sizeof lookup);for(int i=0,u,v,p;i<m;i++){cin>>u>>v>>p;E.emplace_back(u,v);base.push_back(p);lookup[u][v]=lookup[v][u]=i;}best=base;int bm=countmiss(best);auto s=base;for(int t=0;t<steps;t++){if(t%500==0)s=best;int p=rng()%2;int start=10+17*(rng()%3);vector<int> perm(n);iota(perm.begin(),perm.end(),0);int a=start+rng()%17,b=start+rng()%17;swap(perm[a],perm[b]);if(rng()%5==0){int c=start+rng()%17;swap(perm[b],perm[c]);}auto q=permute_page(s,p,perm);if(countmiss(q)>bm+22)continue;q=augment(q);int qm=countmiss(q);if(qm<=countmiss(s)||(qm<=bm+3&&rng()%12==0))s=q;if(qm<bm){best=q;s=q;bm=qm;cerr<<"seed "<<seed<<" step "<<t<<" missing "<<bm<<endl;save(best,"swap-best-"+to_string(seed)+".txt");if(!bm)break;}}cerr<<"done "<<seed<<" missing "<<bm<<" tests "<<tests<<endl;}
