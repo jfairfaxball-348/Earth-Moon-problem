@@ -512,6 +512,8 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 | 2026-12-07 | Place A’s real three-anchor capsule at the tail of an eight-colour frame. Exact 56/322 and 63/363 images; both complete capsule drawings survive in the literal lifts. | [Capsule embeddings and replay](2026-12-07-three-anchor-tail-sockets/README.md) |
 
+| 2026-12-07 | Use two escape hues and more blocks than two seats per port clique. Actual 12/57 cells and exact 92/537 and 112/655 targets, with literal lifts. | [Labelled blocks and replay](2026-12-07-two-spare-clique-pigeonholes/README.md) |
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
