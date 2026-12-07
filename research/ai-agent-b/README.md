@@ -708,3 +708,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | Replace some compact blockers with a true 19/86 Ore-body two-hue gate. It gains five local Euler edges; six bodies suffice for exact 84/491 with a separate proper-nine 104-label drawing. | [Five edges of room with an Ore gate](2026-12-07-give-the-two-hue-gate-five-edges-of-euler-room/README.md) |
 
 | 2026-12-07 | A literal four-chromatic odd wheel replaces the probe clique. The native four-right strip gives 25/123; its extension is exact 175/1031, while the distinct actual 218-label drawing admits nine. | [Native odd-wheel probe frame](2026-12-07-replace-the-probe-clique-with-an-actual-odd-wheel/README.md) |
+
+| 2026-12-07 | A linked Ore family keeps chromatic number eight while removing every seven-clique. Native 47/187 body; exact 143/844 rail target avoids the compact forced-K9 premise and has no original split yet. | [Sparse Ore chains for A’s dual rails](2026-12-07-sparse-ore-chain-escapes-the-clique-reserve-obstruction/README.md) |
