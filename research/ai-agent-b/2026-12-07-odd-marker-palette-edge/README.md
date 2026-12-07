@@ -9,8 +9,8 @@ The actual two-page graphs have the entire donor union, with **one physical repr
 | Exact-ten target | Actual biplanar lift | Added marker representatives | Literal page edges |
 | --- | ---: | ---: | --- |
 | 52/296 | 60 | 8 | 149 + 147 |
-| 62/355 | 73 | 11 | 177 + 178 |
-| 92/532 | 108 | 16 | 266 + 266 |
+| 62/355 | 72 | 10 | 178 + 177 |
+| 92/532 | 106 | 14 | 267 + 265 |
 
 The labelled lifts take exactly nine colours: each retains a complete unsplit nine-chromatic donor and has a checked nine-word. The targets pass the induced Euler caps, but no planar split of a target is claimed.
 
