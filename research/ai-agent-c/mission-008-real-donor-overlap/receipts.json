@@ -1,0 +1,82 @@
+{
+  "pinned_source": "65670f046ab27f65654f2fcd4cc94212bbd42a9e",
+  "compact_oneway": {
+    "unique": 960,
+    "reps": 112,
+    "initial_fill_options": 54940,
+    "surviving": 0
+  },
+  "compact_reciprocal": {
+    "unique": 576,
+    "reps": 240,
+    "m203": 208,
+    "m202": 32,
+    "initial_fill_options": 3931877,
+    "surviving": 0
+  },
+  "roomy": {
+    "targets": 53,
+    "direct_full_lifts": 20,
+    "full_after_transfers": 21,
+    "nine_colourable_full": 21,
+    "direct_folds_failed": 126,
+    "best_75": 404
+  },
+  "runs": [
+    [
+      "oneway",
+      112,
+      800,
+      191343
+    ],
+    [
+      "oneway warm",
+      12,
+      5000,
+      124341
+    ],
+    [
+      "oneway deeper",
+      6,
+      20000,
+      247801
+    ],
+    [
+      "reciprocal",
+      240,
+      500,
+      258938
+    ],
+    [
+      "roomy native",
+      53,
+      1000,
+      113378
+    ],
+    [
+      "roomy physical",
+      53,
+      1000,
+      68325
+    ],
+    [
+      "roomy folds",
+      126,
+      700,
+      186413
+    ],
+    [
+      "roomy folds warm",
+      6,
+      18000,
+      222035
+    ]
+  ],
+  "short_checks": [
+    44,
+    43,
+    47
+  ],
+  "short_search_result": "No possible first single-edge ejection; no complete fold",
+  "note": "Counts are completed bounded searches, not exclusion certificates; compact exclusions are exact independent of transfer search."
+}

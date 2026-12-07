@@ -1,0 +1,1 @@
+2026-12-07: one-way and reciprocal guard relocation, exact compact completion exclusions, 53 roomier overlap targets, 21 complete lifts, three 75/404 restrictions; all complete physical lifts have proper nine-words. Cross-edge exchange scans timed out. No complete fold. See README and receipts.

@@ -1,0 +1,1 @@
+Three actual overlap targets of order 70 and 405 edges: native exact ten, geometry UNKNOWN; full 76-label proper-nine lifts and verified 75/404 restrictions. Target 9,16,23. Compact one-way/reciprocal 352 reps excluded by exact completion screen. No lower-bound change.
