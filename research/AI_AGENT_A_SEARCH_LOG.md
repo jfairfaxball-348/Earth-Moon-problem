@@ -7012,3 +7012,103 @@ for z in L:
   assert len(word)==N and max(word)<k and all(word[a]!=word[b]for a,b in G)
  print(n,len(E),len(J),list(map(len,P)),len(F),[(g['r'],g['p'])for g in z['gates']])
 ```
+
+### 7 December 23:36 UTC | Two real right gates by spending different components
+
+**Build the cut into the bank.** Start on each sheet from two native K6 joins with pentagons and use the same literal universal p and one literal root x. Delete a real edge xy_i in each eight-demand body, and put the Hajós bridge y_1–y_2 through a shared actual p,x corner. In a seven-word each deleted edge would have equal tips, since restoring it gives an eight-chromatic K5 join C5. The bridge contradicts those equalities. Thus the joined right body requires eight and its actual universal p forces nine. The replayable **20/98** bank keeps p genuinely universal. On the selected sheet, deleting p leaves **two components of orders 18 and 1**; other checked charts of the same bank give **9+10** on a sheet.
+
+The component separation now does useful work: add q around the existing bank and place two one-hue reserve ears at original right vertices **0 and 10**, one in each of the selected components. The resulting **41/221** graph is literally biplanar on **113+108** edges, with **no copied positions**, and has a checked proper nine-colouring. It simultaneously forbids q from matching either original right label; many other right positions are still uncovered. This is a constructive native control, not an exact-ten target or a lower-bound change. It avoids the obstruction found in the compact pinned layouts, where the first gate consumed the only useful component. Continue by building more separated components or batching each component with a real wide fan rather than repeatedly enlarging a single private gate.
+
+Receipt and dependency-free Python replay: save as `hajos.b64` and `verify.py`, then run `base64 -d hajos.b64 > hajos.json.gz; python verify.py hajos.json.gz`.
+
+```text
+H4sIAAAAAAAAA+1YyXLbRhC95zNw7gNnAzA655B/ULFUikK7VBWTCq2cXP73dL9+A4AUSMtLOZsPnMdBzz79epkP3b67yUG6p/u3
+u/fdze3t7UbCVrQsKMNGIUhGWVCOKCtKioNLotUimkXpUaJBQv8EQYIgyYCyomSjYJIMScYsWUJwiA7ZoTh481ABmFvBP0YfJHkt
+Wa1g4iL+f0SJiXuHAd8qtxR8TsNEzMRC7IkDEecS2T5SHimPsxwnl/g98zv3EQr7Fd9QGCgfXR43EiMxE3vi4JgoT5QnynEIMbC/
+YiFWx4TLixw3Uh45fmS7yHaJ7RLbKdo6Y2adV2DYvqN/4XiF8kJ5obzn95H16vOl4PsyLMTqmCGPvl/DQuyJ1dHbJbZLbKdo86fM
+OpXFsH1H/8LxCuWF8kJ5z+8j69Xm0z9KoQgiJZQZZY9yQDmirCijMy86w6B/aBvQNjgbmmZS0aiXVCdqC5UFk0ZMGjFExHSRtHOK
+OZmcKE6l4FTC+NkHpppmX2J2JVLwJtF5GX2oyJY+WPLBkvdL3i95v+T9kvdL3i95P1xXwYp6rH10k7PxoQxHEq+SWJlYSLBMbPWe
+OBIriVeIPXEgESHvvW4ES8RCJCGdEBvflCHliXLsxIiWiJnYExsxRxItEQfiSIL1xIFYHX1+mr7IE1dCOfbEwccx4iRiJvbEgTiS
+OIk4EEcSpicOxOroBKPRTbxBJYhjTxxsHGVGt/uNHqc5nJc8KVfZAjVdJ83SXS0JtOa6rnGqXKLW5OuWDFv6vXO2fdIT4nBX/eGS
+oEvfeErWU0dJ6q76yxM+n3nPV7D7xMF+MdcXjvkC819667pd+Oxhe+a53T40/71iJr7Iny/MS/PrJ2bmFX7+khkatp9hji7HCa3u
+8QLN1bW4oZmxFj80c3YWR7wwby2uaGauxRfN3J3EGSvmr8Ud52awxSGr5nAlPmnm8VKccmI2XxG3nJvVZm7PzWuLa2hm1+Ob2fxe
+j3Nm8+zyMzN9Lf45N98tHlo14ytxUjPrl+KlE3P/ivjp3B00N3HuFlp8RfewHmfNbuN6vDW7FZefuJeXcVi3f9zv1Nloc1G/IkoP
+GUUtqejGpMc3pZbW7Gdf7Z9JrP2o0g2+Wt1aqvfBT+fq3hzv3+2+2pH9cF1f47q+1l38r92D6vD7w5/HB1XiD/YeoEa7e+pusnTH
+w+G5uwnS/Xp81HBNldwX2D097h6m6E15YazQQ1aO1Fk7BcciWLRgapkm/AbvDX/LQ8O/6xXh7Jo/Jxv9R+afK/ngd8n/vl2+8t3M
+/H/Evv8w7NcN+yWDznhHVUyts8U7CfHOBj+LYtRxnkQxD4d3T4f9bv/8/u7+zfPuePfUrPML837dtK/2udxB16wB2vajdG/vn0Gw
+D93PWloyKgj3BcG3IFQWBMaIibtjd6OO6hdty2wBTuujtP6ImQURqyCeFESH4jEh+gcOwHDZB9g27/eHu8LD8fHt4/7+97v5iC44
+vk/t0hzq8/3z42Hvrs8oTqNRcD06nXak7pqKN25hFq1WXr+2tiu1KUzjMKOpNHfJs3Ku2uJwzxuZnaU40Qs0YQR5LP6FDtrOEmgV
+EfiqPULdZkOYnLGrAVud2DVtVvLMjUar0f42HQ5Yt23WLY6dFY6uMSZgoEi9Dpiw8kO2YRrbCoJ022qGrvgVZ2npDNI+U5gpyc2u
+PlCuRY42zmkhFMwG22Dg6ZUcEldGP2Dks4Pf2pSHopYhb/UkU9Y34m/AAloGW6Ulx0iyTD2nlDq7skKVFxnROCdhUOeE1drWp7dx
+SFz1BygFJuBqp6yPqzV5y86STDnWiL8BC2j5YnVagefqSlQrbVN2C1XVzF2OXZ7fYsVVmS2Tnh4xgSqma+7E1Qq5BXd1GqFzVfyG
+Mk6qYD8Jixihu5b9YlkFF5Ok5fuZrtOsnHsGU/oAh2BkdV5ZhufKl3FOcLAVzWyxs1dqTK4SZnvta5WlK6gyGfwsk43vsc3JD7h6
+m8o2b4QsGfvbYBN283wvSVChjI3YCQ9bPg5Inl5wrFePcxrsAPL0VILXBCfXptEsukFt7xkBoy4fm03MpvAO7XkiQb+N99BXvKhB
+qRL0JktTRRjX9igx2G1BffEExAc/KFuYnory/Dhg7xqLJwqZHjAG+xvQcXqA8llsScmV19ZoTuSnvwCN4kYh0BwAAA==
+
+```
+
+```python
+from pathlib import Path
+import json,gzip,sys,itertools as it
+def e(a,b):return tuple(sorted((a,b)))
+def K(U):return set(it.combinations(sorted(U),2))
+def es(L):return set(map(tuple,L))
+def pentjoin(E,S,k):
+ A={v for v in S if sum(v in f for f in E)==len(S)-1};B=S-A;C=E&K(B)
+ assert len(A)==k and len(B)==5 and len(C)==5 and all(sum(v in f for f in C)==2 for v in B)
+ assert E==C|K(A)|{e(a,b)for a,b in it.product(A,B)}
+def sheet(n,E,W):
+ assert len(W)==n and all(len(L)==len(set(L))and all(0<=v<n and u in W[v]for v in L)for u,L in enumerate(W))
+ T={(u,v)for u,L in enumerate(W)for v in L};assert {e(u,v)for u,v in T}==E and all(u!=v for u,v in T)
+ f=sum(not L for L in W)
+ while T:
+  u,v=st=min(T)
+  while (u,v)in T:
+   T.remove((u,v));L=W[v];u,v=v,L[(L.index(u)+1)%len(L)]
+  assert (u,v)==st;f+=1
+ U=set(range(n));c=0
+ while U:
+  c+=1;Q=[U.pop()]
+  while Q:
+   for v in set(W[Q.pop()])&U:U.remove(v);Q.append(v)
+ assert n-len(E)+f==2*c
+p0=Path(sys.argv[1]);z=json.loads(gzip.decompress(p0.read_bytes()) if p0.suffix==".gz" else p0.read_text())
+B=z["source"];p=z["p"];q=z["q"];n=z["n"];x=B["root"];a,b=B["bridge"]
+F=es(z['frame']);P=list(map(es,z['pages']));E=es(z['edges'])
+assert P[0]|P[1]==E and not P[0]&P[1] and n==41 and q==20 and len(E)==221
+for W,rot in zip(P,z['rotations'],strict=True):sheet(n,W,rot)
+A,C=map(set,B['pieces'])
+assert A&C=={x} and A|C==set(range(20))-{p} and a in A-C and b in C-A
+V=F&K(range(20));H=V&K(A|C)
+G1=(H&K(A))|{e(x,a)};G2=(H&K(C))|{e(x,b)}
+pentjoin(G1,A,5);pentjoin(G2,C,5)
+assert H==(G1-{e(x,a)})|(G2-{e(x,b)})|{e(a,b)} and V==H|{e(p,u)for u in A|C}
+assert len(V)==98 and e(p,q)in F
+# The 8-demand Hajós body: in a seven-word both deleted edges would have
+# equal tips, contradicting the bridge. The universal p gives nine.
+U=F.copy();L=set(range(21));targets=[]
+for g in z['gates']:
+ D=set(g['D']);r=g['r'];Q=set(g['H']);assert g['p']==p and D&L=={p}and e(q,r)not in F and Q<=D-{p}
+ J=E&K(D);pentjoin(J,D,6);U|=J|{e(q,v)for v in D-Q}|{e(r,v)for v in Q}
+ targets.append(r);L|=D
+assert U==E and L==set(range(n)) and len(set(targets))==2
+S=z['original_components']
+assert set.union(*map(set,S))==A|C and sum(map(len,S))==19 and all(len(set(targets)&set(v))==1 for v in S)
+sourceP=list(map(es,B['pages']))
+assert sourceP[0]|sourceP[1]==V and not sourceP[0]&sourceP[1]
+def components(U,W):
+ adj={a:set()for a in U}
+ for a,b in W:
+  if a in U and b in U:adj[a].add(b);adj[b].add(a)
+ T=set(U);L=[]
+ while T:
+  a=T.pop();Q={a};L0=[a]
+  for a in L0:
+   H=adj[a]&T;L0.extend(H);Q|=H;T-=H
+  L.append(frozenset(Q))
+ return set(L)
+assert set(map(frozenset,S))in [components(A|C,T)for T in sourceP]
+word=z['nine'];assert len(word)==n and max(word)<9 and all(word[u]!=word[v]for u,v in E)
+print('native universal-rooted Hajós bank',len(V),'with right components',list(map(len,S)))
+print('two original right seats',n,len(E),list(map(len,P)),targets)
+```
