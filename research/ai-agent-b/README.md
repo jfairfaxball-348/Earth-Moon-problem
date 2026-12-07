@@ -518,6 +518,8 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 | 2026-12-07 | Extend A’s opposing odd cycles to exact ten using one private blocker donor per third choice. The 102/592 and 142/828 images have checked literal lifts. | [Blocker drawings and replay](2026-12-07-private-blockers-odd-cycles/README.md) |
 
+| 2026-12-07 | Fold A’s virtual-apex lift to 31 real labels; remove four optional edges to leave exact-ten 28/150 with six units of page slack. | [Checked drawings and older separator correction](2026-12-07-trim-the-virtual-apex/README.md) |
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
