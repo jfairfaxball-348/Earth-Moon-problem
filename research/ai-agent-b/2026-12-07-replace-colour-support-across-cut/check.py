@@ -1,0 +1,84 @@
+import argparse
+import collections
+import gzip
+import itertools as it
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+import networkx as nx
+
+HERE=Path(__file__).resolve().parent
+
+def e(u,v):
+    assert u!=v
+    return tuple(sorted((u,v)))
+
+def main(binary):
+    z=json.loads((HERE/'control.json').read_text())
+    P=[set(map(tuple,z['edges_part'+str(i)]))for i in (1,2)]
+    assert not P[0]&P[1] and list(map(len,P))==[63,67]
+    for W in P:
+        G=nx.Graph()
+        G.add_nodes_from(range(z['n']))
+        G.add_edges_from(W)
+        ok,em=nx.check_planarity(G)
+        assert ok
+        em.check_structure()
+    c=z['colouring9']
+    assert len(c)==z['n']==28 and set(c)==set(range(9))
+    assert all(c[u]!=c[v]for u,v in set.union(*P))
+    q=z['target']
+    M=z['quotient_map']
+    E=set(map(tuple,q['edges']))
+    assert sorted(set(M))==list(range(q['n'])) and q['n']==24
+    assert E=={e(M[u],M[v])for u,v in set.union(*P)} and len(E)==130
+    assert len(q['colouring10'])==24 and set(q['colouring10'])==set(range(10))
+    assert all(q['colouring10'][u]!=q['colouring10'][v]for u,v in E)
+
+    p=HERE.parent/'2026-12-07-recolour-before-compacting'/'actual-compacted-25-24.json'
+    previous=json.loads(p.read_text())['target']
+    E0=set(map(tuple,previous['edges']))
+    assert E0==set(map(tuple,z['old_target_edges']))
+    assert E0-E=={(2,11)} and E-E0=={(2,9),(4,12)}
+    G0=nx.Graph(sorted(E0))
+    G=nx.Graph(sorted(E))
+    S={2,7,8,9}
+    H=G0.subgraph(set(G0)-S)
+    assert not nx.has_path(H,4,12)
+    assert nx.is_connected(G.subgraph(set(G)-S))
+    assert nx.node_connectivity(G0)==4 and nx.node_connectivity(G)==5
+    assert max(map(len,nx.find_cliques(G)))==8
+
+    # The proof uses colour-symmetry breaking on a verified clique.
+    # Any proper nine-word can be renamed to fix its eight distinct hues.
+    clique=tuple(range(8))
+    assert set(it.combinations(clique,2))<=E
+    def x(u,c):
+        return 9*u+c+1
+    F=[]
+    for v in range(24):
+        F.append(tuple(x(v,i)for i in range(9)))
+        F.extend((-x(v,i),-x(v,j))for i,j in it.combinations(range(9),2))
+    F.extend((-x(u,i),-x(v,i))for u,v in E for i in range(9))
+    F.extend((x(u,i),)for i,u in enumerate(clique))
+    cnf=HERE/'target.cnf'
+    h,*lines=cnf.read_text().splitlines()
+    assert h.split()==['p','cnf','216',str(len(F))]
+    def canon(t):
+        return tuple(sorted(t))
+    assert collections.Counter(canon(q)for q in F)==collections.Counter(
+        canon(tuple(map(int,l.split()))[:-1])for l in lines)
+    if binary:
+        with tempfile.TemporaryDirectory()as tmp:
+            proof=Path(tmp)/'target.drat'
+            proof.write_bytes(gzip.decompress((HERE/'target.drat.gz').read_bytes()))
+            result=subprocess.run([str(Path(binary).resolve()),str(cnf),str(proof)],capture_output=True,text=True,check=True)
+            assert 's VERIFIED' in result.stdout.splitlines()
+            print('External DRAT: verified')
+    print('28-label physical nine-colouring; 24-label target, genuine crossing and connectivity five verified.')
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser()
+    p.add_argument('--drat-trim')
+    main(p.parse_args().drat_trim)
