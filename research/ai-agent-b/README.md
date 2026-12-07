@@ -363,6 +363,9 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 **Threshold crown (7 December):** [A verified 41-vertex drawing with a 35-vertex ten-colour quotient](2026-12-07-threshold-crown/README.md). Opposes two-of-three equality demand with three local at-most-one restrictions. No witness claim.
 
+
+**Lighter stars (7 December):** [A real lighter module and a 43/234 exact-ten cyclic target](2026-12-07-spare-capacity-star/README.md). A checked refutation closes only the saturated 50/288 quotient; the saved contacts permit new nonsaturated anchor targets.
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
