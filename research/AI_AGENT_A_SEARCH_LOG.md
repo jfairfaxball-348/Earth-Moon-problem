@@ -3351,3 +3351,16 @@ Compact delta (gzip/base64 JSON): [2×2 alias fans, 2×2 nine and ten words, imp
 ```text
 H4sIAAAAAAACA72SS2oEMQxE79JrL1Sl75zF9P2vEdlDYKA7MCFMvJKLJ5Wxas4+HHGOCQ7UoJzD+jYfS9IBH8izgaVdyLySeU/qldTfkOc4JMEKNxXUSxkOUiWrr0x4mJQrgrkK0Cjw1ApkGRniKC6yG+QH0SJT+xzjeNy7alkxIM41QBBtAViZawbFKyMJV6F8i3iK0o/js70fttshq12OMT/wc2+S8tcN5/+kRj6Yr15LuFhv+bV8OzXQYq87w6meToSU3SbxPrOdp00SBuEmmypgz8SaCa6Z7Y4e7iwoktudt+IKcftkrkDLjvT5BdZ2O2r0AwAA
 ```
+
+
+### 10:20 follow-up: dock both real selectors in every cell without tying the centres together
+
+Replace the leaf by an actual **22/105 (49+56)** Hajós assembly. Move its real bridge onto the guard sheet. On sheet 0 its two donor components (orders 10 and 11) are disconnected, and the guard is isolated. The real row and the real column thus enter separate components independently: all four cells now have native arms of sizes **4 and 3**. The modified **107/598** target remains exact ten, K9-free and induced-Euler-clean (−26). Its audited **115/598 (298+300)** drawing has **28** genuine contacts, two copies per cell and a proper nine-word. These are distinct graphs.
+
+Constructive budget: with a connected guard sheet and two sheet-0 components of order at least three, a single star per component and one guard star can cover at most `(3n−6−m0)+(3n−3−m1)=6n−9−m` distinctly labelled vertices, by Euler's face-length excess. For k joined K6+C5 blocks, n=10k+1 and m=49k+1. All-native coverage by these three apertures first becomes possible by this count at **k=5**. Grow the donor while retaining the two components, or add a genuine opposite-sheet contact; do not just rephase the saturated two-block version.
+
+Replay delta for the preceding 2×2 centres: [replacement leaf pages, hinge, bridge, sheet-0 component lists, native left/right arms, remaining right contacts, fan receipts, nine and ten words]. Local guard 21 still maps to 0. Route both native arms on sheet 0 and attach the remaining right contacts by the listed alias fans.
+
+```text
+H4sIAAAAAAACA7VSSXIDMQj8i88c2CSYt7j8/28ENYydpHLNTFW31CCQgOfz+WQSfdGh3XSBlIuEFOjABdzAKFQoCkXpAso5ZjhgMBvMRlnoUByKI8QaTOAJsbHeWCfw6qAiJD6MO1QyG/bhNXzbc/iEERs/G93H38ffR1+z3yQxnM1dk5h9zD4nfs7+OlyLU0SU0oAOXMCudAAT2EXHQ7nfxX1d7ltyX4Y7d0UWtAEXmfqQtAaTIqsiq063Eo0I4IUWdNk3EEE2zLs3AXvAN1rKmzq/9OwcXsMxnM06rWt/HbuObnPOpuQ2dpuS+ux9zq/Zr0+rruaOt2cfb65z1Qt+l+fUh2o+qZ5N9UC63kU/jyFMCWEGCJ2mTz9r3m93DNdJ0tOOWHgN3WNSHwyf6yF9fJ4rCPrbi//X60UPDtHcy40lvy/XXmqcrhLKvk2Wc2gtcrGorVwq5ak7jxgQy1Tubj/EFbenCON/0OP6O6tyrkrlUclTOI4sEWqeXGspD9tcorYoJTIfUY6oco5zH2fBcX68vgADq3E32AQAAA==
+```
