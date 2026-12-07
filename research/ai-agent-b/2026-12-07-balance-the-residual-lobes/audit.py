@@ -38,5 +38,22 @@ def verify(path,original=None):
  assert all(sum(f[0] in {21*i+u for u in U}|{z} and f[1] in {21*i+u for u in U}|{z} for f in E)==57 for i in range(4) for U in (L,R))
  c=q['colouring10'];assert len(c)==85 and set(c)<=set(range(10)) and all(c[u]!=c[v]for u,v in E)
  assert max(map(len,nx.find_cliques(nx.Graph(sorted(E)))))==8
- print('85/492 checked, each original block plus apex has 57 edges, ten-word verified; planar split open')
-if __name__=='__main__':verify(*sys.argv[1:])
+ print('85/492 checked: 57-edge lobes force rigid triangulations; hinge lacks both edges to the bridge ends')
+ assert (9,18) in D and (9,10) not in D and (10,18) not in D
+def repaired(path):
+ q=json.loads(Path(path).read_text());D=set(map(tuple,q['donor']))
+ public=json.loads((Path(__file__).resolve().parents[1]/'2026-12-07-hajos-hinge-per-layer'/'literal-hajos-fan-21.json').read_text())
+ assert D==set(map(tuple,public['edges_part1']+public['edges_part2']))
+ L=set(range(11));R=set(range(10,21)); groups=q['groups'];res=q['residuals']
+ assert len(res)==6 and len(groups)==5 and sorted(sum(groups,[]))==sorted(res[0])
+ assert all(len(T)==8 and 10 not in T and len(set(T)&L)==len(set(T)&R)==4 for T in res)
+ z,E=union(D,res,groups);assert z==126 and len(E)==736 and E==set(map(tuple,q['edges']))
+ for i in range(6):
+  for U in (L,R):
+   B={21*i+u for u in U}|{z};assert sum(set(f)<=B for f in E)==56
+ c=q['colouring10'];assert len(c)==127 and set(c)<=set(range(10)) and all(c[u]!=c[v]for u,v in E)
+ assert max(map(len,nx.find_cliques(nx.Graph(sorted(E)))))==8
+ print('127/736 checked, each original block plus apex has 56 edges; exact ten, planar split open')
+if __name__=='__main__':
+ verify(sys.argv[1],sys.argv[3] if len(sys.argv)>3 else None)
+ repaired(sys.argv[2])
