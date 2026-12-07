@@ -466,6 +466,8 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - 2026-12-07: [Triple-bank equality screen](2026-12-07-triplebank-equality-screen/README.md). The eight-colour, clique-six frame remains a design input; an external proof rules out only the 17/90 saturated two-port shell.
 - 2026-12-07: [Rim bridge contact replacement](2026-12-07-rim-bridge-contact-replacement/README.md). Deleting 15–64 preserves the exact palette argument; 40–50 crosses its old separator on a new 87-label proper-nine lift.
 - 2026-12-07: [Actual modules in the crossed ladder](2026-12-07-hybrid-module-in-crossed-ladder/README.md). Two new exact-ten 103-label targets preserve a complete 17-label physical hybrid module inside their checked proper-nine lifts.
+- 2026-12-07: [Literal small-clique relay panels](2026-12-07-literal-small-clique-relay-panels/README.md). Close a rim edge and insert a vertex into an actual triangle to obtain 10/43 and 11/46 reusable panels, with labelled face inventories.
+- 2026-12-07: [Two-port ladder reduction](2026-12-07-two-port-ladder-reduction/README.md). The old crossed skeleton cannot split even with its optional edges. Share a palette-bearing donor vertex across gates instead.
 - 2026-12-07: [Sparse small-clique frame chains](2026-12-07-sparse-eight-frame-chains/README.md). Three exact-ten universal-guard images on 73, 80 and 87 labels, using a colour-equality propagation proof and literal proper-nine lifts.
 ## Where to pick up
 
