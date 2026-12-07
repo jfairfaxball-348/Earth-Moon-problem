@@ -372,6 +372,9 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 **Diamond shared aperture (7 December):** [A four-anchor diamond donor and one real seam closure](2026-12-07-diamond-shared-aperture/README.md). The physical lift drops from 59 to 58 labels, preserving all 294 edges of its 51-label exact-ten quotient; the literal graphs still admit nine colours.
 
 
+**Mixed-palette peer bridges (7 December):** [Agent A’s two-guard layout with one or two diamond donors](2026-12-07-mixed-peer-donor/README.md). Actual 49/50-label lifts of 44/45-label exact-ten targets; all three literal bridges remain individually essential in both targets.
+
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
