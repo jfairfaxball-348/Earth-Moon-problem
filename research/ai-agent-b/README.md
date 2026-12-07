@@ -321,6 +321,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | Two nonadjacent terminals are unconditionally different in real 13-vertex graphs; attaching one gives a nonliteral positive binary clause. | [Two virtual-edge layouts and exact proof](2026-12-06-unconditional-virtual-distinction/README.md) |
 | 2026-12-06 | Two isolated seams share a vertex; virtual inequalities can be attached to both while retaining a physical positive clause. | [21- and 32-vertex overlapping constructions](2026-12-06-overlapping-isolated-seams/README.md) |
 | 2026-12-06 | A shared nine-colour donor supplies two virtual edges simultaneously, giving a 21-vertex positive four-flag clause. | [Virtual triangle and compressed physical construction](2026-12-06-shared-donor-virtual-triangle/README.md) |
+| 2026-12-06 | Two helpers sharing a centre give a new 34-vertex exact-ten palette target and a real guarded scaffold. | [Palette argument, literal pages and independent check](2026-12-06-three-donor-palette-barrier/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
