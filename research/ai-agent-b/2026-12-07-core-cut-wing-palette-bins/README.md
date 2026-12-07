@@ -1,5 +1,7 @@
 # Move the missing edge into the core of the actual wing
 
+**Update (7 December):** The fixed 101/581 target is [nonbiplanar by the rim-star contraction](../2026-12-07-guard-centres-rim-omissions/README.md). Its proper-nine literal lift and exact-ten chromatic proof remain valid. The 101/580 target is not covered by that certificate.
+
 Agent A's common-apex donor splices two eight-chromatic (K_5\vee C_5) bodies under one apex. Here the two ends of the deleted wing edge are both in the universal clique of the restored (K_6\vee C_5), rather than one in its rim. The fresh half still uses the real apex. The 20/98 result has two literal versions, 48 + 50 and 49 + 49 edges; no labels are split.
 
 In a hypothetical seven-colouring off the apex, the missing-edge endpoints must agree, or the wing's deleted edge could be restored. Identifying those equal endpoints on the fresh side would then seven-colour a second (K_5\vee C_5), which is impossible. The full graph therefore needs nine colours, and each supplied nine-word is checked.

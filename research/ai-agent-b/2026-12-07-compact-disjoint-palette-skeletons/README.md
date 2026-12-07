@@ -1,5 +1,7 @@
 # Two small, independent guard bins are enough
 
+**Update (7 December):** The archived 39/220 B target is [nonbiplanar by the rim-star contraction](../2026-12-07-guard-centres-rim-omissions/README.md). The 37/204 and 39/220 A targets are not covered; see the linked rerouted variants and smaller lifts.
+
 The 75-vertex chain supplied the two bins, but the proof used only their two individual nine-colour donors. Keeping their literal edges, and discarding the other donor panels and unused contacts, gives the following smaller targets.
 
 | Labelled target | Bin sizes | Literal lift | Literal page edge counts |
