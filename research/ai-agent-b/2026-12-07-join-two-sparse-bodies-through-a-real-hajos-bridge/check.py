@@ -87,7 +87,7 @@ def verify_hajos(z):
     bridge = edge(*z['bridge'])
     seen = {root}
     owned = [set(), set()]
-    tips, lengths = [], []
+    tips, lengths, caps = [], [], []
     for row in z['rows']:
         D = row['donor']
         d, W, t = verify_body(D)
@@ -99,6 +99,7 @@ def verify_hajos(z):
         assert len(M) == len(set(M)) == d and set(M) & seen == {root}
         assert M[x] == root
         seen.update(M)
+        caps.append(set(M[:10]))
         tips.append(M[y])
         phase = row['phase']
         assert phase in (0, 1) and xy in es(D['pages'][phase])
@@ -127,7 +128,14 @@ def verify_hajos(z):
     # The two adjacent universal probes consume two further colours.
     proper(n+2, F, q['colouring10'], 10)
     print(f'native rank-eight Hajós donor {n}/{len(E)}, sheets {[len(U) for U in owned]}')
-    print(f'exact-ten target {n+2}/{len(F)}, Euler slack {q["deficit"]}; no split claimed')
+    # The two dense starting caps share one actual donor root and
+    # both new universal probes. Their two deleted donor edges are
+    # already absent when the 116 induced edges below are counted.
+    C = caps[0] | caps[1] | {n, n+1}
+    H = {f for f in F if set(f) <= C}
+    assert caps[0] & caps[1] == {root}
+    assert len(C) == 21 and len(H) == 116 > 6*len(C)-12
+    print(f'exact-ten target {n+2}/{len(F)} is nonbiplanar: induced 21/116 exceeds 114')
 
 
 def main():

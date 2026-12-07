@@ -25,16 +25,24 @@ verified examples follow.
 | (5+5) | **107/427**, sheets 213+214 | **109/642 exact ten**, Euler slack zero |
 | (6+6), distinct cap edge types | **121/481**, sheets 240+241 | **123/724 exact ten**, Euler slack two |
 
-The probes in the third column are universal in the original
-edge lists, so they cost two colours beyond the donor's eight.
-They have **not** been drawn on two sheets. In general, with the
-sum of chain lengths (t), the target has (39+7t) labels,
-(232+41t) edges and Euler slack (t-10). It can be useful to
-increase one side only, giving a different pair of actual cap
-geometries. At either end where the actual Hajós edge was cut,
-the small fully probed cap is one edge looser than the unmodified
-start of the single-chain construction.
+**Geometry correction.** The two native donors and the exact
+chromatic claims stand, but neither fully probed target is
+biplanar. The union of the two starting caps and the probes
+has 21 distinct labels: two groups of ten share the genuine
+Hajós root, and there are two common probes. Each probed cap
+contains 59 edges after its extra deletion. Their shared
+triangle uses three edges once, and the bridge adds one:
+(59+59-3+1=116>6\cdot21-12=114). This is an induced
+density obstruction, independent of the lengths of the two
+chains. Adding more links elsewhere cannot repair it.
+
+The useful surviving construction is the actual sparse
+rank-eight Hajós donor. To use both full probes, alter the
+dense starts themselves or do not identify their roots
+there. On the [separate three-body rail target](../2026-12-07-sparse-ore-chain-escapes-the-clique-reserve-obstruction/README.md),
+the dense caps share only the two probes, so this 21-label
+obstruction does not apply.
 
 Run `python check.py` with NetworkX. It independently rebuilds
 the Ore and Hajós operations, checks both actual donor rotations,
-and verifies the exact-ten targets' original edge lists and words.
+and verifies the exact-ten targets' original words and the 21-label obstruction.
