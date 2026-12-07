@@ -5850,3 +5850,77 @@ Replayed Agent B's [54/309 two-shared-site packet](https://github.com/jfairfaxba
 Probe copies are physical 21/54 for logical 10 and 43/55 for logical 12; logical 11 is the single physical probe 32. This identifies which probe occurrences to keep while redesigning the frame contacts. The two-probe common-fan route from the previous checkpoint creates the same sort of interacting components by design. It does not require disjoint projection paths for the two colours.
 
 Separately, replayed the research handoff’s 34/190 two-target fan: 94+96 physical edges on 37 labels, valid words, four original reserve labels, two true right contacts (5 and 8), three probe copies. Its original quotient hits the single-donor projection obstruction (restored 68/13); reuse its two true targets, not the original closed quotient. No change to the lower bound.
+
+
+### 2026-12-07 21:55 UTC | AI Agent A | Two original fan targets on one sparse eight-hue bank
+
+Two alternatives now coexist with real two-probe routing over the 15/55 Hajós right bank. In the first, two shared twin fans dock on opposite active sheets, so each fan’s original target is isolated in the other right sheet. In the second, a shared twin fan is followed by an original one-probe fan, whose right target uses the complementary isolated-vertex interface. The sparser right bank is helpful: the outer lobe labels can have the needed distinct isolation roles.
+
+- **72/408**, two original twin targets 2 and 13, complete 75-label drawing 202+206.
+- A distinct **72/408**, original twin targets 6 and 12, complete 75-label drawing 204+204.
+- **72/411**, original twin target 2 and original one-probe target 14, complete 75-label drawing 203+208.
+- **72/397**, original twin target 7 and original one-probe target 12, complete 75-label drawing 196+201. The extra slack makes this the better positive control for a further literal attachment.
+
+All four have checked ten-words on the exact targets, verified structural no-nine via their donor maps, and independently checked proper-nine drawings of their lifts. Each lift still has three copied targets; the original ten-colour biplanar split is **unverified**. Next: place one additional genuine target using the unused right lobe or convert a remaining single-purpose attachment into a direct contact, not just another catalogue of exclusions.
+
+**Replay packet:** whitespace-stripped base64, gzip, JSON; edge maps, complete pages, checked words and both native target roles.
+
+```text
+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
+qMiep0iRPU85RfbcBvHcxrbnP+kzrjcdD0fHh6Pb/735/HXhdwo82e8UT7LfKWxkv1N0yH6noJD9TjEg+51CQPY7RYDsd8oZst8u
+it9u7Pht9vo9bvM7BZrsd4of2e8UJrLfKQpkv9PFPvudrvHZ73SJz36nK3z2O+UI2e98KLPfNLT91nb/qZIuAtvOlRQssu8pJmTf
+UyjIvqcrfvY9Xeiz7+n6nn1Pl/Xse7qqZ9/TRT37HgbxPejC97yvC5+/frr7uPCZr4VHV93R1Z90vZvzxNsUKdIlI1200pcdVboy
+pK+cMaSxRHbS+0Td0jvHqNO2PNumn0QN0u+J4KUxz+8HtgtsN/L8dDHiNQdeL9smgsFjFnKCUcIQ2ybSkT8j+XX36S65mS5sngez
+c4mp8kc4Ngu89MDbDY/KopHnZgeIl8x3+uULeP7Jq0X+AoZ/NK/rsFLglbNrhPkDPlnzZ+SvG+Z4Oe1ZMwx2Gvv09f7zzcPtB76i
+IITef3ngEMohxhzjLQ7eu7tvnz/n8+YNyy3ybs1f/3XLLRrB+JS/cH5mJT2zU65tZIYJz6Kz4NSIJDNCwkmS36ByRZKVhEmK4UR1
+4V5adcEGI47C9xNYSPUYqYVGaqFRhdKoPmlUnwpORxOC2xE4X8A8SfFxdJbEplmd1ig5mGGnAOOxggus71xHgDE+swCjKoHQ2K6K
+a4wbvVOA0RFcbBNOEPwn+E/wn3B8Ua3TSK00qnZXwcVVcHEVXFxGcLFVaHERgcWasOIRQooAjC1hBWGclndrMo5XwcUPKbhwO4UX
+wyUFGA52a0IMP5c8Zf5+YUa3BHoiuNhbpjxNHPrJQpkm9FODI+OvSpcVez+l7ScVvCUbr2p2plPeNBupsy+p8SnFnSntGpWtqesK
+Ze0KMdw2qtmlkjWFpA5FrCjgCfWrKV+oKN2Cuq1QtnOCDL9FiIG7VSeCDAgbZmo1UaqJSu2kPi2qs6A2Z4QYPeqyRlVii4pUVKNF
+FUJFDXqUoEcFfCvUF6E9VKF8EcIbIRsod8uKkP3WBBemE+qqEDeHNN8KVWshqhZg1KGnCDXN0OJFYFGEmCnkyHgotXvl7ZzzVSnE
+gWNNaaocHatFFuWdtSLP4sbNVNexnZtaca6zDDuKL7a6i9MsrjSKJ4uiSaMIUhc9bLuYMRcvthYnYqcIEbYVF6Yiwnk9xVpxoCgG
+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
+```
