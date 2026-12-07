@@ -44,3 +44,8 @@ These counts apply to the specified inputs and choices of labels. Different dono
 ## Shared checkpoint: anchored donor capsules (7 December)
 
 [Same-page path obstruction and seven exact-ten targets](2026-12-07-anchored-capsule-obstruction/README.md). The four compact 37/39 targets and three woven 36/50/56 targets are nonbiplanar by a private anchored capsule beside K9-e; the stated 16,380 identification repairs are excluded. Use different donor geometry or frame overlap, not another unchanged split search. [Earlier four-piece rainbow repair exclusions](2026-12-07-four-piece-rainbow-repairs/README.md).
+
+
+## Shared checkpoint: sparse donor residual transversals (7 December)
+
+[Exact-ten 64/367 candidate and central 22/115 geometry reduction](2026-12-07-sparse-donor-residual-transversals/README.md). Four residual-transversal graphs; 64/367 remains geometry-UNKNOWN, with at least 15/16 central spokes on one page and 202 exhausted bounded transfer cases. Preserve the exact chromatic proof; investigate unrestricted central splits or redesigned residual sets. Do not treat capped/preliminary proof attempts as closures.
