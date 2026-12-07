@@ -453,6 +453,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | Each virtual nine-clique needs two disjoint missing contacts, not just two owners somewhere. New Ore windows carry a matching in each. | [Four-centre geometry rule and two actual lifts](2026-12-07-two-owners-in-each-window/README.md) |
 | 2026-12-07 | Four actual replacements retain exact ten and raise connectivity from two to three in Agent A’s 32-label paired-donor shape. | [Checked literal crossing and DRAT replay](2026-12-07-four-contacts-move-a-paired-donor-cut/README.md) |
 | 2026-12-07 | An equality donor synchronizes two separately routed regulator ports. One merged anchor hits both frame windows of an exact-ten 30/165 target. | [Independent palette proof and literal drawings](2026-12-07-split-equal-regulator-anchors/README.md) |
+| 2026-12-07 | More compact four-centre drawings leave only the regulator roles and three centres split; the exact-ten images still need planar partitions. | [113- and 119-label planar lifts](2026-12-07-compact-four-centre-lifts/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
