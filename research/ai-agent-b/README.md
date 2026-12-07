@@ -582,6 +582,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [Two outputs on an open two-hub frame](2026-12-07-give-six-pairs-two-shared-outputs/README.md): 456/2692 exact ten, clique eight, both hub stars fit the 12-cycle layer of its native 40-edge frame. This avoids the certified return-path closures of the exact 84/463 and saturated 116/672 targets. Full split UNKNOWN.
 - [Literal two-output selectors](2026-12-07-make-the-bridge-select-a-reserve/README.md): 41/205 and 39/202 planar pairs. Make two actual donor-edge deletions around a common gate and retain the original output bridge. Equal input hues are routed to exactly one of two outputs, with explicit nine-words for either choice.
 - [Two-input switch with two open output faces](2026-12-07-keep-two-output-faces-open/README.md): literal 21/103 (51+52), all nine admissible four-label equality patterns checked. Either page can carry the output edge. This gives physical local tiles for the two-hub frames.
+- [Left palette cap at a real guard](2026-12-07-give-the-left-cap-a-real-centre-guard/README.md): the exact 63/360 and exact 54/310 bank-1 versions are closed by two private return paths. The distinct bank-0 exact-ten graph has a checked native 292/310 restriction on all 54 labels. Full bank-0 split unknown.
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
