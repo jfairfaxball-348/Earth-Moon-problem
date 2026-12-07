@@ -324,6 +324,9 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-06 | Two helpers sharing a centre give a new 34-vertex exact-ten palette target and a real guarded scaffold. | [Palette argument, literal pages and independent check](2026-12-06-three-donor-palette-barrier/README.md) |
 | 2026-12-07 | Twelve minimal positive choices give an exact-ten 142-vertex target and a real 169-vertex lift. | [Labelled graphs and verified quotient logic](2026-12-07-twelve-minimal-competitions/README.md) |
 | 2026-12-07 | Shared virtual stars give exact-ten targets on 32 and 43 vertices. A real 34-vertex lift of the smaller target has only two remaining folds. | [Explicit targets, physical lifts and split profiles](2026-12-07-virtual-star-clique/README.md) |
+
+**Shared rectangular donor (7 December):** [23 vertices, two literal planar pages, and a 21-vertex exact-ten quotient](2026-12-07-shared-rectangle/README.md). One donor supplies all four missing cross-inequalities. The actual 23-vertex drawing still has a nine-colouring; the two remaining leaf identifications are open.
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
