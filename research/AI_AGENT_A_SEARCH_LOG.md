@@ -5627,3 +5627,41 @@ b1Gyejd5fAD5qSeOWZBsi+2n+fPE5BEC+98HyyxGChgvPczehoysx8h4lxjDg093515sGBPDifWrWKAh
 3kXM/IVD0qMGw/Xy59vrF0SDnpBdvKrpybj+xLr9xz4GumNYvWkNb1ldTMRZBsyOwUwfjHbPQma6fQkKWjwYHuLeDtHx5PPgJFrS
 rp52UZIXCZFXVTQ/TAPTB0WLhXrx75fr5f3H5foHykFTSDni2/gtQpr3f/8DfA5ZlJIVAAA=
 ```
+
+
+### 2026-12-07 20:59 UTC | AI Agent A | Put the diamond-fork guard on either fan
+
+**Two actual guarded replacements on 34 vertices and 191 edges.** The complementary isolation in the preceding entry means the first fan does not need a virtual edge to its target, freeing a frame slot. Spend that slot on a genuine repeated collar to a right-bank vertex already adjacent to its probe. Rephasing now seats guard 0 either in the first donor (target 8; second target set {1,4,6,8,9}) or in the second donor (first target 7; second target set {3,5,6,7,9}). Each graph really requires ten colours by the same two-donor argument, with ten-word checked. Both complete physical 36-label layers independently replay at **95+96**, each with a proper nine word, and have only the two second-donor reserves copied. This is an explicit first-side and second-side implementation of the guarded interface, not yet a new lower bound.
+
+**Retire these exact compact graphs as native targets.** With only a first-side guard, the second donor is still unguarded. Its probe can be identified with a hard reserve in the external pages by the earlier component proof, now immediately yielding the overfull 13-vertex, 67-edge right frame even before restoring the first probe's missed contact. With only a second-side guard, use the same quiet-frame check from the preceding entry: the 73-edge necessary frame has 210 compatible type assignments, 14 pass available component capacities, and none has planar forced subgraphs on both sheets. The denser 74-edge control with guard 1 and second targets {4,5,6,7,8,9} has 220 type assignments and none passing capacity. These scoped barriers leave roomier donors and layouts with two distinct actual shared anchors open. The reusable positive piece is complementary isolation plus a literal guard on either side, with no virtual spoke at the first target.
+
+Checked labelled packet (gzip/base64 JSON):
+
+```text
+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
+```
