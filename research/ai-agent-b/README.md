@@ -423,6 +423,9 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 **Five-colour spare frame (7 December):** [Shell demands on an edge joined to a pentagon](2026-12-07-five-colour-spare-frame/README.md). Matching splits of the cross blocks give two checked actual lifts of 75-label exact-ten targets.
 
 
+**Shared cover contacts for overlapping shells (7 December):** [A 25-label exact-ten target with four fewer contacts](2026-12-07-shared-shell-cover-exchange/README.md). The independently checked 28-label physical lift still has a proper nine-colouring.
+
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
