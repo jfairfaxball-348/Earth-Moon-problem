@@ -42,7 +42,38 @@ def overlapping(path,base):
   assert set(J['alias'])=={site} and len(set(k.values()))==len(k)
   B=set(map(tuple,J['boundary_page_moves']))
   assert all(edge(k[a],k[b])in P[j] or edge(k[a],k[b])in B&P[1-j] for j in (0,1) for a,b in L[j^J['flip']])
- print(path.name,'verified exact image and literal shared hubs',n,len(E),u,list(map(len,P)))
+ setups=t['central_pivots'];Ffull=nx.Graph(sorted(E))
+ for x,B in zip(setups,V[1:],strict=True):
+  S={p,g,x};assert set(map(tuple,map(sorted,Ffull.subgraph(S).edges())))=={edge(p,g),edge(p,x)}
+  assert all(w in (B|S)for t0 in B-{p}for w in Ffull[t0])
+ assert 6*n-12-len(E)==len(setups)-1
+ print(path.name,'verified closed exact image and actual shared hubs',n,len(E),u,list(map(len,P)))
+
+def stretched(path,base):
+ Q=json.loads(path.read_text());q=Q['target']
+ Z=json.loads((path.parent/'actual-shared-hinge-72-415.json').read_text())['target'];z=q['common'];h=q['hinge']
+ E=[set(map(tuple,W))for W in Z['donors']];R=[set(W)for W in Z['residuals']];old_n=72
+ for t in q['stretch_trace']:
+  i=t['leaf'];old=E[i].copy();K={int(a):b for a,b in t['copy'].items()};a,b,c=map(tuple,t['edges'])
+  assert a in old and h in a and t['n0']==old_n
+  copied={edge(K[x],K[y])for x,y in old};assert b in copied and h in b
+  u=next(x for x in a if x!=h);v=next(x for x in b if x!=h)
+  assert c==edge(u,v) and ({x for f in old for x in f}&{x for f in copied for x in f})=={h}
+  E[i]=old-{a}|copied-{b}|{c};R[i]|={K[u]for u in R[i]};old_n+=10
+ assert q['n']==old_n and len(q['edges'])==415+59*len(q['stretch_trace'])
+ assert [set(map(tuple,W))for W in q['donors']]==E and [set(W)for W in q['residuals']]==R
+ V=[{u for f in W for u in f}for W in E]
+ assert all(A&B=={h}for A,B in it.combinations(V,2))
+ F=set.union(*E)|{edge(z,u)for W,U in zip(V,R,strict=True)for u in W-U}
+ F|={edge(x,u)for x,U in zip(q['central_pivots'],R[1:],strict=True)for u in U}
+ assert F==set(map(tuple,q['edges']))
+ k=['target','colouring9','quotient_map'];M=Q['quotient_map'];U=Q['n'];P=[set(map(tuple,Q[f'edges_part{j}']))for j in (1,2)]
+ assert M.count(z)==M.count(h)==1 and len(M)==U and set(M)==set(range(q['n']))
+ assert {edge(M[u],M[v])for W in P for u,v in W}==F
+ assert all(nx.check_planarity(nx.Graph(sorted(W)))[0]for W in P) and not P[0]&P[1]
+ for C,lim,J in [(q['colouring10'],10,F),(Q['colouring9'],9,set.union(*P))]:
+  assert set(C)<=set(range(lim)) and all(C[u]!=C[v]for u,v in J)
+ print(path.name,(q['n'],len(F)),(U,list(map(len,P))),6*q['n']-12-len(F))
 
 if __name__=='__main__':
  base=Path(__file__).resolve().parents[1]
@@ -60,4 +91,5 @@ if __name__=='__main__':
    N=[[x+U['offset']for x in U['residual']]for U in q['donors']]
    print(path.name,verify(D,{q['z']:set(map(tuple,q['edges']))},N,q['central_groups']))
 
- for path in sorted(Path(__file__).resolve().parent.glob("actual-*.json")):overlapping(path,base)
+ for path in sorted(Path(__file__).resolve().parent.glob("actual-shared-*.json")):overlapping(path,base)
+ for path in sorted(Path(__file__).resolve().parent.glob("actual-stretched-1*.json")):stretched(path,base)

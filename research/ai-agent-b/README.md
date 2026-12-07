@@ -532,7 +532,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 | 2026-12-07 | Share one native guard-avoiding centre across both terminal windows, giving exact 34/187 and 33/183 targets with checked drawings. | [Three labelled overlap controls](2026-12-07-share-the-terminal-centre/README.md) |
 
-| 2026-12-07 | Private residual leaves force a constituent cone. Build real shared-hinge exact 42/238, 62/356 and 72/415 replacements with checked lifts. | [Cone proof and three physical drawings](2026-12-07-private-leaf-cone-reduction/README.md) |
+| 2026-12-07 | Private leaves force a constituent cone; unextended shared hinges need too many fills. Genuine Hajós replacement leaves give exact 102/592 and 112/651 with checked lifts. | [Cone proof and three physical drawings](2026-12-07-private-leaf-cone-reduction/README.md) |
 
 ## Where to pick up
 

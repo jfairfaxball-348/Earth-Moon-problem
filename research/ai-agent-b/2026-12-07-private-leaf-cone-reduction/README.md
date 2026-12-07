@@ -21,6 +21,21 @@ Use the actual pre-seated K6+C5 capsules from both agents' earlier work. Every l
 | 62/356 | [67 labels, 180+181 edges](actual-shared-hinge-62-356.json) | 5 |
 | 72/415 | [78 labels, 207+214 edges](actual-shared-hinge-72-415.json) | 6 |
 
-In all three literal lifts the hinge and the common vertex are genuinely shared by all donors. Each source leaf keeps its drawn internal contacts and has one extra physical copy of its assigned central residual. The projection covers every edge of the exact target; the actual edge accounts can include duplicated projected boundary edges. The exact targets pass induced Euler. They are **not** certified biplanar. The next step is to place a leaf's full contact fan at the actual residual, without splitting either shared hub. The private-leaf theorem does not transfer through the shared hinge.
+In all three literal lifts the hinge and the common vertex are genuinely shared by all donors. Each source leaf keeps its drawn internal contacts and has one extra physical copy of its assigned central residual. The projection covers every edge of the exact target; the actual edge accounts can include duplicated projected boundary edges. Induced Euler alone does not see the next obstruction.
+
+## Why the unextended shared-hinge controls are still closed
+
+Write r for the number of single-residual branches. Each branch is separated from the rest by {hinge 0, common vertex 1, its assigned residual x}, inducing the path 1–0–x. Complete each of the two hypothetical pages to a spanning triangulation. A separator of a triangulation contains a cycle (take the boundary of the faces incident with a separated component). For each branch, on **each page**, a new edge must either cross that branch's cut or supply 1–x to complete its separator triangle. One edge can cross at most two branch cuts; an edge that supplies 1–x crosses none. This requires at least r added edges across the two pages. But the exact controls have deficit r−1. Thus 42/238, 62/356 and 72/415 are closed even though sharing the hinge invalidates the original private-leaf contraction.
+
+When r is even and the deficit is exactly r, all fills must pair up the branch interiors, with no other fills. On each page each matched pair is now separated by {0,1,x,y}. Its only possible cycle is 0–x–y–0. This requires every 0–x edge on **both** pages, impossible. So a one-leaf stretch of the six-branch control, with deficit six, would not suffice either.
+
+## Extend the leaves, not the edge set
+
+Replace three or four leaves of the six-branch construction by true 21-vertex Hajós donors around the shared hinge. In each stretch, delete one hinge edge in each of two old donor pieces and insert the cross-piece edge. This keeps the donor nine-chromatic: an eight-colouring would make both removed-edge endpoints agree with the hinge, contradicting the inserted edge. In contrast to merely adding a bridge, this operation does not retain the closed control as a subgraph. Each replacement buys one extra filling slot.
+
+- **102/592:** three stretched leaves, eight filling slots. A literal labelled lift is supplied.
+- **112/651:** four stretched leaves, nine filling slots. A second literal labelled lift is supplied.
+
+In each exact target the same residual-spoke proof gives ten and the explicit word gives the matching upper bound. In the actual lifts the universal hinge and the common vertex remain genuinely shared; the split labels elsewhere still matter. Full planar splits are **open**. First try removing the extra copies around a stretched donor's bridge while keeping the two shared labels fixed.
 
     python audit.py
