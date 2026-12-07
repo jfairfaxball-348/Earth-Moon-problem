@@ -378,6 +378,9 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 **Shared threshold apex (7 December):** [The same apex is used by two or three NAND bodies](2026-12-07-crown-shared-apex/README.md). The complete sharing yields a 32-label, 178-edge exact-ten target with just two spaces below its planar edge caps; the actual lift still takes nine colours.
 
 
+**Diamond graft with spare capacity (7 December):** [The lighter host saves three places](2026-12-07-diamond-with-slack/README.md). The four-anchor lift remains physically nine-colourable and retains its 51-label exact-ten image with 291 rather than 294 edges.
+
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
