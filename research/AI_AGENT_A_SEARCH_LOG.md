@@ -5506,3 +5506,43 @@ z3Dh3Nr+lVvb/qzdSDjeafS7iXh6NKm3CGObg1RX/zyU+LEG3zdW7rlf/Vv3qy+j4h9KtyPs+ZNl37lp
 VM+N6rkfNfej5kb13KieiWEmhrlRPTeq50b1b9uoTrK8pX/s5C9Lp1ib1UFa1Rc0qjt9D9N7zf+4RnU4bFRbnN1foVUdXrdVffMf
 hZONNTI9AAA=
 ```
+
+
+### 2026-12-07 20:18 UTC | AI Agent A | All four first-fan reserves actual
+
+**New full 38-label physical drawings of two 34/190 exact-ten targets.** Keep the non-clique eight-colour right bank. In the 12-label frame, leave **the right target** rather than the probe isolated on the second sheet. On the first sheet the first probe and target share a removable virtual edge with the full 13-label donor tile; on the second sheet glue only at the probe (the target is isolated in the frame). All four first-donor reserves plus every literal spoke to the right target are now real. The second probe misses four right labels; its four required spokes for each reserve are routed as two edge-parallel pairs across opposite pages. Two independent rotation replays give **93+97** and **95+95**. Both drawings carry proper nine words and project bijectively onto every edge of their exact-ten target. All four remaining aliases are in the second donor only. The targets have two units of original-order Euler slack; neither has a certified original-label split.
+
+**Avoid the wrong larger frame.** The Hajós join of two K8 atoms cannot replace the right bank in a cone layout with every apex spoke on one page. In an eight-label K8-minus-edge lobe, split into outerplanar and planar base pages, the missing endpoints are necessarily connected on both pages. For a separation on the outer page, the other page contains the cross complete bipartite graph minus the deleted edge, so a smaller shore has size one or two (otherwise it contains K3,3). Augment each outer shore to a maximal outerplanar graph; all its internal edges are available. Checking polygon triangulations with the distinguished endpoint placed at every boundary position gives 294 and 84 possibilities respectively; no complement planar. For a separation on the planar page, its smaller shore must be a singleton (otherwise the outer page contains K2,3). Triangulate the other seven in that page. The six forced endpoint edges and six more in the outer page give 54,264 possibilities, of which 6,480 are outerplanar; none has planar complement. Replayed with two planarity implementations. In the sheet carrying the Hajós cross edge, the opposite lobe's terminal path avoids the apex and restores the deleted edge in the first lobe by contraction, yielding a forbidden biplanar K9. This says nothing about other right graphs or about cones with apex spokes on both sheets. The compact non-clique frame above avoids that projection.
+
+Checked labelled packet (gzip/base64 JSON):
+
+```text
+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
+```
