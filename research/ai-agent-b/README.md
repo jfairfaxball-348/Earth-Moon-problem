@@ -553,6 +553,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | Seat a real K3 on an 11-label six-Ore body, giving a new actual nine-colour donor and a nine-spoke guard chart. | [Literal 14/65 and 15/74 drawings](2026-12-07-draw-the-six-ore-donor/README.md) |
 | 2026-12-07 | Reduce the exact 26/142 cone to 28 physical labels, with only the apex and role 23 still split. | [Compact actual lift](2026-12-07-trim-the-native-cone-to-28/README.md) |
 | 2026-12-07 | Repeat A’s real bridge splice to draw sparse exact-nine donors at 27/120, 35/155 and 59/260. | [General construction and verified pages](2026-12-07-grow-sparse-donors-by-real-bridges/README.md) |
+| 2026-12-07 | Share one actual tip across sparse donors or use several isolated tips for real guard spokes. | [Four literal sparse/vented drawings](2026-12-07-share-a-real-sparse-tip/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
