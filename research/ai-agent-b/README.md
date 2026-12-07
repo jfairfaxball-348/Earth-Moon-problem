@@ -420,6 +420,9 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 **Thinned colour cores (7 December):** [Keep just the labels that survive degree peeling](2026-12-07-thinned-colour-cores/README.md). The new exact-ten 31-label core has an independence set of five and a real 34-label proper-nine lift.
 
 
+**Five-colour spare frame (7 December):** [Shell demands on an edge joined to a pentagon](2026-12-07-five-colour-spare-frame/README.md). Matching splits of the cross blocks give two checked actual lifts of 75-label exact-ten targets.
+
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
