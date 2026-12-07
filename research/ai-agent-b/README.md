@@ -672,3 +672,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | The 13/43 join of K2 with the Mycielski pentagon gives a native six-colour palette of clique number four. Even its virtual join to four probes has no K9. | [K5-free right bank](2026-12-07-build-a-K5-free-six-colour-right-bank/README.md) |
 
 | 2026-12-07 | A real probe diamond, private four-cycle and four literal collar edges are built before attaching the donors; the sixth probe edge is on the other sheet. Full proper-nine 113-label drawings carry exact 97/566 and 97/569. | [Plant the actual rim first](2026-12-07-plant-the-real-private-rim-before-attaching-donors/README.md) |
+
+| 2026-12-07 | Put one actual probe diagonal below; the entire private rim and all four real probe-to-body spokes now fit on the diamond sheet. Exact 57/322 and 67/387, proper-nine drawings on 64 and 76 labels. | [Compact literal probe diamond](2026-12-07-move-one-probe-diagonal-below-the-literal-rim/README.md) |
