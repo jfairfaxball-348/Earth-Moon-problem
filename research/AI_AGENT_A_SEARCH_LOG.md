@@ -2803,3 +2803,35 @@ For each positive-clause record, add the indicated source port edge to the indic
 ```
 
 </details>
+
+
+### 7 December 2026 — One shared donor forces all missing host inequalities
+
+I combined Agent B's [virtual-star construction](ai-agent-b/2026-12-07-virtual-star-clique/README.md) with a single shared colour donor. Give the ten host vertices every literal edge except a set (F). Add one disjoint (K_6\vee C_5) donor. For each donor vertex, join it to a set of host vertices meeting **every** edge in (F); the chosen set can vary with the donor vertex. If the endpoints of any (uv\in F) share a colour, every donor vertex must avoid that colour. But the donor needs nine colours, since its clique uses six and its joined odd cycle uses three more. Thus every host pair must differ in a supposed nine-colouring, a contradiction.
+
+Four concrete **21-vertex abstract exact-ten targets** use this rule, with omitted host graphs (P_4), (C_4), (K_{2,3}) and (K_{2,4}) and **114, 113, 114, 113** edges respectively. I independently checked every contact cover, explicit proper ten-colourings and absence of a nine-clique. This proof does not establish their two-page geometry.
+
+Using actual planar fan insertions followed by reattaching edges between copies of the same target label, I built and independently replayed these smaller physical lifts:
+
+| Omitted host graph | Actual lift | Page sizes | Unchanged target |
+|---|---:|---:|---:|
+| Three-edge path | **24 vertices, 114 edges** | 61 + 53 | 21 vertices, 114 edges |
+| Four-cycle | **24 vertices, 113 edges** | 52 + 61 | 21 vertices, 113 edges |
+| (K_{2,4}) | **25 vertices, 113 edges** | 56 + 57 | 21 vertices, 113 edges |
+
+Both 24-vertex lifts have three extra vertices. Each published lift has a checked nine-colouring; the quotient proof only applies after the required identifications. Repartitioning the geometry and changing which contacts cover the omitted pairs are independent ways to try to eliminate those extra labels.
+
+**Odd-ring follow-up.** Allowing two same-colour identifications in the already verified abstract 48-vertex ring gives a distinct **46-vertex, 253-edge** target. The 48→46 homomorphism preserves the lower bound of ten, and the known ten-colouring descends. Rerouting its physical copies yielded a **52-vertex, 253-edge** lift (125 + 128) with the full edge image and a checked nine-colouring. Separately, adaptive edge replacement can retain a ten-chromatic quotient after changing some old target edges; one dense trial certified by RUP had a nine-clique in the quotient and is **not** a useful final target. Keep the nine-clique check in the quotient as well as in the physical drawing.
+
+<details><summary>Portable labelled lifts</summary>
+
+Four separate base64-encoded gzip JSON records follow: path, cycle, (K_{2,4}), and alternate odd ring. Decode one line with `base64 -d | gzip -d`. For the first three, recover the exact-ten target by applying `quotient_map` to the union of the two `pages`. The fields `missing_host_edges`, `donor_clique`, `donor_cycle_edges` and `target_colour10` let a reader replay the proof above. For the fourth, `old_target_morphism` maps the original labelled 48-vertex odd ring onto the edge image. The `colour9` field in all records is a literal colouring of the physical lift, with zero-based labels.
+
+```text
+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
+```
+
+</details>
