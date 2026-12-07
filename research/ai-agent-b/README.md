@@ -630,3 +630,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | A literal same-page K4 now links three genuinely private corners on the original borrowed label: exact-ten 65/371 and an 83-label proper-nine drawing. The tight repaired 33/181 graph's original geometry is closed by a smaller saturated restriction. | [Real tetrahedron and saturated control](2026-12-07-draw-a-literal-tetrahedron-across-roomy-banks/README.md) |
 
 | 2026-12-07 | Two reserve copies removed from the literal K4 drawing. Real singleton returns give 47-label two-bank targets; a different 31/171 has two donor bodies sharing an actual vertex in a full 38-label drawing. | [Remove copies and share a donor body](2026-12-07-use-fewer-actual-reserve-seats-and-share-a-body/README.md) |
+
+| 2026-12-07 | Replace the borrowed-colour exception by two literal collar edges. Exact-ten 30/165 has all target edges in a 36-label proper-nine drawing; only six reserve copies remain. | [Real collar edges and smaller donors](2026-12-07-keep-the-collar-edges-to-remove-the-singleton/README.md) |
