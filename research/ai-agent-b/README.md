@@ -490,6 +490,8 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 | 2026-12-07 | Route the two exchange centres through disjoint guard-hue bins in Agent A’s literal 75-label chain. Exact-ten targets at 103/594 and 103/595. | [Labelled controls and replay](2026-12-07-disjoint-bin-frame-exchange/README.md) |
 
+| 2026-12-07 | Draw a core-cut donor and a literal second wing, then omit an old-wing guard spoke using A’s private hue bins. Exact-ten targets 101/580 and 101/581. | [Labelled drawings and replay](2026-12-07-core-cut-wing-palette-bins/README.md) |
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
