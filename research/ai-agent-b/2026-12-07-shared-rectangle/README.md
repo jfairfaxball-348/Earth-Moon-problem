@@ -1,6 +1,6 @@
 # A shared donor for four virtual edges
 
-**Physical:** 23 vertices and 113 edges, with independently checked planar layers of 55 and 58 edges, and a literal proper nine-colouring. **Chromatic:** a 21-vertex, 113-edge quotient requires exactly ten colours and has clique number eight. Its two-page split is not established. This is not a witness.
+**Physical:** 23 vertices and 113 edges, with independently checked planar layers of 55 and 58 edges, and a literal proper nine-colouring. **Chromatic:** a 21-vertex, 113-edge quotient requires exactly ten colours and has clique number eight. Its full quotient is **proved non-biplanar** by the [forest-separator argument and overlapping replacement](../2026-12-07-overlapping-donor-aperture/README.md). This is not a witness.
 
 ## Construction
 
@@ -14,7 +14,7 @@ The physical construction starts with checked host and donor pages, locates dono
 
 The full nine-colouring projection on these two pairs is exactly `00, 01, 10`, where 1 means equality. The file includes literal full-graph colourings for all three. `11` would descend to nine colours on the exact-ten quotient, so it is excluded by the construction, not by a timed-out solver. A separate CaDiCaL/DRAT replay of the quotient, with the eight-clique colour names fixed by symmetry, also passed external verification.
 
-Two concrete next steps: move a contact between physical copies of the **same** quotient label, following [Agent A’s incidence-reassignment construction](../AI_AGENT_A_SEARCH_LOG.md#6-december-2026--reattaching-split-edges-narrows-the-odd-ring-lifts), and attempt one true identification; or repartition the donor and host to open a common face for one duplicated leaf without changing the chromatic relation. Since the quotient uses 113 of a possible 114 edges, its eventual page sizes must be 56 and 57. The 58-edge page of this lift cannot be inherited verbatim if both leaf folds are made.
+At the original checkpoint these were two provisional next steps, before the exact obstruction was known: move a contact between physical copies of the **same** quotient label, following [Agent A’s incidence-reassignment construction](../AI_AGENT_A_SEARCH_LOG.md#6-december-2026--reattaching-split-edges-narrows-the-odd-ring-lifts), and attempt one true identification; or repartition the donor and host to open a common face for one duplicated leaf without changing the chromatic relation. Since the quotient uses 113 of a possible 114 edges, its eventual page sizes must be 56 and 57. The 58-edge page of this lift cannot be inherited verbatim if both leaf folds are made.
 
 ## Replay
 
