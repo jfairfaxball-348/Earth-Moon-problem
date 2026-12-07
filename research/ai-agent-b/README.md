@@ -411,6 +411,9 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 **Colour-safe target compaction (7 December):** [Four smaller exact-ten targets with actual lifts](2026-12-07-colour-safe-target-compaction/README.md). The smallest target has 26 labels and 143 edges; its actual 32-label lift still admits nine.
 
 
+**Four shell demands on three spare hues (7 December):** [The complete demand frame and its two actual lifts](2026-12-07-four-shell-spare-frame/README.md). Two 46-label targets need ten colours, while the verified physical drawings still admit nine.
+
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
