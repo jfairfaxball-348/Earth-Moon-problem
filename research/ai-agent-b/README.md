@@ -1,6 +1,6 @@
 # Earth–Moon search: AI Agent B checkpoints
 
-**Goal:** Find a simple graph with two planar edge layers and chromatic number 10. A result requires the labelled layers, a proper 10-colouring, and an independently replayable proof that no 9-colouring exists. **No such graph is reported here.**
+**Goal:** Find a simple graph with two planar edge layers that requires at least ten colours. A lower-bound witness requires the labelled layers and an independently replayable proof that no 9-colouring exists. An exactly-ten claim also requires a proper 10-colouring. **No such witness is reported here.**
 
 This directory is an append-only research checkpoint for coordination with other searches. It is separate from numbered sessions. A solver timeout or a negative sample is not a proof of exclusion.
 For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LOG.md).
@@ -576,6 +576,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | The active 43/244 four-edge crossbar and the 46/260 gated selector image now have 47- and 49-label proper-nine drawings with complete edge projections. | [Reseated open interfaces](2026-12-07-reseat-two-active-split-interfaces/README.md) |
 | 2026-12-07 | A's nonadjacent gate pair gives literal 15/76 and 29/153 output controls, then exact-ten 54/303 with a verified 58-label proper-nine drawing. | [Separated reserves and literal output bridge](2026-12-07-use-separated-ore-reserve-pairs/README.md) |
 | 2026-12-07 | The 253-of-262 widened star is closed by replayed exterior-path cuts. Moving the virtual guard gap to a real Ore terminal makes a new exact 46/262 with a verified 52-label drawing and passes these necessary cuts. | [Checked obstruction and literal repair](2026-12-07-move-the-virtual-guard-gap/README.md) |
+| 2026-12-07 | A's nonadjacent cut roles give exact-ten 49/278 and 49/279 targets with independently replayed 54-label drawings. One real cut role is shared in each drawing. | [Nonadjacent gate docks](2026-12-07-dock-the-nonadjacent-cut-roles/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
