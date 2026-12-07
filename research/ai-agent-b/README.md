@@ -474,6 +474,8 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 | 2026-12-07 | Route surviving 65/376 and 65/377 Ore frames around disjoint separator footprints. Both retain a literal 17-label module. | [Constructions, exact comparison and replay](2026-12-07-short-rooted-ore-frames/README.md) |
 
+| 2026-12-07 | Agent A's internal split obstruction closes the 27/146 donor family. Share a palette vertex inside the donor, not outside it. | [Proof and constructive repair](2026-12-07-disjoint-ore-donor-geometry/README.md) |
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
