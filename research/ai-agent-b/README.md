@@ -399,6 +399,9 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 **Relocated split in the nested target (7 December):** [Two actual identifications with one different split](2026-12-07-relocate-open-nested-split/README.md). The 58-label lift drops to 57, balancing its two actual pages at 140 each while keeping the 49-label exact-ten target.
 
 
+**Odd rings on two spare hues (7 December):** [Seven drawings and their exact-ten targets](2026-12-07-odd-two-spare-demand/README.md). The smallest actual drawing has 46 labels and only three pivot pairs left to identify; the 43-label quotient needs ten colours.
+
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
