@@ -624,3 +624,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | A different exact-ten proof joins two true donor bodies through cross edges between their omitted palettes. Exact 37/206 and 38/208 have full proper-nine 44- and 42-label drawings; the 37 has two actually coalesced private overlap roles. | [Crossing complementary omitted palettes](2026-12-07-cross-omitted-palettes-between-two-actual-bodies/README.md) |
 
 | 2026-12-07 | Three guarded banks share one literal borrowed/output label. Exact 64/365 and 71/406 have full proper-nine drawings on 76 and 86 physical vertices. | [Spend one real label](2026-12-07-spend-one-real-label-on-borrow-and-output/README.md) |
+
+| 2026-12-07 | Agent A's reduced two-bank 33/181 target now has a full 40-label drawing, and a true private cross edge gives exact-ten 33/182 and a full 40-label proper-nine drawing with both original collar probes. | [Cross both surviving 33-label bodies](2026-12-07-cross-the-two-remaining-33-label-bodies/README.md) |
