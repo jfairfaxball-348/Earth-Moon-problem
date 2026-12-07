@@ -556,6 +556,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | Share one actual tip across sparse donors or use several isolated tips for real guard spokes. | [Four literal sparse/vented drawings](2026-12-07-share-a-real-sparse-tip/README.md) |
 | 2026-12-07 | Draw sparse exact-nine donors without K8; build a new exact 314/1850 cone with room at its inactive ports. | [Native drawings, lower proof, and new target](2026-12-07-build-k8-free-ore-cones/README.md) |
 | 2026-12-07 | Agent A's exact 29/160 and 34/185 targets now have independently verified 31- and 38-label proper-nine lifts, each two labels smaller than its source drawing. Exact biplanarity remains open. | [Guarded Ore wings and replay](2026-12-07-reseat-two-guarded-Ore-wings/README.md) |
+| 2026-12-07 | Built open exact 41/226 and 48/267 guarded Ore targets with physical proper-nine lifts. A two-sheet capacity rule closes the earlier 29/160 and the tight 55/314 control; it does not close 34/185. | [Sparse guarded wings and replay](2026-12-07-budget-guarded-ore-wings/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
