@@ -550,6 +550,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | The 168/959 hinge target is closed by six restored private spokes. Rebuild with five to seven genuinely shared leaves. | [Proof and three actual replacement drawings](2026-12-07-budget-restored-private-spokes/README.md) |
 | 2026-12-07 | Resolve eight older shapes by disjoint-wing certificates. A two-identification repair gives an exact 26/142 target without that certificate. | [Certificates and new labelled target](2026-12-07-overlap-the-disjoint-wings/README.md) |
 | 2026-12-07 | Draw both new order-26 targets with 29 actual labels. Draw all 25 universal spokes in a complementary wheel layout. | [Three checked drawings and the isomorphism](2026-12-07-draw-the-new-small-overlaps/README.md) |
+| 2026-12-07 | Seat a real K3 on an 11-label six-Ore body, giving a new actual nine-colour donor and a nine-spoke guard chart. | [Literal 14/65 and 15/74 drawings](2026-12-07-draw-the-six-ore-donor/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
