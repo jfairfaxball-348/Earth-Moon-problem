@@ -620,3 +620,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | Five real cross-donor edges on Agent A's 135-label sparse design and physical coalescences produce a 164-label full proper-nine lift of exact-ten 135/793; both outputs stay original. | [Five cross links and fewer physical copies](2026-12-07-keep-all-793-edges-while-coalescing-actual-probes/README.md) |
 
 | 2026-12-07 | Three real cross edges on Agent A's four-bank frame give exact-ten 82/477 and a full 98-label proper-nine drawing with both actual seam labels. Separately the 135/793 lift drops to 163 physical labels. | [Cross the four small banks](2026-12-07-cross-the-four-small-banks-and-keep-both-real-seam-labels/README.md) |
+
+| 2026-12-07 | A different exact-ten proof joins two true donor bodies through cross edges between their omitted palettes. Exact 37/206 and 38/208 have full proper-nine 44- and 42-label drawings; the 37 has two actually coalesced private overlap roles. | [Crossing complementary omitted palettes](2026-12-07-cross-omitted-palettes-between-two-actual-bodies/README.md) |
