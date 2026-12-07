@@ -690,3 +690,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | A different constructive mechanism uses only eight-colour donors: each native cartridge forbids matching a pair of probe hues to a right pair. Exact **994/5943** uses 98 such modules. The full **1190**-label proper-nine drawing (2972+2971) has all four original probes. The original split remains unverified. | [Native two-hue pair conflicts](2026-12-07-use-eight-colour-donors-to-forbid-two-matching-hues/README.md) |
 
 | 2026-12-07 | Four quiet original sites in the double-seam stencil must be independent. Choose four native right clones and divide the cross probe edges into complementary matchings to obtain two planar octahedral mounting patches. | [Independent sites and octahedral patches](2026-12-07-use-independent-quiet-sites-and-octahedral-probe-patches/README.md) |
+
+| 2026-12-07 | Actual **24/94** right bank, exact six and clique number three, with 31 checked planar splits. Even the entire virtual join to four probes has clique number seven. | [Native clique-three bank](2026-12-07-draw-a-native-six-colour-bank-with-clique-number-three/README.md) |
