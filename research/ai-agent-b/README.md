@@ -514,6 +514,8 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 | 2026-12-07 | Use two escape hues and more blocks than two seats per port clique. Actual 12/57 cells and exact 92/537 and 112/655 targets, with literal lifts. | [Labelled blocks and replay](2026-12-07-two-spare-clique-pigeonholes/README.md) |
 
+| 2026-12-07 | Reuse one real bin for two centre roles in exact 60/346, while folding the 49/279 and 36/202 lifts down to 55 and 39 actual labels. | [Labelled drawings and replays](2026-12-07-reuse-one-bin-for-two-centres/README.md) |
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
