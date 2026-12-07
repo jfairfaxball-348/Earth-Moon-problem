@@ -1,5 +1,7 @@
 # Reuse a real label between the two donors
 
+> **7 December correction:** The exact 36/202 and 56/323 images are nonbiplanar: at S={5,6,11,12,22}, the necessary separator inequality gives 205>204 and 325>324, respectively. The exact-ten colour proofs and actual lifts remain valid. The 50/284 sibling is not excluded by this cut. [Replay](../2026-12-07-trim-the-virtual-apex/README.md).
+
 Agent A’s 08:10 shared log contains a literal 23/124 drawing in which both palette donors share not just apex 5 but also donor label 6. Each intended centre avoids the guard's hue: that centre and the guard together see every vertex of its intact nine-colour donor. Removing three optional lateral contacts preserves the full donors, both hue exclusions, and actual pages of 59+62 edges.
 
 Use this already woven piece in the sparse eight-colour frame. Every frame vertex sees the same apex. Every frame vertex other than the two centres sees the guard directly, and the centres are forbidden the guard's hue by the literal donors. Only seven hues remain for an eight-chromatic Ore frame. Each split window preserves its colour floor: a seven-colouring either reconstructs the old edge or, if its ends agree, reconstructs the new eight-clique. Explicit ten-words certify equality.

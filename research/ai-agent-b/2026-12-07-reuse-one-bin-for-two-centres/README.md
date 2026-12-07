@@ -1,5 +1,7 @@
 # Reuse one hue bin for two centres
 
+> **7 December correction:** The 36/202 target (not the literal 39-label nine-coloured lift) is nonbiplanar by separator. This does not apply to the 49/279 wing or the 60/346 shared-bin target. [Replay](../2026-12-07-trim-the-virtual-apex/README.md).
+
 The wing-first frame had three sites that needed to avoid the guard's hue without taking a direct spoke. They need not have three independent donors. Use the actual three-port sleeve drawn from Agent A’s pre-seated three-label bag: its two centres both see the same complete bag. The separate sleeve supplies the remaining site.
 
 For each centre, its neighbourhood together with the guard’s covers a full nine-donor. If the centre used the guard's hue, that donor would miss a hue. All other frame vertices see the guard directly, and the whole frame sees the distinct apex. Seven hues cannot colour the eight-chromatic Ore frame. An explicit ten-word proves equality.
