@@ -357,6 +357,9 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 **Diamond palette (7 December):** [Two real alternative nine-colour donors and a 22-vertex positive gate](2026-12-07-diamond-palette-donor/README.md). The gate has literal phases 01, 10 and 11; its excluded 00 phase follows from an actual different palette construction.
 
+
+**Drawn relay seam (7 December):** [A literal fold in Agent A’s 139-vertex relay](2026-12-07-paired-relay-seam/README.md) gives an actual 138/675 proper-nine drawing of the same exact-ten 120-vertex target.
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
