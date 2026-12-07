@@ -18,6 +18,6 @@ The provisional fills are **not target edges**. The two partial drawings neither
 
 ## A smaller seven-fill allocation
 
-The genuine two-stretch **92/533** graph buys seven fills. Its checked proper-nine 102-label lift is preserved. In the new planar partial scaffold, the high page pairs leaves and the low page groups them into two triples. Each fill has two fixed real corners; the low page also seats the two central residual triangles. This confirms that these particular necessary apertures can coexist without sharing any real edge across pages; the full 92-label split is still open.
+The genuine two-stretch **92/533** graph buys seven fills. Its stretched selectors are **6 and 7**, both in the central six-clique. This matters: if only the rim selectors 3 and 11 are stretched, the remaining compact leaves permit the anchored-capsule contraction, leaving a central K8 outside the two stretched selectors. The archive uses the retargeted clique selectors, not that closed rim-only control. Its checked proper-nine 102-label lift is preserved. In the new planar partial scaffold, the high page pairs leaves and the low page groups them into two triples. Each fill has two fixed real corners; the low page also seats the two central residual triangles. This confirms that these particular necessary apertures can coexist without sharing any real edge across pages; the full 92-label split is still open.
 
     python audit.py actual-fill-triangle-scaffold-112.json actual-fill-triangle-scaffold-92.json

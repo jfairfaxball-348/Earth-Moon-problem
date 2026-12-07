@@ -49,6 +49,8 @@ def seven(path):
  V.stretched(Proxy(),root)
  q=json.loads(f.read_text())['target'];g=q['common'];h=q['hinge'];X=q['central_pivots'];n=q['n'];E=set(map(tuple,q['edges']))
  z=json.loads(Path(path).read_text());R=[set(map(tuple,W))for W in z['real_pages']];F=[set(map(tuple,W))for W in z['virtual_fills']]
+ C=nx.Graph(sorted(q['donors'][0]));active={X[t['leaf']-1]for t in q['stretch_trace']}
+ assert active=={6,7} and all(C.degree(v)==10 for v in active) and max(map(len,nx.find_cliques(C.subgraph(set(C)-active))))<=7
  assert n==z['n']==92 and not R[0]&R[1] and not set.union(*F)&E and set.union(*R)<=E and list(map(len,F))==[3,4]
  S=z['sites'];P=S['pairs'];T=S['triples'];B=[{u for f in W for u in f}-{h}for W in q['donors'][1:]]
  assert sorted(sum(P,[]))==sorted(sum(T,[]))==list(range(6))
