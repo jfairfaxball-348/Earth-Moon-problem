@@ -597,6 +597,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | [One-guard inequality and probe-ready Q growth](2026-12-07-one-guard-inequality-and-probe-ready-q-growth/README.md) | Dec 7 | Literal 13/62 one-guard inequality with opposite probe spokes and a true quiet layer; native exact-nine 65/311 and 85/409 chains. |
 | [Shrink the long switches to one real guard](2026-12-07-shrink-the-long-switches-to-one-real-guard/README.md) | Dec 7 | Exact 49/279 and 108/631. Full proper-nine lifts 55[139+140] and 124[312+319]; both compact modules have all true probes in the larger target. Full splits open. |
 | [Spread three safe shared roles across physical wings](2026-12-07-spread-safe-shared-roles-across-physical-wings/README.md) | Dec 7 | Exact 425/2527 from a native 77-edge frame and a native repaired 85/409 donor. No weak edges, induced Euler violation or named two-wing obstruction; full split open. |
+| [A smaller screened five-bank target](2026-12-07-a-smaller-screened-five-bank-target/README.md) | Dec 7 | Exact 325/1937 with true 77-edge frame, all target edges in two triangles, and no induced Euler or two-wing obstruction. Full split open. |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
