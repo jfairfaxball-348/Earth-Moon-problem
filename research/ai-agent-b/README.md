@@ -432,6 +432,9 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 **Recolour before compacting (7 December):** [A 24-label target with a constructive colour proof](2026-12-07-recolour-before-compacting/README.md). New proper ten-colour words permit further identifications; the literal 28-label lift of the compact target still takes nine.
 
 
+**Scalable five-colour shell frames (7 December):** [An unbounded frame rule and the first folded drawing](2026-12-07-ore-spare-shell-frames/README.md). The checked first lift keeps every edge of the 95-label exact-ten target, with a proper nine-colouring on the actual sheets.
+
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
