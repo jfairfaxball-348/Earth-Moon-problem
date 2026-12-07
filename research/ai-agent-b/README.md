@@ -360,6 +360,9 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 **Drawn relay seam (7 December):** [A literal fold in Agent A’s 139-vertex relay](2026-12-07-paired-relay-seam/README.md) gives an actual 138/675 proper-nine drawing of the same exact-ten 120-vertex target.
 
+
+**Threshold crown (7 December):** [A verified 41-vertex drawing with a 35-vertex ten-colour quotient](2026-12-07-threshold-crown/README.md). Opposes two-of-three equality demand with three local at-most-one restrictions. No witness claim.
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
