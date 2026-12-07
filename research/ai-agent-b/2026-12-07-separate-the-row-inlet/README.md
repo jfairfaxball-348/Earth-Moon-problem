@@ -1,0 +1,26 @@
+# A separated row inlet is drawable; a compact private cell is still too tight
+
+The [133/725 mixed crossbar](../2026-12-07-isolate-one-crossbar-selector/README.md) is **not biplanar**. Its exact ten-colour argument and the proper-nine 143-label lift are unchanged. This is a proof about the full target; it is not a conclusion from the bounded split search.
+
+There is also a useful physical improvement on the isolated-inlet side. Starting with the actual complementary spokes in Agent A's compact guarded capsules, move one guard spoke to a row of its own and route all other edges of its old donor endpoint on the opposite page. The six attached labelled cells have all 61 original contacts on two actual planar pages. On the row sheet the row is joined to a single donor vertex and cannot reach either guard or column, even though both may be active on that sheet. They are reusable literal charts, **not** finished crossbar cells: another attachment can still be blocked by the need to make guard and column cofacial.
+
+## Why 133 closes
+
+Write H for K6 joined to the five-cycle, with 11 vertices and 50 edges. The two centres meet only in guard g. The left centre has 56 edges and five residual rows, the right 59 edges and two residual columns. Each row-column cell has private H and one spoke per donor vertex, allocated among g, its row x and its column y. The following argument even allows more than one row spoke.
+
+1. The right centre is connected on both pages: if a 12-vertex page is disconnected it has at most 27 edges, leaving a total cap of 57. If a row x can reach g inside the left centre on both pages, then in its cell contract the two outside paths from x and y to g on each page. The paths meet only outside the private donor. The resulting union contains the full cone over H, and in particular K9. Hence each of the five rows must miss g on at least one left-centre page.
+2. The left centre has total planar edge deficit four. If the guard component on a page has size two, that page has at most 25 edges; this uses at least five units. If the guard component has size at least three, the first vertex outside it costs at least three units and two or more cost at least five. Therefore the five residuals cannot all miss the guard unless g is isolated on one left page. Call that sheet dead. The left donor is connected on the dead sheet, which has at least 26 donor edges; the active sheet has at least 29 edges and is connected including g.
+3. No cell can connect x to g or y on the dead sheet. Otherwise this path, the right-centre connection to g, and the dead left donor let every row reach g outside any *different* private cell. That cell would again contract to the full cone, using the connected left and right centres on the active sheet. This argument uses the complete row-column list and genuine private donors.
+4. In a chosen cell restrict to its edges. Contract outside paths to merge g with y on the dead sheet, and g with x and y on the active sheet. These paths avoid the chosen donor, and on the dead sheet the component containing x remains disjoint from the merged terminal. There are no duplicate edges after either restriction because each donor vertex had just one spoke. If the x-component has at least two donor vertices, both its component and the rest fit on 13 vertices, with sizes k+1 and 12−k for 2≤k≤11. The maximum of the two planar component caps is 30 (including the cases of an isolated or a two-vertex other component). The active sheet has at most 30 on 12 labels, but the two counts must sum to 61. If the x-component has at most one donor vertex, delete its at most one spoke, leaving x isolated before merging it into the guard. A full cone contains K9. A cone missing one spoke to a cycle vertex also contains K9: take the six universal donor vertices, a cycle edge avoiding the missing endpoint, and the guard. A cone missing one spoke to a bank vertex is exactly the [previously proof-checked saturated 12/60 obstruction](../2026-12-06-compact-saturated-core/README.md). Thus the chart improvement alone cannot complete 133.
+
+## What to build instead
+
+Keep the physical inlet but change the arithmetic of the cell. For an n-vertex donor with one complementary spoke per vertex, an intact private cell with an isolated row component of 2 through n−2 donor vertices needs at least **three spare edges** below the usual combined two-page cap of a full guarded cone. The row side then costs six units relative to the cap with the separate row vertex, which itself adds only three. A tight Hajós repetition of H has no such slack. A genuinely sparser nine-colour donor, a real overlap that invalidates the outside-path contraction, or a different relation drawn across multiple small ports can change the geometry. Do not merely try a different page assignment of the same 133.
+
+## Replay
+
+```sh
+python audit.py ../2026-12-07-isolate-one-crossbar-selector/mixed-crossbar-133-and-143.json.gz.b64 six-separate-inlets.json
+```
+
+The replay checks the source target, counts and labels, the component caps, and every actual chart with a second planarity implementation. The earlier saturated 12/60 check must be replayed separately for its certificate.
