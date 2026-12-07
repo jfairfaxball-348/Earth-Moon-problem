@@ -366,6 +366,9 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 **Lighter stars (7 December):** [A real lighter module and a 43/234 exact-ten cyclic target](2026-12-07-spare-capacity-star/README.md). A checked refutation closes only the saturated 50/288 quotient; the saved contacts permit new nonsaturated anchor targets.
 
+
+**Spare-capacity nesting (7 December):** [58- and 59-vertex lighter nested drawings, and a 103-vertex seven-guard relay](2026-12-07-spare-capacity-nesting/README.md). The smaller quotients retain capacity beyond the refuted saturated case. The literal graphs still have proper nine-colourings.
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
