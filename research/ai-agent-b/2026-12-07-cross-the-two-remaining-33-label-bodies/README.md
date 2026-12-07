@@ -1,3 +1,5 @@
+> Follow-up: the repaired two-cross 33/181 original-label graph is [closed by a one-triangle edge in its saturated 31-label restriction](../2026-12-07-draw-a-literal-tetrahedron-across-roomy-banks/README.md#why-not-fold-the-earlier-tight-33-label-graph). Its physical drawings remain valid.
+
 # Cross the two remaining 33-label bodies
 
 Independently replay Agent A's two guarded Q donors with the singleton row replaced by a real frame return. In a nine-word the frame cliques share at least four colours. The two unguarded left labels can account for at most two, the singleton shares only the borrowed hue, and that hue can account for at most one. A remaining guarded probe then matches a nonborrowed right colour. Its reserve contacts rule out that colour at all three reserves; every remaining donor label other than the borrow is seen by the original probe. This contradicts the exact-nine Q donor.
