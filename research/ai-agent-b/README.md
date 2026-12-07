@@ -600,6 +600,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | [A smaller screened five-bank target](2026-12-07-a-smaller-screened-five-bank-target/README.md) | Dec 7 | Exact 325/1937 with true 77-edge frame, all target edges in two triangles, and no induced Euler or two-wing obstruction. Full split open. |
 | [Budget compacts after private returns](2026-12-07-budget-compacts-after-private-returns/README.md) | Dec 7 | Literal 37/203 host with all six probes of three compacts. All-standard one-guard completions are closed by residual density (or K9); keep the real prefix and redesign the long switches. |
 | [Draw every edge of both screened bank targets](2026-12-07-draw-every-edge-of-both-screened-bank-targets/README.md) | Dec 7 | Exact 325/1937 and 425/2527 targets now have full proper-nine lifts 382[974+963] and 493[1242+1285]. |
+| [Keep both outputs on a real edge seam](2026-12-07-keep-both-output-labels-on-a-real-edge-seam/README.md) | Dec 7 | Exact 325/1938 with checked proper-nine 381[973+965] full lift. Both outputs actual in every row. Omitting a guard spoke cannot fix the separate standard split-Q arc. |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
