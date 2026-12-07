@@ -345,6 +345,9 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 **Three-donor guard triangles (7 December):** [A literal 51/245 drawing and six essential links in its exact-ten quotient](2026-12-07-ternary-residual-hinge/README.md). Each donor uses a single row attachment per page before the host is glued. The physical graph still admits nine colours.
 
+
+**Shared anchor cliques (7 December):** [Three real contact-replacement drawings with 2–4 shared anchors](2026-12-07-multi-anchor-contact/README.md). The local terminal paths must use a shared old vertex. All actual lifts still admit nine colours.
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
