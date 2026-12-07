@@ -642,3 +642,9 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | One planar sheet contains the whole three-donor triangular prism. A real output also joins all three private corners in a single-sheet K4, giving exact 45/254 and 45/255 with full proper-nine 49-label drawings. | [One-sheet prism and triangle support](2026-12-07-seat-the-whole-prism-and-support-every-cross-edge/README.md) |
 
 | 2026-12-07 | Keep A's four true first-fan reserves and use the compact second donor: exact 34/184 now has a full 36-label proper-nine picture, with just two remaining copies. External probe paths close the distinct compact 33/181 and 33/184 overlap targets without invalidating their drawings. | [Native-first transplant and a safer overlap](2026-12-07-guard-the-compact-overlap-with-an-existing-contact/README.md) |
+
+| 2026-12-07 | Two compact bodies share an already-probe-adjacent private vertex in exact 33/184 and 44/248. Five actual probes on a rank-seven odd ring give exact 69/399 and 69/401, with full 79-label proper-nine drawings. | [Safe shared neighbour and five actual probes](2026-12-07-share-an-existing-probe-neighbour-and-use-five-probes/README.md) |
+
+| 2026-12-07 | Both actual probes and their unique shared donor position lie on one physical triangle in exact 33/184 and 44/250 lifts. The new linked-diamond eight-colour bank gives full proper-nine 39-label pictures of exact 35/191 and 35/192. | [Actual shared triangles and the new rank-eight fork](2026-12-07-dock-the-real-probes-on-a-shared-private-triangle/README.md) |
+
+| 2026-12-07 | A real probe contacts 14 of 20 labels of a K8-free exact-nine donor (native 21/112); a rank-seven diamond fork gives exact 46/257. A’s guarded 33/184 successors replay, and the specific unguarded 34/184 transplant’s native split is closed. | [Roomier chart and guarded replay](2026-12-07-grow-a-roomier-probe-and-replay-the-guarded-interface/README.md) |
