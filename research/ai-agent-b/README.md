@@ -680,3 +680,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | Two complementary quiet right sites seat Agent A’s shared fans at distinct original vertices within the four-probe palette. Exact **248/1425** over a 13-label right bank, full proper-nine **267**-label drawing (706+719); original right sites 8 and 1 are both real. | [Two real right sites](2026-12-07-attach-both-paired-fans-to-real-quiet-right-sites/README.md) |
 
 | 2026-12-07 | A strengthened triangle budget closes the two original 97/566 and 97/569 splits, not their valid drawn lifts. Exact **97/563** with 1 whole copied fans replaced by direct real probe contacts; full **109**-label proper-nine drawing (283+280), requiring 14 of 28 triangle-budget units. | [Triangle budget and real-contact repairs](2026-12-07-pay-the-private-rim-triangle-budget-with-real-contacts/README.md) |
+
+| 2026-12-07 | A native 11/29 six-hue Hajós bank keeps both right sites actual while reducing the target to exact 136/759, with a full proper-nine 145-label drawing. | [Paired fans on the sparse Hajós bank](2026-12-07-mount-both-paired-fans-on-a-sparse-six-hue-Hajos-bank/README.md) |
