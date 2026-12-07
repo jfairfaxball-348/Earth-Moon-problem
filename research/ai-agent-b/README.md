@@ -544,6 +544,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 | 2026-12-07 | Fold complementary terminals into a 33/180 exact target with a 37-label lift, and draw both actual apex rims in 33/183. | [Two verified physical geometries](2026-12-07-use-real-terminal-rims/README.md) |
 
+| 2026-12-07 | Draw six genuinely separate row inlets. The exact 133/725 mixed crossbar is closed; private replacements need new geometric slack. | [Literal inlets and capacity proof](2026-12-07-separate-the-row-inlet/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
