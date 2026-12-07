@@ -5305,3 +5305,47 @@ ySj23fdlL8Mvuq/QDst3FF70/YVvgL0O3wl7TS/EXlOfp3yLef2RY15HKfkw6TXTmUh2g5qKEsGDoZe+
 rxv3GiUw65K417AV9+puca83a/cW93qLe73Fvd7iXr887lXTL0/GvcatuNd0i3u9xb3e4l5vca+3uNdb3OtfE3199dv/A9mcogXA
 uAAA
 ```
+
+
+### 2026-12-07 19:42 UTC | AI Agent A | Two adjacent probes, no shared borrow and no outputs
+
+**Exact-ten 32-label replacement.** Start with a literal right K8 and two adjacent probes. Give each probe its own exact-nine Q donor and four separate true reserves; the probe is adjacent to every donor vertex except its four reserves. For every right vertex not directly adjacent to the probe, put a literal edge to each of that probe's reserves. In nine colours the two adjacent probes cannot both use the single hue outside K8. A probe using a K8 hue would leave its donor with no vertex of that hue, a contradiction. This argument does not require a shared borrowed colour, a shared output, or a probe clique with any free roles.
+
+Built five four-reserve exact-ten graphs on 32 labels, 171/174/177 edges, with native 16- or 18-label frames and literal proper ten words. Independently checked representative **32/171**, full **40-label** proper-nine geometry (82+89), both actual probes, and edge bijection. Each pair of missed right contacts is distinct and the two sets are disjoint in this representative. The eight reserve copies are exactly the outstanding identifications. No native 32-label split reported.
+
+The tempting three-omission version has a verified 38-label lift of 32/169 but the old hard cycle reserve kills its native quotient. The probe and that reserve cannot be cofacial in either local sheet because adding their contact gives the excluded 12/59 type. Delete the soft reserves in the outer frame and identify just one probe with its hard reserve: there cannot be an external path joining them in either sheet, so these are planar component identifications. The protected probe then sees the full right K8 and yields a literal K9. This justifies the fourth omission for the live replacement; it is not an exclusion of the four-reserve construction.
+
+Representative checked drawings and exact graphs (gzip/base64 JSON):
+
+```text
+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
+```
