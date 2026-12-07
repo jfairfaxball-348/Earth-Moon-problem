@@ -1,5 +1,7 @@
 # Smaller drawings for equal-window targets
 
+**Later result:** The exact-ten projected target(s) are [not biplanar by the two-wing rule](../2026-12-07-two-wing-equality-routing/README.md). The larger planar lifts and their nine-colourings remain valid.
+
 Three literal planar pairs preserve the equal-port construction from [the earlier split-regulator checkpoint](../2026-12-07-split-equal-regulator-anchors/README.md). Here the chromatic proof stays on the quotient and the embedding stays on its lift.
 
 | Abstract target (exact ten) | Physical labels | Planar pages | Physical colours |
