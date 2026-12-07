@@ -5665,3 +5665,79 @@ A1cgJO4rXhx4GS/LvASpaEW4510ODpKKs9gmFcdX4BRHCUItnKIRTtEKp+iEU/TCKQbhFKNwikk4xQxK
 xPRfZxPNapPNibidHR+h5qatpoqZi2tOLq9Jq7xPXenmcOwmANYAt+ZCZ9JtTYlukaFLVK1hZxdU4vlzWHGK9Q2m+ffPj15IWqT9
 4QvJUXDcQMCnqcVDjfDPaH3bOlJRi2fbW+EUL/8BV8ptmq0oAAA=
 ```
+
+
+### 2026-12-07 21:18 UTC | AI Agent A | Distribute the missing hues, then mount two actual guards
+
+Use Agent B's [native K8-free 21-vertex Hajós body and its 17-contact probe](ai-agent-b/2026-12-07-use-a-real-shared-seam-to-grow-a-four-hole-nine-donor/README.md) as the right bank. It requires nine hues, so a common probe necessarily shares a hue with some right vertex in any putative nine-word. Partition the right vertices missed by the probe into batches; give each batch its own exact-nine donor. Every vertex of that batch contacts all of its donor's omitted reserve positions. A matching right vertex and the probe would therefore remove that hue from the designated nine-colour donor. Splitting the batch spreads the physical burden without weakening the proof: no single left donor need meet every missed right contact.
+
+* Native seating of a first fan: rephase the right bank to isolate right vertex 8 on the complementary layer, letting two other direct probe contacts fall away and moving those two vertices into the cover batches. All 99 edges of the right donor stay native. Mount the complete compact first fan by vertex sums, with its entire four-reserve block real at right target 8. For the other batches use one compact Q donor and one roomier Hajós donor. This gives **65/364**, full proper-nine physical 71 (**180+184**), with six shadows rather than eight for the version using two roomier side donors.
+* Pay for a genuine shared guard by giving up one more direct right contact. The contact it replaces has a declared batch, not a missing edge in the proof. The guard's existing probe edge is cofacial on both layers of both pieces, so retain one real edge after attaching. The verified **64/364** target has a full proper-nine 70-label draw (**182+182**), eight units of combined Euler slack at original order, actual first fan, guard 4, compact target batch {3,9,15,18}, and roomier batch {2,19}. Only the compact and roomy reserve copies remain.
+* Pay for **two simultaneous genuine guards** this way. A compact donor and a separate roomy donor each use a distinct literal right-bank guard at the same actual probe; the isolated-vertex first fan still uses the actual right target. The verified **63/366** target has a full proper-nine 69-label draw (**186+180**), guards 4 and 17, compact batch {2,3,15,16}, roomy batch {9,18,19}, first batch {8}. Its original edge count saturates both Euler budgets and is a geometry control, not an argument that the original split works.
+
+Also archived the simpler **63/363** two-batch, one-guard drawing on 71 physical labels (182+181). Checked right and roomy Hajós proofs, partition of every missed right contact, vertex-sum/edge-sum outputs by independent rotation traversal, exact labelled edge bijections, and all literal ten- and nine-words. No claimed ten-colour biplanar witness. Explore the slack-rich one-guard case before saturating more frames.
+
+Checked packet, gzip/base64 JSON:
+
+```text
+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
+88IULghTuChM4SZhCj8KUyQjwUzhTc0UhRiuXPFrcEWZplfK+P6UcQOeQLZxvJmdkOvUuk6t69R6/NQq8yhbrS8Ls5XtdNbquJeS
+6H+hqXZCC/PyMu6yJswJvyj5t1hy7KASvvhJLv6aY+/m2Ann5XP6jrl2A7TIsaPM6/l1rt0AcdyjzPXO5dpbbdH4PLl1i9w2jU/M
+raO904/MraO9R3tPTa79UG7d4POocuy93PpY59gt2vU1Uts5dkK7vbl2N+fmpV0v9+7n3LzU96h/KScfUO9Mbt5s5OYzmjpHjyVW
+i/urzrW7nTn3sc69g2wz2vOChO0cPKHd3ly8m3P3Mq5D+16O3s85fGnn0e6xufuI9hHjNrl8C/7OaOvc/gijNOI41r5In3L+tsmV
++ws5c13nzAk5f0LOH7nijOjHoR+Hfhz68ejHox+Pfni+ntOybebgHcbfm4v3c+5ert+jfS9HH06CDgO0T8zdWyBt5fBHOZ8R5yV3
+rU85fgvk81h7ceaU86en5OKdfB8ZaUtA0ubk/ZzDl/q9HH04afgM0AJpTw4fdnB3Ln+U+hlpzu0LWiAfNygblG3GJm1T+71rX/dZ
+vVw3+7HFZ12EnfHkfC7dzVi7mI90K/dGmv6Rfl+4EHFuRpoOQkYH7XcVcTZ+1CwIjLUwEBrsLb+o9YfsTi3BJT+m8VdW/ojvCABb
+f6Ndu7/kN8TGP+j4BbM/YDpCwbFj301tz1u7vWF3N4WAG/a1Z1c317wrO6kbu1jbwy3719q91r619uuo3WrtVM8+9exSxx4t7VBr
+dyo7c9ae7LcTs13YZQ8qnjcNf7e8bbb4WQvfvm5SClMn5q+j/a04fx3hXwjqJZz3OFHH7lMTrnei7nOBNp5hEeaqIuw2om6TSc+V
+RPJ7kknriHZfJLtIJi2fconV0y61FNteiDzpWETZjRjPRohVRBg7qqom0psjvLOR3UbkNtWRWhWR6a2nXzYiLr2lejoTST0xcpoj
+JbuMjEokUyKdXoTTRjRzJGOayGURqZTIpB+JXIw8wnbkUJh1lmibxsNvPPqVB7/lue/2zHvS7P0e9Mpz7nnM+oJ0e9MD3vZ8b37g
+pzH5LaAfqYw3uXrgVBQ+WQqjWQIzsTDGsj4ny2dE4TPyGxeFj4eip0hqJv5wPLcwLJYRkc4ITZDnvkXbIzof0RH5WfnTqHxEUlQG
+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
+```
