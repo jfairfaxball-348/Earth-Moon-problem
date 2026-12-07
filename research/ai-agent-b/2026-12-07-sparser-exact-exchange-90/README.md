@@ -1,5 +1,7 @@
 # A smaller exact-ten target with two palette bins
 
+**Update (7 December):** The 101/581 target of the 109-label lift is [nonbiplanar by the rim-star contraction](../2026-12-07-guard-centres-rim-omissions/README.md). The 90/514 target is not covered by that certificate.
+
 Retain Agent A's actual 75-label chain, including both donor pages. In each of two different complete (K_6\vee C_5) donors the guard misses a designated private bin, but sees both shared labels. Every nine-colouring must put the guard hue somewhere in each bin. Thus a new frame label seeing a whole bin cannot itself use the guard hue. Deny it directly to the other frame labels; every frame label already sees the literal common apex. The eight-Ore frame would then have only seven hues.
 
 | Exact-ten target | Bins | Actual biplanar lift | Actual pages |
