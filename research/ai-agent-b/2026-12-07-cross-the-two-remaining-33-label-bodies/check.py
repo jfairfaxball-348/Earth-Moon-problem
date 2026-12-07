@@ -21,17 +21,31 @@ def check(z):
         assert X==Q|{e(11,u)for u in set(range(11))-set(H['omit'])}
         assert all(e(p,w)in F or all(e(r,w)in F for r in R0)for w in R if w!=b)
         D.append(set(I.values())-set(range(19)));U|={e(I[u],I[v])for u,v in X}
-    assert len(probes)==len(set(probes))==2 and s not in probes and len(U)==181
+    assert len(probes)==len(set(probes))==2 and s not in probes
+    assert len(U)==(179 if 'new_literal_right_contact' in z else 181)
     assert len(T)==n and set(T)<=set(range(10)) and all(T[u]!=T[v]for u,v in E)
     m=z['n'];P=[es(z[f'edges_part{i}'])for i in (1,2)];C=[es(W)for W in z['cross_bank_edges']];nine=z['colouring9']
     assert set(J)==set(range(n)) and len(J)==len(nine)==m and all(J.count(w)==1 for w in (b,*probes,s))
     assert not P[0]&P[1]and len(E)==sum(map(len,P))
     assert E=={e(J[u],J[v])for W in P for u,v in W}
     X={e(J[u],J[v])for W in C for u,v in W}
-    assert E==U|X and not U&X and len(X)in (0,1)
+    assert E==U|X and not U&X and len(X)in (0,1,2)
     for u,v in X:
         assert any(u in A and v in B or v in A and u in B for A,B in [D])
         assert J.count(u)==J.count(v)==1 and e(b,u)in U and e(b,v)in U
+    if len(E)==182:
+        S=set(range(n))-{3,4}
+        assert len(S)==31 and sum(set(f)<=S for f in E)==175>6*31-12
+    if 'new_literal_right_contact' in z:
+        Rq=es(z['removed_reserve_spokes']);a,b0=z['new_literal_right_contact']
+        assert len(Rq)==3 and e(a,b0)in F and not Rq&F
+        assert any(a==D0['p']and Rq=={e(r,b0)for r in D0['reserves']}for D0 in q['modules'])
+    if 'actual_cut_triangles' in z:
+        G=nx.Graph(E)
+        for A,(t1,t2) in zip(D,z['actual_cut_triangles'],strict=True):
+            B={v for u in A for v in G[u]}-A
+            assert set(t1+t2)<=B and len(t1)==len(t2)==3 and not K(t1)&K(t2)
+            assert K(t1)|K(t2)<=E
     for W in P:
         H=nx.Graph(sorted(W));H.add_nodes_from(range(m));ok,R0=nx.check_planarity(H);assert ok;R0.check_structure()
         assert set(nine)<=set(range(9))and all(nine[u]!=nine[v]for u,v in W)
