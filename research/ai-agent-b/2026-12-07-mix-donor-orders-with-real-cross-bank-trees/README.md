@@ -1,3 +1,5 @@
+> Follow-up: this specific 385/2295 original-label graph is [proved nonbiplanar](../2026-12-07-cross-A-sparse-banks-and-close-one-fill-shape/README.md#tight-385-label-control-corrected-geometry-status). Its physical nine-coloured drawing remains valid.
+
 # Use mixed donor orders with actual cross-bank trees
 
 Build a genuinely different 385-label target from two 65-label and three 85-label donors, instead of copying one row five times. The old literal 425-label frame is stripped of four optional edges. The two donor types were already certified to require nine colours; here they are remounted with their real left probes, reserves and common roles on one frame. The 2287-edge mixed nominal target has eleven units of combined Euler slack. Eight new real cross-donor edges yield a **385/2295 exact-ten target** with three units of slack. The exact labelled induced-density screen returned `NO_DENSITY_VIOLATION 5282`. This is a necessary check, not a split.
