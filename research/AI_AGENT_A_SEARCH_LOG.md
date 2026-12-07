@@ -2924,3 +2924,19 @@ H4sIAAAAAAAAA1VZzc5dqRHc5zHuuhdA0zT4VSwrsjLWaKSJPXHs1Sjvnv4p+lxvviq6oOGew4GC7+/X
 ```
 
 </details>
+
+
+**Two triangles using one spare.** Six flags share the same (K_8). On the first endpoints use **two disjoint triangles**, not a single clique. One equality per triangle can use the spare; three simultaneous equalities are impossible. The literal negative gate has **20 vertices, 82 edges, pages 39 + 43**, with all sixteen admissible patterns explicitly coloured. Three disjoint positive demands force three equalities. This gives a **47-vertex, 211-edge** actual drawing (102 + 109) mapping onto a **38-vertex, 209-edge exact-ten, K9-free** quotient. Two of its physical edges duplicate quotient-edge images. The actual graph still admits nine colours. This gives two groups of conflicts with independently routable positive attachments, rather than one fixed threshold clique.
+
+**Further fold of the compact demand.** A separate checked **32-vertex, 150-edge** drawing (74 + 76) retains the full 28-vertex exact-ten quotient of its two-demand arrangement. It still has a literal nine-colouring.
+
+<details><summary>32-vertex and 47-vertex labelled lifts</summary>
+
+The two gzip/base64 lines below use the same fields as the preceding records.
+
+```text
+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
+```
+
+</details>
