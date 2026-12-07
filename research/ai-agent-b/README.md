@@ -648,3 +648,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | Both actual probes and their unique shared donor position lie on one physical triangle in exact 33/184 and 44/250 lifts. The new linked-diamond eight-colour bank gives full proper-nine 39-label pictures of exact 35/191 and 35/192. | [Actual shared triangles and the new rank-eight fork](2026-12-07-dock-the-real-probes-on-a-shared-private-triangle/README.md) |
 
 | 2026-12-07 | A real probe contacts 14 of 20 labels of a K8-free exact-nine donor (native 21/112); a rank-seven diamond fork gives exact 46/257. A’s guarded 33/184 successors replay, and the specific unguarded 34/184 transplant’s native split is closed. | [Roomier chart and guarded replay](2026-12-07-grow-a-roomier-probe-and-replay-the-guarded-interface/README.md) |
+
+| 2026-12-07 | Two compact bodies sharing a literal probe seam give a native K8-free exact-nine Hajós body with a 17-contact probe (22/116). Ten direct contacts replace fans in exact 69/390, drawn on 79 labels. | [Native four-hole probe and lighter five-probe frame](2026-12-07-use-a-real-shared-seam-to-grow-a-four-hole-nine-donor/README.md) |
