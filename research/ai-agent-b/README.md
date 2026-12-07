@@ -351,6 +351,9 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 **Nested shared-anchor stars (7 December):** [Three actual drawings replace two donor contacts through one shared clique](2026-12-07-nested-anchor-star/README.md). Opposite-sheet placement guarantees local isolation. The 57/288 drawing is still proper nine; its 50/288 exact-ten quotient has no certified planar split.
 
+
+**Shared edge ownership (7 December):** [Six trimmed, literally drawn contact grafts](2026-12-07-shared-edge-ownership/README.md). Each overlap is paid once before gluing. The two exact-ten 50-vertex targets now have actual 56-vertex proper-nine lifts.
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
