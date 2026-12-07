@@ -692,3 +692,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | Four quiet original sites in the double-seam stencil must be independent. Choose four native right clones and divide the cross probe edges into complementary matchings to obtain two planar octahedral mounting patches. | [Independent sites and octahedral patches](2026-12-07-use-independent-quiet-sites-and-octahedral-probe-patches/README.md) |
 
 | 2026-12-07 | Actual **24/94** right bank, exact six and clique number three, with 31 checked planar splits. Even the entire virtual join to four probes has clique number seven. | [Native clique-three bank](2026-12-07-draw-a-native-six-colour-bank-with-clique-number-three/README.md) |
+
+| 2026-12-07 | Three or four actual right terminals share one native eight-colour body. A rank-preserving right quotient makes the paired-hue construction exact 181/1073 with 17 bodies and a full proper-nine 217-label drawing. | [Batched right pairs](2026-12-07-cover-several-hue-pairs-with-one-native-eight-colour-body/README.md) |
