@@ -12,3 +12,6 @@ Two target labels that have the same hue in the known proper ten-colouring can b
 The compact 26-label target retains minimum degree nine and has one edge below the combined planar caps. None of the new targets is certified biplanar. All actual lifts have full proper nine-colourings.
 
 Run `python check.py` with NetworkX and python-sat installed. It replays each exact-ten parent, checks every shared-hue identification and resulting edge loss, and verifies the new literal pages and colourings.
+
+
+**26-label follow-up:** [A direct separator proof closes this specific 143-edge image](../2026-12-07-cut-needs-two-crossings/README.md). Two redundant edges were then removed and a literal new crossing was drawn, yielding a 142-edge exact-ten target and a 31-label proper-nine physical lift. The new target is not certified biplanar.
