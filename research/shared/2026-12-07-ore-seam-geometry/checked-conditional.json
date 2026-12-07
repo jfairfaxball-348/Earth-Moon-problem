@@ -1,0 +1,26 @@
+[
+  {
+    "panel": "right",
+    "arms": 3,
+    "isolated": 0,
+    "n": 16,
+    "m": 80,
+    "clauses": 68940,
+    "formula_sha256": "fb96acee9bc7d1587a475de63627ad9c4116439640c3d603393fd5c4291e591d",
+    "proof_sha256": "2ade98fedec71f5736d4e742246a1c94f6cef52396cc8fca0bc9505f0b6402ec",
+    "proof_lines": 1147602,
+    "verdict": "VERIFIED"
+  },
+  {
+    "panel": "right",
+    "arms": 3,
+    "isolated": 1,
+    "n": 16,
+    "m": 80,
+    "clauses": 68939,
+    "formula_sha256": "f315be704cbac6dcfe1e823f92619df7a7b0f8437d17ce2c40762b355683b4e5",
+    "proof_sha256": "190ba79e935914eda494ae8517bd75de2baf0ab05a408b4968db9d5879269a90",
+    "proof_lines": 1229318,
+    "verdict": "VERIFIED"
+  }
+]

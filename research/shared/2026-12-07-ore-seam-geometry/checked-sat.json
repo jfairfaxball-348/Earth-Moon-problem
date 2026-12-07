@@ -1,0 +1,57 @@
+[
+  {
+    "panel": "right",
+    "arms": 1,
+    "n": 16,
+    "m": 82,
+    "clauses": 69345,
+    "formula_sha256": "4cccbc2f05198217546f30348312a915f41eb037ce6bbc41075bfd6bc8ec6b47",
+    "proof_sha256": "7b49a8e20e39e2efc924443ecbba664cf2473cae651327669886c1b47632e37c",
+    "proof_lines": 55434,
+    "verdict": "VERIFIED"
+  },
+  {
+    "panel": "right",
+    "arms": 2,
+    "n": 16,
+    "m": 82,
+    "clauses": 68809,
+    "formula_sha256": "dcc61f40d776454b84c6b983f70ccb3b5cb8089c060c33d00c75bb29e2bcc2ce",
+    "proof_sha256": "06c7b6fb020c0c1526d4844f2c5be0d43cbacd8ffb342711ea00dca2759257c6",
+    "proof_lines": 40868,
+    "verdict": "VERIFIED"
+  },
+  {
+    "panel": "right",
+    "arms": 3,
+    "n": 16,
+    "m": 82,
+    "clauses": 68631,
+    "formula_sha256": "530724fa46c85e97d21e50c6cf7d8386935824f9b79a032e2cf0079008f56f41",
+    "proof_sha256": "3af626d64f4fae3935af1d744f0c2fc05cea28a9a9570f551b75740e1b12ff12",
+    "proof_lines": 51120,
+    "verdict": "VERIFIED"
+  },
+  {
+    "panel": "side",
+    "arms": 1,
+    "n": 15,
+    "m": 78,
+    "clauses": 32087,
+    "formula_sha256": "707b116449ae695a15d8395ccbcf2c1861bdd2c057675ecd5f9904c7f1d2cdb1",
+    "proof_sha256": "b5976ecfb489bb11f2a01ecd7982b810cde01450a28c40fb3969c7b25f7b5862",
+    "proof_lines": 9967,
+    "verdict": "VERIFIED"
+  },
+  {
+    "panel": "side",
+    "arms": 2,
+    "n": 15,
+    "m": 78,
+    "clauses": 31535,
+    "formula_sha256": "153b9f1c64d2f3b62dec05563538746d2f9cb729c27e069760758dc313872cba",
+    "proof_sha256": "6666fda8a6eb6ba9aa0b6b078e96ebad1dd908f2633dd83b96539beb7ddba13e",
+    "proof_lines": 20732,
+    "verdict": "VERIFIED"
+  }
+]
