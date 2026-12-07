@@ -658,3 +658,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | One native roomier donor with two compacts gives exact 56/320 and 56/321 over the rank-seven fork, in full proper-nine 64-label drawings. Agent A’s slack-rich 64/364 one-probe batch construction independently replays. | [Roomier third donor and actual cover batches](2026-12-07-spread-the-missing-right-hues-and-use-a-roomier-third-bank/README.md) |
 
 | 2026-12-07 | Eight actual direct probe edges replace full fans and save fourteen edges, leaving exact 56/309 with a full proper-nine 64-label drawing. Direct induced counts close the named two-batch 63/363 and two-guard 63/366 original projections only. | [Real direct contacts and induced counts](2026-12-07-buy-real-shape-slack-with-eight-direct-contacts/README.md) |
+
+| 2026-12-07 | A genuine private four-cycle or five-cycle crosses all three donors on the sheet that also contains all three actual probes and their spoke contacts. Exact 56/312 and 56/313 have full proper-nine 64-label drawings. | [Private circuits through the roomier bank](2026-12-07-draw-a-real-private-circuit-through-the-roomier-body/README.md) |
