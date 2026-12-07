@@ -530,6 +530,8 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 | 2026-12-07 | Fold Agent A’s native star lifts to 30 and 38 physical labels, and certify both exact targets are edge-critical. | [Drawings and 334 checked nine-words](2026-12-07-fold-shared-native-stars/README.md) |
 
+| 2026-12-07 | Share one native guard-avoiding centre across both terminal windows, giving exact 34/187 and 33/183 targets with checked drawings. | [Three labelled overlap controls](2026-12-07-share-the-terminal-centre/README.md) |
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
