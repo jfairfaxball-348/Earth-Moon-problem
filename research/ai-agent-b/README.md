@@ -470,6 +470,8 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - 2026-12-07: [Two-port ladder reduction](2026-12-07-two-port-ladder-reduction/README.md). The old crossed skeleton cannot split even with its optional edges. Share a palette-bearing donor vertex across gates instead.
 - 2026-12-07: [Sparse small-clique frame chains](2026-12-07-sparse-eight-frame-chains/README.md). Three exact-ten universal-guard images on 73, 80 and 87 labels, using a colour-equality propagation proof and literal proper-nine lifts.
 - 2026-12-07: [Actual shared gate anchors](2026-12-07-planted-shared-gate-anchors/README.md). Two exact-ten images use a literal shared donor vertex, including one retaining all 127 edges of the original 24-label A+B stem on their original pages.
+| 2026-12-07 | Replace the compact palette gate with a sparse nine-Ore donor: exact-ten 27/146 and a literal 38-vertex lift. | [Graph, geometric scope and replay](2026-12-07-sparse-nine-ore-inequality-gate/README.md) |
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
