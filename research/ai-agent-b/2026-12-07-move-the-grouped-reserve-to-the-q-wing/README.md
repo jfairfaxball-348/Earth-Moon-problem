@@ -1,6 +1,6 @@
 # Move the grouped reserve into the Q wing
 
-**Repaired exact-ten candidate: 82 vertices and 471 edges, on the original verified 66-edge selector skeleton. The full split is still unknown.** The two outputs remain actual shared labels. The new graph moves one reserve per donor from the K wing to the Q wing; no arbitrary target-size change is needed.
+**Updated verdict: this exact 82/471 rewrite is closed.** [The later shared-hinge contraction](../2026-12-07-separate-the-two-output-hubs/README.md) closes the full split. The exact-ten and local frame certificates below still hold. The two outputs remain actual shared labels. The new graph moves one reserve per donor from the K wing to the Q wing; no arbitrary target-size change is needed.
 
 The skeleton retains a four-clique and an eight-clique. They share at least three hues in a nine-colouring. Each coincident pair must be a cross nonedge, and its literal selector edge prevents that hue from being used at its local reserve. The probe contacts force the hue off every other donor vertex except the two shared outputs. Each donor needs nine colours, so the two output vertices would have to carry at least three hues. The stored ten-word proves exact ten. The maximum clique is eight, and the label-aware induced Euler screen found no cap violation.
 
