@@ -74,7 +74,19 @@ def main():
     assert J==q2['parent_map'] and {edge(J[u],J[v])for u,v in E}==D2
     assert q2['n']==30 and len(D2)==165
     assert all(set(both)&set(Q)for Q in nx.find_cliques(nx.Graph(sorted(F)))if len(Q)==7)
-    print('Both frame windows share the merged anchor; exact-ten proof pulls back.')
+    A=nx.Graph(sorted(D2))
+    S={1,2,8}
+    assert {edge(*e)for e in A.subgraph(S).edges()}=={(1,8),(2,8)}
+    P0,P1=map(set,nx.connected_components(A.subgraph(set(A)-S)))
+    assert P0|P1|S==set(A)
+    for j,number in ((1,78),(2,117)):
+        C=set(A[j])&set(A[8])
+        assert len(C&P0)*len(C&P1)==number
+    # A temporary 1-2 edge is impossible even though it would close
+    # the separator: the retained equality donor supplies a K9.
+    C=set(A[1])&set(A[2])
+    assert max(map(len,nx.find_cliques(A.subgraph(C))))>=7
+    print('Both frame windows share the merged anchor; exact-ten proof pulls back. 195 first-side apertures verified.')
 
 if __name__=='__main__':
     main()
