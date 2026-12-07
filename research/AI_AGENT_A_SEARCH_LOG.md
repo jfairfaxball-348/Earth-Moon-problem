@@ -7348,3 +7348,85 @@ for P,rot in zip(W,z['rotations'],strict=True):sheet(n,P,rot)
 Q=z['nine'];assert len(Q)==n and max(Q)<9 and all(Q[a]!=Q[b]for a,b in es(z['edges']))
 print('rank-nine native cone',n,len(es(z['edges'])),list(map(len,W)))
 ```
+
+### 7 December 23:56 UTC | The sparse Ore cone repeats without an order limit
+
+The native 48/234 cone is not an isolated split. The initial, repeating and final collar charts below give a biplanar cone of **order 20+7t and size 98+34t for every integer t at least one**. The initial body is K5 joined to C5 with its next Ore edge suppressed. The repeating receiver is a split K8 with one suppressed outgoing edge; the final receiver is a split K5 join C5, with two of the four unsplit clique neighbours at each tip. The B construction gives the eight-colour body. For the lower certificate, in any seven-word the two ends of a deleted edge in an already eight-chromatic graph must be equal, so the split receiver rejoins to an eight-chromatic graph. The true universal p increases the colour demand to nine.
+
+**Inductive drawing.** On the first page the two collar triangles share the universal p and each has a certified coface, simultaneously, with the marker vertices included in the replay. Place the previous and next arms on opposite sides of the common collar. On the second page both collar spokes at p are available but the x,y chord is absent. The previous outgoing x and y are in different components after p is deleted, so glue those portions independently to the two incoming spokes. A path between two new vertices cannot be supplied by an old portion except through p (or by leaving and returning at the same attachment vertex); hence the new outgoing separation is preserved. Discard every virtual edge at the end. The fixed charts were also directly assembled and independently replayed through t=24, including actual **188/914** on **481+433** at that length. This certifies nine, not ten.
+
+The energy should go into engineering a genuinely different second-probe interface. In the tested repeated charts the largest union of the two readily recovered faces is only eleven vertices, so simply putting one extra star into those faces is not sufficient. Do not treat this as an obstruction across other embeddings.
+
+Save and decode the base64 JSON, then run the Python replay with the JSON gzip filename. The local rotations certify the geometric premises of the induction.
+
+```text
+H4sIAAAAAAAAA82WwW7bMAyG73uMnHkwJVu2+iqBMQRbUQwo1qLrTsPefeRPylEcO04ydNhFjm3SET+Sv7j/tXvdPXBDu8evT48/
+dg/7fUNhJFkj1hZrhzVh7bEOWDNWbuTCcGO4MdwYbgw3hhvDjeHG5hbgEOAQ4BDgEOAQ4BDgEMwhwjTCNMI0wjTCNMI0mmkLoxZG
+LYxaGLUwas2ow+sOjzp7lGCb7KaHS283A8wGu8l6GWn39nh4/vx6cHwTub+jUvNYYNDVUdaReUzr0WDPxyxv57dk6JiVkoJl+KfU
+84TYQC4QFIRfXp6fD2+KT0pR0Omzw8+nE6pcVSW85cL3I2bz/ljSpPEw30h8qp2TDvlI/m8v74f3by/fjbWikTfOWhBQJmFDEj9p
+dIV7Jg2cDIj8kDtqnJ2Ysm9KboQp8tfD2/Hpt+wnyHRixUZRPikZkX9usBP7upXFXhmQ7l8+KaFakq0cEkVXjSSvslgZmyRmjbNJ
+ZGlrxTaQ9bTuLzoO0p1HmGoa5BvRqNn/j78Jipk3BDNvluE1kneN1l0WuaJuPdZhqthSqgPWPB51LnuRrAtbHdt5VPfs+3yXaSrW
+eeuws7pEb4lDHfVpvKcCZInWYtCi2NChk25dJjLrYtcWvpJSNNNrYXlL47KkOrkqyOuLMN+FdK4pkfKk2w26s/NwswWpTSmhqAww
++s2+HB3sgK42RNKV1BZpxjWT9blpuuiD9bLzy65MahVcRTJiT57DVtUCXwBFfEV3aTFlUFRJs1+qLomCxxu8MFW3GihX0tIpWiHR
+rIlFrf8uqvUBtn5o3Tg03VZxzXLhrY5QbcnfstZ05ahkHmeHZLJn04zFY3VC8aycj4fpuTJtQL3hxJ+hWhgq6xaom7AKJc8P/7W8
+Lh3u59lZTcUS/g3kK5R5Pofx5TnsInC5hDPubA//OX7SWDi4Gm51Wd1e/0lSzoYznW8kpuCTSmMjmTO3uWjAyONb9LnGWVP046K3
+wZl9IhrI+r6nzhUtYg7zHEYMgc4Hs1ugkmCehrPCu8XQaNlLnqaEHZda4DJMduM0DkZTfs9BmS6NkwKFehsZYkepWg+Dzs84fZIx
+PYoeqwqPn/4AQIBWceYOAAA=
+
+```
+
+```python
+from pathlib import Path
+import json,gzip,sys,itertools as it
+def e(a,b):return tuple(sorted((a,b)))
+def K(U):return set(it.combinations(sorted(U),2))
+def es(L):return set(map(tuple,L))
+def pentjoin(E,S,k):
+ A={v for v in S if sum(v in f for f in E)==len(S)-1};B=S-A;C=E&K(B)
+ assert len(A)==k and len(B)==5 and len(C)==5 and all(sum(v in f for f in C)==2 for v in B)
+ assert E==C|K(A)|{e(a,b)for a,b in it.product(A,B)}
+def sheet(n,E,W):
+ assert len(W)==n and all(len(L)==len(set(L))and all(0<=v<n and u in W[v]for v in L)for u,L in enumerate(W))
+ T={(u,v)for u,L in enumerate(W)for v in L};assert {e(u,v)for u,v in T}==E and all(u!=v for u,v in T)
+ f=sum(not L for L in W)
+ while T:
+  u,v=st=min(T)
+  while (u,v)in T:
+   T.remove((u,v));L=W[v];u,v=v,L[(L.index(u)+1)%len(L)]
+  assert (u,v)==st;f+=1
+ U=set(range(n));c=0
+ while U:
+  c+=1;Q=[U.pop()]
+  while Q:
+   for v in set(W[Q.pop()])&U:U.remove(v);Q.append(v)
+ assert n-len(E)+f==2*c
+p0=Path(sys.argv[1]);A=json.loads(gzip.decompress(p0.read_bytes()) if p0.suffix==".gz" else p0.read_text())
+def sep(V,p,x,y):
+ L=[x];T={x}
+ for w in L:
+  A={v if u==w else u for u,v in V if w in (u,v)and p not in (u,v)}-T
+  T|=A;L.extend(A)
+ return y not in T
+for i,z in enumerate(A):
+ W=list(map(es,z['real_pages']));E=es(z['edges']);assert set.union(*W)==E and not W[0]&W[1]
+ p=z['p'];D=E&K(range(p));assert E==D|{e(p,u)for u in range(p)}
+ collars=z['collar'];aug=list(map(es,z['aug_pages']));assert len(collars)==(2 if i==1 else 1)
+ assert all(p==x for x,_,_ in collars)
+ assert aug[0]==W[0]|set().union(*(K(T)|{e(p+1+j,u)for u in T}for j,T in enumerate(collars)))
+ assert aug[1]==W[1]|{e(p,u)for _,x,y in collars for u in(x,y)}
+ for h,R in zip(range(2),z['rotations'],strict=True):sheet(p+1+(len(collars)if h==0 else 0),aug[h],R)
+ if i<2:
+  x,y=collars[-1][1:];assert sep(aug[1],p,x,y)
+ if i==0:
+  assert p==10;pentjoin(D|{e(x,y)},set(range(p)),5)
+ else:
+  a,b=collars[0][1:];U=set(range(p))-{a,b}
+  V={f for f in D if f[0] in U and f[1] in U}
+  L={u for u in U if e(u,a)in D};R={u for u in U if e(u,b)in D};assert L|R==U and not L&R
+  if i==1:
+   assert len(U)==7 and V|{e(x,y)}==K(U)
+  else:
+   pentjoin(V,U,4);C={u for u in U if sum(u in f for f in V)==8};assert len(C&L)==len(C&R)==2
+ # All source pages are actual after discarding the optional edges.
+ print('LOCAL',i,'order',p+1,'actual sheets',list(map(len,W)))
+```
