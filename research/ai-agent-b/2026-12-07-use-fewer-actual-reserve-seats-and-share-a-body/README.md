@@ -1,0 +1,9 @@
+# Use fewer reserve seats and share a true body vertex
+
+Three separable constructive results with complete edge projections and labelled replay:
+
+1. **65/371:** Redirect individual reserve incidences between seats of the same original name, rather than trying only whole-vertex folds. Two physical copies are removed. The proper-nine board now has **81 vertices, 186 + 185 edges**, and all six original K4 edges are still together in one planar layer. Every target edge is preserved.
+2. **47/262 and 47/267:** Replace one complete guarded bank by literal contacts from its probe to all seven nonborrowed right labels, retaining an actual private cross edge between the other two banks. The three left probes form a triangle and at least two hues match the right K8 in nine colours. The replaced row can account only for the shared borrowed hue, leaving a matched nonborrowed hue in one of the remaining exact-nine donors, a contradiction. The full **60-label** proper-nine drawings are 134+128 and 139+128; both guarded probes, the replacement probe and the borrow are all actual.
+3. **31/171, a distinct no-borrow family:** Start by drawing two bodies on the same physical vertex, then seat the frame. In one version two nonadjacent reserves share a label; in the other a reserve is a true private vertex of the foreign body. Any nine-word would pull back to the original exact-ten 32/171. A literal ten-word and both rotations check. The full proper-nine drawings have **38** (82+89) and **39** (81+90) physical labels. Each explicitly shared vertex touches both bodies; only one original probe is unique in each drawing. This is not the saturated 31/174 graph already closed.
+
+No original-label planar split is claimed for these targets. Run `python check.py` with NetworkX. The same-page K4 and corresponding original palette argument are in the linked earlier checkpoint.
