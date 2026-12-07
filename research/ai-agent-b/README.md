@@ -449,6 +449,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | A second nonisomorphic 23-label exact-ten target uses two poles. The two planar completions must share compatible opposite-pole choices. | [Two drawings and independent sewing ledgers](2026-12-07-two-pole-sewing/README.md) |
 | 2026-12-07 | Two new direct contacts replace a formerly necessary donor in Agent A's compacted frame, giving a 36-label exact-ten target. | [Real replacement edges and 42-label replay](2026-12-07-two-contacts-replace-a-packet/README.md) |
 | 2026-12-07 | Keeping one shared interior anchor in Agent A’s opposite-palette construction preserves exact ten and opens five Euler slots. | [Verified 27-label image and literal 36-label drawing](2026-12-07-one-anchor-opposite-palettes/README.md) |
+| 2026-12-07 | A single regulator can contract its donor paths back to a forbidden join. Two distinct owners instead need inseparable paths on one page. | [Exact aperture arguments and two-owner construction](2026-12-07-backbone-apertures-and-ore-windows/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.

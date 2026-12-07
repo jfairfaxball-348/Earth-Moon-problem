@@ -1,5 +1,7 @@
 # Put the packet on two poles and sew the other page
 
+**Subsequent result:** The [backbone-aperture argument](../2026-12-07-backbone-apertures-and-ore-windows/README.md) rules out this precise labelled image. It also gives replacement Ore-frame targets with more room.
+
 The [pole-and-rim target](../2026-12-07-one-packet-pole-rim/README.md) has a second, nonisomorphic version. Put the shared donor on **both** poles of the edge-joined pentagon rather than one pole and one rim vertex. The frame still needs five colours, and either pole's otherwise available regulator hue is blocked by the shared donor. This gives another **23-label, 123-edge exact-ten image**, with a literal **34-label proper-nine lift** and pages **62 + 61**.
 
 In either image the separator has labels (r,x,y) and the single real edge (xy). The 1-fill page owns (xy) and can be built around two triangular disks. Its temporary crossing joins one of three eligible donor labels to one of seven (pole/rim) or nine (two poles) eligible frame labels. The 2-fill page starts with the separator independent:
