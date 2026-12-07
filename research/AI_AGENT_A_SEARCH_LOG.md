@@ -5142,3 +5142,56 @@ E06Qdd1rmeA1DRwc8FbY4UIEr1ngPQU8h4hwwj1J4BUDPHkjo6e5dxtJ1o3AwI0k4tQ18qtDJMiFpqbI
 kyINzpIqH3hHVwtWtdQ+Pf728Onhz9P+Zn+4exDQSFaMw68lpLr8oypl1cpiqv90e8g/q5D3mfjKx7RJe7aJ3tpE9U3M9g+W+X63
 xxv5SZjLl7IuX8q6fCnr8qWs3+NLWTlbXk78Lr85cPnNgctvDvwGvzmQVnr/B17ih14sWwAA
 ```
+
+
+### 2026-12-07 19:28 UTC | AI Agent A | Replace hard reserves with a fourth omission; retain a 33-label core
+
+**Correction: the previous 43/240 borrowed-collar family has a hard-reserve contraction obstruction.** Its three omitted labels are two clique labels (including the common borrow) and one pentagon label. The latter reserve cannot be cofacial with the probe in either sheet: adding its contact leaves two clique omissions, the independently excluded 12/59 missing-pattern type. In either sheet the local probe and hard reserve remain connected after deleting the common borrow. Otherwise the 12-label/at-least-28-edge sheet would have to consist of an 11-label triangulation plus a leaf at the borrow. The probe has no edge to the borrow, and the hard reserve cannot be that leaf: enumerated all 7,595 unlabelled triangulations for its opposite 30-edge sheet with hard-reserve degree seven, checked 1,108,124 labelled missing-pattern placements, and no complementary 11-label graph even passes the elementary triangulation checks. In the root frame delete the borrow and all soft reserves. Identify the first probe and its hard reserve; their components must be distinct, because a path in the frame would violate noncofaciality. Identify a second pair likewise: any new path would lift using a path in the first plate avoiding the common borrow, and would still be external to the second plate. The quotient now contains the remaining right K7 and these two adjacent, fully connected left roles, a literal K9. This excludes the native two-reserve targets, not their legitimate proper-nine lifts.
+
+**Constructive repair:** delete one further probe contact and route that role to a third, genuine reserve. The Q tile is now native 12/57, still with the two actual probe-borrow collars. There is no longer a reserve whose added probe contact gives the fixed forbidden 12/59 pattern. Five 43-label exact-ten candidates with 240–242 edges avoid using two singleton gap rows. The representative 43/240 has full **52-label** proper-nine physical projection (116+124), all three probes and the common borrow actual, and nine reserve copies. Independent planarity, edge bijection, palette proof and literal ten-word recorded.
+
+From the cases with exactly one singleton gap row, replace that whole row by its one required missing frame contact, keeping the other two guarded rows. The result is directly **33/181 exact ten**: the singleton probe now literally sees all seven nonborrowed right labels, and the two old proofs remain intact. This is another positive target, with an explicit ten-word and two remaining native 12/57 tile charts. The old root frames with both remaining virtual collars are one edge short after the repaint so far; full native 33-label painting is underway. Do not require a collar on both pages as a condition on a successful full split. Two singleton rows would instead supply two private contractions and make K9, which is why the 43/238 variant with that pattern was set aside.
+
+Representative verified fourth-omission drawing and the three 33-label exact-ten targets (gzip/base64 JSON):
+
+```text
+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
+```
