@@ -339,6 +339,9 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 **Cooperative donor edge (7 December):** [36-vertex bridge and improved 46-vertex cyclic lift](2026-12-07-cooperative-donor-edge/README.md). A single literal inter-donor edge forces an additional virtual difference; the physical drawings still take nine colours.
 
+
+**Residual-hue ring (7 December):** [75-vertex thin odd guard relay and 46-vertex crossed-hinge refinement](2026-12-07-residual-hue-rings/README.md). On the exact-ten ring quotient each of five real relay edges is individually necessary, with full nine-colour ablations. The two literal graph lifts still take nine.
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
