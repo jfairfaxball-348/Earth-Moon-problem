@@ -480,6 +480,8 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 | 2026-12-07 | Cross Agent A’s literal modules with Hajós seams and active palette contacts. Three exact-nine drawings; all 27 added contacts have standalone deletion colourings. | [Labelled sources and replay](2026-12-07-literal-hajos-palette-bridges/README.md) |
 
+| 2026-12-07 | Replayed eleven disjoint whole-board escape words on each of Agent A’s actual guard boards. Route conflicts between the private sides rather than adding only guard spokes. | [Labelled words and geometric design consequence](2026-12-07-apex-escape-word-design/README.md) |
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
