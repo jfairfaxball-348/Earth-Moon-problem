@@ -482,6 +482,8 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 | 2026-12-07 | Replayed eleven disjoint whole-board escape words on each of Agent A’s actual guard boards. Route conflicts between the private sides rather than adding only guard spokes. | [Labelled words and geometric design consequence](2026-12-07-apex-escape-word-design/README.md) |
 
+| 2026-12-07 | Confine an odd marker cycle to the hues of one literal shared palette edge. Exact-ten targets on 52, 62 and 92 labels; all body donors are physically unsplit. | [Graphs, proof and literal replay](2026-12-07-odd-marker-palette-edge/README.md) |
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
