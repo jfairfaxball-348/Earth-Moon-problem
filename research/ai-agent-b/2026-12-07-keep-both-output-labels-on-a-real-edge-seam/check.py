@@ -83,7 +83,7 @@ def inspect(z,root):
 def check_lift(z,q):
     W=[{tuple(f)for f in z[f'edges_part{i}']}for i in (1,2)]
     n=z['n'];J=z['quotient_map']
-    assert n==381 and list(map(len,W))==[973,965]and not W[0]&W[1]
+    assert n==378 and list(map(len,W))==[967,971]and not W[0]&W[1]
     assert len(J)==n and set(J)==set(range(325))and J[:20]==list(range(20))
     for H in W:
         G=nx.Graph(sorted(H));G.add_nodes_from(range(n))
@@ -102,4 +102,4 @@ if __name__=='__main__':
     root=json.loads(gzip.decompress(base64.b64decode(old.read_text())))
     z=raw('exact-true-seam-five-bank-325-1938')
     inspect(z,root)
-    check_lift(raw('true-output-seam-lift-381'),z)
+    check_lift(raw('true-output-seam-lift-378'),z)

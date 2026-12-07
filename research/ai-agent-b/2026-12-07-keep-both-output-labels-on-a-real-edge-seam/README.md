@@ -7,8 +7,8 @@ exact-ten graph has a real edge between the two common output
 labels, drawn in its existing five-bank frame. This is a true
 edge seam, not a required vertex identification with no drawing.
 
-The complete **381-label** proper-nine lift has actual planar
-layers **973+965** and covers every target edge exactly once.
+The complete **378-label** proper-nine lift has actual planar
+layers **967+971** and covers every target edge exactly once.
 Both common outputs occur as single actual labels across all
 five rows, not just as aliases. Probe copies still remain.
 
