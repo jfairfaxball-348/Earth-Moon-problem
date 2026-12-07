@@ -435,6 +435,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 **Scalable five-colour shell frames (7 December):** [An unbounded frame rule and the first folded drawing](2026-12-07-ore-spare-shell-frames/README.md). The checked first lift keeps every edge of the 95-label exact-ten target, with a proper nine-colouring on the actual sheets.
 
 
+| 2026-12-07 | A single triangulating crossing across a matching separator pins a real K4 and two separate disks. The 24-label exact-ten target has 84 rooted interfaces to build from. | [Pinned disk construction and literal controls](2026-12-07-sealed-crossing-aperture/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
