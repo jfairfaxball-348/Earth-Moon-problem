@@ -510,6 +510,8 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 | 2026-12-07 | Start the sparse Ore frame on Agent A’s already guarded wing. Exact 49/279 and 56/320 images retain all 241 source edges in their literal lifts. | [Wing-first drawings and replay](2026-12-07-guarded-wing-first-frame/README.md) |
 
+| 2026-12-07 | Place A’s real three-anchor capsule at the tail of an eight-colour frame. Exact 56/322 and 63/363 images; both complete capsule drawings survive in the literal lifts. | [Capsule embeddings and replay](2026-12-07-three-anchor-tail-sockets/README.md) |
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
