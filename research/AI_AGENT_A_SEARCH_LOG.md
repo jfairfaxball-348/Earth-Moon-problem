@@ -4961,3 +4961,63 @@ r7R60/f7YB+pO05Z7kM8uE38wInBCcctC4sl9zOlPLhnt6Z/BdK8+GpGknnSZkol+Uc5+3J5/cfXs/Pb
 wiQpTzqyXZ8Ox/91uK0JcDjk+0HehsPqCF52wzyMQd/Q0jVu+rfu1iq7rGbUWFc8FO0JojkfLC5bnRg3wkysd800O7phxYOJ70pN
 cdzp0sjuXWmX7e4+02WW2/PLOzre9u+/ffsPIkQBysuKAAA=
 ```
+
+### 2026-12-07 19:03 UTC | AI Agent A | Four banks and one output, exact 82-label family
+
+The shared-palette argument can spend one exception on a completely unguarded left vertex. Keep the actual left K5 and right K8, leave one left probe unguarded, and reduce the common outputs from two to one. The shared colours in any nine-word are still at least four. The unguarded probe can absorb at most one; the borrowed right vertex at most one; the single real common output at most one. Any remaining shared probe colour is blocked at its own reserve by the corresponding right vertex, and the covered exact-nine donor then has no vertex left where that colour can occur. This gives a smaller true chromatic argument, not a geometric identification assumption.
+
+Constructed five exact-ten graphs on **82 vertices**, with 471–475 edges, using four copies of the literal **19/85** exact-nine donor (Q plus one K9-minus-edge Hajós lobe). Each row has two native root omissions and a third omitted mark covering both lobe eight-cliques. The representative 82/474 graph has a full **107-label** proper-nine physical drawing with planar pages 241+233 and a bijective edge projection, with the borrowed label and only output label both occurring exactly once on their real shared edge. There are still probe and reserve copies. The other graphs reuse different actual unguarded probes. The 20-label native bank charts are independently being redrawn; initial best 100 of 101 edges. No lower-bound change.
+
+Useful boundary warning for a seemingly easy three-bank shortcut: let three adjacent probes share a K7 palette, using two reserves per probe for its nonneighbours. Simply separating all reserve spokes into one page and all original probe spokes into the other cannot work if the reserve pairs are available along a seam. Contract each reserve pair in its page (the corresponding probe is isolated there), then relabel that pair as the probe. The resulting two planar pages would cover K10, restoring the known obstruction. A constructive interface must have true interactions across the probe/reserve ports; just making them separable on different pages undoes the chromatic advance.
+
+Representative exact graph and full proper-nine physical drawing (gzip/base64 JSON):
+
+```text
+H4sIAAAAAAACA+2b224cNxKGXyWY675onoqk7/IcQSDI9sQRIktaWd5gEfjdl6z62N1zUmR7kWwSQ0L/w1Oxp8hiFcl/ftvd7V4V
+P+32b9/tP+xe/fDDPLkfp/b0+gz6jPoUfWZ9utnA6rrUwGkTp02cNnGT5Ys+sz61oRstXDGo1t7KvDMwcd7keRPo6clEepPpTYo3
+KcGkBJMSeKkuxU/2TPoUfWZ96lt5+zreXq5VjgakrH6wBqEYVIVozaM1j97AOosmJZqUaFKiSYkmJXYpQV8r6GsFfa1grxXstYK9
+VqtmmckykzcIBtGAmiYrmbBUDKwzMSliUsSkiEkRkyJdSpzsKfrM+iz6rPrUV4z2ig2CQTTojdJkz6zPos+qT22arGmyyqLVRKuJ
+VhOrJlZNrFrWClkrZKuQrUK2CkWLihUVK2rgDYJBNOj1q9WsVrNazQbZoCp4q+KtTOdltXlZbV5Wm5fVpky1KVNtylSbMtWmTLUp
+U23KVJsy1aZMtRGuNlLVRqraSFUbqWojVW2kqo1UA+tIrCOx5tmaZ2uerXm25tmaZzUqrLmjWpczLbhhrN7U0bEYmr16DNZjsR6T
+9disx2g9VuuxV4/BeizWY7Iem/VmtC6YITaMpONIJ1DADBZQ5UfeO5peOzowgBFMoIAqp01gATM48quhqrijAz0YwAgmEHkZeRl5
+GXkFeUXlCf0L7YX2QnuhvdBeaC+0zyyTGb1n9J7Re0bvGb1n9J7Re7Z53BE5ATkBORE5ETmJdBpp5CbkJuSavjP6zrZQdUS+kC8j
+TX8Z+Rn5Gfmm74I7KczLwrwszMvCvCzMy8K8xMA7OtCDAYxgAkc7Xc1na9fRgwGMoPoAPJvHtXl8m8e5eezHYz/er/nqPAL5gfxA
+fiQdSSeQcfeMu2fcPePuGXfPuPtCvUK9Qr1CvUK9SnmlvFJerTzMlt/Rg5qPTw445YCdh2jLZkcBM1jAaqjzraMDPRhB5ETkRORE
+5Ji/TfST6CfRT6KfRD8J+UI9oZ5QT6iHXQTsIuQl394zI6dQXigvlBfK8Q0B5xDwDnG2dEdNO5D1MLIeRtbDyHoYWQ8j62FEPxH9
+RPQT0U9EPzFRnihPlCfKhXwhX8jPpDPpYphmWwc6BjCCCRQwg8VQPWBHByJHkCPIUTeYHP04+nH04+jH0Y+jH0c/zhxu8rTztPO0
+87TztCPaSoRbiXgr4UdSXNMZ1H4S+Yn8RL6QFtKsg4kIIBECJGKARBCQiAISYYCgJ0FPgp4EPQl6Eke5o9xR7ij35HvyPfnEh0KA
+KBEU848dC1gNdb3u6EAPBjCCAiInIycjpyBH/ZrgFwS/IPgFwS8IfqGjyi/UK9Qr1CvUI1QSYiWpa34Au5w8W3lHDwZQyx35jnxH
+viftSQeQeCATD2TigUw8kIkHMvFARj8Z/WT0k9FPRj85U54pz5Rnygv5hfxCfiVdLV3mjj9Ou6d92yr2beDUJLS/tg5NzWam5v+m
+oLktIKesrREtt62ErVZbp9qnpPXbJqblV0Vpn2LLbaE/LZzW9/pZ9FOvZz2KyvEtFbSlU+mJt+jtg9bQjevu7f3d/ePu1W99d9sc
+9O7hmt1t36z6dc86ExuydT3dtJZ103q4b6wn+8axgbPdVj3ZO5Wzm6Gx49nsdWxf0+PuCI54fMTfIx6XbVweqM9GsSNxrCOuXdLE
+nY44sqXbh2Xnv93zp5Odf9FnPTgFsBbOmjirzdY+b/bdcbPjts1o3Gx5y7LDPNggCnu9su71DnZ3bN2225Ww3ba4Zbvi2Ja4uN3G
+hFV9BfUQji9qIrx2hKENuz2cnJh8vt78OfWlAy3mrTL9s0crB3N1q/HT845ycQ7HC0cR5cKszs/M7aNxvLC1P7OZf+kAx6OBPrCT
+Zwb+rP1sJsRZOzozUc7a1WYCyYWJlE8n1LS7u7nbt+nUNKQL38yS2BfUwDLZF9Be2trv3u/vPur00y846etMKtzkLtOyLhNlzIq6
+jJwNSkbdi9L76/xSxuQ+L1/H40xJa/rh/uPjm/1m+VVTuXq4fnxyQ+a3NfjMGrxRlP+6leWftyJPuzf3t23i3dy9q59hRmOu7r5/
+t797+u7775x7FeJu2v3cBLX8uQUT+9v90/7t1b+u+vBoDKQxBtm/1DW/T8Jdy7i9fz0yLtjP7vbmaf94fXv1+vHGWusU/vRp2j3e
+/9pN77f+oRvR/fubp5ZuEurUFGvZruH+w/7x361pE7/79f7xLV/7MPiqS/hVlgBM/s/dFzcCX+rFvDV/iTMLVvXyKberLzrDrr9z
+eF0vnlrXM8fVdWNFM8dZX+r+xu3K57pBlPhid4gmv9gtosQT94jyFreTl+O9ht2A99fvd6+eHj/um+m8v354aHa7cTKoYZkS3u4r
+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
+v2E9AAA=
+```
