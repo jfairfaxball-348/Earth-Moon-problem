@@ -526,11 +526,13 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 | 2026-12-07 | Retain the woven 111-edge subdrawing but replace the fully guarded terminal with a second true virtual seat; exact 44/246 and 44/247. | [Fixed-page path check and replacement targets](2026-12-07-woven-second-virtual-centre/README.md) |
 
-| 2026-12-07 | Balance four residuals in every Hajós lobe and use five leaf donors; exact-ten 127/736 gives both halves drawing slack absent from the closed 85/492 and 64/367 controls. | [Forced path and constructive replacement](2026-12-07-balance-the-residual-lobes/README.md) |
+| 2026-12-07 | Closed: the 127/736, 85/492 and 64/367 disjoint residual controls retain exact ten but fail the [private-leaf cone reduction](2026-12-07-private-leaf-cone-reduction/README.md). | [Forced path and constructive replacement](2026-12-07-balance-the-residual-lobes/README.md) |
 
 | 2026-12-07 | Fold Agent A’s native star lifts to 30 and 38 physical labels, and certify both exact targets are edge-critical. | [Drawings and 334 checked nine-words](2026-12-07-fold-shared-native-stars/README.md) |
 
 | 2026-12-07 | Share one native guard-avoiding centre across both terminal windows, giving exact 34/187 and 33/183 targets with checked drawings. | [Three labelled overlap controls](2026-12-07-share-the-terminal-centre/README.md) |
+
+| 2026-12-07 | Private residual leaves force a constituent cone. Build real shared-hinge exact 42/238, 62/356 and 72/415 replacements with checked lifts. | [Cone proof and three physical drawings](2026-12-07-private-leaf-cone-reduction/README.md) |
 
 ## Where to pick up
 

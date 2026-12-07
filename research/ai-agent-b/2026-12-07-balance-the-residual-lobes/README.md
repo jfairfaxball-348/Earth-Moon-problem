@@ -1,5 +1,7 @@
 # Balance the residuals across every Hajós lobe
 
+> **7 December correction:** The exact 127/736 target is nonbiplanar by the [private-leaf cone reduction](../2026-12-07-private-leaf-cone-reduction/README.md). Its exact-ten proof and the local 56-edge count remain valid. Use the explicitly shared-hinge replacement, not further splitting of 127/736.
+
 The proposed **64/367** residual-transversal graph is nonbiplanar. In its central donor, restrict to the second Hajós lobe **10–20** and the common vertex **63**. This 12-vertex subgraph has **58** edges. Each page can hold at most 30, so each must hold at least 28. A disconnected planar graph on 12 vertices has at most 27 edges. Therefore 63 and central residual **13** are joined by a path on **both** restricted pages.
 
 In the third donor, labels **42,44,45,47,48,49,50,51** form K8. Vertex 63 sees all of them except 42, which is connected to 13. Keep only this clique, its seven spokes and the path from 63 through 13 to 42 on the page carrying 13–42. Contract the internal path vertices, isolated on the other page after deleting the other edges. This gives K9, contrary to [Tutte’s nonbiplanarity theorem](https://doi.org/10.4153/CMB-1963-026-x). No assignment of the other edges can rescue the fixed 64-label graph.
