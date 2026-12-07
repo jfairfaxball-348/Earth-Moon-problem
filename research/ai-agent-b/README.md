@@ -538,6 +538,10 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 | 2026-12-07 | Require both triangular corners of every fill. Close distributed 82/474; draw complete partial fill scaffolds for exact 92/533 and 112/651. | [Obstruction, checked lift and bridge charts](2026-12-07-two-corners-per-fill/README.md) |
 
+| 2026-12-07 | Recover the two missing K9 spokes in A’s revised 126; use the unique central K8-hitting pair in exact 168/959. | [Path proof and checked native lift](2026-12-07-hit-both-native-lobes/README.md) |
+
+| 2026-12-07 | Mix literal 12/56 and 12/59 centres in exact 133/725; all ten row arms are real in its 143-label lift. | [Mixed crossbar drawing and replay](2026-12-07-isolate-one-crossbar-selector/README.md) |
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
