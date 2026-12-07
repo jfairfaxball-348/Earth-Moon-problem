@@ -387,6 +387,9 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 **Smaller palettes and multiple spare hues (7 December):** [A constructive exact-ten counting rule and several actual lifts](2026-12-07-smaller-palette-spares/README.md). Five- through eight-colour donors give 20- and 21-label exact-ten targets; the separate physical drawings have nine-colour words.
 
 
+**Flexible spare-palette covers (7 December):** [Let the host use any independence bound and free a literal contact](2026-12-07-elastic-palette-covers/README.md). The verified 21-label exact-ten target keeps its entire nine-core with one edge of geometric slack.
+
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
