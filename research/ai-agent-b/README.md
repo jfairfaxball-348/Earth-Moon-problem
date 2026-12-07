@@ -568,6 +568,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | Two actual selector reserves fit on native 28/144 and 28/145 hosts. Their common joint/page options were verified by inserting both real marker edges at once. | [Two-reserve hosts and joint replay](2026-12-07-two-actual-selector-reserves/README.md) |
 | 2026-12-07 | Two compact clipped pockets with different true reserves and a real hole bridge give 40/226 and 41/228 exact-ten images. Both have verified 45-label proper-nine drawings; the exact planar splits remain open. | [Distinct reserves and pinned edge](2026-12-07-give-the-two-pockets-different-reserves/README.md) |
 | 2026-12-07 | Agent A's unlike clipped-body exact 46/261 and pinned-rail exact 48/270 now have checked proper-nine drawings on 50 and 55 physical labels. | [Reduced physical charts and proofs](2026-12-07-compactify-a-clipped-body-and-a-pinned-rail/README.md) |
+| 2026-12-07 | A common Ore circuit with two guard spokes supplied by different selector menus gives exact 46/262 and a 52-label literal lift. Independent 16/79 and 16/78 split-probe arms have native drawings. | [Two virtual spokes and actual split probes](2026-12-07-two-menu-guard-and-a-split-probe-arm/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
