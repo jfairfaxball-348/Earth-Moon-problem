@@ -463,6 +463,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - 2026-12-07: [Literal hybrid guards and centres](2026-12-07-literal-hybrid-guard-centres/README.md). The actual 17/89 component includes both guards and two centres, with disjoint pages of 44 and 45 edges and no split labels.
 - 2026-12-07: [Rooted hybrid frame joins](2026-12-07-rooted-hybrid-frame-joins/README.md). Two exact-ten 72-label targets; one physical drawing contains the complete unsplit 17-label guard-and-centre module on its original pages.
 - 2026-12-07: [Saturated donor face contract](2026-12-07-saturated-donor-face-contract/README.md). An independently replayed proof rules out the exact 71/413 guard zone without assuming any outside frame geometry.
+- 2026-12-07: [Triple-bank equality screen](2026-12-07-triplebank-equality-screen/README.md). The eight-colour, clique-six frame remains a design input; an external proof rules out only the 17/90 saturated two-port shell.
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
