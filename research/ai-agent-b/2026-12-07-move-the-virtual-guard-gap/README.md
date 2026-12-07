@@ -1,0 +1,13 @@
+# Move the virtual guard gap
+
+The specific widened **46/262** two-menu star whose best checked native restriction had **253 edges** cannot have a full planar split. No Euler or search timeout is needed. This certificate refers to the archived labelled graph only, not all widened stars with these counts.
+
+Two of its nine-vertex pockets are (K_9-e), with missing pairs ((29,30)) and ((26,34)). An exterior path between the missing endpoints on either sheet would restore an edge by contraction and make (K_9) biplanar. In the third pocket all missing edges go from guard 26 to holes **43, 40, 41, 45**. If each of the four holes has an exterior guard path on at least one sheet, contract their union rooted at the guard on each sheet. Every interior vertex of those paths is outside the pocket, so the contractions restore all four holes without identifying pocket vertices. This again gives (K_9). At least one of those four holes must therefore have no exterior guard path on either sheet.
+
+For each possible protected hole, encode the necessary separations using one reachability bit per exterior vertex per sheet, and one sheet bit per literal edge. Actual same-sheet edges propagate equal reachability bits; the two specified endpoints have opposite bits. All four resulting formulas are unsatisfiable, with four independently checked short DRAT refutations. A valid split would satisfy at least one formula. The proof gives no closure of other images or their literal proper-nine drawings.
+
+**Constructive implication.** Keep two virtual guard exclusions but place one at an actual Ore terminal, not at an ordinary common-atom vertex. This changes the guard-to-terminal path used in the obstruction without dropping the colour requirement: the older or newer selector menu still makes that terminal's hue differ from the guard's. The [nonadjacent reserve output pair](../2026-12-07-use-separated-ore-reserve-pairs/README.md) is another concrete layout whose restorable links are not governed by these three exact pockets.
+
+Run `python check.py --drat /path/to/drat-trim` to regenerate the formulas and replay the proofs.
+
+**A literal repair.** In the new chart the older probe 14 is an Ore terminal, in place of label 29 on the original right atom. The transfer of incidences changes five exact edges while keeping both virtual guard exclusions and the literal four-edge star. The **46/262** image still requires ten colours. A **52-label proper-nine** drawing (**130 + 132**) retains the complete edge image. All four versions of the exterior-separation relaxation are satisfiable on this changed graph, independently checked. That establishes that the old certificate does not rule it out, **not** that it has a planar split.
