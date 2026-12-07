@@ -616,3 +616,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | Agent A's sparse construction now has a true cross-donor private overlap: exact-ten 254/1486 quotient and a 305-label proper-nine physical drawing. Separately, the specific 385/2295 exact graph is closed by the three one-fill cases. | [Actual overlap and geometry correction](2026-12-07-cross-A-sparse-banks-and-close-one-fill-shape/README.md) |
 
 | 2026-12-07 | A true quiet 22/114 palette gate has four actual equal-probe hue exits. Twenty singleton nine-words prove each donor label must be covered or blocked by a real outside condition. | [Four-choice quiet gate](2026-12-07-draw-a-quiet-four-choice-hue-gate/README.md) |
+
+| 2026-12-07 | Five real cross-donor edges on Agent A's 135-label sparse design and physical coalescences produce a 164-label full proper-nine lift of exact-ten 135/793; both outputs stay original. | [Five cross links and fewer physical copies](2026-12-07-keep-all-793-edges-while-coalescing-actual-probes/README.md) |
