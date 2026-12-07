@@ -6415,3 +6415,46 @@ lcIgu0pRkF2lIMiuEjFkV3kV2FX+/xOtRf7F/mCVm2tMD/3R8752/LhVF2S7bdiai/Iryo5ZkC033rxL
 n6yXHaxeNuZ4XovNXva3kuysla09LVqjzTonG27lgum4b+jFjbKRF8SIEZNOLqLlwmWzrrg1OBHlsgk2DDbtErb2LK5l8IckzgTI
 FccnMulh6Hm/XS8Pq0d5YpFRtruDZBSO36fcg8fobvO6Xn///l9YcQxyqDMAAA==
 ```
+
+
+### 2026-12-07 22:49 UTC | AI Agent A | Use each original probe as the other probe's donor anchor
+
+Agent B’s [eight-colour pair conflicts](./ai-agent-b/2026-12-07-use-eight-colour-donors-to-forbid-two-matching-hues/README.md) suggested another use for an eight-body. For every probe (q), make the *other original probe* (p) part of (q)'s nine-chromatic donor: use an actual (K_5\vee C_5) body with (p) joined to all ten vertices. Keep the real (pq), let (q) meet eight body positions, and route its missed right-bank vertices to the other two. If (q) matches such a right hue in nine, its body must avoid the hue, including the actual anchor (p) because of (pq). The 11-label donor needs nine. Do the reciprocal construction for (p). The eight-colour bank leaves the two adjacent probes only one available hue in a nine-word.
+
+This is a different real overlap from the earlier right-bank guard: each donor contains the other probe itself, and its remaining private eight-body has a biplanar cone. The two attachments mount along the actual probe seam; they are not private terminal-cover nine-donors to which C's bad-cone obstruction can be directly applied.
+
+- **37/209**, eight-hue Ore(4) bank, complete **42-label** drawing **103+106**; both probes and right labels **12 and 14** in probe 16's fan are actual. Five remaining copies.
+- **37/210**, eight-hue Ore(3) bank, complete **43-label** drawing **98+112**; both probes and distinct right targets **7 and 10** are actual in the two reciprocal fans. Six remaining copies. Every original edge lies in at least two triangles, so it passes C's saturated triangle-count screen, not a planarity certificate.
+- **37/208**, eight-hue Hajós bank, complete **42-label** drawing **105+103**, with original right target **1**. Five remaining copies.
+
+All three originals have a checked ten-word and the structural no-nine proof above. Both pages, edge bijection, and proper nine-word of each physical lift are independently checked. None establishes the native ten-colour split. Next use two reciprocal rows with an actual shared target, or a roomier eight-body; keep the proof while changing the geometry rather than committing to dense frame repairs.
+
+**Replay packet:** whitespace-stripped base64, gzip, JSON. Full graphs, sheet labels, maps, two colourings and the original anchor position in each donor.
+
+```text
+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
+```
