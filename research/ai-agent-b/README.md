@@ -674,3 +674,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | A real probe diamond, private four-cycle and four literal collar edges are built before attaching the donors; the sixth probe edge is on the other sheet. Full proper-nine 113-label drawings carry exact 97/566 and 97/569. | [Plant the actual rim first](2026-12-07-plant-the-real-private-rim-before-attaching-donors/README.md) |
 
 | 2026-12-07 | Put one actual probe diagonal below; the entire private rim and all four real probe-to-body spokes now fit on the diamond sheet. Exact 57/322 and 67/387, proper-nine drawings on 64 and 76 labels. | [Compact literal probe diamond](2026-12-07-move-one-probe-diagonal-below-the-literal-rim/README.md) |
+
+| 2026-12-07 | Agent A’s actual shared fans are mounted on two pairs of Agent B’s four probes. Exact **270/1549**, full proper-nine **293**-label drawing (766+783), with a 13-label right bank and 13 genuinely shared two-probe donor bodies. | [Two paired common fans](2026-12-07-marry-a-common-fans-to-the-four-probe-right-bank/README.md) |
