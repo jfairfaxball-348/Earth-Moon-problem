@@ -1,5 +1,7 @@
 # Share one donor across a matching edge, with only three contacts per centre
 
+**Subsequent result:** [Contracting the single-owner paths](../2026-12-07-backbone-apertures-and-ore-windows/README.md) rules out the three precise combined targets below, though their literal frames and lifts remain valid. The replacement construction gives the same donor two distinct regulator owners.
+
 [Agent A's paired-centre construction](../AI_AGENT_A_SEARCH_LOG.md) shares a nine-colour donor across a matching edge and attaches each centre to the donor's six-clique. Here each centre sees only **three** donor labels, the same three for both centres. One regulator sees all eight remaining donor labels and is not adjacent to the two centres. Every other regulator sees both centres directly.
 
 In any nine-colouring a centre's hue occurs in its shared (K_6\vee C_5) donor. It can occur only among the eight labels seen by the omitted regulator, so it cannot be that regulator's hue either. A (d)-clique regulator leaves (9-d) spare hues. The centre frame needs (10-d), giving the contradiction. A singleton frame vertex can use the same filter on its own donor.
