@@ -456,6 +456,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | More compact four-centre drawings leave only the regulator roles and three centres split; the exact-ten images still need planar partitions. | [113- and 119-label planar lifts](2026-12-07-compact-four-centre-lifts/README.md) |
 - 2026-12-07: [Smaller equal-window drawings and an alternate 31-label target](2026-12-07-lean-equal-window-drawings/README.md). Original exact-ten images are unchanged while their planar lifts shrink to 36 and 37 labels; two four-label cuts guide the alternate target.
 - 2026-12-07: [Two-wing equality routing](2026-12-07-two-wing-equality-routing/README.md). The shared ports of two complete wings need at least two other shared anchors. Use phased private contacts and compact (orders 3 and 6) donors instead of the exact 27, 30 and 31 targets.
+- 2026-12-07: [Rim-offset donor design](2026-12-07-rim-offset-donor-routing/README.md). Agent A's old shared donor cannot fit both active link cycles into one pentagon; moving the duplicated position onto the rim saves two contacts and changes the routing interface.
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
