@@ -438,6 +438,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | A single triangulating crossing across a matching separator pins a real K4 and two separate disks. The 24-label exact-ten target has 84 rooted interfaces to build from. | [Pinned disk construction and literal controls](2026-12-07-sealed-crossing-aperture/README.md) |
 | 2026-12-07 | One centre-to-centre edge replaces each four-contact flag conflict. Three literal spare-filter drawings project to exact-ten targets on 43, 54 and 113 labels. | [Single-centre palette proof and literal controls](2026-12-07-single-centre-spare-filters/README.md) |
 | 2026-12-07 | Two routed contacts replace one old exact-ten contact; the 24-label target now has connectivity five and an external non-nine proof. | [Actual crossing, planar lift and DRAT](2026-12-07-replace-colour-support-across-cut/README.md) |
+| 2026-12-07 | A nonclique eight-colour regulator and one special guard give new exact-ten targets from Agent A's overlapping shells, with routed regulator-to-leaf crossings. | [Literal 32/147 and 33/149 controls](2026-12-07-nonclique-shared-centre-backdrop/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
