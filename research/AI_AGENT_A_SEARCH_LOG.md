@@ -3415,3 +3415,12 @@ Portable delta (gzip/base64 JSON), two entries. For the first apply [removed ori
 ```text
 H4sIAAAAAAACA91VS64UMQy8y6yziL9xc5URJ0HcnfKn0Qj0eA9YwWjUFceVxHbH1c8nX7Ge+NHyz+tJvowSo5Fl8Rm8bowc6EzoEhqURFvsg030IfoQ/XacxYPtAPKgjL+JMYSrUbgJaktPo2mj7J0DX3o1WtkxdtyEawZGy3hQBy2Rx+a0MXjuxenYvSNAGrShFi2WBm3whlMge8rng9F4z99VbL/OvA3Pxm9TI5/5mOLG8GP80SUSajtL5VOqDFXPVOT0a07krlDjNfPX1Ic7YZOqRxbkl6X47Tz1ftd/m/Cejd7M3O878Kcl4PvuyH03unVwUN8CHSsaroLa493ueq+pfuyl91roo53zRsN8sD1QhMc2P6K8aVP4oc0WKrzZPUi2aZxwN6WzxVgIloJDoWHHmbYcK4KcnD4hroZdXF6W8VG3ANf1H15GyoLEf3o81uN6o4hxxKmKaBL7KJPLfikix8ZJJGrbOAkkziCEAWAZlu6DsoMfZyNAEtatgQBzL9tNwDLdwli2CadgZxAyE2MEH5hlBIA/n03qwlIEzjLUMsrgbAcjHMG5vSwTmWW0c1mdRvwXpz1KgrgaT1brbd7oWJQX+FpE3ZqyKOdJF1l3IGXH0LW4OgN6wbeejY7VM+qZTUCrWre8VEdRceaDWcdS8an4XN4OjTucjlDKIRPzqWdJVZO0HFoORMsN/UVpDSmadSLeljfRmxgg9seKKnyuZ+uy1/PUk1q4qbSoLWqLK02uNVxsrhh5UiuSlCFtaGWlxdJy6B2of38ttloMSSvYnDo1dXrqdFLRVrR1vbxLBFjxIr0vDyj84xMv4PX45F8hPi/N8jLENfONS01ycGlwy0+gZ8LtCC4UK3rVA0NTNK/nxUVLH9xHDfSgnP9wGSoTzBAE+9goRemN4ga0TaFUstMQh84cyAtEQI8wwgCRUs+OQLuCQZBWB0kKgYsF2db4IKRoOfSCDFujyxFy/qECcDI+uFDQFE6ImEDC1CEX2B+5QzyRcAomvDsVkIYAnUk5xD44F8ugNHkIXJjwpKVyamkrGUS3CZKBQMI8I9dSIsTFqckZZEaLszNISJU40snTEA1E6fM3Z6IjilALAAA=
 ```
+
+
+**Second complete double ear, opposite sheets.** Flip all local edges in cell 2 of the 346-label drawing; the right pair **(16,18)** fits the quadrilateral on the opposite sheet. Identify both row copies of that cell with native labels **2 and 6**. Independent replay gives **344/1752 (856+896)** with proper nine, retaining the exact 298/1752 image and all 100 actual paired-column edges. Two cells now draw both actual rows and both actual columns. A third did not land in the fixed-layout trial; no universal obstruction inferred.
+
+Delta below is [cell index, original-label alias fold map in the 346-label drawing, new nine word]. Move all edges incident with the cell's private donor or its two aliases to the opposite sheet, apply the folds, then renumber. The ten word is unchanged.
+
+```text
+H4sIAAAAAAACA9WQIRJCUQwD71L9RJs2beZfheEkDHenOFBoVCJ2I3LDeVi624WzGXb185j3hIOqxGdlqR2RkYOupI9i1GIuUyhgWjvCYkUX3kCO2CX4Sl+amrPsn2sgECT3If1udn8Bc70l8nABAAA=
+```
