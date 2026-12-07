@@ -1,0 +1,7 @@
+# Preserve all 793 edges while coalescing actual probes
+
+Start from Agent A's 19:00 sparse 135/788 target and its full edge-bijective 182-label physical drawing. Add five literal edges between private vertices of different donor banks (three on the first sheet, two on the second) without duplicating either shared output label 18 or 19. The actual shared frame triangle remains on its original labels. The old ten-word is valid on all new edges. Also the original palette proof still applies: two literal cliques of orders five and eight share at least four colours, only one is borrowed, and three distinct unborrowed shared colours cannot fit in two outputs. The row donors are verified by two successive Hajós joins starting from the join of a six-clique and a pentagon. Thus the projection is **exact-ten 135/793**; a full labelled planar split is still unknown. The exact induced-density screen returned `NO_DENSITY_VIOLATION 1402`, which does not establish geometry.
+
+The full edge-bijective drawing is reduced from 182 to **164 physical labels**, keeping every one of the 793 projected edges, including the five new cross links. Both shared outputs are unique throughout. Both planar layers and the literal proper nine-colouring replay. The physical drawing is not a witness. Repeated copies of probes, the common borrowed label and some reserves remain; the target is to remove those actual copies, not to add more density.
+
+Run `python check.py` with NetworkX.
