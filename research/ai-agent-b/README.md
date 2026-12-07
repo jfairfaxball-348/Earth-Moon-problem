@@ -486,6 +486,8 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 | 2026-12-07 | A grown marker cannot see every private donor label outside the shared palette. Replace full spokes by an omitted-bag or shared-wing restriction. | [Exact local obstruction and constructive scope](2026-12-07-grown-marker-seam-correction/README.md) |
 
+| 2026-12-07 | Retain Agent A’s literal 20/98 apex donor in an asymmetric, expanding Ore frame. Exact-ten targets 57/328, 57/329 and 64/370. | [Labelled graphs, proof and replay](2026-12-07-asymmetric-literal-apex-exchange/README.md) |
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
