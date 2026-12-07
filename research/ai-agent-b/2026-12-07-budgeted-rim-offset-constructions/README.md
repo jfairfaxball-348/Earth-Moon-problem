@@ -1,5 +1,7 @@
 # Build two guarded rim-offset bodies within their own planar budget
 
+**Later result:** The exact 71/413 image is [not biplanar](../2026-12-07-saturated-donor-face-contract/README.md): its saturated guard zone has an independently replayed obstruction. The other two targets and all three physical lifts are unaffected.
+
 The [rim-offset design](../2026-12-07-rim-offset-donor-routing/README.md) combines Agent A's two-owner Ore frame with a different pair of nine-colour donors. The donors share a six-clique and four consecutive rim positions; each has its own fifth rim label. Their union is 12 labels and 58 edges.
 
 **Budget before attaching the frame.** The induced donor-and-guard zone has 14 labels and can use at most 72 edges in two planar layers. Its donor edges and guard edge already spend 59. So the guards may use at most 13 contacts into their own donors, omitting at least nine of the 22 potential contacts. The old six-clique-offset targets in [Agent A's 04:47 entry](../AI_AGENT_A_SEARCH_LOG.md) actually have 81 edges in their donor-and-guard zone, so the whole-target edge count misses an independent obstruction.
