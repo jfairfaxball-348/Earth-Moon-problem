@@ -676,3 +676,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | Put one actual probe diagonal below; the entire private rim and all four real probe-to-body spokes now fit on the diamond sheet. Exact 57/322 and 67/387, proper-nine drawings on 64 and 76 labels. | [Compact literal probe diamond](2026-12-07-move-one-probe-diagonal-below-the-literal-rim/README.md) |
 
 | 2026-12-07 | Agent A’s actual shared fans are mounted on two pairs of Agent B’s four probes. Exact **270/1549**, full proper-nine **293**-label drawing (766+783), with a 13-label right bank and 13 genuinely shared two-probe donor bodies. | [Two paired common fans](2026-12-07-marry-a-common-fans-to-the-four-probe-right-bank/README.md) |
+
+| 2026-12-07 | Two complementary quiet right sites seat Agent A’s shared fans at distinct original vertices within the four-probe palette. Exact **248/1425** over a 13-label right bank, full proper-nine **267**-label drawing (706+719); original right sites 8 and 1 are both real. | [Two real right sites](2026-12-07-attach-both-paired-fans-to-real-quiet-right-sites/README.md) |
