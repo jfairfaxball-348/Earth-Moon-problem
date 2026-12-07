@@ -587,6 +587,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [Group reserves moved into the Q wing](2026-12-07-move-the-grouped-reserve-to-the-q-wing/README.md): exact-ten 82/471 rewrite retained A’s real 66-edge skeleton; the full split was later closed by the shared-hinge contraction. The original 82/471 and exact 44/249 unary geometries are closed by distinct private routes.
 - [Quiet output seam and stronger grouped cut](2026-12-07-separate-the-two-output-hubs/README.md): verified 21/103 tile accepts an actual centre edge via distinct output components on one sheet. The two-Q-hole 82/471 variant is now also closed by contracting its shared hinge on both sheets. The exact 77/444 two-guard target remains open.
 - [Literal four-hole donor](2026-12-07-draw-the-four-hole-cell/README.md): 20/100 with checked native 51+49 layers and an isolated Q hinge; 78-edge two-reserve frame also drawn. Their particular 82/478 all-Q-reserve pairing is closed, so the native cell is reused with a different interface.
+- [Different guards for each matching gap](2026-12-07-choose-real-guards-for-each-gap/README.md): exact-ten 44/247 and 78/449 with verified proper-nine lifts on 48 and 86 labels; all output contacts use true frame guards. Full splits unknown.
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
