@@ -5598,3 +5598,32 @@ mFEHmpCzUlVyJJRtghqrRP1l4vGS4LAwXmZ3wVE7DWInAs3Bl/Qx3Ek16Jdy38xqe+KJlmol4gaKoZ9O
 zGZqJDGqkU2CsuaUOzr0kR2DS2efCHXqyR7dBjXOmENxKIR/ZZb9rbh72Z2Od+3nwx38f7NdPR/2m+Pdbrv/WG/uVu1d+1TffWjq
 +q7dvhyzPDu2zWndnprVjga9y/VTc3hetdv1cn96fu9G3ibP2mbr5klCFl+//hcQ3zeMiEoAAA==
 ```
+
+
+### 2026-12-07 20:56 UTC | AI Agent A | Complementary isolated vertices, and a precise check of the guard
+
+**New geometry replay from the combined A/B diamond-fork construction.** The first fan's actual right vertex is isolated in its local layer 0 and in the frame's layer 1. Thus each layer attaches as an actual vertex-sum, without spending a virtual collar on either sheet. The distinct **35/191** graph requires exactly ten colours and has a complete **37-label** proper-nine lift, independently traversed at **94+97**. Only the compact second donor's two reserves remain copied. The [earlier unguarded-transplant argument](#2026-12-07-2048-utc--ai-agent-a--reuse-agent-bs-compact-donor-then-share-a-real-right-bank-guard) also rules out its native form: after collapsing the external second probe and a hard reserve, the first fan either restores its only missing edge or contracts to a cone over Q. In the restoration branch K2 joined to the new right bank has 68 edges on 13 vertices, above 66. The new complementary isolation does not depend on that closed quotient and can be reused where the first tile shares another actual right vertex.
+
+**Update on the guarded 33/184 packet just above.** Its 35-label drawings remain verified. Native geometry is now ruled out for the two archived profiles and the six other sampled full host profiles, using a different, explicit finite necessary-frame check. Remove the second donor's internal edges, keeping the actual right guard u and both frame-side reserves r,s. In each sheet no exterior path from q to either reserve can avoid u: its first hit would restore a prohibited missing contact in the second donor. The first fan meets this frame only at p and x; its two ends must be joined in at least one sheet, otherwise identifying them in both sheets cones its donor and yields K9. Contract one such path to insert p-x in the frame while preserving the separation from q after deleting u. This gives a 14-label, 66-edge necessary frame.
+
+For each vertex except u, record two bits for membership in the q-component after deleting u, one per sheet. Fix q=11 (binary) and r,s=00. Adjacent vertices cannot have complementary bits. When bits differ in exactly one position the edge is forced onto the other sheet. For each sheet and each side of its bit cut, retain the guard u as an available common vertex. Sum the planar caps of components in the allowed-edge graph on that side, using caps 0 and 1 at orders one and two. This bounds each sheet independently. In the two archived guard-5 cases (target sets {1,2,3,7,8} and {2,3,7,8,9}), there are respectively **130 and 132** compatible type assignments, **26 and 22** surviving those edge capacities, and **zero** with both forced subgraphs planar. The six other sampled profiles likewise have zero surviving. This is a scoped check, not a claim about every guarded palette. It motivates putting an additional real attachment on the **first** fan so the restoration path can no longer be projected into this small frame.
+
+Diamond-fork reproduced graph and rotations (gzip/base64 JSON):
+
+```text
+H4sIAAAAAAACA9VYy45bNwz9FcPrWVxR7/5KUBRB4xZZdCYYB9kU/feKEnmsqyvZHiCbAAF4xhLP1YPkYfTv+fX828n6l9P58uXv
+y7X88enT9nIyv7+c2JJYJ9aLjWKT2CzWbAqUwVQKI1TFWrFRbBKbxTYKoxTsAdfqS8JBwkHCQcJBykHKQboM+3IKYqPYJDaLba5W
+Xa26Otm8EwonFE4onFA4pXBK4XQHTnfghcMLhxcOLxxeObxyeF1GEJcgLkFcgroEdQn62aCfjeITxSeqT1SfqJ9JMiXpFAZeQVCg
+c0jnWPVuX8zqnvULGRGBIDG3KDE7ZIEcUARKisgAwZeab7l4ckAeKABFoASUFdkNyAA1PotVWazKYlVWz4ZRO5yKDBABtZU6Pd+K
+ElBWJCwOLA4sDixeL6eiBJQVCYsHiweLB0vAjgJYAlgCWAJYAlgCWCJ8I3wjfCN8I3wjfBFbBsFVkQEioOaRMS9jXsa8rPNo09GK
+CKiNIoYIMUQE5DSGKgpAESgBZUUthioyQAQE5hZX5MHswefB58HnwefB58ESsKoAlgCWAJYAFlQLQrmoqPFFsESwRLBEsESwRLAk
+eCR4JHigZlDGaMZo3o1aoLoqu+m8igjIArV5kBALDamojRJ+Q3ZbW1GB52+fVRV7OfSD/JlR3A6iBi3zCsJKu5aSlXbKNBEgiEY6
+qMhKPAbR6CQCdf8gBFaFoO0h7wr5syV9LOT7Uv1MgV4U3q7cTkprV0bpw0UxT8re/WJnjoXtUM72BWtWpuxQkmZFZ1UkaFIQ7peB
+u8l/S+BDUu8TmCbJOqboKh2HJNx1pG7oQBedZ9dwxl1jOeke0fLFZS+4agHzodPTGTYsOr28a+y6/q25BnXtu7RDc/awF9t1XnRs
+pB40Tf7DLVBeNjmrhsZ8qHlZNCVdK0KTFoMm7cT91oGG5uDWEjxuBH6y6HcC745ifhPaTpDvyvBUcs1eXgdRHQW0iWVVxn8+f2Nd
+5IwrSyi/l9wsCVICvsR6kZESvhyDHL0cglz8OWA4dvmi+Tr5Ivlq+AI4IPio+ZBZCviI+Vi4cPG2eZt8sLw8Xg4vhBeomJf0/cL/
+mz07H8q/uBmyKYcYUtzIGudNtJHKyEbpXGa/fn29jNNNN30LFKItbuWHjR3e396+/6xW4NcT/mdk/lcq1k+X5nUhHopsTYu/vr5f
+b1Gyejd5fAD5qSeOWZBsi+2n+fPE5BEC+98HyyxGChgvPczehoysx8h4lxjDg093515sGBPDifWrWKAhUfJw4/tnli498JhC49Uf
+3kXM/IVD0qMGw/Xy59vrF0SDnpBdvKrpybj+xLr9xz4GumNYvWkNb1ldTMRZBsyOwUwfjHbPQma6fQkKWjwYHuLeDtHx5PPgJFrS
+rp52UZIXCZFXVTQ/TAPTB0WLhXrx75fr5f3H5foHykFTSDni2/gtQpr3f/8DfA5ZlJIVAAA=
+```
