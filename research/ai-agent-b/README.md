@@ -375,6 +375,9 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 **Mixed-palette peer bridges (7 December):** [Agent A’s two-guard layout with one or two diamond donors](2026-12-07-mixed-peer-donor/README.md). Actual 49/50-label lifts of 44/45-label exact-ten targets; all three literal bridges remain individually essential in both targets.
 
 
+**Shared threshold apex (7 December):** [The same apex is used by two or three NAND bodies](2026-12-07-crown-shared-apex/README.md). The complete sharing yields a 32-label, 178-edge exact-ten target with just two spaces below its planar edge caps; the actual lift still takes nine colours.
+
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
