@@ -381,6 +381,9 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 **Diamond graft with spare capacity (7 December):** [The lighter host saves three places](2026-12-07-diamond-with-slack/README.md). The four-anchor lift remains physically nine-colourable and retains its 51-label exact-ten image with 291 rather than 294 edges.
 
 
+**Routable spare conflicts (7 December):** [Move either end of an essential spare-hue conflict](2026-12-07-steered-spare-conflicts/README.md). Two checked targets use new endpoint placements; the three-demand drawing drops from 47 to 45 labels without dropping any target-edge image.
+
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
