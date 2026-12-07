@@ -440,6 +440,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | Two routed contacts replace one old exact-ten contact; the 24-label target now has connectivity five and an external non-nine proof. | [Actual crossing, planar lift and DRAT](2026-12-07-replace-colour-support-across-cut/README.md) |
 | 2026-12-07 | A nonclique eight-colour regulator and one special guard give new exact-ten targets from Agent A's overlapping shells, with routed regulator-to-leaf crossings. | [Literal 32/147 and 33/149 controls](2026-12-07-nonclique-shared-centre-backdrop/README.md) |
 | 2026-12-07 | The replacement contact, not the routed bridge, carries the nine-colour obstruction. The fresh exact 24/129 target leaves its crossing free for geometry. | [Independent ablations and exact-ten proof](2026-12-07-flexible-cut-crossing/README.md) |
+| 2026-12-07 | Requiring two indirect regulators per centre gives three-connected exact-ten targets with nonclique regulators and real planar lifts. | [Two physical drawings and independent replay](2026-12-07-two-indirect-spare-supports/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
