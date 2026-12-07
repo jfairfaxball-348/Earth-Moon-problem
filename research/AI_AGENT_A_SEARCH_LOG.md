@@ -6364,3 +6364,54 @@ cPr6aAHKkzndPt7/kE/W3Y9v3zbSiPTaTzcPp8fT883nMf56PH2/4TcSqur9881Ponq3ye1f9D+Z+7dd
 2qvfR7RDaeYdfg1tUy9RDp1rIy//jsrB7HargOC1oP/EYmxqPn8d/ScR/lMI/yWE6wv+YwqKvku5ZndLH+w/T5911YcfiMyb33q4
 ZmFDryvMaj4rI1ym78vNjy8v/wXD2gwa9CIAAA==
 ```
+
+
+### 2026-12-07 22:35 UTC | AI Agent A | Seat a compact donor at a real right-bank clique anchor
+
+Use the sparse 15/55 eight-colour Ore carrier, not the closed 54-label architecture. Its first broken K8 forces the deleted-edge endpoints equal in seven colours; their joint split neighbourhood is a K7, forbidding the common hue. The adjacent probes use the common-fan argument to exclude nine. The exact-ten parent is **61/337**, with verified 64-label lift 167+170 and original double-fan target 9.
+
+Identify original right vertex **2** with donor position **17**, a clique vertex in the compact donor assigned to missed target **7**. The overlap uses the actual probe-15 contact. The no-nine conclusion pulls back from this nonloop quotient to the parent, and a new literal ten-word gives the upper bound. The checked graph is **60/336**, with proper-nine drawing on **63** physical labels, independently checked planar pages **166+170**, and bijective edge projection. The anchor occurs once, shared by the right bank and donor; target 9 remains actual. The drawing still uses three copied targets, including 7. This verifies the physical attachment, not original biplanarity.
+
+Agent C's separation test does not apply across this donor as if it were wholly external: after removing the shared clique vertex, the remaining private part has a biplanar cone. The other external donors are not excused from C’s test. Build further around real frame anchors instead of reopening the closed contact repairs.
+
+**Replay packet:** whitespace-stripped base64, gzip, JSON; parent and anchored graph, edge lists, physical pages, maps, both proper words.
+
+```text
+H4sIAAAAAAACA91bTXPjOA79LzpztsRvMj9gT3Pd01TK5U486Uw79qztbB+6+r8vAD7ZMk21lThTs9uH1rNIAEIoCXgA1d+65ebh
+83bX3X3r9ruH7q7b7laL3fPT58PCGN0vlvv96uXTevW4MNr1i3/+69df//HHfrvpVLffvu4eVovn7s6qbrfdHrq7oFW3XT8uVo9P
+qz2N26i633fLl9Xi6XW5e+zujOoet5vtbjjXLLDcLA7L3dOKDNDpfrV86e5+0/5edRsy2avuZfknjfRKK6OscsqroKJKKitNg1pp
+o7RV2intlQ6KjOqkdFamV4Z0jDJWGaeMVyYoE5VJymRle2W1smTSKuuU9coGRR7bpGxWrldOK2eUoys65bxyQbmoXFIuK98rr5U3
+ylvlySGvfFA+Kp+Uz+Sb+EV/ABbiN3Le3Cs6Wjk6OXo5BjlGOSY5ZjnqMq15Xou2Fm0t2lq0tSqzUY66L6ALFBVddHRR0kVLjBox
+Z8ScEXNGlfEoR12GIKsxmApkAdMX0AVMgWLWFLumWDFsxcq1rFzLqjIS5ajLkFzLybxT5XeUoy5DMu9VOUY5yowvM0HGQhkLZSwO
+IP7E4k+SNU5lxVJZsVRWLJUVS2XFUrGVipFcFHJRyEUhF4VcFOihywK2SNoiaYukLVas3K8ed6rHrepxr3rcrOHe0+MyoOgNt3a4
+t8PN5ecRiHE/jCcguyYvC9ABPVCuYzGOu6JxWzTugsZt0P6EEZiAuaA8HowaaIAWCH0DfQN9i3nrgB44zMO+g30H+w72HfQd9B30
+HfQd9D30PfQ99D3kPfzz4l+AnwF+BvgZ4GeAnwH2A+wH2A+4LwH2A+wH2I9Yv4h1i1i3iHWLWDc8yoyin7DeCXoJegl6CXoJeqm8
+A4yin6GXoZehl6GXoZfxLvd433u88D3e+B6vvMa4xrg+jXughJQhUgyhYogVCBYSs4EeKOMO5w7neI4krgNzQXkHGTXQAC3QAT0Q
+duT9lCRRsNhJsJNgJ8FOgp0EOwl2EuwgFhgEA4NowGiBDuiBASjBsS96jAZogQ7ogQEoehryGvIa8hryGvIa8gZyBnIGcgZyBnIW
+8xbnDnIecgHjqbynhPKeMmqgAVqgA3pgAMKOvLeSk4EGaIEO6IEByHqSyIEGaIEO6IEBGIGir6Gnoaehp6GnoaehZyBnIGcgZyBn
+MW4xbk/jESjXdZh3mHeYd5j3GPcYR3wTmgKU8wjMJR4xaqABWqADemAARuBgh++rUCCgAVqgA3pgAEZgAood5C2PvOWRtxg9MAAj
+MAFF30DPQM9Az0DPQM9Az0DPQt5C3kLeQt5C3kLeQc5BzkHOQc5BDnmDUc4R34UdMjJFvCduuF8vH74QBSZO/HXFjJtI9nr7dXHY
+PS83T+uV8OrClh/Wz/9+XTErjsJrT4z2vhDuw3axWX19C0k2fztNJtf/XIIeH/mxa/PgH1PfFpONFzx1YJ/xgmOCQ17QyiNNvJEK
+mjk0b0Tr3JiejehXTbuu0K0LGpVm0qZc0aGKBg2054LmxAna4iqaMkVPpmiJadGOEc1wFa2YohM1jQCGvqIRH00fajpQp/863Ztx
+Wq/T91R6HtLyZRo+T7uNtBmqNDmVHqfSomulvVGaC1VaO0tnjfQFDHoifdVpq05XuUpHZ2nnWroZpZNmGhmljWaaoMLWVOkC6aOM
+D2lB0gH9ODYFLtsBZ7X/m6v7cLWKn1+3jyv281o9jgvza1X4jyrui5K5VSvrU+1q59SuQ816qlFn16C+qjUnasmLGtJP1IpVjfjj
+mrBRC9rzmu9Y67mqdpuq2eoazY5rsuHuDzXXUGN5BMehtnprLdSofca1zri2qWuaqVrmWu0SW7VJoxa5tfbwVY1hxjXEqFaYqhHq
+msCPa4AR9z/j+gO3jwiOIy7vGly9xdGnuHmeybVdi0sbBLeaS09x5YEjD9w4wU6CnczIJPmw2hA/9IqbqvRSE6elR57O6MLEcZOM
+OcWsN8kYBSma7YX/JjDhXrS1MGLid3QeRJOCgljq5SzLbDnTwpy5gbt53jDvTjTs5WK08syd6bcRIS/nTi5ZVK2M8Fwv0uyoEd0k
+/9gxng3ithNLQVyKQt75Or384z/QcXYQNxb7w/LwSnRZf2fmvFttDty235S2+/9bjzz0P2Gb/O9tcPsC4S9ucLc72/aUrTMqjTc0
+uJHkXbrS4K4b237c2NYlWf0vNbhdm1yYPNHgDjc2uMPMBrdtVXYeGwUn0mJym7zYMNHgNkDXanAH2D+Rm7KOb2h4+zEJiljXGZVl
+3fiO72h8Mw6VaZzTCO9P5CvMaYxfa4gbXHeqMW4xXzfIHcb9qWEu5yCpH9boTuW9v7XhbRA/3t347qH/1ga4ht7cRriB/Kgh7oFh
+TEIt5AYy6nBeV+oR4yOyqd/Y8I4jUsqYZ1b2deM7v6fxrU+dgTynEW5OZDjNaYxfa4g7XHeqMY64eNEgRyfr2GmIOE8FP6zR3Zf8
+dHPDG3nu3Y1vA/23NsAt9OY2wtFZGzfEIzCNOyEoMo/FQMD5WcO8FAX9/a1d4yv9Yv+uRnH4mH7xwKzsX9QvjvPYywUryfNYyJFt
+2DarGFjEBWtobntP9YervnArW09ladvKwqOs66ssO9EvPmZToJTio2z64Vm0zop1Fqyznh1ntzqLTWWpITs1stE4+0z2het+cCNL
+TGUH34r+o2gfq+g+0S8+RnGgtBJaUbyO3lXUPkZp957txlFUbUbTUfRsRktCex41hyhaxofoiG3E2f3jcFMX+YY28Pz+73lF2Sol
+b+j/pjeWZqEqwaZKLN3aLGuUUHXp9MNSqVEi3VoSuar00VV/2FwpXepSxU18qxPP+8dlHps5x1LjjaVBqxQ4o/4jql9T/Clqf43K
+pxZVb1DzW6l4qCi3rfrE7gplrilymPhGJJ/3j8v80G8dUVs/8xuNCap6pKbXqKdvUUuLIFdTyynqWH9bkWEnFzuhZ2TOWD5p3nR3
+9IriZPvyfGAWGYce6cDPjuKH5VP5Itp0w9BPyz1FIR87ch/IPX+iHPUReSjI8/hpvX34wg/St+4P7uL35Vt4TZBUZwiy6mx3RxG4
+cwRadZ7AqC4QWNVFAqe6REBPdCYIpE5mDJvR5UHXZOEX3i748rx5pEd5/ywfFqnu83Ytj7E8Nd3463v5qJ+1VLdZHp7/Q79/X673
+q+/q5CmFcfaUojN7SkGYPaUYy55SKGVPKYKypxRA2VOKn+wpcUv2lP9XAHtq08hT/pND8TifHH7cvn46c3jY3CjP9NHzfPJc08t/
+dP2wez3znAIxe07xlj2nMMueUzRlzymIsucUO9lzCpnsOUVM9pwCJnvuUvHc5WqNzew1pkdo3iJT7GVXKaSyqxQ52VUKkOwqxUV2
+lcIgu0pRkF2lIMiuEjFkV3kV2FX+/xOtRf7F/mCVm2tMD/3R8752/LhVF2S7bdiai/Iryo5ZkC033rxL2DOzsuPVy0adkw2+LBJl
+n6yXHaxeNuZ4XovNXva3kuysla09LVqjzTonG27lgum4b+jFjbKRF8SIEZNOLqLlwmWzrrg1OBHlsgk2DDbtErb2LK5l8IckzgTI
+FccnMulh6Hm/XS8Pq0d5YpFRtruDZBSO36fcg8fobvO6Xn///l9YcQxyqDMAAA==
+```
