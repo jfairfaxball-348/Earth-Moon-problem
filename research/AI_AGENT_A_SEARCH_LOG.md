@@ -3307,3 +3307,10 @@ H4sIAAAAAAACA+1a7U7kOBB8l/mdH/FX7OyroBWagyw3Og7QMLt30op3v3Z1OXEygYXVHXDsaIR7HNtt
 ```
 
 </details>
+
+
+**Induced-budget follow-up.** Which leaf shares the single hinge matters. The first packet's **126/735** target with old label **52** folded has **495** edges induced on **{0,…,82,125}** (84 labels), beyond the **492** cap. Its physical lift remains correct. In the revised **126/735** below, share the singleton leaf's old hinge **115** instead and use the revised leaf residual menus. The highest induced Euler score over subsets containing a wedge is **−28** (the required maximum is at most **−24**), so this retarget survives that check. The tested whole-leaf cuts demand at most six against slack nine. Its **142/735 (373+362)** lift and its exact-ten word both replay; no full split claimed. Same residual recipe format as above.
+
+```text
+H4sIAAAAAAACA+2Y3WrjMBCF38XXurD+5b5KWIqhoQRCUpK2N6Hv3tHRsWO7zm66ZaHbmGVnotFIsmf0TSWfqsN+/1zdnaqn9nF9rO5Wq1Wt4i8lMkE2IrXykAEyQepalFEW0kFmJ0sZIRNknsLB7mDx6PX8jYkCGqFrGC0qwhYxPJaeWHpSUbpW2lPHok1NjX55SkNtqQN1pG6KLuM0xxn6i3bUnjpSN0WXcZZ20Yka/Y52R7tn23NcOGusG+nH1zR4D/khadBIhoG0kA7SQwZIhKh7d/hqeGnE28DL8HeCbCAxzsLVwslRljQFyAYScwd0BJgSJeZoyvM35/R02lA76i4NjtpTJ4Y3ULNd5rP0t/S39HNsO7b9WXdhb0qYS/gD7YH22OuSjsR26ttl/Sa3JR/VYX3cPLy028yLBFpJ7BSeTnGtarfZraVTCJCupKKSFCvBSAlcYjGikwyT4Epb1pN8vKlqu25fAeGpetjv9ocfwGWY8OjnuBvw5icbII43wgfuphsizm2IGQ7DcGN0PHJ/DzbImM+mtH8wl6MyOlM+3YUymibl0w35/FgWi9+5HPY8xgmX6Wo+L3JpgGYccelVJjOARMmC0OhIYgClTvozo+Ty8bB/ecpz2pzvqt1u2mOB0mSvVbcG85uTZ7O95E4WzhZ5FIBZbHiebPbZ3BMgr/GmFvoX+hf6vx39Zf8t9C/0L/Tf4N9+jzdb8P8j/tP95Sf7yv/uCj5z5Z6Ug87v4p1wdBUflIMp/nGM/fQKPth3/zXublyNe8z1lZinC19GRlV5gHszX3177NNc9b10NQ9fvZLnPGJMh7/hldwC8aByOcjX8xrXcA/4M61pjP8s+j3QtgMa5PfFagF6AXoB+nsCbf8WaBn3vN5hYY+nipg8L+gvLJw/81n06MHnP4ePgRqfAQ3GRPz3OJQYHlJqjpQAqXxcKMeTxJnOnhbrd55uNK9D/Eqfx7gAnXD4MfDtntogfDVXL2/k4OkHnjhPtc+b1/X9pz91Xn8A+xee12+XT2wseGiRHzX+SbSOm93jNgdK5/rF5m0F72uhu78l6uaZe3sHwxdSWK8bAAA=
+```
