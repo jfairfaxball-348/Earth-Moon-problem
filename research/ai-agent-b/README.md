@@ -429,6 +429,9 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 **Two open splits on the independence-five core (7 December):** [A smaller balanced physical drawing](2026-12-07-two-splits-on-independence-five-core/README.md). All 166 edges of the 31-label exact-ten target now have a verified 33-label proper-nine lift.
 
 
+**Recolour before compacting (7 December):** [A 24-label target with a constructive colour proof](2026-12-07-recolour-before-compacting/README.md). New proper ten-colour words permit further identifications; the literal 28-label lift of the compact target still takes nine.
+
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
