@@ -11,3 +11,5 @@ A hypothetical nine-word still needs at least two common hues between the right 
 The full layouts still admit nine colours. The exact original splits remain unverified.
 
 Run `python check.py` with NetworkX.
+
+**Later geometry result:** The exact 93/546 original is [now excluded](../2026-12-07-check-the-two-required-triangulations-of-93-546/README.md) by its required triangular faces. Its proper-nine physical drawing stands, and this proof does not address the separate 204/1211 original.

@@ -1,0 +1,7 @@
+# The exact 93/546 target cannot have two planar layers
+
+This closes one original graph from the [two universal outside probes](../2026-12-07-let-two-actual-probes-see-the-whole-right-bank/README.md) checkpoint, not the complete proper-nine drawing on 110 physical labels and not the alternate 204/1211 target.
+
+For 93 original vertices and 546 edges, both pages must attain their planar capacities. They would be triangulations: each edge must occur in exactly two genuine triangular faces on its assigned sheet and each page-degree must be at least three. The supplied CNF encodes just these necessary conditions and the edge counts. A face is selected only when all three of its original edges belong to its page; page interchange allows the first labelled edge on page zero. There are 1,231 candidate triangles, and the short DRAT certificate refutes the 191,303-clause necessary system without any solver-dependent geometric cuts.
+
+Run `python check.py --checker /path/to/drat-trim` with `python-sat`. It reconstructs the literal original graph from the earlier compact receipt, regenerates the necessary CNF with its pinned hash, and checks the bundled proof externally. The constructive next comparison is the separate [101/591 layout obtained by actual direct-contact trades](../2026-12-07-replace-whole-two-hue-bodies-with-real-shell-contacts/README.md), which has three units of slack and is not covered by this proof.
