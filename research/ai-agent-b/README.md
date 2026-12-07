@@ -390,6 +390,9 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 **Flexible spare-palette covers (7 December):** [Let the host use any independence bound and free a literal contact](2026-12-07-elastic-palette-covers/README.md). The verified 21-label exact-ten target keeps its entire nine-core with one edge of geometric slack.
 
 
+**Colour-essential copy seams (7 December):** [Find the seven needed equalities, then draw one](2026-12-07-colour-essential-seams/README.md). Literal replays shorten the three-demand lift to 44 labels and the partially shared crown to 39 while preserving their exact-ten edge images.
+
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
