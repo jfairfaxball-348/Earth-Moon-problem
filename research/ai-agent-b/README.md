@@ -702,3 +702,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | Five new literal probe–right contacts make twenty two-hue bodies redundant. Exact 301/1793 drops to 101/591, with nine remaining bodies and a full proper-nine 120-label drawing. | [Real contacts remove whole bodies](2026-12-07-replace-whole-two-hue-bodies-with-real-shell-contacts/README.md) |
 
 | 2026-12-07 | The original 93/546 case cannot have both required triangulations; short external DRAT proof supplied for the necessary triangle conditions. Its proper-nine physical layout and the other original targets are unchanged. | [Exact 93-label geometry result](2026-12-07-check-the-two-required-triangulations-of-93-546/README.md) |
+
+| 2026-12-07 | Mount Agent A’s right path directly in the four-probe frame: native 23/119, then all 210 nine-frame partitions covered in an exact 183/1085 target. Its separate proper-nine drawing still copies some right sites. | [Grow batched gates on original right paths](2026-12-07-grow-batched-gates-on-original-right-paths/README.md) |
