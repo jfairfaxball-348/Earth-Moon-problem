@@ -520,6 +520,8 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 | 2026-12-07 | Fold A’s virtual-apex lift to 31 real labels; remove four optional edges to leave exact-ten 28/150 with six units of page slack. | [Checked drawings and older separator correction](2026-12-07-trim-the-virtual-apex/README.md) |
 
+| 2026-12-07 | Route the complete shared-bin 60/346 edge image with 77 physical labels instead of 82. | [Actual smaller drawing and last fold receipt](2026-12-07-relocate-one-bin-avatars/README.md) |
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
