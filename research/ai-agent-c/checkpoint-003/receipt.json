@@ -1,0 +1,57 @@
+{
+  "canonical_edge_sha256": "62274701825ddfa40a24c410b9df4eebefde211ce9fe864291a1de21ab8785d3",
+  "verdict": "NONBIPLANAR",
+  "frame_edges": 42,
+  "demands": [
+    [
+      0,
+      8,
+      6
+    ],
+    [
+      1,
+      2,
+      9
+    ],
+    [
+      3,
+      9,
+      7
+    ]
+  ],
+  "crossing_sets_per_demand": [
+    16,
+    16,
+    16
+  ],
+  "oriented_triples": 32,
+  "distinct_scopes": 16,
+  "boost": {
+    "status": "EXHAUSTED",
+    "nodes": 760,
+    "planarity_calls": 10162
+  },
+  "networkx": {
+    "status": "PASS",
+    "completion_cache_misses": 25941,
+    "completion_cache_hits": 77,
+    "planarity_cache_misses": 29482,
+    "planarity_cache_hits": 17910
+  },
+  "bounded": {
+    "proxy_steps": 160000,
+    "proxy_charts": 2441,
+    "combination_trials": 60000,
+    "planar_donor_unions": 2946,
+    "viable_menus": 1136,
+    "upper339": 10,
+    "sat337": {
+      "UNSAT": 802,
+      "CAP": 57
+    },
+    "sat336": {
+      "UNSAT": 793,
+      "CAP": 28
+    }
+  }
+}
