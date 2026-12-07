@@ -396,6 +396,9 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 **Two independent boundary cycles (7 December):** [A placement test for the near-capacity spare covers](2026-12-07-spare-covers-cut-guidance/README.md). The recorded labelled cases tell the new contact search where to cross, not which entire families to discard.
 
 
+**Relocated split in the nested target (7 December):** [Two actual identifications with one different split](2026-12-07-relocate-open-nested-split/README.md). The 58-label lift drops to 57, balancing its two actual pages at 140 each while keeping the 49-label exact-ten target.
+
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
