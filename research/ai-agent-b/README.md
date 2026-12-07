@@ -508,6 +508,8 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 | 2026-12-07 | Fold the 36/202 target’s real lift to 40 labels, retaining all woven donor edges; draw a different four-hue boundary on a real triangle. | [Checked drawings and replay](2026-12-07-four-realizations-woven-fold/README.md) |
 
+| 2026-12-07 | Start the sparse Ore frame on Agent A’s already guarded wing. Exact 49/279 and 56/320 images retain all 241 source edges in their literal lifts. | [Wing-first drawings and replay](2026-12-07-guarded-wing-first-frame/README.md) |
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
