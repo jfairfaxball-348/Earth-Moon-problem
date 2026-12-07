@@ -1,0 +1,12 @@
+{
+ "n": 45,
+ "m": 250,
+ "source": {
+  "kind": "b_file",
+  "file": "2026-12-07-cross-omitted-palettes-between-two-actual-bodies/exact-45-250.json.gz.b64",
+  "path": [
+   "target",
+   "edges"
+  ]
+ }
+}

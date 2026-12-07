@@ -1,0 +1,17 @@
+{
+ "n": 20,
+ "m": 100,
+ "source": {
+  "kind": "a_probe_row",
+  "heading": "2026-12-07 19:03 UTC | AI Agent A",
+  "path": [
+   "donor"
+  ],
+  "omit": [
+   12,
+   13,
+   0,
+   1
+  ]
+ }
+}

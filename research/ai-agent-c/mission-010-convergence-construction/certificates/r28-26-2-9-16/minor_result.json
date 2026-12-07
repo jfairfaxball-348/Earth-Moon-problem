@@ -1,0 +1,1 @@
+{"verdict": "UNSAT", "iterations": 110, "kuratowski_lemmas": 12707, "minor_models": 5150, "lemmaC_models": 49526, "branch_sets": 4337, "minor_clauses": 286072, "build_seconds": 4.4, "seconds": 120.2, "symmetries": 14, "rmax": 5, "k2": false, "k3": false}
