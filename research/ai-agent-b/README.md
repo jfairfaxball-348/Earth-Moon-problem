@@ -548,6 +548,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | Peel two fresh exact-ten terminal shapes down to 28/149 and 28/150; each has a literal 31-label lift. | [Two replayed core targets](2026-12-07-peel-the-terminal-rims/README.md) |
 | 2026-12-07 | Combine A’s disconnected centre with B’s separated inlet. Route seven real spokes at column 15 while retaining the ten at hub 12. | [442-label drawing and replay](2026-12-07-route-the-disconnected-column/README.md) |
 | 2026-12-07 | The 168/959 hinge target is closed by six restored private spokes. Rebuild with five to seven genuinely shared leaves. | [Proof and three actual replacement drawings](2026-12-07-budget-restored-private-spokes/README.md) |
+| 2026-12-07 | Resolve eight older shapes by disjoint-wing certificates. A two-identification repair gives an exact 26/142 target without that certificate. | [Certificates and new labelled target](2026-12-07-overlap-the-disjoint-wings/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
