@@ -1,0 +1,7 @@
+# A real quiet four-choice hue gate
+
+A 22-label, 114-edge graph extends the previous native K8-free exact-nine 20-label donor with two actual probes 20 and 21. Both planar sheets have 57 edges, and removing the true guard 0 separates the two probes in each sheet. The only literal guard spoke is 0–21 on the first sheet. A proper nine-colouring and both rotations are checked.
+
+The sixteen real probe contacts reach all donor labels except **11, 13, 14 and 18**. In every proper nine-colouring with both probes the same colour, at least one of those four labels has their colour: the donor requires all nine, and no contacted label can have the common probe colour. Moreover, each of these four exits really can be the only donor vertex of that hue, with both probes assigned that hue. The archived twenty singleton-colour words show that *every* donor label individually can be the only label in a given colour class. This proves the 20-label donor is vertex-critical and prevents a claimed inequality based on simply ignoring an omitted support vertex.
+
+This is a conditional palette relation, **not** a standalone inequality or a ten-colour witness. A constructive use is to wire the four actual exit labels to vertices outside this module to block a common probe colour, or to join modules through real cross-donor contacts. Do not infer an exhaustive face-cover ceiling from the bounded placement search. Run `python check.py` with NetworkX.
