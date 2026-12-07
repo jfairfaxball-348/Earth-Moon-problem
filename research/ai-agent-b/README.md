@@ -660,3 +660,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | Eight actual direct probe edges replace full fans and save fourteen edges, leaving exact 56/309 with a full proper-nine 64-label drawing. Direct induced counts close the named two-batch 63/363 and two-guard 63/366 original projections only. | [Real direct contacts and induced counts](2026-12-07-buy-real-shape-slack-with-eight-direct-contacts/README.md) |
 
 | 2026-12-07 | A genuine private four-cycle or five-cycle crosses all three donors on the sheet that also contains all three actual probes and their spoke contacts. Exact 56/312 and 56/313 have full proper-nine 64-label drawings. | [Private circuits through the roomier bank](2026-12-07-draw-a-real-private-circuit-through-the-roomier-body/README.md) |
+
+| 2026-12-07 | A native six-colour linked-diamond bank supports four actual probes forming a same-sheet K4. Exact 57/318 and 57/319 have complete 64-label proper-nine drawings. | [Native four-probe tetrahedron](2026-12-07-put-a-real-probe-tetrahedron-over-a-six-hue-palette/README.md) |
