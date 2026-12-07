@@ -1,6 +1,6 @@
 # Build around a shared donor edge, not a forest separator
 
-**Physical construction:** 35 vertices, 177 edges, planar layers of 87 and 90, and proper nine-colourings. **Chromatic target:** 32 vertices and 177 edges, exactly ten colours and maximum clique eight. No planar split of that quotient is claimed.
+**Physical construction:** 35 vertices, 177 edges, planar layers of 87 and 90, and proper nine-colourings. **Chromatic target:** 32 vertices and 177 edges, exactly ten colours and maximum clique eight. The quotient is **proved non-biplanar** by the [forced-disk argument and crossed-hinge successor](../2026-12-07-crossed-guard-hinges/disk-argument.md). Its physical lift stays valid.
 
 The [single-rectangle drawing](../2026-12-07-shared-rectangle/README.md) remains a valid 23-vertex object. Its full 21-vertex quotient is now **proved non-biplanar**. Instead of retrying those two folds, the new construction replaces two *other* host edges by a virtual star from a second donor. The rectangle and star share a literal leaf edge. This avoids the precise separator obstruction below and identifies what the dense page must look like.
 

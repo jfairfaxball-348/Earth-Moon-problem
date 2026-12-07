@@ -330,6 +330,9 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 **Overlapping donor aperture (7 December):** [35-vertex certified two-page lift, 32-vertex exact-ten target](2026-12-07-overlapping-donor-aperture/README.md). The 21-vertex single-rectangle quotient is now proved non-biplanar; the overlapping replacement gives a concrete shared leaf-edge and triangular disk to construct around. The new literal lift still admits nine colours.
 
+
+**Crossed guard hinges (7 December):** [Three literal 47-vertex drawings, 43-vertex exact-ten targets](2026-12-07-crossed-guard-hinges/README.md). A pair of distinct leaf hinges replaces the forced one-fill disk of the previous target. The 32-vertex quotient and the single-donor complete-rectangle variants are now proved non-biplanar; the new drawings still admit nine colours.
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
