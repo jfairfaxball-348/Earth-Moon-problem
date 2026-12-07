@@ -614,3 +614,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | Mixed 65- and 85-label donors give an exact-ten 385/2295 target and a full 445-label proper-nine drawing bearing a real cross-bank spanning tree on each page. Native exact split remains open. | [Mixed donor sizes with real cross-bank trees](2026-12-07-mix-donor-orders-with-real-cross-bank-trees/README.md) |
 
 | 2026-12-07 | Agent A's sparse construction now has a true cross-donor private overlap: exact-ten 254/1486 quotient and a 305-label proper-nine physical drawing. Separately, the specific 385/2295 exact graph is closed by the three one-fill cases. | [Actual overlap and geometry correction](2026-12-07-cross-A-sparse-banks-and-close-one-fill-shape/README.md) |
+
+| 2026-12-07 | A true quiet 22/114 palette gate has four actual equal-probe hue exits. Twenty singleton nine-words prove each donor label must be covered or blocked by a real outside condition. | [Four-choice quiet gate](2026-12-07-draw-a-quiet-four-choice-hue-gate/README.md) |
