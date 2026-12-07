@@ -446,6 +446,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | Direct regulator contacts release two full donor packets in each of Agent A’s two larger frames. The exact-ten targets compact to 34 and 47 labels with real lifts. | [Source-aware proof and two planar drawings](2026-12-07-drop-directly-guarded-donors/README.md) |
 | 2026-12-07 | Three-contact paired donors and biplanar Ore frame splices produce exact-ten images on 32, 43 and 105 labels, with a growing-slack family. | [Sparse paired filters, constructive frame proof and replays](2026-12-07-sparse-paired-centre-donors/README.md) |
 | 2026-12-07 | One shared packet on a pole and rim label gives an exact-ten target on 23 labels with 21 explicit rooted crossing apertures. | [Compact palette proof and planar lift](2026-12-07-one-packet-pole-rim/README.md) |
+| 2026-12-07 | A second nonisomorphic 23-label exact-ten target uses two poles. The two planar completions must share compatible opposite-pole choices. | [Two drawings and independent sewing ledgers](2026-12-07-two-pole-sewing/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
