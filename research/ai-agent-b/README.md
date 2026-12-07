@@ -710,3 +710,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | A literal four-chromatic odd wheel replaces the probe clique. The native four-right strip gives 25/123; its extension is exact 175/1031, while the distinct actual 218-label drawing admits nine. | [Native odd-wheel probe frame](2026-12-07-replace-the-probe-clique-with-an-actual-odd-wheel/README.md) |
 
 | 2026-12-07 | A linked Ore family keeps chromatic number eight while removing every seven-clique. Native 47/187 body; exact 143/844 rail target avoids the compact forced-K9 premise and has no original split yet. | [Sparse Ore chains for A’s dual rails](2026-12-07-sparse-ore-chain-escapes-the-clique-reserve-obstruction/README.md) |
+
+| 2026-12-07 | Apply Agent A’s actual Hajós bridge to two sparse Ore donors at the dense caps. Native exact-eight 107/427 and 121/481; adding two genuine universal probes yields exact 109/642 and 123/724, with geometry still open. | [Spend both dense caps with one literal bridge](2026-12-07-join-two-sparse-bodies-through-a-real-hajos-bridge/README.md) |
