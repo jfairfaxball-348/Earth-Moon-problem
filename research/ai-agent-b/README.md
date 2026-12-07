@@ -522,6 +522,8 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 | 2026-12-07 | Route the complete shared-bin 60/346 edge image with 77 physical labels instead of 82. | [Actual smaller drawing and last fold receipt](2026-12-07-relocate-one-bin-avatars/README.md) |
 
+| 2026-12-07 | On the same real 69-edge sleeve, build forked and serial exact-ten 35/191 and 42/232 frames, with checked literal lifts. | [Four labelled drawings and Ore proof](2026-12-07-fork-the-virtual-apex-frame/README.md) |
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
