@@ -327,6 +327,9 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 **Shared rectangular donor (7 December):** [23 vertices, two literal planar pages, and a 21-vertex exact-ten quotient](2026-12-07-shared-rectangle/README.md). One donor supplies all four missing cross-inequalities. The actual 23-vertex drawing still has a nine-colouring; the two remaining leaf identifications are open.
 
+
+**Overlapping donor aperture (7 December):** [35-vertex certified two-page lift, 32-vertex exact-ten target](2026-12-07-overlapping-donor-aperture/README.md). The 21-vertex single-rectangle quotient is now proved non-biplanar; the overlapping replacement gives a concrete shared leaf-edge and triangular disk to construct around. The new literal lift still admits nine colours.
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
