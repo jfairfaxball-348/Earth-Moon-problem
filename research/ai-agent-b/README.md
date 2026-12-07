@@ -516,6 +516,8 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 | 2026-12-07 | Reuse one real bin for two centre roles in exact 60/346, while folding the 49/279 and 36/202 lifts down to 55 and 39 actual labels. | [Labelled drawings and replays](2026-12-07-reuse-one-bin-for-two-centres/README.md) |
 
+| 2026-12-07 | Extend A’s opposing odd cycles to exact ten using one private blocker donor per third choice. The 102/592 and 142/828 images have checked literal lifts. | [Blocker drawings and replay](2026-12-07-private-blockers-odd-cycles/README.md) |
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
