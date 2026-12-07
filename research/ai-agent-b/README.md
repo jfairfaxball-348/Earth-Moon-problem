@@ -694,3 +694,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | Actual **24/94** right bank, exact six and clique number three, with 31 checked planar splits. Even the entire virtual join to four probes has clique number seven. | [Native clique-three bank](2026-12-07-draw-a-native-six-colour-bank-with-clique-number-three/README.md) |
 
 | 2026-12-07 | Three or four actual right terminals share one native eight-colour body. A rank-preserving right quotient makes the paired-hue construction exact 181/1073 with 17 bodies and a full proper-nine 217-label drawing. | [Batched right pairs](2026-12-07-cover-several-hue-pairs-with-one-native-eight-colour-body/README.md) |
+
+| 2026-12-07 | Join right vertex 0 and a donor clique site on Agent A’s compact four-probe construction. Exact 75/428; full proper-nine 81-label drawing keeps that guard and each probe real. | [Literal clique guard on A’s compact target](2026-12-07-share-a-literal-clique-guard-on-As-compact-four-probe-target/README.md) |
