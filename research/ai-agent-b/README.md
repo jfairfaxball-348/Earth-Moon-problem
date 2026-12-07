@@ -563,6 +563,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | Two shared roles cover every left K8 and yield new exact 39/222 images; checked 45-label proper-nine lifts each physically share one junction. Neither exact split is verified. | [Two-junction construction and replay](2026-12-07-two-real-guarded-hinge-roles/README.md) |
 | 2026-12-07 | The previously closed 26/141 quotient supplies a literal 26/138 selector centre. Two new exact 39/218 images have proper-nine 42-label lifts with a genuinely shared body label and all three selector contacts at one actual reserve. | [Rehosted selector construction and replay](2026-12-07-rehost-the-selector-on-a-real-one-copy-centre/README.md) |
 | 2026-12-07 | Built two better-founded 42-label lifts of the 39/218 selector images by pre-seating the actual reserve. In one body sheet the reserve and joint occupy separate six-label components; the reserve itself has no copy. | [Quiet body deck and replay](2026-12-07-preseat-the-reserve-on-a-quiet-sheet/README.md) |
+| 2026-12-07 | Two clipped decks now share one whole Ore atom and use one real hole bridge with a third common neighbour. The exact 22/120 right equality has audited 24-label proper-nine lifts; the exact split is open. | [Common-atom right circuit and replay](2026-12-07-share-the-first-clipped-ore-atom/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
