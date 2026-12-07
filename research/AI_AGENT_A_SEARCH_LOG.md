@@ -3340,3 +3340,14 @@ Replay packet (gzip/base64 JSON): [old-to-new right-centre page-0 remove/add lis
 ```text
 H4sIAAAAAAACA7VT224UMQz9l3nOQ3xLMvzKaIUqtUBfSlUqXhD/jnPsmd1WK0QpaCWfjX187Diebds2LnYqWy9EJ8etFnKQMty20k9wprcWhh2wVB0ILoIGhYuLwCpsg+2wA8oG244qUlZYkoAeECGKGE9hRapCTGe/ZTMcDDoW5Vu2PhNH2mjV++NESbTEltgTRyDKEiePk+ddaeJ+HoHB1+RrxjXjlmfLc0/+mLeM2Qsmq7AG22A77BpvQJg1WkCYECbcO16TQeW4t5ScqAbE5KGiyFdkargMLoNAQ2YLmQ5WR6DvLqSMgPU8Zk1cc4yU45PEnjgS18AYh+T4chUol2COsSfmOXQt/Zb+lueW+u3wh37LvH48Q8RHxtcz0lx/ObYNG1Tw/gWvWSDi+WV/+5JbuJacEdfJQMUfy6ebh2/LB3x0++ZE95O5rftUoDU/x+X26evj492t5/jh4eb5/vvdx6f7z1+ep+dneZfivkrHLjAIr6r4TvqqvSgV3xbeESNEqcu3IzjczNibbpHSL2/B75nL8bXFw/XLdvGZoNl2rdn3Duh3t+C/msv/GPkfLA7/o7m8vdS15t1XO8toVpV4XP6tNoSbUpXBncm0SrvqtKbN+UJcm3WrrEK1ievaUBLnjWQOqY27kcrk9wb3ZJIzWajTID40yTlMoTlTKqpTU/bqzuVzS6+dlfALw2F4Kct6/a4ydLAnGXfvAyWlirJaH7V5c711ruY3ZB1q3nkNZ2V3enPhdAqYZFI5NKmGZqWpSXs6BdO7lUp7uotB09P9MkpRPZye4LOYmjR55JoxbqnL6ReozUgSeggAAA==
 ```
+
+
+### 10:18 follow-up: shrink both residual menus before assembling
+
+The real guard–7 aperture also allows us to **add that guard edge inside both centres**. This produces two distinct legal singleton-hit words on residual menu {9,10}; each modified centre is literal **12/59 (29+30)**. The grid now needs only **four** cells. The **107/598** exact-ten graph passes the K9 filter and induced Euler (maximum −26). Its independently replayed **115/598 (286+312)** proper-nine lift uses twelve genuine left-arm contacts and eight remaining copies. Separately, re-covering alias fans on the 3×3 target reduces that lift to **230/1196 (570+626)**, eighteen copies, preserving all 36 genuine contacts. Neither exact target is drawn.
+
+Compact delta (gzip/base64 JSON): [2×2 alias fans, 2×2 nine and ten words, improved 3×3 alias fans, improved 3×3 nine word]. For 2×2 both centre phases are the right-centre rephase above plus 1–7 on page 1 in old labels, with rows [9,10], columns [20,21]. Reuse the preceding leaf pages and left arm with no dropped spokes and no native-right arcs, and place four cells in row-major order. For improved 3×3 replace only the fans and the nine word.
+
+```text
+H4sIAAAAAAACA72SS2oEMQxE79JrL1Sl75zF9P2vEdlDYKA7MCFMvJKLJ5Wxas4+HHGOCQ7UoJzD+jYfS9IBH8izgaVdyLySeU/qldTfkOc4JMEKNxXUSxkOUiWrr0x4mJQrgrkK0Cjw1ApkGRniKC6yG+QH0SJT+xzjeNy7alkxIM41QBBtAViZawbFKyMJV6F8i3iK0o/js70fttshq12OMT/wc2+S8tcN5/+kRj6Yr15LuFhv+bV8OzXQYq87w6meToSU3SbxPrOdp00SBuEmmypgz8SaCa6Z7Y4e7iwoktudt+IKcftkrkDLjvT5BdZ2O2r0AwAA
+```
