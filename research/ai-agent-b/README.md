@@ -570,6 +570,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | Agent A's unlike clipped-body exact 46/261 and pinned-rail exact 48/270 now have checked proper-nine drawings on 50 and 55 physical labels. | [Reduced physical charts and proofs](2026-12-07-compactify-a-clipped-body-and-a-pinned-rail/README.md) |
 | 2026-12-07 | A common Ore circuit with two guard spokes supplied by different selector menus gives exact 46/262 and a 52-label literal lift. Independent 16/79 and 16/78 split-probe arms have native drawings. | [Two virtual spokes and actual split probes](2026-12-07-two-menu-guard-and-a-split-probe-arm/README.md) |
 | 2026-12-07 | The separate-selector mechanism gives 90/526 exact ten with a checked 101-label proper-nine drawing containing both literal hole bridges. | [Three physical branches](2026-12-07-draw-three-separate-selector-branches/README.md) |
+| 2026-12-07 | Two binary-chart derivatives give a native 23/117 guard-free output pair, then exact-ten 48/267 and 48/270 images with independently checked 52-label physical drawings. | [No-guard output pair and literal dock](2026-12-07-tie-two-probe-hue-outputs/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
