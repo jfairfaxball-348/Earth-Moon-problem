@@ -573,6 +573,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | Two binary-chart derivatives give a native 23/117 guard-free output pair, then exact-ten 48/267 and 48/270 images with independently checked 52-label physical drawings. | [No-guard output pair and literal dock](2026-12-07-tie-two-probe-hue-outputs/README.md) |
 | 2026-12-07 | One designated selector uses a two-gate arm while other selectors use a shared terminal bank. Exact 46/259 and 46/262 have verified 50- and 51-label proper-nine drawings. | [Two branches and replay](2026-12-07-one-quiet-branch-and-a-shared-terminal-bank/README.md) |
 | 2026-12-07 | Two literal 15/75 three-reserve Ore arms give a native 29/151 output pair, then exact 53/304 with a verified 59-label proper-nine lift. | [Larger guard-free output bridge](2026-12-07-sparse-ore-probe-output-bridge/README.md) |
+| 2026-12-07 | The active 43/244 four-edge crossbar and the 46/260 gated selector image now have 47- and 49-label proper-nine drawings with complete edge projections. | [Reseated open interfaces](2026-12-07-reseat-two-active-split-interfaces/README.md) |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
