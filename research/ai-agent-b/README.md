@@ -534,6 +534,8 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 | 2026-12-07 | Private leaves force a constituent cone; unextended shared hinges need too many fills. Genuine Hajós replacement leaves give exact 102/592 and 112/651 with checked lifts. | [Cone proof and three physical drawings](2026-12-07-private-leaf-cone-reduction/README.md) |
 
+| 2026-12-07 | Spread six residual branches across three native hinges; exact 82/474 with checked disjoint separator-cycle allocation and a literal lift. | [Labelled compact repair](2026-12-07-distribute-residual-hinges/README.md) |
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
