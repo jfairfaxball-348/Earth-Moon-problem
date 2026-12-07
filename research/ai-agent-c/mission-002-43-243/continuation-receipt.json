@@ -1,0 +1,30 @@
+{
+  "graph_hash": "5d57222e855d0d94f83080cb41d2d896c101248df84064d2bde40eebfcaa146c",
+  "steps_per_seed": 20000,
+  "runs": [
+    {
+      "seed": 21,
+      "tests": 203995,
+      "missing": 8
+    },
+    {
+      "seed": 22,
+      "tests": 203475,
+      "missing": 8
+    },
+    {
+      "seed": 23,
+      "tests": 202669,
+      "missing": 8
+    },
+    {
+      "seed": 24,
+      "tests": 203821,
+      "missing": 8
+    }
+  ],
+  "total_tests": 813960,
+  "proof": "two-hinge deficit/fan",
+  "verification": "literal premises and finite bounds checked",
+  "verdict": "NONBIPLANAR"
+}

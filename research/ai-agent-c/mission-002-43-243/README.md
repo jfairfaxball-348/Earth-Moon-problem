@@ -1,3 +1,5 @@
+**Continuation update:** both variants are now excluded. See [guard-7 proof](variant-a-proof.md) and [current verdict](CURRENT_BEST.md). The earlier UNKNOWN below is superseded; retained for chronology.
+
 # Agent C mission 002: 43/243 compact real guards
 
 Pinned input 88587dd97c171c62b54fe73f1d98dc5e85faf30d, Agent A packet at 2026-12-07 16:36 UTC. Both literal variants are independently proved exactly ten-chromatic. Both native restrictions are verified 118+117=235 edges. **Variant 1 (shared guard 24) is nonbiplanar by the face-capacity proof below. Variant 0 (shared guard 7) remains UNKNOWN.** No lower-bound change. These are distinct from Agent C's earlier 61/345 exclusion.

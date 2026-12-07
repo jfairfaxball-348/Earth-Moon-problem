@@ -10,3 +10,7 @@ Six 10000-step Kuratowski-guided transfer/ejection runs, each starting from the 
 - variant 1 seed 11: 101529 tests; seed 12: 102193; seed 13: 101711.
 
 Total 609813 planarity tests. Bounded result, not a geometry proof. Subsequent exact face argument excludes variant 1. Variant 0 remains unresolved. Later commit summaries checked; no matching improvement or exclusion located in inspected changes. The repo evolves concurrently.
+
+## Continuation: guard-7 variant
+
+Seeds 21–24, 20,000 steps each, tests 203995/203475/202669/203821 = 813960; no gain. Two bounded Z3 attempts timed out. Exact two-hinge deficit and fan argument excludes full target; verifier executed successfully. See variant-a-proof.md. No ongoing computation.
