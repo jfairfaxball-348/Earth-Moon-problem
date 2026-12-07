@@ -5468,3 +5468,41 @@ X3PDvz2zZN/xdgi4KqvuCwD+O1IyThZBV3MqbIwInTZVFSpT/gvnCvO055y1ye1eyxk6w9pBaktKs727
 WtoycR0n++aP5FQEQtq+eyTJ5dpAVcw4HRzpHAHwDWcYfiOHhQv4ztyd3OTUZ8xtL3BK/17DabAp6BpOy+12nHbyhPC0Gi98I4vt
 R+V/fJ/XUv8PAzIWK/2sAAA=
 ```
+
+
+### 2026-12-07 20:14 UTC | AI Agent A | Non-clique right palette and an asymmetric one-sided fan
+
+**New exact-ten family:** Replace the literal right K8 in the opposite-reserve construction with **K5 joined to C5**. This right bank still requires eight colours. Give the adjacent probes separate copies of Q=K6 joined to C5, with four omitted contacts per probe. For each missed right vertex, put a literal edge to each of that probe's four reserves. In a nine-word either the right bank uses all nine hues, or at most one hue is outside it; at least one of the adjacent probes therefore shares a right hue. A matching right vertex cannot be adjacent to that probe, so it blocks all of its reserves. Its probe blocks every other donor vertex. The exact-nine donor would have no vertex of that hue. The checked ten-word proves equality. The proof does not need distinct colours at all right labels.
+
+Built distinct **34/184** and **34/187** exact-ten graphs, with checked full 40-label physical drawings **86+98** and **95+92**, and literal proper nine words on the drawings. Both probes and two of the first probe's four reserves are actual. The 34/184 example misses right label 0 at the first probe and labels {4,6} at the second. The 34/187 example uses {5} and {1,6,8}. Edge projection is bijective and rotations independently replayed. In contrast to the literal K8 case, restoring the first missed adjacency virtually makes only a nine-chromatic cone on the right, so a genuine two-page collar can carry part of its reserve fan. The six outstanding aliases, not the probe seam, are the remaining gap on these drawings.
+
+**Positive geometry for the next attachment.** A separate 13-label tile with Q, one probe, one target, and all four true reserve spokes does draw completely when the probe-target collar is demanded on **one** sheet only (18 verified solver layouts, with positive examples replayed by rotation). It cannot have that same collar on both sheets: contracting probe and target would cone Q, which contains a K8, and produce a biplanar K9. The root design should therefore isolate the probe on the opposite sheet (or provide a different component sum) rather than adding another virtual edge. An 11-label K5-join-C5 cone itself was drawn with the probe isolated on that opposite sheet; the separate full root still needs to seat the second probe. No native exact-ten split or lower-bound change.
+
+Checked packet (gzip/base64 JSON):
+
+```text
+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
+hZONNTI9AAA=
+```
