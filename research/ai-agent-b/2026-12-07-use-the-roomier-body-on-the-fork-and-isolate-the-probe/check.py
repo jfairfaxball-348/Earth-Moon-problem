@@ -44,28 +44,26 @@ def full(z,pairs):
     print('rank-eight right fork with roomier actual donor',q['n'],len(E),len(J),list(map(len,W)))
 def correction(z,row,charts):
     q=z['target'];E=es(q['edges']);_,W,Y=u['draw'](z,E);u['colour'](q['n'],E,q['colouring10'],10)
-    assert (q['n'],len(E))==(33,183)
+    assert q['n']==33 and len(E) in (183,186)
     R=set(q['right']);L=q['donor_map'];p=q['probe'];LL=set(L);AA,aa,bb=donor(row,charts)
     assert L[-1]==p and len(LL)==22 and not LL&R
     r={f for f in E if set(f)<=R|{p}}
     join(r,R,6)
     G=nx.Graph(r);U={v for v in R if G.subgraph(R).degree[v]==10};miss={v for v in R if e(p,v) not in r}
-    assert len(r)==59 and len(miss)==2 and len(miss&U)==1
-    g=next(iter(miss&U));v=next(iter(miss-U))
+    assert len(miss) in (2,3) and len(miss&U)==1 and len(r)==61-len(miss)
+    g=next(iter(miss&U))
     assert any(len(t)==9 for t in nx.find_cliques(nx.Graph(r|{e(p,g)})))
-    D=r|{e(p,v)};B=U|{p};C=R-U
-    assert D==u['cli'](B)-{e(p,g)}|{e(i,j)for i,j in it.product(B,C)}|{f for f in r if set(f)<=C}
     F={e(L[i],L[j])for i,j in AA};assert len(F)==116
     assert all(len({f for f in AA if set(f)<=A})==58 for A in (aa,bb))
     slots=set(q['reserves']);assert slots=={L[i]for i in row['omit']} and len(slots)==4
     assert E==r|F|{e(x,y)for x,y in it.product(miss,slots)}
     # Each 12/58 lobe prevents p being isolated on either sheet (27+30 < 58).
     # Each 22/116 whole-left sheet has >=56 edges: p's component misses at most
-    # one vertex. A bridge from its component to either right miss would insert
-    # a prohibited edge by same-sheet path contraction. Four reserves cannot
+    # one vertex. A bridge from its component to the missed universal right site would insert
+    # a prohibited edge by same-sheet path contraction. All four reserves are adjacent to that universal site; they cannot
     # all use the at most two vertices outside the p components.
-    print('closed original rank-nine-plus-one 33/183; full proper-nine lift unchanged')
+    print('closed original rank-nine-plus-one',q['n'],len(E),'full proper-nine lift unchanged')
 if __name__=='__main__':
     D=load(P/'roomy-and-closure.json.gz.b64')
     for z,pairs in D['positives']:full(z,pairs)
-    correction(*D['correction'])
+    for z in D['corrections']:correction(*z)
