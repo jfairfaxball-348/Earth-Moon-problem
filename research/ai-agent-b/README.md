@@ -526,6 +526,8 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 | 2026-12-07 | Retain the woven 111-edge subdrawing but replace the fully guarded terminal with a second true virtual seat; exact 44/246 and 44/247. | [Fixed-page path check and replacement targets](2026-12-07-woven-second-virtual-centre/README.md) |
 
+| 2026-12-07 | Balance three residuals in every Hajós lobe and use three leaf donors; a new exact-ten 127/736 target gives both Hajós lobes drawing slack absent from the 85/492 and 64/367 controls. | [Forced path and constructive replacement](2026-12-07-balance-the-residual-lobes/README.md) |
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
