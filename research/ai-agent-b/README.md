@@ -636,3 +636,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | A non-clique eight-colour palette and two native two-hole donors give exact 34/182, 34/184, 34/186. All edges drawn in 38-label proper-nine lifts; only four reserves are copied. | [Compact non-clique palette](2026-12-07-use-two-quiet-holes-on-the-nonclique-palette/README.md) |
 
 | 2026-12-07 | A native seven-colour palette supports three real probes (exact 45/248, proper-nine 49[125+123]); exact 33/184 has one fully shared donor role in a 36-label drawing. A real contact replaces three spokes in exact 30/163. | [Real probes, shared corners and one-contact surgery](2026-12-07-draw-the-seven-palette-and-share-a-real-donor-corner/README.md) |
+
+| 2026-12-07 | Actual private corners of three separate donors form a triangle in exact 45/252 and 45/253, fully drawn on 49 labels. Synthesising the right contacts around native donors also gives full proper-nine 37-label pictures for exact 34/183 and 34/184. | [Private triangle and fewer reserve copies](2026-12-07-cross-three-bodies-and-grow-real-reserve-contacts/README.md) |
