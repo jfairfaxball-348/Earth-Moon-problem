@@ -626,3 +626,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | Three guarded banks share one literal borrowed/output label. Exact 64/365 and 71/406 have full proper-nine drawings on 76 and 86 physical vertices. | [Spend one real label](2026-12-07-spend-one-real-label-on-borrow-and-output/README.md) |
 
 | 2026-12-07 | Agent A's reduced two-bank 33/181 target now has a full 40-label drawing, and a true private cross edge gives exact-ten 33/182 and a full 40-label proper-nine drawing with both original collar probes. | [Cross both surviving 33-label bodies](2026-12-07-cross-the-two-remaining-33-label-bodies/README.md) |
+
+| 2026-12-07 | A literal same-page K4 now links three genuinely private corners on the original borrowed label: exact-ten 65/371 and an 83-label proper-nine drawing. The tight repaired 33/181 graph's original geometry is closed by a smaller saturated restriction. | [Real tetrahedron and saturated control](2026-12-07-draw-a-literal-tetrahedron-across-roomy-banks/README.md) |
