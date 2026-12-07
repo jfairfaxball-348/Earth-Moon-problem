@@ -1,0 +1,17 @@
+# Build K8-free sparse donors, then split two real Ore interfaces
+
+The [literal 14/65 donor](../2026-12-07-draw-the-six-ore-donor/README.md) has exact chromatic number nine, and all of its K8s contain its three universal anchors. Delete an anchor edge in each of two copies. The two deleted-edge endpoints in either chosen page are cofacial after deletion, so a vertex sum followed by the Hajós edge can use their common face. The new edge can be used for another splice. Unlike the [K9-minus-edge insertion](../2026-12-07-grow-sparse-donors-by-real-bridges/README.md), this operation can use two drawn original edges; no bridge assumption is needed.
+
+The resulting donor is still exactly nine and contains no K8: neither remaining atom has one, and a clique crossing the two private sides would have only one cross edge. The attached literal examples have **27/129**, **40/193** and **66/321**; each further step adds thirteen labels and 64 edges. The drawings are certified. Their unchanged full cones are *not* candidates for repeated split attempts: two 15/78 saturated local bodies share the apex and a hinge. On the sheet missing their shared edge, a path through one body would add that edge to the other already triangulated body.
+
+## Split genuine Ore interfaces instead
+
+Start with a chain of **K8-free exact-nine atoms** joined on the real sheets. Split a junction by its sheet, so the unused endpoint is isolated on each page. At each split pair attach a separate 14-label exact-nine atom with one anchor edge deleted. Its two endpoints must agree in any eight-colouring. Merging all the split pairs would then give an eight-colouring of the exact-nine central donor. The explicit nine-word gives the upper bound. These are actual vertex sums on each page, not unverified interface identifications.
+
+The small version produces a literal **79/385** nine-donor and an exact **80/464** cone. The cone is now closed by a more precise separator check. Each 15/78 side body is saturated. An inactive port must remain separated from the guard and from all other boundary ports in the central piece, or a path through a side body adds a missing edge to a triangulation. Sixty-seven labels gave too little room even for the inactive ports. At 80 labels the central piece has **312** edges on 56 labels, exactly the forced cap. Each surviving central component must triangulate its active labels. If either pair is active together on one page, that triangulation connects the two ports after deleting the guard, forbidden by the corresponding saturated side body. If both pairs have opposite activity, merge their two endpoints in the central sheets to obtain the already-forbidden ordinary cone of the central Hajós chain.
+
+## The larger construction
+
+Use ten Hajós atoms and split five alternating junctions. The actual **196/961** exact-nine donor has pages **466+495**, with no K8. Its **197/1157** universal cone is exactly ten by the checked upper word and the donor lower proof, with clique number eight. It has no certificate of the two previously used literal disjoint-wing types. The central guarded piece uses **777** edges under its inactive-port cap of **780**, rather than exhausting that cap. At least one pair still must take a same-sheet split; the remaining room is for separating those active ports through the guard. No exact split has been verified.
+
+    python audit.py *.json.gz.b64
