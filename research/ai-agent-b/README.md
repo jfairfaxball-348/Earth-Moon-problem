@@ -342,6 +342,9 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 **Residual-hue ring (7 December):** [75-vertex thin odd guard relay and 46-vertex crossed-hinge refinement](2026-12-07-residual-hue-rings/README.md). On the exact-ten ring quotient each of five real relay edges is individually necessary, with full nine-colour ablations. The two literal graph lifts still take nine.
 
+
+**Three-donor guard triangles (7 December):** [A literal 51/245 drawing and six essential links in its exact-ten quotient](2026-12-07-ternary-residual-hinge/README.md). Each donor uses a single row attachment per page before the host is glued. The physical graph still admits nine colours.
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
