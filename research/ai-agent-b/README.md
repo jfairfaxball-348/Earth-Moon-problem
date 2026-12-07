@@ -589,6 +589,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [Literal four-hole donor](2026-12-07-draw-the-four-hole-cell/README.md): 20/100 with checked native 51+49 layers and an isolated Q hinge; 78-edge two-reserve frame also drawn. Their particular 82/478 all-Q-reserve pairing is closed, so the native cell is reused with a different interface.
 - [Different guards for each matching gap](2026-12-07-choose-real-guards-for-each-gap/README.md): exact-ten 44/247 and 78/449 with verified proper-nine lifts on 48 and 86 labels; all output contacts use true frame guards. Full splits unknown.
 | [Spend one borrowed right hue](2026-12-07-spend-one-borrowed-right-hue/README.md) | Dec 7 | Native 73-edge five-bank frames and exact 135/788, 175/1003 targets. A real right hue absorbs one exception, and three others must fit at two outputs. Full splits open. |
+| [One-sided guard spokes on overlapping gaps](2026-12-07-one-sided-guard-spokes/README.md) | Dec 7 | Different exact 78/449, with actual 86[224+225] lift. Missing pairs form two paths, and every tile omits a true spoke. Full split open. |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
