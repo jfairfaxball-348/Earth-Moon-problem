@@ -2835,3 +2835,13 @@ H4sIAAAAAAAAA3WWy24bMQxF/2XWWogvSZNfCQLDsaepgSRO89i06L+XIq9jpEA2OuZDmhmKV/Kf5Xm5
 ```
 
 </details>
+
+**Further physical fold, four-cycle target.** A later reroute reduced the 113-edge four-cycle lift to **23 vertices** on pages of **53 + 60 edges**, preserving the full 21-vertex edge image. The only remaining identifications are labelled pairs `(0,21)` and `(1,22)` in the lift. Interpreting a flag as same-coloured endpoints, all three assignments `00,01,10` have explicit whole nine-colourings; `11` would colour the exact-ten quotient, so it is impossible. This is a reusable actual two-page NAND as well as a two-fold target, not a changed lower bound.
+
+<details><summary>23-vertex labelled pages and all three proper nine-colourings</summary>
+
+```text
+H4sIAAAAAAAAA2VT0WrrMAx932f42Q+WZdlOf6WMULrQBbqma1LGZezfryyfboNB0EmkE0s6kj/dxe0ie3c9nKbV7fb7ffBEz77BYBCjAnnqEINC9MmsmM1mi9lqdjBLjcpGZaOyUdmobFQ2Kj+o1HzJuNLzZiMXo1WzpIUlYAYWYPudCH76+R469k60MAYKMANrx9j6J4afe8+UkCeBl+AXYEY8I56//T1vwXdFPRXfQ4/H0PLqi0ouJnwxa1wTkcxDUJe7xoCuPnVNzcndmUzz5Pt713cwa12KhcXCYmGxcLb3jHejoo9ikdp9Fb1hZxoKELPqPT7WhxAnaIV9InTQcMAMAmaQgAIswAocMBMBZiD8fZYJdQrignME5wj4Aj62r81ywAypz7DzC/xDq1OH5t7vyzZPl218O1z1Fmn/XkfkdZe9rrDX1fUmkrf181awt5XxthB6jte4nnRczsv9NridS6FmCkkiJ+LEOUQptVTn3Xa4naZtbFeXvHub13W+nMbXZd3G6QX3WKW3/eF+bc1yKxU/9zwUNFEgTSG51CGLPoU1c9Q0L8tluY3H8/x+n/TIPxU/f1P+Hc/TT+rf65B+j/9x9Wys+vd6Pc/beD3Mt0fJ1KuNLXp9PazT+DFvl2ld28mfLrRyc8hcElXVg0moqDCpRtGCA2mYcoosoVDlwoWi5JBqyhq2ZilHCbkkrqnow1E1Fqru6+vpP9eTUt4NBQAA
+```
+
+</details>
