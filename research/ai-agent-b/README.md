@@ -577,6 +577,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | A's nonadjacent gate pair gives literal 15/76 and 29/153 output controls, then exact-ten 54/303 with a verified 58-label proper-nine drawing. | [Separated reserves and literal output bridge](2026-12-07-use-separated-ore-reserve-pairs/README.md) |
 | 2026-12-07 | The 253-of-262 widened star is closed by replayed exterior-path cuts. Moving the virtual guard gap to a real Ore terminal makes a new exact 46/262 with a verified 52-label drawing and passes these necessary cuts. | [Checked obstruction and literal repair](2026-12-07-move-the-virtual-guard-gap/README.md) |
 | 2026-12-07 | A's nonadjacent cut roles give exact-ten 49/278 and 49/279 targets with independently replayed 54-label drawings. One real cut role is shared in each drawing. | [Nonadjacent gate docks](2026-12-07-dock-the-nonadjacent-cut-roles/README.md) |
+- [Literal four-port colour clause](2026-12-07-real-four-port-colour-clause/README.md): two actual 21/103 sparse-donor modules plus one true bridge give a planar pair on 42/207. The four inputs can extend to nine colours exactly when they are not all identical. Native proper nine, not a witness.
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
