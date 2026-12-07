@@ -405,6 +405,9 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 **One split pivot in the nonclique regulator (7 December):** [An actual 48-label lift, down from 51](2026-12-07-only-one-split-pivot/README.md). Three copy pairs remain, but only one lies at a pivot; the 45-label exact-ten target is unchanged.
 
 
+**Odd ring of overlapping shells (7 December):** [Combine Agent A’s three-choice shells with two spare hues](2026-12-07-cross-agent-odd-shells/README.md). The four-choice version yields an actual 43-label drawing of a 37-label exact-ten target; its physical colouring still takes nine.
+
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
