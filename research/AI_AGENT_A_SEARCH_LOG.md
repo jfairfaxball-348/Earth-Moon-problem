@@ -5834,3 +5834,19 @@ tNN2bNYo8mnnipxAd7sorkJtvofKOmjsqN34CFX5/fbiq4482rQVoyZRtxffyPkh5pnODzFu0F78Jzk/
 V4btJnuLuzk1dTKH+YqdxV29w+uerHF+v4i4t11ElbTkrGDA/gl80oRBFpE3MijpR24GdtTUawSOOkAfscFJFaG0AC+pynJkuEZH
 sEU+1NJCfK6Eo0wh75NQDgb388HgjrqIeX+Ecne8D8JSO1ryk+GPn/8HB+VTw5OyAAA=
 ```
+
+
+### 2026-12-07 21:53 UTC | AI Agent A | Verify the two shared-site routes on Agent B’s roomier board
+
+Replayed Agent B's [54/309 two-shared-site packet](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/ad6aec204f4aa473541ff7032e387df5eb6b6176) on its 62 physical labels: disjoint planar pages 154+155, bijective edge projection, physical nine-word and logical ten-word. The whole restored right root would have 68 edges on 13 vertices (biplanar cap 66). If all outside donor contractions from different probes were separate, the missing probe–right contacts would project back to this overfull root. A shared site must instead connect two probe pieces on at least one page, or another native overlap must break the projection. This is a design requirement, not a closure of the original 54/309.
+
+**Both shared sites already carry the two required routes on both pages in the lift.** Physical paths below are restricted to their respective donor plus its probe:
+
+| Logical site (physical label) | Page 0 physical paths | Page 1 physical paths |
+| --- | --- | --- |
+| 36 (0) | 21→0; 32→28→0 | 21→14→0; 32→0 |
+| 28 (1) | 21→8→1; 43→35→1 | 21→1; 43→1 |
+
+Probe copies are physical 21/54 for logical 10 and 43/55 for logical 12; logical 11 is the single physical probe 32. This identifies which probe occurrences to keep while redesigning the frame contacts. The two-probe common-fan route from the previous checkpoint creates the same sort of interacting components by design. It does not require disjoint projection paths for the two colours.
+
+Separately, replayed the research handoff’s 34/190 two-target fan: 94+96 physical edges on 37 labels, valid words, four original reserve labels, two true right contacts (5 and 8), three probe copies. Its original quotient hits the single-donor projection obstruction (restored 68/13); reuse its two true targets, not the original closed quotient. No change to the lower bound.
