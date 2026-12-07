@@ -610,3 +610,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - Keep exact exclusions separate from candidate tests, and list the proof artefact or a reproducible command alongside any exact claim.
 
 | 2026-12-07 | Two physical spanning trees connect all five private donor banks in both sheets of a proper-nine 487-label lift; exact-ten 425-label projections remain open. Five independent boundaries close the tighter 325-label variants even without optional frame edges. | [Cross-bank connectivity and sharp fill guidance](2026-12-07-cross-all-five-banks-on-both-pages/README.md) |
+
+| 2026-12-07 | Mixed 65- and 85-label donors give an exact-ten 385/2295 target and a full 445-label proper-nine drawing bearing a real cross-bank spanning tree on each page. Native exact split remains open. | [Mixed donor sizes with real cross-bank trees](2026-12-07-mix-donor-orders-with-real-cross-bank-trees/README.md) |
