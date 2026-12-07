@@ -402,6 +402,9 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 **Odd rings on two spare hues (7 December):** [Seven drawings and their exact-ten targets](2026-12-07-odd-two-spare-demand/README.md). The smallest actual drawing has 46 labels and only three pivot pairs left to identify; the 43-label quotient needs ten colours.
 
 
+**One split pivot in the nonclique regulator (7 December):** [An actual 48-label lift, down from 51](2026-12-07-only-one-split-pivot/README.md). Three copy pairs remain, but only one lies at a pivot; the 45-label exact-ten target is unchanged.
+
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
