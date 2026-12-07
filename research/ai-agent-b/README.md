@@ -594,6 +594,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | [Keep the compact switch and relax three Q wings](2026-12-07-keep-the-compact-and-relax-three-q-wings/README.md) | Dec 7 | Exact 70/405 with real compact probes, all three long Q panels reduced to 60 edges, full 76[201+204] lift and 377-edge original-label restriction. Earlier two borrowed placements closed by independently replayed named cliques. |
 | [Open a K8-free root and grow two real wings](2026-12-07-open-k8free-root-with-two-physical-wings/README.md) | Dec 7 | Native exact-nine 43/199 donor with 97+102 sheets and 26 output labels in no K8. Two real Hajós splices address the old two-wing obstruction constructively. |
 | [Repair all three long bridges around the compact switch](2026-12-07-repair-all-long-bridges-around-the-compact-switch/README.md) | Dec 7 | Exact 70/405 with no weak target edges, genuine compact probes and three omitted Q-side spokes; native proper-nine 76[205+200] full-edge lift. Full split open. |
+| [One-guard inequality and probe-ready Q growth](2026-12-07-one-guard-inequality-and-probe-ready-q-growth/README.md) | Dec 7 | Literal 13/62 one-guard inequality with opposite probe spokes and a true quiet layer; native exact-nine 65/311 and 85/409 chains. |
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
