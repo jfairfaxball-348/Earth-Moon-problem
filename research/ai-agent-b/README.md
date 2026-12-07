@@ -461,6 +461,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - 2026-12-07: [Adjacent rim clones and a hybrid role swap](2026-12-07-adjacent-rim-clones/README.md). Three new exact-ten 72-label images with literal nine-colour lifts clear every induced Euler cap. Budget two centres together before enlarging their omitted-contact bag.
 - 2026-12-07: [Literal hybrid rim donor](2026-12-07-literal-hybrid-rim-donors/README.md). The exact 13/65 body now has two verified layers with no split vertices; differing face placements are available for guards and centres.
 - 2026-12-07: [Literal hybrid guards and centres](2026-12-07-literal-hybrid-guard-centres/README.md). The actual 17/89 component includes both guards and two centres, with disjoint pages of 44 and 45 edges and no split labels.
+- 2026-12-07: [Rooted hybrid frame joins](2026-12-07-rooted-hybrid-frame-joins/README.md). Two exact-ten 72-label targets; one physical drawing contains the complete unsplit 17-label guard-and-centre module on its original pages.
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
