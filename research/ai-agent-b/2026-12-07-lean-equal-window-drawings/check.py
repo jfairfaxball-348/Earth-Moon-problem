@@ -39,12 +39,16 @@ def main():
     cuts={frozenset(s)for s in nx.all_node_cuts(G)}
     assert cuts=={frozenset((1,2,5,13)),frozenset((1,2,18,19))}
     x,y=q['equal_ports'];assert (x,y)==(1,2) and (1,2) not in E
-    H=set(G[x])&set(G[y]);assert max(map(len,nx.find_cliques(G.subgraph(H))))==7
     sides=[]
     for S in sorted(cuts,key=sorted):
         A,B=nx.connected_components(G.subgraph(set(G)-S))
         assert G.subgraph(S).number_of_edges()==(5 if 5 in S else 4)
-        O={(u,v)for u,v in it.combinations(sorted(S),2)if u in (x,y) and v in (x,y)}
+        O=set(it.combinations(sorted(S),2))-E
+        assert O==({(1,2)} if 5 in S else {(1,2),(18,19)})
+        # Both planar completions could in principle share an auxiliary
+        # edge. Here every internal fill is individually forbidden.
+        for u,v in O:
+            H=set(G[u])&set(G[v]);assert max(map(len,nx.find_cliques(G.subgraph(H))))>=7
         W=set(it.combinations(sorted(S),2))-O
         cycles=[]
         for k in range(3,5):
