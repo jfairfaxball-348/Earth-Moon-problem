@@ -18,6 +18,8 @@ Under nine colours every centre must avoid the entire regulator. The Ore frame n
 
 Each backbone has at least two Euler slots, so the single-quadrilateral argument alone does not apply. However, all three still use a **single omitted regulator**. They are ruled out by the stronger argument below, rather than being open geometry leads.
 
+**Further refinement:** [The per-window check](../2026-12-07-two-owners-in-each-window/README.md) rules out the precise 42/238 and 49/280 images below as well. Their completed nine-cliques need two missing contacts with different owners inside each window, not one owner per window.
+
 ## One owner retracts; two owners can get in each other's way
 
 In these filters the donor and any one missing regulator-centre pair cover the donor's eleven labels collectively. As above, a two-page drawing must supply a donor-internal path for that pair on at least one page, or identifying the pair would give a planar pair with 61 edges on twelve labels. If every pair in a packet has the **same regulator**, contract the union of these paths toward that regulator on each page. All their interiors are donor labels, so this restores all missing regulator-centre edges without touching the other backbone labels. Different private packets can be contracted independently. Thus a drawing would also draw the completed regulator join. Each of the three Ore backbones above contains a literal nine-clique after this completion, ruling out those exact images.
