@@ -504,6 +504,8 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 | 2026-12-07 | Build a literal 14/65 three-hue capsule from A’s pre-seated sleeve, and exact-ten 4+3+3 connectors at 32/175 and 32/177. | [Labelled modules, targets and replay](2026-12-07-four-three-three-connector/README.md) |
 
+| 2026-12-07 | Reuse Agent A’s two actually overlapping donors in exact 36/202, 50/284 and 56/323 targets. The 36-label case has a literal 41-label lift; the disjoint 4+3+3 targets are closed by simultaneous triangle contractions. | [Woven drawings and correction](2026-12-07-woven-donor-shared-labels/README.md) |
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.

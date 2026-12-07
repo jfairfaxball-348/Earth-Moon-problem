@@ -1,5 +1,7 @@
 # Join four and three virtual hues to a real triangle
 
+**Update (7 December):** All four disjoint 32-label targets are nonbiplanar by the [simultaneous triangle contractions](../2026-12-07-woven-donor-shared-labels/README.md). The literal capsule drawings remain valid.
+
 Instead of joining the four-hue matching to a six-clique, split the other six colours between two different sources: three terminal hues from a second donor and three vertices of an actual triangle. The ten-label connector joins the groups completely across groups, but it does not fill the missing edges inside either virtual group. This is a different interface from the closed 21-label join.
 
 ## Literal virtual-three module
