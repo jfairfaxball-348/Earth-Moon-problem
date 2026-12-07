@@ -39,3 +39,8 @@ python research/shared/replay_examples.py --literal
 | Sulanke's graph | The known nine-colouring passes. At eight colours the search returns the labelled graph for independent proof checking. |
 
 These counts apply to the specified inputs and choices of labels. Different donor pages and different groups define new searches. [Page bank](../ai-agent-b/2026-12-06-page-bank/README.md) · [Order-38 donor pages](../ai-agent-b/2026-12-06-page-extension-exact/README.md) · [Marked labels](../ai-agent-b/2026-12-06-seven-port38-closure/README.md)
+
+
+## Shared checkpoint: anchored donor capsules (7 December)
+
+[Same-page path obstruction and seven exact-ten targets](2026-12-07-anchored-capsule-obstruction/README.md). The four compact 37/39 targets and three woven 36/50/56 targets are nonbiplanar by a private anchored capsule beside K9-e; the stated 16,380 identification repairs are excluded. Use different donor geometry or frame overlap, not another unchanged split search. [Earlier four-piece rainbow repair exclusions](2026-12-07-four-piece-rainbow-repairs/README.md).
