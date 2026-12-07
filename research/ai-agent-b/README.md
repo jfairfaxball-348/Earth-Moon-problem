@@ -666,3 +666,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | The roomy donor shares two distinct real private vertices, one with each compact donor. Exact 54/309 has a complete proper-nine 62-label drawing; both shared roles are literal single vertices. | [Two real shared sites across three donors](2026-12-07-share-two-actual-private-sites-between-three-native-bodies/README.md) |
 
 | 2026-12-07 | Roomier native Hajós donors support a whole literal four-probe tetrahedron on one sheet. Exact 67/382 and 77/449 have full proper-nine drawings at 75 and 88 labels. | [Mixed roomy tetrahedron](2026-12-07-give-the-real-tetrahedron-a-roomier-private-donor/README.md) |
+
+| 2026-12-07 | Four actual edges connect a private eight-cycle through all four bodies. The real probe tetrahedron and all four spokes stay on one sheet; the private rim uses both. Exact 67/386, full proper-nine 75-label drawing. | [Real four-donor rim](2026-12-07-connect-four-bodies-under-the-actual-probe-tetrahedron/README.md) |
+
+| 2026-12-07 | The 13/43 join of K2 with the Mycielski pentagon gives a native six-colour palette of clique number four. Even its virtual join to four probes has no K9. | [K5-free right bank](2026-12-07-build-a-K5-free-six-colour-right-bank/README.md) |
