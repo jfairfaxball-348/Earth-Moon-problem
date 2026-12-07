@@ -502,6 +502,8 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 | 2026-12-07 | Two literal 15/74 drawings force four distinct hues across a terminal matching. The 21/113 direct six-core joins are exact ten but closed by the acyclic separator; retain the literal modules for donor-hue transversals. | [Labelled modules and replay](2026-12-07-four-hue-matching-ports/README.md) |
 
+| 2026-12-07 | Build a literal 14/65 three-hue capsule from A’s pre-seated sleeve, and exact-ten 4+3+3 connectors at 32/175 and 32/177. | [Labelled modules, targets and replay](2026-12-07-four-three-three-connector/README.md) |
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
