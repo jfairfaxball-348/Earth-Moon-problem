@@ -325,13 +325,16 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | Twelve minimal positive choices give an exact-ten 142-vertex target and a real 169-vertex lift. | [Labelled graphs and verified quotient logic](2026-12-07-twelve-minimal-competitions/README.md) |
 | 2026-12-07 | Shared virtual stars give exact-ten targets on 32 and 43 vertices. A real 34-vertex lift of the smaller target has only two remaining folds. | [Explicit targets, physical lifts and split profiles](2026-12-07-virtual-star-clique/README.md) |
 
-**Shared rectangular donor (7 December):** [23 vertices, two literal planar pages, and a 21-vertex exact-ten quotient](2026-12-07-shared-rectangle/README.md). One donor supplies all four missing cross-inequalities. The actual 23-vertex drawing still has a nine-colouring; the two remaining leaf identifications are open.
+**Shared rectangular donor (7 December):** [23 vertices, two literal planar pages, and a 21-vertex exact-ten quotient](2026-12-07-shared-rectangle/README.md). One donor supplies all four missing cross-inequalities. The actual 23-vertex drawing still has a nine-colouring; the full quotient is excluded by the later forest-separator argument.
 
 
 **Overlapping donor aperture (7 December):** [35-vertex certified two-page lift, 32-vertex exact-ten target](2026-12-07-overlapping-donor-aperture/README.md). The 21-vertex single-rectangle quotient is now proved non-biplanar; the overlapping replacement gives a concrete shared leaf-edge and triangular disk to construct around. The new literal lift still admits nine colours.
 
 
 **Crossed guard hinges (7 December):** [Three literal 47-vertex drawings, 43-vertex exact-ten targets](2026-12-07-crossed-guard-hinges/README.md). A pair of distinct leaf hinges replaces the forced one-fill disk of the previous target. The 32-vertex quotient and the single-donor complete-rectangle variants are now proved non-biplanar; the new drawings still admit nine colours.
+
+
+**Cyclically overlapping guards (7 December):** [Six actual path/cycle drawings and exact-ten quotients](2026-12-07-cyclic-virtual-stars/README.md). The path uses a different two-donor construction for Agent A's omission graph; the six-cycle attaches its leaves around one literal triangle. No witness yet.
 
 ## Where to pick up
 
