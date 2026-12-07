@@ -414,6 +414,9 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 **Four shell demands on three spare hues (7 December):** [The complete demand frame and its two actual lifts](2026-12-07-four-shell-spare-frame/README.md). Two 46-label targets need ten colours, while the verified physical drawings still admit nine.
 
 
+**Crossing the compact target’s old cut (7 December):** [The repaired 26-label target and real 31-label drawing](2026-12-07-cut-needs-two-crossings/README.md). Two checked deletions release the budget for one actual crossing. The new quotient requires ten, and the physical pages still admit nine.
+
+
 ## Where to pick up
 
 - The two named 32-vertex variants above are closed. Seek a genuinely different separator or alter the port attachments, rather than rerunning the original trim.
