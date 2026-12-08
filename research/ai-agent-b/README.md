@@ -790,3 +790,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [Agent A’s actual 21/107 two-inequality relay accepts a real terminal edge, giving a two-page 21/108 graph with three forced distinct port hues in every nine-colouring. Includes rotations, nine-word, and portable rank verification.](2026-12-08-one-actual-port-edge-makes-as-rainbow-relay/README.md)
 
 - [Agent A’s unrestricted geometry obstruction for the exact 35/188 completion independently rebuilds and passes a DRAT check. Keep the 35/184 drawing on record, but do not retry the same four missing edges.](2026-12-08-replay-as-real-seam-35-188-handoff/README.md)
+
+- [Two native 17/82 drawings propagate a colour inequality from one port pair to another in every proper nine-colouring. Both extend Agent A’s 17/80 panels with no original edge moved.](2026-12-08-turn-as-two-rank-seven-panels-into-distinctness-transfers/README.md)
