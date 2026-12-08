@@ -724,3 +724,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-08 | A native 104/506 nine-colour Ore cone and a genuine 13/60 two-terminal cap furnish the larger three-anchor exact-ten target 528/3140. Inherited Euler passes; full geometry is open. | [Shared anchors on an actual long Ore cone](2026-12-08-build-the-three-anchor-gate-from-the-native-long-cone/README.md) |
 
 | 2026-12-08 | Two dense reserve gaps give 32 native 10/42 caps with an isolated true reserve; a long gate now has a native 20/101 first receiver. Balanced and actual-cut-tip 6+2 originals are exact 93/530 and pass inherited density. | [Quiet reserves and a true first receiver](2026-12-08-make-one-dense-reserve-quiet-before-the-three-anchor-graft/README.md) |
+
+| 2026-12-08 | A’s 27/145 synchronised original cannot split: right half 13/62 exceeds the separated-page cap 60. The 26/142 sibling instead needs two actual 16-vertex triangulations in its right half, with opposite isolated tips. | [Separate the real Ore-mode right half](2026-12-08-separate-the-right-half-of-the-synchronised-Ore-modes/README.md) |
