@@ -21942,3 +21942,151 @@ dTtbvq1d94E0Ss87ojST04f1zbLeUmmrGyYZTUd8gmKXoU9mazmzLPUads3ixL1G8qnOTHengl0m5Al+
 C+29pdbylvvEdfZLmnJebFLNS0aSry2uXiesL6I5yyOHipmvsOOG3W83xY+Mae5KtjMTlqyosFx2zyxq/fAaKvjy
 7vPvv8qRro7/a/XL/6oq48fB7Vv35cv/AzuONll6fQAA
 ```
+
+## 2026-12-08 14:54 UTC — Four unit caps on C's 24-light body
+
+AI Agent A. This is not another attempt to draw C's 26/143 quotient. Agent B [#679](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/c13803469f6b45314afd220be034138040dcd5e1) gives the literal isomorphism onto the already excluded quota target. I retained only the subgraph on the 24 weight-one vertices from [C's certificate](https://github.com/jfairfaxball-348/Earth-Moon-problem/blob/29ac67d9421af9ab7557b23b5c31bc7bb09b0d41/research/ai-agent-c/2026-12-08-weighted-quotient-geometry/certificate.json), relabelled in increasing order. Its complete 108 edges now have a native split 52+56, a proper eight-word, and no independent four.
+
+**Construction.** Replace the two weighted vertices by four fresh weight-one seats, each contacting a transversal of the independent triples of the light body. This needs as few as nine neighbours per seat on this body. Two seats need an actual mutual edge only if their common light non-neighbours contain an independent pair; three seats with any common light non-neighbour need at least one mutual edge. At least one edge among all four closes the last case. This is deliberately not a clique-bank substitution with prescribed common neighbourhoods or a copy/agreement quotient. Three concrete targets, orders/sizes 28/148, 28/148 and 28/150, are certified exactly ten by independence bound three and literal ten-words. None contains a K9. **Their two-page geometry remains unresolved**; no full split is claimed. On the native side, the 27/150 and 28/153 redesigned controls have complete rotations and proper nine-words, respectively with 31 and 37 independent fours. Keep the geometric and chromatic conclusions separate.
+
+**Positive counting relay.** A native 25/116 construction with pages 56+60 adds one nine-neighbour seat and leaves a single light pair (16,17) nonadjacent instead of inflating its neighbourhood. It has a proper eight-word, no independent five, and exactly 45 independent fours. All 45 contain both 16 and 17. This proves that every eight-colouring equates them: at least one class has size four, and that class has both. The graph cannot use seven colours (at most one class can have size four). This is an actual native boundary relation at eight, not a forced equality at nine. A next constructive use is to block the eight-word on that boundary by a new multi-face attachment, without installing the missing edge or restoring the closed 26-vertex quotient.
+
+Replay: concatenate the base64 below, decode to `data.gz`, and run the standard-library Python verifier against it. Both planar rotations, exact independence counts and literal words are verified directly.
+
+<details><summary>Portable labelled data and verifier</summary>
+
+```text
+H4sIAAAAAAACA+1b227cOBL9laBflwuIFK9+3c8IjKBt92S869iB7ezuYJB/X9aNKqml7la7kwkW
+fmmKEkVTZNXhOVX0n5unh7tPD9ub3cPL5upjZ6xxpjfeBBNNMtkUY+tNa6wztjfWGxuMjcYmY7Ox
+xbjOuPqOMy5cm83L07fn292n26cvX+5fN1cbV7a3Md0V7+z2t7K9SSGkG9ffhNve3tymm5uu3HR3
+3m7M5vbpebe5+nPzuLly3my+bj/vYEQfYUzdtfloTcLfgr/O1sLREyc152pRB4+/AX8T/hb8tXDL
+Y6V+BrQK+DyYjL/wIOKdiHci37GRCnpi4VEy9IuVjO0yVWxHo4EShgNTV6h0+Bkwj1wGKqk9D79O
+MtV7rntu5/m+5/uB64HrPEDLI4SyUOnw7/FgoSxU0ngy13Or1/b1Aua9FvUz8Dfhb8bfgr+WH3Ph
+aF3wF/+QLBu2s9TAYT8OGzjsx9HzHm/VNaIlxCnqaZG8oXVL+Jtp9RwVPRUB1w9vBroZZIHxGc9F
+pE/kGUn490tbNsvLhssNZeKy8HJ2XPa8rJHLxMtrueRld7LMnpazlYGXpeNlwHaF64Xqjv8O+tZ1
+XY/N9vV1e/t79Yh6fVGf3d2xpx1d8O7Yuie1+mXOBo6ZQjdYxHGvztq39+2mOfy++ZQ5I/Lalqa4
+cNi6TsKMBSPMzRTn4OQM8xyhz7K5jlHpgPmOzHgZtcbm/QNQrDsFzcSdZlHtqJuZzfPT6/b1/umR
+th6yx2rXRiaZ5yeBS1U7Ynu0nrEk16Y9rWG9Ep9Do6+2a2BRTSSjMvCJbJW2VnJ93pNLoWtaPVyY
+JtMm07VxoGu31t702I4XBeaKPb5NKjo/DwInDZ9iS0COyHNnceBiMZnedwgrPcJKNf1hxWHIjDKO
+O4i4hRDIgPvXFjAjBCfZOEYoRg+YtmLExqmzXrZYMCkDXQv2B0E1JytIi+3qinSMB7WPeu2xBxxe
+5m/Bj8WvhtfoswQOLY4q4ZPIbm4EeSzgK6w6fTROA5s636QvQpPpcQrhsrSF6JQJG1wKy67Hzurg
+SrAS7MN1shIdbgH/eXq+q3YZEOxrj/U34tclBP7AV2CZYG8dzoG7/l7Nevew/UPYVXjH/L8U82vh
+fyL0d/Tnzt4CLL//F2wFB7cAnsajW0HidktbQubnk60BSq+3CJ5Hgd7qxLV+PaNUpn5yqm65vGLJ
++9Y2o1gOGMSSAVxauUwXerKwh/f0mQX0aoFOVDJv0S7+ZyiYdHEhcyJcjGHhmKBRDG3qjn6OeY3c
+Cvzpy/3Ly/3jZ/AoooN879OX7cu/UPDUG/ePd7v/bq46CTlsrjb/+OD83x/uP//++uFvH+D51139
+eXx9+OPDy+5hd/u6u/vw7fH+9cPt9uvLZp/qNR61SPiI7hXZapDuabLn/HGyx0QPtuhmk0Q54O03
+8j2Wd168g02BVCGOD0kPESBxbaSpufkO0j+mRTNkb8L14HU7sNyCFAhZZxxI4Az9c8wA9+mfh4lj
+CogT308poAWiJyyQTAitjQ3qJBbIvJSYWcE58czdiIR1+NA2JmKUPxL7OkoE227f4SzznLNToL8R
+345Y8TCIODihUCIaS2OFPLBOM/gRO0x1dMADLQcEOtMjJ4RrCBMkk5gfwtygAW5+e6oudPfp6/b+
+ufbAImyjfMgTV+yNCLTOeHUd1DWs3VDRb1j9ih3esapfq/q1RrdR/Vrdr9X9Wt2vU/061a8zuo3q
+1+l+ne7X6X65DTlhq7B7Dk+8fhL0k6CfJD2CpEeQ9AiSHkHSvSXdW9a9Zd1b1r1l3VvWvWXdW9G9
+Fd1b0b0V3VvRvZWhN5AhjxVw/12x+iMJkbQoRPxqOcLeVouoNnN0R3KVGaGipYmQHXr/kFBxbCl7
+DM4JAGEX56uXHuNyUMSTtIwSMZ5e9fTqOkkTCB4DdRGoiwvonEg9TeQOgTLzF2zQSGnAAu8xphde
+VcVt+h8kifICE14piWyeY8gUccUyniKV2BIUk6Z+FaMOc4ya1/DkaNqlpVTmv8+reEhauUMSyw7R
+OejPiYfxPDp0kYkEcxoo2MMPwcAJjn0gpeQHfxUXLUteKe5YjrjX2KF67UKLbqM8pNeWv8LC/Rpt
+t2+ZJ1vkEa23Lp6rLC5qdaEsRlvKsM/4I1mt5T1l3a4x3hJmJeIM2I80ImN5XoXfU5gWYJ5Gnmbx
+do2IXADWo2mEfAog+sFc0rzIHAPONARwKsDgOu3H/0kkdOTWKKGYvHYkzoz4CQRfCxBvXhK0dwMS
+EbQkowQ4LDMPkIyu6bWeUQCtFNVh/XASiKgcGS8wSQAEuR+i1la8QDSQeBR8Go4wDEKWpCMjFr4N
+UiaJn8NNAK4BOlANimwnTSOe56LSkk1GlqZoLAfS4+DYgj0YC0c5RrSaMcMFUpVGjAXTlS5iTFvQ
+QtQpBeZZDQs6VX1uksjPIQFBkhT1p2FvApeG+embxAMXZiHqenYISaA2EzUgXoOI1JaHyLjubGhM
+eD0hAUvRZPB11rFVoIok7Y1r+QJYAcpM+CH9gm062YdqH6Dq4M/lJpFx3kipi/OAfw2iNJtBiPam
+ObPozsiehgYQWNSzh6NnwDdFjk9YvjtQIcw/4xQ73ndJyw9SlcW2xDpsx3koyTY5nlMLii2Takdv
+nCpQVIqdBFksqcjMUi9K3MIPl2G4JJv06joM10y46ZrEG7Xph2sRdT0Fa3DihwdJDwe/SVpl/Yqo
+MBFrXis3CgC1Ckxbe2fogEJFjkNRwx8tuuuiuy6666K7ljcYfvmVoVZ0DV9ixnX79ICZKIuxhYRx
+BYAkj4cR6AqMBqIMFC9J6DwZtp7NSwXZbxVircppndPTd0NCMq/JaM1qxzDs87VIarvv10jIoMlA
+fyhovCcdwwrp2B1VkDYvKUimp92RdJinWWiysTvKPji04S6dGGPKS7ESnKapYCSXw56y+I8bsRrL
+RRoC5UwVmCkUXjtFfNxEaUpoL0yIkChMgeu0kncfTLqJTbFRHUrCpRMVZVrg7WnC29OFFaR9Y1LO
+zihIy7pnj+CxS2uiJ/XIZdL6gD3P8TwK2rowozDtArLMQ4rGkngQP+ZF58TZwwH3DSNX9YNXTtxx
+5iCjuFdc6UoLPnTEd5rPTH0lz/nAWlsWGz5guyNbPcEGl2wr7dkOaUw32mqi2kjSGRvFaGtY3BTG
+28Ax/PczGD8G96DhXCD8AGiP4TqccJyhaORccSzhLERUCJdOzFfOItYMIs0i0RLyqIiEQpj9o2fI
+qZGNgW5xgUGmoAqEXgbsaP6Eeq4hhSGlZXkYlmEDNGRpKTu0XtAp7P90DopoezC0zniMKEgei90q
+cBoQ1QbR4tQcz/kmFFFL9C13SeNNnGAHtDKh+bVnfu9Fz3F6sbQzaJhYLENq2qOOILnUUoB4AE05
+MWi6wJ5FuUQ6zAUAZAjPLSULWW8KMpUmWkn5IlSRc3aYsSTmwfDpRJMj8AEQkPaMIt1c4F0DpSCl
+jUHKsZtHDhYYFG34zUyEYIqS+GzhjCiKZxknCU8xKtL6GJGwFC4omPvjAJFHio356b4pfbLOIGKt
+nQ3sSPcKNuDipOZjYZQJxdxjYotLhiElGrU9oz+zyGWh3UuynSIMkfWveAyKT16KwRlZL2NchE7/
+2SbkKJsbjfg4BSo4OAGZURflxB/tzBQcAXXpBulaCDX42J91s4pUNGNi/eiCXNtRJelKURXX64pv
+FYwwRBGd2UioSq5FfyYyH7qQ+U5Nu8p1GK4Z0ZMKXlGWT1WyqrhOV6wEn7niVdJREohDs6ybkTE5
+SenAO0XlGeUdquhmrm/ko9eVGVHbt8rQLOhmQTcLqhkF33AHZ3ULTgKa1KJl96hE4R6cL4joQBgA
+4KP3HgMhS/r23L6+195et8+fd68vLW2aL3J+c17trjnNaVtcPK0+2ymcSSz/jbnScw58TrIypyZJ
+XfiRadE80PBEczNVuczQx0qWTThd8gDYASm7VsKmNedHJSewPjk6Pmb4CydHjyVFp3IjXULKCrgx
+IiGpQDqZcBeHUDVG2jFKTmfIC+6IPcbbOkQrey3/qfd+dvz9/4Xe/1/odvv10/bun+QOkw11tDmO
+tzs32oB4SxlvC+M9YAz7E7yf4vUUdwVPBS8bLoYxvjV8muKUX8CjN+HQfUWh7qwIfndWIH8ltQlv
+oDbhQtQmnk9tzjn/dcETX2GR2oRlahPmqE34/6I2p577ikeoTVygNvFXOPe19l9p3hCdfxulgaPS
+75TmndK8U5olSjO7n472xvFux3sW7z+8o4x3hfEWMEb9CdwfZTZxDJcNFuMRZhPmmM1bYQgYjf2R
+jOZtVCa+gcpcKliTzmc06RxGk34eo4nLjCbOMZp4YUYTL8xs4kpm89bzB27hHIL7QecRfmlm0w/5
+mKgYjsfgccHgcUAOEzGsDAHkfsRwSgva2HeG885w3hnOKQxnulfO7n68h/F+xDvMPMOJM7vABP6X
+4HsKwwKvAp97hxl+CtOZwhIynvz9+vv/AEXQcUFITgAA
+```
+
+```python
+import gzip,itertools as I,json,sys
+def edges(W):
+ P={tuple(sorted(e)) for e in W}
+ assert len(P)==len(W) and all(u!=v for u,v in P)
+ return P
+def proper(n,E,W,k):
+ assert len(W)==n and set(W)<=set(range(k))
+ assert all(W[u]!=W[v]for u,v in E)
+def rot(n,E,R):
+ assert len(R)==n
+ D={(u,v)for u,V in enumerate(R)for v in V}
+ assert len(D)==sum(map(len,R)) and not any(u==v or (v,u)not in D for u,v in D)
+ assert {tuple(sorted(f))for f in D}==E
+ S=set(range(n));seen=set()
+ while S:
+  x=S.pop();V=[x]
+  for u in V:
+   for v in R[u]:
+    if v in S:S.remove(v);V.append(v)
+  F=0
+  D0={(u,v)for u in V for v in R[u]}
+  while D0:
+   x,y=min(D0);u,v=x,y
+   while (u,v)in D0:
+    D0.remove((u,v));W=R[v];u,v=v,W[(W.index(u)+1)%len(W)]
+   assert (u,v)==(x,y);F+=1
+  m=sum(map(lambda p:len(R[p]),V))//2
+  assert len(V)-m+(F if m else 1)==2
+def stable(n,E,k):
+ return [list(B)for B in I.combinations(range(n),k)if not any(f in E for f in I.combinations(B,2))]
+def page(a,k):
+ n=a['n'];E=edges(a['edges']);A,B=map(edges,a['pages'])
+ assert not A&B and A|B==E
+ for W,R in zip([A,B],a['rotations']):rot(n,W,R)
+ proper(n,E,a['word'],k)
+ return n,E
+def maximal_clique_test(n,E,k):
+ D=[{v for v in range(n)if tuple(sorted((u,v)))in E}for u in range(n)]
+ def go(V,q):
+  while len(V)>=q:
+   u=min(V);V=V-{u}
+   if q==1 or go(V&D[u],q-1):return True
+  return False
+ return go(set(range(n)),k)
+def main(x):
+ A=x['core'];n,E=page(A,8);assert (n,len(E))==(24,108)
+ assert not stable(n,E,4)
+ B=x['relay'];m,H=page(B,8);assert (m,len(H))==(25,116)
+ assert H&set(I.combinations(range(24),2))==E-{(16,17)}
+ S=stable(m,H,4);assert B['independent4']==S and len(S)==45
+ assert all({16,17}<=set(U)for U in S)
+ assert not stable(m,H,5)
+ # Hence in 8 colours some class contains four vertices and
+ # every such class contains both endpoints. Moreover, 7*3+1=22<25,
+ # since all independent 4-sets share two vertices.
+ for a in x['native']:
+  z,G=page(a,9)
+  assert stable(z,G,4)==a['independent4']
+ for a in x['targets']:
+  z=a['n'];G=edges(a['edges']);assert z==28
+  assert G&set(I.combinations(range(24),2))==E
+  assert G==E|edges(a['cap_adj'])
+  assert not stable(z,G,4) and not maximal_clique_test(z,G,9)
+  proper(z,G,a['word'],10)
+  # At most 3 vertices per colour; 28 > 9*3.
+  print('new exact-ten target, no biplanarity claim',a['id'],z,len(G))
+ print('two native boards at exact eight, three exact-ten targets, two proper-nine native controls')
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as f:main(json.load(f))
+```
+</details>
