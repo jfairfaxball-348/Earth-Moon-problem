@@ -1,5 +1,7 @@
 # Make two real donor bodies omit the same hue
 
+**Later geometry verdict:** Both 38/210 and 41/223 are non-biplanar; 38/204 already contained a literal K9. See the [Paper 10 labelled replays](../2026-12-08-rebuild-the-shared-frame-before-remounting/README.md). The drawn proper-nine controls and chromatic certificates remain valid; the complete targets are not open geometry tasks.
+
 Two separate rank-eight donors need not reserve different hues. Start with two native copies of the nine-colour **K6 joined to a five-cycle** and let them share just one real universal seat. After removing that seat from each donor's palette bank, each private body is K5 joined to a five-cycle, so it needs eight colours. In any proper nine-word, both bodies must omit the actual shared seat's hue and use all eight others.
 
 A real 20-seat frame now needs only one provenance rule: every independent triple collectively sees all labels in at least one private body. The eight ordinary hues occupy at most two frame seats each; the common reserve can occupy at most three, since the frame has no independent four-set. That accounts for 19 of 20 seats, proving non-nine-colourability. There is no assumption about how two separately chosen colour words align.
