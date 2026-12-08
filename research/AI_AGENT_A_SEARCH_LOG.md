@@ -14021,3 +14021,118 @@ for z in a['targets']:candidate(z,banks)
 H4sIAAAAAAACA+1a7W4bORJ8F/3mAsOvGU5eJTACJdZljUvkwNbu5bDIux+7qsgZKZKt7Ca5YDd/3Nbwu1nsLnbzj83r7f7fj5sXL18Ozrtw415Gl1yucnSTK1XOztciX//zwfnofLq5cZvHw3Z/u313v9+9+tfD9v1u8+KPzX7zwk9us7t9u2s91lYDeh1cxN+Evxl/PQs8SzyLvMpGGxBNPZp6NPVo6tnUs6lnU8+mnk0DGgU0CmgU2CiwUWCjwEaBjSKqR1SPjl8m/DVFUC0J3xO+J333LEAf2fHvhL8Ff1GeWT6iZETJ6Gb89QOFp6D2UZtbMKHexHoT602sN7FeQY3CGoU1CmvM/Djz40wtzNTCTC3MvSa03rZbO+S1RV575LVJvu1S2462H21DpGoflt9ZEu2ivkd9j/ouTXporGLtw1aA6ohasPQEROICirNoiFfsf9vt9Q733chnFH9W45+r+modP6fbpjvp6mU/blcfsXaU0vrwtKOSLpyBBf3fBu8nSB8XVC8AHtcYvAJjC7YMVLuPb3YfDnf3ewNWLfVtsRjHLNxud7t5Edxmf7ev5s0W6qy0Lr7+F1xFoctmM+t/tVeb+Obh/rC1PonWikrZOwOQ2c6KPSEVG1fnUouiAFmx5swIE322AFSp34hNQj2xgwxV0jbLDmgR9ql0cOKDbbLrUDEcWEFcQYsKt1q+FlWBoQcVDxjMVFeLKvyt/wGtOJVUZ2bYCxjNVG2ayeqfKxH0tE+TkELpzddUODmsuJkwN2GU0eaahTuorH418DhCEsu2AZOQZjWCHJggWFBkO2WKQw3hAosaBH2b++BCa+6tQbNMtsX1w+ww/uRsngaT1/e3/321u3v766Hu+YQtzNjUwK1bfhF07357vPt99+o/9w+3QInNkrAybRBW1mgFK7NINqzp2Q2AX0QZf1mdm09uc9g+vN0drFO44vTXXfHINhTR/zWPXBvxV5woCsXMrth7Yi9J/adv48l1EmQTnvfr/BYGCk8RKdgqsEHgOYmsGfkr5SvMZBX6OEOEQBEpEgUbBHYS/femEywKFNH/X8mF7+VBMvrzpCPIQbRyIi5wX86QEJZHlQsFnZTUbQ2SUVKGJKo8DZL63vpJC6mhnCSL5EwJnJmUdQUUvLDgBQYvNHjBwaT6CeoHKKxGjfMdNd9R8x11HEfNe9S5HHUwR61j1NEcdTZHHc5R6xu1rknznjTvSfOdpP9J85s0v0nzK1p3Ubui9Rats2idResU8PyserPGmVV/Vv1Z9WfWDwP7NxklR8kiOVNiXkG4MjlJFsmZkvWC+gsc32SWnCg5flR5VHlU/1H9RvUb1W9Uu6T6Sf0lfde+B9mBMKqfUf2M6mdSedH3ou8zZQzEhckkOVImlSd9B45NojyqflT9qPpR9XV+TKJc5yPqfESdj6jzEXU+YiYOTRbJmRI4NBkkoyT6EV6j8GkyS6LfSf1N6m9Sf5P6m9RuUn9F9YrqFdUrqldUb1b5rPJZ5TPL07DILAmXIV+X5OySvF0K+i29J+kxSY8pm6xUYl+J5u+7n779p2//J/v27+bD/ym++3v56r/ko7+jb/6b++Sv5ouv9cF/C9+7Dkie8bfnXOvaqa4jk1/sOY9d5pFDnC66vyPHd9bjjZed23S1CzvyXSt/dd415cUNLa4mfHHE9IkIaXrKOZwavZVxC8fGrBux54zWkbFaGalLxildMELjeaPTjMx1xuWyMbnWiJw3HqfG4jnj8LxR6MYgrg//6nDHaw7xhcN6yo/PsOFGfPOleHhnq88x1GNSWj5PIDRmuaKUjT2e440hf0YDzzK/4zj5/Dyx88es7RI7e4aFNfb1k2VdybIusKrOptKaPZ2wpjUrmtfsZ8VyjtjNis3M51hLYysnLKSzjRWLOGULJ+yABmHl3cOxN3/Wi4dzXvusVzb3+5UTzj9epvmL7rA/VMJ5/CHujaf3xFMKcGqpziWaL2JofJLPfSE9W+dRp9VmnSFPT9Im/w3ZUz7yon/Gf/45x5lP3edlT/mkc5yvcpHXesNV4j1dxtJpghkpWekmMRu75JjzkmSOyAJbmph5PqSQlUqcziaZkV21BGHS252G8gF5R+k/MaM7uQXAyh4SXMSW8GSpSKSnkeos1ELPruZVpjksvN0xj1xs2g1oLdG8pJH7QZ2Z225pZ0G4djAjHwqHYblYYM+3vHKjcNBQyyr37HZqeWKbOQGRu9XN0CzS+6O6z8rLI5ksl77iRtDCuADHNRaSGoqQa544b+wRgRCQOW4gcoFpZd+tuQtK09fW7VFC/VqwdiSzmXz/GunlBqiCFPKkVwtplTp2R6BD0vwz0Fl6+fZ+f//A7PL2w+5jdb15BXIrWIG8InuLVDSO8ebX3fYWP3DrckZd7JrjwD1AOzaH7d07vLLARczheuTAUUA7N/fv7w4HOy0gPtGG+PDuzrQiwrTZvjvsHnpY3O5Dvs67z3Y8mW07hstcbR+WydrN3CFt4HAXcSAi4CRtsqC4Djcmh3uO461jPdvWpM0W9x9WOp6wDZJvPtXv7+8eH+/2b237LqYvW1rxNN2mNFhPYym91NMvuYdaKoldXrnMLaHw6rEal9+qNny3STQHhELAS4UBD1+K47ONEfgjtGhVCuDWEBrxf0A7Kxs6fmnPdh+3bw7rcQ+7PYY1Y5CFSHtzEtEFkWzPNGZ1xHo4N3qfU4R4PqmZMYGItnw2Ydv8+Ob+oS7vF4Px6+3b5Q0kxuG4eEAzrB7QyGDIvOYGeHy9BO0zVQlxD5THY6Abq1iNNl5G4ec1T7Bo1dwqaPWw2wPnv3iYI7CbE28S+SQJh0cumQa/Dm5TyBjfolXovr0KIhmYaNNhOnRttqAAfIJdtrDiAYriBvIyDOTYZcaUgvALNCIGyCty4pMjeI0Ie5w6ie2vjrKbOh+N0rZZ9El+e3DNa/ddTd011Xl6vQ5KzRPBq8nZV1SQSgQqzgyMomgZu5mxCIWOtJ26gdpsEQfqIaIEdcyuRXGsKl43lRbqwR6QdCJEZEDJLe6kepFvhAi8giFa1MfbnHKLQ3GeCD1pCoBfcj3axDXgWVODZOAoCLhgJ+2i3oNJ9i/R1aNErseSGlIVz0RMxvUIjkVsnGJEfknVAFG0uoXFdnMWqnusycJBBr8l/KMQKgJJKB8djayX4Yu84EdOcORIPCNYja0t4Beu7mIcgQ/22i0Ri/d8mSWKyzduZpMaN7FTPjaaRAsQRHZBIEAoQm6ct71yG0lPFG0Q5QARiOQ5M0+k2KrKFwZkvKAIM3N/wmlKc6TtYExSP3kHbvlQ7Ih9HLA8vn4T8dZTOxCaDAuVcDxxVA0dM5ACHCOYofgGqY0MNy03zIKBAXscYNAyrNOA0TGT2AIxGXprSZGE4dr1CsccpyzAGNBMFFgPHQ8EfDBfhUt8bowCzGduwQ/Y4R4ywfKyUzNdDmzc0gx0e1tqARxSR86w2PIRljKFJH1S+EodIYqkJ6bQbNKvxF+6dhBjjKuQ2ctiRT4WDa6HSeAHEHzq8ZeWuIjoxfpSAKbFosyKA292AMoSn5HBTsPK4cwYzYI3/bGkUB4xbkT3lRrefPofMowfF0YwAAA=
 ```
 </details>
+
+### Five-bank follow-up — Let a spoke choose either of two same-hue roots
+
+The two branches can use more than a fixed frame. In each branch, take a (K_5) joined to a pentagon and attach **two nonadjacent roots** to all ten vertices of this rank-eight interior. In any nine-colouring the roots must share the remaining hue. Therefore an old spoke can go to either representative of its root without weakening the colour constraint. Keep the representatives of the two branches distinct by a **real edge** between the original roots. Each of the 15 five-bank vertices sees one root in each pair; the body has only seven hues left in a hypothetical nine-colouring, whereas its independent sets have size at most two.
+
+Jointly choosing spoke endpoints and planar pages produced a different **37/209 exact-ten target with 202 edges drawn** (100+102), with a proper ten-word on the whole target and nine-word on the drawing. Both original roots and donor seats are literal vertices. The inherited induced Euler score is −12. Still missing: `3–7, 6–25, 14–16, 19–25, 27–35, 31–34, 31–35`. The complete split is not certified. Both small rank-eight equality interiors with their two roots form saturated 12/60 subgraphs; their exact biplanarity is still unresolved in this check. Do not mistake the full abstract rank proof for a drawing of those interiors. A roomier next architecture would use Ore or Hajós rank-eight equality interiors with more space around the roots.
+
+<details><summary>Standalone verifier</summary>
+
+Save as `verify.py`. Decode the receipt below to `moved-spokes.json.gz` and run `python verify.py moved-spokes.json.gz`.
+
+```python
+import gzip,json,itertools as it,sys
+def e(a,b):return tuple(sorted((a,b)))
+def es(U):return set(map(tuple,U))
+def K(V):return set(it.combinations(sorted(V),2))
+def joinpent(V,E,k):
+ A={v for v in V if sum(v in f for f in E)==len(V)-1};C=V-A
+ assert len(A)==k and len(C)==5 and E==K(A)|{e(a,b)for a,b in it.product(A,C)}|E&K(C)
+ assert all(sum(u in f for f in E&K(C))==2 for u in C)
+def planar(n,P,R):
+ T={(a,b)for a,S in enumerate(R)for b in S};assert len(T)==2*len(P) and {e(*f)for f in T}==P
+ assert len(R)==n and all(len(S)==len(set(S))and all(a in R[b]for b in S)for a,S in enumerate(R))
+ z=sum(not S for S in R)
+ while T:
+  a,b=s=min(T)
+  while (a,b)in T:
+   T.remove((a,b));S=R[b];a,b=b,S[(S.index(a)+1)%len(S)]
+  assert (a,b)==s;z+=1
+ c=0;V=set(range(n))
+ while V:
+  A=[V.pop()];c+=1
+  for u in A:
+   for v in set(R[u])&V:V.remove(v);A.append(v)
+ assert n-len(P)+z==2*c
+def score(N,E,bags,par):
+ ch=[[]for _ in bags]
+ for j,p in enumerate(par):
+  if p>=0:ch[p].append(j)
+ def rec(i):
+  U=sorted(bags[i]);over=set()if par[i]<0 else bags[i]&bags[par[i]]
+  own=E&K(U)-K(over);du=[x for x in U if x not in over]
+  children=[(sorted(bags[j]&bags[i]),rec(j))for j in ch[i]]
+  best={}
+  for m in range(1<<len(U)):
+   S={v for j,v in enumerate(U)if m>>j&1}
+   C=len(S-over);z=sum(u in S and v in S for u,v in own)-6*C
+   cells={min(3,C):z}
+   for boundary,f in children:
+    k=tuple(v for v in boundary if v in S);Z0=f[k]
+    Y={}
+    for a,w in cells.items():
+     for b,x in Z0.items():
+      c=min(a+b,3);Y[c]=max(Y.get(c,-99999),w+x)
+    cells=Y
+   key=tuple(sorted(S&over));D=best.setdefault(key,{})
+   for k,w in cells.items():D[k]=max(D.get(k,-99999),w)
+  return best
+ # Verify all edges are covered; occurrence bags have connected support.
+ for u in range(N):
+  nodes=[i for i,U in enumerate(bags)if u in U];assert nodes
+  assert sum(par[x] not in nodes for x in nodes)==1
+ assert set.union(*(E&K(U)for U in bags))==E
+ return rec(0)[()][3]
+
+def word(w,n,E,k):
+ assert len(w)==n and all(0<=c<k for c in w)and all(w[u]!=w[v]for u,v in E)
+def clique(E,n,k):
+ A=[0]*n
+ for u,v in E:A[u]|=1<<v;A[v]|=1<<u
+ def C(S,k):
+  while S.bit_count()>=k:
+   z=S&-S;S-=z
+   if k==1 or C(S&A[z.bit_length()-1],k-1):return True
+  return False
+ return C((1<<n)-1,k)
+def native(a):
+ n=a['n'];P=list(map(es,a['pages']));E=P[0]|P[1]
+ assert E==es(a['edges']) and not P[0]&P[1]
+ for W,R in zip(P,a['rotations'],strict=True):planar(n,W,R)
+ word(a['nine'],n,E,9);return E
+
+a=json.load(gzip.open(sys.argv[1],'rt'));n=a['n'];E=es(a['edges']);B=list(map(set,a['banks']))
+D=set().union(*(K(S)for S in B));D|={e(u,v)for i,S in enumerate(B)for u,v in it.product(S,B[(i+1)%5])}
+assert len(D)==60 and all(K(S)&D for S in it.combinations(range(15),3))
+assert E&K(range(15))==D and e(15,16)in E
+for h,r in zip((15,16),a['donors'],strict=True):
+ c,=r['alternative'];V=set(r['clique'])|set(r['rim']);C=set(r['clique']);T=r['rim']
+ assert r['apex']==h and len(V)==11 and len(C)==6 and len(T)==5 and c in C and h not in V
+ assert set(r['seats'])==V&set(range(17))
+ R=K(C)|{e(v,w)for v,w in it.product(C,T)}|{e(v,T[(i+1)%5])for i,v in enumerate(T)}
+ assert R<=E and e(c,h)not in E
+ assert all(e(h,v)in E for v in V-{c})
+ assert all((e(h,v)in E)!=(e(c,v)in E)for v in range(15)if v not in r['seats'])
+ assert all(e(h,v)in E for v in r['seats'])
+ assert set(r['exceptions'])=={v for v in range(15)if e(h,v)not in E}
+ # Q-c is K5 joined to C5, so it takes eight hues. Both c and
+ # h see that entire body and must share the ninth hue. Thus
+ # all original body vertices avoid both apex hues regardless
+ # of which representative they see. That leaves only seven.
+N=es(a['native']);P=list(map(es,a['pages']));assert P[0]|P[1]==N<=E and not P[0]&P[1]
+for W,R in zip(P,a['rotations'],strict=True):planar(n,W,R)
+word(a['nine'],n,N,9);word(a['ten'],n,E,10)
+assert not clique(E,n,9)
+assert score(n,E,list(map(set,a['bags'])),a['parents'])==a['score']<=-12
+print('relocated spokes',n,len(E),list(map(len,P)),a['score'],'missing',sorted(E-N))
+```
+</details>
+
+<details><summary>Labelled graph and rotation receipt (gzip + base64)</summary>
+
+```
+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
+```
+</details>
