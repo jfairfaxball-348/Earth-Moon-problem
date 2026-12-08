@@ -7621,3 +7621,120 @@ assert len(z['ten'])==n and max(z['ten'])<10 and all(z['ten'][u]!=z['ten'][v]for
 assert len(z['nine'])==len(J) and max(z['nine'])<9 and all(z['nine'][u]!=z['nine'][v]for u,v in H)
 print('exact ten original',n,len(E),'all frame partitions',len(L),'separate nine drawing',len(J),list(map(len,W)))
 ```
+
+## 8 December 00:10 UTC wake | Smaller original ten-colour targets, and a two-mode Ore construction
+
+**The first palette gate can be removed.** In the 23/120 drawing that B used as a base, the induced right bank together with its two shields is itself K6 joined to C5, so it requires nine colours. In every one of the 75 frame words, probe 11 therefore matches a right label it does not see. These labels are 1, 2, 3, 6 and 8, independent of whether probe 12 matches label 4. I removed all ten private labels of the first gate. A single rank-nine split-side Ore donor with both reserves seeing all five relevant right labels gives an **exactly ten-chromatic 27/150 original**. Two narrower donor groups give **41/230**. The saturated 27/150 passes the exact inherited Euler check (maximum score −12). The 41/230 tested split-group examples give −15. No original split is claimed.
+
+**Use the two shields as the only shared frame labels.** The second probe is unnecessary in the frame when the right bank and its shields already require nine. Use two uncontacted right targets and let the new rank-nine donor share only the original shield edge. This gives two explicit **27/146** exact-ten originals on separate right-role choices. Both clear the inherited Euler check, with maximum score **−13**; both require full geometry. Near-triangulation SAT bounds used for searching are not published as exclusions.
+
+**Synchronise two Ore modes through actual x,y.** Two 17-label rank-nine Ore bodies share their deleted-edge endpoints x,y, a pole p, and selected genuine body vertices. In each body the pole misses one reserve on the K9−e side and one on the split K8 side. Add only two cross edges: first-side reserve to first-side reserve, and split-side reserve to split-side reserve. If x and y have equal colours, their common hue is excluded from each split-side K8 by their complementary contacts. Therefore that K8 uses p's colour, at its sole p-nonneighbour, and the split-side cross edge contradicts the match. If x and y differ, each K9−e side uses nine colours; its own left reserve must match p, so the first-side cross edge contradicts the match. Both cases use the same physical x and y. The receipt includes **26/142 and 27/145** exactly-ten originals. Their geometry remains open.
+
+I also checked the simpler **29/155 twin reserve** colour construction. Its emergent split-side core is a literal K6 joined to C5, but the original is **nonbiplanar**: its two dense (K_{10})-minus-two-matching caps share only p. Completing either p–left-reserve pair produces K9, so p and each such reserve are connected in both cap sheets. Their crossing edge, together with a path in the other private cap, would give the forbidden completion. The actual shared x,y of the synchronised construction remove this specific proof premise. Pure split-side overlap is not a repair for a private dense cap.
+
+Save the gzipped base64 JSON below, decode it, and pass its name to the dependency-free Python replay. The ten-words are explicit. These are constructive chromatic targets, not a new lower bound.
+
+```text
+H4sIAAAAAAAAA+1cXW/jthJ9vz/DzyxgfknUvhW4uH+iMBbejZsaSOLUcbsoiv3vl3PmUJZlybaabNZ3rxFAE1IzI4mcOTNDMvl7
+9ut2+bh6mX345e/Z0+yDq81sdXePjl/mxi1MvgZcI64VrjWuCdcGVztXYjOxkLPG4xpxrXCtcU24NrhCLhPtcyLoIOIg4iDiIOIg
+4lTEqYhTEY939BD0EPQQ9BD0EPQq6FXQq2CASIBIgEiASIBIUJGgnxXBFcEVwRXBFZUrFi4riiuwVWCrwFYpW6XPr/T5NRhqMNTK
+UKuehL6kfUmFkgo12tkoY6MPzMSDkMWxFZREJZiGMk1zlRTqlTq2XWkH0kgKeUs5S7lMA2kkLXw1aaPUzUktKeUd5R3l9TmO+jnJ
+Qks7kEZS8Hs+3/P5ns/nlAttlOp7eL4HbcEGygfKB8oHygfKB8oHyge+V+B7Bb5X4HtF6ovUF6kvUl+kvkh9FfloKkIbpcpXka/m
+/Zr3a96veT+xP7E/sb9hu9G2m5NyfB3H13F8HcfXefZ79nv283sdv9dFoQsz260yomSHyN5psquY/D6mMhk9jMt9GUvyTx6D3N9k
+Dpd7mtxO+ff8OrPn2YdsCbPfM3FGYepdQekiGJoAPO8PNReCyyCcHIEEnD5Py/1yx3DxaXP3V/5F3Eo8x8BuDazOwKayW2UhI/oN
+jMeoaZjZb5sHKLGKaLPt+v63nbRhGfIpX6V3s8mdGpe8mf3nNv3ff/qft5tPOnUaBdqpy4yYPHH1/Ery7NnzkplEb9rq0UnynYnZ
+T0mZhYORrzrjzMEbG8+ggYT4TjgnmpdRBmNv/I4H61SsS4uBWOfI78jn2v4Se9qYxRh1aSxqYw/497HlMJZE3q/GYwNyLsSA/EvP
+qVLHdWLHXQ5cZO8ch/5Qtz5wbPzFxIeMu2/VA4Y8wWgPExUmJG0CwsRC+0ui4TlpA4nEYALRTww6Af8g0J8I7Az8+vwTgR33GcCB
+sAvxyvdP2b8nPJ525+uETjMpXR6EkgGr7UFLa8UHEDNg1d8rTS5QNSkd3kPYZWnxBV5ku97Ug8LWu0parF7WzXx+XW9fkK5Invqy
++rx5usutoAERvvhxKd74tlPe6v4kuk85wTTTyHr/fS6Pyzx3u+X97MNcErOn9ZPk4nUO8x6ZvIR8h0w+IPhrhh/NnH0AEB22jyVh
+KAXC0x8PDzmNWD0u11lvfkQ1Z7r/8ctme5dHvI75kasvH+/W29XnncJcAQJ75NRwVGSPu+VuvXnSBEQQycgtE+joUo/ICErVUZV1
+CHFsIIjUJPIUDIjnaJQUQOEut40vsMI3ym0UMyUhQcWTKxu08ljmlieuyajV0Jow8GLGrWfJoM9bP5E8OpliQQlt8R5hK3OsMyUT
+F3BfMjFbJlm/JBSvaoFAGAPuNao+YYToXQ6sHF3RHKGpGFfCwERp5aagLbEXI63xJAMpgL1GacdoYCpGoyq/o5dxxOxI/qhDI8OZ
+OMoSbzKLh2UpUMvIOQaSGpIYBl3iyB1SVLoOCMtnypcI0Bn6l52jJG1BAKYhTBWmJLTY16mWW+SJ4PGlxClA4/AiHoOk01p1oGuP
+mh6adAKL6tq0+Fzh17IYZvl1wpGr6sVXM3tcPg8l3FpokftkUXZYjF1Llj4lE1/8iJmqTC6q3WB//FVYrxK+Ghz0b78K6/U+nn/x
+KiyEkgq9chU2kxqEyjxbSUkDEuZDxjJ1vXauj8rUs+1LO5E2SkOpcd9lfdfyvTJl9uOox1OPpx5PPZ56PPV4ynvKe8qHUntPWj92
+fB/HcXLU76jfUb+j/tt68xWtN2daq/1kCvsRakkdqScNpJEU8onyifKJ8vR7oZ40kEbSmjSRUg/sxDXU11BfQ30N9TXU16g+P1c+
+oY7UkwZS8Fnep394+oenf3jHfsd+x37Ptmc7kFb6HUITaaMU3+Fr9tfsr9nP7/X8Xg/catf/JameI6GTlLnGmr9kLTXW/z36LVK+
+sgsgKXRDvtT2JeTPzW1v4EpXON5hbwD5EVWLt4vDGriLgbEbmHL25lY1bNaoRe5Ve0X4VvVty+Gareq25XDbcvjfKuTMbcvhB4PH
+25bDbcvB3LYcblsOty2H25bDbcvhVVsO5nTpdliyXUs+f9ucKJsTckS8s+Ji8YE6NX7x+kQwdAbp3HYFYiXkHOSuv4Au81GOgtvO
+vByakT2aHp2X/erXz+qRnYIYY5Hj2stq+6dWzJp4tMsxJ70U3t3fHOyk+a+faRoUsxxuX3D3gpsX3LsoWxevMo2SBTPzIDBy8Zxr
+51w65wryVFtiksPcZtpfIegdZ6/UzsykKmIslaT82XP+JXXkfkw/hWyDHVPNN682PGlJUijvSrUxqfq4tNo4V12MVRP9fZaD2lyp
+Jw2kkRTW/G3O+dfIqxwyLMlq5WT/nGv+ki5oWu65FyCr+3rOf7ddL5/udWFW+MP/YaDxpbj4pjjwloGmugWavWlcd6B5nwijLXcL
+NLdA840DTYVAoyW7k6Idax4Om8bHgaY+FWik98v6af/nrw1AL1enx+vbr0Wibg14CcyoK9DSaBicb1V2GYi444LyGDAcF0EWwxjh
+0ggsuLToL2m7bqmJRtLZTOXA06ljU1YPSlldWLE8KIUBGT8FZXnqyfLUk+UpJ8tTTv1TUOW00dQ18uFTS/tTRufApX/KyBWQGAOT
+sj3HtiO4uAIGfbAo23RsO4KHK6DQ2yEqp4Vc2cYjOCgoVew/t5ZdE9RqglpN+Zr6aQWjp4NSuyauehL10Gws7UYo9PROE9lmv4bu
+SQNpJIUnlLX1+X770ZMG0kgK/gtADnwnQA73B0AO/R2QQ5vj7eBCnaw6mIqZdQLkBSzvJvRF/jUtVjrz7x5QKPlVJxm7eNmOsz2+
+cHcslF/5MBGUSF8wG/c2f662D1g9PJKWnYzdXw85v5+9PD+sdz99flj//sdqlr8dhzIEWwWiHzd3nf9QUClEx7eHaKt8Vhmtcjrl
+LNnb4i3g23L1jyHhXNJ4GdAzQSwHchXqT8M+1yDKP0RQ+B8LAlYb3PQB81BIsFwnZYAQtsMAwUyx/BcEXapnuNA4Yf9pnCj4PzVO
+NEoVV4gTZ0/XTogfJ/dUx5LW83GlJI9j8aOcCu3HibLH2e71FLyPBQEWHfydiLcX4+wYvo7haR9HYYMtTvp2nUFPGgbiYsBKw5wp
+ot6NSA//IUIesrZ4qdyHqDkAjSVC2kNo7ClVE27B8Xm53q7ufnpZLR+JjZLauu46ybMC47si4qnSempNfTlaqjPRJkewc3Kl7RQb
+zyTJiomjSbJi4UCSLF29JFm6WtTTzV/+qcB01CsoNhH1Xvu/Xc79z5ZR1Bo8e38CxS4slc+dhXdlLzqSor+PehOyXchPyGrBfwGa
+wjxPoCjuD6Bnv+Q+LqU7aKl4GVhCR25wNyiYK5woiDx5LcgpfK/Ay7GsciCfjGP5pOe9Q9A8lVMOw2bMKeXXf/0XRvyDI/hKAAA=
+
+```
+
+```python
+from pathlib import Path
+import itertools as it,json,gzip,sys
+def e(a,b):return tuple(sorted((a,b)))
+def es(L):return set(map(tuple,L))
+def K(U):return set(it.combinations(sorted(U),2))
+def D9():
+ return K(range(9))-{(0,1)}|K(range(9,17))|{(0,u)for u in range(9,13)}|{(1,u)for u in range(13,17)}
+def verify_D9(M,E):
+ # In an eight-word 0,1 coincide; then each of the split-side eight
+ # distinct clique colours differs from that shared colour.
+ assert len(M)==len(set(M))==17
+ assert {e(M[a],M[b])for a,b in D9()}<=E
+def pentjoin(E,S,k):
+ A={a for a in S if sum(a in f for f in E)==len(S)-1};B=S-A;C=E&K(B)
+ assert len(A)==k and len(B)==5 and len(C)==5 and all(sum(u in f for f in C)==2 for u in B)
+ assert E==K(A)|C|{e(a,b)for a,b in it.product(A,B)}
+def base(z):
+ n=z['n'];E=es(z['edges']);p=z['p'];w=z['ten']
+ assert len(w)==n and max(w)<10 and min(w)>=0 and all(0<=u<v<n and w[u]!=w[v]for u,v in E)
+ return E,p
+def frame(z):
+ E,p=base(z);F=es(z['frame']);assert F<=E
+ R=set(range(11))
+ pentjoin(F&K(R),R,6)
+ if 'gates'in z:G=z['gates']
+ else:G=[dict(right=z['right'],holes=z['reserves'],body=z['body'])]
+ T={r for g in G for r in g['right']};assert all(e(p,v)in F for v in R-T)
+ for g in G:
+  M=g['body'];verify_D9(M,E);H=set(g['holes']);assert H<=set(M) and p not in M
+  assert {e(p,x)for x in set(M)-H}|{e(r,h)for r,h in it.product(g['right'],H)}<=E
+ # A hypothetical nine-word makes p match a right vertex (rank nine),
+ # and all possible matches are tested by the gates.
+ print('exact p/right gate',z['n'],len(E),[g['right']for g in G])
+def twin(z):
+ E,p=base(z);L,R=map(set,z['reserves']);assert not L&R and len(L)==len(R)==2
+ for M,H in zip(z['body'],(L,R),strict=True):
+  verify_D9(M,E);assert p not in M and H<=set(M)
+  assert {e(p,x)for x in set(M)-H}<=E
+ assert {e(x,y)for x,y in it.product(L,R)}<=E
+ S0,S1=z['body'];C=set(z['overlap']);assert C==set(S0)&set(S1)
+ if z['style']=='split-clique'and len(C)==6:
+  pole_cap=set(S0[9:])|set(S1[9:])|{p};pentjoin(E&K(pole_cap),pole_cap,6)
+ # A nine-word forces p to use a colour of one reserve in each body,
+ # contradicting the complete cross edges.
+ print('exact twin reserves',z['n'],len(E),len(C),z['style'])
+def modes(z):
+ E,p=base(z);M,N=z['body'];L,R=z['reserves']
+ assert len(L)==len(R)==2 and not set(L)&set(R) and set(M[:2])==set(N[:2])
+ assert e(*M[:2])not in E and all(e(x,p)in E for x in M[:2])
+ for J,H in ((M,L),(N,R)):
+  verify_D9(J,E);assert H[0]in J[2:9]and H[1]in J[9:]
+  assert {e(p,x)for x in set(J)-set(H)}<=E
+ assert {e(a,b)for a,b in zip(L,R)}<=E
+ # In a nine-word, if x=y, neither K8 split side can omit p's
+ # hue: the shared x/y hue occurs on none of its eight vertices.
+ # Thus both split-side reserves must match p, contradicting their edge.
+ # If x!=y, both K9-e left caps use nine colours, forcing each left
+ # reserve to match p, contradicting the other crossing edge.
+ print('exact synchronised Ore modes',z['n'],len(E),len(set(M)&set(N)),z['style'])
+f=Path(sys.argv[1]);Z=json.loads(gzip.decompress(f.read_bytes()) if f.suffix==".gz" else f.read_text())
+for z in Z["frames"]:frame(z)
+for z in Z['twins']:twin(z)
+for z in Z['modes']:modes(z)
+```
