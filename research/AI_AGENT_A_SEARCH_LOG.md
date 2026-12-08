@@ -37031,3 +37031,151 @@ if __name__=='__main__':
  with gzip.open(sys.argv[1],'rt')as f:
   for a in json.load(f):check(a)
 ```
+
+### 21:59 UTC, 8 December — five native two-contact queries, and a separator design rule
+
+The two relevant spokes alone give a new native **at-most-one
+receiver**. On a literal (K_6ee C_5) add a query (p_j) touching
+only the two rim nonneighbours of (j). If (p_j=j) in hue at nine,
+then (j) is the unique singleton hue on the rim. There can be at
+most one activation among five distinct rim sites. Put each probe
+along the actual edge of its two contacts: the resulting **16/60**
+board has two verified pages and the six exact masks (none or any
+one). The two **14/58** charts compress the same five tests to
+three actual probe vertices: one probe queries each adjacent target
+pair using the union of their three relevant spokes. All six masks
+still occur. These need no coverage of the six-clique by the
+probes, no list assumption about a probe's other hues, and no
+literal edge between different probes.
+
+Two ways to supply competing demands give exact-ten **targets,
+not witnesses**. One uses seven clique probes with distributed
+rim contacts allowing at most one of the rim's three hues among
+the probes. An eighth clique vertex only needs to contact three rim
+sites to rule out the other two hues. It does not contact the
+rank-nine body's six anchors. The literal 19/102 derives its lower
+bound from the exact matching capacity on the three rim hues.
+A different target attaches two Paper-64 three-event demands to
+disjoint pairs of adjacent rim targets. This gives **31/174**;
+one released spoke still gives **31/173**, because the allowed rim
+singleton sets of the two fronts stay disjoint. Ten-colour words and
+short independent replays are included for both mechanisms.
+
+**Design rule, not a missing-edge score.** These particular targets
+have a C5 separator between the six anchors and the rest. In a
+sphere triangulation, any such separator contains a cycle: mark the
+faces incident with one side; their nonempty dual boundary lies on
+the separator and has even degrees. Thus a triangulated sheet would
+own all of C5. With no rim edges on the other sheet, even one
+quadrilateral defect is not enough: a boundary edge not in the
+separator must come from a face crossing both sides, and the unique
+quadrilateral contributes at most a two-edge path away from the
+marked side. That cannot be a nonempty even-degree boundary.
+This excludes the literal saturated forms and the 31/173 form, not
+a sparser receiver or a form with genuine contacts across the cut.
+A useful successor must reserve at least two sheet defects in total
+or change the separator itself. Avoid repairing these unchanged
+targets by rotation search.
+
+Replay: decode the gzip JSON below and run the verifier with the
+already published rotation helper. Exact ten here refers only to
+ordinary chromatic rank of the targets; the native receivers still
+take nine colours.
+
+```base64
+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
+4rT5ps03VRV/sqri59Pn36lBIzuDQQAA
+```
+
+```python
+"""Literal rotations and elementary exact palette proofs."""
+import gzip,json,sys
+from itertools import product,combinations
+from verify_native_core37_dec8_1740 import page,E,edge,good,clique,lift
+R=range(5);K=range(5,11)
+cycle={edge(i,(i+1)%5)for i in R}
+body=clique(K)|cycle|{(i,j)for i,j in product(R,K)}
+def norm(w):
+ d={};return tuple(d.setdefault(c,len(d))for c in w)
+P={norm(w)for w in product(range(3),repeat=5)if all(w[u]!=w[v]for u,v in cycle)}
+assert len(P)==5 and all(sorted(list(w).count(j)for j in range(3))==[1,2,2]for w in P)
+def mux(a):
+ Q,F=page(a);assert len(a['signals'])==5 and {u for u,v in a['signals']}==set(R)
+ H=body|{edge(v,(u+k)%5)for u,v in a['signals']for k in (2,3)}
+ assert F==H
+ for u,v in a['signals']:
+  assert v>=11
+  # Proper three-coloured C5: palette class of u is singleton iff
+  # it differs from both nonneighbours. Each activated signal forces
+  # this singleton; there can be at most one on the common literal rim.
+  assert all(w[u] not in (w[(u+2)%5],w[(u+3)%5]) if w.count(w[u])==1 else True for w in P)
+ assert set(a['words'])=={'00000'}|{'0'*j+'1'+'0'*(4-j)for j in R}
+ for q,w in a['words'].items():
+  assert good(a['n'],F,w,9)and q==''.join(str(int(w[u]==w[v]))for u,v in a['signals'])
+ print('native mux',a['n'],len(F),list(map(len,Q)))
+def target19(a):
+ F=E(a['edges']);assert good(19,F,a['word'],10)
+ U=[*a['contacts'],a['apex_rim']];assert len(U)==8
+ assert F==body|clique(range(11,19))|{(v,i+11)for i,S in enumerate(U)for v in S}
+ for w in P:
+  # At least two rim hues would have to appear on the eight probes
+  # in nine colours. Check the exact matching capacity on those hues.
+  L={frozenset()}
+  for U0 in U:
+   L|={S|{v}for S in L for v in set(range(3))-{w[u]for u in U0}-S}
+  assert max(map(len,L))<=1
+ print('exact ten separated target',19,len(F))
+def target31(a):
+ Z=a.get('source',a); F=E(a['edges']);assert good(31,F,a['word'],10)
+ Q=body.copy()
+ for c in Z['boards']:
+  H=E(c['source']);V=c['mapping'];J=E(c['gaps']);p={tuple(sorted((V.index(u),V.index(v))))for u,v in J}
+  G=H|p;D=clique(range(12))-G;U={v for f in D for v in f}
+  assert len(D)==len(U)==5 and all(sum(v in f for f in D)==2 for v in U)
+  assert not H&p and len(J)==3
+  assert lift(H,V)<=F
+  Q|=lift(H,V)|E(c['spokes'])
+ assert F<=Q and body<=F
+ for w in P:
+  # Each front must activate a gap. If the probe agrees with its
+  # rim endpoint, none of its actual rim neighbours may use that hue.
+  assert any(not any(all(w[u]!=w[t] for t in R if edge(v,t)in F)for u,v in c['gaps'])for c in Z['boards'])
+ print('exact ten separated target',31,len(F))
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as f:A=json.load(f)
+ for z in A['mux']:mux(z)
+ for z in A['target19']:target19(z)
+ for z in A['target31']:target31(z)
+```
