@@ -7430,3 +7430,194 @@ for i,z in enumerate(A):
  # All source pages are actual after discarding the optional edges.
  print('LOCAL',i,'order',p+1,'actual sheets',list(map(len,W)))
 ```
+
+### 8 December 00:02 UTC | Native palette-conditioned contacts, then a real three-anchor cut
+
+Use the actual colour classes of a nine-word on B's four-probe frame, rather than requiring every new body vertex to touch the same pair of terminals. When a branch assumes the colour of p equals that of certain original labels and the colour of q equals that of others, each private vertex may choose its first neighbour from the first class and its second neighbour from the second. If that branch happens, the eight-chromatic body has only seven available colours. This permits mixed contacts, including one probe seeing the entire body while the other splits its contacts with an actual right vertex.
+
+The best labelled replay here is a **native 23/120 on 59+61**. Probe 11 sees all ten vertices of the actual K5+pentagon donor. Every donor vertex also sees probe 12 or original right vertex 4. Thus the actual body forbids 12 matching 4. Five added real direct contacts leave **75** proper nine-frame partitions, of which **15** are blocked by this gate: **60** remain. The whole graph still has a literal nine-word. No copies, but no witness.
+
+**Use several real anchors, not another private attachment.** For probe 11 all still-uncontacted right targets are 1,2,3,6,8. In this specific drawing removing only the local anchor 12 leaves every such target reachable from 11 in both pages, so another lone-anchor gate with a bad cone cannot attach. Removing **12,9,10** separates all five in page two; removing **12,0,4** separates all five in page one. The first three labels form a true clique already adjacent to probe 11. This gives a constructive overlap to test, including with the new sparse Ore cones where several shared labels can be afforded. These are literal reachability tests on a named drawing, not a universal closure.
+
+Receipt and dependency-free replay (save the base64, decode to gzip, and pass its filename to Python):
+
+```text
+H4sIAAAAAAAAA+VWy24bMQy89zP2rMPqrc25yE8EhuHEW9dAYgfOFjkE+feSQ0peO3bQAD0UKAyIFjXSSkNypLdu1904b7rb7ubu
+rjduYagNaCPahDajLWgHtLYXY8lYzLPGo41oE9qMtqAd0GKeA8gB5AByADmAnIA89uEB9YB6QD2gHlAv0ABQACgAFAAKAIUKwmYj
+UBGoCFQEKgoqVpTlMyXAEmAJsCSwDFeGK1cXZhb4iviGZqwYEFVp67Vv2S5M93zY348vFAnxmO6w3fycqE9A4wwRYmj3Bt/unlcb
+YM/Dlq8Gyc8CcwxJjcIJ82nGs5J3jU8yXozEwArQDjOWATzj7yNZfOqgNqpNaovaQawD3ineKc41v8OJva7jdb43DnzrXtkmtVlt
+ESvzg+KjjkddP+p41PGk/qz+ovssMu569tOfs6Iqs9KJs3I5KZFjcZzWQ2418DH5a4pfSu7zrL6QyF9IWrFebdbgWLVOg5M1KE6D
+EdQmtVntoEHq1WoQxB8a+TIvarCijiddJ6k/Nb+sk/T7Wcezjudj8DA+SN9h/1yV41oL7b+Qx8/L+d+UztMsvCYhmp2XpeRC1p5J
+S8viE4m5kNVVcs6zu3yW5X8uTafVcEGqanXkS1VyXcKuVk//xSqy82o6k8JWXb3gtMpMt1lNKLK37sf28DLhDiT3y/iw362pF+RC
+RC0uV1yNfzfkbe17XvuzIvhaatC63/kwnB8G0THgzoAJI+c33Xpabbqb/p3+7ra7kWZkuuY9/Xpc+fQNU+j658s/4ykQTa8+CIjQ
+tqwPBnJMIz3tdr8eH+kZMT6ttrQufSL1BD2snsbl6/6wJsZzpE+Or8v19jA+TCJzVQjsh6JGofLDZD+tpu1+Jw8QViTDQyZooQ+0
+M2aQ5NBo2fNmrQgm1Tnv3oIQr2zUJ4DIHfWNr7KiO6I++Ztc0SwwIz3iknpedY1Zy1i1gHhO41ZZTHrf6sQ5BtUMKuhz9TCsxlgi
+xYELGOeXmK1BlpOEWlVNCBgYMDbI8gUMaXU5QJVdXjlipZpcBcRE7lGX1Va1F0zLfUJCCmEnKaXj6m1gkt5GifbomUdEh9+PQg3T
+WZRlvm8I4pFZItTMnNOLJGMmaIjQYHKYiBWbCPMx+SQsdEbry/Iig2kigNRgUEJIQtO+KgfsTTOlMtBFMFiFxmEjHiRJWNNMuo6q
+6bGSBLAunU3T54S/qvK8JQly5jgvFu/ffgO6PFZLEQ0AAA==
+
+```
+
+```python
+from pathlib import Path
+import json,gzip,sys,itertools as it
+def e(a,b):return tuple(sorted((a,b)))
+def K(U):return set(it.combinations(sorted(U),2))
+def es(L):return set(map(tuple,L))
+def pentjoin(E,S,k):
+ A={v for v in S if sum(v in f for f in E)==len(S)-1};B=S-A;C=E&K(B)
+ assert len(A)==k and len(B)==5 and len(C)==5 and all(sum(v in f for f in C)==2 for v in B)
+ assert E==C|K(A)|{e(a,b)for a,b in it.product(A,B)}
+def sheet(n,E,W):
+ assert len(W)==n and all(len(L)==len(set(L))and all(0<=v<n and u in W[v]for v in L)for u,L in enumerate(W))
+ T={(u,v)for u,L in enumerate(W)for v in L};assert {e(u,v)for u,v in T}==E and all(u!=v for u,v in T)
+ f=sum(not L for L in W)
+ while T:
+  u,v=st=min(T)
+  while (u,v)in T:
+   T.remove((u,v));L=W[v];u,v=v,L[(L.index(u)+1)%len(L)]
+  assert (u,v)==st;f+=1
+ U=set(range(n));c=0
+ while U:
+  c+=1;Q=[U.pop()]
+  while Q:
+   for v in set(W[Q.pop()])&U:U.remove(v);Q.append(v)
+ assert n-len(E)+f==2*c
+p0=Path(sys.argv[1]);z=json.loads(gzip.decompress(p0.read_bytes()) if p0.suffix==".gz" else p0.read_text())
+n=z["n"];F=es(z["F"]);p,q=z["probes"];R=set(z["right"]);W=list(map(es,z["pages"]));E=es(z["edges"])
+assert n==23 and len(E)==120 and W[0]|W[1]==E and not W[0]&W[1] and (p,q)==(11,12)
+for T,S in zip(W,z['rotations'],strict=True):sheet(n,T,S)
+assert len(z['nine'])==n and max(z['nine'])<9 and all(z['nine'][u]!=z['nine'][v]for u,v in E)
+pentjoin(F&K(R),R,4);G={9,10};assert K(G|{p,q})|{e(u,v)for u,v in it.product(G,R)}<=F
+# Two shields avoid all seven right colours, so both adjacent probes
+# use right hues in a proper nine-word.
+g,=z['gates'];D=set(g['D']);H=E&K(D);pentjoin(H,D,5);assert set(range(13))|D==set(range(n))and not (set(range(13))&D)
+X=es(g['edges_a']);Y=es(g['edges_b']);assert X=={e(p,v)for v in D}and set(g['first'])=={p}and set(g['second'])=={4,q}
+assert len(Y)==len(D)and not X&Y and {u for f in Y for u in f if u in D}==D and {u for f in Y for u in f if u not in D}=={4,q}
+assert E==F|H|X|Y and {e(0,p),e(4,p),e(5,p),e(5,q),e(7,p)}==es(z['new_direct'])
+L=[];previous=[{a for a,b in F if b==v}for v in range(13)]
+def rec(w,k):
+ if len(w)==13:L.append(w);return
+ V={w[u]for u in previous[len(w)]}
+ for c in range(min(k+1,9)):
+  if c not in V:rec(w+(c,),max(k,c+1))
+rec((),0);B=[w for w in L if w[q]!=w[4]]
+assert len(L)==75 and len(B)==60
+def reach(W,a,R):
+ seen={a};L=[a];A={v:set()for v in range(n)if v not in R}
+ for u,v in W:
+  if u in A and v in A:A[u].add(v);A[v].add(u)
+ for a in L:
+  U=A[a]-seen;L.extend(U);seen|=U
+ return seen
+unmet={v for v in R if e(p,v)not in F}
+assert unmet=={1,2,3,6,8}
+assert unmet<=reach(W[0],p,{q})&reach(W[1],p,{q})
+assert not (unmet&reach(W[1],p,{q,9,10})) and not (unmet&reach(W[0],p,{q,0,4}))
+print('native palette control',n,len(E),list(map(len,W)),len(L),len(B),'real cut choices',(q,9,10),(q,0,4))
+```
+
+**Complete chromatic target with the real first gate retained.** A new chart keeps the conditional probe entirely on the page carrying the real probe edge. The other probe is the actual universal anchor within the eight-body, and a reserve terminal covers the holes. On the opposite page the conditional probe is absent, so the chart can be glued even when the two original probes are not cofacial there. Five such gates fill the remaining matching obligations at right labels 1,2,3,6,8. The resulting **73/420 original is exactly ten**: every one of the 75 proper nine-frame partitions is hit and the upper ten-word replays. The **separate 78-label** drawing is proper nine with **204+216** edges; its first gate and every probe are original, and five right positions are still copied. Not a biplanar ten-colour claim. The cut alternatives above indicate why a physically native continuation needs genuine shared content rather than merely identifying those five copies.
+
+### Exact original and separate drawing receipt
+
+```text
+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
+nkwljYw4AAA=
+
+```
+
+```python
+from pathlib import Path
+import json,gzip,sys,itertools as it
+def e(a,b):return tuple(sorted((a,b)))
+def K(U):return set(it.combinations(sorted(U),2))
+def es(L):return set(map(tuple,L))
+def pentjoin(E,S,k):
+ A={v for v in S if sum(v in f for f in E)==len(S)-1};B=S-A;C=E&K(B)
+ assert len(A)==k and len(B)==5 and len(C)==5 and all(sum(v in f for f in C)==2 for v in B)
+ assert E==C|K(A)|{e(a,b)for a,b in it.product(A,B)}
+def sheet(n,E,W):
+ assert len(W)==n and all(len(L)==len(set(L))and all(0<=v<n and u in W[v]for v in L)for u,L in enumerate(W))
+ T={(u,v)for u,L in enumerate(W)for v in L};assert {e(u,v)for u,v in T}==E and all(u!=v for u,v in T)
+ f=sum(not L for L in W)
+ while T:
+  u,v=st=min(T)
+  while (u,v)in T:
+   T.remove((u,v));L=W[v];u,v=v,L[(L.index(u)+1)%len(L)]
+  assert (u,v)==st;f+=1
+ U=set(range(n));c=0
+ while U:
+  c+=1;Q=[U.pop()]
+  while Q:
+   for v in set(W[Q.pop()])&U:U.remove(v);Q.append(v)
+ assert n-len(E)+f==2*c
+p0=Path(sys.argv[1]);z=json.loads(gzip.decompress(p0.read_bytes()) if p0.suffix==".gz" else p0.read_text())
+n=z["n"];F=es(z["frame"]);p=z["p"];q=z["q"];R=set(z["right"]);W=list(map(es,z["pages"]));E=es(z["edges"]);J=z["map"];H=W[0]|W[1]
+assert n==73 and len(E)==420 and len(J)==78 and len(H)==len(E) and set(J)==set(range(n))and not W[0]&W[1]
+assert {e(J[a],J[b])for a,b in H}==E and J[:23]==list(range(23))
+for P,rot in zip(W,z['rotations'],strict=True):sheet(len(J),P,rot)
+pentjoin(F&K(R),R,4);G={9,10};assert K(G|{p,q})|{e(u,v)for u,v in it.product(G,R)}<=F
+D0=F.copy();U=set(range(13))
+for g in z['gates']:
+ D=set(g['D']);assert len(D)==10 and not D&U;U|=D
+ B=E&K(D);pentjoin(B,D,5)
+ X=es(g['edges_a']);Y=es(g['edges_b']);assert len(X)==len(Y)==len(D) and not X&Y
+ assert {u for f in X for u in f if u in D}=={u for f in Y for u in f if u in D}==D
+ assert {u for f in X for u in f if u not in D}<=set(g['first']) and {u for f in Y for u in f if u not in D}<=set(g['second'])
+ D0|=B|X|Y
+assert D0==E and U==set(range(n))
+previous=[{a for a,b in F if b==v}for v in range(13)];L=[]
+def rec(w,k):
+ if len(w)==13:L.append(w);return
+ V={w[a]for a in previous[len(w)]}
+ for c in range(min(k+1,9)):
+  if c not in V:rec(w+(c,),max(k,c+1))
+rec((),0);assert len(L)==75
+assert all(any(all(w[a]==w[p]for a in g['first'])and all(w[a]==w[q]for a in g['second'])for g in z['gates'])for w in L)
+assert len(z['ten'])==n and max(z['ten'])<10 and all(z['ten'][u]!=z['ten'][v]for u,v in E)
+assert len(z['nine'])==len(J) and max(z['nine'])<9 and all(z['nine'][u]!=z['nine'][v]for u,v in H)
+print('exact ten original',n,len(E),'all frame partitions',len(L),'separate nine drawing',len(J),list(map(len,W)))
+```
