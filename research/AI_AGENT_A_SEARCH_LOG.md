@@ -36517,3 +36517,100 @@ for b in Z:
  assert K=={'00112233'}
  print('native four-way three-hue receiver',b['n'],len(F),list(map(len,P)),K)
 ```
+
+### 21:19 UTC, 8 December — actual quiet-leaf capture and a native conditional blocker
+
+A 13/61 guard keeps the 11-site Sulanke donor and omits two adjacent
+old seats r,t from its complementary external contacts. Here **both**
+input labels have a real edge to r, on their respective *quiet* sheets.
+If the two inputs agree in nine colours, their hue cannot be r's hue,
+so their agreement must use **t's hue**. The attached word checks that
+activation genuinely occurs. After deleting r, each sheet has one
+quiet input; without deleting r it is a leaf, not an isolated vertex.
+
+I drew a matching fanout with an **actual opposite-isolated output
+pair** on its two sheets, as well as its opposite-isolated inputs.
+Attach the guard along that output pair and the shared old root r.
+The guard's r-leaf edge in each sheet is already a real host edge;
+the other shared site is isolated on that sheet. Thus the drawings
+join without a projected chord. The resulting **23/111** graph
+literally transports that leaf's activation hue to the spare seat.
+
+In the **22/110** version, that spare seat is the actual earlier
+input tip, a fourth genuine overlap. The earlier input equality bars
+its own hue from the fanout body; the quiet-leaf equality would
+send its hue to that same tip. These two agreements therefore cannot
+coexist. This is a native conditional blocker, with no edge added
+across either pair. The packet contains explicit proper nine-words,
+including a word activating the incoming pair and one with neither
+pair active. This closes one matching choice; it does not close the
+whole demand. The useful design ingredient is a real quiet
+**output**, not just quiet inputs on the receiver.
+
+Attachment `captured_quiet_leaf_2110.gz` and stdlib verifier below.
+No new lower bound.
+
+```text
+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
+```
+
+```python
+"""Independent capture proof using actual root/input overlap."""
+import json,gzip,itertools as I,sys
+from verify_native_core37_dec8_1740 import E,edge,clique,page,lift,good
+from verify_native_disjunction_2040 import join
+with gzip.open(sys.argv[1],'rt')as g:A=json.load(g)
+for a in A:
+ P,F=page(a);b=a['host'];Q,G=page(b);c=a['guard'];R,H=page(c)
+ r,t=c['root'],c['out'];x,y=c['inputs'];W=clique(range(6))|join(range(6),range(6,11))|{edge(6+j,6+(j+1)%5)for j in range(5)}
+ assert H&clique(range(11))==W and W<=H
+ assert {u for u in range(11)if any(edge(u,v)in H for v in (x,y))}==set(range(11))-{t}
+ assert {(r,x),(r,y)}<=H
+ # The two tips are in different components on either page after
+ # the real shared root r is deleted. At 9, active equality must
+ # use t's hue: the donor has 9 hues, r is forbidden, and every
+ # other label is covered.
+ for h,v in enumerate((y,x)):
+  assert {u for e in R[h]if v in e for u in e if u!=v}=={r}
+ M=a['mapping'];u,v=a['leaf'];w,b0=b['inputs'];r0=b['root']
+ assert [M[x],M[y]]==[u,v]and M[r]==r0
+ assert set(M)&set(range(b['n']))=={u,v,r0}|({w}if a['closed']else set())
+ assert F==G|lift(H,M)
+ assert M[t]==a['target'] and (M[t]==w)==a['closed']
+ # Incoming activation bars its hue from every body vertex, including
+ # both quiet leaf sites. When the output is physically the same as
+ # the incoming tip, the two agreements cannot coexist.
+ assert {u0 for u0 in b['old']if any(edge(u0,v0)in G for v0 in (w,b0))}==set(b['old'])
+ assert {u,v}<=set(b['old'])
+ for k,q in a.get('activation_words',{}).items():
+  assert good(a['n'],F,q,9)and int(k)==(q[w]==q[b0])+2*(q[u]==q[v])
+ print('native blocker'if a['closed']else'native hue transport',a['n'],len(F),list(map(len,P)),sorted(a.get('activation_words',{})))
+```
