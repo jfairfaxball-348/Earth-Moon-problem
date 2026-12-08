@@ -50,3 +50,14 @@ for i,m,t,native,sheets in [(1,193,1,178,[89,89]),(2,196,1,185,[96,89]),(3,205,2
  word(z['frame_nine'],n,F0,9);word(z['colouring10'],n,F,10);word(z['nine'],n,N,9)
  for W0,R in zip(P,z['rotations'],strict=True):planar(n,W0,R)
  print('37/'+str(m),'exact ten,',t,'distinct residual clique(s), no universal secondary; native',native,list(map(len,P)))
+
+# Independently check the inherited geometry obstruction on each literal target.
+from itertools import combinations as _choose
+import json as _json
+from pathlib import Path as _Path
+for _i,_I in enumerate([range(1,20), [0,*range(2,20)], range(1,20)],1):
+    _q=_json.loads((_Path(__file__).parent/f"visibility-{_i}.json").read_text())
+    _H={tuple(sorted(_ab)) for _ab in _q["target"]}
+    assert len(set(_I))==19
+    assert all(any(_ab in _H for _ab in _choose(sorted(_abc),2)) for _abc in _choose(_I,3))
+print("All three full targets contain the labelled independence-two obstruction.")
