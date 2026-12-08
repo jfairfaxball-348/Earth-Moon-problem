@@ -11917,3 +11917,23 @@ for a in json.load(gzip.open(sys.argv[1],'rt')):
  assert score(n,E,list(map(set,a['bags'])),a['parents'])==a['score']==-13
  print('exact coincidence cone',n,len(E),'native',len(V),list(map(len,P)))
 ```
+
+**Three-gap continuation.** A different orientation now gives an exact **27/146** with an independently replayed **143-edge** two-page prefix (69+74). It retains every native edge. The remaining edges are the literal body edge (20,23) and two probe spokes (6,16) and (6,22). This makes the remaining geometry explicit; the full split is still unverified. The solver's local eleven-transfer radius is not remotely an exclusion of the whole graph. The previous star-cone verifier accepts the following gzip JSON directly.
+
+```base64
+H4sIAAAAAAACA+1W224bOQz9l3lmgRF1mZn8ipGHpDaKALt2kboBikX/fclzqInjTnp5aFEURRDJkkgOxcvR2f03HIcbnWQ47N8dPgw3u90o
+eis2ZowFY8XYME4YZ4wLxjRyol6iYqJmomqibqJyorYmTtRT6in1lHrqegkeJXiU4FGCR0l4OmGcMS4Y4ZFNiRM31TcVVhRWFFYUVhRWFFYU
+VpRWlFYyNDI0MjQyNDI0MjQyNTI1CmQLZAtkC2QLZAtlC2UrpCqkKqQqpCqlKqUazhvOG84bz1s/RwoaU9CYgsYUNKagMQWNKWgMTWNoGhPS
+mJDGhDQmpDEhjQmZ4MLEr87wZImYjxH0HvUIe1J643ONucU8xTzHvHDG51MOvRx6OfRy6OXQy6GX43uZl/FZYw47GnZYWiXslrBbwm4JuyXs
+1jivcV7jvMZ5BDZFZFOENk2xnmI9c9aofo3y16h/jQbQ6ACNFtAUcinkUsilkEshF3HzucRcY8Z5xEEjDhpx0BLrEuvq860M54Phg9e3WA1L
+FfNHZrEaFOtH211sz+5q62Jnk/37abWVXW/48Pb0eBhu3li4h/u7d4Ev5qvpFmhaKYnXDsvGz7yYxevAUy8IvCCMjNyVCAIpuLbgEuH3+7vH
+w/HsH3yTzCl35vD08PZ82NuWLY5354cnc23Fv/d3gX8rAJZfCnGXsHYJaCyXDdSaNjCqfgk/18DTQWYLXl5Cim6ByPwCGuo1GHQYeG7ztY3b
+ZbuW5/bZbKurdtpqlx9qj94OUR679X3bftlevjjt1ZclnpR29XT0x+Krz0R/GbbegfkLtO8An1+A+CZ6l2egJjZ/Dyh/FYw3QHj6SaC7XIHq
+t0C0vAJ+Pw56jhp/SdCfToK+g/38pT2/lPb8VnTn+HA0UmDJnY2dWJsZT7GmMMIxYvS/vDIha0D7lUPS4j/8e9qb+mhk57T/5DjyOo/ZJC6s
+hAwC83i6N1tNhv3p4/0/gKW0IM3D4+ls9OV0JF/xHqU+zBXYzeBHFV9s8GF2NxZ0cAXtKp1Q+X1S4kV6twe2zHakdtVlpRYuK4WcTdkBBcar
+JF6m9q6eEaFE5JpICXdOE71jhY3lfJJt7jHNEr0Lopl7ZcnIGmoSTYVNxnPsZemXHNdyHC8ax805EFC2lxfiFUUxImwql3XoJde/h2UvuIRd
+lCruwoqurjyCW2TUSu2gKO6vjuCshOTFSTJfEA+kR6NIB7a8smFn2czHjHqbUHvAGOQ1w8kG30FxEc9MKLWvLiY/AqpU+HB4PfcXATx8dFuN
+z8mCUBVZm5dVuyAqrFAGDQS8w1eDN1UuoamjR5ELCkHBWVZMnLChAZsZRgoMKuQm6ZCXwPnZyd6CgHb0snRkQyfL2v/IS+vlGBCR2GkdMLDC
+dbzjbj9/vv0fbzoiUw4RAAA=
+
+```
