@@ -900,3 +900,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [8 Dec 2026: Draw three native seven-way copy relays](2026-12-08-draw-a-seven-way-copy-relay-without-folding/README.md). Three genuine 33/143 charts have two checked drawings and all 127 proper agreement masks, with only all-seven impossible at nine colours. Their rank-ten 26/143 quotient remains excluded geometrically.
 
 - [8 Dec 2026: Link two incomplete covers across sparse nine-colour donors](2026-12-08-link-two-omitted-seats-across-sparse-nine-donors/README.md). Native 63/290 exact nine, with two 27/120 donors, three real shared sites and an essential edge between the two deliberately omitted seats. All eleven single releases and the edge ablation give literal nine-words.
+
+- [8 Dec 2026: Build a sparse clique-seven donor and an odd residual ring](2026-12-08-build-a-clique-seven-odd-residual-ring/README.md). Verified native 29/134 exact-nine donor with clique number seven; three overlapping copies give native 96/483 and a distinct exact-ten 84/483 K9-free quotient. Full quotient geometry UNKNOWN.
