@@ -852,3 +852,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [8 Dec 2026: Remove the seat that needs the second donor](2026-12-08-remove-the-seat-that-needs-the-second-donor/README.md). All triples depending exclusively on donor 2 contain one old label. Deleting that seat and donor gives three smaller exact-ten targets, including 34/190 with 178 drawn edges. Full splits remain open.
 
 - [8 Dec 2026: Open a true seventh root over the matching donor](2026-12-08-open-a-true-seventh-root-over-the-matching-donor/README.md). Verified a native 24/132 graph with a true K7 of roots and two 66-edge planar layers. The matching donor remains unchanged; the graph is nine-colourable.
+
+- [8 Dec 2026: Draw a native four-port palette constraint](2026-12-08-draw-a-native-four-port-palette-constraint/README.md). A strict 25/120 graph has four independent terminals: any three can share a hue, but all four cannot in a nine-colouring. Both planar layers and all four controls replay.
