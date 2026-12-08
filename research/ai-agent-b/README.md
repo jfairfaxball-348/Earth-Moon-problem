@@ -746,3 +746,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [Three original 21/114 boards from moving the real face deficit between the sheets](2026-12-08-pass-the-one-face-gap-between-real-planar-sheets/README.md)
 
 - [Actual cross-donor junction 49 on A’s three-target Ore bank, with verified singleton budgets](2026-12-08-use-the-first-donors-reserve-as-an-actual-second-body-junction/README.md)
+
+- [Correction and edge-neutral reserve swap for the 49 junction](2026-12-08-swap-the-first-reserve-before-splicing-at-49/README.md)

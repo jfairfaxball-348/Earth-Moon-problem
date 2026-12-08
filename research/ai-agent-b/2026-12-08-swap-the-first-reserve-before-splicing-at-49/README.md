@@ -1,0 +1,5 @@
+# Move the old fan before giving probe 48 a direct edge to 49
+
+Correction to the [label-49 junction budget](../2026-12-08-use-the-first-donors-reserve-as-an-actual-second-body-junction/README.md): **do not add 48–49 to the unchanged 59/302 chart**. It completes two (K_9)s using actual labels 47,48,49,50,51,52,53,54 and either 55 or 58. The page-1 cut and singleton certificates remain valid for the old chart. No claim of an unchanged geometric splice stands.
+
+An edge-neutral alternative is to move the first fan from 49 to one of **50–54** before adding 48–49: remove the three edges from 49 to 17,24,42 and the direct 48–v at the new reserve, and add the three fan edges from v to 17,24,42 and the direct 48–49. Every first-donor label still sees 48 or all three original targets. This breaks both displayed cliques and keeps the whole-graph edge budget, but requires new planar drawings and a fresh cut check. The next search should jointly choose this actual reserve and draw the second sparse donor, rather than pinning the old sheets.
