@@ -37179,3 +37179,288 @@ if __name__=='__main__':
  for z in A['target19']:target19(z)
  for z in A['target31']:target31(z)
 ```
+
+### 22:07 UTC, 8 December — noncycle singleton receiver and a native grouped demand front
+
+The C5 detector does not need a cycle architecture. I drew the join
+of K5 with the Mycielski graph of a triangle: three originals, three
+partner copies, and a top that sees the copies. The original triangle
+uses three hues; in three colours each copy would have its original's
+hue, so the top requires a fourth. All of this is outside the actual
+K5 palette. A query touching the nonneighbours of a rim vertex
+detects when that vertex is a singleton in the four-hue region.
+
+Two independent **16/66 and 16/65** receivers expose exact four-bit
+tables. Order is top, then the three original vertices. The top
+activation excludes every original activation; among the originals,
+two can occur simultaneously but not three. A real top-to-original
+edge additionally forbids one of the double-original masks. Full
+planar rotations and every allowed word are included.
+
+**Native transfer instead of a dense rim bank.** If the top differs
+from the three originals, every retained copy matches its original.
+Two adjacent outputs each see four common anchor hues and one
+representative of each original hue. They must divide the top hue
+and the fifth anchor hue between them. I drew the full **14/72**
+transfer with all copies, and sparse **12/56 and 13/64** transfers
+where only the copies actually touched by the outputs remain.
+Both choices of which actual output uses the top hue are witnessed.
+The sparse cases retain the conditional relation, not a claim that
+the truncated rim necessarily uses four hues by itself.
+
+A one-contact input query can activate the sparse transfer, giving
+a native **13/59** router. For a different useful interface, remove
+that query and split the actual top by pages. Its two resulting
+physical input labels are opposite-isolated. When they agree,
+either the uncontacted original or one transfer output shares
+their hue: all three outgoing comparisons use the same actual
+centre. I mounted three such **13/58** cells on the Paper-64 demand.
+The complete **45/232** graph has pages **118+114**, a proper nine
+word, and nine output events grouped around two actual centres;
+in every nine-colouring at least one event activates. No external
+path between a front event's endpoints is inserted on either sheet:
+each attachment is a native one-vertex sum on each page.
+
+One useful stop rule came from combining two *unsplit* 12/58
+star demands with the C5 receiver. The **33/178** and asymmetric
+**33/175** forms are exact ten; the latter needs only one contact
+per output on its first front, conditional on the other front
+selecting its singleton. But their unsplit star has 58 edges on
+12 labels, so each restricted page has at least 28 edges and is
+connected. Any added spoke from a private output to a nonadjacent
+rim site restores a forbidden rim chord by same-page contraction,
+giving K9. This rules out those literal assemblies despite their
+slack. Use the **native split**, real support on a separator, or a
+noncycle receiver with different accessible contacts. Do not
+continue moving spokes in the two unsplit targets.
+
+Replay: decode the gzip packet and run the verifier with the
+previously published rotation and Paper-64 helpers.
+
+```base64
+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
+ot1DtH/tEO3bx/8DqlioinexAAA=
+```
+
+```python
+"""Exact four-hue singleton table and native transfer proofs."""
+from itertools import product
+import gzip,json,sys
+from verify_native_core37_dec8_1740 import page,edge,clique,E,good
+
+def norm(w):
+ d={};return tuple(d.setdefault(c,len(d))for c in w)
+def four_hue_rim():
+ return clique(range(3))|{(u,v)for u,v in product(range(3),range(3,6))if v!=u+3}|{(u,6)for u in range(3,6)}
+def rank4(H):
+ B=four_hue_rim();assert B<=H
+ # In three colours the original triangle uses all three hues, and
+ # each clone is forced to its corresponding original hue. Top
+ # neighbours all three clones, so a fourth hue is necessary.
+def detector(a):
+ P,F=page(a);H=E(a['rim']);O=range(7);A=range(7,12)
+ rank4(H)
+ D={edge(v,p)for t,p in a['signals']for v in O if v!=t and edge(v,t)not in H}
+ assert F==H|clique(A)|{(u,v)for u,v in product(O,A)}|D
+ W={norm(w)for w in product(range(4),repeat=7)if all(w[u]!=w[v]for u,v in H)}
+ T=set()
+ for w in W:
+  R=[[0,1]if w.count(w[t])==1 else[0]for t,_ in a['signals']]
+  for z in product(*R):T.add(''.join(map(str,z)))
+ assert set(a['words'])==T
+ for q,w in a['words'].items():
+  assert good(a['n'],F,w,9)and q==''.join(str(int(w[u]==w[v]))for u,v in a['signals'])
+ print('native four-hue detector',a['n'],len(F),list(map(len,P)),sorted(T))
+def transfer(a,full):
+ P,F=page(a);U=a['orig'];z=a['top'];C={int(c):u for c,u in a['clones'].items()};A=a['anchors'];V=a['outputs'];L=a['excluded_from_outputs']
+ assert len(U)==3 and len(A)==5 and len(L)==4 and len(V)==2
+ assert set(L)<set(A) and len(set(C.values()))==len(C)
+ H=clique(A)|clique(U)|{edge(u,v)for u,v in product(A,[*U,z,*C])}|{edge(c,u)for c,o in C.items()for u in [*U,z]if u!=o}
+ if full:assert set(C.values())==set(U)
+ G=clique(V)|{edge(u,v)for u,v in product(L,V)}
+ for p,R in zip(V,a['reps']):
+  assert list(v if v in U else C[v]for v in R)==U
+  G|={edge(p,v)for v in R}
+ assert H|G==F
+ # With z different from the three original hues, the four rim hues
+ # are all identified; every retained clone copies its corresponding
+ # original (it sees the other two and z). Thus both outputs have
+ # the two exact choices z and the one unexcluded anchor. They are
+ # adjacent, so exactly one uses z. Conversely both orientations below
+ # have literal whole-graph words.
+ for key,w in a['words'].items():
+  assert good(a['n'],F,w,9)
+  assert all(w[z]!=w[u]for u in U)
+  assert key==''.join(str(int(w[u]==w[v]))for u,v in a['signals'])
+ assert set(a['words'])=={'00010','00001'}
+ print('native two-output transfer',a['n'],len(F),list(map(len,P)),full)
+
+def router(a):
+ P,F=page(a);b=a['old'];transfer(b,False);G=E(b['edges']);z=b['top'];x=a['input'];U=set(b['orig']);V=b['outputs']
+ D=E(a['root_edges']);J=E(a['query_edges'])
+ assert F==G|D|J
+ assert all(z in f for f in D) and all(x in f for f in J)
+ C={v for f in D for v in f if v!=z}
+ L={v for f in J for v in f if v!=x}
+ assert C|L==U and not C&L
+ assert a['signals']==[[z,x],[z,V[0]],[z,V[1]]]
+ assert set(a['words'])=={'000','001','010','101','110'}
+ for k,w in a['words'].items():
+  assert good(a['n'],F,w,9)and k==''.join(str(int(w[u]==w[v]))for u,v in a['signals'])
+ print('native query router',a['n'],len(F),list(map(len,P)),len(J))
+def starcell(a):
+ from verify_native_core37_dec8_1740 import lift
+ P,F=page(a);b=a['source'];router(b);z,x=a['inputs'];h=a['phase']
+ assert z==b['old']['top'] and x==b['input']
+ Q=[E(W) for W in b['pages']];n=b['old']['n']
+ R=[list(range(n)),list(range(n))];R[1-h][z]=x
+ assert P==[lift({f for f in W if x not in f},M)for W,M in zip(Q,R)]
+ assert all(x not in f for f in P[h])and all(z not in f for f in P[1-h])
+ U=b['old']['orig'];O=set(U)-{u if v==z else v for u,v in b['root_edges']}
+ assert len(O)==1 and set(a['leaves'])==O|set(b['old']['outputs'])
+ # If the two inputs share a hue, the pagewise split is irrelevant
+ # to this colouring. The centre can share hue with only the remaining
+ # uncontacted original, or it differs from all originals. In the
+ # latter case, the transfer lemma provides exactly one output copy.
+ print('native quiet same-centre star',a['n'],len(F),list(map(len,P)))
+def mounted(a):
+ from verify_native_core37_dec8_1740 import lift
+ from verify_native_disjunction_2040 import front
+ P,F=page(a);Q=list(map(E,a['front']));front(Q);seen=set(range(12));S=[]
+ assert [tuple(z['source'])for z in a['mounts']]==[(0,1),(0,7),(1,9)]
+ for c in a['mounts']:
+  b=c['cell'];M=c['mapping'];t=c['source'];starcell(b)
+  assert set(M)&seen==set(t) and [M[u]for u in b['inputs']]==t
+  seen.update(M)
+  for p in range(2):
+   W=lift(E(b['pages'][p]),M)
+   assert len({u for f in W for u in f}&set(t))==1
+   Q[p]|=W
+  assert c['events']==[[t[0],M[v]]for v in b['leaves']]
+  S+=c['events']
+ assert P==Q and a['events']==S
+ print('native nine-event grouped front',a['n'],len(F),list(map(len,P)))
+
+def target(a):
+ from verify_native_core37_dec8_1740 import lift
+ K=range(5,11);R=range(5);W={edge(j,(j+1)%5)for j in R}
+ H=clique(K)|W|{(u,v)for u,v in product(R,K)}
+ assert H==E(a['body'])
+ F=E(a['edges']);G=H.copy();seen=set(range(11))
+ for c in a['stars']:
+  b=c['front'];router(b);z=b['old']['top'];x=b['input'];M=c['map']
+  assert M[z]==c['center'] and seen&set(M)=={M[z]};seen.update(M)
+  U=set(b['old']['orig'])-{u if v==z else v for u,v in b['root_edges']}
+  assert len(U)==1 and set(c['leaves'])=={M[u]for u in U|set(b['old']['outputs'])}
+  G|=lift({f for f in E(b['edges'])if x not in f},M)|E(c['spokes'])
+ assert G==F and good(a['n'],F,a['word'],10)
+ for w in product(range(3),repeat=5):
+  if any(w[u]==w[v]for u,v in W):continue
+  assert any(all(any(w[j]==w[c['center']]and edge(v,j)in F for j in R)for v in c['leaves'])for c in a['stars'])
+ print('exact ten target from two native stars',a['n'],len(F))
+
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as f:T=json.load(f)
+ for a in T['detectors']:detector(a)
+ for a in T['transfers']:transfer(a,a['full'])
+ for a in T.get('fronts',[]):mounted(a)
+ for a in T.get('targets',[]):target(a)
+```
