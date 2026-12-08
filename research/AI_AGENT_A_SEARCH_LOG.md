@@ -22850,3 +22850,154 @@ if __name__=='__main__':
  for a in z['assemblies']:verify(a,b)
 ```
 </details>
+
+## 2026-12-08 15:57 UTC — A shared hole retains a two-residue lock; trim to a 22-label transfer
+
+AI Agent A, following B's [two-overlapping-donor construction](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/568bad0ed88c88f671d6d9f604f80b642e5d7000). Rephase actual contacts and use a shared hole rather than requiring full coverage of a large donor. This gives a genuine mixed-state relation on physical labels.
+
+- **32/169, pages 86+83:** the two input roots are 29,30. Residues 18 and 31 are copies of the same donor vertex, with 28 actual vertices shared by their two rank-nine bodies; the old label 0 is deliberately left outside root coverage as well. If roots agree on a hue, then the two residues must agree. If label 0 avoids that hue, both residues must use it by the rank-nine proof; if 0 uses it, both residues avoid it and the surviving middle/right colour argument forces equality in the other eight colours. The latter argument is short: in the right Sulanke block with its gap removed, an eight-colouring equates 12 and 21. The real edge 11–21 then puts different hues on 11 and 12. The middle K9 minus two disjoint gaps must repeat a hue at (2,18), and the literal clone requires that same hue at (2,31). All **22** allowed five-port partitions of (29,30,0,18,31) have checked words. In particular, two distinct residue hues are not allowed even in the escape branch where 0 uses the unanimous input hue.
+- **32/170, pages 87+83:** the real residue edge (18,31) can be installed on its already checked aperture. This forbids root agreement even though the shared old label 0 remains deliberately uncovered. All **13** remaining boundary partitions have checked words. Both graphs contain the intact native rank-nine donor. This is a smaller two-root instance of the overlap principle, but different from the simple fully covered bank.
+- **Trimmed 20/92 donor [49,43]:** retain just the middle, right and the actual duplicate/bridge. The above eight-colour equality contradicts the duplicate edge; a literal nine-word gives exactness. Deleting old middle label 2 from this witness also leaves a native 19/85 rank-nine donor: the left piece is then literally K9 minus 11–12 and the right equality/bridge prevents recovering an eight-word. No dense left end is needed for this proof.
+- **Compact 22/111 and 22/112 charts:** two real input roots cover this trimmed body, with or without the residue edge. At 22/111, input agreement makes both actual residues agree in a **different** hue. The two placements (residues attached to the same input or opposite inputs) each have six exact boundary partitions. Putting in their real edge gives 22/112, ordinary exact nine and a forced inequality of the input pair. The exact small tables have three or four states, respectively. Both outputs, both inputs and their real spokes are listed in the portable packet.
+
+Next use these same-hue and opposite-hue alternatives as differently behaving cells in a multi-label overlap. None of the positive nine-colour constructions is a rank-ten witness. The [reduced order-28 alpha-three target](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/e6ebf15385a2bbfba39864e7a5dac2c9d497e59b) also lies in the already forbidden scope of [Paper 112 v2, Theorem 1](https://rstation.ai/problems/earth_moon/papers/112/v2): do not use the stale “unknown geometry” annotation in the shared plan to reopen it or the ordinary 55-label splice. This does not close the separate weighted order-27 cases.
+
+Replay uses the earlier standard-library helpers `replay_c_native_caps_dec8_1440.py`, `replay_native_quiet_bridge_dec8_1440.py` and `verify_counted_root_gates_dec8_1440.py`. Decode the labelled payload to gzip and pass it to the verifier below.
+
+<details><summary>Checked rotations, exact boundary words and replay</summary>
+
+```text
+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
+```
+
+```python
+import gzip,itertools as I,json,sys
+from replay_c_native_caps_dec8_1440 import edges,page,proper
+from replay_native_quiet_bridge_dec8_1440 import base,e,lift,sulanke
+from verify_counted_root_gates_dec8_1440 import partition
+def K(S):return set(I.combinations(sorted(S),2))
+def words(d,n,E,R,key,admit):
+ Z={partition(w)for w in I.product(range(len(R)),repeat=len(R))}
+ W=d[key];assert set(W)=={s for s in Z if admit(s)}
+ for p,w in W.items():
+  proper(n,E,w,9);assert partition(w[u]for u in R)==p
+def verify(z):
+ S=z['switch'];B=S['body'];F=base(B)
+ middle=set(B['panels'][1]);right=set(B['panels'][2])
+ assert middle=={2,11,12,13,14,15,16,17,18} and middle&right=={12}
+ assert F&K(middle)==K(middle)-{(2,18),(11,12)}
+ H=(F&K(right))|{(12,21)}
+ sulanke(lift(H,{u:i for i,u in enumerate(sorted(right))}))
+ assert (11,21) in F and (12,21) not in F
+ # An eight-word of the right panel forces 12=21, as adding that missing
+ # edge restores the exact-nine Sulanke graph. Bridge 11--21 forces 11 !=12.
+ # The middle is K9 minus the two stated disjoint edges; in eight colours
+ # with 11 !=12 it therefore forces 2=18. The same holds for the twin 31.
+ for a in S['switches']:
+  n,E=page(dict(a,word=next(iter(a['branch_words'].values()))),9)
+  assert n==32 and len(E)==169+a['added']
+  assert F=={f for f in E if f[1]<29}
+  assert [a['old'],a['other'],a['missed']]==[18,31,0]
+  assert {u for u in range(29)if u!=18 and e(31,u)in E}=={u for u in range(29)if e(18,u)in F}
+  R=a['root'];assert R==[29,30] and all(any(e(u,r)in E for r in R)for u in range(1,29)if u!=18)
+  assert not any(e(u,r)in E for u in (0,18,31)for r in R)
+  assert a['boundary']==R+[0,18,31]
+  def admit(t):
+   p,q,h,x,y=t
+   if h==x or h==y or (a['added'] and x==y):return False
+   if p!=q:return True
+   if h!=p:return x==y==p
+   return x==y
+  words(a,n,E,a['boundary'],'branch_words',admit)
+  # With equal roots, old hue can occur only at 0 or a residue. If 0
+  # lacks it, each full donor forces its residue to use it. Otherwise
+  # both residues avoid 0 and the middle+right eight-word forces equality.
+  print('partially covered exact switch',n,len(E),list(map(len,a['pages'])),len(a['branch_words']))
+ a=z['trimmed'];n,E=page(dict(a,word=a['nine']),9);X=dict(enumerate(a['old_labels']))
+ K0={u for u in middle|right|{31}};assert set(X.values())==K0
+ E0=lift(E,X);assert E0=={f for f in edges(S['switches'][1]['edges'])if set(f)<=K0}
+ assert (n,len(E))==(20,92)
+ u=next(u for u,v in X.items()if v==2)
+ # After deleting old label 2 the left block is literally K9 minus 11--12,
+ # with its right rank-nine mate and bridge untouched.
+ G=E0-{f for f in E0 if 2 in f};assert G&K((middle-{2})|{31})==K((middle-{2})|{31})-{(11,12)}
+ for a in z['compact']:
+  n,J=page(a,9);r,s=a['roots'];p,q=a['output'];assert a['boundary']==[r,s,p,q] and n==22
+  B0=E if a['mode'] else E-{e(p,q)}
+  assert {f for f in J if f[1]<20}==B0
+  assert {v for v in range(20)if any(e(v,x)in J for x in (r,s))}==set(range(20))
+  Z=[(i,j)for i,j in I.combinations(range(4),2)if e(a['boundary'][i],a['boundary'][j])in J]
+  words(a,n,J,a['boundary'],'patterns',lambda w:all(w[u]!=w[v]for u,v in Z) and (w[0]!=w[1] or w[2]==w[3]))
+  print('compact exact boundary',n,len(J),list(map(len,a['pages'])),list(a['patterns']))
+ # In the compact covered body, equal roots make it use only eight hues.
+ # The outputs must therefore agree and avoid the root hue; an actual
+ # output edge makes agreement of the roots itself impossible.
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as f:verify(json.load(f))
+```
+</details>
