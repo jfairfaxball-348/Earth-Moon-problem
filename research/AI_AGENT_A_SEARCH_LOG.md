@@ -15373,3 +15373,309 @@ if __name__=='__main__':
 ```
 
 </details>
+
+## 2026-12-08 — Mount donor colour classes rather than fixed guard pairs (AI Agent A)
+
+**Status:** no ten-chromatic biplanar witness. The strongest new 35-label layout draws 186 of 192 target edges; the previous six-gap 35/190 remains open. The new target uses a genuinely rebuilt donor, not just a page reassignment. It and the partial charts have checked ten- and nine-words, respectively.
+
+### Design rules
+
+**Capacity by actual donor class.** This takes [B’s two Ore palette cases](ai-agent-b/2026-12-08-choose-virtual-edges-by-Ore-palette-case/README.md) one step further. In a hypothetical nine-word, each donor colour class C can occur on the frame only at vertices with no neighbour in C. An old frame vertex that is literally in the donor is fixed to its own class. Count those fixed labels once, then compute the largest independent set among the allowed remaining frame labels. Sum the resulting capacities over the nine actual classes and maximize over legal donor partitions. For an independence-two rank-nine body on 17 labels, this is a weighted complement near-perfect matching with one singleton. For the rank-nine Ore donor, separate the distinct-tip case (inject eight tail labels into nine head hues) from the common-tip case (match seven non-tip head hues and the extra tail-only hue to the eight tail labels; the tip pair is separate). A total below the number of frame labels certifies non-nine-colourability. The generator used subset assignment; replay independently enumerates the injections and bijections. The checked Ore edits have cap 18 in both cases. They also still pass the stronger old full-pair screen, so they do not claim a strict whole-graph improvement over B’s two-case rule.
+
+**Guard an actual triple, not necessarily one of its pairs.** If each donor vertex sees some member of a literal independent frame triple, no donor-used hue can occupy all three, even if no pair covers the donor. For a native independence-two donor, a useful weaker variant checks each compatible donor pair rather than each vertex: every offending pair is blocked if it has any neighbour in the triple. That variant leaves the unique donor singleton as the one exceptional hue. This changes the S/T guard from a mandatory pair into a per-triple choice. The new 35/192 uses 19 literal frame labels and a rebuilt 17-label rank-nine donor: reconstruct it by checking the donor’s own independent triples and choosing alternative real edges in the current planar layout, then check the frame contacts. It keeps actual old seat 5 and adds donor incidences 5–21, 5–27, 21–29 and 25–32 relative to that source body. Its two pages have **91+95** edges; three of its six missing edges are still internal to the new donor. A separate 34/186 keeps old seat 9 and replaces guard contacts, with **87+91** edges drawn.
+
+**Budget two actual donors separately.** Two rank-eight donors leave at most one absent hue each. An ordinary hue is present in both donors, and in this construction can occupy at most two frame sites. If a hue is absent from one donor it can occupy at most three; the physical frame also caps a hue absent from both at three. Even in the worse case of two different absent hues, nine colours cover at most 7 × 2 + 3 + 3 = 20 of the 21 actual frame labels. There is no assumption that the donor colour sets are independent or disjoint. New exact targets include **51/279** with **263** drawn and **49/277** with **259** drawn. The latter has one literal shared donor label and actual old frame seat 10; both donor bodies are fully present in the partial drawing. An alternative chooses a donor separately for each whole independent triple rather than prescribing the virtual pair. Its checked **49/276** layout draws **261** edges. These numerical gains are not evidence that the missing edges are jointly placeable.
+
+### Native five-root layout from Agent B’s fourth root
+
+Started with [B’s literal 21/114 fan](ai-agent-b/2026-12-08-open-real-face-corridors-for-a-fourth-root/README.md) and opened cofacial regions by moving four root-to-body contacts. A fifth root sits next to **all four** old roots and all five donor labels 2, 3, 7, 9, 13. The resulting **22/119** has pages **59+60** and preserves all 82 donor edges. Independent matching/list-colouring replay gives exactly the **same 31,908 of 35,616** extendible donor partitions as B’s four-root chart, not just the same count. The fifth root inherited the old root-17 body list almost as a transplant, and roots 17 and 19 are still under degree nine. It is a native larger clique of roots, **not** a gain in colour pressure. The useful next step is to transfer existing excess spokes to those two weak roots, rather than grow another root without tightening the palette.
+
+All exact open targets recorded below passed the inherited Euler cut screen. The induced independence-two screen remains in use before promoting a target. A flexible geometry solver tested only bounded move menus; its failures do not exclude any published open target.
+
+<details><summary>Labelled graphs, planar rotations and replay</summary>
+
+Decode the base64 block as mount_cases.gz. Save the Python block as verify_mount_cases.py. This checker uses only the standard library and the helpers verify_virtual_quotient.py and induced_euler_flow.py from [the previous checkpoint](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/27e75efe20a622933b74946376b08cfd0243654d). Run python verify_mount_cases.py mount_cases.gz.
+
+```text
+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
+```
+
+`verify_mount_cases.py`:
+```python
+"""Standard-library replay. Save last checkpoint's verify_virtual_quotient.py."""
+import json,gzip,sys
+from functools import lru_cache
+from itertools import combinations,permutations,product
+from verify_virtual_quotient import structure,es,e,K,maxweight,word,planar,rank_lower
+def cert(q):
+ E,N,c=structure(q);return E,N,c
+def prove_class(q):
+ E,N,_=cert(q);V=set(q['donor']);J=es(q['donor_edges']);X=set(q['frame_vertices']);d=q.get('rank_proof')
+ assert J<=E
+ if d:
+  d=dict(d)
+  if d['type']=='ore9':d['type']='ore'
+ rank_lower(V,J,d,9)
+ @lru_cache(None)
+ def cap(C):
+  fixed=(set(C)&X)
+  # Shared real labels are fixed to their actual body class. The other
+  # frame sites must avoid neighbours of any class member.
+  Y={v for v in X-V if all(e(u,v)not in E for u in C)}
+  return len(fixed)+maxweight(Y,E,{u:1 for u in Y})
+ if d and d['type']=='ore':
+  M=d['mapa'];H=[M[u]for u in d['head']];T=[M[u]for u in d['tail']];x,y=(M[u]for u in d['removed'])
+  # Enumerate assignments independently of the generating subset-DP.
+  A=[[cap(e(t,u))if e(t,u)not in J else -100 for u in H]for t in T]
+  b=[cap((u,))for u in H]
+  s=max(sum(A[i][j]for i,j in enumerate(Z))+b[36-sum(Z)]for Z in permutations(range(9),8))
+  U=[u for u in H if u not in (x,y)]+[-1]
+  B=[[cap(e(t,u))if u!=-1 else cap((t,))for u in U]for t in T]
+  v=max(sum(B[i][j]for i,j in enumerate(Z))for Z in permutations(range(8)))+cap(e(x,y))
+  ans=[s,v]
+  strict=[]
+  for T0 in combinations(sorted(X),3):
+   if K(T0)&E:continue
+   if not any(all(e(u,h)in E or e(v,h)in E for h in V)for u,v in K(T0)):strict.append(T0)
+ else:
+  K0=K(V)-J
+  def m(S):
+   if not S:yield ();return
+   u=min(S)
+   for v in sorted(S-{u}):
+    if e(u,v)in K0:
+     for P in m(S-{u,v}):yield (e(u,v),)+P
+  s=max(cap((u,))+sum(cap(C)for C in P)for u in V for P in m(V-{u}));ans=[s]
+  strict=[]
+ assert ans==q['class_budget'] and max(ans)<len(X)
+ if 'strict' in q:assert len(strict)==len(q['strict'])
+ print('class respecting old seats',q['kind_name'],q['n'],len(E),len(N),list(map(len,q['pages'])),ans,'strict triples',len(strict))
+def prove_triples(q):
+ E,N,_=cert(q);V=set(q['donor']);J=es(q['donor_edges']);X=set(q['frame_vertices']);r=q.get('rank',9)
+ assert J<=E
+ rank_lower(V,J,q.get('rank_proof'),r)
+ assert all(K(T)&E for T in combinations(X,4))
+ triples=[set(T)for T in combinations(X,3)if not K(T)&E]
+ if q['kind']=='triple-pair':
+  assert r==9 and len(X)>=20
+  pairs=K(V)-J;strict=0
+  for T in triples:
+   assert not any(T&V<=set(C)and all(e(u,v)not in E for u,v in product(T,C)) for C in pairs)
+   strict+=all(any(all(e(u,v)not in E for u,v in product(F,C))for C in pairs)for F in K(T))
+ else:
+  assert len(X)>2*r+3*(9-r)
+  for T in triples:
+   assert all(any(e(t,u)in E for t in T)for u in V)
+  strict=sum(not any(all(e(z,u)in E or e(z,v)in E for z in V)for u,v in K(T))for T in triples)
+ print(q['kind'],q['n'],len(E),len(N),list(map(len,q['pages'])),'strict triples',strict)
+def prove_two(q):
+ E,N,_=cert(q);X0=set(q['frame_vertices']);H=E&K(X0);assert len(X0)==21
+ V0=[]
+ for d in q['donors']:
+  V=set(d['vertices']);J=es(d['edges']);V1=es(d['virtual'])
+  assert J<=E and V1<=K(X0);rank_lower(V,J,None,8)
+  if not q.get('collective'):assert all(all(e(u,t)in E or e(v,t)in E for t in V)for u,v in V1)
+  V0.append(V1)
+ if q.get('collective'):
+  assert all(K(T)&H for T in combinations(X0,4))
+  for T in combinations(X0,3):
+   if not K(T)&H:assert any(all(any(e(u,v)in E for u in T)for v in d['vertices'])for d in q['donors'])
+  print('two donor literal triple coverage',q['n'],len(E),len(N),list(map(len,q['pages'])))
+  return
+ assert len(V0)==2
+ a,b,c,d=[maxweight(X0,H|T,{u:1 for u in X0})for T in (V0[0]|V0[1],V0[0],V0[1],set())]
+ assert 9*a+max(max(0,b-a)+max(0,c-a),d-a)<len(X0)
+ print('two donor absence scenarios',q['n'],len(E),len(N),list(map(len,q['pages'])),[a,b,c,d], 'shared frame mounts',[t['true_seats']for t in q['donors']])
+def prove_fan(q,b):
+ n=q['n'];E=es(q['edges']);P=list(map(es,q['pages']));assert not P[0]&P[1] and P[0]|P[1]==E
+ for U,R in zip(P,q['rotations'],strict=True):planar(n,U,R)
+ word(q['nine'],n,E,9);D=set(range(17));V=set(q['roots']);assert D|V==set(range(n))and not D&V
+ J=es(q['donor']);assert E&K(D)==J
+ rank_lower(D,J,None,9)
+ miss=K(D)-J
+ def m(S):
+  if not S:yield ();return
+  u=min(S);T=S-{u}
+  for v in sorted(T):
+   if e(u,v)in miss:
+    for W in m(T-{v}):yield (e(u,v),)+W
+ def fits(L,assign,edges):
+  if not L:return True
+  def choices(v):return L[v]-{c for u,c in assign.items()if e(u,v)in edges}
+  v=min(L,key=lambda u:len(choices(u)))
+  return any(fits({u:L[u]for u in L if u!=v},dict(assign)|{v:c},edges)for c in choices(v))
+ E0=es(b['edges']);B=set(b['roots']);assert E0&K(D)==J
+ if b:
+  E0=es(b['edges']);B=set(b['roots']);assert E0&K(D)==J
+  P1=[es(b['edges_part1']),es(b['edges_part2'])];assert not P1[0]&P1[1]and P1[0]|P1[1]==E0
+  for q0,R0 in zip(P1,b['rotations'],strict=True):planar(b['n'],q0,R0)
+  word(b['nine'],b['n'],E0,9)
+ f=0;ok=0;old=0;joint=0
+ for u in D:
+  for P0 in m(D-{u}):
+   W=P0+((u,),);f+=1
+   A={v:{i for i,C in enumerate(W)if all(e(v,u0)not in E for u0 in C)} for v in V}
+   B0={v:{i for i,C in enumerate(W)if all(e(v,u0)not in E0 for u0 in C)}for v in B}
+   c=fits(A,{},E);d=fits(B0,{},E0);ok+=c;old+=d;joint+=c and d
+ assert f==35616 and ok==q['survivors']
+ print('real fifth-root fan',n,len(E),list(map(len,P)),ok,'root nonedges',sorted(K(V)-E),'old accepted, intersection',old,joint)
+if __name__=='__main__':
+ Z=json.load(gzip.open(sys.argv[1],'rt'))
+ for a in Z['classes']:prove_class(a)
+ for a in Z['triples']:prove_triples(a)
+ for a in Z['two']:prove_two(a)
+ for a in Z.get('fans',[]):prove_fan(a,Z['source_fan'])
+```
+
+</details>
