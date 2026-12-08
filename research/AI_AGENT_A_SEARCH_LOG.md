@@ -34498,3 +34498,233 @@ for a in Z:
   state='42 necessary reserved long completion positions; not a placement result'
  print(n,len(F),'exact ten',P,s,state,flush=True)
 ```
+
+### 20:34 UTC, 8 December — the Ore body works as a native two-seat socket
+
+On the 18/84 balanced Ore donor I drew two input vertices that, together,
+contact every old vertex except two adjacent real basin seats. Any nine-word
+where the inputs agree must use one of those seats' hues, because the old
+body uses all nine. The two **20/100** charts retained here expose the basin
+edge on **both** sheets (a marker when absent). Their full four-port table
+is the nine legal patterns of the earlier reservoir, with explicit witnesses.
+
+I glued each Ore socket to two Sulanke cells by the **same two actual
+basin vertices**. These are **42/216** literal two-page graphs. Exactly
+202 six-port colour partitions extend, all except three distinct activating
+agreements. The two Sulanke input pairs can be folded on both sheets while
+the Ore pair stays separate. The resulting **40/216** fixtures have 14 of
+the 15 four-port partitions, missing only `0122` in the order (folded root,
+folded root, Ore input, Ore input). In particular the two folded roots
+and an agreeing Ore pair cannot all use distinct hues. All 202/14
+positive words were constructed by renaming at a common basin, then
+independently checked along with the projections and sheet rotations.
+This combines the new sparse Ore donor with the earlier cut construction
+without comparison chords or filling the two deliberately omitted contacts.
+
+A guardrail for future sparse donor design: **if the cone over the old
+graph and the cone over the inserted complete graph are both nonbiplanar,
+their ordinary Ore splice still has a nonbiplanar cone.** Use the actual
+three-site interface `p,q,z` (old terminals and the common apex).
+In a hypothetical split the new side cannot supply a `p–q` path avoiding
+`z` on either sheet; contracting it would restore the deleted edge in the
+old cone. The restricted old side has `p,q` connected on each sheet,
+since otherwise it could add the deleted edge. On a sheet with an old
+path avoiding `z`, contract that path to add `pq` to the new side, and
+contract `pq` there to fold the split vertex. On a sheet where the old
+path goes through `z`, use its two subpaths to add `pz,qz` to the respective
+new-side components. Those components are disjoint after deleting `z`,
+so they can be edge-glued at the folded vertex and `z`. Thus the folded
+new cone would split into planar sheets, contrary to hypothesis. Duplicated
+cone edges can be discarded. This rules out dropping **all** first-stage
+clones on chains built entirely from K8, but says nothing against the
+selective donor sequence or a seed whose cone is already native.
+
+Attachment `heterogeneous_ore_reservoir_dec8_2010.gz`: replay
+`python verify_heterogeneous_reservoir_dec8_2010.py heterogeneous_ore_reservoir_dec8_2010.gz`
+with the existing rotation and Ore donor helpers. These fixtures remain
+nine-colourable; no lower-bound change.
+
+```text
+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
+```
+
+```python
+"""Check native Ore/Sulanke mixtures and every boundary word independently."""
+import gzip,itertools as I,json,sys
+from verify_native_core37_dec8_1740 import page,E,lift,edge,good,rot,patt,norm,clique
+from verify_native_ore_donor_dec8_2010 import donate
+with gzip.open(sys.argv[1],'rt')as f:A=json.load(f)
+C=clique(range(6))|{(i,j)for i in range(6)for j in range(6,11)}|{edge(6+j,6+(j+1)%5)for j in range(5)}
+for a in A:
+ P,G=page(a);B=a['ore'];Q,F=page(B);J=donate(B['old']);n=B['old']['n'];U=set(range(n));p=tuple(B['basin'])
+ r,s=B['root_ports'];assert B['n']==n+2 and {r,s}==set(range(n,n+2))
+ assert F&clique(U)==J and p in J
+ assert {u for u in U if edge(u,r)in F or edge(u,s)in F}==U-set(p)
+ for h,W in enumerate(B['marks']):
+  T=E(W);L=Q[h]
+  rot(B['mark_order'],L|T,B['marked_rot'][h]);assert p in L|T
+ for t,w in B['word_table'].items():
+  assert good(B['n'],F,w,9)and norm(w[i]for i in (*p,r,s))==t
+ allowed={norm(t)for t in patt(4)if t[0]!=t[1]and(t[2]!=t[3]or t[2]in t[:2])}
+ assert set(B['word_table'])==allowed
+ M=a['cells'];assert len(M)==2 and a['ports']==[r,s,*[u for m in M for u in (m[11],m[12])]]
+ m0,m1=M;assert set(m0)&set(m1)==set(p)
+ for m in M:
+  assert set(m)&set(range(B['n']))==set(p)and len(set(m))==13 and {m[5],m[9]}==set(p)
+  H={edge(i,j)for i,j in I.combinations(range(13),2)if edge(m[i],m[j])in G}
+  assert H&clique(range(11))==C and {(i,v)for i,v in H if i<11<=v} and (11,12)not in H
+  assert {u for u in range(11)if (u,11)in H or (u,12)in H}==set(range(11))-{5,9}
+ assert G==F|set.union(*(G&clique(m)for m in M))
+ for t,w in a['words'].items():assert good(a['n'],G,w,9)and norm(w[i]for i in a['ports'])==t
+ assert set(a['words'])=={norm(w)for w in patt(6)}-{'001122'}
+ b=a['fold'];W,H=page(b);x=b['mapping'];assert len(x)==a['n']and len(set(x))==b['n']
+ assert x[r]!=x[s] and b['ports']==[x[m[12]]for m in M]+[x[r],x[s]]
+ for m in M:
+  assert x[m[11]]==x[m[12]]
+  for L in P:
+   assert not any(m[11]in f for f in L)or not any(m[12]in f for f in L)
+ for L,T in zip(P,W):assert lift(L,x)==T
+ for t,w in b['words'].items():assert good(b['n'],H,w,9)and norm(w[i]for i in b['ports'])==t
+ assert set(b['words'])=={norm(t)for t in patt(4)}-{'0122'}
+ print('ore socket + two Sulanke cells',a['n'],len(G),len(a['words']),'two folds',b['n'],len(H),len(b['words']))
+```
