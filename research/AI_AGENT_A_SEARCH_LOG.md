@@ -9036,3 +9036,99 @@ LLdicrpPWGI5DTEYV/vtnDMLPncKnHN42JClSz7X4FwVYspMK5zjL+NS424Vzr1M5vS3fd4/IXOQwkrm
 ENEJTf8GlO5NER1WVqd0ndJ1SveGlG59VtBpXad1ndZ1WvdxaF2ndJ3SdUrXKV2ndJ3SdUrXKV2ndJ3SdUr3rijd7sdz/of+
 eO40Stch3QeFdIuE+gKnY2rvqK6juo7qPgSqO4PTdUjXId3JkO766/8BU0KRb/h0AAA=
 ```
+
+### 8 December 02:08 UTC | Two actual Ore turns give a native sparse rank-nine donor
+
+On the earlier three-seat board, make actual donor gap **50–54** the two endpoints of a split receiving cap. The native 69-label collar drew all new body edges and new probe spokes but could not retain old contact **47–58**. Instead of trying to restore it in the drawing, use it as a *second* distinct Ore seam. The result is a fully native **79/416** drawing (**204+212**) with a proper nine-word.
+
+Its **31/148** donor has rank nine. In an eight-colouring, each receiving cap forces its two real old endpoints to differ; identifying an equal pair would recover a \(K_6\vee C_5\). Restoring the two old inequalities then recovers that same rank-nine graph in the original donor. The two compact split receivers, their genuine endpoint assignments, both page rotations, and the proper nine-word can all be checked independently.
+
+This is a drawn sparse donor, not just an exact target awaiting a layout. Relative to the older three-seat exclusion certificate, its actual remaining coverage gap is exactly **73,74,75**: each must see the probe or all three real targets 17,24,42. Until that is drawn, the expanded board is not a complete exclusion gate. No bound change is claimed.
+
+```text
+H4sIAAAAAAACA+2a3W7cOBKF36WveSH+i7netxgEAycxsgFm4lnHAWYR5N2XdfhRrW53O3GSBebCCNKnRVaVJFJddU7JXw43
+h1dfDrfv3t9+Orz67bfFhdeuf0Z9Jn1mfRZ9Vn2u+mz69MsAP2C4J7PziuUVyyuWVyyvWN4Nm1WfTZ9+mPph64exH9YKGRQs
+KFhQsKBgwY3ZVZ9t2NhQlGmUaZRpdGN81WcbNjaUZJRklNwYWfXZ9CmjrOmsoTyGihufOqhyqeNgldk6DhqLwhoZRjCBGSzg
+tF/BNnDE8cSZqzaXba7bXLi+CwvoQfwCfiNeIE4gTiBOIA4L6iPzkfnIPKvoE+OJcRbOZ45ZNc+C+cp9Va6zcp2V66xcZ8cE
+ZrAMnHEScTLjWeMr8Vfir8Rfib8SvyP2YQXxi/iN8zTiNOI04jTisM9hGfOGAYwDxzz7ENiHMJ/wwDHrHVjXkMb9Gs7jFWwD
+dZ2GHgxgHDjjJOwz8bROIRM/Ez8TPxM/E79jAjOIX8RvnKcQpxCnEKcQh/0PlfnKfGWefQ3sQ2AfAvsQGsesd2Rdox/3a5jA
+DBZw2q1gG5gCiP+IF4gXiBeIF4gXiNf3awE9iH3CPmE/4kbiReJF4kXise8xMZ+YT8yzn5H1j6x/ZP1j4Zh1jqxnXLnfletd
+ud6V+1+5/5XrX7n+letn/WPDv+Hf8G/4N/wb/g1/9istw88wgBFMYAYLKD/2KbFPhgnMYAFlH7Bj/VM4jreBmXH9DlIk3qwK
+ibisd8rEYZ0T65v6+q5gG5gX0IMBjGACM1hA4mXFW4mzEmclzkqclTgrcVb8Gn4Nv4Zfw6/h1/BrnL9x/jbi5GX4GwYwggnM
+YAErKH+Pn8fP4+fx8/h5/Dx+AfuAfcCe/crsl6HsI3YRu4hdxC5il5hPHGfsCnZa99fu8P7mQZToy+H+8KpXk0M/6A/J4V99
+TJvstDROF+oU1imI4h4+3X2+f3vbPaM73Hx8+++7HmVxhz/v3vXB5Wu3+E+Pt7rD7d8P9ze/P9zcv799sPP1KvfVHd4YK/t4
+eFXbZvj288M49Yj/1x8f7Lg0Vzv76aymc5bsamcj1VWz+OsGTrfROXG0H2Bl6RHnusCz8p5J7dkTvOk6Y0onPOcZvCac8ZcT
+vhI3/nGNj0zeMPnEPP5h/tC+wRPing/4rc5fq/c/Wp+3+ntSbx/X2VlHH9XP9IN18mJd3NW387pWfq6ObfXrYp3a1afvrUcn
+dee8vjy3fsw6cawPp/l9l8/P8/jM+21gwa6Q9wt5vhSQeJU6UbGv5SzvX8rzPYmVBSTPF/J4qVfy97fy9nm+fjJPn+fjNO67
+o+7XMIL5Ur7mvjP3nRv307ifhn/HBFbQzle478L9GmrcD3vDDNp5S2Q8Ms51lYJ/xb+N61F+BjNoceoy5g0DOMcrKCnpme8Y
+wQJWUHaB+Y4JzGABZReZjxwnMGOn6tG/bK2A5zQBTtT/VPPXZfxRuk+dflmhn0rztunwobZ/lcw+k9ePZHO8LJOvyeJT2fsT
+crfs5e1jmRqXUxn6SH5ekZ3/H1n5LXn4WBZOGTjl3ZNyby/vTmTdY5n2w3KsnMmuc9l0TS7VC3LoKZlzTdY8KWOekCW/SIYU
+/Cp2FbuKXcWuUs4q563nciWcypLCeKHcFcpdwa9Q7ip+dZa1a3LmXMZ8S648KVMWygPpf5MpOxlSnpIVyDUrKwHMYKGsBDCC
+CcxgocwEMIIVVFkJjAf8A/4B/4B9wD4ey1YFV8qWMDPfRhk1jGACK7hSliKYwEwZSuAsO5Uyk8ECVsqOxk2vvDa99dKCfmlB
+v7SgX1rQLy3olxb0Swv6H9KC/mVc8Fmt613rY7nSAjnnkFdaIo+45XmLJOxbJd/BOX91C/1bnPS8NZMutWh2nPUf3Wp/bmtn
+curvaPGEK62ePQd/qvXzXdz8QovonKtfbBn9Ag5/0nJ6gtPnS9z+QmtqudKiOuf++5bVJS1w3sK6qA2e0do60RA/0eqqV1pe
+F7XIrhWWL7XECna0xg5/fvj06cPH97/f/fGuC5bdwJu7d/89Hfnr/u7NrakaSyokrUrS6ifrlh8/fDSDzrlc56euqwLX87k+
+x1F2ve5obBzZeFdHOkr63p+T/n+Vf9Kxl11XSVh1ZtP/WVSLaXNzvt+bImf5LIrQ+Y8sVkVa3WLvmx5uHj53febd4f6uf/9w
+93G8XIpDd1mEpqsw/zIFVE+BzuoRes1Ki/Noo243tFeyy2tuyDQjCTKxameB9HUIuWwXJCY8vEy4ONF/J7Gw6QobyIPij5de
+WUPe7aSG4o/ZJHdkjOijm0nIyLDxhU6JO5t24t5DcIrGa3hrwKGT+q2sm7QR63cbh9aAhQtDFGzn6f7GS53UhNs4qXHf3Zsd
+O9rIauYq+u4bZd5Yb2IuGWF0ol1OpAi+2c+zp2obG7Wvk1AqysYEtVbmFHbU0InQuo2OGg1yIk1HvpR0VoU2mjJpXHKTlE2y
+k8cr1SLjsmumydgPOiXG5zZ+aHzOTRbZzypi5+yu1yGK+3Nnvyp7RJ1UjXajaXWzvaoVJTM/cXLdb9Y9mTSxrbANyeNhVll1
+StZOqb1n1V7Q7NWvMlVPqvCXoLfAwc2CpsIhBz/LqZ6vbAH3L+yrXiivblZOMSfZbfVWcVd5WbnTxVBMbd5KvJtEZTxKopny
+7IswpVbi1XVqmq9uilaLE2xSbImCm5w4VS8fTkXTlXQstZo5eX0k62xGW6lOg5qqRLlJBFQo7SbGUVRYnTlTR0VxcC06stpr
+YcdYtQF5q5i4mbLHCtmeWA3QK/FZqaoGos2osG0boHI436SPmy/HwuI1tr05oXJZxRnk0s4czEnskjF9Va21mFFH1Y16aa9Y
+uoOl5J4KlBr7XbnR3bENKXryRhesP5G0l6wOtO40OkhFOXs0h4pbRkeo2wZ9X1ULIp2fflB1YCUi2YnjbKLoZNYFGWazAbNP
+b8tw2nov8hr5N+zaN6TGRV+3dot+/3PG0pV1AEiL6kKMXKikR69DGXLz0oWQGf3Iyna91ljaeiKzbWP52dO5qjqbfsZKnPqd
+RycFPESSRO2WD/uFcZZ16x2o/ULnR8nWptMxLa9ua3w0TVQ3Ozg2MfJJnHpbCbIor2WlR5pK5FJrmTBgqt+pp3Fsc/hj5yPS
+ZKEZQnY0qXl8QT4bCuN2o6b9MTkHZT6Vo6Tcvsljr8ukXpiXNn8cjZIxBXBVfuZodiDW/oguejya9nfRT14/556H6qpf3vh7
+lTj/ZCXoh6g/pklaR7UvtEp+pHy7iqAdsMdVT9iUU4NOGO9TaBOUSiaLm+RYzSelyHX+4U4aD4lkmnJvVFbWhVhW05/0TPGc
+B3mhdZVGkKKrndpICUqiRWkVibWpca2zBKWdKBy/LsdXCIub4lJi4Khr0yw8Be0QlY/DUckkXbPXsAkEN+WPuQQNm/5wU1Wb
+dbAVmjJdMsltYigrQFCwZaqco+AJWh95TzFuuxiV3bTWdSbVqI1OJMk0mHSiidPNpSuUietG/NPYyGVj7Dbn9dAsk7oToNgZ
+SlPiJRWVQQQ6WX/99ev/ACeQqEHjLgAA
+```
+
+Portable replay: decode the preceding block to `receipt.json.gz` and pass that filename to this script.
+
+```python
+import gzip,json,itertools as it,sys
+def e(a,b):return tuple(sorted((a,b)))
+def es(U):return set(map(tuple,U))
+def K(V):return set(it.combinations(sorted(V),2))
+def joinpent(V,E,k):
+ A={v for v in V if sum(v in f for f in E)==len(V)-1};C=V-A
+ assert len(A)==k and len(C)==5 and E==K(A)|{e(a,b)for a,b in it.product(A,C)}|E&K(C)
+ assert all(sum(u in f for f in E&K(C))==2 for u in C)
+def planar(n,P,R):
+ T={(a,b)for a,S in enumerate(R)for b in S};assert len(T)==2*len(P) and {e(*f)for f in T}==P
+ assert len(R)==n and all(len(S)==len(set(S))and all(a in R[b]for b in S)for a,S in enumerate(R))
+ z=sum(not S for S in R)
+ while T:
+  a,b=s=min(T)
+  while (a,b)in T:
+   T.remove((a,b));S=R[b];a,b=b,S[(S.index(a)+1)%len(S)]
+  assert (a,b)==s;z+=1
+ c=0;V=set(range(n))
+ while V:
+  A=[V.pop()];c+=1
+  for u in A:
+   for v in set(R[u])&V:V.remove(v);A.append(v)
+ assert n-len(P)+z==2*c
+
+Z=json.load(gzip.open(sys.argv[1],'rt'));a=Z['a'];b=Z['b'];n=b['n'];F=es(b['edges']);A=es(a['edges'])
+P=list(map(es,b['pages']));assert not P[0]&P[1] and F==P[0]|P[1]
+for W,R in zip(P,b['rotations'],strict=True):planar(n,W,R)
+w=b['nine'];assert len(w)==n and all(0<=j<9 for j in w) and all(w[u]!=w[v]for u,v in F)
+G,=a['gates'];D=set(G['D']);q=a['q'];targets={G['r'],G['s'],*a['extra_targets']}
+J=[[59,69,(50,54)],[69,79,(47,58)]]
+assert F&K(range(59))==A-{z for _,_,z in J}
+joinpent(D,A&K(D),6);U=D.copy()
+for lo,hi,(x,y) in J:
+ S=set(range(lo,hi));assert {x,y}<=D and e(x,y) not in F
+ assert all(sum(e(v,t)in F for t in (x,y))==1 for v in S)
+ joinpent(S,F&K(S),5);U|=S
+# In eight colours, identifying an equal port pair in its receiving cap
+# would yield K6 join C5. Both port pairs must thus be distinct, and
+# restoring both old edges again recovers K6 join C5, a contradiction.
+assert len(U)==31 and len(F&K(U))==148 and len(F)==416
+assert {v for v in U if e(v,q)not in F and not all(e(v,t)in F for t in targets)}=={73,74,75}
+print('actual rank-nine donor 31/148 in 79/416; sheets',list(map(len,P)))
+```
