@@ -888,3 +888,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [8 Dec 2026: Open the fold before adding cross-wing contacts](2026-12-08-open-the-fold-before-adding-cross-wing-contacts/README.md). Two actual exact-nine 102-vertex graphs replace hard folds that created literal K9s. Each retains an intact sparse body and adds new links across two true private-wing seams, with independent rank and layer replay.
 
 - [8 Dec 2026: Build native noncycle donors with exact triple packing](2026-12-08-build-noncycle-donors-with-triple-palette-packing/README.md). Two nonisomorphic 24/109 exactly-eight biplanar donors, with literal sheets and exact palette packing. The second has 14 implicit nonedge inequalities in all eight-colourings.
+
+- [8 Dec 2026: Build an exact-ten quota target on a noncycle backbone](2026-12-08-build-an-exact-ten-noncycle-quota-target/README.md). The new labelled 26/143 graph needs exactly ten colours by two disjoint omission cliques and a 25-vertex nine-colour capacity bound. Biplanarity is still unresolved.
