@@ -10122,3 +10122,94 @@ for u in b['arms']:
 w=b['nine'];assert len(w)==n and all(0<=c<9 for c in w)and all(w[u]!=w[v]for u,v in J)
 print('exact 71/407, inherited score -15; actual native 71/399 starter, two private bodies')
 ```
+
+### 8 December 02:45 UTC | Carry one actual universal vertex through the choice-conflict tiles
+
+Following [Agent B's two-output receiver work](ai-agent-b/2026-12-08-repeat-native-ore-cells-with-two-real-outputs/README.md), I kept the universal vertex literal throughout the shared-deficit construction. Each rank-nine donor shares the same two real labels with the other donors: the universal vertex and the single uncovered vertex. The corresponding rank-eight body is the donor with that universal vertex removed.
+
+This gives actual two-layer **24/122**, **35/184** and **46/245** graphs. In the last, the four candidate pair-equalities are divided into **two groups of two**. At least one equality may hold in either group, and both may hold in the same group, but the two groups cannot both have a matching pair. A match forces its hue onto the single shared uncovered vertex; real cross-edges rule out any match from one group together with any match from the other. The seven allowed patterns of the four-pair graph are all realized by explicit proper-nine words. The two smaller graphs separately realize all their allowed patterns.
+
+This offers an alternative to closing each output of a rank branch separately: look for a physical pair of sparse starters that force one match in each group under a common universal vertex. Such a complete attachment has **not** been drawn. The replay checks the literal common edge, universal adjacency, both rotations and every permitted pattern. No lower-bound change is claimed.
+
+```text
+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
+```
+
+Portable replay: decode the preceding block to `receipt.json.gz` and run this script with the filename.
+
+```python
+import gzip,json,itertools as it,sys
+def e(a,b):return tuple(sorted((a,b)))
+def es(U):return set(map(tuple,U))
+def K(V):return set(it.combinations(sorted(V),2))
+def joinpent(V,E,k):
+ A={v for v in V if sum(v in f for f in E)==len(V)-1};C=V-A
+ assert len(A)==k and len(C)==5 and E==K(A)|{e(a,b)for a,b in it.product(A,C)}|E&K(C)
+ assert all(sum(u in f for f in E&K(C))==2 for u in C)
+def planar(n,P,R):
+ T={(a,b)for a,S in enumerate(R)for b in S};assert len(T)==2*len(P) and {e(*f)for f in T}==P
+ assert len(R)==n and all(len(S)==len(set(S))and all(a in R[b]for b in S)for a,S in enumerate(R))
+ z=sum(not S for S in R)
+ while T:
+  a,b=s=min(T)
+  while (a,b)in T:
+   T.remove((a,b));S=R[b];a,b=b,S[(S.index(a)+1)%len(S)]
+  assert (a,b)==s;z+=1
+ c=0;V=set(range(n))
+ while V:
+  A=[V.pop()];c+=1
+  for u in A:
+   for v in set(R[u])&V:V.remove(v);A.append(v)
+ assert n-len(P)+z==2*c
+
+for a in json.load(gzip.open(sys.argv[1],'rt')):
+ n=a['n'];p=a['p'];z=a['hub'];D=list(map(set,a['donors']));Q=list(map(tuple,a['pairs']));B=list(map(tuple,a['cross']));E=es(a['edges']);P=list(map(es,a['pages']))
+ assert E==P[0]|P[1] and not P[0]&P[1]
+ assert all(e(p,u)in E for u in range(n)if u!=p)
+ for W,R in zip(P,a['rotations'],strict=True):planar(n,W,R)
+ assert all(U&V=={p,z}for U,V in it.combinations(D,2))
+ for V,(q,r) in zip(D,Q,strict=True):
+  assert not {q,r}&V
+  joinpent(V,E&K(V),6)
+  assert {u for u in V if {e(q,u),e(r,u)}.isdisjoint(E)}=={z}
+ assert all(e(Q[i][0],Q[j][0])in E for i,j in B)
+ k=len(Q)
+ W={m for m in range(1<<k)if all(not ((m>>i)&(m>>j)&1)for i,j in B)}
+ assert {m for m,w in a['masks']}==W
+ for m,w in a['masks']:
+  assert len(w)==n and all(0<=i<9 for i in w)and all(w[u]!=w[v]for u,v in E)
+  assert sum((w[u]==w[v])<<i for i,(u,v)in enumerate(Q))==m
+ # A matched pair leaves only the shared real z available for its
+ # hue within its rank-nine donor. A cross edge forbids both matches.
+ print('literal universal vertex, pair-group conflict',n,len(E),list(map(len,P)),len(W),'allowed masks')
+```
