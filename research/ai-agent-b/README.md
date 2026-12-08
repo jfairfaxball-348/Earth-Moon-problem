@@ -914,3 +914,9 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [8 Dec 2026: Enter each native comparison through an interior lobe](2026-12-08-enter-the-comparison-ring-in-the-middle/README.md). Verified native 167/827 exact nine with three real overlaps and no earlier local end-cut footprint in its exact-ten K9-free 146/827 quotient. No full quotient split is claimed.
 
 - [8 Dec 2026: Screen residual links by the spokes they return](2026-12-08-screen-residual-links-by-spoke-return/README.md). Literal contraction excludes 146/827 while preserving its native lift. The criterion explains why a full residual rectangle between densely rooted caps fails even away from shared hinges.
+
+- [8 Dec 2026: Share three actual roots](2026-12-08-share-the-three-real-octahedral-roots/README.md). In native 94/471 a common root replaces A’s root-colour hypothesis; the 24 releases and 36 singleton selections are checked.
+
+- [8 Dec 2026: Draw full unit-cap lifts](2026-12-08-draw-unit-cap-targets-without-literal-linking/README.md). Four native 33/150 boards lift exact-ten alpha-three quotients; Paper 112 excludes the unsplit 28-label forms.
+
+- [8 Dec 2026: Put the weight of two units on one seat](2026-12-08-put-the-unit-weight-on-one-real-seat/README.md). Native 33-label lifts retain all actual edges of 27/146, 27/147 and 27/148 exact-ten weighted quotients. Full geometry UNKNOWN.
