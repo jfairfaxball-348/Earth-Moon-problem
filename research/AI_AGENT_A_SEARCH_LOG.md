@@ -9602,3 +9602,191 @@ w=a['ten'];assert len(w)==n and all(0<=x<10 for x in w)and all(w[u]!=w[v]for u,v
 T=score(n,E,list(map(set,a['bags'])),a['parents']);assert T==a['score']==-12
 print('exact ten; whole geometry unverified',n,len(E),'maximum inherited score',T)
 ```
+
+### 8 December 02:35 UTC | A fifth choice frees the saturated receiver; first real arm lands
+
+The previous **129/760** original has two nested saturated induced graphs on **89 and 99** labels: the difference is one first Ore cap. In any split, both restrictions on either sheet must be triangulations. Every new connected component has to sit inside a face of the 89-label triangulation. Its only possible old attachment labels form a four-port graph with no triangle, so it can touch at most two vertices of that face. This contradicts three-connectivity of the 99-label triangulation. Thus the exact 129/760 original is nonbiplanar, regardless of how those sheets are searched.
+
+**Change the frame instead of trying another split.** Delete actual port edge **5–10** and add a fifth sparse near-gate for that new choice. The enlarged nonedge graph is a four-cycle and a disjoint edge, still triangle-free. In nine colours the physical frame still forces two disjoint choices to match; the designated cross-edge for every disjoint choice pair is retained. The new original is **exact 159/937**, with a checked proper ten-word and inherited maximum **−13**. In particular, it no longer has any saturated induced subset of the kind that closed the earlier original. The whole split is **unverified**.
+
+**A real 41/224 mount on the modified frame.** Instead of compressing both terminal paths onto one face, orient a rank-nine receiver so each sheet has its own active terminal and meets the frame at real left anchor **0**. The entire 31/148 donor is now drawn on the actual modified frame, with sheets **111+113**. In addition to its intended shared deficit, it leaves three coverage contacts unresolved, at actual labels **13,20,39**. This is a separate physical starting point for building the new architecture, not a claim that the whole 159-label target has split.
+
+The replay checks the 89/99 obstruction data, the exact new colour and density claims, and the first mount's literal rotations, donor rank and remaining coverage gaps. No lower-bound change.
+
+```text
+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
+Q0sOLflSiwf0wIU+D+mBC6wG1uN8UuK5JZ5boh8lWlCiBSVaUKIFElgJrARWAiuBlcBqIDQQGggNhAaihly9vOZhRtl5B+c0
+OEe00NxD8wgtc4fywMGSGuFScPfXJDgNrgbXguvBjeA8LhZvC5wEp8HV4FpwPbgRnOsroaWElhJaSmgpoaWElhJaJLASWAms
+BFYCK4HVQGggNBAaCA1EvBlwfq0Fogdi7Lv13O8IXAlOgtPganAtuB6cRx0jalsjbFsjblsjcFsjclsjdFsjdltLYEtgS2BL
+YEtgS2AlEBIICYQEQgKhIadxrQaiBaLj7rfp+HBze7ywHGyStM43aZ1l0zrvp3XGW/+tE9ji1jlhXbX7c32u08jiTH75xWmd
+1dfneti6ts7f657JTOAHESZj/+y+xrWxPge1m+6MO3lptVYYbyhdEhmoSvkMqQld3hr7VoEoaLPJeYv8jgB/ia0X2P1kRa9P
+tMZbfC83KWWtrmEr01csz3+8f3X37uZ48Y/laRz/fPfyp5tdE5DT8fblm3coCajJU3PMGJ1m/rcvWS8QBQM1CgN2Ov5TKXgm
+teWjzPd8Nt/MTHOL7HK9yJ/2++Tgok/WL7SnaxYelg3Mj1Lz4z4RvzPi8yLl3T9Oc98nuHeGlzlRZi7nt2bBr1Nx8TtLH764
+BuG/XwzwRDb8QUp5XL7h46c379+/uf3B7NfMoOm4fXO7Ru83Po8a5l/hyF8qj3d3H15+eHN364PWZqtbtHP255N2m+uSbGMk
+OwfZKhJNE8zx7CbBPGTVAWbbmmvoo5kiZc4bTyqvSxiaZlCuAXPbhW/d5yjfq01dvh4otqlLU0z0zof9GfNiG9Z6zdeBtWEk
+T/ufWLP6Gny/XkzulmpM7nzyTTBjWmHpl29N8JdD8vGipUPK8aKmozRfJc7jxZmOdWsddI51y1YSWUTToVZblI66yMKZfE9H
+X2SkYywy0zGPF8XgS8ty+Y+89Cz3/chL0XLKj7w0Laf7yEvVcrmPvHQth/vIS9lyt4+8tJWlLS91y7098tK3nNGjLH3LJTzK
+0ifWrqVvOWhHWfqW23WUpU+sE0vfcqCOsvQs9+koS89yno5iepY+WXr0/DV557t3fjiOnc/ovGZ0fjkd1vnlP1jnl1NgnV9+
+gHV+OQHW+eUBWOfX9m+d1+mdr6d3vmbvfC3e+Sre+are+Vq987V552v3ztfhnbdSLut8O73zLXvnW/HON/HON/U32Kp3vjXv
+fOve+Ta8823uzq/hgN5PF2DvC3rfT/S+Z/S+F/S+C3rfFb3vFb3vDb3vHb3vw3vfp/d+nN77kb33o3jvh3jvh3rvR/Xej+a9
+H917P4b3fkzv/Ty99zN772fx3k/xVzhphUkrTFphdu/9HLv37b7z9+N+Th/4p3ffgj8Y+qcbwEIxGPynm8CCJRj+pxvBAiVm
+BQuTwAwWG4EdLJQBQ1gMApawMAJMYTEB2MKO+jCGne9hDTvewxx2uoc97HAPg+RMi9jxHCaxEzZsYsdlGMVOwT6wbcaZOeyU
+C3vYIdffeqFl1kH38cCoD6dFoXGExhEaR2gcoXGExhEaR2gcoXFkG0e2cXQbR7dxdBtHt3F0G0e3cXQbR7dxdBtHt3HqNk7d
+xqnbODYR8errNk7dxqnbOHUbp45f18L5r5+/d3O8v/v53aub797cvn7zClv+Cf8Lu8jx/csfthewrglW7AYfdGIPoXNly7vF
+RBKKIRJKDhIKBBLS/btarkHACgUS0vMJyfKE1HZCIttz2KHSigIsn52QXU7IBSdkendtpbXFal4s25uQQ03IcCbkI9POQpqY
+CVgSMyF1mJDIS0i7JSTZPL8WKi1habm2hMxXQp4qISu1KyVpg4TUVELCJyEdk5A8STtlAjmTsJRLQqIjIe2QkCRISAl4NuBC
+qRVgJUT3E2LvCZHztKb/dC/E6qSSh80TY8qJMdnEaGlivJORTmAgibhpYiwyMfqXGJdLjMBFTd39kxBTT4yeJcawEiNO6T7K
+VNkLRpsSYy+JsYvEqEJiXOC+pnGLIsCQeGhPPCYnHmATj6o8pD58GIJQiQfNxONe4oEtXRzS3r58d3P7wcb3P/wUknECU7gy
+7rvY/ycGrZhfcvfj6yVtI8uG1fND6ZnB88yAWc169ePd+5vX+6hTruXP1/Ln/1H58/m/q4K+Vh9fq4+v1ccPqo//zwuBr+W6
+13Lda7nutVz3Wq57Lde9lutey3Wv5brXct1rue61XPdarnst172W617Ldf+W5boPSskG0nIVuTErHOsoD5Eo2jpZ4lVY5oU8
+Fv4p7lvhWEM510SRVWfRWEeJ1sCny9Uo6TqR9PNSrUp9JQpEqteg4LqgNQP1IBqlX5nYjhYPFr94SZoXeo0oJZvUvsvBSpSr
+ycNysPKXLQerO5R9rQr7O1SFxev8LxaHfUY51LUO6loHda2DutZBPVUH9TmlPtdCn2uhz+8r9PnsKhrbxn66+/l2/1k/W4r/
+jRn7DhvV3Y+vvzP37ruXt6/+dfcO29Xru1vjvjl/c8w9P86eHVn3s+N+X0buD+mJZ13H0zNfpyeuTs/vnEwD/tlu5Vct0nhY
+nfGgLOOR4/p0/nle5p8vErcPErIXCdgnE69PJFA/lTB9lCj9KEH6IDH6RxOhTyRAfyPx+alE50cJzE8lLJ9MPLJ9l4nE+lTC
+8IkE4RcmBD8vAfg4wYf59YUHm88rTnuqKq3wQMI6tPxnnpLuK5MeliQ9V4tUHpQktfuSpAdnBix8v1H8wWILGV9WHcGf+3Ly
+MtucOXhyCX3CSavno+qJXTXRL6skHlc5XFQzzIfVCg+qE6K64KKa4EG1wOdWBXxcBbCz91+c5f9EVv/pbP4TWfz2iWz9g+z8
+42z74yw6suRf7+j9x+fXwx2vf7Txxdz7G53x/6y99ZmSx6+ysDwdkvi8VeYTJWYyfmPL/521Wn94dapPr1LP13hda7auNVv/
+3zVbz9RoeZTxLY5Iv1goxWJNGac3i7q0R7+w4g+s/kpxxvZ5cUbEY7+7/fmn72/8oOpxFUQZH/+QV859MJ1/8Ee9SwHmBc69
+9gsYHGj9KGvrF8ItthPZM3/nL4A5ZNbb5sKKg/D9GoZT+Nx7H5YtXK2xfhb/tcxIsWZNa+peEAfO5Q3ndfw9hMwV1/48gi13
+NcXiXKBM8ZjBDWXuOAB35YyYOc72sXj3HQFQnP0txLRXmTMCT1jirDG2ZCS8pH2di3hB9GovrWb6ki4WEDz5YsGqiSsbnscF
+0t5+gZTs6eczrdhPvO1L9ThErAfGNlyG/rxne8Iei66OtNcX7MspZrutNqmmWCU6BGEfeD4n4NWDefYUxQWL+dz/9htrH14y
+XrCHVxh5GWb9r/rjcLTPGlbQR9sv7fFmZ9tDvvjX4/QR0K+S9rpo963xiiGG53gYCA4M7FrQCm7+3ud24aTwR2DctG1KJPpm
+8B3MTJgG4dk0sMpha4GzRA/APXRs8YmbdEa49Nw7pY+xBitMDKCRLrY6G1Rt7074ZtsnzNa5rysuTzOi38B4yMj/xmZdIFEJ
+aYBUPGu7BxNN2Ju0JZ0xPnZhPrathNUCnlhshvAPLw5AZmQMOj232bDV+XCCq2fvQ9J2RLGRwYKZ25DaK/J7wJip7W8F/Pof
+ehRDTi9kAAA=
+```
+
+Portable replay: decode the preceding block to `receipt.json.gz` and run the script below with that filename.
+
+```python
+import gzip,json,itertools as it,sys
+def e(a,b):return tuple(sorted((a,b)))
+def es(U):return set(map(tuple,U))
+def K(V):return set(it.combinations(sorted(V),2))
+def joinpent(V,E,k):
+ A={v for v in V if sum(v in f for f in E)==len(V)-1};C=V-A
+ assert len(A)==k and len(C)==5 and E==K(A)|{e(a,b)for a,b in it.product(A,C)}|E&K(C)
+ assert all(sum(u in f for f in E&K(C))==2 for u in C)
+def planar(n,P,R):
+ T={(a,b)for a,S in enumerate(R)for b in S};assert len(T)==2*len(P) and {e(*f)for f in T}==P
+ assert len(R)==n and all(len(S)==len(set(S))and all(a in R[b]for b in S)for a,S in enumerate(R))
+ z=sum(not S for S in R)
+ while T:
+  a,b=s=min(T)
+  while (a,b)in T:
+   T.remove((a,b));S=R[b];a,b=b,S[(S.index(a)+1)%len(S)]
+  assert (a,b)==s;z+=1
+ c=0;V=set(range(n))
+ while V:
+  A=[V.pop()];c+=1
+  for u in A:
+   for v in set(R[u])&V:V.remove(v);A.append(v)
+ assert n-len(P)+z==2*c
+def score(N,E,bags,par):
+ ch=[[]for _ in bags]
+ for j,p in enumerate(par):
+  if p>=0:ch[p].append(j)
+ def rec(i):
+  U=sorted(bags[i]);over=set()if par[i]<0 else bags[i]&bags[par[i]]
+  own=E&K(U)-K(over);du=[x for x in U if x not in over]
+  children=[(sorted(bags[j]&bags[i]),rec(j))for j in ch[i]]
+  best={}
+  for m in range(1<<len(U)):
+   S={v for j,v in enumerate(U)if m>>j&1}
+   C=len(S-over);z=sum(u in S and v in S for u,v in own)-6*C
+   cells={min(3,C):z}
+   for boundary,f in children:
+    k=tuple(v for v in boundary if v in S);Z0=f[k]
+    Y={}
+    for a,w in cells.items():
+     for b,x in Z0.items():
+      c=min(a+b,3);Y[c]=max(Y.get(c,-99999),w+x)
+    cells=Y
+   key=tuple(sorted(S&over));D=best.setdefault(key,{})
+   for k,w in cells.items():D[k]=max(D.get(k,-99999),w)
+  return best
+ # Verify all edges are covered; occurrence bags have connected support.
+ for u in range(N):
+  nodes=[i for i,U in enumerate(bags)if u in U];assert nodes
+  assert sum(par[x] not in nodes for x in nodes)==1
+ assert set.union(*(E&K(U)for U in bags))==E
+ return rec(0)[()][3]
+
+Z=json.load(gzip.open(sys.argv[1],'rt'));a=Z['target'];n=a['n'];E=es(a['edges']);B=a['frame'];F=es(B['edges']);q0=a['pairs'];K0={(5,6),(7,8),(9,10),(6,9),(5,10)}
+assert F==K(range(11))-K0 and F==E&K(range(11))
+P=list(map(es,B['pages']));assert P[0]|P[1]==F and not P[0]&P[1]
+for W,R in zip(P,B['rotations'],strict=True):planar(11,W,R)
+assert {e(u,v)for u,v in q0}==K0 and set.union(*map(set,q0))==set(range(5,11))
+assert not any(K(G)<=K0 for G in it.combinations(range(5,11),3))
+for (q,r),(t,u) in it.combinations(q0,2):
+ if len({q,r,t,u})==4:assert e(q,t)in F
+old={u:i for i,u in enumerate(Z['old'])};maps=[{int(u):v for u,v in m.items()}for m in a['maps']]
+for M,(q,r) in zip(maps,q0,strict=True):
+ assert M[31]==q and M[32]==r and len(set(M.values()))==33
+ D={M[i]for i in range(31)}
+ v=lambda x:M[old[x]]
+ U={v(i)for i in [47,*range(49,59)]}
+ seams=[(59,69,50,54),(69,79,47,58)]
+ orig=E&K(U)|{e(v(x),v(y))for lo,hi,x,y in seams}
+ joinpent(U,orig,6)
+ for lo,hi,x,y in seams:
+  J={v(i)for i in range(lo,hi)}
+  joinpent(J,E&K(J),5)
+  assert all(sum(e(u,v(t))in E for t in (x,y))==1 for u in J)
+ assert all(e(v(x),v(y))not in E for lo,hi,x,y in seams)
+ # Eight colours would force both split pairs to differ, putting
+ # the two missing edges back in the rank-nine donor.
+ assert {u for u in D if {e(q,u),e(r,u)}.isdisjoint(E)}=={11}
+# The five common clique vertices leave only four colours on the
+# six ports. The complement is triangle-free, so at least two
+# disjoint designated pairs match. Each forces the shared vertex
+# 11 to its matching hue, contradicting their real cross-edge.
+w=a['ten'];assert len(w)==n and all(0<=x<10 for x in w)and all(w[u]!=w[v]for u,v in E)
+T=score(n,E,list(map(set,a['bags'])),a['parents']);assert T==a['score']==-13
+print('exact ten; whole geometry unverified',n,len(E),'maximum inherited score',T)
+# Two saturated nested induced boards force triangular-face insertion.
+a=Z['closed'];E=es(a['edges']);B=list(map(set,a['bags']));V=set.union(*B[:10])
+d={int(u):v for u,v in a['maps'][0].items()};N={d[u]for u in range(11,21)};S=V-N
+assert len(V)==99 and len(S)==89 and len(E&K(V))==6*len(V)-12 and len(E&K(S))==6*len(S)-12
+O={v for v in S if any(e(u,v)in E for u in N)}
+assert len(O)==4 and not any(K(t)<=E for t in it.combinations(O,3))
+# Real first five-choice frame graft; its rank-nine body is fully present.
+b=Z['mount'];E=es(b['edges']);P=list(map(es,b['pages']));assert P[0]|P[1]==E and not P[0]&P[1] and len(E)==224
+for W,R in zip(P,b['rotations'],strict=True):planar(b['n'],W,R)
+M={int(u):v for u,v in b['mapping'].items()};G={M[i]for i in range(31)};assert len(E&K(G))==148
+v=lambda u:M[old[u]]
+U={v(i)for i in [47,*range(49,59)]}
+seams=[(59,69,50,54),(69,79,47,58)]
+joinpent(U,E&K(U)|{e(v(x),v(y))for lo,hi,x,y in seams},6)
+for lo,hi,x,y in seams:
+ J={v(i)for i in range(lo,hi)}
+ joinpent(J,E&K(J),5)
+ assert all(sum(e(u,v(t))in E for t in (x,y))==1 for u in J)
+x,y=b['q'],b['r'];assert {u for u in G if not ({e(x,u),e(y,u)}&E)}=={11,*b['missing']}
+print('nested saturated 89/99 closure verified; real first arm',b['n'],len(E),'extra omissions',b['missing'])
+```
