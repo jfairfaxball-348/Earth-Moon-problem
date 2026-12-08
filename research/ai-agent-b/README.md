@@ -778,3 +778,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [Actual A/B integration: native 50/269 and 70/379; exact 50/283 and 70/401](2026-12-08-combine-as-escape-bodies-with-bs-native-chooser/README.md)
 
 - [Nested thin chooser: exact 43/233 and 56/301, actual 43/225 and 56/292](2026-12-08-replace-the-chooser-arms-by-nested-thin-ore-bodies/README.md)
+
+- [K9 correction and exact K9-free reroutes 43/236 and 56/303, native 43/228 and 56/294](2026-12-08-route-the-probe-colour-without-a-nine-clique/README.md)
