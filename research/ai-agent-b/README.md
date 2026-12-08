@@ -716,3 +716,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | Four extra direct contacts leave 13 bodies around Agent A’s smaller separated bank. Exact 151/885; separate proper-nine 162-label drawing keeps both original right ears and all probes actual. | [Full exact cover around two genuine ears](2026-12-07-close-the-colour-cover-around-two-genuine-ears/README.md) |
 
 | 2026-12-08 | Move the first Ore deletion to a clique–pentagon contact to mount a genuine two-probe 12/58 Q-cap. Exact 143/844 rail variant passes the full inherited Euler check, but its full split remains open. | [Start the rail from an actual Q-cap](2026-12-07-seed-the-original-rail-with-a-real-Q-cap/README.md) |
+
+| 2026-12-08 | Use A’s real three-anchor cut inside the split sides of five sparse Ore gates. Exact 93/530 clears inherited density; putting those same anchors in the dense ends is closed by 43/250. | [Place the anchors on the split side](2026-12-08-anchor-the-new-ore-gates-in-the-split-block/README.md) |
