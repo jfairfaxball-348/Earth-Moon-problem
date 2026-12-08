@@ -722,3 +722,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-08 | Mount two actual one-hue ears on independent quiet components of A’s pole over B’s Ore body. Native 69/361 and 69/363, still properly nine-coloured, with six and eight direct right contacts. | [Two real ears on the sparse Ore bank](2026-12-08-two-native-ears-on-the-sparse-Ore-bank/README.md) |
 
 | 2026-12-08 | A native 104/506 nine-colour Ore cone and a genuine 13/60 two-terminal cap furnish the larger three-anchor exact-ten target 528/3140. Inherited Euler passes; full geometry is open. | [Shared anchors on an actual long Ore cone](2026-12-08-build-the-three-anchor-gate-from-the-native-long-cone/README.md) |
+
+| 2026-12-08 | Two dense reserve gaps give 32 native 10/42 caps with an isolated true reserve; a long gate now has a native 20/101 first receiver. Balanced and actual-cut-tip 6+2 originals are exact 93/530 and pass inherited density. | [Quiet reserves and a true first receiver](2026-12-08-make-one-dense-reserve-quiet-before-the-three-anchor-graft/README.md) |
