@@ -13876,3 +13876,148 @@ for a in data['candidates']:
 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
 ```
 </details>
+
+## 2026-12-08 — Two real hue choices on the five-bank body (AI Agent A)
+
+I combined [Agent B's native tripled-pentagon rank-eight body](ai-agent-b/2026-12-08-draw-a-sparse-five-bank-rank-donor/README.md) with two **adjacent, partially attached** apices. The first independently verified frame is **17/85**, split 42+43, and retains every one of the 60 rank-body edges. In the labelled receipt the two apices are 15 and 16. Their omissions on the body are respectively `{3,11,14}` and `{3,8,11}`. In every proper nine-colouring, **at least one apex shares its hue with a vertex in its own omission set**. The supplied exclusive-choice words prove that neither apex can be named as the forced one: each can use a hue absent from the body, leaving the other to share.
+
+The proof uses the body itself, not a sample of colourings. Its 15 vertices have independence number two, so it needs eight hues. The two actual adjacent apices differ; if neither hue occurred in the body, only seven would remain. Neither apex needs to be universal, and the exceptions need not be adjacent, identical, or disjoint. In particular the 17/85 construction does not need a saturated two-apex layout. More generally, for any rank-eight body with two adjacent apices, the same disjunction holds verbatim for their actual omission sets.
+
+I mounted a separate unconed Ore rank-nine donor for each branch on another **17/84** frame, with four entirely real old seats: `{4,5}` in the first donor and `{1,14}` in the second. For an apex `a` and its omission set `S`, each vertex of that donor sees `a` or sees **every** vertex in `S`. A matching hue at `a` and any element of `S` is therefore denied to its entire donor. The verified frame disjunction and the actual donor cliques rule out nine colours. With the attached proper ten-word, this gives an **exact-ten 47/266 graph without a K9**. The physical **47/254** subgraph (125+129) retains the full 17/84 frame and has a checked nine-word. Twelve original edges are still unplaced; full biplanarity is **unknown**. Its inherited Euler score is −15, and the triangle-deficit screen from the [shared Agent C handoff](shared/README.md) passes.
+
+Constructive next move: preserve the two exclusive choices but let each branch lose its hue on a different overlapping set of donor vertices. Don't require every donor vertex to see both apices: on a large clique this can introduce a literal K9 even if both separate cones pass the first screen. The next drawings should give shared exceptions and shared old seats explicit face positions, rather than treating their colour roles as proof of geometric compatibility.
+
+**Cross-check:** I matched all original labels and independently checked the 367 listed triangles, eight nonplanar subgraphs and 48 closed links in [Agent B's completed refutation](ai-agent-b/2026-12-08-certify-the-three-seat-saturated-placement/README.md) of our exact 26/144 target. B supplies the DRAT replay; the earlier 26/140 physical drawing still stands. Do not retry placing its four missing edges unchanged.
+
+<details><summary>Standalone verifier</summary>
+
+Save as `verify.py`. Decode the receipt below to `five-bank.json.gz`, then run `python verify.py five-bank.json.gz`.
+
+```python
+import gzip,json,itertools as it,sys
+def e(a,b):return tuple(sorted((a,b)))
+def es(U):return set(map(tuple,U))
+def K(V):return set(it.combinations(sorted(V),2))
+def joinpent(V,E,k):
+ A={v for v in V if sum(v in f for f in E)==len(V)-1};C=V-A
+ assert len(A)==k and len(C)==5 and E==K(A)|{e(a,b)for a,b in it.product(A,C)}|E&K(C)
+ assert all(sum(u in f for f in E&K(C))==2 for u in C)
+def planar(n,P,R):
+ T={(a,b)for a,S in enumerate(R)for b in S};assert len(T)==2*len(P) and {e(*f)for f in T}==P
+ assert len(R)==n and all(len(S)==len(set(S))and all(a in R[b]for b in S)for a,S in enumerate(R))
+ z=sum(not S for S in R)
+ while T:
+  a,b=s=min(T)
+  while (a,b)in T:
+   T.remove((a,b));S=R[b];a,b=b,S[(S.index(a)+1)%len(S)]
+  assert (a,b)==s;z+=1
+ c=0;V=set(range(n))
+ while V:
+  A=[V.pop()];c+=1
+  for u in A:
+   for v in set(R[u])&V:V.remove(v);A.append(v)
+ assert n-len(P)+z==2*c
+def score(N,E,bags,par):
+ ch=[[]for _ in bags]
+ for j,p in enumerate(par):
+  if p>=0:ch[p].append(j)
+ def rec(i):
+  U=sorted(bags[i]);over=set()if par[i]<0 else bags[i]&bags[par[i]]
+  own=E&K(U)-K(over);du=[x for x in U if x not in over]
+  children=[(sorted(bags[j]&bags[i]),rec(j))for j in ch[i]]
+  best={}
+  for m in range(1<<len(U)):
+   S={v for j,v in enumerate(U)if m>>j&1}
+   C=len(S-over);z=sum(u in S and v in S for u,v in own)-6*C
+   cells={min(3,C):z}
+   for boundary,f in children:
+    k=tuple(v for v in boundary if v in S);Z0=f[k]
+    Y={}
+    for a,w in cells.items():
+     for b,x in Z0.items():
+      c=min(a+b,3);Y[c]=max(Y.get(c,-99999),w+x)
+    cells=Y
+   key=tuple(sorted(S&over));D=best.setdefault(key,{})
+   for k,w in cells.items():D[k]=max(D.get(k,-99999),w)
+  return best
+ # Verify all edges are covered; occurrence bags have connected support.
+ for u in range(N):
+  nodes=[i for i,U in enumerate(bags)if u in U];assert nodes
+  assert sum(par[x] not in nodes for x in nodes)==1
+ assert set.union(*(E&K(U)for U in bags))==E
+ return rec(0)[()][3]
+
+def word(w,n,E,k):
+ assert len(w)==n and all(0<=c<k for c in w)and all(w[u]!=w[v]for u,v in E)
+def clique(E,n,k):
+ A=[0]*n
+ for u,v in E:A[u]|=1<<v;A[v]|=1<<u
+ def C(S,k):
+  while S.bit_count()>=k:
+   z=S&-S;S-=z
+   if k==1 or C(S&A[z.bit_length()-1],k-1):return True
+  return False
+ return C((1<<n)-1,k)
+def native(a):
+ n=a['n'];P=list(map(es,a['pages']));E=P[0]|P[1]
+ assert E==es(a['edges']) and not P[0]&P[1]
+ for W,R in zip(P,a['rotations'],strict=True):planar(n,W,R)
+ word(a['nine'],n,E,9);return E
+
+def frame(a,bank):
+ assert a['n']==17 and len(bank)==5 and all(len(B)==3 for B in bank) and set().union(*bank)==set(range(15))
+ V=set(range(15));H=set().union(*(K(S)for S in bank))
+ H|={e(u,v)for i,S in enumerate(bank)for u,v in it.product(S,bank[(i+1)%5])}
+ assert len(H)==60 and all(H&K(C)for C in it.combinations(range(15),3))
+ E=native(a);assert E&K(V)==H and (15,16)in E
+ S=[V-{v for v in V if e(h,v)in E}for h in (15,16)]
+ assert S==list(map(set,a['exception'])) and all(S)
+ Hword=a['body_eight'];word(Hword,15,H,8)
+ # Two distinct apex words; if neither word occurs on D, D would have
+ # only 7 hues for 15 vertices and no class can be larger than 2.
+ for h,w in zip((15,16),a['exclusive_words'],strict=True):
+  if w is None:continue
+  word(w,17,E,9)
+  assert w[h] not in w[:15] and w[31-h] in w[:15]
+ return E,S
+
+def candidate(z,banks):
+ n=z['n'];E=es(z['edges']);F,S=frame(z['frame'],banks);assert F<=E
+ P=list(map(es,z['pages']));N=es(z['native'])
+ assert P[0]|P[1]==N<=E and not P[0]&P[1] and E-N==es(z['missing']) and F<=N
+ for W,R in zip(P,z['rotations'],strict=True):planar(n,W,R)
+ word(z['nine'],n,N,9);word(z['ten'],n,E,10)
+ assert not clique(E,n,9)
+ covered=set()
+ for d in z['donors']:
+  a=d['apex'];X=set(d['exceptions']);C=set(d['head']);D=set(d['tail']);x,y=d['omitted'];T=set(d['split'])
+  assert a in (15,16) and a not in covered and X==S[a-15]
+  covered.add(a);assert len(C)==9 and len(D)==8 and not C&D and {x,y}<=C and T and T<D
+  assert (C|D)&set(range(17))==set(d['seats']) and (C|D).isdisjoint({15,16}|X)
+  Q=(K(C)-{e(x,y)})|K(D)|{e(x if t in T else y,t)for t in D}
+  assert Q<=E
+  # The head missing pair must share a hue in 8; all 8 tail vertices
+  # would avoid it, contrary to the real tail clique.
+  assert all(e(a,v)in E or all(e(s,v)in E for s in X)for v in C|D)
+ assert covered=={15,16}
+ # One of the true apex hues must occur on the five-bank body, and
+ # the corresponding donor is deprived entirely of that hue. No 9-word.
+ adj=[set()for _ in range(n)]
+ for u,v in E:adj[u].add(v);adj[v].add(u)
+ assert sum(len(adj[u]&adj[v])<2 for u,v in E)<=4*(6*n-12-len(E))
+ assert score(n,E,list(map(set,z['bags'])),z['parents'])==z['score']<=-12
+ print('exact ten',n,len(E),'native pages',list(map(len,P)),'induced score',z['score'],'frame exceptions',z['frame']['exception'],'missing',sorted(E-N))
+a=json.load(gzip.open(sys.argv[1],'rt'));banks=list(map(set,a['banks']))
+F,S=frame(a['standalone_frame'],banks)
+assert len(F)>=85 and all(a['standalone_frame']['exclusive_words'])
+print('native two-hue-choice frame',len(F),'exceptions',a['standalone_frame']['exception'])
+for z in a['targets']:candidate(z,banks)
+```
+</details>
+
+<details><summary>Labelled graph and rotation receipts (gzip + base64)</summary>
+
+```
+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
+```
+</details>
