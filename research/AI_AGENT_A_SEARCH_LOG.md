@@ -35095,3 +35095,460 @@ p5J395J210k6CUdEhjNouiPDBU3SJMd8kMzTsEegjGPYo1J/pf5K/ZX9KvtV9qs8b93ix69K5j2a
 xDubvBvi0XmMR1+GV/4A5W/q84KNxqpeoQMzC+Bw9CtPfy4Gd8FXG5rBondRe6GcNz1kaFxnumPx
 nFwUhpHO6DDORmbN9oEZu1899/3v/wYAAP//AwC1ETzUaVkAAA==
 ```
+
+### 20:40 UTC, 8 December — exact inherited-block screen, plus two genuine Ore branches
+
+The previous induced-density screens missed a small geometry obstruction.
+Both the selective starts and the clone-free K5+C5 starts eventually put
+the same **12/60 induced graph** inside their proposed ten-colour
+extensions. Its complement is **C5 plus one independent edge**. For
+a selective start with original clone targets x,y, copies x′,y′,
+first apex A, and first deleted Ore edge pq, the missing cycle is
+`A,x,x′,y′,y,A` and the missing pair is pq. In a clone-free K5+C5
+start the cycle is the complement of the old rim. The literal extraction
+below replays both maps.
+
+This agrees with [rStation Paper 64, Theorem 5(4)](https://rstation.ai/problems/earth_moon/papers/64)
+on the 12/60 graph. A separate replay also identified the
+fixed nine-hue equality obstruction and its application of
+[Paper 97, Corollary 3](https://rstation.ai/problems/earth_moon/papers/97).
+Here I independently checked the 12/60 graph **and both 12/59 ways
+to erase a further non-cycle edge among the seven old outside sites**.
+In complement language those are C5+2K2 and C5+P3. Neither has a planar
+split. Paper 64 already has the P3 obstruction, but left C5+2K2's
+standalone biplanarity open; the exact check here covers it.
+
+| complement | labelled relative positions checked | valid second layers |
+| --- | ---: | ---: |
+| C5+K2 | 35,633,615 | 0 |
+| C5+2K2 | 81,864,242 | 0 |
+| C5+P3 | 84,705,165 | 0 |
+
+**Exact replay.** A 12-vertex planar page has at most 30 edges, so one
+sheet of any 59- or 60-edge split must be a spherical triangulation.
+The generator starts at a tetrahedron and inversely contracts edges,
+splitting a vertex at two neighbours in its cyclic rotation. Every
+larger spherical triangulation has a contractible edge: either there
+is no separating triangle, or an edge incident to an interior vertex
+of an innermost separating triangle is not in any separating triangle.
+The rotation canonical code keeps one class up to orientation.
+There are 7,595 classes at order 12. For each, enumerate every
+unoriented five-cycle of its complement and the disjoint outside
+edge(s); the remaining 29 or 30 edges are the only possible opposite
+page. Two independently written triangulation-generation loops got the
+same counts and all three checks returned zero. No placement budget
+or heuristic is used.
+
+**What this changes.** Retire the previous 49/282, 56/323 and 63/364
+second-selective targets, all five full cones in the single-branch
+K8-free tail packet, and the two density-feasible full cones in the
+clone-free packet. Their once-open placements are now closed.
+The one-apex native rank-nine donors are unaffected.
+
+**Positive redesign checked before the new 12/59 result.** Two disjoint
+initial Ore deletions can grow two actual branches, not one repeated
+dense bank. Both can be terminated with split Sulanke-compatible
+tails, yielding K8-free native rank-nine graphs **85/418, 92/452 and
+99/486**. Their literal full cones are exact ten (86/503, 93/544,
+100/585) and pass all induced Euler tests. But the second initial
+deletion makes the old first atom only **12/59**, not soft enough:
+these full cones are also excluded by the C5+2K2 check above. Keep the
+native graphs as source material. The obstruction is to the inherited
+two-apex front, not to a larger or sparser donor.
+
+Appendices: compile the two generators/checkers below with C++17.
+Generate `atoms12.in` using `all_spherical12_2040`. Link
+`atom_screens_combined_2040.cpp` with `fast_big_0610.cpp`;
+run modes 0, 1, 2 on that file, respectively. The native data are
+`two_branch_ore_2040.gz` (gzip/base64). Replay both Python verifiers with
+the earlier rotation/Ore helpers. No lower-bound change.
+
+```text
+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
+```
+
+all_spherical12_2040.cpp:
+
+```cpp
+#include <algorithm>
+#include <cassert>
+#include <iostream>
+#include <string>
+#include <unordered_set>
+#include <vector>
+using namespace std;using R=vector<vector<int>>;
+string code(R const& a){
+ int n=a.size(),d=100;for(auto& v:a)d=min(d,(int)v.size());string best;
+ for(int u=0;u<n;u++)if(int(a[u].size())==d)for(int v:a[u])for(int dir:{1,-1}){
+  int m[13]={},p[13]={},q[13]={u,v},k=2;m[u]=1;m[v]=2;p[u]=v;p[v]=u;string s;
+  for(int j=0;j<k;j++){
+   int x=q[j],N=a[x].size();auto& h=a[x];int f=find(h.begin(),h.end(),p[x])-h.begin();
+   for(int l=0;l<N;l++){
+    int y=h[(f+N+dir*l)%N];
+    if(!m[y]){m[y]=k+1;q[k++]=y;p[y]=x;}
+    s.push_back(m[y]);
+   }
+   s.push_back(0);
+  }
+  assert(k==n);if(best.empty()||s<best)best=s;
+ }
+ return best;
+}
+int main(){
+ vector<R>old{{{1,3,2},{0,2,3},{1,0,3},{2,0,1}}};
+ int expected[]={0,0,0,0,1,1,2,5,14,50,233,1249,7595};
+ for(int n=4;n<12;n++){
+ unordered_set<string>seen;vector<R>out;
+ for(auto& A:old){
+  for(int v=0;v<n;v++){
+   auto L=A[v];for(int i=0;i<(int)L.size();i++)for(int j=i+1;j<(int)L.size();j++){
+    int p=L[i],q=L[j];R B=A;B.push_back({v,p});
+    B[v].erase(B[v].begin()+i+1,B[v].begin()+j);B[v].insert(B[v].begin()+i+1,n);
+    for(int s=i+1;s<j;s++){int u=L[s];*find(B[u].begin(),B[u].end(),v)=n;B[n].push_back(u);}
+    B[n].push_back(q);
+    B[p].insert(find(B[p].begin(),B[p].end(),v),n);
+    B[q].insert(find(B[q].begin(),B[q].end(),v)+1,n);
+    auto key=code(B);
+    if(seen.insert(key).second)out.push_back(move(B));
+   }
+  }
+ }
+ assert(out.size()==expected[n+1]);old.swap(out);
+ }
+ cout<<old.size()<<endl;for(R&a:old){
+  for(int u=0;u<(int)a.size();u++)for(int v:a[u])if(u<v)cout<<u<<" "<<v<<" ";
+  cout<<"\n";
+ }
+}
+```
+
+atom_screens_combined_2040.cpp:
+
+```cpp
+#include <iostream>
+#include <cstdlib>
+#include <vector>
+using namespace std;extern "C" int fast_planar(int,int,int const*);
+int main(int argc,char**argv){
+ int mode=argc>1?atoi(argv[1]):0;
+ int K;cin>>K;long long cycles=0,seats=0,planar=0;
+ for(int id=0;id<K;id++){if(id%500==0)cerr<<id<<" "<<cycles<<" "<<seats<<" "<<planar<<endl;
+  int M[12][12]={},D[12]={};int x,y;
+  for(int j=0;j<30;j++){cin>>x>>y;M[x][y]=M[y][x]=1;++D[x];++D[y];}
+  vector<int>P;auto walk=[&](auto&& self,int mask)->void{
+   if(P.size()==5){
+    if(M[P.front()][P.back()]||P[1]>P.back())return;
+    cycles++;
+    vector<pair<int,int>> L;
+    for(int p=0;p<12;p++)if(!(mask>>p&1))for(int q=p+1;q<12;q++)if(!(mask>>q&1)&&!M[p][q])L.push_back({p,q});
+    if(!mode){
+     for(auto[p,q]:L){
+      seats++;bool ok=true;for(int i=0;i<12;i++)if(D[i]>((mask>>i&1)?6:((i==p||i==q)?7:8)))ok=false;if(!ok)continue;
+      bool N[12][12]={};N[p][q]=N[q][p]=true;
+      for(int i=0;i<5;i++)N[P[i]][P[(i+1)%5]]=N[P[(i+1)%5]][P[i]]=true;
+      vector<int>b;for(int u=0;u<12;u++)for(int v=u+1;v<12;v++)if(!N[u][v]&&!M[u][v]){b.push_back(u);b.push_back(v);}
+      if(fast_planar(12,(int)b.size()/2,b.data())){planar++;cout<<"SPLIT "<<id<<" "<<p<<" "<<q;for(int a:P)cout<<" "<<a;cout<<endl;}
+     }
+     return;
+    }
+    for(int j=0;j<(int)L.size();j++)for(int k=j+1;k<(int)L.size();k++){
+     auto[p,q]=L[j];auto[r,s]=L[k];bool intersect=p==r||p==s||q==r||q==s;if(intersect!=(mode==2))continue;
+     seats++;bool ok=true;for(int i=0;i<12;i++)if(D[i]>((mask>>i&1)?7:((i==p||i==q||i==r||i==s)?8:9)))ok=false;if(!ok)continue;int N[12][12]={};N[p][q]=N[q][p]=N[r][s]=N[s][r]=1;
+     for(int i=0;i<5;i++)N[P[i]][P[(i+1)%5]]=N[P[(i+1)%5]][P[i]]=1;
+     vector<int>b;for(int u=0;u<12;u++)for(int v=u+1;v<12;v++)if(!N[u][v]&&!M[u][v]){b.push_back(u);b.push_back(v);}
+     if(fast_planar(12,(int)b.size()/2,b.data())){
+      planar++;cout<<"SPLIT "<<id<<" "<<p<<" "<<q<<" "<<r<<" "<<s;
+      for(int a:P)cout<<" "<<a;
+      cout<<endl;
+     }
+    }
+    return;
+   }
+   for(int j=P[0]+1;j<12;j++)if(!(mask>>j&1)&&!M[P.back()][j]){
+    P.push_back(j);self(self,mask|(1<<j));P.pop_back();
+   }
+  };
+  for(int a=0;a<12;a++){P={a};walk(walk,1<<a);}
+ }
+ cout<<"CERT boards "<<K<<" cycles "<<cycles<<" seats "<<seats<<" splits "<<planar<<endl;
+}
+```
+
+fast_big_0610.cpp:
+
+```cpp
+// Decision-only LR test adapted from NetworkX, see planar_vendor/LICENSE_NETWORKX.txt.
+#include <algorithm>
+#include <cassert>
+using namespace std;
+struct Arc{int u,v,l,L,k,ref,f,b;bool seen;};
+struct Int{int l=-1,h=-1;};
+struct Pair{Int l,r;};
+struct LR{
+ int h[256],p[256],d[256]={},c[256]={},adj[256][256],out[256][256],z=0;
+ Arc a[765];Pair s[765];
+ void orient(int v){
+  int e=p[v];for(int j=0;j<d[v];j++){
+   int i=adj[v][j];auto &f=a[i];if(f.seen)continue;
+   f.seen=true;if(f.u!=v)swap(f.u,f.v);int w=f.v;out[v][c[v]++]=i;
+   f.l=f.L=h[v];if(h[w]<0){p[w]=i;h[w]=h[v]+1;orient(w);}else f.l=h[w];
+   f.k=2*f.l+(f.L<h[v]);
+   if(e>=0){auto &g=a[e];if(f.l<g.l){g.L=min(g.l,f.L);g.l=f.l;}
+    else if(f.l>g.l)g.L=min(g.L,f.l);else g.L=min(g.L,f.L);}
+  }
+ }
+ bool cf(Int q,int i){return q.h>=0&&a[q.h].l>a[i].l;}
+ void ref(int i,int j){if(i>=0)a[i].ref=j;}
+ bool merge(int i,int e){
+  Pair P;
+  do{
+   assert(z>0);Pair Q=s[--z];if(Q.l.l>=0)swap(Q.l,Q.r);
+   if(Q.l.l>=0)return false;
+   assert(Q.r.l>=0);
+   if(a[Q.r.l].l>a[e].l){if(P.r.l<0)P.r=Q.r;else ref(P.r.l,Q.r.h);P.r.l=Q.r.l;}
+   else ref(Q.r.l,a[e].f);
+  }while(z>a[i].b);
+  while(z&&(cf(s[z-1].l,i)||cf(s[z-1].r,i))){
+   Pair Q=s[--z];if(cf(Q.r,i))swap(Q.l,Q.r);if(cf(Q.r,i))return false;
+   ref(P.r.l,Q.r.h);if(Q.r.l>=0)P.r.l=Q.r.l;
+   if(P.l.l<0)P.l=Q.l;else ref(P.l.l,Q.l.h);P.l.l=Q.l.l;
+  }
+  if(P.l.l>=0||P.r.l>=0)s[z++]=P;return true;
+ }
+ int low(Pair P){return min(P.l.l<0?300:a[P.l.l].l,P.r.l<0?300:a[P.r.l].l);}
+ void trim(int e){
+  int u=a[e].u;while(z&&low(s[z-1])==h[u])z--;
+  if(z){
+   auto &P=s[z-1];
+   while(P.l.h>=0&&a[P.l.h].v==u)P.l.h=a[P.l.h].ref;
+   if(P.l.h<0&&P.l.l>=0){ref(P.l.l,P.r.l);P.l.l=-1;}
+   while(P.r.h>=0&&a[P.r.h].v==u)P.r.h=a[P.r.h].ref;
+   if(P.r.h<0&&P.r.l>=0){ref(P.r.l,P.l.l);P.r.l=-1;}
+  }
+  if(a[e].l<h[u]){assert(z);int l=s[z-1].l.h,r=s[z-1].r.h;
+   a[e].ref=(l>=0&&(r<0||a[l].l>a[r].l))?l:r;}
+ }
+ bool test(int v){
+  int e=p[v];for(int j=0;j<c[v];j++){
+   int i=out[v][j],w=a[i].v;a[i].b=z;
+   if(p[w]==i){if(!test(w))return false;}else{a[i].f=i;s[z++]=Pair{Int{},Int{i,i}};}
+   if(a[i].l<h[v]){assert(e>=0);if(!j)a[e].f=a[i].f;else if(!merge(i,e))return false;}
+  }
+  if(e>=0)trim(e);return true;
+ }
+};
+extern "C" int fast_planar(int n,int m,const int *E){
+ if(n<3)return 1;if(m>3*n-6)return 0;if(n>256||m>765)return -1;
+ LR T;fill(T.h,T.h+n,-1);fill(T.p,T.p+n,-1);int roots[256],r=0;
+ for(int i=0;i<m;i++){int u=E[2*i],v=E[2*i+1];T.a[i]={u,v,0,0,0,-1,-1,0,false};T.adj[u][T.d[u]++]=i;T.adj[v][T.d[v]++]=i;}
+ for(int v=0;v<n;v++)if(T.h[v]<0){T.h[v]=0;roots[r++]=v;T.orient(v);}
+ for(int v=0;v<n;v++)stable_sort(T.out[v],T.out[v]+T.c[v],[&](int i,int j){return T.a[i].k<T.a[j].k;});
+ for(int i=0;i<r;i++)if(!T.test(roots[i]))return 0;return 1;
+}
+```
+
+verify_inherited_ore_atom_2040.py:
+
+```python
+"""Extract literally the audited induced obstruction from previous exact-ten templates."""
+from itertools import combinations as C
+import json,gzip,glob,sys
+def check(n,E,Z,cyc,missing):
+ E=set(map(tuple,E));S=set(Z);Q=set(C(sorted(S),2))-E
+ X={tuple(sorted(f))for f in zip(cyc,cyc[1:]+cyc[:1])}|{tuple(sorted(f))for f in missing}
+ assert Q==X,(n,Q,X)
+ print(n,len(E),'contains audited atom',len(S),66-len(Q),sorted(S),flush=True)
+def pred(a):
+ H=a['old'];C={int(u):v for u,v in H['clones'].items()};B=H['apex'];A=a['apex'];M=H.get('old_map',list(range(H['old_n'])))
+ p,q=H['ore'][0][:2];u,v=sorted(C);assert len(C)==2
+ check(a['n'],a['edges'],list(M[:8])+list(C.values())+[A,B],[B,M[u],C[u],C[v],M[v]],[(M[p],M[q])])
+def nativecones(a,kind):
+ n=a['n'];G=a['edges']+[(j,n)for j in range(n)];B=a['apex'];M=a.get('old_map',list(range(a['old_n'])));D={int(u):v for u,v in a['clones'].items()}
+ if kind=='front':
+  p,q=a['ore'][0][:2]
+  check(n+1,G,list(M[:10])+[n,B],list(M[5:10])[::2]+[M[6],M[8]],[(M[p],M[q])])
+ else:
+  u,v=sorted(D);cyc=[B,M[u],D[u],D[v],M[v]]
+  k=2 if a.get('tails')and len(a['tails'])==2 else 1
+  cuts=[(M[p],M[q])for p,q,b in a['ore'][:k]]
+  check(n+1,G,list(M[:8])+list(D.values())+[n,B],cyc,cuts)
+if __name__=='__main__':
+ for a in json.load(gzip.open('dual_ore_frontier_dec8_2010.gz','rt')):
+  b=dict(n=a['first_n'],old_n=a['old_n'],edges=a['first_edges'],apex=a['first_apex'],clones=a['first_clones'],ore=a['prefix'])
+  pred(dict(n=a['n'],edges=a['edges'],old=b,apex=a['apex']))
+ for f,t in [('ore_sulanke_endpoints_dec8_2010.gz','tail'),('ore_two_sulanke_endpoints_dec8_2010.gz','front')]:
+  for a in json.load(gzip.open(f,'rt'))['tail']:nativecones(a,t)
+ for a in json.load(gzip.open('two_branch_ore_2040.gz','rt')):
+  if len(a.get('tails',[]))==2:nativecones(a,'tail')
+```
+
+verify_two_branch_ore_2040.py:
+
+```python
+"""Exact native rank verification of a genuinely two-branch Ore donor."""
+import gzip,itertools as I,json,subprocess,sys
+from verify_native_core37_dec8_1740 import E,edge,clique,good,page
+from verify_native_ore_donor_dec8_2010 import ore,selective,kclq
+from verify_ore_sulanke_endpoints_dec8_2010 import h8,density
+with gzip.open(sys.argv[1],'rt')as g:A=json.load(g)
+for a in A:
+ P,F=page(a);N=a['n'];H=clique(range(8));n=8;O=a['ore'];(p,q,b),(r,s,c)=O[:2]
+ assert max(p,q,r,s)<8 and len({p,q,r,s})==4
+ for x,y,j in O:
+  H,n=ore(H,n,x,y,j)
+ for p,q,U,V in a.get('tails',[]):
+  assert edge(p,q)in H and sorted(U+V)==list(range(n,n+9))and U and V
+  H=H-{edge(p,q)}|h8(list(range(n,n+4)),list(range(n+4,n+9)))|{edge(p,u)for u in U}|{edge(q,u)for u in V}
+  n+=9
+ assert H==E(a['old_edges'])and n==a['old_n']
+ C={int(u):v for u,v in a['clones'].items()};z=a['apex'];M=a.get('old_map',list(range(n)))
+ assert F==selective(H,M,C,z,N)
+ L=kclq(N,F,8);assert len(L)==2-len(a.get('tails',[]))
+ print('native rank-nine two-branch graph',N,len(F),list(map(len,P)),len(L),flush=True)
+ if not L:
+  G=F|{(u,N)for u in range(N)}
+  assert good(N+1,G,a['word']+[9],10)
+  S=set(M[:8])|set(C.values())|{z,N}
+  assert len(S)==12 and len(G&clique(S))==59
+  print('exact ten cone, no split claimed',N+1,len(G),density(N+1,G)if '--density' in sys.argv else '',flush=True)
+```
