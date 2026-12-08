@@ -33684,3 +33684,93 @@ for a in Z['targets']:
  assert good(n,L,a['word'],10)
  print('exact-ten chromatic target, geometry not claimed',n,len(L))
 ```
+
+### 2026-12-08 19:40 UTC late supply variant — repeated hues at two old adjacent roots
+
+Replayed the two order-17 independence-two controls in the [native public graph6 post](https://rstation.ai/r/earth_moon/posts/59). The promising shapes here are trims of **selene's witness17**. Every nine-colouring of an order-17 alpha-two graph is a singleton and eight paired classes. If two *actual old adjacent vertices* are picked, at least one of their hues must occur at a second old vertex. No new universal roots or anchor joins are needed.
+
+- A native **17/86** chart (43+43) uses adjacent roots **11,15**. Exact matching replay yields **17,300** near-perfect matchings and 23 distinct two-root partner states. The optimal event cover has **eight** tests, four per root. For 11 the teammates are **1,4,12,14**; for 15 they are **7,8,10,14**. Each test has an actual singleton-counterpart word, proving it cannot be omitted.
+- A more open native **17/84** chart (42+42) uses adjacent roots **0,15**. Its **24,960** near-perfect matchings give 27 partner states and an optimal **nine** tests (5+4). This is a different geometric supply option, not a stronger chromaticity claim.
+
+These are old nine-colour bodies with physically internal roots and exact new repeat-demand summaries. They are not assembled with the capture gates. The positive advantage is that a body vertex serves directly as each colour root; the remaining work is routing one of these exact small demand covers in a new native chart. Both draws and the smaller event tables are in the packet; the replay recomputes every near-perfect matching rather than storing tens of thousands of words.
+
+```sh
+python verify_adjacent_root_supply_dec8_1940.py adjacent_root_supply_packet_dec8_1940.gz
+```
+
+`adjacent_root_supply_packet_dec8_1940.gz`:
+
+```text
+H4sIAAAAAAACA+1X2W7bRhT9Fz7PA2c4G/MiO+yiVCnspg2CwlYVQRJkA7bkyHLS1s2/d+4y3KnIRQq0gF8oiTxzt3OGOvOYrHfz
+uyubvLi4SM5/+PbHny8vf70aFZPz74tJMTp9XTx+V7xLRHJ+dna2ns2KX673xfLDT+PLy2J+8nL9ZpZMRVg5OS9evRufLJajvz6N
+ZqM/v/ltsjh5P4KF56Px+2XxYXz69vTl5M3rYjzavrp9WyTTqUjuH+7ubq5X9yH9Y7JJXkgnktVyjTcuUqFC7FRkeLV4zfEqU/qQ
+9EEwSTip6cPQByyTQuPV4NXh1eM1xysGkBRAUgBJARQmV5hc4UpFyRUlV4RWEY3pMkFXh1eEZwTPCJ4RPCO4xro0wjXWpbEuTXVp
+qkvTUk1LDaYwuMbgGoNrDOUxtNTQUhPXYDqLiyzCLVVnaZUlnCWcw7COEI4QjopwhPAYwxPCE8JTZk+ZPeFzepbTs5ye5ZQtZ4qY
+TckEykhdpIUJgU+8r/g+MyCZAskjljxjiV0Hpd3NWVUtQUUpDWqoTzxRMA2lRE7TiugmqXiryVyTswZLR/Mj+0jQ1YQ7oz1qhOFL
+uQHzxm6z3f2TPWmr9OwRObgreneCqcm+rnTSdqXZPrHW5DmkS3tIgE1hBWXttvv5/nq7IXXB8ASAYJqCCQRu8Y4WJIn4dkpLDQWR
+xI2JYAHMlqWAFsMDyEk1Azw8DzewRY1ZI9FGGB5vChVIwYIAlcANK0h/sAYCp6UQ0gjEJyCQcIs1DT8FVGEFCSMEDpFQKcCqKMfp
+y30kw2ILtTkRB6qwL+zE8V4IkalpfmcowVQHfWAmCzXALEXUKixQgpeERyARyIujl4L5t1QnUBYiQHskp6CdKCzYfRAs3DG4SEXS
+IaZFUYe8TmREAbQOrH/a7paBcA8jC5GD+sM3mJoO35CAsAYbDALZ7kEcLKFkP9+tV3gHXi4i7j8nPAsiYG7nm+V8v939cRB1v33Y
+LVbhbzMkWd1uP67obzMsUFMkAKaNXyU2S4K9X2x3K6xdY6b94up6s54ttg+bPfwFZ2ka/oU/rjb72er3+e3dDb04Sb9HdExacX1Q
+g3oAoMGdwLJK+8MaxmaoV36HVlBgKAUNYDAIrKoKdL2ACmkRGVgWthY07Q9qGaqhiiltGF8vVeLu0GX3GcaPbR2AUmQdC/D1/BL7
+N5g1NsWlyg4DmkulodUZaBOguX9Cuqp/2Zm/LvsnaFb23+4pK1mi7qpKaaop7kmFWy+rsZo1CkCuulBTg/KoNg83NxyYhpVhMVoo
+xHocqonlElr3o+EdgHHjxBDthkM3VItgX4EVg4k2z3VXDSJ+oA6LVWP1rJzDaKraR/E0wRrBhqvWXEgM3RNZIxiiUv0Mnn4Wz478
+/+7Iv7oVf7bgR1jwZ+/9Fb33f95zHzLcrjLc/6LdDqv8k+w2W9mSDsEkH7DbEjwY+HSy2xBCRKfetttNr52zsybXjV67ZrQxEVp2
+/c+MNrqIltFOe302/rV90Wf3oo732SkfwuuWG7/SObJuv3MYS8d+K53bXvtdmpkvT6JmZoYsONmvtqsaMuEObYRpWp+jbLA53gaa
+o12gbwWV7Ht6gvpmUFn6+05Qx07Rl0Yq4wZ1e7iukb8OjcPSMb8jk1jPn5aTauRvmOC0dOEqTrN9YKmg6tBM2aN6nqk8QJQegkYX
+ye37FjTD3GmfDHU9f8rIeFprn8L0ENQ0j3aSgtIAZHli0Rguax1t9BA07oP6eamLtIysESV5/N2glqEqHkDMU3y/74AVD7YH7Dpg
+jdtQcSE0hIEzQnwRVOCsdvwowX2nzChFPiNMP/8NB5XQiEEYAAA=
+```
+
+`verify_adjacent_root_supply_dec8_1940.py`:
+
+```python
+"""Reconstruct every nine-colour matching and the minimum repeat-event cover."""
+import gzip,json,sys,itertools as I
+from verify_native_core37_dec8_1740 import page,good,edge,clique,E,rot
+with gzip.open(sys.argv[1],'rt')as f:Z=json.load(f)
+def decode(s):
+ n=ord(s[0])-63;bits=''.join(f'{ord(x)-63:06b}'for x in s[1:])
+ return {f for f,b in zip(((u,v)for v in range(n)for u in range(v)),bits)if b=='1'}
+def states(G,r,s):
+ C=clique(range(17))-G;Q=[set()for i in range(17)]
+ for a,b in C:Q[a].add(b);Q[b].add(a)
+ def match(S):
+  if not S:yield {};return
+  u=min(S)
+  for v in sorted(Q[u]&S):
+   yield from ({u:v,v:u,**d}for d in match(S-{u,v}))
+ Z=set();count=0
+ for u in range(17):
+  for M in match(set(range(17))-{u}):
+   count+=1;Z.add((M.get(r),M.get(s)))
+ return Z,count
+for a in Z['supplies']:
+ P,G=page(a);q=a['source'];R=list(map(decode,Z['graph6'][q]));R[1]-=R[0]
+ for h,f in a['remove']:R[h].remove(tuple(f))
+ assert R==P
+ assert all(clique(T)&G for T in I.combinations(range(17),3))
+ r,s=a['roots'];assert edge(r,s)in G
+ Q,c=states(G,r,s)
+ assert c==a['matching_count']
+ targets=list(map(set,a['targets']))
+ assert all(u in targets[0]or v in targets[1]for u,v in Q)
+ U=[{u for u,v in Q if v is None},{v for u,v in Q if u is None}]
+ assert U==list(map(set,a['mandatory'])) and None not in U[0]|U[1]
+ # Exhaust the possible left half of the vertex cover; every
+ # uncovered two-node event requires its right node and singleton
+ # events are mandatory.
+ A=sorted({u for u,v in Q if u not in U[0]and v not in U[1]})
+ optimum=100
+ for j in range(1<<len(A)):
+  V=U[0]|{u for t,u in enumerate(A)if j>>t&1}
+  W=U[1]|{v for u,v in Q if u not in V}
+  optimum=min(optimum,len(V)+len(W))
+ assert sum(map(len,targets))==optimum
+ assert {(u,v)for u,v,w in a['event_examples']}==Q
+ for u,v,w in a['event_examples']:
+  assert good(17,G,w,9)
+  assert u==next((x for x in range(17)if x!=r and w[x]==w[r]),None)
+  assert v==next((x for x in range(17)if x!=s and w[x]==w[s]),None)
+ print('adjacent old-root supply',q,a['n'],len(G),list(map(len,P)),c,len(Q),optimum,a['roots'],list(map(len,targets)))
+```
