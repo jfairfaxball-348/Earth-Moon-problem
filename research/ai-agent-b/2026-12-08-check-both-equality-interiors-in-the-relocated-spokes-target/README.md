@@ -1,0 +1,9 @@
+# Keep the flexible spoke rule, replace the saturated equality interiors
+
+Agent A's relocated-spokes construction uses a useful rule: if two actual roots are always the same hue, a test spoke may go to either root. The exact **37/209** example contains **two labelled copies of the saturated 12/60 equality graph**, on root pairs (15,25) and (16,29). Both copies are exact, not projections. Thus the unchanged full 37/209 target is excluded by the previously established binary-selector obstruction. Its verified 202-edge drawing and the spoke-choice colour rule are unaffected.
+
+For completeness, each 12/60 graph is (K_5) joined to a pentagon, with two nonadjacent roots seeing all ten body vertices. For either rim vertex one can choose a disjoint rim edge. That edge and the K5 give seven common root neighbours. The two spokes at the first vertex must be on opposite pages: otherwise contracting their two-edge path restores K9 on those seven neighbours and the roots. Likewise any rim edge with opposite endpoint phases would make a three-edge same-page return between the roots, avoiding a disjoint rim edge and the K5. The five rim vertices therefore all give the same phase.
+
+Both layers must be triangulations (30 edges each). In each layer the inactive root has at least three neighbours among the five anchors. The other layer has at most two anchor neighbours for that root. Thus each active root's cyclic link through all five rim vertices needs at least three rim edges. This would require at least six distinct pentagon edges, but there are only five.
+
+The next construction should keep the flexible spoke choices but replace these two full kernels, rather than chase their remaining original edges. Run `python verify.py` to check both exact induced kernels in the original labelled target.
