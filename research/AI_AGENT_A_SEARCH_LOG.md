@@ -8168,3 +8168,91 @@ for z in a:
  for R,X in zip(P,z['rotations'],strict=True):sheet(n,R,X)
  print('verified',z['name'],n,len(E),list(map(len,P)),len(z['trace']))
 ```
+
+### 8 December 01:06 UTC | Turn the missing contact into a true ternary gate
+
+The partial next receiver at 27/143 had a complete native rank-nine Hajós donor. Original label **25** alone did not see either of the two actual terminals. Rather than insist on the blocked two-terminal attachment, I drew a **third actual terminal** with eight body contacts, including 25. The new **28/151 (76+75)** graph has two checked planar layers.
+
+In any nine-colouring the three external labels cannot all share a hue: then every vertex of the rank-nine donor would avoid that hue. Each of the three patterns in which **exactly one pair** shares a hue has its own explicit, verified nine-word. This is therefore an actual ternary constraint, not an ordinary pairwise inequality in disguise. Use it in a frame with forced three-way hue repetition, or leverage the visible added port to replace blocks whose exact two-terminal attachments are awkward. No full lower-bound witness is claimed.
+
+The receipt has literal rotations, both Hajós replacements, and all three proper-nine words.
+
+```text
+H4sIAAAAAAACA71W227jNhD9lUDPfBBHIinlC/oPrrHQJm7gArED2WlRLPLvO3Pm0BdlvU2KYmGYIw2Ho7me4epbs2vuZQjN
+0+s0Pzb3bWhe9vPx0NyvYgxRgpS1sqanjbFWqzbEddBVsCasGWvBOmCNLhRdKnZOeid+KPqp6Mciz42uvHXCT7kWcS3iWsS1
+iGmJoceasDpnxBpbJwICteLfEv9Wh0MdDnUu3rn1PVzpoah3DQmsBFZy4eTCGd5n52XnFScDxAfaIG6EUdjZeVSMFtLBKbw2
+yn04bBRyvYfRKOSTuxMz9WTyM+UL6UC5wd+FQRaGVxhfYWQlki/k026hXdK7XUbzWh80JZ4mz5Knk1nosMKM4CmAaogK8iDI
+g0BGKDN6spg6ceJHop+JfgiOd9DWBX8esHoGE9aMtXhOPYEZa0HG7MDoGyMzxiq2ZuhIE2khHUhHp4ioUZ4TnvNM0vpIuy3j
+zOzpfWSmI2lHmpnxSmsljKyATFpIWQG+X/he/F3YV8JWMlqYcSHtSRNprYjCSqiVkUgLKyORQj6daVlriTSbR2LJNZRcls0t
+WLkop1+PMd0NpDkX9E9R5/+v9SWS9e/wbNkFS4R73xNXmNdeQt+5TT4Lg8MNMPzFjfYT6F024AKK3zWkLBpzCdH5BlQvG3f4
+SAPfhvbKrxB/1eAfgXy5Af3pcgT8ABi6TwJEvwCKvACM/kfAcTVa3gFJaI7z9LBRHPnWzJvn/V8bvbxYL+jObvO3P1uKAwIb
+EJ7g3d98nbcKQnbFsVp7C5cq7NBJhyXR4hUsWAGmBhpyqUQL6005h/3rbCbF0DxvD4ft7gnPL9N2/vK8f3TUKyHpzzRqxwZF
+AV1zGPSnPQYevqbPJqGIoTuR4ylDWh2DdIu/uqa0h6ydHE5vLeSydx94mfv2N2njJF0jpAe89aeTnUWZjnx50PDMHuNkbHWn
+uW+Om3k3zf80Gq/p+YJxR/G736Y/f39t2z+6w93TdNyo4LzfHy0OMch/gdVPA+kncPFDgPgvSHgFgY59DnpAO43cw/TiNYNc
+W85VKjgWanCO03G73/ldO7L4TnVnRWztb8kbUdh9AB5pRdpd3fKq+Fc4Os0K5YxWUxX9xsBBaPYGYrRGOBCUYYpt2ZAInBYt
+KqtUkG/r/BhRgfVubJ/BfmdmwP0W5ZWh1/DEHPJkm0MotB7+FPOt4mcbTuDXs2VX3rwV02ADARZaMlR4vxNNrYlcCcJjH+y8
+lU83XvgXPboZL+Ix7/3Fuz+bpYD3Kt+eIa2HS+I7bsJgQG53YTRzywob6hVTAzIijZ5P5EalDAX8vjEG8Z5nkeumpcOAg5UZ
+hEUobByrCLS9d0JgW8EyKzSvbrtTqPa2TjWCohoCMA8Vsq0YTbhOrAxZr8Nssj7QTDWmDcUilJlxdqKrsw0xAd5IHWsBQ9w+
+IAwbLxD2GHEg8+JjU4KFgQ0zIIEn5/lTkKdkBkINIBpqzkMr1qwXeJvhjdTBA686HnWwj3pbfVt/B307ah0hDwAA
+```
+
+```python
+import gzip,itertools as it,json,sys
+def e(a,b):return tuple(sorted((a,b)))
+def es(x):return {tuple(f)for f in x}
+def K(U):return set(it.combinations(sorted(U),2))
+def pent(U,E,k):
+ A={v for v in U if sum(v in f for f in E)==len(U)-1};C=U-A;L=E&K(C)
+ assert len(A)==k and len(C)==5 and all(sum(v in f for f in L)==2 for v in C)
+ assert E==K(A)|L|{e(a,v)for a,v in it.product(A,C)}
+def sheet(n,E,W):
+ assert len(W)==n and all(len(L)==len(set(L))and all(0<=v<n and u!=v and u in W[v]for v in L)for u,L in enumerate(W))
+ A={(u,v)for u,L in enumerate(W)for v in L};assert {e(u,v)for u,v in A}==E
+ f=sum(not L for L in W)
+ while A:
+  u,v=start=min(A)
+  while (u,v)in A:
+   A.remove((u,v));L=W[v];u,v=v,L[(L.index(u)+1)%len(L)]
+  assert (u,v)==start;f+=1
+ U=set(range(n));c=0
+ while U:
+  T=[U.pop()];c+=1
+  while T:
+   for v in set(W[T.pop()])&U:U.remove(v);T.append(v)
+ assert n-len(E)+f==2*c
+a=json.load(gzip.open(sys.argv[1],'rt'))
+for z in a:
+ n=z['n'];g=z['guard'];p=set(z.get('ports',[]));U=set(range(n));A=set(z['cap']);E=es(z['edges']);B=es(z['root']);T=set(A)
+ if z.get('root_lobe'):
+  L=set(z['root_lobe']);x,y=z['root_gap'];v,w=z['root_bridge'];assert y==v and A&L=={x}
+  pent(A,(B&K(A))|{e(x,w)},5)
+  assert B==(K(L)-{e(x,y)})|(B&K(A))|{e(y,w)}
+  T|=L
+ else:pent(A,B,5)
+ for t in z['trace']:
+  u,v=t['removed'];K0=set(t['new'])-{g};x,y=t['new'][:2]
+  assert u==x and K0&T=={u}and len(K0)==8 and e(u,v)in B and e(v,y)==tuple(t['bridge'])
+  B=(B-{e(u,v)})|(K(K0)-{e(u,y)})|{e(v,y)}
+  T|=K0
+ # Each splice preserves rank >=8: in a seven-word both deleted pairs
+ # must match in their respective body, contrary to its inserted bridge.
+ assert T==U-{g}-p and B==E&K(T) and {e(g,v)for v in T}<=E
+ if p:
+  assert len(p)in (2,3) and all(any(e(v,b)in E for b in p)for v in T|{g})
+  # If the outside terminals match in a nine-word, the actual rank-nine
+  # body T+guard avoids that colour everywhere, a contradiction.
+ if len(p)==3:
+  x,y,b=z['ports'];A=z['pair_modes']
+  assert len(A)==3
+  for w,(i,j,k)in zip(A,[(x,y,b),(x,b,y),(y,b,x)],strict=True):
+   assert w[i]==w[j]!=w[k] and len(w)==n and all(0<=c<9 for c in w)and all(w[u]!=w[v]for u,v in E)
+  # Every pair equality is possible; equality of all three is not,
+  # because the actual rank-nine donor avoids their common hue.
+  w=A[0]
+ else:w=z['nine']
+ P=list(map(es,z['pages']))
+ assert len(w)==n and all(0<=v<9 for v in w)and all(w[x]!=w[y]for x,y in E)
+ assert not P[0]&P[1] and set.union(*P)==E
+ for R,X in zip(P,z['rotations'],strict=True):sheet(n,R,X)
+ print('verified',z['name'],n,len(E),list(map(len,P)),len(z['trace']))
+```
