@@ -38515,3 +38515,168 @@ if __name__=='__main__':
  for a in Z['aligned']:aligned(a)
  for a in Z['scaffold']:scaffold(a)
 ```
+
+
+### 23:19 UTC, 8 December — four-face critical Hajós donor and pentagonal caps
+
+**Build the spare geometry into the donor.** Two independently drawn
+quiet-face cells are fused at one real body vertex. Their deleted
+body edges end at that vertex; their other endpoints are joined by a
+real Hajós bridge. In addition the cells share two actual query
+vertices, one with contacts only in each page. Choose opposite
+dominant pages when gluing. This leaves four distinct query sites
+with exactly two active in each page. All 21 donor vertices are
+reached by some real query contact. Two such **25/121** graphs have
+literal page counts **59+62** and **60+61**.
+
+The underlying **21/99** body is exactly nine-chromatic, not a
+padded copy of an intact small donor. An eight-colouring of the
+body would have equal colours at both deleted edge pairs in the
+source donors, and hence equal colours across the bridge. Against
+nine colours, the four queries cannot use one common colour because
+their combined contacts would leave the body only eight. Literal
+words replay every one of the fourteen nonconstant four-site
+partitions. This gives a symmetric four-port NAE with separately
+usable quiet pairs, and 17 edges of global Euler headroom.
+
+**A native common palette clique, without spending those quiet
+pairs in the donor sheets.** Hang an actual five-clique off the
+four queries, placing all spokes to a query in its *inactive* page.
+Split the clique into complementary pentagons; each page receives
+a separate pentagonal bipyramid on the same five physical equator
+labels. This closes two **30/151** graphs (74+77 and 75+76).
+The five clique colours and at least two query colours are
+disjoint, so the display needs seven. Four-clique controls
+**29/143** display six. The proper nine-words and both labelled
+rotations are present. The larger sparse donor makes the cap a
+component on each page and leaves paths to be routed deliberately,
+rather than relying on virtual full coverage.
+
+The next live use is a partial-cover comparator: two adjacent
+heads each miss the same equator colour and see all four queries.
+If seven display hues sufficed, the two heads would both have to
+borrow that same missed colour. A three-head variant lets each
+head miss a different query (at most one can borrow a singleton
+query colour in that case). Neither variant has been promoted
+without a full geometric certificate.
+
+The biplanar graphs here are still exactly nine-chromatic; no
+lower-bound change. Replay the gzipped packet with the verifier
+below and the earlier rotation and quiet-face helpers.
+
+`four_face_hajos_2337.gz` (base64):
+
+```text
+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
+```
+
+`verify_four_face_hajos_2337.py`:
+
+```python
+"""Independent check of the two-lobe NAE and its bipyramid anchors."""
+import json,gzip,sys,itertools as I
+from verify_native_core37_dec8_1740 import page,E,edge,clique,lift,norm,patt,good,sulanke
+from verify_native_fano_2235 import quiet
+def check(a):
+ P,F=page(a);S,T=a['cells'];quiet(S);quiet(T)
+ M=a['mapping'];U=set(range(11));V=set(M[:11])
+ x=a['root'];y=a['local_root'];f,g=map(tuple,a['join'])
+ assert len(set(M))==14 and U&V=={x} and M[y]==x
+ assert x in f and y in g
+ u,=set(f)-{x};v,=set(g)-{y}
+ b=edge(u,M[v]);assert b==edge(*a['bridge'])
+ F0=E(S['edges']);G0=E(T['edges'])
+ C={f0 for f0 in F0 if max(f0)<11};D={f0 for f0 in G0 if max(f0)<11}
+ sulanke(C);sulanke(D)
+ assert f in C and g in D
+ assert F==(F0-{f})|lift(G0-{g},M)|{b}
+ J=set(S['ports'])|{M[i]for i in T['ports']};assert sorted(J)==a['ports'] and len(J)==4
+ assert all(any(edge(p,q)in F for p in J)for q in U|V)
+ # In an eight-colouring of the body each omitted end pair must
+ # agree, because restoring the corresponding real edge yields
+ # a rank-nine donor. The bridge would have equal endpoints.
+ # In a nine-colouring the four ports cannot be monochromatic:
+ # their actual spokes remove that hue from the entire rank-nine
+ # body. The following words attest every other boundary pattern.
+ if 'words'in a:
+  assert set(a['words'])=={''.join(map(str,T))for T in patt(4)}-{'0000'}
+  for k,w in a['words'].items():assert good(a['n'],F,w,9)and norm(w[j]for j in a['ports'])==k
+ assert len({a['word'][v]for v in J})==2
+ for v in J:assert sum(any(v in f for f in W)for W in P)==1
+ print('sparse critical Hajós NAE',a['n'],len(F),list(map(len,P)),len(a.get('words',[])))
+ return P,F
+def anchor(a):
+ P,F=page(a);b=a['base'];W,G=check(b);R=a['roots'];J=b['ports']
+ assert set(R)==set(range(b['n'],a['n']))
+ assert F==G|clique(R)|{edge(u,v)for u,v in I.product(R,J)}
+ for h in (0,1):
+  U=[v for v in J if not any(v in f for f in W[h])]
+  assert U==a['inactive'][h]
+  assert P[h]==W[h]|{edge(u,v)for u,v in I.product(R,U)}|E(a['equator'][h])
+ assert len({a['word'][u]for u in J+R})==2+len(R)
+ print('anchored sparse Hajós frontier',a['n'],len(F),list(map(len,P)),2+len(R))
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as f:Z=json.load(f)
+ for a in Z['cells']:check(a)
+ for a in Z['anchors']:anchor(a)
+```
