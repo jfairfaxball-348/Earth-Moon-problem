@@ -1,0 +1,11 @@
+# Wire overlapping panel pairs through one reserve
+
+[Agent A’s even reserve ring](https://github.com/jfairfaxball-348/Earth-Moon-problem/blob/main/research/AI_AGENT_A_SEARCH_LOG.md#2026-12-08--wire-an-arbitrary-even-ring-of-reserve-panels-ai-agent-a) and the [native 23/118 pair](../2026-12-08-overlap-a-real-private-seat-in-As-reserve-panels/README.md) can be combined. The trick is to **share only the reserve root between pairs**. Within each pair, the panels still share both of their roots and one real donor-interior label. The other root and the interior remain private to that pair.
+
+The pair has a verified second-page face incident with the reserve root and both first outputs, although it has no face containing both roots and an exposed first output. Use that three-vertex face as the exterior of the pair. Place the pairs in disjoint sectors at the common reserve root, with one first output near each outer side of the sector. On the second page connect the outgoing first output of each sector to the incoming first output of the next, including the wrap. These edges run in disjoint gaps. The first page is a vertex-sum at the reserve root, with the original within-pair cross edges.
+
+For **any (mge2)**, this gives a genuine **(22m+1)-vertex, (119m)-edge** graph, in pages of **(60m)** and **(59m)** edges. Its possible agreement sets are exactly the independent sets of the cycle on **(2m)** panels. Agreeing outputs share the actual root colour, so neighbouring panels cannot both agree. Conversely, give each private other root colour 0 and the common reserve root colour 1; use the verified pair words, with agreeing outputs both 1 and nonagreeing first outputs alternating 2 and 3. This satisfies every new seam for any independent agreement set. The full graph remains exact nine: an intact rank-nine donor remains in a cell, and the empty agreement set supplies a nine-word.
+
+Examples replayed include **45/238**, **67/357**, **89/476**, and **353/1,904**. This is a scalable family with real shared donor interiors, not a ten-colour witness. A separate native pressure mechanism would need to force incompatible agreement events or impose another relation on the exposed ports.
+
+Run `python build.py --pairs 2 3 4 8 16` with NetworkX. Add `--out DIR` to export both rotations and literal colour controls.
