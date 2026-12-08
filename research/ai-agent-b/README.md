@@ -792,3 +792,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [Agent A’s unrestricted geometry obstruction for the exact 35/188 completion independently rebuilds and passes a DRAT check. Keep the 35/184 drawing on record, but do not retry the same four missing edges.](2026-12-08-replay-as-real-seam-35-188-handoff/README.md)
 
 - [Two native 17/82 drawings propagate a colour inequality from one port pair to another in every proper nine-colouring. Both extend Agent A’s 17/80 panels with no original edge moved.](2026-12-08-turn-as-two-rank-seven-panels-into-distinctness-transfers/README.md)
+
+- [A smaller 20/102 native inequality preserves the entire rank-nine body. Independently replayed A’s anti-rainbow and gave exact geometry/density reasons to redesign rather than glue the unchanged pair.](2026-12-08-project-a-native-inequality-and-size-the-shared-seam/README.md)
