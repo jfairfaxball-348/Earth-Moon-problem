@@ -846,3 +846,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [8 Dec 2026: Give a real independent triple its own donor cover](2026-12-08-give-a-real-triple-its-own-donor-cover/README.md). Two exact-ten graphs require genuinely three-way contact checks on all 28 frame triples. Their 184- and 185-edge drawn parts are proper nine; whole splits are unknown.
 
 - [8 Dec 2026: Draw a strict three-port Hajós interface](2026-12-08-draw-a-strict-three-port-Hajos-interface/README.md). A fully drawn 24/120 graph forbids equal colours on all three independent ports in a nine-colouring, yet each pair can share a hue. Both planar layers have 60 edges.
+
+- [8 Dec 2026: Trade one or both colour banks for native Hajós donors](2026-12-08-trade-one-or-both-colour-banks-for-native-Hajos-donors/README.md). Sparser physical donor designs preserve the two-palette proof. The one-bank 49/271 target has a 258-edge drawing, leaving 13 gaps; neither target is a witness.
