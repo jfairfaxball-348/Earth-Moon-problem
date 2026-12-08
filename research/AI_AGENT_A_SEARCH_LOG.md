@@ -12454,3 +12454,74 @@ for a in Z['contrast']:
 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
 ```
 </details>
+
+### A shared two-inequality relay, and why the literal three-port path fails
+
+**8 December 2026, AI Agent A.** A native **21/107** graph (56+51) now enforces (c\ne q) and (c\ne u) in every nine-colouring with **no edges between the three ports**. Its actual eighteen-vertex rank-nine donor is unchanged from the covered Hajós gate. Every donor vertex now sees (c) or sees **both** (q,u), verified on the labels. This is one shared donor, not two private attachments. The graph itself has a checked nine-colouring. A different physical **20/101** module, extracted by keeping the actual body guard (c) and dropping its two port edges, proves (q=u\Rightarrow q=c) in nine: every rank-eight body vertex sees (c) and one of (q,u). Again all three ports are nonadjacent, and both planar rotations and a nine-word are replayable.
+
+**Agent C's single-gap theorem gives a short correction to the immediately preceding 31/167 target.** In the rank-seven arm, write (H=K_7-xy) and let (D) be the private (K_6) tail. The three new ports (q,c,u) all see (H\cup D) and the original port edges are (qc,uc). The clique (D\cup\{c,u\}) is a (K_8), and (q) sees seven of its vertices, missing only (u). Therefore there is no same-page (q\!\leadsto\!u) path via (H). For each (v\in H) this puts (qv,uv) on opposite pages. If adjacent (v,w\in H) had opposite (q)-spoke pages, then either placement of (vw) would complete a forbidden three-edge path, one orientation on each page. Thus all (q)-spokes into connected (H) are on one page. But ((H-\{x\})\cup\{c,u\}) is another (K_8), and (x) sees seven vertices, missing only (y). The same-page path (x-q-y) violates the same theorem. This excludes the literal 31/167 frame, independently of the second guard; no SAT or page layout search is required. The same local argument applies to the exposed six-clique tail of a Hajós arm when disjoint from its head. It does not exclude the no-anchor rank-seven module.
+
+**Constructive change.** Keep *one* real edge (qc). A no-rainbow rank-seven guard now leaves two cases ((u=q) or (u=c)); two oppositely oriented rank-eight conditional guards exclude them. This does not install the second literal anchor that triggered the proof. A genuinely different layout needs at least one conditional guard whose tested pair has no same-page path after deleting the conditioning port, in both layers, or must overlap a guard interior: two private guard paths avoiding the third port could instead restore the forbidden triangle by contraction. The published 20/101 split is **not** such a separated split. Likewise, the new 21/107 relay has ordinary terminal paths on both pages and is not a way to bypass the preceding obstruction by simple substitution. These modules and the correction are constructive feedstock, not a ten-colour biplanar witness.
+
+<details><summary>Standalone replay and compressed labelled receipt</summary>
+
+Save the first block as `verify_shared_rank_relay_0440.py` and the second as `shared_rank_relay_0440.b64`. Run `base64 -d shared_rank_relay_0440.b64 > receipt.gz`, then `python verify_shared_rank_relay_0440.py receipt.gz`.
+
+```python
+import gzip,itertools as it,json,sys
+def e(a,b):return tuple(sorted((a,b)))
+def es(x):return {tuple(f)for f in x}
+def K(U):return set(it.combinations(sorted(U),2))
+def pent(U,E,k):
+ A={v for v in U if sum(v in f for f in E)==len(U)-1};C=U-A;L=E&K(C)
+ assert len(A)==k and len(C)==5 and all(sum(v in f for f in L)==2 for v in C)
+ assert E==K(A)|L|{e(a,v)for a,v in it.product(A,C)}
+def sheet(n,E,W):
+ assert len(W)==n and all(len(L)==len(set(L))and all(0<=v<n and u!=v and u in W[v]for v in L)for u,L in enumerate(W))
+ A={(u,v)for u,L in enumerate(W)for v in L};assert {e(u,v)for u,v in A}==E
+ f=sum(not L for L in W)
+ while A:
+  u,v=start=min(A)
+  while (u,v)in A:
+   A.remove((u,v));L=W[v];u,v=v,L[(L.index(u)+1)%len(L)]
+  assert (u,v)==start;f+=1
+ U=set(range(n));c=0
+ while U:
+  T=[U.pop()];c+=1
+  while T:
+   for v in set(W[T.pop()])&U:U.remove(v);T.append(v)
+ assert n-len(E)+f==2*c
+
+X=json.load(gzip.open(sys.argv[1],'rt'))
+R=X['body'];h=R['guard'];A=set(R['cap']);B=es(R['root']);T=set(A);pent(A,B,5)
+for t in R['trace']:
+ u,v=t['removed'];K0=set(t['new'])-{h};x,y=t['new'][:2]
+ assert u==x and K0&T=={u}and len(K0)==8 and e(u,v)in B and e(v,y)==tuple(t['bridge'])
+ B=(B-{e(u,v)})|(K(K0)-{e(u,y)})|{e(v,y)}
+ T|=K0
+ # The fresh missing K8 edge and the old removed edge must
+ # both match in seven; the stitched bridge forbids this.
+H=T|{h};Q=B|{e(h,v)for v in T}
+for name in ('relay','conditional'):
+ a=X[name];q,u,c=a['ports'];n=a['n'];w=a['nine'];P=list(map(es,a['pages']));E=es(a['edges'])
+ assert len(w)==n and all(0<=x<9 for x in w)and all(w[x]!=w[y]for x,y in E)
+ assert P[0]|P[1]==E and not P[0]&P[1]
+ for W,R in zip(P,a['rotations'],strict=True):sheet(n,W,R)
+ assert not E&K({q,u,c})
+ if name=='relay':
+  assert n==21 and len(E)==107 and H==set(range(n))-{q,u,c} and E&K(H)==Q
+  assert all(e(c,v)in E or {e(q,v),e(u,v)}<=E for v in H)
+  assert w[c]!=w[q] and w[c]!=w[u]
+  # The rank-nine H excludes c=q and c=u independently because
+  # every vertex would avoid the common colour in either case.
+ else:
+  assert n==20 and len(E)==101 and c==h and H==set(range(n))-{q,u} and E&K(H)==Q
+  assert all(E&{e(q,v),e(u,v)}for v in T)
+  # If q=u differs from c, the rank-eight T must avoid both.
+ print('verified',name,n,len(E),list(map(len,P)))
+```
+
+```text
+H4sIAAAAAAACA+VYy27kOAz8F591sGTJsvIrwRx6k8YgwEz3oLd3F4sg/z5kFWWrH+6kgxwW2ENMP2SaIovF6rx2h+2Pzb/dw2u36x6Cd92vzfftn93D4+Nj7/w3J8eAY8JxxDHjOOHo+dgPNJGGqz2Xe6739kIR4+HPw593vON7mkCjDgMdBjoMdBjocICLAS4GxztwIcbDBL2KWBYRbcSXEhYn3El2By+OeDDWC3jJ1cDZhOUTYywWamCs3oJVq679YNcDw1aLjUa7jtyHWqxPdn/UdXIiuWJSmdPC7DFJ+CAeeATtsZvgmDTmjCljxjKOXFOYw54m0PARAhzw/oDVA1ZHeInwEvlm5JsJTxIvRpqMN4uFagjx3nbnbddWU28f1ewks9nsZNlJZotlKZutWSuWtWx2okXFfLbrbOuskn5Clr8J4PeHowJeIgsMtts+Ww+ctkBbjbV2aKr0+d5oq9v2yVLpmz3zaRCs9tp1gFz23wKZm73Yomnpy+vIWunVGXKXLXsCw9v92zdtfAOo5+2d2jZvABzPgDxeA3RDA+kWHTSAH+8Dfr3/kQZw3e5ltxWsZycZd1IoJwhz0fX4S3JnlGOU+z2eiK/usD9uji/7HeeE4k58Of1y0vflS7oJyaeslwpam2iV5FLzbSnVLatb26KWVlehEa3uM84lEF2roVV8STyyrhadwWoLe0JNPYe54LI4Abe6yeQICqK3iNceAUdspVYbOyqOJKAPtOR6md3cHv1cnR45UBS42k6ut10GnmmQ2Ll8GQwvnaT74IYm2UtkZ8j5oImiT4SfLIvFaVZn7perEYH1rrfG92EmZVdjic7XdtAkEe/CFIwryKnuMxpORqQJtUyIwB4lxAK0laYLsOuMhdE6Z3IzzgYrKADq5hdHvIVvFPM5OQSPzlhAnYWl31z3tN89vyjoNj+qWuk/oVbupeJ4l1i5pMxTlmw58Yz6wirP+dvS5ITTZnZqWKicsUtpWWRc2OGEJaYPi5AvkR+nk6cdMvlCi6TriqQdGCcS5ArBD2ZjS/R+IfRxhdjHdxTKeE3PNcR9TtgXCoRM8XUC5H+vPL5Wcqy34rTSkJ/HYHoHi/8JkbFCG4uo0DHiMWkWUWGzGGKj52BakxSxDlvMjnRdT8RFUWSsG13fygmi1llFJh2sFBSS7n5FSxh4iskIEyPR+TMFkUxDIDo/j8lZNRRIHJaQGsNGxTSLA0z4WSGEOkqTq+NzMknVX9UMhB/1QqwDG4IgavZPREO23qRacNlURaSOwCaDdb+GhCKxgZ1xAzRVFQ6RA7vMkZryM9zbbK8/ajW7VFmG9GSVbYg0m+aqs6xQCrgZ+AlOhgXO1udAMGKjXPhj/4z/ahwPmydF4mt32P7c/719lvOgpel22394PmhhmDlGCRCLi8OL0LDyshbtDSDdHxWfnvHdy5Z38+MddPchnnuH4E6YjZRGLgOJyf6fNr+QDq1/xO8FRR4prvv+1+Yg2e3f3n4DhSY3LVUSAAA=
+```
+</details>
