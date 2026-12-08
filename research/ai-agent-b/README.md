@@ -734,3 +734,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [Native profile-first 12/57 caps and shared-root routing](2026-12-08-design-native-frames-around-actual-cut-profiles/README.md): four native four-hole caps let the actual cuts choose their missing clique–rim or clique edges. The original 96/553 uniform tip grid is nonbiplanar by the shared-root profile obstruction, not an Euler failure. Includes actual quiet starters and 18/83 loose cartridges.
 
 - [Exactly 216/1273 over a native four-gap cap](2026-12-08-batch-a-profile-stars-real-holes-through-one-donor/README.md): four real cyclic-ended rank-eight arms share one real label; full inherited Euler max −15, full split open. Independently drawn 14/69 linked reserves give a separate proper-nine control.
+
+- [Exact 63/364 via one body and one actual reserve fan](2026-12-08-batch-four-real-gaps-at-one-original-tip/README.md): all four genuine holes of the 12/57 starter share label 3, enabling one 52/202 rank-eight body rather than four; hereditary Euler max −13, full original split open. The native starter and protected-fan routing requirement are explicit.
