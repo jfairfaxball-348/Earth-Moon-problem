@@ -38680,3 +38680,175 @@ if __name__=='__main__':
  for a in Z['cells']:check(a)
  for a in Z['anchors']:anchor(a)
 ```
+
+
+### 23:46 UTC, 8 December — a real sixth donor anchor in a pentagonal window
+
+**Eight hues through actual overlap, not a full external join.**
+Take a quiet three-query cell with a physical donor vertex that
+already sees all three queries. Use a five-clique outside the
+donor, with each clique–query spoke on the query's inactive page.
+The cap on the two-inactive page is a pentagonal bipyramid. Its
+other page is a pentagonal wheel with an actual open five-sided
+face. Insert the sixth anchor into this face: it is the existing
+donor vertex, not a clone. Its five edges to the outside anchors
+fit in that face, and its donor component attaches at that same
+physical vertex. Both pages are verified. This gives four
+**19/93** graphs (48+45 or 45+48) with a real six-clique and a
+three-query group avoiding all six anchor colours. The three
+queries cannot be monochromatic in a nine-colouring because
+their spokes cover the entire nine-chromatic donor. Thus the
+specified display needs eight hues; the supplied proper
+nine-words show that eight on the display is attainable.
+
+**Use the wide face for real, nonuniform contact patterns.** A
+separate cap retains the pentagonal window and uses both it and
+a triangular cap face to link to actual donor faces. In the
+triangle one inactive query can serve as a bridge as well as the
+two anchor sites; this avoids leaving a low-degree query behind.
+Two verified **19/102** graphs each added 16 real contacts,
+have both layers triangulated (51+51), and have minimum degree
+at least nine. Each still has a proper nine-colouring.
+
+The next test uses a second real donor vertex, not a duplicate
+sixth anchor. Some drawn 19/99 controls leave only one anchor
+colour that a particular query can borrow. That is a design
+condition, not a measure of closeness. Under an eight-hue
+display, the other two queries would then have to share the
+single colour outside the seven actual roots. A new head can
+block that exact case by seeing six roots, the borrowing query,
+and just one of the other two queries; it does not need to
+restore the missing root–query edge or touch both tests.
+
+Replay with the packet below and the existing rotation and
+quiet-face verifiers. No ten-colour witness; the lower bound
+remains nine.
+
+`real_root_window_2369.gz` (base64):
+
+```text
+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
+AAA=
+```
+
+`verify_real_root_window_2369.py`:
+
+```python
+"""Independent graph and colour checks for true donor-anchor palette charts."""
+import gzip,itertools as I,json,sys
+from verify_native_core37_dec8_1740 import page,E,edge,clique,lift,good,sulanke
+from verify_native_fano_2235 import quiet
+def join(U,V):return {edge(u,v)for u,v in I.product(U,V)}
+def rooted(c):
+ P,F=page(c);a=c['old'];quiet(a)
+ x=c['root'];S=c['ports'];assert S==a['ports'] and x<11
+ assert F==E(a['edges'])|join([x],S)
+ return P,F
+def six(a):
+ P,F=page(a);c=a['body'];W,G=rooted(c)
+ x=c['root'];S=c['ports'];R=a['roots'][1:];h=a['wide']
+ assert a['roots'][0]==x and len(R)==5
+ assert F==G|clique(R)|join(R,S+[x])
+ C={edge(u,R[(j+1)%5])for j,u in enumerate(R)}
+ for j in (0,1):
+  T=[u for u in S if all(u not in f for f in W[j])]
+  assert T==a['inactive'][j] and len(T)==(1 if j==h else 2)
+  assert P[j]==W[j]|join(R,T)|(C|join(R,[x])if j==h else clique(R)-C)
+ assert clique(R+[x])|join(R+[x],S)<=F
+ assert len({a['word'][v]for v in R+[x]+S})==8
+ print('true sixth anchor, eight display hues',a['n'],len(F),list(map(len,P)))
+def cross(a):
+ b=a['base'];Q,G=page(b);d=b['donor'];quiet(d);A,F=page(a['candidate'])
+ U=b['roots'];V=d['ports'];h=b['window'];C=clique(U)
+ assert G==E(d['edges'])|C|join(U,V)
+ assert Q[h]&C=={edge(u,U[(j+1)%5])for j,u in enumerate(U)}
+ assert G<=F and F-G==E(a['candidate']['new'])
+ assert all(sum(v in f for f in F)>=9 for v in range(b['n']))
+ assert len(set(a['candidate']['word']))==9
+ print('native pentagonal-window cross contacts',b['n'],len(F),list(map(len,A)),len(F-G))
+def sat(n,F,D):
+ P=[set()for _ in range(n)]
+ for u,v in F:P[u].add(v);P[v].add(u)
+ if any(D[u]==D[v]for u,v in F if u in D and v in D):return False
+ def go(D):
+  if len(D)==n:return True
+  V=[(sum(1<<k for k in {D[v]for v in P[u]if v in D}),u)for u in range(n)if u not in D]
+  mask,u=max(V,key=lambda p:(p[0].bit_count(),len(P[p[1]])))
+  A=511&~mask
+  while A:
+   b=A&-A;A-=b
+   T=D|{u:b.bit_length()-1}
+   if go(T):return True
+  return False
+ return go(D)
+def nine(a):
+ P,F=page(a);s=a['source'];d=s['body'];quiet(d['old'])
+ x,y=d['roots'];V=a['ports'];R=a['roots']
+ assert len(R)==7 and clique(R)<=F and {x,y}<=set(R)
+ assert E(d['old']['edges'])<=F
+ L=[[k for k,u in enumerate(R)if edge(u,v)not in F]+[7]for v in V]
+ tested=0
+ for w in I.product(*L):
+  if len(set(w))==1:continue
+  tested+=1
+  assert not sat(a['n'],F,dict(zip(R+V,list(range(7))+list(w))))
+ assert len(set(a['word'][v]for v in R+V))==9
+ print('nine display hues by independent finite colour check',a['n'],len(F),list(map(len,P)),tested)
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as f:D=json.load(f)
+ for a in D['eight']:six(a)
+ for a in D['windows']:cross(a)
+ for a in D.get('nine',[]):nine(a)
+```
