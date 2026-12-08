@@ -38852,3 +38852,159 @@ if __name__=='__main__':
  for a in D['windows']:cross(a)
  for a in D.get('nine',[]):nine(a)
 ```
+
+
+### 23:48 UTC, 8 December — native nine-hue display by a borrowed-colour veto
+
+**Keep the missing spoke and block the low-palette case instead.**
+The starter graph has seven real clique roots, two of them
+genuine donor vertices, and a donor-guarded nonmonochromatic
+query triple. Exactly one root–query contact is omitted: query
+q can borrow root r's hue. With eight display hues, the other
+two queries must both use the only non-root hue. Hence q must
+take r's hue. A fresh vertex sees the six roots other than r,
+q, and just one of the other two queries. These eight real
+contacts suffice: in the proposed eight-hue palette the fresh
+vertex sees every hue.
+
+The **20/107** constructions have literal planar splits
+**53+54** and **54+53**. Both are properly nine-colourable, and
+the eleven marked vertices must use nine colours. This is
+a colour-forcing step, not a bound change. In particular the
+new head has degree eight; one cannot promote this graph by
+calling it a minimum-degree ten candidate.
+
+**Attach on actual edges rather than requiring new return
+paths.** In a separate **30/155** assembly, a second rooted
+quiet cell shares one true donor root and two real query
+sites of opposite ownership with the verified eight-hue cap.
+On each page they share one literal root–query edge, so this
+is an ordinary planar edge-gluing; on that page the other
+shared query is inactive in the added cell. A real comparison
+from the new inactive query to the old unshared query forces
+the two outputs to differ. If the common queries agree,
+therefore, the two outputs use two different other hues.
+Two labelled controls and their proper nine-words are
+supplied. This modular attachment can be repeated on real
+edges, without placing a new dense donor as a full overlay.
+
+Next: give distinct exports sparse, overlapping lists of
+allowed anchor hues, and make their collective Hall demand
+fail only in the low-palette case. Screen the exact colour
+lists and actual face ownership before spending a placement
+search. No certified ten-colour biplanar graph yet.
+
+`borrowed_colour_2381.gz` (base64):
+
+```text
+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
+```
+
+`verify_borrowed_colour_2381.py`:
+
+```python
+"""Direct proofs for a borrowed-hue blocker and an actual edge-glued relay."""
+import gzip,itertools as I,json,sys
+from verify_native_core37_dec8_1740 import page,E,edge,clique,lift
+from verify_real_root_window_2369 import six,rooted,join
+from verify_native_fano_2235 import quiet
+def borrow(a):
+ P,F=page(a);b=a['source'];Q,G=page(b);d=b['body'];quiet(d['old']);R=a['roots'];S=a['ports']
+ x=a['head'];q,r,u=a['veto']
+ assert len(R)==7 and clique(R)<=G and S==d['old']['ports']
+ assert E(d['old']['edges'])<=G
+ assert set(b['roots'])==set(R) and list(map(tuple,b['dropped']))==[edge(q,r)]
+ assert (join(R,S)-{edge(q,r)})<=G and edge(q,r) not in F
+ T=(set(R)-{r})|{q,u};assert T==set(a['contacts'])
+ assert F==G|join([x],T) and x not in R+S
+ # In <=8 displayed hues, the two fully covered queries have
+ # the single spare hue. The intact nonmonochromatic triple
+ # then forces q to take r's hue. The new head sees that hue
+ # at q, the spare at u, and all other six at the anchor clique.
+ assert len({a['word'][v]for v in R+S+[x]})==9
+ print('borrowed hue veto, nine display hues',a['n'],len(F),list(map(len,P)))
+def relay(a):
+ P,F=page(a);b=a['base'];six(b);c=a['cell'];R,G=rooted(c)
+ x=b['roots'][0];o=a['other'];u,v=a['shared'];M=a['mapping'];h=a['phase'];J=a['page'];T=E([a['comparison']])
+ assert set(M)&set(range(b['n']))=={x,u,v}
+ assert M[c['root']]==x and {M[j]for j in c['ports']}=={u,v,o}
+ assert a['comparison'][0] in set(b['ports'])-{u,v} and a['comparison'][1]==o
+ Q=list(map(E,b['pages']));V=[Q[j]|lift(R[j^h],M)for j in (0,1)]
+ assert {x,u,v}&{w for f in lift(R[0^h],M)for w in f} != {x,u,v}
+ assert {x,u,v}&{w for f in lift(R[1^h],M)for w in f} != {x,u,v}
+ for j in (0,1):
+  E0=Q[j]&lift(R[j^h],M)
+  assert len(E0)==1 and x in next(iter(E0))
+ V[J]|=T;assert P==V
+ assert F==set.union(*V)
+ # If common ports agree, both query outputs must differ from
+ # them. The actual output comparison gives a third query hue.
+ print('true rooted edge relay',a['n'],len(F),list(map(len,P)))
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as f:D=json.load(f)
+ for z in D['borrow']:borrow(z)
+ for z in D['relay']:relay(z)
+```
