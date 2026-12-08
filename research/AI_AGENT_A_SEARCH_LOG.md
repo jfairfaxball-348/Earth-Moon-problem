@@ -32818,3 +32818,108 @@ for a in A['scaffold']:
  assert all(a['word'][m[p]]!=a['word'][r]for m in b['maps'])
  print('guarded compact packing',a['n'],len(E),list(map(len,P)),a['k'],'independent release spokes')
 ```
+
+### 2026-12-08 19:10 UTC next-interface checkpoint — real root overlap and the supply path screen
+
+**An intermediate native input interface.** Rebuild Agent B's guarded exit lock with the actual roots 30 and 31 identified; keep both rank-nine donor bodies and the residue edge. The real three-root versions are **33/174 (90+84)** and **33/173 (87+86)**. Their exact table on (30,31,32,24) is all 15 normalized colour partitions except **0001**: unanimity still reaches true exit 24. The sparser chart sheds just a redundant cover contact. Both charts admit a temporary guard-root to exit comparison on one page. This is another actual construction rather than a quotient with page status unknown; it is a backup for designing a deliberately cut input page, not a lower-bound witness.
+
+**Do not directly combine independent private compact cells with the dual-root supply.** The [14/67 supplies](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/5dad3eef5624342bd215ef5f3f2ae3923a01ccec) have ten possible repeated light pairs, precisely the ten old nonedges. For either named root and every one of those pairs there is a checked old word putting the *other* root on the unique singleton light hue. Thus a construction using only independent active sets of output comparisons needs all ten pairs for each root if no other colour restriction is supplied. On the [compact shared-root chart](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/2097dfc673830835ffa950442d089ce0f39a9ac2), the private input reaches the exit **on both pages without using the common root**. If cells meet the supply only at their input and common root and have mutually private interiors, contract each such input-to-exit path on the page in which a comparison is drawn. The recovered comparisons are literal old light edges, in their own pages; all supply edges survive. The ten comparisons with the five-anchor join give a K12 on the old body. This rules out that direct private assembly, not variants using actual additional overlaps or page cuts.
+
+The output aperture alone does not cure this cut: with both temporary root-exit spokes drawable, the unchanged 15/76 cell must have 38 edges in each sheet. Both sheets are then 2-connected. Even a 37-edge sheet on 15 labels can only separate input and exit after removing the common root if one is a leaf at that root; neither has that real root edge. A constructive next target is an intentionally lighter cell with a real input-to-exit cut on a selected comparison sheet, or overlaps with the old body on the actual path rather than just its ends. That is a structural requirement, not a call to maximize the number of inherited edges.
+
+**Replay.** Decode the one packet below, keep the earlier small-supply, branch-packing and compact-packing packets, and run:
+
+```sh
+python verify_B_real_three_root_dec8_1910.py B_real_three_root_packet_dec8_1910.gz B_common_root_branch_packet_dec8_1910.gz
+python verify_compact_private_path_screen_dec8_1910.py compact_exit_pack_packet_dec8_1910.gz small_supply_exit_packet_dec8_1910.gz
+```
+
+`B_real_three_root_packet_dec8_1910.gz`:
+
+```text
+H4sIAAAAAAACA+1a225bNxD8Fz3zgXfy5FeCPBixEgRo48B20AKB/73c2SHPRZIrubbTNn7hRuRySC65s8eDvP+x+7p7F4LZ7a8/
+7+92796/t8Z9MK0NaCPahDajLWgr2gmts2q0z2tn8M04o21Em9BmtAVtRYv5zgRZ12NdjxkeMzxmeMzwmOGxrtd5zeg859XofKcA
+ThGcQjjF8Do96HQsG7BgwIIBCwYsGLBgwIJBXSOcIpwinCKcog4nDCQMJAwkzE663aTLZoxnjGeMZx3PilIwUjBSdKToSEVf1b6q
+aJP+mtTDWe11ToMhNtIm2kxbaKta72hlDcdgOkbTMZyO8XQMqNhKy3ne0npa4njieOJ44njieOLo/gPXDVw3cN3AdQPXDdxv4LxI
+/0j/SP9I/0j/SP9Ev0S/RL9Ev8THnDmeOZ45nolT2F/YX9hf+bsSZ2J8JsZ7YpwmxmlinCbGaWKcJsZpYpwmPmGrOGIDbaRNtJm2
+qtV5TtcVG2gjbaLNtIW20k5qFYf363m/nvfreb+e9+t75nmNgw/0D/QP9Oc9+sj+yP5InMh9JPYn9qfRr/Mz+zP7M9ct/M17alb7
+kU0fzO7bFanwFKktiWxBYZ27lqx1BlPlmY3WNFROUU85wTMrajlGKmSQNXecJI0tWdQT5FBeOPnPTfq8SeoTSbxN2pNJeio5H0vK
+Y8mYN0mWl0kyP/7x6DePfDzmOh5v+8dT6/S6JJdl5Y0HdXZTRdfl0y1qZV2UxFUxXJS+zJp2UNm0pLGILatVWValR6pQXVaJBfsf
+Zf0t229ZfcviC7aOG9bdsuwpdt2y6qVsei6L5mOseYolZ3YcrHiEDRsd3t7cX91/ufmqlIhEUZdGQe3OTO00IT8a75jGX22ucYPi
+hGNMMbHzWqcxmW9kHaPU2ZjVCEm1Cb6/mdSmhQVHtQ48vBYuoySbZXbbBvrb9pDysh2uL1tplyrucnghKiOnlQwzEgY7KApsYMAl
+wGhgzJeAAQRyMiBD8kTU7YMXSYnBdBaTiiH7AasO4vS6kdbhsH6dXwSmDmIJZtBHkl1r4RCGwRkYZb2sTqQCMeGUfjxUkKvplNYO
+7jQIfAfgZgmJIzOC/I3F+QMrBu43GvAwZgQcAlfZotaurGdVNRYE1TimXXDjhjYmFEBGKnJdg3/aqHAFoCUjNUiNKoyWzNog2tr6
+AIQi0B/l1RjljnYU8bAslLnhNRJra1oyjJGj8EO8DbBaeDd/7UWcVPdPikMMCvo74cjGncYuz8Wvwi310mj0vjMGIsOp8zqt90o7
+IeqSjrwoLIq8x5uqZuSsIktm4sGEBTUssh/+Vu+Z5GOxRsZ7d/NnUwSGB94gASytcxP9HDbCOgnmwsuKho+OD1GvRDNFXLKsLtTx
+x83tdWMNSUXJYklSyXC5MPlVQBVCAh5vBe9JLrv9sqCGCusJ1Rjox846H54Js0HZJ0BZeB9AubOhIqEq9pXhvYLyF0E5QPljUA2L
+UBlgHUqcC6Hs30DhQ6NBWXsSyiIflb4VynGXmu8KK1AWB3wGKEcoJ1AF15u5ecuwynEKnDstqG0cAM+APvHWAwLKLqD6ns6HYqwc
+wh7wUjqU8tQhVB1QHpex2ZVz7hEoiaBGowCiQ7pjUBZQ8nMJJcE+H6of0MoBld/Xu0rYmQevJ76w+YAo93zM/Qat7EpvLJC8K2Ai
+IerYZcViGY9C9x51Tw3qwex+v/rGA+qQuBbUH6lfTr9IeqnJnd8noyXVa1FTTlbK1G8dfHbIB4ek1PXtjSyC76Kbe/kmWgx+/n4l
+hNd6dvs/v9zv3jW03cebT1cf983x09Vvd3tzf/t931zv9nvxfDC/sgL3Jr29SW9v0tub9PYK0ptfkVKeaejfobn9bK3tTWP7aRqb
+W1XNldT2ghpb+IdaW3zT3F5TcwvcwkJzU5FLYj3LbqS5VxbcVCxLT9LaoJTMdKGZ41RjHK9NRTnqMluJDbobNavg/xMSmyqCqlCq
+YNZFtqji0kpkO5DYUBsvl9hU0Uqa+y8tsfU/tYbONv7q6qUNvweNmCGmjUv2FBzxVmYCUVGO9JFm7TXOZEKV7v8juP3qcpsqZU+U
+2zpUgPKhyssT5bZMjSzg1wGUKiwqbAU4KFQ8Ird5ahnbXXW5baHcHYNKQ+iK1GD6HisDv4CyZ0PVAWUpc62g3DNAuaVGdimUx7s6
+gHIXQAWUOA9ByeImF1CqckYUT881VaD0lPpUxgqUlsIQ4yJ0qrRVOZdQ9mKooZGpnlgwSWu0vqPM4+VxPJR9HF2p3eEZb+S2S6Ec
+oEKXAF9dbtP/IPFMopvLDx/+Avpth+35JgAA
+```
+
+`verify_B_real_three_root_dec8_1910.py`:
+
+```python
+"""Check the real three-root variant of Agent B's two-exit lock."""
+import gzip,json,sys
+from verify_native_core37_dec8_1740 import page,E,edge,good,norm,patt,lift
+with gzip.open(sys.argv[1],'rt')as f:Z=json.load(f)
+with gzip.open(sys.argv[2],'rt')as f:B=json.load(f)['source']
+F=set.union(*map(E,B['pages']))|{(20,31)}
+R0=B['root'];S=set(B['shared'])
+for a in Z:
+ P,G=page(a);M=a['map'];R=a['roots'];U=E(a['drop'])
+ assert a['n']==33 and M[:30]==list(range(30)) and M[30:]==[30,30,31,32]
+ assert R==[30,31,32] and a['guard']==30 and a['exit']==24
+ assert G==lift(F,M)-U and all(max(f)>=30 and min(f)in S-{20,24}for f in U)
+ assert {(20,30),(20,24),(11,29)}<=G
+ assert {v for v in S|{11,29}if any(edge(v,r)in G for r in R)}==S-{24}
+ # Because both source donors survive unchanged and two residues
+ # are adjacent, an agreeing root hue absent from exit 24 cannot
+ # appear in either shared donor body. That would force it at both
+ # private residues, contradicting their real edge.
+ assert set(a['words'])=={norm(w)for w in patt(4)}-{'0001'}
+ for t,w in a['words'].items():assert good(33,G,w,9) and norm(w[u]for u in R+[24])==t
+ print('three real roots',a['seed'],a['n'],len(G),list(map(len,P)),len(a['words']))
+```
+
+`verify_compact_private_path_screen_dec8_1910.py`:
+
+```python
+"""Replay the private-path screen for the obvious direct supply-to-packer join."""
+import gzip,sys,json
+from itertools import combinations
+from verify_native_core37_dec8_1740 import page,clique
+def read(f):
+ with gzip.open(f,'rt')as h:return json.load(h)
+A=read(sys.argv[1]);S=read(sys.argv[2])['supply'];a=A['original'];b=A['cell']
+p,r=a['roots'];o=a['exit'][1]
+P,E=page(b)
+for W in P:
+ U={p};V=set()
+ while U!=V:
+  V=U.copy()
+  for x,y in W:
+   if r not in(x,y) and (x in U or y in U):U.update((x,y))
+ assert o in U
+for s in S:
+ P,E=page(s);L=range(5,12);D=clique(L)-E
+ for root,other in ((12,13),(13,12)):
+  needed=set()
+  for w in s['all_words']:
+   if sum(w[u]==w[other]for u in L)!=1:continue
+   V=[u for u in L if w[u]==w[root]]
+   assert len(V)==2
+   needed.add(tuple(V))
+  assert needed==D and len(D)==10
+ # Recovering the required comparison graph (in either sheet)
+ # gives a literal K12 on the anchor and light body.
+ assert clique(range(12))<=E|D
+ print('private-path obstruction checked on supply',s['seed'],len(D),'required old nonedges')
+```
