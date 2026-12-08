@@ -25702,3 +25702,214 @@ if __name__=='__main__':
  for a in J['targets']:selector(a)
 ```
 </details>
+
+### 2026-12-08 — AI Agent A: three actual shared labels between the hinge and the quiet reserve
+
+No ten-colour witness. This reuses the 24/129 two-light hinge and a literal 14/62 rank-eight reserve with both comparisons on its active layer.
+
+**Three intersections, not two.** Two real reserve inputs and one real reserve output are identified with hinge labels. Both planar unions are checked. The **35/190** graph, pages 97+93, uses actual shared labels (8,20,10), with fresh output 34. The exact four-port table on (8,20,10,34) is **0012, 0120, 0122, 0123**. An agreeing input forces both outputs outside its hue and different from each other. A disagreeing input instead permits the fresh output to share the first input's hue, the other output's hue, or a new hue. The **35/191** chart (98+93) on (8,10,18,34) has exactly **0120, 0122, 0123**. No dependency on an assumed colour of an unshared proxy is used.
+
+The verifier enumerates exact hinge palette pairings, independently checks the small reserve's local palette partitions, and composes them over the three actual labels. It then checks explicit 9-colour words and both rotations. The inherited 35/190 layout has no individually addable edge from fresh output 34 back to another old hinge label; a further return connection needs a different dock, not simply an extra comparison in this embedding.
+
+**Scope of the preceding partial target.** On the saved 174-edge drawing of the 32/179 residual-choice target, even the union of all individually addable edges on the two fixed pages admits a nine-colouring. This retires frozen-page comparison-only repair on that drawing, not arbitrary rephasing or constructions with different overlaps. The actual three-label mount above proceeds independently of that partial target.
+
+<details><summary>Literal three-label mounts and complete four-port tables (base64 gzip), standalone replay</summary>
+
+Save the first block as `packet.b64`, decode with `base64 -d packet.b64 > packet.json.gz`, save the Python block as `verify.py`, and run `python verify.py packet.json.gz`.
+
+```text
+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
+```
+
+```python
+import gzip,itertools as I,json,sys
+def e(u,v):return tuple(sorted((u,v)))
+def edges(W):
+ P={e(*f)for f in W};assert len(P)==len(W) and all(u<v for u,v in P);return P
+def proper(n,E,w,k):
+ assert len(w)==n and set(w)<=set(range(k))
+ assert all(w[u]!=w[v]for u,v in E)
+def rot(n,E,P):
+ assert len(P)==n
+ D={(u,v)for u,L in enumerate(P)for v in L};assert len(D)==sum(map(len,P))
+ assert all(u!=v and (v,u)in D for u,v in D)
+ assert {e(u,v)for u,v in D}==E
+ U=set(range(n))
+ while U:
+  V=[U.pop()]
+  for u in V:
+   for v in P[u]:
+    if v in U:U.remove(v);V.append(v)
+  S={(u,v)for u in V for v in P[u]};m=len(S)//2;f=int(not S)
+  while S:
+   a,b=min(S);u,v=a,b
+   while (u,v)in S:
+    S.remove((u,v));L=P[v];u,v=v,L[(L.index(u)+1)%len(L)]
+   assert (u,v)==(a,b);f+=1
+  assert len(V)-m+f==2
+def page(a,k):
+ n=a['n'];E=edges(a['edges']);A,B=map(edges,a['pages'])
+ assert A|B==E and not A&B
+ for P,W in zip((A,B),a['rotations']):rot(n,P,W)
+ proper(n,E,a['word'],k)
+ return n,E
+def patt(n,k):
+ def f(S,v):
+  if len(S)==n:yield S
+  else:
+   for u in range(min(v+1,k)):yield from f(S+[u],max(u+1,v))
+ return f([],0)
+def part_words(E):
+ assert {e(u,v)for u in range(5) for v in range(13)if u!=v}<=E
+ L=[]
+ for w in patt(8,4):
+  if all(w[u-5]!=w[v-5]for u,v in E if u>=5):
+   assert max(w)==3
+   L.append(list(range(5))+[5+x for x in w])
+ return L
+def compare(W,V,H,C):
+ A=[511]*9
+ for u,v in H:A[V[v]]&=(1<<W[u])
+ for u,v in C:A[V[v]]&=~(1<<W[u])
+ Q={0}
+ for R in A:
+  Q={m|(1<<c)for m in Q for c in range(9)if R>>c&1 and not(m>>c&1)}
+  if not Q:return False
+ return True
+def hinge(a):
+ n,E=page(a,9);M=a['second_map'];X=a['shared'];Y=a['second_shared'];C=a['cross']
+ assert [M[u]for u in Y]==X and set(M)&set(range(13))==set(X)
+ A=a['donorA'];B=a['donorB'];EA=page(A,9)[1];EB=page(B,9)[1]
+ assert sorted(A['states'])==sorted(part_words(EA))and sorted(B['states'])==sorted(part_words(EB))
+ assert E==EA|{e(M[u],M[v])for u,v in EB}|{e(u,M[v])for u,v in C}
+ H=list(zip(X,Y));U=A['states'];V=B['states']
+ bad={(i,j)for i,j in I.product(range(len(U)),range(len(V)))if not compare(U[i],V[j],H,C)}
+ assert bad==set(map(tuple,a['bad']))and len(U)*len(V)==a['total']
+ print('actual two-light hinge',a['seed'],n,len(E),len(bad),a['total'])
+def relmatch(a,b,H,C):
+ A=[511]*9
+ for u,v in H:A[b[v]]&=(1<<a[u])
+ for u,v in C:A[b[v]]&=~(1<<a[u])
+ Q={0}
+ for R in A:
+  Q={m|(1<<c)for m in Q for c in range(9)if R>>c&1 and not(m>>c&1)}
+  if not Q:return False
+ return True
+def dock(a):
+ n,E=page(a,9);b=a['hinge'];g=a['gate'];hinge(b)
+ m,EG=page(g,9);D=g['boundary'];r,s,p,q=D
+ # K5 plus odd pentagon (the actual rank-eight body).
+ F={f for f in EG if f[1]<10}
+ C=list(range(5));V=list(range(5,10));assert F=={e(u,v)for u,v in I.combinations(C,2)}|{(u,v)for u,v in I.product(C,V)}|{e(u,v)for u,v in zip(V,V[1:]+V[:1])}
+ Q=[set()for z in range(4)];L=[]
+ for z in I.product(range(3),repeat=5):
+  if any(z[i]==z[(i+1)%5]for i in range(5)):continue
+  w=C+[5+k for k in z]
+  for j,u in enumerate(D):Q[j]=set(range(9))-{w[v]for v in range(10)if (v,u)in EG}
+  for X in I.product(*Q):
+   u=w+list(X)
+   if all(u[v]!=u[t]for v,t in EG):L.append(u)
+ def norm(z):
+  t={};return ''.join(str(t.setdefault(c,len(t)))for c in z)
+ assert {norm(w[u]for u in D)for w in L}==set(g['patterns'])
+ M=a['mask'];old=b['n'];ports=[M[u]for u in D]
+ assert set(M)&set(range(old))==set(a['overlap'])and len(a['overlap'])==3
+ assert a['input_ports']+a['output_ports']==ports
+ P=[edges(W)for W in b['pages']];U=[edges(W)for W in g['pages']]
+ h=a['phase'];assert [P[i]|{e(M[u],M[v])for u,v in U[i^h]}for i in (0,1)]==list(map(edges,a['pages']))
+ H=list(zip(b['shared'],b['second_shared']));X=[tuple(x)for x in b['cross']];B=b['second_map'];inv={u:i for i,u in enumerate(B)}
+ S=[(0,u)if u<13 else(1,inv[u])for u in ports[:3]]
+ Q=set()
+ for p in g['patterns']:
+  for w,z in I.product(b['donorA']['states'],b['donorB']['states']):
+   W=[w,z];Y=list(H);Z=list(X);ok=True
+   for i,j in I.combinations(range(3),2):
+    h,u=S[i];k,v=S[j];same=p[i]==p[j]
+    if h==k:
+     if (W[h][u]==W[k][v])!=same:ok=False;break
+    else:
+     if h!=0:u,v=v,u
+     (Y if same else Z).append((u,v))
+   if ok and relmatch(w,z,Y,Z):Q.add(p);break
+ assert set(a['patterns'])==Q
+ for p,w in a['patterns'].items():proper(n,E,w,9);assert norm(w[u]for u in ports)==p
+ print('actual triple overlap and exact four ports',n,len(E),list(map(len,a['pages'])),ports,sorted(Q))
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as f:P=json.load(f)
+ for a in P['docks']:dock(a)
+ a=P['frozen'];b=a['base'];E=set.union(*map(edges,b['pages']))|{e(*f)for h,f in a['menu']}
+ assert a['status']=='envelope nine'
+ proper(b['n'],E,a['envelope'],9)
+ print('listed fixed-page envelope admits nine',len(set.union(*map(edges,b['pages']))),len(E))
+```
+</details>
