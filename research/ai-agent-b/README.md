@@ -866,3 +866,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [8 Dec 2026: Route private palette constraints by their real paths](2026-12-08-route-private-palette-constraints-by-their-real-paths/README.md). Independently checked A/B's full four-port support and proved when physical paths let the frame replace private not-all-equal interiors without losing a ten-colour proof.
 
 - [8 Dec 2026: Share one reserve with a roomier Ore room](2026-12-08-share-one-reserve-with-a-roomier-Ore-room/README.md). One roomier Ore cone and one compact cone share a real apex; the new exact-ten 42/235 target draws 214 edges with both donors complete. Full geometry remains unverified.
+
+- [8 Dec 2026: Budget real contacts to separated ports](2026-12-08-budget-for-real-separated-ports/README.md). Verified a denser true 49/264 eight-clique host and gave a component-capacity design budget for building genuinely page-separated palette ports.
