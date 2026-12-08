@@ -740,3 +740,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [Native first-branch mounts at 21/108, 21/103 and 28/136](2026-12-08-mount-As-and-Bs-true-first-arms-on-sparse-profile-caps/README.md): redraw the old profiles around the literal receiver, share the real body label and preserve every old gap's two-root separation. All three full charts are proper nine; the A first arm's remaining holes have real star centres 3 and 11.
 
 - [Native 28/143 mounted first Ore collar](2026-12-08-grow-the-mounted-first-Ore-prefix-to-a-45-edge-cap/README.md): 45 true starter edges, actual tips 3 and 8, all remaining sixteen actual gaps covered by three centres 8,9,11 while retaining the two-root routing check; proper nine.
+
+- [Two native 21/109 caps leave one exceptional quiet-gate pair; the longer mount reaches 28/147](2026-12-08-fill-actual-starter-holes-and-retarget-a-quiet-gate/README.md)
