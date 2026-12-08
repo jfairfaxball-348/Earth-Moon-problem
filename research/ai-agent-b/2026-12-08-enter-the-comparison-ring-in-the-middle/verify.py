@@ -238,6 +238,6 @@ def main():
     # therefore differs in state from the final outgoing gap.
     # The odd ring of literal shared pairs cannot close in nine.
     print(n,len(E),sizes,'native exact nine;',len(probe),'real probes')
-    print(r+1,len(F),'exact ten, K9-free; no common-end or two-end-in-middle footprint, geometry UNKNOWN')
+    print(r+1,len(F),'exact ten, K9-free; no common-end or two-end-in-middle footprint, nonbiplanar; see the spoke-return replay')
 if __name__=='__main__':
     main()
