@@ -752,3 +752,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [Native 68/358 starts using two old planar edges and real first-donor labels 49, 56 or 57](2026-12-08-glue-an-actual-six-cut-start-along-two-original-edges/README.md)
 
 - [Exact 32/179 direct cones and the native return obstruction that calls for a sparser receiver](2026-12-08-retarget-as-native-donor-to-an-exact-direct-cone/README.md)
+
+- [Both new bodies now start on actual old reserves, native 77/408](2026-12-08-seat-both-new-bodies-on-the-two-actual-old-reserves/README.md)
