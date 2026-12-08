@@ -786,3 +786,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [Exact 35/188 retains native 35/184 through actual shared seam 6](2026-12-08-share-a-real-old-seam-in-the-fan-free-guard/README.md)
 
 - [K9-free exact 43/244 from A’s 94-label guard, actual 43/229](2026-12-08-extract-a-short-two-probe-cone-from-as-nested-guard/README.md)
+
+- [Agent A’s actual 21/107 two-inequality relay accepts a real terminal edge, giving a two-page 21/108 graph with three forced distinct port hues in every nine-colouring. Includes rotations, nine-word, and portable rank verification.](2026-12-08-one-actual-port-edge-makes-as-rainbow-relay/README.md)
