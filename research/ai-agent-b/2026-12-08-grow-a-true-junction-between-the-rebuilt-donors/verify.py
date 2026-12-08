@@ -46,3 +46,10 @@ def cliques(U,k):
  return False
 assert not cliques(set(range(n)),9)
 print('Verified 47/253 drawing, exact 47/263 quotient, both separator triangles and proper nine/ten words.')
+# The new junction is outside the old frame. Check the literal compact-shell
+# premises on the donor testing frame labels 1 and 2.
+R={M[u]for u in a['parts'][1]}|{3}
+assert R&set(range(12))=={3}
+assert cliques(R,8)
+assert {u for u,v in E if u<12 and u not in R and v in R and v>=12}=={1,2}
+assert all({e(w,1),e(w,2)}&E for w in R)
