@@ -15954,3 +15954,37 @@ if __name__=='__main__':
 ```
 
 </details>
+
+
+### Same wake: four literal outputs, no page gaps
+
+The conditional-output construction also gives a completely drawn **23/114** C1r module (pages **53+61**). Outputs **18,20,21,22** form a real (K_4); inputs **17,19** are independent. When the inputs agree, all four outputs must use distinct hues different from the input hue. The exact **22-pattern** table was replayed, with one literal proper nine-word for every allowed pattern and the native 17/82 donor present in full. This adds a physical output slot, not a tenth colour. The four outputs are not claimed to share a common two-sheet face.
+
+<details><summary>Four-output certificate</summary>
+
+Decode to larger_native_output_cliques.gz and run the same verify_density_and_sockets.py above.
+
+```text
+H4sICEDTF2sC/2xhcmdlcl9uYXRpdmVfb3V0cHV0X2NsaXF1ZXNfMDk0MACsV8tu60YM/RetZzGc
+hzTKtp8RGEUaG0HQ1rqwncVFkH8vyUMqcq6TSmkReCiNeDh8DpnX7vGv6XzYd3f3u9Cdp8c/D5ez
+vbycTtPTw+Vg79PL5ceLfnztjt1dyqE77J/0630MtAu8Jl2zrkVXwgfCF8Insm8VpAEbQUySAEhF
+kYqiUHVVgQSBBIEEgQSBTAYmSbFJsSn0umK/6TrqShGEQBIIkASQSssqJ6ucDPYM9gz2DB0y2Isq
+W5S94JACVAGqgL3gkAIfFPigwAcFPqgqpKruVXWvqnuF2ApBFbZXyGMiLL2CegX1ATsK6qFLD+4e
+Og/KNyjfAL4Btg0QPoB9gPAWsCpjA2MDYwNjg9wRLCNYRrCMYBkhiywXhPZGBUoeZw+0R9piTBYr
+ocVoNapyLSpCq1HFFXsv9m5+I3Mc9QgIU42IUDKq+jTbb7bfsJ8sfZPlbyKhXDs/ppNWDonzgsID
+Pobu+WhlRfDsotCuGffTcTr9x2r7VkX9T6W0toY2Fs93CmRlZawtiX+vha+K4Jfs/yzrP8v2j1nu
+2a3GSvY92DU9Z44nyMqUWCbBVcjz8ob8Kq43LkVaxO5miNrKC+tmQDwG1xdRXl4uC3d+vDR+dePV
+5bDqUvDiv/+yUq9L9ItO+KEuh08q8nYVLsvPayd+rxt9XmbLljPeqJtbXaNe1caKzrCiI5QPNTEs
+b3q/2W/e2FIsfz+fz8/HJx+IXk6Ph+4uhu6Paf+zu+t+o1PH+wcZmUhK63I5nI5cXa9djJRyYSA7
+if9yiIFPCylUfua0D41X1o8pW8O/FDQmXSRBMlDYC0ObsmcGCrvAWV0GDPwTqAjNACbaApRdB2ba
+BMxydQDoNsIagScDi42klrcFEDYKcuWJ5O4BMMUtQHl2YI6bgKy4A2FjmuMI0HscyWykKxtTXB2O
+pCI8HGwibQJ6OBi4NhwONFUpblGVZq9yxsVNQPcqA9d61YGmao5bnCOiyYFbnCPPfiLFTSeS25hp
+i40C9BNL3KRqmU8stOnEMjunVLWxqUVil59Y9HSU0hJYd2985Z0mviMP+9/f776UQneaLg+X5+mI
+QUOGhnnK0MtDLLIOn4O04mBtWW50eZU5IsyNvgbymU+6ftBurNOLNHX+LBOEyI2LET60eSTJYkAf
+bFQQ8e+DQ1Fzeuxn1KH1r0EjO8pumscRnwZ6kZl1gk9auzZxVAuRNhEbCqTQeFhCb7YmM08a703I
+hwceFnRWuxfdm4rRwb+IJkVPJW9j89CgnpNOHtRx1rs1MbT3y7NkhEwiqhoO1G5LEllpsgGj1BiS
+dXF+7EPynlyDt2C1XjaaeivOB/Yip2oaDSpFm66qnSSFvE1LYtvwIrpH/49Z+QjbYqmNBlFHBRkO
+hKOFue0H7/m9SMQBbIZGI4lDEsEFEUUifpZhhp93u7fd2z8AAAD//wMADctvw/QQAAA=
+```
+
+</details>
