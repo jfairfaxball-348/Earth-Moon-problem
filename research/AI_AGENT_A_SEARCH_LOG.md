@@ -11609,3 +11609,27 @@ w=a['ten'];assert len(w)==n and all(0<=c<10 for c in w)and all(w[u]!=w[v]for u,v
 assert score(n,E,list(map(set,a['bags'])),a['parents'])==a['score']==-15
 print('exact thin equality pair 32/170 with native 32/165')
 ```
+
+**Cut-aware refinement.** The 31/163 native chart extends to an exact **31/168**, inherited score **−15**. Its proper ten-word and lower argument are the same two directors, now with an additional actual shared body vertex. The receipt preserves every native edge and checks the required separation in the sheet of the tip-to-tip edge, not just the edge count. The final five slots still lack a verified two-page completion.
+
+The following data use the preceding verifier with these changes: 31 labels, 168 total edges, 163 native edges, and actual shared labels {3,4,5}. To check the additional native cut, use the page containing the tip-to-tip edge, remove labels 4 and 5, and verify that the connected component of label 3 contains neither tip.
+ 
+```base64
+H4sIAAAAAAACA+1Y224jNwz9Fz1rgaFuI82vLPLgboPtPtQJskFfgvx7ycMje+zG7bZIge0FAUTbEo8oijyk8hKOYcsSw/2Pn++/hu3jxyWm
+u6hjxlgwVowN44qxYxwYZXEhLlxRXFNMVQApgBRASvTfG8YVY8c4MIoriM0naCRopOi/rBg7xoERRiQ3Irl+cluS25LcljRBxfQysDOwM7Az
+sDOwc/Q1wM6OnR07O3Z27OzY2bFVOIY4SHL15OrJ1ZOrJ1dPrp5cPbl6orobkQ2lwNICSwssLbC0wNLiGxffuPgRi+9ffP/i+xffvwKoAqgC
+qAKoOlB1oOpA1YGqA1UHqg7UANEA0QCx4vOKz91vlSFiMlFmykJZKREXMwyE64TrhOsYH8J7Fl608KaFVy28JOEtCa9JCr8Xfq+Uq59XJQ5s
+UigTZaaslCtld4m7kk6cTpxOnE6cTpzuUWCyUUJvUG9Qb1BvUG9Qb9COQf1BewbtGSc82JUWxzOZKJEnwu/C74myOL7JRrlSdsrh0vEr11Wu
+q1xXua5yXeN843zjfOM8/WlyuPTf6R+V/h3nuovh+V65zFI6Lvqnp4ga31EDEZ/td/9uMnNmYG7O6Hbh66eHp/uwfdBwCD8cPoMTp7aQ8C7g
+etz/iiiPiMmICJucAH0NLYuKiDuI08N5N2HOjnBNxEF5tsfD0/3x2Yz5IDgcCDocD89fflFrXyaNPx5I4ycG37P2nqInHd+mWjLkO7HiW9Q1
+3mKr9BtiumKh/BdJ5ppc8p5Mrklkksb7kcFl0n9DcterZL5O4lvJep2kt5LuRrLNJLtIrnNfUG/W/zcq/h/X+ner6Jel/G+swH1faWdtzbcq
+6Bs1c18sT8VvV+zKVXFrf6Z4/U7RuSgyu+LRdsViXxwuisKZ7L+N5NsVeYO0jcmOX45KWOozRTJKVAbVGFA+6/qpgUWN3zooWtHAdT36es4p
+zM+HR+O5l7CEbYlBwqbsl8KWYshKhTGUsJUYatiUx1vYWgxr2NYYeth6DCNsQ7VUWUzb1FVfFEA9HkQh1NNBFEQ9HERhrB6IAkl7jS9v7GFQ
+qxvSYYm61DZWT9rO6kjbWvPU9k7ZN0/FN0/VN1e3YfO0+ubqNmyehm+el9e7m736/136v6FL/y+05//Itvw7ase/6zb8cPz008PTV7bi6orw
+9PCsferD0RvT7Dx/ztTmgbRvsAWN84I5NNPFFDR0rUogiBO65WRtsybIbCXQ3eMGJ3MoLcbCrFGiRMtfEPqZwW+4nqUITevhazxFtUV9NBg2
+zUgLs4cxb5hmHblN5/I5L5yZTSXOK1xgN5r7vKDXl5ns5fQgQIzbt4JHTMpYVaFxDqdT5A+cd/VgLXxfzHxQTf2hwivJV/F5MU4wuEADX+Mu
+jBABZuhMPVw9IbCNTTPGxN8rK94uw9Zb05jgy2KeMBu8FNj1d7yH/LY77k3sLbZgsV+5x0glY5obkrnB9ix8G9l2eC0hmem7CIMzvLbM11WP
+i7/1+PDCzaP3QDR57bMr0GpnXQbjRc2AyZMDi0drnBfc/FOzY5I0F3/z2SnSpDU7lddqO5jMh2Hmrl7fkoWSncVfgZOTGs5aZoQgvs6UZZUq
+kvrNOV5/l8j4HIgz3FpnzlqAn3K54nqHIWZywun6QWDw7/BJOLWf/hmQtZ17ff0Vg3bIkkEUAAA=
+
+```
