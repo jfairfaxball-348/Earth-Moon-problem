@@ -49,7 +49,10 @@ def check_local(q):
 def check_target(q):
     n=q['n'];E=es(q['target']);G=es(q['edges']);U=q['donor'];S=q['frame_vertices']
     assert len(U)==17 and len(S)==19
-    assert all(K(T)&E for T in it.combinations(sorted(U),3))
+    D=es(q['donor_edges'])
+    assert len(D)==71 and D<=E and D<=K(U) and sorted(U)==[5,*range(19,35)]
+    assert all(K(T)&D for T in it.combinations(sorted(U),3))
+    print('Literal 17/71 alpha-two donor; Paper 32 closes full geometry.')
     T=[W for W in it.combinations(sorted(S),3) if not K(W)&E]
     def sees(X): return all(any(e(v,u) in E for v in X) for u in U)
     assert all(sees(W) for W in T)
