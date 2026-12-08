@@ -7923,3 +7923,114 @@ for k,z in Z.items():
   # If q differs from p, its hue occurs only among actual q_miss labels.
  print(k,n,len(E),list(map(len,P)))
 ```
+
+### 8 December 01:01 UTC | Let three actual probes interact, then synchronize their donor colours
+
+Build a real triangle beside the common universal pole over the native Hajós rank-eight body. The pole forces all body colours and all three probe colours into the same eight-colour palette in a proposed nine-word. For each fixed body word, the three probes extend exactly when their actual neighbourhood lists have three distinct representatives. This uses the real probe edges and needs no copies of a probe.
+
+The independent checker normalizes the six original clique-anchor hues and then treats the two colours on the original missing pair as equal or unequal. The root body has **25,200** words in the equal mode and **72,000** in the unequal mode. The actual **21/114 (57+57)** chart keeps **6,720 and 13,920** respectively after spending some probe spokes on direct links between the left and right sides of the body. One physical fold and further body links give **20/107 (54+53)** with **540 and 540** extendible root words. A second physical fold gives **19/99 (49+50)** with **180 and 180** still extending. The counts use the same normalized root, and a fold adds a real equality condition, so these are not random-sample comparisons. All three graphs have explicit proper nine-colourings. The positive design move is to synchronize donor colours with actual body links and folds, rather than maximize probe degree alone.
+
+I also put **both actual right-terminal contacts** into Agent B's 10/42 quiet-reserve cap. The new **11/44** local seed has labelled pages **25+19** and the actual second terminal isolated on one sheet. This does not draw the whole conditional donor. The several direct receiver builds reached 87 of 88 edges but were not yet full; do not identify the missing edge or a solver timeout with a closure.
+
+The new triangle charts and the 11/44 two-terminal cap replay from the gzip-base64 packet below. The central remaining construction question is whether the genuine residual palettes can be made incompatible while retaining both literal pages.
+
+```text
+H4sIAAAAAAACA+2ay24bNxSG30VrLoYckkPmLboujMKJlVZAahmyU7Qo8u7l+f9DDkcaXWyn6aYLDzXU4fXcPlL+e/O0+ZDM
+5uP+4a/Nh58HY40zo/EmmGgmk40tVdZYZ+xorDc2GBuNne7M5vll+3tpUtq4O1OeI54ez4BnxHPCM+NpBxaWBZtYtrFsZNlK
+hvjZomuLri26tujaomtrKGNFyEHIQchByEHIQWhE/Yj6EfUj6j1qPGo8agI+B3yOeGbOOnPWmcNlTj5z8pmTz5x81snrOqV0
+Wo5aei2DllFLtNMVSTlq6bUMWkYtIe9UzqmcUzmnck7lRv1+1HevckHloNei2KfD/uP2uajWJmOzcWX1m/vHT7/tD1LZmUep
+f9k9PdNuystP+HTJZh62X7Yv2we2KIvcfDzsHn7dylj6vr8/PEiPf28eNx+cNWqf2yL1fLu1pbfbXCnyzaaXZgMshb7lq+bo
+0NBxTo4tzpnoCNmRQqf26vG1Z1e+SonOFqYcIBYoFjjVQOlA6agmL99M+sT3E79P2M7E7UzsKHHpibuauKuJu5q4q4m7mjhk
+YpeJXb7Vs7Kq6Ec5WFWt6raUmP7Njue0vWr6qiOqfqwqSJ0HJd5TKzkP+Kg47r06yZF/vM8P1m1/adro9LwFr9iuGuJ0k1W+
+z/aWFnViHZ013Kr12GuvC59rWplD1nqYWgaaqwFlJYjkFiWOQsJKLEhXfPwVXvomvzz2w1X/u+BXF/2p86NV/8G6xFEed4+S
+c0JJY76kM2eKKgrtRKS2CW9FFaW+WL+BUja7x93L7v7L5kMoSe9w/2kLP/McicVAZds5IKNGZdxck1nD7bIqY5et2uLcLLVW
+55rX1JZNpU1mdrCLvU/zdmWRE8b7evhj94es1Q3RF+OdnCgzgwl+v39aQcZ0HgBMBxTbP1+2jwICiy4P+5f7l93+kVFMAgda
+BvTopecR/TAqyZCTGravgc1jFqG6BWbi5F2Dlxe1im8ZGTcbxqgJK+AuldiFT4gEMmLGIoa6jhp2zNDsDt9Ry3iRbUCg4Hpl
+tKBbSx/PIjAZOpbEZnr+IJ/pn6VDzI8bmWjnEvvQqPSpWi3iJdqbgGEsA0/ATts7Gkgs70lDhnQoJlMqmAAmVBnpmvuTjK4v
+mxYVBt3kEslabFGvgURRiupWwg08SIzBcTaybRb7RyPQ+GGhTIcqDQuU9er+zXbEG0s/GaJDjRho2/KwadFDLEFkMxpiDjzI
+UJQWNdT4AFeH1FQmn9AmGO6SYXUqxnZ3980QSYfvj6TuekZOr0LSV9DnZew8z5t5QZ30RhtaLKzpZ41B8yLnTyepvyfRaFhj
+CQNopC4YuWORo0eOHrljGvGZ474nub4FWdNbWPW9jNrl0LiWI/0RvUzafuoZ8wJT9gb+PqPuzfmVZLlmntUkwwpfntraFavo
+zGGp67P6e6t+ql4Weujp8ZQYe99PFxCxuvLCcf1ZV52d9F9zRH+ze73KoS46TucAC8M/hkInOU4ynpABAFHYQVLdiL8ILFwg
+4dgj4VS5u3FVbNscFL+0ZmoyUxPxMxGGZaNJAyfaLNjMDqk4pMffDVwWz5FZj2Vzd8dMFo2vaXpQOiLp2Io5snGVzzQcCKgJ
+e2mmElxhxuZOKzkJhQGWLLGErszAA8QzVaVtDdXvgBJDT2Y1BNisCyRayZjeVFeW94h2diCz5fo2tEg5gC5NagzRMAzubELz
+WTCbVf8VDyWBTeqfyQQNmRjY1NOtBh0Abj3cQ2H0yFz1NGDVtipvwqnFGfqiLJDAQo164xWCMEMYw6BG1gFZUD6sRxLgZuyR
+THjMxOZWsWewmluEuDyZVg/DDBhW1GsZTqxXyAR0ZYb8tMSrUq14dZp44ps5aklOc9xcclK85RZuZEEpu7jRGFevj2NNJren
+my4u5jm62UtXWsN8JB77dNJdHaVFOumz+HSUgWs6CSeJhGcqq8zP1IwJ1kw8nc0005xwjkAwniTnW1LOaa6pSaaml7iWUFZB
+bbpEZl1CCX0iQcyWQPwDDgLfF/2vGflZLZ+x/ytnhPG8HZw9HKzZxLth5DseB151DnjXr0HDDI5u7ZLsGOwXHt/M1Gw+7w7P
+L3Lfwh9aPu+/SJqnmjuWGKMMiD/Q/2H7WFoN9eMvP+7U+yNt/qoNv+WA+//J9j852V470X7af9l/PRQTlpvCBOYk4Qv2kPMD
+nqNy/nmeBn/Gc3edPU7PLqXHjFsHP7kR9fU6lITIgWnP7c4NjK7QxMtQI3hN3A3cL0DeaNTQTD1Qy+EmVBAf631oI+zMC1Xb
+KD0YNbNG35a3objWayaS9KqTdI4xAbOyVF9vO8cG3nIrX42r6jG2W9JIFK9s3dhDo0297cwNmPXycsKtPjF7qrfygHusJder
+V5wJ2r2lM82Ucbnr9IcTXCoL55K0sSYs2ysyW8H8atajXl77RtJOybguG3Y0ztTNPSdWz8xdwwZPWnrV6+vpAyQtNn7/xB/R
+e4ruY/Qcl9d+2gtXw+aS984FQtv/sIyX+qtT1ujVI+l4lD3WEgDvP/Iqu9dwn49Qpob1SpbvYrbX/F/A7f8IkG+ksst56qoK
+0iVFHIUaDz/SbvWcWv0s6hZlBjDFRbFSBEY4FXeGTsDRJXZmnIEth4YzMS+J13Cm85l51I3yiBJZw5ncAtRfbSwPvTULGm6t
+xrFB97b+QOF1T3lehqN8+wepOO2O/yQAAA==
+```
+
+```python
+import itertools as it,json,gzip,sys
+from collections import Counter
+def e(u,v):return tuple(sorted((u,v)))
+def K(U):return set(it.combinations(sorted(U),2))
+def es(X):return {tuple(f)for f in X}
+def sheet(n,W,R):
+ assert len(R)==n and all(len(set(L))==len(L)and all(0<=v<n and u!=v and u in R[v]for v in L)for u,L in enumerate(R))
+ X={(u,v)for u,L in enumerate(R)for v in L};assert {e(u,v)for u,v in X}==W
+ faces=sum(not L for L in R)
+ while X:
+  u,v=f=min(X)
+  while (u,v)in X:
+   X.remove((u,v));L=R[v];u,v=v,L[(L.index(u)+1)%len(L)]
+  assert (u,v)==f;faces+=1
+ U=set(range(n));c=0
+ while U:
+  todo=[U.pop()];c+=1
+  while todo:
+   for z in set(R[todo.pop()])&U:U.remove(z);todo.append(z)
+ assert n-len(W)+faces==2*c
+a=json.load(gzip.open(sys.argv[1],'rt'));p=a['p'];U=set(a['body']);B=es(a['stem']);X=a['probes'];L=a['anchors'];x,y=a['tips']
+Q=set(a['Q']);u,d=a['deleted'];b,t=a['bridge'];D0=set(L)|{x,y}
+assert (u,b,t)==(x,y,d)and D0&Q=={u}and U==D0|Q
+J=B&K(Q)|{e(u,d)};T={v for v in Q if sum(v in f for f in J)==len(Q)-1};O=Q-T
+F=J&K(O);assert len(T)==5 and len(O)==5 and all(sum(v in f for f in F)==2 for v in O)
+assert J==K(T)|F|{e(v,w)for v,w in it.product(T,O)}
+assert B==(K(D0)-{e(x,y)})|(J-{e(u,d)})|{e(b,d)}
+# The Hajós bridge ensures rank eight: a seven-word ties x to y in
+# the dense cap, then the bridge restores the removed inequality in Q.
+H=B|K({p,*X})|{e(p,v)for v in U}
+N={u:{v for v in U if v!=u and e(u,v)in B}for u in U};S=[]
+def visit(C,W,s):
+ if not W:S.append((s,tuple(C.get(i,-1)for i in range(max(U)+1))));return
+ R={v:{C[u]for u in N[v]&C.keys()}for v in W}
+ v=max(W,key=lambda t:(len(R[t]),len(N[t]),-t))
+ for j in range(8):
+  if j in R[v]:continue
+  C[v]=j;visit(C,W-{v},s);C.pop(v)
+for s in (0,1):
+ C={v:i for i,v in enumerate(L)}|{x:6,y:6+s}
+ visit(C,U-C.keys(),s)
+assert Counter(s for s,_ in S)=={0:25200,1:72000}
+for z in a['boards']:
+ n=z['n'];P=list(map(es,z['pages']));E=es(z['edges']);w=z['nine'];M=z['map'];p0=M[p];Q0=[M[v]for v in X]
+ assert set(M)==set(range(n))and e(p0,Q0[0])in E and {e(p0,u)for u in range(n)if u!=p0}<=E
+ assert {e(M[u],M[v])for u,v in H}<=E and not P[0]&P[1]and set.union(*P)==E
+ assert len(w)==n and all(0<=v<=8 for v in w)and all(w[u]!=w[v]for u,v in E)
+ for W,R in zip(P,z['rotations'],strict=True):sheet(n,W,R)
+ W0={M[u]for u in U};C0=E&K(W0)
+ L0=[{v for v in W0 if e(v,q)in E}for q in Q0];pass0=[0,0]
+ for s,t in S:
+  A={}
+  for u in U:
+   if M[u] in A and A[M[u]]!=t[u]:break
+   A[M[u]]=t[u]
+  else:
+   if any(A[u]==A[v]for u,v in C0):continue
+   P0=[set(range(8))-{A[x]for x in R}for R in L0]
+   if any(len(set(v))==3 for v in it.product(*P0)):pass0[s]+=1
+ assert pass0==z['extend']
+ print('actual triangle chart',n,len(E),list(map(len,P)),'exact surviving frame words',pass0)
+for z in a['caps']:
+ P=list(map(es,z['pages']));E=es(z['edges']);assert E==(K(range(9))-{(0,1)})|{(v,9)for v in range(9)if v not in (5,6)}|{(5,10),(6,10)}
+ for W,R in zip(P,z['rotations'],strict=True):sheet(11,W,R)
+ assert not P[0]&P[1]and set.union(*P)==E
+ print('true second terminal chart',11,len(E),list(map(len,P)))
+```
