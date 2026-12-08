@@ -904,3 +904,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [8 Dec 2026: Build a sparse clique-seven donor and an odd residual ring](2026-12-08-build-a-clique-seven-odd-residual-ring/README.md). Verified native 29/134 exact-nine donor with clique number seven; three overlapping copies give native 96/483 and a distinct exact-ten 84/483 K9-free quotient. Full quotient geometry UNKNOWN.
 
 - [8 Dec 2026: Pin either way on a genuinely shared Hajós comparison](2026-12-08-pin-a-real-hajos-residual-polarity/README.md). A native 34/162 exact-nine donor relay exposes both conditional polarities. Two 66/323 exact-nine assemblies share two actual labels; one real cross edge selects each opposite direction, with checked ablation.
+
+- [8 Dec 2026: Replay the residual end-cut barrier on both exact-ten quotients](2026-12-08-replay-the-residual-end-cut-barrier/README.md). Independently checked Agent A’s ten labelled footprints: the 57/324 and 84/483 exact-ten quotients are nonbiplanar; their native lifts remain valid. Every comparable end needs a real bridge-sheet cut.
