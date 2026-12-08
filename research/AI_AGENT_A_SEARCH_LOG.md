@@ -10213,3 +10213,138 @@ for a in json.load(gzip.open(sys.argv[1],'rt')):
  # hue within its rank-nine donor. A cross edge forbids both matches.
  print('literal universal vertex, pair-group conflict',n,len(E),list(map(len,P)),len(W),'allowed masks')
 ```
+
+### 8 December 02:59 UTC | Two clique blocks give a 32-label target with only five missing contacts in its drawn starter
+
+The earlier 71-label frame makes a literal nine-clique if a blocked pair is filled. Its frozen two sheets also give old paths on both sides of each one-anchor receiver. As a result a complete receiver on that interface could be turned into a standalone cone by identifying its terminals. Rather than narrow that interface, I built a different frame.
+
+**A native 11/46 frame** joins a five-clique to two separate triangles. Filling a single cross-gap does not make a nine-clique. It supports a complete rank-nine arm at actual probe **5** excluding both of its actual targets **8 and 10**. A second native rank-nine body fits the same frame and uses actual probe **6**. The full **33/168** layout has both original bodies on both layers and only four missing coverage spokes on the second arm.
+
+**Then remove the unneeded sixth port.** The new actual ten-label frame just has three ports on the left and two on the right. Both rank-nine donors use the right pair. Give the unused left probe 7 two direct contacts to the right pair. In nine colours the five-clique leaves at most four hues for the five ports. The two donors rule out the four cross matches involving probes 5 and 6, and the two real probe-7 edges rule out the other two. Thus the exact original **32/167** needs ten. A proper ten-word is included, with inherited edge maximum **−13**.
+
+The **native 32/162** starter contains the full donor bodies, a complete probe-5 gate, and one actual probe-7 direct contact. One further direct contact and four probe-6 donor labels remain: each such donor label can see 6 or both right targets. This is not a ten witness. The native start is the literal edge subset obtained by removing those five incidence edges from this exact target. The replay shows the rank and ten-colour proof, both verified layers of the native pieces, and exact remaining coverage. No lower-bound change is claimed.
+
+```text
+H4sIAAAAAAACA+1aTW/cOhL8LzpzAbFJUZJvu6f9D0HwMBvPMwzEdjKeLLAI/N+XXV2UKI3mwwne5cEHT1tik6LIZlV3zfxs
+jrvDw/7Y3P1snpu7IK7Z3z/sX5u7T59a5z+7/Cn4DPiM+OzwmfDZ43PA55g/Pfw9/D38Pfw9/D38Pfw9/AWeAk+Bp8BT4Cnw
+FHgG+AT4BPgE+AT4BPhEtEa0RrRGtEa0drjf4X7nfGtGzAQz0Uxnhp6DGRtDtF/CIMmJNyNmgpnOTDJDzxEmWO+g/XrMrcfc
+Bn56bybBSDSjfqO1jdY2Wttobb61RrVCG2gjbUebaHva0n80i9fznuN4juM5juc4nuN4juM5juc4nuMI+wv7C/sL+wv7C/sL
++wv7B/YL7BfYL7BfYL/AfoH9Iv0j/SP9I/0j/SP9O/pxzz033XPXPbfdJ7YnXvf0G+g32n3xFhJqA22k7WkH2tFsYD9Ehgj7
+CfuJBZXaRNvTDrSjWRtHOE5g/8D+gf0D+wf2D+wf2D+wf2S/yH6R/SL7RfaL7BfZr6N/R7+Ofh39OvrxeAjPh/CACE+I9Lzf
+837P+wPvD7w/8P7I69GuQ6v2s2uO+wxvClqudxkkXF53l31c7ucyfOW7CXfz/uX2vHr5vwSrrRny8t08YLM7PCk4/my+N3ed
+a+5fnl8O+RrnzyHaHWLPIVIc4gIh0Rz2r/vDf/fqjMPz5jBImgdB0DhsmcMCOn19fVNn71EPYjvwlu/9edg97f/+gG2Iu4bM
+/P7/2T0UvsKG6fbqNg8cIlt3fX/y+Op4dQ/yA7/tDvvnoz7zHz6HRpu3snneHR91X4xGgzqRRlcb0k2bcH7hbbHBT9dW23YE
+rmWh58UN1mBrvCI/0l2aKa0rZNYbA7VGPZ2Z0ainJUmQTGRckUU8QwJxBfoLsK9AnuCOmVwA8QLy5rcG7Rmkp+txC7QLWLc2
+zgboFjA8AdFbwTNtgWQFjv0ZcJQtUOz5vAoMZQMES6DOiBCr8z+f/JbbuTjo43SIy/GdD+65YxqnXMpvJVFV9jSnSHEjRcLb
+TImQXUxpitRpS5WWXElHLEKqNKRbph0lQs2vSjOupReLNKJKHxbpAs+UZ6KYI88s04Wa1tc0zoi0HZ5p264rWl7RcYk885vp
+d0235dr8Zlq16xWNqhVGFqxXq1j4m9XCFILv46AbwXE4hcjrjLQAzasRv8BUf6GSSOcqiQXsvud8tCfH5BxaL8/OBfT+rVR/
+46z9UspfncVfSv2vs8d2CVCxyU2lwHy2L7PNfPatfYUBN7DQWYxoz2DFb6X8GxjzrtS/wp41y10sBSrWu1gSzJh1wob+Aive
+gm3+FONyavf4rOn1kNNKQZ2QA06rgfzXIuHUdNOjrtBaQT8j/TrUEuI0Nc1zbV6Pu+OPDJf+pJAwGeYVz9FjO1cWl9JWREzz
+b3WzU9U87b5pEup9fkh+ipdsJduQbc5Kfcw2Zttlmx/rU7a5BPF9tn22Q7ZDtmO2o2ukbe7yYxrJ44l/m2uWs/O9mD1jZTFf
+RkGZb35MforHyuQp5xnnCef55unm2XZ4ZJ6aziy7Zuhq8gRHm6/w/UTfT+cZ7b3zI2zeie/R23vJYO8ro61DaG1dgrf1CPKm
+ZdXT4+vr4/ODctus7wwrDUfLj5f7//3xsPv2ilc4vOQtfnx5ttTfosPISMsSrTcByi0LTg2j/DYjma9DRKFcIVGAGC3gBFVN
+i1hIZfM/IShtcq4lsQHadQMoCQVnJBFQ3npXjiCgTyNpIoARATYU8hLvJvgMqI2mOqpDHCYCW6ywXJ26ErH9DIoWvwVKxdXA
+KW6ikRFPUDB2RGJ9aNQBuwJXRLiO4aWB1aJuixU2IvxGA1NdUAckySGIXqFCr2lB9N8Bbd2cGCFwDZIT9g/uBWUTHoqgV7cB
+g3cFf9gPtzQhV4EBQ0QmRLql4HNsYWQ2knSbWxSkhXI7bE5ZZ2BMwEPtrXsDW42nYFYBwWlo2d4rBJGOFaFs5XvscNLRO2x7
+YGqBjQvY7q6iK1y1HLukO2PFwzoMRhREyaStldwA2+DhExh1ESMEvdfRO1gITtclo0jo2LuSUoBSsALE8uQqdkhoGdxEMBFX
+szIGdCIo6UZiKyf5rXOFyYJga2XmjcIjUiDO4I60k68SAiSh32jBmdPlNxVw7n982d9/6O2/qrdfENorTf1DTf9Q0z/U9L9M
+Tf99cXO8Uds8FTU31UxZoMgJbhQ4WALAuSMfto7yhuK0OKqnCtPVI7c+Youjde0IlaNzw1EZzxyBm0K/CvVFaG+E8jqE/VbI
+boToZmgi9K5rmDXNvVe2nClpyUUVCb2DcGqqWZJLTSNX6OOELuKKHq7p6v0ZfX0B7xWcn4HvSbmoYfkC7J7AbXcGNldweQKP
+/bZOvoa5m+Grgq1l/c2qvtT0A744alloBRRakd8JauU/VDW94K/U9H8+fv2qCZ1GagZEhIM+rdTEwMkbvn+65Zun76+Ycvq8
+LMC1kL5/POy/HPVZ81dk+fbjcf9kSI37OFHWhv+gTel/gyXoI65LU1+aemvq56axNJnSKPOAPLbcCzvGOpOXr/e3Fvu5cE8o
++XOV3teF/2gVvtb/UDY8lQ2hshGobEQqGx2VjURlgwqAKhyqCEDh8FQ4dCY6oWCKgkRTFKQzRUESFYWeisJgioJQUQitKQrB
+m6IQRBWFt1sUgXElCKzVgAtSgLAwLEryiRQwOitIPAUAlP/EaqvY/DAz31Dq+kAGdRNvSZEKWtbnKBvJRKEiQ1aBQp1iYi/q
+AcQbq2jTVB5OPGvVZ6CI0FER0GLRlZSNNT2ox1mFLvbNbajyQGfVIfBbi24wEAqy5Ca2C3As3DXiyMlcBqa5egP84BtilvsE
+qMCvjNWrx9ix0Bm74ZYV/9q/qvw3636daykmohXlXLZS9Fs5ivpSrPwaWParBmn1t+Vl3kRKW+fEct7j9w99+ebAJB+hvDAD
+vmNlbgIBiXKoGEZHaYsi4CcKKSyGNYeMAXWn8A+uLDp9USko7TAuhEHROhb8sXADFRbKbxUdWKGNOnzKWqBtlPQ9FfGHOQnq
+80JaOjYpiEqSnwmlSMe+gLIBdMlZoCJALaB2RAR9m36XgUJfkeqfht26uc2/DLdNOv3y9fH7jz1+nsJfMHx8sXbyw4/F115Y
+uFUdUlcgtTCSbqgx3jH5YZrd1ozW2xXPbBE353RbrmzIMC/51jouVrCsHRKflx+HL/sNhVrZaJxWJY+AjCdxsqZEM/VhIeZk
+ophCU6Yv2xxHYBQnDTAPri3qM2FQRzOg4HIM6AJw7MrSu2UIt87EUvxIy17ZeUKevW802dRWyNkS2VWLH2/lQ/n2f++0/8Lw
+KgAA
+```
+
+Portable replay: decode the preceding block to `receipt.json.gz` and pass that filename to the script below.
+
+```python
+import gzip,json,itertools as it,sys
+def e(a,b):return tuple(sorted((a,b)))
+def es(U):return set(map(tuple,U))
+def K(V):return set(it.combinations(sorted(V),2))
+def joinpent(V,E,k):
+ A={v for v in V if sum(v in f for f in E)==len(V)-1};C=V-A
+ assert len(A)==k and len(C)==5 and E==K(A)|{e(a,b)for a,b in it.product(A,C)}|E&K(C)
+ assert all(sum(u in f for f in E&K(C))==2 for u in C)
+def planar(n,P,R):
+ T={(a,b)for a,S in enumerate(R)for b in S};assert len(T)==2*len(P) and {e(*f)for f in T}==P
+ assert len(R)==n and all(len(S)==len(set(S))and all(a in R[b]for b in S)for a,S in enumerate(R))
+ z=sum(not S for S in R)
+ while T:
+  a,b=s=min(T)
+  while (a,b)in T:
+   T.remove((a,b));S=R[b];a,b=b,S[(S.index(a)+1)%len(S)]
+  assert (a,b)==s;z+=1
+ c=0;V=set(range(n))
+ while V:
+  A=[V.pop()];c+=1
+  for u in A:
+   for v in set(R[u])&V:V.remove(v);A.append(v)
+ assert n-len(P)+z==2*c
+def score(N,E,bags,par):
+ ch=[[]for _ in bags]
+ for j,p in enumerate(par):
+  if p>=0:ch[p].append(j)
+ def rec(i):
+  U=sorted(bags[i]);over=set()if par[i]<0 else bags[i]&bags[par[i]]
+  own=E&K(U)-K(over);du=[x for x in U if x not in over]
+  children=[(sorted(bags[j]&bags[i]),rec(j))for j in ch[i]]
+  best={}
+  for m in range(1<<len(U)):
+   S={v for j,v in enumerate(U)if m>>j&1}
+   C=len(S-over);z=sum(u in S and v in S for u,v in own)-6*C
+   cells={min(3,C):z}
+   for boundary,f in children:
+    k=tuple(v for v in boundary if v in S);Z0=f[k]
+    Y={}
+    for a,w in cells.items():
+     for b,x in Z0.items():
+      c=min(a+b,3);Y[c]=max(Y.get(c,-99999),w+x)
+    cells=Y
+   key=tuple(sorted(S&over));D=best.setdefault(key,{})
+   for k,w in cells.items():D[k]=max(D.get(k,-99999),w)
+  return best
+ # Verify all edges are covered; occurrence bags have connected support.
+ for u in range(N):
+  nodes=[i for i,U in enumerate(bags)if u in U];assert nodes
+  assert sum(par[x] not in nodes for x in nodes)==1
+ assert set.union(*(E&K(U)for U in bags))==E
+ return rec(0)[()][3]
+
+
+Z=json.load(gzip.open(sys.argv[1],'rt'));a=Z['target'];E=es(a['edges']);n=a['n'];F=es(a['frame'])
+F0=K(range(8))|K([0,1,2,3,4,8,9]);assert F==F0|{(7,8),(7,9)}
+for g in a['arms']:
+ D=set(g['donor']);p=g['q'];joinpent(D,E&K(D),6)
+ assert all(e(p,u)in E or {e(u,8),e(u,9)}<=E for u in D)
+# K5 uses five distinct colours disallowed at all five ports. The arms
+# forbid each of 5,6 matching 8 or 9; both possible matches for 7
+# are forbidden natively. Hence five more colours are required.
+w=a['ten'];assert len(w)==n and all(0<=x<10 for x in w)and all(w[u]!=w[v]for u,v in E)
+g=score(n,E,list(map(set,a['bags'])),a['parents']);assert g<=-12
+print('exact reduced graph',n,len(E),'inherited edge maximum',g)
+def replay(b):
+ n=b['n'];P=list(map(es,b['pages']));E=es(b['edges']);assert P[0]|P[1]==E and not P[0]&P[1]
+ for U,R in zip(P,b['rotations'],strict=True):planar(n,U,R)
+ if 'nine'in b:
+  w=b['nine'];assert len(w)==n and all(0<=x<9 for x in w)and all(w[u]!=w[v]for u,v in E)
+ return E
+b=Z['frame'];E0=replay(b);assert E0==K(range(8))|K([0,1,2,3,4,8,9,10])
+b=Z['native'];J=replay(b);assert J&K(range(11))==E0
+for g in b['arms']:
+ D=set(g['donor']);joinpent(D,J&K(D),6)
+ assert sum(e(g['q'],u)not in J and not {e(u,8),e(u,10)}<=J for u in D)==(0 if g['q']==5 else 4)
+b=Z['reduced'];J=replay(b);assert F0<=J and ((7,8)in J)!=((7,9)in J)
+for q,D in zip(b['qs'],b['donors'],strict=True):
+ D=set(D);joinpent(D,J&K(D),6)
+ assert sum(e(q,u)not in J and not {e(u,8),e(u,9)}<=J for u in D)==(0 if q==5 else 4)
+print('verified literal 11/46, 33/168, 32/162')
+```
