@@ -726,3 +726,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-08 | Two dense reserve gaps give 32 native 10/42 caps with an isolated true reserve; a long gate now has a native 20/101 first receiver. Balanced and actual-cut-tip 6+2 originals are exact 93/530 and pass inherited density. | [Quiet reserves and a true first receiver](2026-12-08-make-one-dense-reserve-quiet-before-the-three-anchor-graft/README.md) |
 
 | 2026-12-08 | A’s 27/145 synchronised original cannot split: right half 13/62 exceeds the separated-page cap 60. The 26/142 sibling instead needs two actual 16-vertex triangulations in its right half, with opposite isolated tips. | [Separate the real Ore-mode right half](2026-12-08-separate-the-right-half-of-the-synchronised-Ore-modes/README.md) |
+
+- [The original synchronised 26/142 target is nonbiplanar](2026-12-08-certify-the-synchronised-26-by-its-forced-right-triangles/README.md): exact 17/84 right-half reduction forces two opposing 16-label triangulations; the necessary face formula independently verifies UNSAT by DRAT. This is not a closure of altered receivers.
