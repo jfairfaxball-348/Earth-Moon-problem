@@ -730,3 +730,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [The original synchronised 26/142 target is nonbiplanar](2026-12-08-certify-the-synchronised-26-by-its-forced-right-triangles/README.md): exact 17/84 right-half reduction forces two opposing 16-label triangulations; the necessary face formula independently verifies UNSAT by DRAT. This is not a closure of altered receivers.
 
 - [Roomier split branches with actual shared labels](2026-12-08-build-roomier-split-branches-on-the-real-starter/README.md): native 12/55, 12/51, 12/46 and an original 11/45 opposed-port first cap; exact 96/553 with hereditary Euler score −15, full geometry unverified. Geometry changes the receiver and its starter, not just the pinned split.
+
+- [Native profile-first 12/57 caps and shared-root routing](2026-12-08-design-native-frames-around-actual-cut-profiles/README.md): four native four-hole caps let the actual cuts choose their missing clique–rim or clique edges. The original 96/553 uniform tip grid is nonbiplanar by the shared-root profile obstruction, not an Euler failure. Includes actual quiet starters and 18/83 loose cartridges.
