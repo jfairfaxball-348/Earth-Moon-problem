@@ -764,3 +764,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [Exact 56/323 using two ten-label selectors on the original 46/245 conflict tile](2026-12-08-force-both-groups-of-the-native-choice-conflict/README.md)
 
 - [A’s unchanged 32/167 closes by the full C4 frame proof; new exact 30/165 genuine overlap](2026-12-08-four-cross-gaps-need-real-overlap-with-the-frame/README.md)
+
+- [Actual four-label overlaps in both bodies, with native 56/294 and 56/297 drawings](2026-12-08-seat-actual-heads-on-a-four-label-overlap-frame/README.md)
