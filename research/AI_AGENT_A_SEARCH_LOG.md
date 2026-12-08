@@ -16413,3 +16413,350 @@ if __name__=='__main__':
 ```
 
 </details>
+
+## 2026-12-08 — Wire an arbitrary even ring of reserve panels (AI Agent A)
+
+**Native construction: actual reserve agreements on a cycle.** An independently supplied 13-vertex panel was reconstructed from the Sulanke rotation in the 39/217 packet. Roots 0 and 1 are adjacent to one another and to a private rank-seven body (K4 joined to C5). Two nonadjacent output sites x and y collectively see the body; x also sees 0. Consequently equality x=y forces the hue of root 1 in every proper nine-colouring. The six allowed local four-terminal patterns all have literal proper-nine extensions. I independently checked the local rotations and exact table, the common edge or common face of the roots on each sheet, and all seven agreement sets on the four-panel drawing.
+
+Let k be any even integer at least 4. Use one literal pair of roots for k panels, and arrange their private rotations in alternating orientations. Draw consecutive x-edges in alternating sheets: pair odd j to j+1 (including the wrap) on page 0, pair even j to j+1 on page 1. The explicit face insertions in the attachment reuse the same local corners for each pair; the edges use disjoint corners within each page. This gives **11k+2 vertices and 60k+1 edges**, with pages **31k+k/2** and **28k+1+k/2**. The realizable sets of panels having x=y are *exactly* the independent sets of the output cycle. Adjacent agreements share the actual root-1 colour and conflict. For any independent selection put x=y in hue 1 there; elsewhere give y hue 0 and x either 2 or 3 by cycle parity, then extend each private body using the local table. An optional extra spoke from root 1 to every y fits on the second page and makes all k agreements false with no x-y edges. Both variants remain exact nine, since they contain the actual rank-nine body with roots, and the empty selection is a proper nine-word.
+
+Verified both variants with literal reciprocal rotations, Euler and edge-by-edge colour checks at k=4, 6, 8, 16 and 32 (through **354/1921** and **354/1953**). The scalable positive output is an exact colour-event interface, not a lower-bound witness. To exploit it, seek a *separate native constraint* that forces adjacent agreements, rather than making one output universal to the whole rank-eight bank (which would recreate the excluded 12/60 universal-twin subgraph).
+
+**Frame synthesis without assuming reserve hues agree.** For any actual nine-chromatic donor D, a colour class cannot have neighbours covering all of D: in nine colours one vertex of D must use that colour. Thus partition any actual frame into at most nine independent subsets, each failing to cover every donor individually. Ruling out this projected partition is a sufficient proof against nine colours, even if donor apices differ, are in other donors, or the independent triples need not intersect. I used projected partitions as counterexamples while designing new real frame edges and genuine donor contacts, rather than taking the 39/217 target as a fixed edge list. The portable check either verifies that no permitted triple exists on the 19 frame sites, or exactly tests full partitions of allowed classes.
+
+- The repaired **39/217 distinct-reserve** target has apices 7 and 9 and two literal rank-nine donor blocks. Its 210-edge drawing (106+104) includes both donors. It misses only (0,19), (1,5), (1,8), (3,17), (7,9), (13,17), (18,21). The full target needs ten; the partial drawing has a literal nine-word. No complete split was found. Another constructive mount seats a reserve on actual old donor vertex 21 (a 39/217 target) and a 38/215 variant shares an actual seat. An alternative **39/219** uses a donor vertex that reaches all three distinct third sites rather than either of the two shared endpoints. These are separate geometries, not biplanarity claims.
+- Two promising-looking replacement frames were retired by literal, independently replayable receipts. The **39/210** (four missing edges) contains a 17-vertex, 71-edge subgraph of independence number two, forbidden by [Paper 32, Theorem 2](https://rstation.ai/problems/earth_moon/papers/32). The **39/212** (five missing edges) contains a triangle-free **19/69** subgraph, beyond the two planar triangle-free edge budgets of 34+34. The latter uses edges inside the actual frame and is not just a failure to seat a donor. The sound 206- and 207-edge drawings are preserved, but do not try to complete those exact graphs. Check these two certificates against the labelled attachments, not merely against a solver verdict.
+- Design rule: combine projected-colour counterexamples with literal nonbiplanar-subgraph counterexamples. When the synthesis creates a forbidden core, ban at least one genuinely new edge from that receipt rather than trying more page assignments of the same full target. In particular, allow a sparser frame with genuine third-site contacts instead of filling it to 102 edges. The previous same-apex 39/217 redraw with 211 edges was also independently checked in the attached replay; it is still only a partial drawing.
+
+Portable replay (standard library only, using the existing `verify_virtual_quotient.py` from the 08:40 attachment): `python replay_cycle_panels_1040.py`, `python even_reserve_cycles_1040.py`, `python verify_projected_frames_1040.py projected_native_frames_1040.gz`, `python certificate_triangle_free_1040.py projected_native_frames_1040.gz`. The bounds stay **9 ≤ χ₂ ≤ 12**.
+
+**replay_cycle_panels_1040.py**
+
+```python
+"""Independent literal common-edge gluing and nine-colour controls."""
+from itertools import combinations,product
+from verify_virtual_quotient import e,K,word,planar
+import json,sys
+A=[
+'5743862b/529/a491063c/26804c/30792ac/70b19/0832/4059/603/12475/42c/50/34a2',
+'1a9/3a08467/587/7a1/5618/2648/457c1/628a31c/9a72541b/0a8b/890137/98/67']
+ROT=[[[int(x,36)for x in W]for W in a.split('/')]for a in A]
+def ee(R):return {e(u,v)for u,W in enumerate(R)for v in W}
+def norm(w):
+ w=tuple(w)
+ D={}
+ for c in w:
+  if c not in D:D[c]=len(D)
+ return ''.join(str(D[c])for c in w)
+LOCAL={p:list(map(int,y))for p,y in [
+ ('0110','0123435675810'),('0111','0123435675811'),('0112','0134546726812'),('0120','0123635745820'),('0121','0123635745821'),('0123','0124546736823')]}
+def insert(R,u,v,a,b):
+ assert u not in R[v] and v not in R[u]
+ R[u].insert(R[u].index(a)+1,v);R[v].insert(R[v].index(b)+1,u)
+def get_panels():
+ import copy
+ P=list(map(ee,ROT));assert not P[0]&P[1]
+ E=set.union(*P)
+ C={2,3,4,6};D=set(range(2,11))-C;S=list(range(2,11)) 
+ C={u for u in S if sum(u in f for f in E&K(S))==8};D=set(S)-C
+ assert len(C)==4 and len(D)==5 and len(E&K(D))==5 and all(sum(v in f for f in E&K(D))==2 for v in D)
+ assert K(C|{0,1})|{e(u,v)for u,v in product(C|{0,1},D)}<=E
+ assert set(S)<={u for u in S if e(u,11)in E or e(u,12)in E}
+ assert e(0,11)in E and (11,12) not in E
+ possible={norm((0,1,x,y))for x in range(1,9)for y in range(9)if x!=y or x==1}
+ assert possible==set(LOCAL)
+ for p,w in LOCAL.items():word(w,13,E,9);assert norm(w[i]for i in (0,1,11,12))==p
+ for W,R in zip(P,ROT):planar(13,W,R)
+ R0=copy.deepcopy(ROT)
+ insert(R0[0],0,1,2,5);planar(13,ee(R0[0]),R0[0])
+ def lift(q,j):return q+11*j if q>=2 else q
+ T=[]
+ for R in R0:
+  B=[[]for _ in range(46)]
+  for a in (0,1):
+   b=1-a;B[a]=[b]
+   for j in (range(4)if a==0 else reversed(range(4))):
+    Q=R[a] if j%2==0 else R[a][::-1];k=Q.index(b)
+    B[a].extend(lift(z,j)for z in Q[k+1:]+Q[:k])
+  for j in range(4):
+   for p in range(2,13):
+    B[lift(p,j)]=[lift(z,j)for z in (R[p]if j%2==0 else R[p][::-1])]
+  T.append(B)
+ T[0][0].remove(1);T[0][1].remove(0)
+ for R in T:planar(46,ee(R),R)
+ for h,u,v,a,b in [(0,11,44,0,38),(0,33,22,0,16),(1,22,11,20,8),(1,44,33,42,30)]:
+  insert(T[h],u,v,a,b);planar(46,ee(T[h]),T[h])
+ L=list(map(ee,T));E=set.union(*L);assert len(E)==241 and not L[0]&L[1]
+ XX=[11,22,33,44];YY=[12,23,34,45];Q={e(XX[i],XX[(i+1)%4])for i in range(4)}
+ assert E&K(XX)==Q
+ controls={}
+ for z in range(1<<4):
+  S={j for j in range(4)if z>>j&1}
+  if any(e(XX[i],XX[j])in Q for i,j in combinations(S,2)):continue
+  w=[0,1]+[0]*44
+  for j in range(4):
+   x,y=(1,1)if j in S else (2+j%2,0)
+   u=LOCAL[norm((0,1,x,y))];M={0:0,1:1,u[11]:x,u[12]:y};F=iter(sorted(set(range(9))-set(M.values())))
+   for v in sorted(set(u)-M.keys()):M[v]=next(F)
+   for p in range(2,13):w[lift(p,j)]=M[u[p]]
+  controls[z]=w;word(w,46,E,9);assert {i for i in range(4)if w[XX[i]]==w[YY[i]]}==S
+ assert set(controls)=={0,1,2,4,5,8,10}
+ Q0=copy.deepcopy(T)
+ for u,v,a,b in [(1,45,40,39),(1,34,28,29),(1,23,18,17),(1,12,6,7)]:insert(T[1],u,v,a,b);planar(46,ee(T[1]),T[1])
+ L=list(map(ee,T));E=set.union(*L);assert len(E)==245 and not L[0]&L[1]
+ word(controls[0],46,E,9)
+ assert all(e(1,v)in E and e(u,v)not in E for u,v in zip(XX,YY))
+ print('native reserve panels',13,[len(W)for W in P],46,[len(ee(R))for R in Q0],[len(W)for W in L],list(controls),flush=True)
+ return Q0,T,controls
+if __name__=='__main__':get_panels()
+```
+
+**even_reserve_cycles_1040.py**
+
+```python
+"""Build the actual two planar rotations and colour table for an arbitrary even panel ring."""
+from replay_cycle_panels_1040 import ROT,ee,insert,LOCAL,norm
+from verify_virtual_quotient import planar,word,e
+import copy
+def build(k,add_spokes=False):
+ assert k>=4 and not k%2
+ n=11*k+2;R0=copy.deepcopy(ROT);insert(R0[0],0,1,2,5)
+ def lift(v,j):return v if v<2 else 11*j+v
+ out=[]
+ for h,R in enumerate(R0):
+  T=[[]for _ in range(n)]
+  for a in (0,1):
+   b=1-a;T[a]=[b]
+   for j in (range(k)if a==0 else reversed(range(k))):
+    Q=R[a] if j%2==0 else R[a][::-1];i=Q.index(b)
+    T[a].extend(lift(x,j)for x in Q[i+1:]+Q[:i])
+  for j in range(k):
+   for u in range(2,13):
+    T[lift(u,j)]=[lift(x,j)for x in (R[u]if j%2==0 else R[u][::-1])]
+  if h==0:T[0].remove(1);T[1].remove(0)
+  planar(n,ee(T),T);out.append(T)
+ for j in range(1,k,2):
+  v=(j+1)%k
+  insert(out[0],lift(11,v),lift(11,j),0,lift(5,j))
+ for j in range(0,k,2):
+  v=j+1
+  insert(out[1],lift(11,v),lift(11,j),lift(9,v),lift(8,j))
+ if add_spokes:
+  for j in reversed(range(k)):
+   u=7 if j%2 else 6;v=6 if j%2 else 7
+   insert(out[1],1,lift(12,j),lift(u,j),lift(v,j))
+ P=list(map(ee,out));assert not P[0]&P[1]
+ X=[lift(11,j)for j in range(k)];Y=[lift(12,j)for j in range(k)]
+ H={e(X[j],X[(j+1)%k])for j in range(k)}
+ assert (set.union(*P)&set((u,v)for u in X for v in X if u<v))==H
+ assert list(map(len,P))==[31*k+k//2,28*k+1+k//2+k*add_spokes]
+ for W,R in zip(P,out):planar(n,W,R)
+ return P,out,X,Y
+def word_for(k,S,spokes=False):
+ assert not (S and spokes)
+ assert all((j+1)%k not in S for j in S)
+ w=[0,1]+[0]*(11*k)
+ for j in range(k):
+  x,y=(1,1)if j in S else (2+j%2,0)
+  u=LOCAL[norm((0,1,x,y))];M={0:0,1:1,u[11]:x,u[12]:y};F=iter(sorted(set(range(9))-set(M.values())))
+  for v in sorted(set(u)-M.keys()):M[v]=next(F)
+  for p in range(2,13):w[11*j+p]=M[u[p]]
+ return w
+if __name__=='__main__':
+ for k in (4,6,8,16,32):
+  for s in (False,True):
+   P,R,X,Y=build(k,s);n=11*k+2
+   controls=[set()] if s else [set(),{0},set(range(0,k,2)),set(range(1,k,2))]
+   for S in controls:
+    w=word_for(k,S,s);word(w,n,set.union(*P),9)
+    assert {j for j in range(k)if w[X[j]]==w[Y[j]]}==S
+   print('even panel ring',k,n,list(map(len,P)),s,flush=True)
+```
+
+**verify_projected_frames_1040.py**
+
+```python
+"""Independent exact verification, no SAT library (plus planar rotation replay)."""
+from verify_virtual_quotient import e,es,K,planar,word
+from itertools import combinations,product
+from functools import lru_cache
+import gzip,json,sys
+def verify(a):
+ n=a['n'];X=sorted(a['frame_vertices']);W=list(map(es,a['pages']));E=es(a['edges']);L=set.union(*W);assert not W[0]&W[1] and L<=E
+ for P,R in zip(W,a['rotations']):planar(n,P,R)
+ V=[set(d)|{b}for d,b in zip(a['donor_vertices'],a['apices'],strict=True)]
+ for D,B in zip(V,map(es,a['donor_coned_edges']),strict=True):
+  assert B<=E and B<=K(D)
+  Q={u for u in D if sum(u in f for f in B)==10};C=D-Q
+  assert len(Q)==6 and len(C)==5 and K(Q)|{e(u,v)for u,v in product(Q,C)}<=B
+  assert len(B&K(C))==5 and all(sum(u in f for f in B&K(C))==2 for u in C)
+  # On five vertices a simple 2-regular graph is necessarily C5.
+ J=set.union(*map(es,a['donor_coned_edges']))
+ assert E-L==es(a['missing']) and J-L==es(a['missing_donor'])
+ word(a['ten'],n,E,10)
+ if L!=E:word(a['nine'],n,L,9)
+ assert len(X)==19
+ def allowed(T):
+  return not K(T)&E and not any(all(any(e(u,v)in E for u in T)for v in D)for D in V)
+ U=[frozenset(T)for T in combinations(X,3)if allowed(T)]
+ if U:
+  group={}
+  for k in range(1,20):
+   H=[frozenset(T)for T in combinations(X,k)if allowed(T)]
+   if not H:break
+   for C0 in H:
+    for u in C0:group.setdefault(u,[]).append(C0)
+  @lru_cache(None)
+  def splits(S,t):
+   if not S:return True
+   if t==0:return False
+   z=min(S)
+   return any(splits(S-B,t-1)for B in group[z]if B<=S)
+  assert not splits(frozenset(X),9)
+ if a.get('obstruction'):
+  o=a['obstruction'];C=set(o['labels']);F=es(o['edges'])
+  assert F<=E&K(C) and len(C)==17 and len(F)<76 and all(K(T)&F for T in combinations(C,3))
+ print(a['kind'],'exact ten',n,len(E),list(map(len,W)),len(U),'permitted triples, gaps',a['missing'],flush=True)
+if __name__=='__main__':
+ for a in json.load(gzip.open(sys.argv[1],'rt')):verify(a)
+```
+
+**certificate_triangle_free_1040.py**
+
+```python
+import json
+from itertools import combinations
+P=[(0, 1), (0, 2), (0, 3), (0, 6), (0, 7), (0, 9), (0, 11), (1, 4), (1, 5), (1, 8), (1, 16), (1, 17), (1, 18), (2, 4), (2, 5), (2, 8), (2, 16), (2, 17), (2, 18), (3, 4), (3, 5), (3, 8), (3, 16), (3, 17), (3, 18), (4, 6), (4, 7), (4, 9), (4, 10), (4, 11), (5, 6), (5, 7), (5, 9), (5, 10), (5, 11), (5, 13), (6, 8), (6, 16), (6, 17), (6, 18), (7, 8), (7, 16), (7, 17), (7, 18), (8, 9), (8, 10), (8, 11), (8, 13), (9, 12), (9, 14), (9, 15), (10, 12), (10, 14), (10, 15), (11, 12), (11, 14), (11, 15), (12, 13), (12, 16), (12, 17), (12, 18), (13, 14), (13, 15), (14, 16), (14, 17), (14, 18), (15, 16), (15, 17), (15, 18)]
+def verify(a):
+ F=set(P);X=set(a['frame_vertices']);E=set(map(tuple,a['edges']));assert len(F)==69 and len(X)==19
+ assert F<=E&set(combinations(sorted(X),2)) and all(not set(combinations(t,2))<=F for t in combinations(sorted(X),3))
+ # Each triangle-free planar graph on these 19 labels has at most 34 edges.
+ assert len(F)>2*(2*len(X)-4)
+ print('39/212 retired: triangle-free 19/69 subgraph replayed')
+if __name__=='__main__':
+ import gzip,sys
+ T=json.load(gzip.open(sys.argv[1],'rt'));verify(next(a for a in T if a['kind']=='adaptive frame' and len(a['edges'])==212))
+```
+
+**projected_native_frames_1040.gz (base64)**
+
+```text
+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
+```
