@@ -10479,3 +10479,154 @@ for b in Z['native']:
   if k==50:joinpent(set(D),E&K(D),6)
  print('native anchored geometry',b['n'],len(E),marks)
 ```
+
+### 8 December 03:06 UTC | Use a sparse two-root receiver for one of the smaller frame's choices
+
+Keep the compact, anchored two-target arm at actual probe 5. Instead of using a second compact two-target arm, draw **6–8** into the specification and make the other arm rule out only **6=9**. The new arm has the sparse two-turn rank-nine body and **two genuine old frame anchors**. In particular its one uncovered body role is now an actual left-clique label, which the old frame already connects to both terminals.
+
+The resulting **49/280** original is exactly ten-colour: the two arms and the actual direct contacts leave the five ports pairwise distinct in any hypothetical nine-word using five other colours on the left clique. It has a literal ten-word and an inherited maximum of **−13**. Its full split is **unverified**.
+
+There is a native **39/213** receiver prefix on the real modified frame with five of its original edges still missing, including two donor-body edges. A separate native **39/212** drawing preserves all 148 body edges. Letting the receiving splits choose their actual endpoint assignments then gives native **39/213** with the full modified frame and all 148 body edges, but with five donor labels still seeing neither terminal. This last layout uses different receiver contacts from the exact original. The replay checks each piece separately.
+
+```text
+H4sIAAAAAAACA+1cYW/cNg/+L/6sAZYoyXb/ylAMaXrrAqTJkGTD+2Lofx/58JHPd/Ull/SadOh92DFnk5Ilk3zI59T90z1c
+3H3aPHTv/uluund5Ct3m46fNfffu11/7EN8H/Uz4FHxmfBZ8VnwO+BzxObl+76pund08094HyD5CNrOICSImiJggYoKICSIm
+iME1J3zG3kV04ebR7aMPEH2E6ENEHyP6INFGSZgvYb6E+RLmS5gvYb4UXBMLSr6g5AtKvqDkC0q+IBU+RPYxsDzBFIIpBFMI
+ppDgd22KjLsZdzPuZtzNuFtwveB68VUXX3XxVRdfdfHlFl9u8eUWX26FdcWo1RekIrpILrILqriV+D0pLipEdvPsQ2KVQ/BP
+sxr5idc0+quY/NvUviVxwW/VxQAhrinRhWtKdkGV0cUEkV0TL2byFzP5i5n8xUz+YmJPn+npND29pqfb9PSbno7T03N6uk7v
+mxmb0zWva27X/K45XvO85nr0vZhol2iXaJdol2iXaJdoJ9QX6gv1hfpCfaF+pl6mXqZepl6mHj0n0llipd5AvZEx07vLmEyU
+QpkpC2WlHChHSo6TOU6mXaZdpl2mHZwrRc4XOV/kfJHzRc4XOV/kfJHzRfeplGifaJ9on2iXaJdol2Y7xIFJ2iMSTFJfqI/Q
+SMLxheMLn084j3Ae4TzCeTL1M/Uz9TP1M/Uz9Qv1CvUK9Qr1CvUq79f5O4LLZKYslNAbOM7IcRiTwmwuTOcSfV9Mtu+ZslBW
+yoFypJxcYr+E+2oyUxbKSjlQjpSTS7cX2gnthHZCO6Gd0E5ol6mfqZ+pn6mfqZ+pX6hXqFeoV6hXqMd9FKZKGag3Um/y6zn6
+fpoUykxZKCvlQAlYIPpkwk8m/mQCUCYCZUJQFuoJ9YR6Qj2hXub9zPuZ9zPvF15n7s+DXX8fuoeN1g6a/RUwgz5jGINiVtCa
+Ad8Ve/RvXbte1R3FnQl/ab7Rewruamn3zF5zl963az2u9bgb7T+d6fe7i8+blxcnz601jq8STgvzS7jeh1bdhcvbz39eXKJo
+i333LoYuRhW9yqTSvovKpDKrFJVFZVZZVRaVg8qqclQ5qJxUjqFLNtz0JXT3f17c3W9sBtGhVVN0ZK0Okw6g8yQdV4dX7WSz
+qtBJVUNTYKdTa0brTENn1Ik1D3Vqpuml02k1u3Q6qyaXTifV3II1SO+LkOiLkOSLEPFFSPZFSPFFSPVFyOCL0NjCImTyRWR7
+SB0v23PpeBoLXdLx1Ne7pOOoT3dJ7dWnu6T26tNdUnv16U7MftRN+Hh7c3uHWtiKzgDcD0DhAMwMQEgHR3XFAIAMgJmAZB6Q
+egMSqebQgIwZkK8CsklAbgjICAH5ICBaA2ItzBF2cXP5hz+KRYc6cXd/eXun7+cXe7sfLj61il2fQu0Rf+o4dPpifx21gqp6
+T60CnjlBoT6+ot1B5dEVqr9tbh5sGb/YErGd7/Ud3F5/1GumNoWi0a2r0UjUQNNFllBqKEMomnCmUDXqNZB1Pg1AjTLdgxrq
+EOoY6hQGzQYa4Bq5GpgafRpoukVDGDS6upuLh6u/La+gC5JTdEHRVy9uLTR3e/EBxEeQ8btmpuSPkoj5LGWI/AR+1jOEf6LV
+d8to1Z+oehVdvaitXmtu2xFvOZK3HPQ6We81Jq+n5+4iej8RvVlI3k+kuNN55GXLkbyfSNNO55HWGhCfQU7aT9BNIj0j0jVM
+0k5oJ+Mp+o/oe/JYH7Laf6TZDi8psp42yb4lUT9RH+/t2X2LcJ5j+5dM/UUfM1COy76mUK/1N3X+DueIbIIjvS+ybt7vgyJ9
+KjGuEwP7NfqUeky/8qP3H4f6i5f2E8/tHxb9wmqf8FRf0PqAVuejvgeGETRmvFhHgXIg4b8sye+l93E1L7f8e+LM+4LU982p
+bi/FfXMqq3upaic1LVLQuEaVtJTSUsIiBeS1UD82pFdCeCdkV0L1UIgeCMmdUHws9PZDbSfEDoXSfgghVPSPuZ46vpLaK5rG
+vdqoVTlP1jXHFTSHypfxx6gz9nnI/DjP+BVO7+DzCi4fwuF9/N3H3R28/UZ8XcNVOYCjh3BzHw/38G/Gu2ENxxpereDTDg4t
+cOcQzoyP4YfjhvUfVzcbMCgVvEgPBiWBBdHA0U7O2ZGIOxHMijY++JYbO0J+JTX+xHrEh4uHv+5BEHy+ur+/uvlk4MSnru5U
+tf1AMENgQcN5+fDXxfVv1xcfNtcGaSut5fdqd9l3Y9L0eNf64kfYaam9ob671d26ur1xAMfEZjADq614sNdDRLeFDHgdvvG1
+/S7luG7vMhGGk8OwWQAg7eGlx9OiibaA9N9SdLTJCC+H2eCD2TyRKIyJB6wDC8IWJWyIYGfKDICpb7tFZK5o2Htsne8kNhDY
+us0gFc84EHcLRh/n1ZnXwGjCjczLglHK9lurC7Kp1YaUvDhBldAO6MMLIxddsTEjrjYYzbhQ5ni3bwaFAYCGl54aTNqmYp0N
+DO0JsNMNFMcw43RpnhMxX7uWmUnM2VEjMHMZ/uiO9/CLHGa4Q0wWYmFubhYbUsKZKtQjNWyQOLPXoRU+gu1fwLC/N0CnUakW
+8MgrZjR5bnAMDZX4gakT5isOYCRcR4LeFHoWmb05Ja6OSBoF3m3+DH462NxgmpGUxLKLrTJicGyobZow3FJssWk/TIaWvgFH
+i44NzjG6w5ltgi1/IHLXQGzP2DTBV4Yw48low0/zj1SYGckbT9RK0GIqFT4aF8AJZy8YL3Iwj4HsgeLpYmr5prrXT8wnwBLC
+F7KO9AsQssVEY7HtUarXVywTPC81KAQU4ZljAyAbzOoFqk9m2H51QpazTeKlqaW86C4zzfWO51dsPquH5M5qL3jijxDO1BPS
+prCFrwnvtiDrAK3wlumkPro6hULWl/ATMWVyJsyeKGR3K9hy5sbO3NiZG/vPc2PlLTmyfCjj15Pn9ydy+PRofv6mzHwm0V6b
+RPse5FmL1bUYXY3NQ2TZCUiy8lVVNDxRxCyLlEPlydcnEV63gjizXidhvVpUHMd+LZAnnxhRxmOQ42t2LIJTcXbMWlI0w2EA
+5+UnjkaeO3o5O7ZKi2252txo2TNHBgSFsdMXDrQVp75GojcozHbYawhObgyhZcqIF6UL5BmqdpbKds8PONtxsMdoM6KwA//k
+p8SMcXNirpFmfVta5Op+FtJs2uYOp2hkhTGbdkmzpxmzaZ8xc26uwe0KaVacMnMKQWY49BKwUZoe/Krez9TXnDmG0KqexqMF
+lnP+joyVAEVmb1lA1QqyQZ75MQc0pCHnT0l7DTwj1YNec9CLMwHmVWHfTjbCo3pknQww7MG2PEmEMUkez4XtEGFElFfnwqLv
+dWp02Au4sDSegg5zUk126bA1LowgAhANznWRjy2BZ4ZBjcEnncMdWQs1his6heauhrwILo2cmDOgiUxa3lZ8w5xEjR+zs6rX
+m/9dfbje8N/WnLmyM1d28EffU1NmZ6rsv0WVxTNldqbMjqHMXkSWnTDNP5Mre2OW7MyOvT07tgzDY8NvXAunFj7l0JGydCLO
+7Ihq5hjSrBz4RzxvUlD8LAxa/BGZtBVgkucAzQJghmMYtK+ZMxxPInMmYEeWzNnwcubsVWioLT3n/XM7YbPCUL0pJ/fh9uP/
+f/u4+f3q8uoB/0xuly/z00ONM3O8XfBlW2ps5L+KbMRZfZQq2xJl8wmztMuTgboi9IZ0gCjrd1abFm9QnNkKhGO+YNBm/D8J
+kPySBc9VSNg1OKBngMeZ8c0ol8hDLeTQwH01jm3Li5Xtt8b7wKe3fFsDSbtPCD+WJfs+58qOPVSGE2U801dwwGYGzH6vMoxh
+QZBlPyYWpG4PksXGlLXfk2aaDFRGnM+dOVkGrgyMxoIwc/wM8/HuRo34oTALoZ6Hx8CXEf0sh0QUaxn3Cw6cSTt1FDwH9Y0z
+K8edH4vPPUL2w9BmiSzlWzNnOEiW5MizZM6bTTMjlknY+nEylm3kMweeQkztHcMkzcRbO1LWz8fJ0vJgmdDLnaATI82+/Av/
+8x+tj0YAAA==
+```
+
+Portable replay: decode the preceding block to `receipt.json.gz` and run the script below with that filename.
+
+```python
+import gzip,json,itertools as it,sys
+def e(a,b):return tuple(sorted((a,b)))
+def es(U):return set(map(tuple,U))
+def K(V):return set(it.combinations(sorted(V),2))
+def joinpent(V,E,k):
+ A={v for v in V if sum(v in f for f in E)==len(V)-1};C=V-A
+ assert len(A)==k and len(C)==5 and E==K(A)|{e(a,b)for a,b in it.product(A,C)}|E&K(C)
+ assert all(sum(u in f for f in E&K(C))==2 for u in C)
+def planar(n,P,R):
+ T={(a,b)for a,S in enumerate(R)for b in S};assert len(T)==2*len(P) and {e(*f)for f in T}==P
+ assert len(R)==n and all(len(S)==len(set(S))and all(a in R[b]for b in S)for a,S in enumerate(R))
+ z=sum(not S for S in R)
+ while T:
+  a,b=s=min(T)
+  while (a,b)in T:
+   T.remove((a,b));S=R[b];a,b=b,S[(S.index(a)+1)%len(S)]
+  assert (a,b)==s;z+=1
+ c=0;V=set(range(n))
+ while V:
+  A=[V.pop()];c+=1
+  for u in A:
+   for v in set(R[u])&V:V.remove(v);A.append(v)
+ assert n-len(P)+z==2*c
+def score(N,E,bags,par):
+ ch=[[]for _ in bags]
+ for j,p in enumerate(par):
+  if p>=0:ch[p].append(j)
+ def rec(i):
+  U=sorted(bags[i]);over=set()if par[i]<0 else bags[i]&bags[par[i]]
+  own=E&K(U)-K(over);du=[x for x in U if x not in over]
+  children=[(sorted(bags[j]&bags[i]),rec(j))for j in ch[i]]
+  best={}
+  for m in range(1<<len(U)):
+   S={v for j,v in enumerate(U)if m>>j&1}
+   C=len(S-over);z=sum(u in S and v in S for u,v in own)-6*C
+   cells={min(3,C):z}
+   for boundary,f in children:
+    k=tuple(v for v in boundary if v in S);Z0=f[k]
+    Y={}
+    for a,w in cells.items():
+     for b,x in Z0.items():
+      c=min(a+b,3);Y[c]=max(Y.get(c,-99999),w+x)
+    cells=Y
+   key=tuple(sorted(S&over));D=best.setdefault(key,{})
+   for k,w in cells.items():D[k]=max(D.get(k,-99999),w)
+  return best
+ # Verify all edges are covered; occurrence bags have connected support.
+ for u in range(N):
+  nodes=[i for i,U in enumerate(bags)if u in U];assert nodes
+  assert sum(par[x] not in nodes for x in nodes)==1
+ assert set.union(*(E&K(U)for U in bags))==E
+ return rec(0)[()][3]
+
+
+Z=json.load(gzip.open(sys.argv[1],'rt'));a=Z['target'];n=a['n'];F=es(a['frame']);E=es(a['edges']);G,D=list(map(set,a['donors']))
+assert F==E&K(range(10)) and F==K(range(8))|K([0,1,2,3,4,8,9])|{(7,8),(7,9),(6,8)}
+assert G&set(range(10))=={a['anchors'][0]} and D&set(range(10))==set(a['anchors'][1:])
+assert G.isdisjoint(D) and len(G)==11 and len(D)==31
+joinpent(G,E&K(G),6)
+assert all(e(5,v)in E or {e(v,8),e(v,9)}<=E for v in G)
+M={int(u):v for u,v in a['sparse'].items()};I={u:i for i,u in enumerate(Z['old'])}
+assert M[31]==6 and M[32]==9 and all(e(6,v)in E or e(9,v)in E for v in D)
+f=lambda u:M[I[u]];old={f(u)for u in [47,*range(49,59)]};seams=[(59,69,50,54),(69,79,47,58)]
+joinpent(old,E&K(old)|{e(f(x),f(y))for lo,hi,x,y in seams},6)
+for lo,hi,x,y in seams:
+ U={f(v)for v in range(lo,hi)};joinpent(U,E&K(U),5)
+ assert all(sum(e(v,f(t))in E for t in (x,y))==1 for v in U)
+# Both old seams are forced unequal in eight, so the sparse body
+# has rank nine. The compact and sparse gates, together with three
+# real cross edges, give five distinct port hues, plus five left hues.
+w=a['ten'];assert len(w)==n and all(0<=j<10 for j in w)and all(w[u]!=w[v]for u,v in E)
+assert score(n,E,list(map(set,a['bags'])),a['parents'])==-13
+print('exact two-root hybrid original',n,len(E),'inherited maximum -13')
+for b in Z['native']:
+ E0=es(b['edges']);P=list(map(es,b['pages']));N=b['n'];assert P[0]|P[1]==E0 and not P[0]&P[1]
+ for U,R in zip(P,b['rotations'],strict=True):planar(N,U,R)
+ w=b['nine'];assert len(w)==N and all(0<=j<9 for j in w)and all(w[u]!=w[v]for u,v in E0)
+ I={v:i for i,v in enumerate(b['actual_labels'])};U={I[v]for v in D}
+ T={e(I[u],I[v])for u,v in E if u in I and v in I}
+ assert E0<=T and T-E0==es(b['missing'])
+ print('literal native hybrid arm',N,len(E0),'body edges',len(E0&K(U)),'remaining original edges',len(T-E0))
+b=Z['flexible'];E0=es(b['edges']);P=list(map(es,b['pages']));N=b['n'];assert P[0]|P[1]==E0 and not P[0]&P[1]
+for U,R in zip(P,b['rotations'],strict=True):planar(N,U,R)
+I={u:i for i,u in enumerate(Z['old'])};g={v:i for i,v in enumerate(b['actual_labels'])};f1=lambda u:g[f(u)];U0={f1(u)for u in[47,*range(49,59)]};B0={g[v]for v in D};assert len(E0&K(B0))==148
+joinpent(U0,E0&K(U0)|{e(f1(x),f1(y))for lo,hi,x,y in seams},6)
+for lo,hi,x,y in seams:
+ U={f1(v)for v in range(lo,hi)};joinpent(U,E0&K(U),5)
+ assert all(sum(e(v,f1(t))in E0 for t in (x,y))==1 for v in U)
+w=b['nine'];assert len(w)==N and all(0<=j<9 for j in w)and all(w[u]!=w[v]for u,v in E0)
+assert not F-E0
+assert {v for v in B0 if {e(6,v),e(9,v)}.isdisjoint(E0)}==set(b['missing'])
+print('native rank-complete flexible cover',N,len(E0),'uncovered',b['missing'])
+```
