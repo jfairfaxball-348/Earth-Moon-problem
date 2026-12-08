@@ -856,3 +856,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [8 Dec 2026: Draw a native four-port palette constraint](2026-12-08-draw-a-native-four-port-palette-constraint/README.md). A strict 25/120 graph has four independent terminals: any three can share a hue, but all four cannot in a nine-colouring. Both planar layers and all four controls replay.
 
 - [8 Dec 2026: Make two real donor bodies omit the same hue](2026-12-08-make-two-real-bodies-omit-the-same-hue/README.md). Two native nine-colour cones sharing one actual seat leave the same omitted hue. The 38/204 and 41/223 ten-colour targets both retain all 100 donor edges in their verified partial drawings.
+
+- [8 Dec 2026: Mount a native socket on one essential triple](2026-12-08-mount-a-native-ternary-socket-on-one-essential-triple/README.md). A’s asymmetric socket and B’s Hajós socket separately restore one real coverage gap. Both full graphs need ten colours; all edges of the new donor are drawn in both proper-nine partials.
