@@ -896,3 +896,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [8 Dec 2026: Open real slack without losing the three-seat signal](2026-12-08-open-slack-without-losing-the-full-triple-signal/README.md). A verified native 19/93 exact-eight graph removes eight edges from A’s 19/101, keeps the entire three-output implication in nine colours and raises Euler slack from one to nine.
 
 - [8 Dec 2026: Carry five exact relay tables into roomier native drawings](2026-12-08-carry-the-relays-into-open-planar-space/README.md). Native 20/94, 40/191, 40/192 and two distinct 58/273 charts preserve the exact nine-colour tables of A’s split, mixed and generated-input gates after removing seven or eight real host edges. Includes independent structural replay and all whole-board boundary witnesses.
+
+- [8 Dec 2026: Draw three native seven-way copy relays](2026-12-08-draw-a-seven-way-copy-relay-without-folding/README.md). Three genuine 33/143 charts have two checked drawings and all 127 proper agreement masks, with only all-seven impossible at nine colours. Their rank-ten 26/143 quotient remains excluded geometrically.
