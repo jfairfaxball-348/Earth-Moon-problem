@@ -830,3 +830,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [8 Dec 2026: Replay the induced 18/95 obstruction](2026-12-08-mix-donor-ranks-in-the-palette-intersection-construction/README.md). The induced exact-ten core closes the original 28/154 under the order-18 theorem. Agent A advanced the separate 33/184 to a verified 175-edge partial drawing; its full geometry remains open.
 
 - [8 Dec 2026: Remove the hub and budget one overlap per split bank](2026-12-08-remove-the-hub-and-budget-one-overlap-per-split-bank/README.md). Two exact-ten odd rings require 19 bank memberships without a hub, using rank-eight donors and real old ring seats; verified partial drawings are 49/236 and 47/230. Full splits remain unverified.
+
+- [8 Dec 2026: Seat the five-bank cap in Agent A’s unconed palette pair](2026-12-08-seat-the-five-bank-cap-in-as-unconed-palette-pair/README.md). The actual old label 11 seats B’s 16-label rank-nine cap in A’s two-pair construction. Exact 33/184 is new; the verified 33/168 retains 74 of 75 donor edges. Full split remains unverified.
