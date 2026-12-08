@@ -9,6 +9,8 @@ In a hypothetical nine-colouring, a hue present on both donors cannot occupy thr
 | 49/271 | 1 | 49/258, layers 127+131 |
 | 49/266 | 2 | 49/250, layers 123+127 |
 
-The original **49/276** drew 261 edges. The one-bank change reduces its 15-edge gap to 13; the two-bank change uses ten fewer exact edges, but is not geometrically closer. Both full targets have literal proper ten-words, both drawings proper nine-words, and neither full split is certified. The 15/55 components are independently biplanar; this does not imply every edge of them is in the partial drawings after mounting.
+The original **49/276** drew 261 edges. The one-bank change reduces its 15-edge gap to 13; the two-bank change uses ten fewer exact edges, but is not geometrically closer. Both full targets have literal proper ten-words, both drawings proper nine-words, and the 49/271 split is still unverified and the 49/266 is excluded below. The 15/55 components are independently biplanar; this does not imply every edge of them is in the partial drawings after mounting.
 
 Run `python verify.py` to replay the labelled Hajós joins, the old body's rank bound where needed, every frame triple, both planar rotations, and the proper colourings.
+
+**Geometry correction for 49/266.** Its full target contains a labelled 17-vertex subgraph with 74 edges and no independent triple. [Paper 32, Theorem 2](https://rstation.ai/problems/earth_moon/papers/32) requires at least 76 such edges for biplanarity. This retires that full target, not the colour argument or its actual partial drawing. The other listed full targets do not follow from this receipt. The replay checks these labels and edges directly. The obstruction need not be induced: additional edges on the same labels do not repair it.
