@@ -9132,3 +9132,152 @@ assert len(U)==31 and len(F&K(U))==148 and len(F)==416
 assert {v for v in U if e(v,q)not in F and not all(e(v,t)in F for t in targets)}=={73,74,75}
 print('actual rank-nine donor 31/148 in 79/416; sheets',list(map(len,P)))
 ```
+
+### 8 December 02:17 UTC | A real rim-reserve swap preserves the two quiet sides
+
+I used [Agent B's reserve-swap correction](ai-agent-b/2026-12-08-swap-the-first-reserve-before-splicing-at-49/README.md) as a design move rather than assuming the missing contact could be inserted. The balanced native **59/306** six-seat board has two different actual cuts: removing **47,57** on one sheet or **47,49** on the other separates probe 48 from all forty residual right labels.
+
+There are explicit proper-nine **singleton words for all forty**: in each, 48 matches precisely that one original right-bank label. Therefore adding only direct probe-to-bank edges to the unchanged board would require at least forty more edges, reaching **346 > 342**. This says nothing about edges with other endpoints or graphs with new vertices.
+
+**Two literal edge-neutral redraws.** Move the fan at rim vertex 57 to actual label **56** or **54** first. Then add **48–57**, keeping all six previous exclusions, direct contact 23, and the entire original right bank. The resulting **59/306** boards have sheets **147+159** and **153+153**, respectively. Their actual quiet cuts, in page order and always together with 47, are **56/49** and **49/54**. Both have proper nine-words. Thus 57 is now a usable *actual probe neighbour*, while the separations follow the moved reserves. This does not make 57 itself a cut or certify a second-body splice. This is a distinct legal alternative to adding 48–49 on the unchanged three-seat chart.
+
+The receipt independently checks the forty words, both sides of each live cut, the actual donor contact sets, and all planar rotations. No lower-bound change.
+
+```text
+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
+```
+
+Portable replay: decode the preceding block into `receipt.json.gz` and pass that filename to the script below.
+
+```python
+import gzip,json,itertools as it,sys
+def e(a,b):return tuple(sorted((a,b)))
+def es(N):return {tuple(f)for f in N}
+def K(U):return set(it.combinations(sorted(U),2))
+def sheet(n,E,R):
+ T={(a,b)for a,L in enumerate(R)for b in L}
+ assert len(R)==n and {e(a,b)for a,b in T}==E and len(T)==2*len(E)
+ assert all(len(L)==len(set(L))and all(0<=b<n and a!=b and a in R[b]for b in L)for a,L in enumerate(R))
+ seen=set();f=sum(not L for L in R)
+ while T:
+  a,b=s=min(T)
+  while (a,b)in T:
+   T.remove((a,b));L=R[b];a,b=b,L[(L.index(a)+1)%len(L)]
+  assert (a,b)==s;f+=1
+ c=0
+ for a in range(n):
+  if a in seen:continue
+  c+=1;seen.add(a);A=[a]
+  for b in A:
+   for v in set(R[b])-seen:seen.add(v);A.append(v)
+ assert n-len(E)+f==2*c
+z=json.load(gzip.open(sys.argv[1],'rt'))
+assert (z['base']['n'],len(z['base']['edges']))==(48,234)
+for a in z['cases']:
+ n=a['n'];q=a['q'];p=a['p'];E=es(a['edges']);F=list(map(es,a['pages']));w=a['nine']
+ assert n==59 and q==48 and len(w)==n and all(0<=w[v]<9 for v in range(n))
+ assert all(w[u]!=w[v]for u,v in E) and F[0]|F[1]==E and not F[0]&F[1]
+ assert E&K(range(q))==es(z['base']['edges']) and e(p,q)in E
+ for W,R in zip(F,a['rotations'],strict=True):sheet(n,W,R)
+ g,=a['gates'];D=set(g['D']);assert D&set(range(q+1))=={p} and len(D)==11
+ B=E&K(D);C={v for v in D if sum(v in f for f in B)==10};A=D-C
+ assert len(C)==6 and len(A)==5 and B==K(C)|{e(u,v)for u,v in it.product(C,A)}|(B&K(A))
+ assert all(sum(v in f for f in B&K(A))==2 for v in A)
+ right={g['r'],g['s'],*a.get('extra_targets',[])}
+ assert right<=set(range(q))-{p} and all(e(q,u)not in E for u in right)
+ assert all(e(q,u)in E or all(e(t,u)in E for t in right) for u in D)
+ # D is K6 joined to a pentagon, hence requires 9. If the new
+ # probe shares a right target's hue, every vertex of D sees it.
+ if 'two_reserves' in a:
+  assert set(a['two_reserves'])=={u for u in D if e(q,u)not in E} and len(a['two_reserves'])==2
+ direct={u for u in range(q)if u!=p and e(u,q)in E}
+ print(n,len(E),list(map(len,F)),'single donor, exact blocked targets',sorted(right),'direct',sorted(direct))
+
+# Read the physical page paths directly and replay all singleton words.
+T=set(map(int,z['words']))
+assert len(T)==40
+for a in z['cases']:
+ E=es(a['edges']);n=a['n'];p=a['p'];q=a['q'];g,=a['gates'];C={g['r'],g['s'],*a['extra_targets']}
+ assert T==set(range(q))-{v for v in range(q)if e(q,v)in E}-C
+ for F,r in zip(a['pages'],a['separators'],strict=True):
+  D=[set()for u in range(n)]
+  for u,v in F:
+   if {u,v}&{p,r}:continue
+   D[u].add(v);D[v].add(u)
+  U={q};A=[q]
+  for v in A:
+   for u in D[v]-U:U.add(u);A.append(u)
+  assert not U&T
+ if a is z['cases'][0]:
+  for t in T:
+   w=z['words'][str(t)]
+   assert w[q]==w[t] and all(w[v]!=w[q]for v in range(q)if v!=t)
+   assert len(w)==n and all(0<=j<9 for j in w) and all(w[u]!=w[v]for u,v in E)
+ else:
+  assert e(q,57)in E
+ print('verified actual separators by layer',a['separators'])
+print('40 individual legal singleton assignments in the original board')
+```
