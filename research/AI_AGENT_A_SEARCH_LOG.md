@@ -36802,3 +36802,104 @@ if __name__=='__main__':
   assert edge(X[p],X[q]) not in F
   print('native forced-inequality nonedge',a['n'],len(F),list(map(len,P)),a['unsame'])
 ```
+
+### 21:36 UTC, 8 December — extract the small donor behind the relay
+
+The pair inequality in these relays survived deleting over 90 edges.
+Dropping isolated labels leaves seven literal 13-vertex controls at
+61 or 62 edges. They have proper nine words, and independently folding
+the two designated probe labels gives a 12-vertex 61-edge graph with
+exact chromatic number ten in every case. The small verifier below
+checks this by enumerating independent colour classes, not by relying
+on the assumptions solver used for deletion.
+
+This is the same broad split-Sulanke mechanism as the previous
+quiet-probe and Agent B one-guard arms; do not count it as a new
+chromatic amplifier. All seven folded bodies are (K_7 ee C_5), and
+six have **no jointly contacted donor label** at the split probes.
+The useful outputs here are the literal page charts and choices of
+three- or four-vertex common path cut, to add to the existing interface
+atlas. Some older tiles have smaller cuts; test actual cofacial support
+and attachment density rather than selecting on cut size alone. Exact
+nine attaches to the two-page graphs, exact ten to the folded graphs
+only. No change to the Earth–Moon lower bound.
+
+Replay: decode the gzip JSON below, decompress it, and run the
+following verifier using the previously published rotation helper.
+
+```base64
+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
+MJFuPZiQoaxpczztTiTSz+UfM/Nj4GciAAA=
+```
+
+```python
+"""Independent stdlib verifier: rotations, proper nine word and exact folded colour rank."""
+import json,sys
+from functools import lru_cache
+from itertools import combinations
+from verify_native_core37_dec8_1740 import page,edge
+def exact(n,F):
+ B=[0]*n
+ for u,v in F:B[u]|=1<<v;B[v]|=1<<u
+ @lru_cache(None)
+ def pick(S,D):
+  if not S:return [D]
+  t=S&-S; T=S^t
+  return pick(T,D)+pick(T&~B[t.bit_length()-1],D|t)
+ @lru_cache(None)
+ def rank(S):
+  if not S:return 0
+  t=S&-S
+  return min(1+rank(S^D) for D in pick((S^t)&~B[t.bit_length()-1],t))
+ return rank((1<<n)-1)
+def compact(a):
+ Z,F=page(a); V=sorted({v for f in F for v in f}); M={v:i for i,v in enumerate(V)}
+ p,q=a['unsame'];T=[M[p],M[q]]
+ P=[sorted(edge(M[u],M[v]) for u,v in W) for W in Z]
+ R=[[[M[u] for u in R[v]] for v in V] for R in a['rotations']]
+ J=sorted(set.union(*map(set,P)))
+ return dict(n=len(V),edges=J,pages=P,rotations=R,word=[a['word'][v]for v in V],unsame=T,cuts=[[M[u]for u in S]for S in a['cuts']],source=a['source'])
+def verify(a):
+ P,F=page(a); n=a['n'];p,q=sorted(a['unsame']);assert edge(p,q) not in F
+ T={v:p if v==q else v-(v>q) for v in range(n)}
+ G={edge(T[u],T[v]) for u,v in F}
+ x=exact(n-1,G); assert x==10 and exact(n,F)==9
+ for S in a['cuts']:
+  for W in P:
+   U={p}
+   for _ in range(n):
+    U|={v for f in W if set(f)&U and not set(f)&set(S) for v in f}
+   assert q not in U
+ print(n,len(F),list(map(len,P)), 'cut',len(a['cuts'][0]), 'folded',len(G),x)
+if __name__=='__main__':
+ A=json.load(open(sys.argv[1]))
+ for a in A:verify(a)
+```
