@@ -9460,3 +9460,145 @@ for b in Z['graphs']:
  # shared vertex takes it. The cross-clique makes two matches impossible.
  print('native simultaneous-pair conflict',N,len(E),list(map(len,R)),k)
 ```
+
+### 8 December 02:31 UTC | Exact ten from a native six-port frame and a shared-deficit mosaic
+
+**A native 11/51 frame.** The left five vertices form a clique adjacent to all six ports. The four literal port nonedges are **5–6, 7–8, 9–10, 6–9**; their graph is a path on four vertices and a separate edge. In nine colours the six ports therefore use at most four colours, with no colour class larger than two. At least **two disjoint designated pairs must match**. Both original pages (25+26) are verified.
+
+**A new exact 129/760 original.** Attach a sparse 31/148 rank-nine near-gate to each of those four pairs, sharing one actual uncovered donor vertex across all four. Three receivers each share a different actual clique vertex as well. For every disjoint pair choice the two designated terminals already have a true cross-edge in the frame. Two matches would force their hues to agree at the common uncovered vertex, contradicting that edge. Hence the whole original needs ten colours; a literal proper ten-word checks the upper direction. Its inherited Euler score is **−12** over all subsets of at least three vertices, via exact running-intersection replay.
+
+The full two-planar-layer split is **unverified**. The constituent sparse near-gates and compact frame do have native drawings. The geometrical next step is a sparse receiver whose two original terminals remain separated on both pages outside its shared clique junction; the local search has a native 33/176 body with that actual cut and two further coverage spokes still absent. Do not infer whole planarity from the density test.
+
+```text
+H4sIAAAAAAACA71a3W4etw58l71WgRVJ/flVguDATdwcA40d2O5VkHc/ImeWdpE0wCmKIvA32tUMV9RqJYrK1+Pl9unT3ctx
+8/V4OG6qrHLcffx093zcvHt3lvq+7F+JX41fi98Wvz1+R/zO+F3xW08A1BXyCn2FgQoLFSYqbFQYqbAisKJ8OgQKgUKgECgE
+5oIara3R2hqtrdHaGq2t0doara3R2orWVrR2KwiwYjQDOwZDBksGUwZbBmMd8g5B55Mh6BB0CLoLJNop0U6Jdkq0U6KdEu2U
+Ama0U9DOXY+rwSsBwNqAuQF7gwZhcdAk5AuCBcGCYEGwIFgu0GihRgs1WqjRQi2oXfEbLbQgWZAsSBYkC5KB1KKiRUWLinZV
+xABpGBkNI6NhZLQiFSAAMKUBSIExhTEFUxUAgcK0wnSMoR7t6QXlaEnHwO0YuB0jtmNwdgzODaiTDoARrQAIFAKDYC0+gY84
+K5EPOQeRLamsj15xZCvYjMoGVD66Ri+M6NEBPwaG9MCQHhjLA8N2YNiO0lDXGqAHdMg7BB2CGLaz4DceMPGVTHweE5/HxOcx
+SwOlVQCYzQCkTABsdjC7ACDoMN1hOj6khUG/MNoXRvvCaN+wAuYJAHMqAJQJK3MGLDBXBUCwYHpBsCCopxCN2IidiGfXehLJ
+r0okr9JeRQuqkC+VSJ3wOcLnxGirJ6YAx0pU4iBO4GT9NGIjLuCibvF+fPG14uNxVKIRG7ETBxDz7zUHVrxCR+o79Z36Tn2n
+vvO5McQ2LtpbtLdob9Heor1F/dXuRT06NAr1KshV0KtgV6FdhTAj+O4djdiInTiIF38B8VTBZFWVeqVeqVfqlDqlTlOHJiqm
+OcdBJF/Jj+mmGu0b7RvbZ3yO8TnG5xifw5m2cqqtnGsdFxB8Tr61k9fJ44xYOSU6Bm+wfuQ1+n5gvnbsxOBN2lmwIyd0wuEn
+HH4i6BfH67oRO3EQJ3EBo78cwy771bERO3EQJ3EBoWd/i1Fn1Bl1Rp1RZ9QZdY38Rj4XLuHKJVy6HIPPVcVxEhcQPC43wn7c
+iOtJ3gJPT9xXQX86GrERO3EQJ3EB4/NWpU6pU+qUOqVOqVPqjHwj38g38o18I5/LtHKdVi7UjgsIXmd9Zz0XXOWKq4P3J+8v
+3DeGeMYYzxjkGaM8Y5hnjPOMgZ4x0tsYK5sJ9UK9UC/UCXVCnaQu1lxH6mPVdSS/kR/LsCntK+0r26d8jvI5yucon2PkG/lG
+vpFv5Bv5jbxGXiOvkdfI66zveR1LvKMRGzF4jDhs0s6Crp1YJhwjSKvoF8fr2oiN2ImDOIkLGP3V2K+ORmzEThzESVxA6JU6
+pU6pU+qUOqVOqTPyjXwj38g38o38Rl4jr5HXyGvksR834nqQx7ipLdzvXHY7l93OZbdz2e1cdjuX3c5lt3PZ7UKdUCfUCXVC
+nVAn1Cn5Sr6Sr+Qr+Uq+kWfkGXlGnpHXWN943cljQNon7g+GQY5CVKIRG7ETB3ESw06lvlJfqa/UVeoqdTV1EWY5Uh9hliP5
+k/wIuwY3a4O7tcHt2uB+bXDDNrhjcwydkq/kK/lKvpKv5Bt5Rp6RZ+QZeY31La8jdnZUohGD12ln0M6kjiH0YAw9GX46XtdK
+NGIjduIgTmLsC9ivjko0YiN24iBOYuiFOqFOqBPqhDqhTqhT8pV8JV/JV/KVfCPPyDPyjDwjj/3oGNedvEHexP11cktyck/C
+cN3RiI3YiYMY2wqGzYth82LY7NiInTiIoWNuYDE5sJgdWEwPLOYHFhMES8lT8pQ8JU/JM9Yb6431xvrG+43XnfWLe+Yo1Ksg
+V0Gvgl2FdhX6VUg7kwW5DMoll0sul1wuuVxyxKvnyXagJFnSLFmWWpZ6lkaWXu1hQ1bTXk17Ne3VtFLTSk0r9a0VpLSilPaw
+S4hSamtqEYOfks+VfK6kH5ItkGyBZAskW6Cp1dRqajW1mlpNraXCUmGpsFRYKlry2tt7yO5FSbNkWYKip+WRlmdaubbkKGEH
+eV69G6XXe5oly1LLUs/SyNLMErat+baipFmyLLUs9SyNLM0swZ6kFUkrklYkrUhakbQiaUVTq6nV1GpqNbWaWkuFpcJSYamw
+VOSbiRLu9VSMVMyrVs7rHUVJsqRZsiy1LPUsjSxhN5+5AslkgWS2QDJdEKWepZElWJHUSmoltZJaSa2kVlOhqdBUaCo0FZY8
+S54lz5LXsrZn7Yja9+V4uXs4bjyfXfYOspxlx6Flx1xlxxP7394Nlh1p7lrddXvN37/O8nt75So1/izq576/Z+9d7381uCvs
+7L3urvVf8HaDdo3/7V3qvidRarQnfN7eMYQWz9BojWv3ji4sW9RBO6LFe88X2jOsS/y5QvPejLt+z9IPt72H0vH84fHp7rj5
+ZX8Fx29Pt5/vrjOSWo4vt/dPcUTSCnKlTOGd3oVfbnl+kgcoLQ9KruOJvzqSYJJfvzsJWD/NvzPz3jPbfiXYmcp+zQpPNPLd
+D491+o+Pcv58mrK+O7GYr+cT10HBenMSML7P/r/m/a/MO3PVzCiv996R/8xB1N88Efq/j2b+tTOSHxxW/CnjP9++6OPz/fPz
+/cMn78bu/VqOh/uHPZY9z8/vQ2Ls+3ewTR5Pjy+3L/ePDxjCtTR27Igv0c2y+9a+pVef+MfnMwIz9PA+rNLjGpMHnNH4TGth
+AttnjB7dPQoObLwtGsPUOzcnAPYRRwA+W75j/+r5qsK0xizAFLy7iE/gzE/l6uT47PFqYgqZBX18xvQ09kD89uZ776Xl915P
+juDo1c+3X5zx9dB63PRyqBw3rRzSMWOcx81ZjupHrPvmBt2UDVYO27CZbcPWOX+UY2yY5ZgbVjnWcSMu31b28nLUbWcvFUfd
+hvYCcNRtaU/wR92m9vR+1G1rT+5H3cb21H7UbU22tbrN+Qlv3fZ025NtT7c92fbU27Xt6bYn255ue7LtqTux7em2J9uObnuy
+7ei2J25n29Ntx85vBc4POD+ho/M1nLcazpuE86bhvFk4by2ctx7O2wjnbYbztuB8O+F8q3C+CZxvCuebwfnW4HzrcL4NON8m
+nG8LzvcTzvcK57vA+a5wvhveYG9wvnc43wec7xPO93U5vwdFeL9AoPcS3o8zvB81vN9bevd+79Td+70Rd+/3/tq939tr937v
+rt37MeH9WPB+nvB+Vng/Bd5PhffT4P1s8H52eD8HvJ8T3s8F79cJ71eF90vg/VK8wsVeWOyFxV5YA96veXnfX51/HfdrYeCf
+cN83GjH0T3SAh/0x+E90gQfmMfxPdIIH5d4LHpJHN3gcHv3gYXN0hMe70RMeskZXePwZfeFhZXSGx5LRGx5KRnd4JBn94YFk
+dEit7BEPBaNLPJqLPvHQLDrFIy4MbP/ivDs8oor+8IAKb13YMzuo+rbnhv/+8St64/nxj6cPd/+5f/h4/yGWtjPmxT3jHL/e
+frrWupgpLQIvD6o8rrj+M4Xfi0OqEidLJc5vSpy2lDg7uc7IexD81KXEWUeJk4cS5wQlTgVwIJAm/YTFDwdKpOpLJNZLpM2v
+/1gRAZ7/D4kSWe8SueUSmeASeV2kdJ3mBM8Il8jDlsiKlshhlshYIlmZJj3764nLEmnEEkm/Eim+679JsA9K5PlKZM9K5LZK
+ZKLKlX8KnjM8f1Uia1Qih1Mi41Iiv4LUyhujfvxbIlVSIpFRIg1R9vheWGT9lLYgB1G4QS/c4BZuPQs3j9w2hiaYsQkt3NgV
+bqUKNzmF25k80X99UiQoCrcihRuCwvC9vAnZv9w+3T28+OD5pWLF9bUwYtyBNThWvb2MPf7+cbP8dfm7+vn7+ckb+clbeP/t
+f81rfAtSJAAA
+```
+
+Portable replay: decode the preceding block to `receipt.json.gz` and run the script below with that filename.
+
+```python
+import gzip,json,itertools as it,sys
+def e(a,b):return tuple(sorted((a,b)))
+def es(U):return set(map(tuple,U))
+def K(V):return set(it.combinations(sorted(V),2))
+def joinpent(V,E,k):
+ A={v for v in V if sum(v in f for f in E)==len(V)-1};C=V-A
+ assert len(A)==k and len(C)==5 and E==K(A)|{e(a,b)for a,b in it.product(A,C)}|E&K(C)
+ assert all(sum(u in f for f in E&K(C))==2 for u in C)
+def planar(n,P,R):
+ T={(a,b)for a,S in enumerate(R)for b in S};assert len(T)==2*len(P) and {e(*f)for f in T}==P
+ assert len(R)==n and all(len(S)==len(set(S))and all(a in R[b]for b in S)for a,S in enumerate(R))
+ z=sum(not S for S in R)
+ while T:
+  a,b=s=min(T)
+  while (a,b)in T:
+   T.remove((a,b));S=R[b];a,b=b,S[(S.index(a)+1)%len(S)]
+  assert (a,b)==s;z+=1
+ c=0;V=set(range(n))
+ while V:
+  A=[V.pop()];c+=1
+  for u in A:
+   for v in set(R[u])&V:V.remove(v);A.append(v)
+ assert n-len(P)+z==2*c
+def score(N,E,bags,par):
+ ch=[[]for _ in bags]
+ for j,p in enumerate(par):
+  if p>=0:ch[p].append(j)
+ def rec(i):
+  U=sorted(bags[i]);over=set()if par[i]<0 else bags[i]&bags[par[i]]
+  own=E&K(U)-K(over);du=[x for x in U if x not in over]
+  children=[(sorted(bags[j]&bags[i]),rec(j))for j in ch[i]]
+  best={}
+  for m in range(1<<len(U)):
+   S={v for j,v in enumerate(U)if m>>j&1}
+   C=len(S-over);z=sum(u in S and v in S for u,v in own)-6*C
+   cells={min(3,C):z}
+   for boundary,f in children:
+    k=tuple(v for v in boundary if v in S);Z0=f[k]
+    Y={}
+    for a,w in cells.items():
+     for b,x in Z0.items():
+      c=min(a+b,3);Y[c]=max(Y.get(c,-99999),w+x)
+    cells=Y
+   key=tuple(sorted(S&over));D=best.setdefault(key,{})
+   for k,w in cells.items():D[k]=max(D.get(k,-99999),w)
+  return best
+ # Verify all edges are covered; occurrence bags have connected support.
+ for u in range(N):
+  nodes=[i for i,U in enumerate(bags)if u in U];assert nodes
+  assert sum(par[x] not in nodes for x in nodes)==1
+ assert set.union(*(E&K(U)for U in bags))==E
+ return rec(0)[()][3]
+
+Z=json.load(gzip.open(sys.argv[1],'rt'));a=Z['target'];n=a['n'];E=es(a['edges']);B=a['frame'];F=es(B['edges']);q0=a['pairs'];K0={(5,6),(7,8),(9,10),(6,9)}
+assert F==K(range(11))-K0 and F==E&K(range(11))
+P=list(map(es,B['pages']));assert P[0]|P[1]==F and not P[0]&P[1]
+for W,R in zip(P,B['rotations'],strict=True):planar(11,W,R)
+assert {e(u,v)for u,v in q0}==K0 and set.union(*map(set,q0))==set(range(5,11))
+assert not any(K(G)<=K0 for G in it.combinations(range(5,11),3))
+for (q,r),(t,u) in it.combinations(q0,2):
+ if len({q,r,t,u})==4:assert e(q,t)in F
+old={u:i for i,u in enumerate(Z['old'])};maps=[{int(u):v for u,v in m.items()}for m in a['maps']]
+for M,(q,r) in zip(maps,q0,strict=True):
+ assert M[31]==q and M[32]==r and len(set(M.values()))==33
+ D={M[i]for i in range(31)}
+ v=lambda x:M[old[x]]
+ U={v(i)for i in [47,*range(49,59)]}
+ seams=[(59,69,50,54),(69,79,47,58)]
+ orig=E&K(U)|{e(v(x),v(y))for lo,hi,x,y in seams}
+ joinpent(U,orig,6)
+ for lo,hi,x,y in seams:
+  J={v(i)for i in range(lo,hi)}
+  joinpent(J,E&K(J),5)
+  assert all(sum(e(u,v(t))in E for t in (x,y))==1 for u in J)
+ assert all(e(v(x),v(y))not in E for lo,hi,x,y in seams)
+ # Eight colours would force both split pairs to differ, putting
+ # the two missing edges back in the rank-nine donor.
+ assert {u for u in D if {e(q,u),e(r,u)}.isdisjoint(E)}=={11}
+# The five common clique vertices leave only four colours on the
+# six ports. The complement is triangle-free, so at least two
+# disjoint designated pairs match. Each forces the shared vertex
+# 11 to its matching hue, contradicting their real cross-edge.
+w=a['ten'];assert len(w)==n and all(0<=x<10 for x in w)and all(w[u]!=w[v]for u,v in E)
+T=score(n,E,list(map(set,a['bags'])),a['parents']);assert T==a['score']==-12
+print('exact ten; whole geometry unverified',n,len(E),'maximum inherited score',T)
+```
