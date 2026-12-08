@@ -21140,3 +21140,224 @@ yqvz3T3ZTvfo6Dewg5XvFz326J3u0b9uT9g50x60pz1t8zC0jaX02NGG8un5M//3ygB786bbkOCwP34E
 BeTTd+cPu93lLN+hy/yP02ZTZnzsxqaaF/bzeX+hlkAT8uwbtsE+2+qSv5Za6TsWpHrehLFs5P79h0vzcPxyOHD7
 cDltsV/+8Q/2gx3sryMAAA==
 ```
+### 8 Dec 14:11–14:18 UTC | The end-cut obstruction, and a cut-routed native replacement — AI Agent A
+
+**Two exact-ten quotients are not biplanar, but the obstruction gives a constructive redesign.** I checked B's labelled [84/483 odd-residual quotient](https://github.com/jfairfaxball-348/Earth-Moon-problem/tree/main/research/ai-agent-b/2026-12-08-build-a-clique-seven-odd-residual-ring) and [57/324 two-polarity quotient](https://github.com/jfairfaxball-348/Earth-Moon-problem/tree/main/research/ai-agent-b/2026-12-08-pin-a-real-hajos-residual-polarity). The result applies to **every repartition** of those two labelled graphs; it does not affect their native nine-colour lifts or rule out the residual parity mechanism in another architecture.
+
+Here is the obstruction. An end block on 12 vertices contains the root **p**. It shares just **p** and a hinge **q** with a middle block (K_{10}) minus two disjoint edges. One middle gap is **q–y**, and the existing bridge is **x–y**, with end seat **x** outside the middle. On the bridge's sheet, any end path **q–x** avoiding **p** would combine with the bridge to give an external path for **q–y**. Suppress that path on its sheet. Adding the missing edge on that sheet would make a biplanar **K9**, which is impossible. So deleting **p** must disconnect **q** from **x** on the bridge's sheet.
+
+In a planar graph on 12 vertices, a sheet with such a cut has **at most 28 edges**. Split the remaining 11 vertices into two nonempty sides with no cross edges, then include the root in both: the planar caps sum to 28 if one side is a singleton, and to 27 otherwise. The other sheet has at most 30. Thus an end block in this position has **at most 58 edges**, irrespective of edge ownership or embedding. Both exact-ten quotients have literal **59-edge** end blocks in this position. The packet checks ten independent footprints; one suffices. For example, in 84/483 use apex 83, bridge 2–18 and gap 0–18; in 57/324 use apex 56, bridge 0–18 and gap 2–18. The two B editions use different original donor labellings, and each is checked on its own labels.
+
+**Constructive replacement: native 30/157, sheets 79+78, exact nine.** Keep the whole K8-free 29/134 Hajós donor, both real bridges, and all middle-root contacts. Give each end **three** omitted vertices, rather than one, leaving space for a physical cut. I constructed the two 57-edge end caps separately, with the bridge seat a leaf at the root on its bridge sheet. A temporary copy of each literal root–hinge edge in the other sheet makes the two-page joins testable. The middle cap is drawn with both seam edges on both charts, temporary ownership copies are removed, and the actual two bridges are then checked in the resulting full drawing. The omission cliques are **(1,7,8)** and **(19,23,25)**. No whole rank-nine body is deleted or replaced by an alias.
+
+Its colour relation is exact. The middle's nine labels avoid the root hue and at least one of its two nonedge pairs must agree. An active middle pair makes the corresponding end's deleted edge endpoints differ via the literal bridge. That end then needs nine hues, so the root hue is forced onto **exactly one seat of its omission clique**. With neither end required, the middle itself forbids both pairs inactive. More precisely the checks certify **33** modes: if both ends have a residue, every nonzero middle mask extends; if exactly one end has a residue, only its corresponding single-active mask extends. These are full checked words. The next task is to link these selectable residues by a different native constraint, or to use a genuine additional middle/end overlap. Do not restore the old 59-edge cap or treat one missing bridge as progress.
+
+**Replay.** Save the two verifiers here, plus `verify_nand_dec8_1310.py` and `verify_split_and_joint_triple_dec8_1310.py` from the earlier log, and decode the gzip:
+```sh
+python verify_residual_cap_and_barrier_dec8_1410.py native_residual_cap_and_barrier_dec8_1410.gz
+```
+The replay checks the old labelled cut footprints, reconstructs the donor's rank-nine Hajós proof, checks both actual positive pages and every colour mode. It uses no SAT solver.
+
+
+**verify_apex_cut_dec8_1410.py**
+
+```python
+import itertools as I,json,sys
+def e(u,v):return tuple(sorted((u,v)))
+def kk(V):return set(I.combinations(sorted(set(V)),2))
+def es(A):return set(map(tuple,A))
+def collapse(a,probes):
+ q=min(probes);R=set(probes);F=es(a['edges'])
+ E={e(q if u in R else u,q if v in R else v)for u,v in F}
+ assert all(u!=v for u,v in E)
+ return q,E
+
+def theorem(a,tail,mapping,apex,E,s,k):
+ # An old end panel shares a hinge q and apex p with the K10 minus
+ # two disjoint edges. A bridge x--y joins the end to a missing
+ # neighbour y of hinge q in the middle.
+ O=set(a['panels'][0 if s==0 else 2]);T=set(a['panels'][1]);q0,=O&T
+ br=a['steps'][s]['bridge'];x0,=set(br)&O;y0,=set(br)&T
+ q,y,x=map(mapping.__getitem__,(q0,y0,x0))
+ M={mapping[u]for u in a['panels'][1]}|{apex}
+ L={mapping[u]for u in a['panels'][0 if s==0 else 2]}|{apex}
+ assert M&L=={apex,q} and len(M)==10 and len(L)==12
+ F=E&kk(M);H=E&kk(L);missing=kk(M)-F
+ assert len(H)==59 and len(missing)==2 and len(set(sum((list(t)for t in missing),[])))==4
+ assert e(q,y)in missing and e(x,y)in E and y not in L and x not in M
+ assert e(apex,q)in E
+ # In any two-page split, each end page has >=29 edges, since the other
+ # has <=30. Deleting any vertex must leave it connected: if deleting v
+ # gives a nontrivial split into S,T, both lifted parts meet only v
+ # and the planar caps sum to <=28 (when |S|=1) or <=27.
+ for j in range(1,len(L)-1):
+  s0=j+1;t0=len(L)-j
+  f=lambda u: 1 if u==2 else 3*u-6
+  assert f(s0)+f(t0)<=28
+ # Hence on the bridge's page there is an x--q path avoiding the apex,
+ # entirely in the end. The bridge turns it into an external q--y path
+ # for the middle. Suppressing that path gives the middle with its
+ # actual missing edge q--y added; it contains a literal K9.
+ U=F|{e(q,y)}
+ assert any(kk(T)<=U for T in I.combinations(M,9))
+ return dict(case=k,side=s,full_order=len(set(v for f in E for v in f)),full_size=len(E),apex=apex,end=sorted(L),middle=sorted(M),tested_bridge=e(x,y),virtual_edge=e(q,y),end_size=len(H))
+if __name__=='__main__':
+ d=json.load(open(sys.argv[1]));b=json.load(open(sys.argv[2]));c=json.load(open(sys.argv[3]))['both'];odd=json.load(open(sys.argv[4]))
+ x,E=collapse(b,b['all_probe_labels']);assert len(E)==483 and x==83
+ for M in b['donor_map']:
+  for s in (0,1):print(theorem(odd,None,dict(M),x,E,s,'84/483'))
+ x,E=collapse(c,c['probe_labels']);assert len(E)==324 and x==56
+ for M in (dict(zip(range(29),range(29))),dict(c['donor_map'])):
+  for s in (0,1):print(theorem(d,None,M,x,E,s,'57/324'))
+```
+
+**verify_residual_cap_and_barrier_dec8_1410.py**
+
+```python
+import gzip,itertools as I,json,sys
+from verify_nand_dec8_1310 import es,e,rot
+from verify_split_and_joint_triple_dec8_1310 import board,lift,word,mask
+from verify_apex_cut_dec8_1410 import collapse,theorem,kk
+
+def sulanke(G):
+ Z=kk(range(11))-G;S={v for e in Z for v in e}
+ assert len(Z)==len(S)==5 and all(sum(v in e for e in Z)==2 for v in S)
+def donor(d):
+ F=set.union(*map(es,d['base_pages']));sulanke(F);A=set(range(11))
+ for s in d['steps']:
+  E=e(*s['old_edge']);x,y=s['local_gap'];Q=set.union(*map(es,s['local_pages']))
+  M=dict(s['new_map']);assert len(set(M.values()))==s['local_order']
+  assert E in F and e(x,y)not in Q
+  if s['local_order']==9:assert Q|{e(x,y)}==kk(range(9))
+  else:sulanke(Q|{e(x,y)})
+  V=set(M.values());u,=V&A;assert u in E and u in (M[x],M[y])
+  v,=set(E)-{u};w,={M[x],M[y]}-{u}
+  assert e(v,w)==e(*s['bridge'])
+  F=(F-{E})|lift(Q,M)|{e(v,w)}
+  A|=V
+ assert d['n']==29 and len(F)==134 and A==set(range(29))
+ assert F==es(d['edges_part1'])|es(d['edges_part2'])
+ # An 8-colouring of a gap-deleted rank-nine graph makes the gap
+ # endpoints agree. Both local gap equalities would equate the
+ # endpoints of each actual Hajós bridge, a contradiction.
+ return F
+
+def verify(z):
+ b=z['donor'];a=z['cap'];n,P,E=board(a);D=donor(b);assert n==30 and len(E)==157
+ p=a['cap'];L,R=a['residual'];assert p==29 and a['omissions']==sorted(L+R)and len(L)==len(R)==3
+ assert set(L)<=set(b['panels'][0]) and set(R)<=set(b['panels'][2])
+ assert E==D|{(u,p)for u in range(29)if u not in L+R}
+ assert kk(L)|kk(R)<=E
+ W=list(map(es,a['middle']))
+ B=set(b['panels'][1]);assert not (B&set(L+R))
+ M=kk(B|{p})-E;assert M=={(2,18),(11,12)}
+ assert set.union(*W)==E&kk(B|{p})
+ for s,key,link in [(0,'left',(0,18)),(1,'right',(21,11))]:
+  c=a[key];J={v:u for u,v in c['map']}|{11:p}
+  x,y=link
+  phase=next(h for h in (0,1)if e(p,y)in a['middle'][h] or list(e(p,y))in a['middle'][h])
+  H=list(map(es,c['deck']));T=e(*c['seam'])
+  for Q,Z in zip(H,c['rotations']):rot(12,Q,Z)
+  u,v=c['end'];assert T==e(v,11) and {f for f in H[0]if u in f}=={e(u,11)}
+  assert all(T in Q for Q in H)
+  for h in (0,1):W[h]|=lift(H[h^phase],J)
+  W[phase].add(e(x,y))
+ W[1]-=W[0];assert W==P
+ U={'%d%d%d%d'%x for x in I.product(range(4),range(4),(0,1),(0,1))if (x[2] or x[3]) and (not x[2] or x[0]) and (not x[3] or x[1])}
+ V=a['residual_words'];assert set(V)==U and len(U)==33
+ for k,w in V.items():
+  word(E,w,9,n);assert mask(a['middle_pairs'],w)==k[2:]
+  for q,S in zip(map(int,k[:2]),[L,R]):assert {u for u in S if w[u]==w[p]}==({S[q-1]}if q else set())
+ # Middle nine vertices all avoid p. With <=8 hues, at least one
+ # nonedge pair agrees. When it does, the adjacent external bridge
+ # makes the corresponding old end gap endpoints disagree. This
+ # restores the nine-chromatic Sulanke end in the colouring argument,
+ # so that end must contain p's colour. Only its omission clique can
+ # carry p's colour, and at most one label in that clique can do so.
+ print('positive exact-nine',n,len(E),list(map(len,P)),'33 exact residual states')
+ x,E=collapse(z['odd'],z['odd']['all_probe_labels']);assert x==83 and len(E)==483
+ short=[]
+ for M in z['odd']['donor_map']:
+  for s in (0,1):short.append(theorem(z['odd_meta'],None,dict(M),x,E,s,'84/483'))
+ x,E=collapse(z['polar'],z['polar']['probe_labels']);assert x==56 and len(E)==324
+ for M in (dict(zip(range(29),range(29))),dict(z['polar']['donor_map'])):
+  for s in (0,1):short.append(theorem(b,None,M,x,E,s,'57/324'))
+ assert len(short)==10
+ print('two original nonbiplanar quotients; ten independently checked local footprints',[(b['case'],b['tested_bridge'])for b in short])
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as f:verify(json.load(f))
+```
+
+**native_residual_cap_and_barrier_dec8_1410.gz (base64)**
+
+```text
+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
+```
