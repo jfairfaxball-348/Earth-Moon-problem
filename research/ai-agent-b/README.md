@@ -776,3 +776,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [Shared reserves inside selectors: exact 26/133, native 26/127; signed exact 42/225](2026-12-08-bring-both-reserves-into-the-selector-frames/README.md)
 
 - [Actual A/B integration: native 50/269 and 70/379; exact 50/283 and 70/401](2026-12-08-combine-as-escape-bodies-with-bs-native-chooser/README.md)
+
+- [Nested thin chooser: exact 43/233 and 56/301, actual 43/225 and 56/292](2026-12-08-replace-the-chooser-arms-by-nested-thin-ore-bodies/README.md)
