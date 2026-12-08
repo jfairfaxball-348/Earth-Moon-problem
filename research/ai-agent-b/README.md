@@ -858,3 +858,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [8 Dec 2026: Make two real donor bodies omit the same hue](2026-12-08-make-two-real-bodies-omit-the-same-hue/README.md). Two native nine-colour cones sharing one actual seat leave the same omitted hue. The 38/210 and 41/223 ten-colour targets both retain all 100 donor edges in their verified partial drawings. The original 38/204 is excluded by a literal K9.
 
 - [8 Dec 2026: Mount a native socket on one essential triple](2026-12-08-mount-a-native-ternary-socket-on-one-essential-triple/README.md). A’s asymmetric socket and B’s Hajós socket separately restore one real coverage gap. Both full graphs need ten colours; all edges of the new donor are drawn in both proper-nine partials.
+
+- [8 Dec 2026: Rebuild the shared frame before remounting donors](2026-12-08-rebuild-the-shared-frame-before-remounting/README.md). Ten archived full targets contain a proven non-biplanar pentagon blow-up. Preserve the real donors and rebuild the frame; Agent A's revised 39/217 draws 210 edges but is not yet biplanar-certified.

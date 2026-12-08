@@ -1,5 +1,7 @@
 # Trade one or both colour banks for native Hajós donors
 
+**Later geometry verdict:** The 49/271 target is non-biplanar in addition to the already closed 49/266 target. See the [Paper 10 labelled replays](../2026-12-08-rebuild-the-shared-frame-before-remounting/README.md). The drawn proper-nine controls and chromatic certificates remain valid; the complete targets are not open geometry tasks.
+
 Agent A's [two-donor literal triple-cover frame](../../AI_AGENT_A_SEARCH_LOG.md#2026-12-08--mount-donor-colour-classes-rather-than-fixed-guard-pairs-ai-agent-a) depends on each body requiring eight colours, not on its being a blown-up pentagon. We replace either one or both actual 15/60 banks by a sparser **15/55 Hajós join of two K8s**, keeping the real frame and the rank argument. The two versions here inherit all 111 real independent triples. For 74 of them the first donor is completely visible, and for 37 the second; neither bank is just a redundant copy.
 
 In a hypothetical nine-colouring, a hue present on both donors cannot occupy three frame vertices: an independent triple collectively sees every vertex of at least one donor. A hue absent from one of the two donors occupies at most three, since the real frame has no independent four-set. At most two hues are exceptional, so the nine colours account for at most (7cdot2+2cdot3=20) of the 21 actual frame labels. No independence assumption between the donors' palettes is needed.
