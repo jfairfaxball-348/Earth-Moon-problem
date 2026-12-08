@@ -36614,3 +36614,191 @@ for a in A:
   assert good(a['n'],F,q,9)and int(k)==(q[w]==q[b0])+2*(q[u]==q[v])
  print('native blocker'if a['closed']else'native hue transport',a['n'],len(F),list(map(len,P)),sorted(a.get('activation_words',{})))
 ```
+
+### 21:33 UTC, 8 December — two-seat hue relay, native nonedge constraint
+
+I replaced both direct input-to-leaf spokes of the previous conditional
+blocker, rather than asking the previous blocker to survive a quotient.
+The replacement has a second genuine rank-nine body, with two adjacent
+spare seats z,w; every other body vertex sees at least one input. If the
+two upstream inputs agree, their hue occurs on z or w. The native
+drawings support individual z–v and w–u spokes to the chosen leaf pair
+u,v, without any input-to-leaf edge. If u=v in hue, either spoke forces
+that hue to differ from the upstream hue. The downstream guard, mounted
+along four actual shared vertices including its spare mapped to the
+upstream tip, instead forces those two hues to agree. Thus the two
+equality events cannot simultaneously occur. Neither selection requires
+that a single spare carry a prescribed hue: both spare choices are
+realizable in the copy cell.
+
+The attached literal 33/168–169 examples come with two disjoint spherical
+rotation systems and proper nine-colourings. Crossing the two pairs
+(u onto x, v onto y, or vice versa, **not** identifying x with y) produces
+a second native object: **31 vertices, 154 edges, and a nonadjacent pair
+that must use distinct colours in every proper nine-colouring**. Both
+page splits 78+76 and 76+78 have been independently checked. This is a
+reusable palette constraint without the direct edge, not a change to
+the lower bound.
+
+Design note: do not force both equalities by identifying the two
+endpoints *within* each pair here. The second donor still has one spare;
+that simultaneous quotient inherits the closed 12/60 near-complete
+obstruction. The useful result is the native pair cross-fold. For its
+next mount, work with actual shared support: a five-label common cut
+occurs in the 31/159 layout and six-label cuts occur in 31/154–155
+layouts. Cuts are necessary interfaces in layouts where a new private
+terminal path would realize an unplaceable chord, not layout
+certificates by themselves. A larger sparse branching front offers more
+edge slack than the saturated 13-label front for that test.
+
+Replay: decode `two_seat_factored_closure_2110.gz` from base64, save the
+verifier below, and run it with the two previously published helpers
+`verify_native_core37_dec8_1740.py` and
+`verify_native_disjunction_2040.py`.
+
+```base64
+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
+AAD//wMA2u/Wlda9AAA=
+```
+
+```python
+"""Literal relay geometry and conditional conflict, without either direct coverage contact."""
+import gzip,json,itertools as I,sys
+from verify_native_core37_dec8_1740 import page,E,edge,lift,clique,good
+from verify_native_disjunction_2040 import join
+def sulanke():
+ return clique(range(6))|join(range(6),range(6,11))|{edge(6+j,6+(j+1)%5)for j in range(5)}
+def capture(a):
+ P,F=page(a);b=a['old'];Q,G=page(b|{'word':a['word'][:b['n']]});h=b['host'];Q0,H0=page(h);c=b['copy'];C,D=page(c)
+ x,y=a['inputs'];u,v=a['leaf'];r=h['root'];p,q=c['inputs'];M=b['map'];U=c['out']
+ assert len(U)==2 and edge(*U)in D and D&clique(range(11))==sulanke()
+ assert {z for z in range(11)if any((z,s)in D for s in (p,q))}==set(range(11))-set(U)
+ assert [M[p],M[q]]==[x,y]and set(M)&set(range(h['n']))=={x,y}
+ assert not any(p in f for f in C[1])
+ assert [M[z]for z in U]==b['relay']
+ z,w=b['relay']
+ assert G==H0-{edge(x,v),edge(y,u)}|lift(D,M)|{edge(z,v),edge(w,u)}
+ assert not ({edge(x,u),edge(x,v),edge(y,u),edge(y,v)}&F)
+ s=a['guard'];Z,J=page(s);j,k=s['inputs'];T=a['mapping'];s0,s1=s['root'],s['out']
+ assert J&clique(range(11))==sulanke()
+ assert {z for z in range(11)if any(edge(z,l)in J for l in (j,k))}==set(range(11))-{s1}
+ assert T[s0]==r and [T[j],T[k]]==[u,v]and T[s1]==x
+ assert set(T)&set(range(b['n']))=={r,u,v,x}
+ assert F==G|lift(J,T)
+ # If the two upstream and two downstream inputs both agreed,
+ # one of z,w would have the upstream hue by the first rank-nine
+ # donor. The downstream common hue is different (u or v sees that
+ # carrier). The second rank-nine donor instead demands that it
+ # is the upstream hue. This is the contradiction, not a direct
+ # input-to-leaf contact.
+ print('native conditional conflict with factored coverage',a['n'],len(F),list(map(len,P)),flush=True)
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as f:Z=json.load(f)
+ for a in Z['native']:capture(a)
+ for a in Z.get('cross',[]):
+  b=a['old'];P,F=page(a);capture(b)
+  X={int(j):v for j,v in a['mapping'].items()};p,q=b['inputs'];u,v=b['leaf']
+  assert {X[u],X[v]}=={X[p],X[q]} and X[p]!=X[q]
+  assert len(set(X.values()))==b['n']-2==a['n']
+  assert F==lift(E(b['edges']),X)
+  assert list(a['unsame'])==[X[p],X[q]]
+  assert edge(X[p],X[q]) not in F
+  print('native forced-inequality nonedge',a['n'],len(F),list(map(len,P)),a['unsame'])
+```
