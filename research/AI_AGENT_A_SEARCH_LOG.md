@@ -33522,3 +33522,165 @@ for b in Z:
  for t,w in b['words'].items():assert good(23,E,w,9)and norm(w[u]for u in b['ports'])==t
  print('three actual shared labels',b['seed'],b['n'],len(E),list(map(len,Q)),len(S),b['shared'])
 ```
+
+### 2026-12-08 19:40 UTC integration — simultaneous capture apertures and an exact chromatic demand
+
+**Native open chains.** Rephase the same 13/60 cell so that both the root-to-exit and root-to-receiving-anchor pairs admit temporary spokes **on both pages at the same time**. This changes the drawing; the original quiet input is not claimed in these dual-aperture charts. Glue actual captures in a chain, reusing an earlier output as a later donor anchor and the common root, with no separate comparisons. Three, four and five cells give native **35/180, 46/240 and 57/300** graphs. Their exact activation masks are respectively the **5, 8 and 13** independent sets of the open path; all full nine-words and rotations replay. The last-to-first capture is not claimed. Two separate cofacial edge sockets do not establish the joint face needed to close the ring.
+
+**A whole exact-ten chromatic target with actual captured anchors.** Combine the [literal sharpened 14/71 supplies](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/3dc75ab48c781f24b4a0c3a30bff4406cabb89c2) with the 13/60 cells by identifying each private input with the actual light site and its common root with the corresponding old supply root. For every required repeat-pair event, identify the first output with an actual clique anchor in the partner cell. No separate modeled comparator needs to be drawn. In any nine-word the exact old palette table supplies a covered event. Both of its cells would activate and send the same root hue to two adjacent output roles, impossible. The labelled graphs **115/671** and **104/611** each have a verified proper ten-word. This certifies the chromatic half **only**; neither graph has a claimed planar edge partition. The exact full geometry is not inferred from the open chains or the edge totals.
+
+The useful next intervention is simultaneously shaping the supply contacts and true intercell capture sites. The old private-root projection still has to be screened in the *assembled* chart, after removing every literal capture/support label it depends on. Do not present isolated tube embeddings as that check. Prefer a native supply graft or closure that genuinely changes the path cuts, not drawing percentages on these two fixed targets.
+
+**Replay.** Decode the packet below, then use the earlier `quiet_supply_progress_dec8_1940.gz`, `dreamer_cut_family_dec8_1940.gz` and geometry helper:
+
+```sh
+python verify_capture_chain_demands_dec8_1940.py capture_chain_demands_dec8_1940.gz quiet_supply_progress_dec8_1940.gz dreamer_cut_family_dec8_1940.gz
+```
+
+`capture_chain_demands_dec8_1940.gz`:
+
+```text
+H4sIAAAAAAACA+2d247kOI6G36WufWGdpX6VQWNRO1PoGezsVKO6GnvR6Hdfi/woOyLsjENGnRoJVAVtJ0nbokRS/GX7j3f/+P39
+v9/99Lc/3v3n3U8uTO8+/OOXD78tB/42T+7nafn18hvkN8pvkt8sv0V+q/w2+XWzki7nJv0N8hvlN8lvlt8iv1V+m/yK9EL6ub3I
+eZHzIudFzoucFzkvcl7lvJ41iEQQiSASQSSCSASRCCoRVCIKbxTeKLxReKPwRuWNelVJuJJwJeFKwpWUK6nGLH/PeiyrZBHuojtV
+hKpyN+5bmu3n6d2v7zHCedseNepOQ25bcG2101a5rSWO24C7Ky/d1kLv6kv0gG03wbjbfnDN9qu9IzbasZc/MBF2WAzx6ePn95//
+9fE/aox+W9xfm3pTTGXy2KFM2Rp76g2zcCzMNNbUW2dyU7O2ztNo0DSFydNbFoHOqE3T+o7aZDHttLSbirRlIwnPopXb7d2kN/TS
+Yv3cS1stTIXWlctRg9XlD72J7UaWxlnYtP3qIqJtv5hi2fNyC9oc80SPWtp00TfLyZe2nswe+jv309OuKpgmbcj/+/jpH0sbdj1e
+BLVVqvyv/erevf/P3//58dPihZb+//HT597kvdHkQt/97/tP/yNGcKNryUjpx/9rsdJL9rFh8xVM5PyxlVq30tTH7UuW8l/BWE43
+FoLJsFeb5Ox98PW2/e3Dh8Vm85/TW3D4XoPDtuXb1n1eNup5c541kb8pONwWFsrhPZ7f3WVwOOo/J10m390duI3L4JA2IeLIXmqb
+UztcBIegPkfPs7TBstNMzttNzOp6bEQ79TriCdSA4ofkXvBfyRxK91Hd8UzOxrDDBLO4p6rDuPsF3E4WWiVEmcvx4i24r1k9ENbp
+DdpdlvijmdYTnyO3tLQqTSa+RrzSTB9SE3YHqHZI4pW0uZP5Q6/3Lb3RHFX6esFh3z6rwBc3kbjbl6zUQ4Y7tJR/1FgW6G41ljVJ
+wmKrvXqw6eNjDQ7Ov0WH7zc6HLdqfLklt024Nthp4+w0y2V73Bgj1rs6u537+5L1mHQ0c8iHps+rcbeWfMlSbr40zm500FRTHWFU
+h9Jz04qHCfTIImO6ux5aFpcy8lId8DThmopmclTN+npaOvy7pqbqrto0jyvXPtCdmkWHJB43ipPRhg7iZYR/tutKNtAkc5xxKdoG
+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
+0T//+f9+aOOh2J8AAA==
+```
+
+`verify_capture_chain_demands_dec8_1940.py`:
+
+```python
+"""Verify native open capture chains and the chromatic side of actual-overlap targets."""
+import gzip,json,sys,itertools as I
+from verify_native_core37_dec8_1740 import page,good,rot,E,clique,edge,lift
+def read(p):
+ with gzip.open(p,'rt')as f:return json.load(f)
+Z=read(sys.argv[1]);D=read(sys.argv[2]);C=read(sys.argv[3])['cell'];P,F=page(C)
+src={a['seed']:a for a in Z['dual']}
+for a in src.values():
+ P0,G=page(a);s=a['anchor'];assert G==F and s in (1,4)
+ q=E(a['marks']);assert q=={(s,12),(9,12)}
+ for W,R in zip(P0,a['mark_rot']):rot(13,W|q,R)
+for a in Z['chains']:
+ P0,G=page(a);M=a['maps'];k=len(M);N=a['n']
+ assert a['loop']==0 and N==11*k+2
+ assert a['anchors']==[src[s]['anchor']for s in a['sources']]
+ assert all(M[i][12]==0 and len(set(M[i]))==13 for i in range(k))
+ assert set.union(*(set(X)for X in M))==set(range(N))
+ for i,j in I.combinations(range(k),2):
+  S=set(M[i])&set(M[j])
+  if j==i+1:
+   q=M[i][9];assert M[j][a['anchors'][j]]==q;assert S=={0,q}
+  else:assert S=={0}
+ Q=[set.union(*(lift(E(src[s]['pages'][h^a['phase'][i]]),M[i])for i,s in enumerate(a['sources'])))for h in (0,1)]
+ assert Q==P0
+ Z0={str(m)for m in range(1<<k)if not(m&(m>>1))}
+ assert set(a['words'])==Z0
+ for s,w in a['words'].items():assert good(N,G,w,9)and int(s)==sum(1<<i for i in range(k)if w[M[i][11]]==w[0])
+ # If two adjacent branches are active, both exits use root hue
+ # and the earlier exit is physically an anchor beside the later exit.
+ print('native actual-capture chain',k,N,len(G),list(map(len,P0)),len(Z0))
+def event(w,j):
+ return tuple(u for u in range(5,12)if w[u]==w[12+j])
+for a in Z['targets']:
+ b=next(b for b in D['supplies']if b['seed']==a['base']);P0,G=page(b);T=list(map(E,b['targets']))
+ assert all(any(event(w,i)in T[i]for i in (0,1))for w in b['words'])
+ L=E(a['edges']);M=[q['map']for q in a['gates']];n=a['n']
+ assert all(len(set(m))==13 and m[12]==12+q['group']and m[11]==q['site']for m,q in zip(M,a['gates']))
+ assert G|set.union(*(lift(F,m)for m in M))==L
+ for i,j,t in a['captures']:
+  assert t in range(6)and M[i][9]==M[j][t]and edge(M[i][9],M[j][9])in L
+  h=a['gates'][i]['group'];assert h==a['gates'][j]['group']
+  assert edge(M[i][11],M[j][11])in T[h]
+ U=[set(),set()]
+ for i,j,t in a['captures']:
+  U[a['gates'][i]['group']].add(edge(M[i][11],M[j][11]))
+ assert U==T
+ # Every hypothetical nine-word has at least one covered source event.
+ # Its two cells both activate, so adjacent exits are equal.
+ assert good(n,L,a['word'],10)
+ print('exact-ten chromatic target, geometry not claimed',n,len(L))
+```
