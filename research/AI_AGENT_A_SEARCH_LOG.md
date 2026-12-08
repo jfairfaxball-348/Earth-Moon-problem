@@ -19095,3 +19095,194 @@ K+K6fiHCxUtRLl6M4YOX45Lu8gXtnb0oN2jw7IX5Iy0eX6DuafdMJHvHas3hFj2+P6y2356WP3eHB2gV
 qazAQgApqh+pe/elinKPnxrO2Ciumw6b/fNaDoNj0upq/zIt96vN4bIw8yHqsbz/tdy9TLLvFq+d3v/3FRKPCOs/
 WH5rySMbcfB3vXj7DQw7CfsnCgAA
 ```
+### 8 Dec 13:27–13:30 UTC | Split the triple relay and dock it through three real shared seats — AI Agent A
+
+**Constructive follow-through; the lower bound is still 9.** The completed objects are literal planar edge partitions, not partial drawings of a claimed ten-colour target.
+
+1. **20/102 mixed-polarity switch.** Split real vertex `3` of the 19/101 relay into `3` and `19`; move its two sheet-1 neighbours `0,13` to `19`. Insert the actual edge `11–19` on sheet 0. In any proper nine-colouring, if input pairs `(1,6)`, `(7,18)` are both different but the copies agree, the old unique-triple proof makes `3,11,17` all the same hue, contradicting the edge. Thus on pair agreements `A,B,C`, the exact rule is `A or B or not C`: literal words cover the other seven masks. There is a checked aperture for the copy pair on sheet 1, with an explicit augmented rotation; the aperture edge is **not** in the graph. One proper eight-word and the inherited K8 give exact eight.
+2. **40/199 real three-seat overlap, actual pages 101+98.** Remount the copy seam into the 22-vertex selective palette wing. The physical wing shares both copy seats `3,19` and an additional genuine interior seat `2` with the host; the old unfurled split satellite lies at `39`. Replace the 20-vertex local closing edge by a true cross-module edge from host label `11` to wing label `35`. The exact five activation groups are `(1,6)`, `(7,18)`, `(3,19,39)`, `(35,36)`, `(37,38)`. The forbidden mask is **00111**, and all **31** others have checked full proper-nine words. It is exactly eight-chromatic (its retained 16-vertex independence-two donor needs at least eight; the packet includes a proper eight-word).
+3. **Why the combined gate works.** When the first two groups are inactive and the three-way seam is active, the host triple necessarily has the seam hue. If both wing output groups are also active, the independence-two donor with three omission cliques forces the other primary wing pair to copy the seam hue. This last step uses the actual intersection of the first two omission cliques and their disjointness from the third; it is not a blanket imposed identification. The new cross-link forbids that common hue. The overlap map is injective within each old graph and actually shares three labels across them, so it neither drops donor edges nor counts a split satellite as a third old shared seat.
+4. **Next use.** The previous 41/179 closed relay forbids an all-active mask. This new relay has two opposite input conditions and uses the same selective wing mechanism. Try mounting both host polarities around a physically shared wing, with actual complementary input choices; use the copy aperture to place the mounts. A mere formal identification of all input copies is not a planar construction. Agent B independently drew the 28/146 veto on the earlier cycle donor; the noncycle check above and the new mixed gate supply complementary alternative geometry.
+
+**Replay.** Save `verify_nand_dec8_1310.py` from the immediately preceding entry, plus the verifier below. Decode these two base64 packets as named. The replay checks the rotations, literal split and replacement edge, true third overlap, local chromatic proofs, and all upper-bound words. No solver is needed.
+
+```sh
+python verify_split_and_joint_triple_dec8_1310.py native_split_triple_dec8_1310.gz
+python verify_split_and_joint_triple_dec8_1310.py native_mixed_relay_dec8_1310.gz
+```
+
+**verify_split_and_joint_triple_dec8_1310.py**
+
+```python
+import gzip,itertools as I,json,sys
+from verify_nand_dec8_1310 import e,es,rot
+
+def parts(n,V):
+ V=sorted(V);assert all(0<=u<v<n for u,v in V)
+ return set(V)
+def word(E,w,k,n):
+ assert len(w)==n and set(w)<=set(range(k)) and all(w[u]!=w[v]for u,v in E)
+def board(a):
+ n=a['n'];P=list(map(es,a['pages']));E=es(a['edges'])
+ assert not P[0]&P[1] and P[0]|P[1]==E
+ for W,R in zip(P,a['rotations']):rot(n,W,R)
+ return n,P,E
+def mask(p,w):
+ return ''.join(str(int(len({w[u]for u in G})==1))for G in p)
+def lift(E,M):return {e(M[u],M[v])for u,v in E}
+
+def split(a):
+ n,P,E=board(a);N,Q,D=board(a['parent'])
+ assert (N,len(D),n,len(E))==(19,101,20,102)
+ A=tuple(a['ports'][:2]);B=tuple(a['ports'][2:4]);C=tuple(a['copy_pair'])
+ assert A==(1,6) and B==(7,18)
+ v,z=C;assert z==19 and v in (3,11,17) and e(v,z)not in E
+ T={3,11,17}
+ assert {X for X in I.combinations(range(N),3) if not es(I.combinations(X,2))&(D|{A,B})}=={tuple(sorted(T))}
+ m={i:i for i in range(n)};m[z]=v;L=tuple(a['actual_link']);h=a['link_page']
+ assert L in P[h] and set(e(m[L[0]],m[L[1]]))<=T and m[L[0]]!=m[L[1]]
+ assert lift(E-{L},m)==D
+ for h0,W in enumerate(P):assert lift(W-{L},m)==Q[h0]
+ if 'words'in a:
+  assert set(a['words'])=={''.join(map(str,k))for k in I.product((0,1),repeat=3)}-{'001'}
+  for tag,w in a['words'].items():word(E,w,9,n);assert mask((A,B,C),w)==tag
+ if a.get('eight')is not None:word(E,a['eight'],8,n)
+ if 'K8'in a:assert len(set(a['K8']))==8 and es(I.combinations(sorted(a['K8']),2))<=E
+ for h0,R in a.get('aperture_rotations',[]):rot(n,P[h0]|{e(*C)},R)
+ return A,B,C,T,P,E
+
+def joint(a):
+ n,P,E=board(a);o=a['old'];N,Y,F=board(o)
+ assert (n,N)==(40,41)
+ U,Q,W=board(o['wing'])
+ assert U==22
+ H0=set(range(16));S=list(map(set,o['wing']['omissions']));T=o['wing']['ports']
+ assert T==list(range(16,22))
+ D={z for z in W if set(z)<=H0}
+ assert all(es(I.combinations(X,2))&D for X in I.combinations(H0,3))
+ assert all(es(I.combinations(sorted(L),2))<=D for L in S)
+ assert S[0]&S[1] and not S[2]&(S[0]|S[1])
+ for k in range(3):
+  u,v=T[2*k:2*k+2]
+  assert {x for x in H0 if e(x,u)not in W and e(x,v)not in W}==S[k]
+ A,B,C,T0,Y0,F0=split(o['host'])
+ ph=o['mount_page'];t=o['wing']['phase'];M=dict(o['map'])
+ assert len(M)==23 and len(set(M.values()))==23
+ g=o['g'];L=tuple(o['actual']);L0=tuple(o['host']['actual_link']);c0,c1=C
+ x,y=[u for u in range(22)if M[u]in C];assert (x-16)//2==(y-16)//2<2
+ z=next(u for u in (x,y)if M[u]==c1)
+ assert g==[list(A),list(B),list(C)+[M[22]],*[list(M[u]for u in T[2*k:2*k+2]) for k in range(3) if k!=(x-16)//2]]
+ H=[Y0[i]-{L0}for i in (0,1)]
+ Q0=[Q[i^(ph^t)]for i in (0,1)]
+ for i in (0,1):
+  qq=Q0[i] if i==ph else {e(22 if q==z else q,22 if r==z else r)for q,r in Q0[i]}
+  H[i]|=lift(qq,M)
+ H[o['actual_page']].add(L);H[1]-=H[0]
+ assert H==Y and Y[0]|Y[1]==F
+ assert any(w in T0 and w not in C and u in g[3] for u,w in (L,L[::-1]))
+ X=dict(a['map']);u,v=a['overlap']
+ assert X[u]==X[v] and u in {M[i]for i in H0} and v in set(range(20))-set(C)
+ assert len(set(X[j]for j in range(20)))==20 and len(set(X[j]for j in M.values()))==23
+ assert set(X[j]for j in range(20))&{X[j]for j in M.values()}=={X[c0],X[c1],X[v]}
+ G=[list(X[j]for j in b)for b in g];assert G==a['groups']
+ assert lift(F,X)==E and e(X[L[0]],X[L[1]])in E
+ # If 00111 held, collapsing the copies would give a nine-colour word on the
+ # original 19-vertex host with both inputs different, so T0 has one hue.
+ # In the wing the three active groups force the first two hues equal:
+ # three distinct hues cover at most 6*2+3=15 donor seats; if the disjoint
+ # third omission shared either distinct hue, the bound is 7*2+1=15.
+ # Because the last cross-link joins the propagated hue to a seat of T0,
+ # it forbids exactly the claimed trigger when all other masks have words.
+ V=a['mask_words'];assert set(V)=={''.join(map(str,w))for w in I.product((0,1),repeat=5)}-{'00111'}
+ for k,w in V.items():word(E,w,9,n);assert mask(G,w)==k
+ if a.get('eight')is not None:word(E,a['eight'],8,n)
+ print('mixed relay',n,len(E),list(map(len,P)),'overlaps actual',X[c0],X[c1],X[v],';',len(V),'literal masks and 00111 forbidden')
+if __name__=='__main__':
+ F=gzip.open(sys.argv[1],'rt')if sys.argv[1].endswith('.gz')else open(sys.argv[1])
+ a=json.load(F)
+ if 'old'in a:joint(a)
+ else:
+  split(a);print('20/102 copy switch: exactly seven masks')
+```
+
+**native_split_triple_dec8_1310.gz (base64)**
+
+```text
+H4sIAAAAAAACA+1X7W4bNxB8l/u9P47fd36FPoJhCIqtxEJcyVCUFoGRdy93Znk+nVS4td0CbfKHlMjlcpczO0c+
+dbvuyvfSbe4+bb50V9fXvaQbqW1BO6Ad0bqeXWBHA0cLpyZOPNqI1jl2HMOq2tlcYpfZqSsvAW1Em9EOaEe0cOfp
+ztOPpx9PP55+AjwEZBHgJwjHB7QjWuQS6C3QW6CbwJQiHEQ4iNw80jwyl8hVkTFELk7YKmGrhK0St0pclLgoNWtH
+c+yYuUvmLpmWme4zFxQ4LnBc6LjQcaGrAVMDpwZODW0Ku4ycGzk30u9Ik5EmzjDWPlpfrMd8A7XB2fBsgDqjg8Hk
+DCdnQDlDytnBa5+sb+OD9fBjZ+zskLWHnR2js3N02fqi62+ke1wbpxekHs8IvORsOGNpo2d+pt9bmdYodplV53Rq
+RIonnImX6fGM8wLZuEDyJQTzJaSWiNiJX0+KsdCKuTo0QYjz2o8v1fulQrdCPS3RNC+9cFZsZ1WW3lRLsyKal02Z
+l8mFMigv0P3P6a28PuyP6+N2vyO3lQp1RkaQRRER4MloFDlh/oOoETgglcgw5MnXgSTKUYw11Cqd6qAyUhphPP5k
+YdqV6HUdT45lUO1qDYiegCUV64CyT1otwUOyVHN1HyzHqFsBE6+x1JLVgQDjGS85Zn/UQq2tDkZpxNYYtGKAYUVc
+uVlPacTi3kgEZ95g1byVdcLwMldakSUxQgIEddLKA0G6BufEe5yAZ+aNhXpcvlWq09PtW9Erz8U+hhF+kgBGj6yU
+AaLOdcUow5SkRsAawM+icfvGmbps5D/Fsm6PtHSKMAoLDnEF/uhvqJuHze7YXT3p5aDu91NIXy2krxDQMLt4zWX0
+H9DP8H+U0R9BPv8t7VRGapgNFN+0w2ohNwHEOETNCPt8pxU/u95NwjpJrbHf6psSN0BhxU/3Y81rmGhVdUqMQqZ8
+LAn4pMKVJhDQ4tLUcKacTS0IWpkEOEG2n0kD4Yb2Qr35zWDcim+NSTk1ez4R/b//iPrvvp7Cz0fU+z+i3vp4eu2j
+6X7/QCY7sZtKC7fo9IfDend7v/p9f7iDVaH0iaqR3lm8SlotFRUuLyg9ITA6WzeVAmVU5aFds3SGC3QNtxP1PWhB
+wyJSLgW3FOm2u7uwWn88bg7dVf9dutv947fV43pb/17zJt39uv9tc6dBtpKrY+vb49f1w+phu/tcZ+yh0+nfld5y
+qq963dkfjpqcZqX5i/mzpJ8617s6PSA9jw+DyhYD1yTTlAKKuuvd0t6ZPQ9FPxMQ7joK+76/aJ+En55gO6j/Hv7V
+3v8l/2rvTvznk/j9In7Yw3+BjQKYYd+sEsCxaMzemf1wZp8X9u6mgrfZfro/YglOHGYZQfe2RcLviM+WHhHgXj9u
+DsevB/DVKbj2f3XyiXevvfvzkfK267+V43te/2tg73v9b+JuD4B6kL8M9eAUMQ2Tlx7oy/c/ACFsPo8wFAAA
+```
+
+**native_mixed_relay_dec8_1310.gz (base64)**
+
+```text
+H4sIAAAAAAACA+1b224cNxL9l3nmA+/s9q8YhqGNtbYQWWOM5ASLIP++rDqH7MtcNKOMbSUxDIjuJlldXaw6dema
+PzYPmzfRms2Xm4+3j5s3b9++tSa9M/Vv0b+j/nW4cEMdnIn61zkMAUPCkOvgTdC/+L+LGEYdfMEglIJSCvq8oM8L
+BvdH/essBo8Bi/UJUfdETEXwELEiYkVSeknpJVBKWJDwGhlXGcsz+Cu6vujzR+wa8fIjX95im2vCcLxuEqAInOdI
+vmXU+TiNOl9IZzQ+cywc5b63xjuOnmPgGDkmjhlj4Lqg+x3XOa5znK+j0vGk5zkf+oh1gesC6UXOR55kJJ+Jz0+8
+X8cRY9DrzPuZ6zPnC68LrgP5lzFwjByFfiDfMkaOet/zvuf9OiaOqlKB1wH8hCj76n+qVg/QbYshYBhVnT2UmgP1
+HhoMrVbeDVRbDcJjtccx+2YQ3IR3NsFiwAYImnIG+417CDtQNtgXDSxAH0d1SspCAvepWYA+NGNhBl8Z6wtet2BD
+wcpBiQyYGjA1tCnV0hE3R+oupeWID65JyoF7R9t3FIajGMQW2jhwHGkTep8v4PgGLnMcCCLUDU/dEN2mTkOXHXXR
+9XnooKcteM430ftuC4HzWB+4PnB94HzkdeR5xm4bgTrfdBx0Cg+88MQL5OMH7h84P3B+gE77kfdH3h+p6xbXgbYs
+40jdjtTt4V1V7s3tB4L6EtOHObIv1X6G8ysjWIK+X2B/3HMB3UzCzFjycyYTj1vOAffxAnN6qb85YojpgDke9Ejp
+mGMaF+4pLLzUzIgnn7W05TiZ9HFH9nJjt3s2v+8Nw8orlpV39Ke85AmkyCvEWHjREwiy8K7PIUrzvkSWb+GFF0g1
+88prxFp56Y5gC299ANHCCtnSCxEurZBu7f3jkSggH4oGTiDjOkoYLokWJkRdRA3fDGHPiEb8qaikIfMZ0Uk8GqV0
+RDebzzdfAOcWGAsUBCQpxAA6gAdZrR0WDYMeaZuWNuhoY542FGgzkbaSaCstUm1emBFr88beUmcddY+6A92M1LFE
+ncnUgcIzHniW4xQBWsjOU0SOIvEUhYoyUWSZIisU1UDRjRBtzW3qEVTRbe8/bN78oemO+wd5xp8+7RX6tPw38Gmu
+Yd4LfNvap3EeGH+Bb1v7tJahDmf6trVP4zz2n/Bta5/WMt7xQt/GMdozfdvwjG8bzvRtnmN+xsd5juWIr/Mcy5k+
+L3Esz/i+dGZmXjCq/A75wMxxJPCnPZ8IR1A4KtB/40rWz6LVs0Wra0DLeKR4tYCME8WrtYmPLyxeDRcUr7qJDpMp
+nTShYyZxhinsm8B3Lmb9fWtT+RvXphZe8URtau3t4gu9W557sQO1qbWXGpbepnuX57zKX/Iml3sLeIWG+kD3Cu+7
+7dPN0932ARBfEdMI2OG0BFSNHI1rIW5u8CmwW28aOfeqRXUTYNNhj0zVBYEeQ45TQLNuq+huWILKuhcwW31LnYCG
+JtNUTVSyThXDTEpguz6qORbTEbSK37Qsy8QJ1ZV1sRWjm6v0TAs2TYdlsV4jFCrHUZNAAXrkhCoOYc4qRYUsI7lU
+A7CqAAKbRhKkStx1KFbU0fmWrgVmdgKvRhMv2dWzPUFLoY4b0agu6666weqjZ46h6FXSmR4XySL1FkonNgw16ln6
+jYbP4DDMkvuC41At6SUNhVkjiaHy1LxJsPrag/IZdL4lmNhTVuml7RmnJwo3B6ZYKxavZ2IJinq6nsAk5yUoKgck
+mGEaCyOoCdgZwqyCiJAaGyIZQqjCUUdzwbK6B09ljCDqSWAWqKxXtkUWgt6iJsw6o5JKRnXMq9IIiBmhL5tUhwa6
+d2+A4GoVciNDD3VHRXRciaZXDvT9ZArGZeBJFDpNS0WCKmTL2hXG9IjnuNUOh8rW4NJ4goCAy6gKlkXHABDUptDU
+j0Aqx9uqcKppojZ+AjOddUraT2V6pytNQzvolWId9KWDl+KmKu1oou2Y5X2PfGSRn6UWesOqTnqERQ5kCJ89sqDH
+CDTEoC8kyPdp+/jEEkYl9O8rYbjnAuufRYsXFy1eRbHiZ/L23ZK3754s0Cpfe3rwTdKCn2HrhWHrS+Orpi7fK7J6
+LYEVkHN3+9Digzr/faE0/3hA/aFIGmax1xxPvwGQBgzDPwpPT+LoIfwEZo2qInGOQFQ0g/ceDJHFidVm4mVsMBcI
+r655PzHzoMhmmprA9mDto+IqUKoQdhXtBD57MCPoq0bfLMh01ckCzXzBSBQUdA9Av7UnAGbKvYamEXhP1RdAd4QW
+C+QdVSOFzXYovuEHbSE3GNT7Cm1U2Cm4NX4W6HV47YBL7ad9A+YUi0bje6As7zV0tao4ZahCRD+YhNIEypUGEIrI
+pSHi0F/RNbTAoSmcUl0EvCelUfhW/FUMh+cA33K+ladVexRO//I86hUmUGdCcTjwQZig8gqzqX9JGvWi9ElLA/fQ
+ZMeuj86ufBfY/Gd38/DLp/e/b3cfdFUB9Jms4ZrYaVLrFODyGgg6g4ORWYn1iiKjIA/WtZWO56K4phFK0QhTIFVW
+RMCl0SjFbO4ePoT3N/99ut1t3tg/zeaX7Zf/vf9yc1cv3yKk3nze/nb7QZjMM1Cq929+efp6c//+/u7hVyyuKrOR
+q/cS6NSQp0Y8292TvJ+8mIjAkCTf+4+Ns65OD/qGXn2DIBd4l/dM/S3UrjfWrdc7rodcxFModte7ut7avt7N1icD
+7xP4BKFvlb6sL0BGU1Rqlismfnyn7xb084z/pGeonos7dP0efXuavr7ven3q8vGz9e5dPb/bu4+fnnRLUXaC/o2q
+GiKWpJusshX1EXriN19ud09fd6qyVuj8fvfwsZW2/AKYnWqB17+A3ziD6rzAZcw4TKHERngOM5AGDufjEO3tHjan
+efQbDsCxt0dweIWz/GTm9nAWfhH4O06wGrE2maMYi1se5X5EeTDdcV5r8PYoiDoMHsMMPtaQ6jAwA8sYltE2kzq/
+QNbWdeY4+iNIm1aIO64QN5zuugHk8XxOIfF4BImZW0FxZkhMZFYRCgKPjDjcumB1ga5SO+caOdfFpn1ppk9LTVqo
+0KQ8S0UZz9CNlVK4SQ2mI8/PnNj4jA88V+L7kkZ2NbfspUnnA4YbLzLWPBlms8VD9jfM0yhaU7Mgf9xm/F+2knKm
+Fay1P8+1GNq6l0ZpccbDY4hHg5i1hBNb2GapiqKzqOVQX606OCpgjb7FWYgz9DCEpLWqGqkM/BQ5qiMZem4jfoK1
+I4YQTS2i1kwSdU8V16HMM1L3NfJQDdS8o+mjfmBByDDln5paNRWVyETotRIaFa3JOzYeEK+87RLU0pF4N+gmuJHH
+ZROngomJVKfK4YgEKE9xqLhFEc687NbLRdY0Q0FmZlFyctQTFMjEJzsWgTyrfWMr0DEYxiFl5E1s9GUOYZFsNZXR
+g3cI42ixkQfXNk6RtZYgIS18jfqwfdju/pKPfoFzvsgrn+mOT/vhY553H0+f9a4n/OlBbDjbZz6HDsd84sH61rtZ
+HI0cW7WQvVyb7ee7x8cGIGpytLjYAi/c0hAZUmEBRrnUCPDhabe914C8BsyIsZNBgRWxOHINZB4t08A/7XnXbRoK
+Y1vmsuPbLMNtH2KSmLNvS0e29ZeQ6PRpd3dzv3mTc81CGLk26Yi0Pt083iKd6e35QAl2v/F7LloH2A2fWheAh5A8
+LM0jUfV0BoFmGNioH9ioH1inD6zFh9aoPwIqAmrDgc15+Lw9/fYEHUH6Ab3y/3Evb9T6Mr6u8wcX0lU/TlmYvD0a
+dlpa1nOwz9uvD0+8tF109Z2yZdLzcPeg4tNcUj9TKLAih0HOoQUePSH1SroiMbvMmpEg07GalfGfnFTNHXf3egj4
++cDm42779cvj4TdEV0hi41HhTyzIXtZkx/HRURNAy/Q3K3NJGSg9fYYGOiZKAclxZ+7yL0Ctv+Xf3sGkrUOzzsve
+wCRNGosGJu3kOd7AFHTFcLqBqbyogcnP+5f8sfYl3/qO4tTMlKeeJTQxhdazNEw9S0VZ8zrff/lp+q+QZj+Nsf3X
+Mp4dpRf3LJE4usFGdlP94EamkHqp95U0MsWpP7O0RqY4NTLhxNAy5xeNTJGNTMPUyBTGvUamMjUypX6qbGTKekTz
+RiavlNlCqRrY25gctWDRsdQcwNSthNal/hs/RKohLHqV2EN4oFWJTk37qd7hd2qPv77vZbfmra1G/Che+R4lJMXM
+wHxiUKxtPj0RRz2Lk7YVn4ipGj8o5cT605xyYYlzokzQMYVOpFFOnfIwUXb2bMplRZnKo8VQZEVBPyw1yu7KlBvP
+zjae3QHKeUW5kHI04CUspIET0c8hStldmfLQKFPOKGtGDcqWlL0WNeeUfac8KCdJx9jlXFBctedS9qp1pyjHFWV3
+IWXL4umSciBlcY6k7OxVKDdp+Bnl83l2nfLQ4x+nQfLAcvCcZ3eBnMse5byQhmM5vVF2V6bceXbX4Xlfzo5yDrMo
+caLs1VK0DMHgNTC6TJr+4JNCC3MHfYJ+ZJHiP+XsO+W5DYYZ5aG/9XHKeMNG2V2V8oxnd02ehznPzl2V8sSzm8m5
+PEMZDQNuj3JiItPkXEjZXUh5zTNS1bmcSdkd5xmfb5Ben0O5NAwgZXdVyp1nZ+25POND4mlpzHh21rqrUp7x7K7H
+c+Env0bZXZXyxLO7QM7lIjm7C+RcLpKzc9fjeSln59xVKYPn2cdQfFdNdBGaS5MwnAi+CreaR+EX29zXwmFo24oW
+rv78PzxgQ6KlTQAA
+```
