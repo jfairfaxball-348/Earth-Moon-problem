@@ -1,0 +1,7 @@
+# An odd ring of selectors with two actual shared reserve vertices
+
+Two original exact-ten targets, **86/490** and **142/816**, contain checked native prefixes **41/200** and **61/294**, respectively. The prefixes include every selector and every cross-choice edge of the three- or five-group ring, plus one complete rank-nine donor. That donor is a literal Agent A quiet cell from the 03:26 UTC checkpoint, with its two old apex-to-terminal contacts removed so that its apex becomes the second actual reserve. The full targets extend these original labels, which preserve their existing two-page ownership on the prefixes. **A full two-layer split is not known.**
+
+In any nine-colouring, each K10 minus two disjoint edges has a matched designated pair. The rank-nine body at that pair sends the matched hue to one of the two actual reserve vertices: every other body vertex sees one of the two terminals. For every adjacent pair of groups, there is an actual cross edge for each choice of designated pairs. Hence the matched hues would properly colour an odd cycle using just the two reserve hues. A proper ten-word and inherited Euler score −15 are checked for each full graph.
+
+Run `python check.py`. It checks native rotations, all labelled cross contacts, the complete and abstract donor bodies, the exact lower/upper argument, and the inherited density margin. A bounded attempt to seat a second complete copy on the frozen boards made no gain. The next useful step is a roomier rank-nine interface or a jointly drawn reserve junction, not more frozen-copy probes.
