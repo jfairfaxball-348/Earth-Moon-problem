@@ -748,3 +748,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [Actual cross-donor junction 49 on A’s three-target Ore bank, with verified singleton budgets](2026-12-08-use-the-first-donors-reserve-as-an-actual-second-body-junction/README.md)
 
 - [Correction and edge-neutral reserve swap for the 49 junction](2026-12-08-swap-the-first-reserve-before-splicing-at-49/README.md)
+
+- [Native 68/358 starts using two old planar edges and real first-donor labels 49, 56 or 57](2026-12-08-glue-an-actual-six-cut-start-along-two-original-edges/README.md)
