@@ -876,3 +876,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [8 Dec 2026: Wire overlapping panel pairs through one reserve](2026-12-08-wire-overlapping-panel-pairs-through-one-reserve/README.md). Scalable actual loops of privately overlapping panel pairs: 22m+1 vertices, 119m edges, and exact agreement patterns given by independent sets of the 2m-cycle.
 
 - [8 Dec 2026: Share a private donor pole through the entire ring](2026-12-08-share-a-private-donor-pole-through-the-entire-ring/README.md). A literal two-pole agreement ring shares a real donor vertex across every pair: 21m+2 vertices and 118m+1 edges, still exact nine.
+
+- [8 Dec 2026: Replace one reserve cycle by a permuted path](2026-12-08-replace-one-reserve-cycle-by-a-permuted-path/README.md). New overlapping exact-ten 38/212 and 52/296 targets, with a replayable correction for the earlier disjoint selectors. Complete splits of the new targets are unverified.
