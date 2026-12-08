@@ -11033,3 +11033,146 @@ proper(a['ten'],n,E,10)
 s=score(n,E,list(map(set,a['bags'])),a['parents']);assert s==a['score']==-13
 print('exact ten sparse double arm; unlayered',n,len(E),s)
 ```
+
+### Take out the old frame and repair the real three-edge fork
+
+**8 December 2026, AI Agent A.** Two real rank-nine bodies share label 1 on a native 32/176 board. Each has exactly two exceptions to coverage by probe 11; three of their four cross edges are drawn. The exact 32/179 completion needs ten, but its 12/59 starter is unnecessary: deleting all its private labels leaves a **22/121** ten-chromatic torso, one edge over Euler. The native torso is **22/118**. Its three gaps are not three arbitrary holes: two are body edges at the same actual centre, and the third joins the only outstanding cross-choice pair.
+
+**Positive successor.** Work on the torso, not the old frame. The probe's hue is present in the complete left rank-nine body and can only sit on one of its two holes. Both holes see the actual centre of the two missing edges, so the centre does not have the probe hue. One rank-eight piece restores *both* inequalities: each vertex sees the probe, and sees either the centre alone or both endpoints of the fork. Restoring the two inequalities makes the right body demand nine hues. The three real cross-edges leave only one possible matching pair, which a second rank-eight piece blocks using the distinct old hub hue. A separate split rank-eight piece replaces an edge of the left rank-nine body to save an edge from the planar-pair budget, without losing its rank. These moves give **52/298**, inherited score **−13**, no K9, explicit ten-word and a non-nine proof independent of SAT. Its exact two-page split is unverified. The related native **52/284** chart has 143+141 edges and a proper nine-word, retaining the 118-edge torso except for one intentionally replaced edge. Its replaced edge need not be the same as the displayed exact target's.
+
+**Why to leave room for two real faces.** This reuses Agent C's face accounting with a local transition rule. If the total two-page Euler deficit is at most one, both pages are 2-connected and there is at most one nontriangular face between them. At an interface vertex with no neighbour in the interface, a page containing both old-side and new-side incident edges needs at least two transitions around that vertex, each through a distinct nontriangular face: no triangle may mix the sides. In the 12/59 starter, a shared vertex cannot be isolated in either page (that would allow only 27+30 edges). Thus if the interface is {x,y,u}, its only edge is yu, and x has no interface neighbour, x cannot have *any* new-side edge at total deficit one. When x has none, the proposed compact 22/119 and paired 32/179 completions already have too many edges on the induced new-side torso plus y,u: 6m+1 edges on m+2 vertices. This rules out those saturated starter attachments, not the new 52/298 graph. A constructive repair needs more face slack or real neighbours in the overlap, rather than more shuffles of the frozen starter.
+
+Portable gzip JSON and standard-library replay follow.
+ 
+```base64
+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
+
+```
+
+```python
+import gzip,json,itertools as it,sys
+def e(a,b):return tuple(sorted((a,b)))
+def es(U):return set(map(tuple,U))
+def K(V):return set(it.combinations(sorted(V),2))
+def joinpent(V,E,k):
+ A={v for v in V if sum(v in f for f in E)==len(V)-1};C=V-A
+ assert len(A)==k and len(C)==5 and E==K(A)|{e(a,b)for a,b in it.product(A,C)}|E&K(C)
+ assert all(sum(u in f for f in E&K(C))==2 for u in C)
+def planar(n,P,R):
+ T={(a,b)for a,S in enumerate(R)for b in S};assert len(T)==2*len(P) and {e(*f)for f in T}==P
+ assert len(R)==n and all(len(S)==len(set(S))and all(a in R[b]for b in S)for a,S in enumerate(R))
+ z=sum(not S for S in R)
+ while T:
+  a,b=s=min(T)
+  while (a,b)in T:
+   T.remove((a,b));S=R[b];a,b=b,S[(S.index(a)+1)%len(S)]
+  assert (a,b)==s;z+=1
+ c=0;V=set(range(n))
+ while V:
+  A=[V.pop()];c+=1
+  for u in A:
+   for v in set(R[u])&V:V.remove(v);A.append(v)
+ assert n-len(P)+z==2*c
+def score(N,E,bags,par):
+ ch=[[]for _ in bags]
+ for j,p in enumerate(par):
+  if p>=0:ch[p].append(j)
+ def rec(i):
+  U=sorted(bags[i]);over=set()if par[i]<0 else bags[i]&bags[par[i]]
+  own=E&K(U)-K(over);du=[x for x in U if x not in over]
+  children=[(sorted(bags[j]&bags[i]),rec(j))for j in ch[i]]
+  best={}
+  for m in range(1<<len(U)):
+   S={v for j,v in enumerate(U)if m>>j&1}
+   C=len(S-over);z=sum(u in S and v in S for u,v in own)-6*C
+   cells={min(3,C):z}
+   for boundary,f in children:
+    k=tuple(v for v in boundary if v in S);Z0=f[k]
+    Y={}
+    for a,w in cells.items():
+     for b,x in Z0.items():
+      c=min(a+b,3);Y[c]=max(Y.get(c,-99999),w+x)
+    cells=Y
+   key=tuple(sorted(S&over));D=best.setdefault(key,{})
+   for k,w in cells.items():D[k]=max(D.get(k,-99999),w)
+  return best
+ # Verify all edges are covered; occurrence bags have connected support.
+ for u in range(N):
+  nodes=[i for i,U in enumerate(bags)if u in U];assert nodes
+  assert sum(par[x] not in nodes for x in nodes)==1
+ assert set.union(*(E&K(U)for U in bags))==E
+ return rec(0)[()][3]
+
+def native(a):
+ n=a['n'];P=list(map(es,a['pages']));E=P[0]|P[1];assert not P[0]&P[1]
+ for W,R in zip(P,a['rotations'],strict=True):planar(n,W,R)
+ w=a['nine'];assert len(w)==n and all(0<=x<9 for x in w)and all(w[u]!=w[v]for u,v in E)
+ return E
+Z=json.load(gzip.open(sys.argv[1],'rt'));a=Z['native'];P=native(a);m={int(i):j for i,j in a['frame_map'].items()}
+b=Z['target'];base=es(b['base']);assert base=={e(m[u],m[v])for u,v in P if u in m and v in m}
+n=b['n'];E=es(b['edges']);D=list(map(set,b['donors']));R=list(map(es,b['ranks']));P=list(map(set,b['hole_pairs']))
+k=e(*b['surgery']);f=e(*b['cross_target']);c,d,j=b['fork'];M=set(b['double']);L=e(c,d),e(c,j)
+assert R[0]-base==set() and R[1]-base==set(L)
+assert E&K(D[0])==R[0]-{k} and E&K(D[1])==R[1]-set(L)
+assert base-{k}<=E and len(E)==298 and n==52
+for W,S in zip(D,R,strict=True):joinpent(W,S,6)
+assert 0 in D[0]&D[1]and e(0,1)in E and all(e(1,v)in E for i in (0,1)for v in D[i]-P[i])
+assert {e(c,v)for v in P[0]}<=E
+assert c in P[1] and f==e(*b['cross_target']) and f[0] in P[0]and f[1] in P[1]
+assert {e(u,v)for u,v in it.product(*P)}-E=={f}
+for lo in (22,32,42):
+ W=set(range(lo,lo+10));joinpent(W,E&K(W),5)
+ for v in W:
+  if lo==22:
+   assert e(1,v)in E
+   assert (e(v,d)in E and e(v,j)in E) if v in M else e(v,c)in E
+  if lo==32:assert e(0,v)in E and any(e(v,u)in E for u in f)
+  if lo==42:assert e(1,v)in E and any(e(v,u)in E for u in k)
+# The 42..51 piece forces the replaced D[0] edge in eight; hence its
+# enlarged body needs nine. The pure probe's hue is on a left hole.
+# The two left-hole edges to c make c different from the probe. If
+# c=d or c=j in colour, the 22..31 piece avoids two hues, impossible.
+# Therefore D[1] needs nine too; its probe match lies on a right hole.
+# Three actual cross edges leave only f. At f both endpoints now use
+# the probe hue. The 32..41 piece also avoids the distinct hue at 0.
+w=b['ten'];assert len(w)==n and all(0<=x<10 for x in w)and all(w[u]!=w[v]for u,v in E)
+d=score(n,E,list(map(set,b['bags'])),b['parents']);assert d==b['score']==-13
+a=Z['partial'];T=native(a);assert base-{e(*a['surgery'])}<=T
+print('old board 32/176 with native torso 22/118; abstract exact ten',n,len(E),'inherited',d)
+print('independent native new torso',a['n'],len(T),'pages',list(map(len,a['pages'])))
+```
