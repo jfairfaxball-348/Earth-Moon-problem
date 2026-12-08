@@ -6,8 +6,10 @@ A real 20-seat frame now needs only one provenance rule: every independent tripl
 
 | Full exact-ten target | Physical drawing | Real shared seat |
 |---|---|---|
-| 38/204 | 38/192, layers 95+97 | Actual frame label 1 |
+| 38/210 | 38/198, layers 96+102 | Actual frame label 1 |
 | 41/223 | 41/207, layers 105+102 | Separate label 40 |
+
+The original 38/204 is retired: labels 0, 1, 8 and 22–27 form a literal K9. This is an obstruction to the full target, not to its recorded proper-nine partial drawing. The table now gives a different K9-free target with the same number of undrawn edges.
 
 Both native drawings retain **all 100 edges** from the two coned donors. The full targets have literal proper ten-words, but their full splits are not established. The verified partial drawings still admit nine colours.
 
