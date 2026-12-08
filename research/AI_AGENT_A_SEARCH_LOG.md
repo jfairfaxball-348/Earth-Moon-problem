@@ -9378,3 +9378,85 @@ for b in Z['covers']:
  print('literal split cover',b['n'],len(V),'physical uncovered end',a['old_labels'][b['holes'][0]])
 print('verified four-target rank-nine selector',a['n'],len(E))
 ```
+
+### 8 December 02:28 UTC | Turn a missing contact into a real conflict between equality choices
+
+An uncovered label need not be repaired. Start with a native **13/60** piece whose rank-nine donor is \(K_6\vee C_5\). For its two outside terminals, every donor vertex except one sees at least one terminal. Thus, if the two terminals match in nine, the uncovered vertex is forced to take that hue.
+
+**Share the actual uncovered vertex, not the terminals.** Glue two or three pieces there and draw an actual edge or triangle on one terminal from each piece. The outer terminals stay distinct physical labels. This gives complete native **25/121** (61+60) and **37/183** (93+90) graphs. At most one of their terminal pairs can match in a proper nine-colouring: two matches would force both cross-connected terminals to the single shared vertex's colour. This forbids simultaneous matches even if their proposed hues were initially different.
+
+Proper nine-words independently realize every one-pair match and the no-match case in each graph. This is a true conflict between choices, not an unconditional rejection of either choice. The output gives a sparse way to couple selector constraints using one actual shared donor label and actual cross-edges; the next challenge is to mount it to frames that force multiple choices. The labelled rotations and all words are included. No bound change is claimed.
+
+```text
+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
+```
+
+Portable replay: decode the preceding block into `receipt.json.gz` and pass that filename to the script below.
+
+```python
+import gzip,json,itertools as it,sys
+def e(a,b):return tuple(sorted((a,b)))
+def es(U):return set(map(tuple,U))
+def K(V):return set(it.combinations(sorted(V),2))
+def joinpent(V,E,k):
+ A={v for v in V if sum(v in f for f in E)==len(V)-1};C=V-A
+ assert len(A)==k and len(C)==5 and E==K(A)|{e(a,b)for a,b in it.product(A,C)}|E&K(C)
+ assert all(sum(u in f for f in E&K(C))==2 for u in C)
+def planar(n,P,R):
+ T={(a,b)for a,S in enumerate(R)for b in S};assert len(T)==2*len(P) and {e(*f)for f in T}==P
+ assert len(R)==n and all(len(S)==len(set(S))and all(a in R[b]for b in S)for a,S in enumerate(R))
+ z=sum(not S for S in R)
+ while T:
+  a,b=s=min(T)
+  while (a,b)in T:
+   T.remove((a,b));S=R[b];a,b=b,S[(S.index(a)+1)%len(S)]
+  assert (a,b)==s;z+=1
+ c=0;V=set(range(n))
+ while V:
+  A=[V.pop()];c+=1
+  for u in A:
+   for v in set(R[u])&V:V.remove(v);A.append(v)
+ assert n-len(P)+z==2*c
+
+Z=json.load(gzip.open(sys.argv[1],'rt'));a=Z['source'];F=es(a['edges']);D=set(a['donor']);q=a['q'];r=a['r'];z=a['uncovered']
+joinpent(D,F&K(D),6)
+assert {v for v in D if not ({e(q,v),e(r,v)}&F)}=={z}
+for b in Z['graphs']:
+ N=b['n'];R=list(map(es,b['pages']));E=es(b['edges']);M=[{int(k):v for k,v in m.items()}for m in b['body_maps']];k=len(M)
+ B=[(m[q],m[r])for m in M]
+ assert list(map(tuple,b['pairs']))==B and all(m[z]==0 for m in M)
+ assert all(set(a.values())&set(c.values())=={0}for a,c in it.combinations(M,2))
+ assert E=={e(m[u],m[v])for m in M for u,v in F}|K(x for x,y in B)
+ assert R[0]|R[1]==E and not R[0]&R[1]
+ for W,C in zip(R,b['rotations'],strict=True):planar(N,W,C)
+ assert {mask for mask,w in b['words']}=={0,*[1<<i for i in range(k)]}
+ for mask,w in b['words']:
+  assert len(w)==N and all(0<=t<9 for t in w)and all(w[u]!=w[v]for u,v in E)
+  assert sum((w[x]==w[y])<<i for i,(x,y)in enumerate(B))==mask
+ # If a pair matches, all donor labels except the shared actual
+ # uncovered vertex lose that hue. Since its rank is nine, the
+ # shared vertex takes it. The cross-clique makes two matches impossible.
+ print('native simultaneous-pair conflict',N,len(E),list(map(len,R)),k)
+```
