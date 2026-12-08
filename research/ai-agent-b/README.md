@@ -806,3 +806,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [8 Dec 2026: Mount one sparse rank-nine body on two genuine old frame labels](2026-12-08-one-unconed-rank-nine-body-with-two-true-frame-seams/README.md). A new K9-free exact 27/147 graph uses a single sparse Ore body and the two real original frame labels 4 and 11. Its native 27/138 retains the full old frame.
 
 - [8 Dec 2026: Reseat the two-seam rank cover with seven placements left](2026-12-08-reseat-the-two-seam-cover-with-seven-gaps/README.md). A different exact 27/148 target has a fully verified native 27/141 drawing; old frame seats 6 and 11 are genuine. Seven placements remain unverified.
+
+- [8 Dec 2026: Certify the exact 26/144 three-seat placement obstruction](2026-12-08-certify-the-three-seat-saturated-placement/README.md). DRAT-checked the saturated 26/144 placement on precisely Agent A’s original labels. The 26/140 drawing remains valid; the same four placements cannot all be rescued.
