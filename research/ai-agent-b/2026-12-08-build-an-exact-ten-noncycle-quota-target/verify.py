@@ -46,3 +46,11 @@ for W, k, F, size in [(q['colouring10'],10,E,n),(q['donor_eight'],8,D,v)]:
 print('26/143: exact ten by colour-class capacity; proper ten-colouring checked')
 print('24/108 donor: exact eight; two disjoint seven-label omission cliques')
 print('This replay does not claim biplanarity.')
+
+critical = json.loads(Path(__file__).with_name('edge-critical-words.json').read_text())
+assert set(critical) == {f'{a}-{b}' for a,b in E}
+for a,b in E:
+    w = list(map(int, critical[f'{a}-{b}']))
+    assert len(w)==n and set(w)==set(range(9))
+    assert w[a]==w[b] and all(w[u]!=w[v] for u,v in E-{(a,b)})
+print('Every single-edge deletion admits nine colours; this labelled target is edge-critical.')
