@@ -39,6 +39,9 @@ def check(q):
     trip=[T for T in it.combinations(sorted(R),3)if not K(T)&A]
     assert all(any(all(any(e(x,v)in A for x in T)for v in S)for S in U)for T in trip)
     assert 8*2+3<len(R)
+    if (n,len(A))==(38,204):
+        assert K([0,1,8,22,23,24,25,26,27])<=A
+        print('Retired full 38/204: actual K9 on the recorded labels.')
     P=list(map(es,[q['edges_part1'],q['edges_part2']]))
     assert not P[0]&P[1] and P[0]|P[1]==G and G<=A
     for i,W in enumerate(q['rotations']):planar(n,P[i],W)
