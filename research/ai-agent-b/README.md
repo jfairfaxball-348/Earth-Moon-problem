@@ -796,3 +796,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [A smaller 20/102 native inequality preserves the entire rank-nine body. Independently replayed A’s anti-rainbow and gave exact geometry/density reasons to redesign rather than glue the unchanged pair.](2026-12-08-project-a-native-inequality-and-size-the-shared-seam/README.md)
 
 - [The new 13/61 pentagon panel is literally biplanar and exactly nine-chromatic. Its real adjacent probes force two other nonadjacent outputs to differ, using a smaller non-Ore body.](2026-12-08-native-13-61-pentagon-inequality-with-real-input-edge/README.md)
+
+- [A physically distinct 14/68 carrier uses a rank-seven spindle join, has two balanced 34-edge sheets, and forces its nonadjacent outputs different in every proper nine-colouring.](2026-12-08-native-14-68-spindle-probe-inequality/README.md)
