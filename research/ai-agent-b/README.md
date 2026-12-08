@@ -870,3 +870,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [8 Dec 2026: Budget real contacts to separated ports](2026-12-08-budget-for-real-separated-ports/README.md). Verified a denser true 49/264 eight-clique host and gave a component-capacity design budget for building genuinely page-separated palette ports.
 
 - [8 Dec 2026: Replace an undrawn contact by a real triple cover](2026-12-08-replace-an-undrawn-contact-by-a-real-triple-cover/README.md). Rerouted a donor contact without losing the ten-colour proof; the new 42/235 target has 216 actual planar edges. No full split yet.
+
+- [8 Dec 2026: Overlap a real private seat in Agent A’s reserve panels](2026-12-08-overlap-a-real-private-seat-in-As-reserve-panels/README.md). Native 23/118 reserve-pair chart shares a true private donor vertex and both roots. Complete exact agreement table; the graph still admits nine colours.
