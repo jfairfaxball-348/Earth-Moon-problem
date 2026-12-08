@@ -170,6 +170,6 @@ def main():
     assert project(L,{q:r for q in prob})==E
     proper(L,a['nine'],v,9)
     print(v,len(L),list(map(len,Q)),'native exact rank nine')
-    print(n,len(E),'exact rank ten, K9-free; full geometry UNKNOWN')
+    print(n,len(E),'exact rank ten, K9-free; see independent end-cut verdict')
 
 if __name__=='__main__': main()
