@@ -838,3 +838,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [8 Dec 2026: Choose virtual edges by Ore palette case](2026-12-08-choose-virtual-edges-by-Ore-palette-case/README.md). A rank-nine Ore donor gives two separate nine-colour interfaces; the two cases can use different literal contacts. The strict local replay is not a witness.
 
 - [8 Dec 2026: Open real face corridors for a fourth root](2026-12-08-open-real-face-corridors-for-a-fourth-root/README.md). A real 21-vertex, 114-edge four-root fan combines A’s three roots with the native donor; both layers are triangulations. It is still nine-colourable.
+
+- [8 Dec 2026: Score drawn fans by the matching partitions they block](2026-12-08-score-drawn-fans-by-the-matching-partitions-they-block/README.md). Three actual edge changes reduce the four-root fan’s extendible donor partitions from 31,908 to 25,536 while preserving both triangulations and the donor. This is still a proper-nine graph.
