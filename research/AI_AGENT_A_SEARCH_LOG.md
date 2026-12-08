@@ -10348,3 +10348,134 @@ for q,D in zip(b['qs'],b['donors'],strict=True):
  assert sum(e(q,u)not in J and not {e(u,8),e(u,9)}<=J for u in D)==(0 if q==5 else 4)
 print('verified literal 11/46, 33/168, 32/162')
 ```
+
+### 8 December 03:03 UTC | Replace the unanchored 32-label arms by two actual frame junctions
+
+The preceding **32/167** exact original is nonbiplanar. For its probe-5 compact donor, delete either one of the two right targets. The remaining donor with probe and other target has **61 edges on 13 labels**. If the probe and retained target were disconnected on both sheets, the two edge counts would total at most 30+30. Thus for each target there is a same-sheet path from the probe with interior entirely inside the donor. Those paths can be contracted in their own sheets while preserving the old frame vertices; if in the same sheet, their union admits a connected branch set at the probe touching both targets. This restores both frame gaps and creates a literal K9. This argument closes the **unanchored** original, not variants with real shared junctions.
+
+**Make room for paths through the frame.** The replacement shares an actual left-clique label with each donor. The resulting **30/165** graph is exact ten with a verified proper ten-word and inherited maximum **−13**. A path through a shared left label is no longer a private return, so the previous contraction argument does not apply. The full split of this altered graph is **unverified**.
+
+There are native redraws with the full ten-label frame, **including both actual probe-7 edges**: one has **30/158** with one rank body edge still absent, and another has **30/148** with both full rank-nine bodies but more missing coverage. These are actual starting points for optimizing the quiet side of each donor, not certifications of the exact original. The receipt checks the 61-edge obstruction data, both native drawings, their proper nine-words, and the exact candidate's rank and density.
+
+```text
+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
+```
+
+Portable replay: decode the preceding block to `receipt.json.gz` and pass that filename to the following script.
+
+```python
+import gzip,json,itertools as it,sys
+def e(a,b):return tuple(sorted((a,b)))
+def es(U):return set(map(tuple,U))
+def K(V):return set(it.combinations(sorted(V),2))
+def joinpent(V,E,k):
+ A={v for v in V if sum(v in f for f in E)==len(V)-1};C=V-A
+ assert len(A)==k and len(C)==5 and E==K(A)|{e(a,b)for a,b in it.product(A,C)}|E&K(C)
+ assert all(sum(u in f for f in E&K(C))==2 for u in C)
+def planar(n,P,R):
+ T={(a,b)for a,S in enumerate(R)for b in S};assert len(T)==2*len(P) and {e(*f)for f in T}==P
+ assert len(R)==n and all(len(S)==len(set(S))and all(a in R[b]for b in S)for a,S in enumerate(R))
+ z=sum(not S for S in R)
+ while T:
+  a,b=s=min(T)
+  while (a,b)in T:
+   T.remove((a,b));S=R[b];a,b=b,S[(S.index(a)+1)%len(S)]
+  assert (a,b)==s;z+=1
+ c=0;V=set(range(n))
+ while V:
+  A=[V.pop()];c+=1
+  for u in A:
+   for v in set(R[u])&V:V.remove(v);A.append(v)
+ assert n-len(P)+z==2*c
+def score(N,E,bags,par):
+ ch=[[]for _ in bags]
+ for j,p in enumerate(par):
+  if p>=0:ch[p].append(j)
+ def rec(i):
+  U=sorted(bags[i]);over=set()if par[i]<0 else bags[i]&bags[par[i]]
+  own=E&K(U)-K(over);du=[x for x in U if x not in over]
+  children=[(sorted(bags[j]&bags[i]),rec(j))for j in ch[i]]
+  best={}
+  for m in range(1<<len(U)):
+   S={v for j,v in enumerate(U)if m>>j&1}
+   C=len(S-over);z=sum(u in S and v in S for u,v in own)-6*C
+   cells={min(3,C):z}
+   for boundary,f in children:
+    k=tuple(v for v in boundary if v in S);Z0=f[k]
+    Y={}
+    for a,w in cells.items():
+     for b,x in Z0.items():
+      c=min(a+b,3);Y[c]=max(Y.get(c,-99999),w+x)
+    cells=Y
+   key=tuple(sorted(S&over));D=best.setdefault(key,{})
+   for k,w in cells.items():D[k]=max(D.get(k,-99999),w)
+  return best
+ # Verify all edges are covered; occurrence bags have connected support.
+ for u in range(N):
+  nodes=[i for i,U in enumerate(bags)if u in U];assert nodes
+  assert sum(par[x] not in nodes for x in nodes)==1
+ assert set.union(*(E&K(U)for U in bags))==E
+ return rec(0)[()][3]
+
+
+Z=json.load(gzip.open(sys.argv[1],'rt'));a=Z['new'];old=Z['old'];F=es(a['frame'])
+# On the old shape F is K6 joined to two disjoint edges. If the
+# q=5 donor offered private paths to both targets, contract them in
+# their own sheets to get K6+{q,8,9}=K9. The paths are forced:
+# each D+q+one target subgraph has 61 edges on 13 vertices; if the
+# two terminals were separated on both sheets, the total is at
+# most 30+30 for disconnected planar graphs on thirteen vertices.
+E=es(old['edges']);g=next(g for g in old['arms']if g['q']==5);D=set(g['donor'])
+assert D.isdisjoint(range(10))
+assert e(8,9)in F and K([0,1,2,3,4,7,5,8,9])-F=={(5,8),(5,9)}
+for r in (8,9):
+ U=D|{5,r};assert len(U)==13 and len(E&K(U))==61
+# In the new shape each rank-nine donor uses a real frame anchor.
+E=es(a['edges']);n=a['n']
+for q,D,p in zip(a['qs'],a['donors'],a['anchors'],strict=True):
+ D=set(D);joinpent(D,E&K(D),6);assert D&set(range(10))=={p}
+ assert all(e(q,v)in E or {e(v,8),e(v,9)}<=E for v in D)
+assert F==E&K(range(10)) and {(7,8),(7,9)}<=F
+w=a['ten'];assert len(w)==n and all(0<=c<10 for c in w)and all(w[u]!=w[v]for u,v in E)
+assert score(n,E,list(map(set,a['bags'])),a['parents'])==-13
+print('exact anchored original',n,len(E),'maximum inherited score -13')
+for b in Z['native']:
+ E=es(b['edges']);Q=list(map(es,b['pages']));assert E==Q[0]|Q[1] and not Q[0]&Q[1] and E&K(range(10))==F
+ for W,R in zip(Q,b['rotations'],strict=True):planar(b['n'],W,R)
+ w=b['nine'];assert len(w)==b['n'] and all(0<=c<9 for c in w)and all(w[u]!=w[v]for u,v in E)
+ marks=[len(E&K(U))for U in b['donors']]
+ for D,k in zip(b['donors'],marks,strict=True):
+  if k==50:joinpent(set(D),E&K(D),6)
+ print('native anchored geometry',b['n'],len(E),marks)
+```
