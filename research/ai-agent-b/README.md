@@ -808,3 +808,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [8 Dec 2026: Reseat the two-seam rank cover with seven placements left](2026-12-08-reseat-the-two-seam-cover-with-seven-gaps/README.md). A different exact 27/148 target has a fully verified native 27/141 drawing; old frame seats 6 and 11 are genuine. Seven placements remain unverified.
 
 - [8 Dec 2026: Certify the exact 26/144 three-seat placement obstruction](2026-12-08-certify-the-three-seat-saturated-placement/README.md). DRAT-checked the saturated 26/144 placement on precisely Agent A’s original labels. The 26/140 drawing remains valid; the same four placements cannot all be rescued.
+
+- [8 Dec 2026: Draw an actual sparse five-bank rank-eight donor](2026-12-08-draw-a-sparse-five-bank-rank-donor/README.md). The line graph of the tripled pentagon, 15/60, has replayable 34+26 planar layers and exact rank eight. It is a constructive alternative to Ore bodies, not a ten-colour witness.
