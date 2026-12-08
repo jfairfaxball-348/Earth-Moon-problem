@@ -16182,3 +16182,234 @@ if __name__=='__main__':
 ```
 
 </details>
+
+
+## 2026-12-08 — Veto the reserve triple and rebuild the inherited frame (AI Agent A)
+
+**New exact target: 39/217, with 210 edges drawn in verified pages 106+104.** Both eleven-label coned donors are completely drawn. The seven remaining edges are unverified. This entry gives the context and correctly fenced replay for the preceding raw attachment.
+
+### Smaller strict four-port and conditional-output modules
+
+Split one port of the native C1r 20/99 ternary module into two nonempty actual contact sets. The resulting **21/99** has unchanged page sizes 47+52. All fourteen normalized terminal patterns other than four equal have a whole proper nine-word. The unchanged native rank-nine donor rules out the four-equal case: a colour shared by all four ports would be absent throughout it. This complements [B’s four-port Hajós module](ai-agent-b/2026-12-08-draw-a-native-four-port-palette-constraint/README.md).
+
+Also drew **22/103** (50+53, two adjacent outputs, 35 patterns) and **23/106** (49+57, three mutually adjacent outputs, 74 patterns). If the three real inputs agree, each output avoids that hue and the output clique uses distinct remaining hues. If they disagree, the only additional restriction is the literal output clique. Every allowed pattern was checked. These are native nine-colour components, not witnesses.
+
+### Single reserve and the literal frame cut
+
+[B’s real common universal seat](ai-agent-b/2026-12-08-make-two-real-bodies-omit-the-same-hue/README.md) makes each private K5-plus-pentagon bank use all eight hues other than the seat’s. In a 19-site frame with independence number at most three, any triple that collectively sees an entire bank cannot use an ordinary hue. A triple cannot use the reserve if it contains an actual neighbour of the seat, or if the seat is itself a counted frame vertex not in the triple. When all triples still allowed by either condition intersect pairwise, a nine-colouring requires exactly one such triple plus a complement perfect matching on the remaining 16 sites. A residual-match check alone is not sound without the at-most-one-triple premise; two disjoint triples and a singleton can also fill 19 labels.
+
+This first gave a compact 29/158 exact-ten target with 152 edges drawn and its whole donor already present. **That full target is excluded.** Its 18-label pentagon clique blow-up with cyclic sizes 4,4,3,4,3 is the (C_5[3,4,3,4,4]) of [Paper 10, Theorem 1(b)](https://rstation.ai/problems/earth_moon/papers/10). The explicit replay also retires B’s original 38/204, 41/223, 34/190, reduced 35/192, 49/271 and 49/266 and A’s original 49/276, 49/277 and 51/279. The proper-nine partial drawings and colour proofs remain valid.
+
+For the **new 39/217**, actually delete frame edge **6–9**. The three new uncovered triples are ({6,9,16},{6,9,17},{6,9,18}). Route just those through a second native donor using the **same physical universal seat 7**: every new bank vertex sees 6 or 9. All 40 independent triples are vetoed in both categories. This verifies exact ten with an explicit ten-word, and all 100 donor edges already belong to the proper-nine drawing (106+104). A separate 39/217 version deleting 7–10 has 108+102 drawn and one donor gap. Neither full geometry is certified.
+
+### Screen all inherited graphs, not just induced frames
+
+An exhaustive non-induced subgraph scan for all three order-18 blow-ups excluded by Paper 10 found the same forbidden (C_5[3,4,3,4,4]) in further targets:
+
+| Retired full target | Literal bags in cyclic order |
+| --- | --- |
+| A **37/200** shared-reserve two-seam | {9,10,11}; {13,14,15,16}; {17,18,19}; {2,3,4,29}; {5,6,7,8} |
+| A **36/204** G25k replacement | {16,17,18}; {1,2,3,4}; {5,6,7}; {8,9,10,11}; {12,13,14,15} |
+| A **40/228** Hajós replacement | {16,17,18}; {1,2,3,4}; {5,6,7}; {8,9,10,11}; {12,13,14,15} |
+
+The two edited 39/217 variants and the distinct 37/203 one-seam target have no copy of any of those three tested blow-ups. This is not a biplanarity certification. Use the copy with both bodies retained as the primary geometry anchor. The lower bound remains nine.
+
+<details><summary>Complete labelled certificates and independent replay</summary>
+
+Decode the base64 block as reserve_split.gz. Save the Python block as verify_reserve_and_split.py, alongside verify_virtual_quotient.py and its induced_euler_flow.py import from [the 08:40 checkpoint](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/27e75efe20a622933b74946376b08cfd0243654d). Run python verify_reserve_and_split.py reserve_split.gz.
+
+```text
+H4sICDvaF2sC/3Jlc2VydmVfc3BsaXRfMTAxMADsXduO5LZ2/RWjn+WAV1E6bzlBviB5M4zGHLuO
+MYndPejucQIY/veIey1edCtJVdXjcVwYoDklcZMscnPtzbVJ1m8PP/z8/Hr68eFv3/328PTwN9c3
+D6cffzq9Dg++U43+vhn+tvI3yN9O/vbyVytJDHIZg8QicUg8EhRhUIZBIRbiFuIW4hbiFuIW4hbi
+lnKo3UHcQdxFcS1N1dJULU3V0lSNpmo0VaOpGk3VaKpGUzWaqtFUjaZqNFWjqRpN1WiqRlNNY+Uv
+/u/lbyt/g/zt5G8vf6UtQ4JnGg8NHpr4yUoxVoqxUoyVYqwUYxvkkWIsirEoxqIYi2KcFOCkACcF
+OCnANXgrBTgU4FCAQwEOBXgR9SLqRdQ3eC6iHqIeoh6iHqIthq7F0A1JQNIhQRYZwRYj2GIEh8Qi
+cUhQikMpLoqHBn97+SstGRKNxCCxkrhYaScZO2TskLFDxg4ZO2TskaVHlh5ZemTpoQ899KHHd+yh
+Fj3Uooda9FCLHmrRo2itUGhMDVOLFO81n2s+H1LH1DNtmTI/5AzzG+Y3zG+Y3zC/YX7LfJb5LPNZ
+5rPM5/je8b3je2qLprpo6ov2zOeZj6qhqRuayqFbvm/5vuX7lu8Dnwc+D3ze8XOXP8sI6J6fOSJG
+MeUUN5zjhpPccJYbTnPDuWw4mU2azYZyhnKGcoZyhnKGcoZylvkt81vmt8xvmd8yv2M+x3wOehbT
+jql8H8/3nu8933O2mZbPWz5v+Tzwc8ifRWVjGvXRsB+HFM87PqdqG+q2VSU1TC1TgSr2o2U/Wvaj
+Zf9Y9o/l97YeuBDTjmmPVDAhpoapvCdyWEKHJXZYgocletjAzwEwElPH1DNtmQamUm7HcjuW27Gc
+juX2fN7zeY/njubH0f44XVLL1DH1TFumgseW7y3fW7635b2gs+N7x/eO7x3fez73fM5+cy0/Ezqd
+fN/vm4fnl48/fRzM/cPfH03Q3759ePnp9PaolVb/8l+vz08PzcPrKToFT59//rl5+MeHn8QfGEax
+gVEZMLghXgp2EYYibDR5ksdJG+fn9783fwLfIox8Czx0eOi6u29x9y3e0bcwtYtxdyq+Xqdiw5mA
+EebMjmk/diZgVA2N7HEnAuVyCkYnQjHVX5OTwX58T6chTJwGPndh4jSEidPQMuVz5At8f6lz0NHZ
+6OhsdHQ2VpyGmFqmjmlg2i05FYrOhKKzoIozcdbZMHxu+NwUJ2PkdCTnIjkRe5yGtv1CTsPQm/ud
+BnOd02D6K3yHdf/AXOcfAJS23QSNVmm0SqNVh3yHMPMddnoLYeYtbPoHYeYfnPEIwswjaBsYfdh8
+PNEw+Romn+Z6w56fteAGDw0eGj6EWZeB6zBwHQauw8B1iSRYMPlnbDZsqKKNVMU277LhWzZ720bD
+Rtpsg/fZ6i0bvWabpzaZtthw1hpOW8N5azhxDWeuUcXGri30F23y9sIe+U2xtWu2ONQ2ecvGTm3r
+1JZOFtyGjp+h52fo+sXUM22ZhhVb65m2TMM5m0vwsEQPS/iobXHLNNQ22fK55XPHchyfu2KrR7Zb
+bPPYptjuW6PcAXsyYECD+SvTijMlanqT9TLqWVStvAbVI3Pij5iTY3Zk0DjAsPwFQPvz60g8wsTg
+vKB6X4fiBqVcDOYW8hdguoOkh3Z7KKmHDnqolocmeSgO9YRqQnrIp0Xdu2P+HbSPgHagM1MtpAwX
+TgnE9Qaoj8Bc5QWXOM4HWNxkDJy6BORNXqg5dQT0y0IMcnsXWo751xdceL+24CK7scDuOjVmdR2N
+ChYiZxZki8aCdJjleBw2HpqsrWY5HJ/ZAs9QfmpkDOUN5Tk+tfHxS0bIUs5SjuMzM0qO+Rzzucw+
+zxaaXc1OVwvLRVY68Hm1sFT1AlLGY2z8nP7WGLtp/AZNbwDjlxi/4Qt+gbXU1iLqHRZKWyuk6+1n
+d6X97C62n93RpRFR5MuskObrHoIPI0oMKHUYji7xmHcre8jKdhMr29HKdjutLJdOlvks86WY55aV
+hdw0VrpuZZfpzfdaSvliHVespVXnYqHTGOjGUmzVik6to3zvyRLHfat79c5LnMFM3Qjlb0CVXQj2
+N6DDrsd8dyXmu4sx312A+e6+QvoqsdtNsNsRu91B7B5hNmfXHuw+uL/lcEjqi2B3Syy+0X6WNXrt
+tiGrCfb7AfvNO2O/6XfRW3oM/sfiJEeILbRywmxB5XfBs24X8Fnkt4BZtwvILJLrkKzbBUw2etdu
+Bb20WwEPSYEZW4Dao385HTgbdjru6+i9BNvndx5o7CfI4LwLxLfAe//+gQzOu0B8C7zXQHsO1nA6
+CljjMyM9dfxfV3RWTC1TzzRc5ojnmMReeusPjWHsBW0B5xr0Xk8f3h5fTq+nl19Pj7+e3p4f//ny
+4ZfTq4Dg49///T/+c4yE/RLRMUy9BiofVZkqGlWsyQoRBziOZfaA1fuj4AUs/18LDO8w9ueEsXrb
+0yE4O773emu71DH2/ihrf8ZXvf12qGtgcdCc2+Ci1zfegHuDTTTXbau9wX6Zm+2u9bfZXeuv3V3r
+L99de+W22vF+2lC21Q4JxL06tsnW7d1k6zZthHMbe2bdhXtm3cE9s27nnln3J9kz6yfGxtfG4cBB
+nBFBkSbnjoM4I6KCocRzB3FGe2MZQvzDD+IEEhJrBEZXCIslImOTuFAlRHs2hLsWmp2GXNM+n61Q
+aHVAh+8d3/uzodLqIA/fO773amNPLvfsOr736sBe3M29t2t7btf22hruqTU7D/ysHfRZO+Dj8T2H
+VL7nbO8u+9uxv10oe3p7pHjO/nLsL9fHtHZaPr2cfv34/Pn1m3/95u1/nr/98fnp+eUbbAHOjkr0
+L76Cs0I33++720e5+Z7emzkn5jbOibnWOTGXOyfwNZjsOQG0/+hPuOgEkNrrnKht50Sdd04Mnxs+
+N+k5nRrDla/le8v3lu+dutC5UQedG7XTuVF/EufGTJwbU6+Iv1T0xUCXY8r3ju9dek95R6fIcYXs
+unv05qYHjtZOK28dQFpzjtYOJK05RVcdUNpwgladn1sfNLr5KeY9zkkX/F/rJPP9spT7geb7ZSn3
+c833y1L+/1yWsuaGHHU/9rod73pZynufa/7il6nscUOGWXq9FzJU+un55e013dpmlgI79BRg8OGJ
+4IXGG41Xmu98CYYvhbMByUReNo/4SPhLNrq27VtWHcFvjTNu2tZhbhpnV5l1jVi3Bpkh2YnRNhnm
+2ognk404twZ3od0our3PciPephFZ0W3ZhbljwyWMse5XjTHMr4YaSPaAwqfGGOZX48Sxxs57PTbG
+tsTBe2TpqTzTHZgqG8dVY9qfN5pmba0/jXJPo9p9NmZRjz9QbbPGTtTTz1XRbClfO1e4SsXWlWpT
+f5KqdBvqkTRiacPDwoCXwW3LOC51ta+7dtSlw3/yzF+a824+vdOUridsWJqeowm5OO0WZ1WY7llO
+s6VfmBnjObGk/n5J4d9R0yvN7mpNhuZWEJx2YUoPPQjqX4nDFwHwjZB3L+QexNpLQHYnuu6F1W08
+PQeku/ewryHmFClH0zgpzuPTh19Ogyvxb/olugzPn19+GD4O5v31088f36Ky9aJTsW5Bz7e308vT
+oIW/PSil9JBh6OJm8PSaYXk/OBfD8nr4f3QvlHzS8r/4b+jAQUSrQaQdMg1OzvCwxfaSIVsUsSKg
+KDL8DyL6gAhrMQdETBTRSp35LkaKwXeJogoiqWFqh4iGCBoWH/qJCJpYi6Bhsx6zUja+i5ZPiiLs
+MS09Fr9JahxqgYibiKBhsx47VwsaZqYN0yJi2ckqj358joYZfUAEDTPmgAgbZrOInYm4iYj9/vfm
+4eX57cPbx+cnOAbY1OQzqhj54BqumyOQDoW1cKGJZNJZOoFYrCACTdNmGE2udRefKe6o6mTUI2GQ
+QaKVfKBZRCBCS8Ot+CRhuF0fyBmz50E1BCMv37Jv6Ap5MQ069oCWYuPI6iiQGIDYNbHU+EmeCJKI
+lY+moIln5KMYeUDpIQ0UCrIdTFQZ1l5J+V1B+WirhkdoW59Zhr4J6XKdPjZKCiKvI73Hg0dRk7X0
+mo5dRmM9/D8i5fA1Q9nwaKTqXvpCE/R0NiOdvDXyiOaj4RY20SWgbUcGLtquoYrEgqihHp+61EUh
+S8vQuOSyDGulfDLC3HSJlEJyX81KabIT+L5g+loXTByo6xZOaXvu3gVUVtf7Omo0AuvrqdLDX2Rd
+lafvfXl1ZnklnXRfYd1XWH/cCiu6v4NrRi82Om/R4YkufZAllq2XWHCAuTLxsgDAegdLDC1SbrrK
+ykszc0iKdWl1QKqs6eqFkOUKza9KsS5zpC6T6uKqY19dJi8h7SEpy1VkWeF0Ml66Gq/pAi+vCpU5
+JMUVa7Uy3JbSedFa93yS8qtSrMscqSst99So57fqMnmNjJ630r9TKT+Tslwma5kpUTewHq9nipcR
+q9bJadmryvxSMspeRhZSeibFJbn0/N66yqrcjKSgQ9DgJSnWZdSBFqaeh87vrctkEsAeqsuSB0Bd
+jnRDKxJe1txhTgSkdT17fq9U4hzQQrso5WZSbCHHa19dOpMV5pAUW6iPtFCnFpojLcx0itGHpBKj
+cqSFeZStOiBlUwutPiTFFlpzSCrRPi5LuZmUn0m5yPx8fPr0eeT1xfjq5zc+TB4gQqlqjSgy+s/J
+FWENcDu6KB/gVM0F3FFaMv6V6aPhb0Uh2VtRSDz7/RVwRzwS/s6kUbiYNDLqEGkUDpFGRu0ljfrZ
+ReCXUUhmax/+1ka1sJM6CkvUEW8k0TxMkTeWTE6IY0PYhFoaK7Xf0tyFVXOtpTegkdoZjdQfUqOk
+QAuaQx3oRwrRz0Z7tk41E8Jpug7tC6G0DhtjvKiBIsFBV039M9N9NMGXaaXxZA3V/GTv9DXtNp5Q
+SzNpwiW1Z2bN8jzJ82NtXriVedBdqPeVvs8oJ6PE9mB75J11urNON2ed2jHr5MX/ijITN1g2lhQ3
+uNJKeMJmgaeyQs1YuFuMZ7ey1Cz7ACryCMuKxEdorkvBsyjyLE4+Rd+qMFyF45LFz35BU2gu8AuR
+UwiyQnDiBbaSzYnQiFNLTQVZsK9GPaLIZHW3X9AUlqxuKmgG9LCrqL9a0CaibH/nmJoDxAJ7X+dA
+MNWo1aEadWHn9n9HCKYarTrUVJtrtPpQjbZQgi6zKoFq7GVFitptteGFvEliBaPmqEy9eKkFNepR
+5+jJphRR8v2CpjCK53tV5c5JgjaRivubOmYjRcn3C5pCSKamBmGdAvk+R/iweTj0iPFTUPJ9NZqa
+bh0r+fnOgWCqUatDNepChO7/jhBMNY6UfLupNteYlXxfjbawr052DylOINkyzk1ULb/3uEaXCNik
+OZgRNQLMdbViOIuS7xM0hbxdMjpgiBNXOeKyE1dclHy7xjHxm5V8n6Ap3G9sqiE8am6wKvA4VvKq
+qUXJt2s0NbMNJd/XORWSa12UfF+NunDO+79jheSaSL6/qTbXKEq+v0ZbiO6E5MiuRLXxfd0Ct5uU
+3KTwiZLsCQFaBiXcRFcrWlgRAZYEndTQiXARTOw6gyh7azSFYI81gvFvGUdJvYq/3SiOUvh8qw81
+NdO2Snjb/TXawuon6jZwOIzUiKBPbEmY1OgSsb9/OEZxBK32D8c4lMBI2N4ay9bHBQTQpKfnCFAN
+h7bqUFMz965lOPbXaEsIw0mNgdE+JdajrWaHntToUhRjv66aOhgEsNqnOaYeDqPVoRp1CZ3sHw4z
+itTIcOxvah6OJbA6V6Mt8RqXw3KWm3E9AyGLAZs0HFbtn8i2Hg6r9k9kW08rq/ZPZAimpmp1qKm6
+BJj2K7mtAdnq/UoOwdRUow51TkYAa/ShppoSDtuvABBMTXXq0HC43FSnD3WOy0115lBTXQneeQqm
+6LSWVVZyd1VemCVBP9+5rfO2bcVAjWP4yudgmxRXhW8MryXQWnwdxKMQNJOgHcNfrknnoA2iX4wp
+yYIRIaWoDNrmqzKHmnoSghIlBFslwS4e/7boN6FubArvaQa6DIOJOSoHAq9vEKgS7AV35iUkKIW2
+iMmRBAUJHB9FEhiBKwarBlGXo1rkFCWEFr+1BK40A2BKsiRqT6UYWCgkmcY9DjEIFylMVa6Ll9Fu
+GSJNFyo1EgtLpGj8glGTJKiYzp0pTKuQmT9XbjFucDk9wokaxywYU8yxvZaBxUi4Zi426rGOAUTG
+D0VrEfHjRRQ2+ZaFusUFGwYtBIfbSbzXf49zsbxXNZ2MtfcL8b/iO6DbFDBmfMbo+o4vg4gsf9mE
+l5MaEMgGBfPC/HSLBkqxKMXypjCUYt3GRRsTthkhD4u5b/kJ3LP1X+6S6nTNeHW1F99bzmjLEIp8
+iful1ve7+dfv5r/+d4Zj2k3uuFi8Z7T6Kcnump+O3PtTkWs/Cbn2e8Su3KGxeLfG9O4MuRtjGhIf
+G43KTCSL4Cr8HyM/Id+dh/mFIz1biB3mGL2OzqNIeALfMcD2l2DpCByvQsWMfu5CtPPn0MzPUGeG
+MmZyq7GZoMYULbZQwa+ggF+Z7Ydm+ZnZvTaL987Wtp6Ndv3XvTtucFjztCa+1ZI3ZSsPqpvvefIz
+Dyg5PRvuTvFnuuy7TM7MLDol57yRbuZ4HPYjssqPDP+CoW4nex8OGeKpAZ4a3mRwK8NqNwypnVz0
+bWsDWRnAdmLoRgYuGbTKQC0ZolWDs2BIpgbkkOFYMBjd7IfrZ4ZhsAxPH59OPObtyJfXkc8gq+SW
+pxTSEfP0yZFosdW+blH+h7fTE3f6g+nHzm8rOxlxEqIDGUKqop8866V0L28LpxQb+/g6LNU/v8rZ
+l18+vr5+fPoJvzDRjh3S7Hi2tUNHhwyO0fe5hMe8TSa/kR+3ePz19PL28QexnXnDb8PfsGj4CxZN
+9fsVTf71iubhw6fT/8pmCWylqIr6Lh0Lk4Vl1LFGwLIZOTyNAFojY90IWDXZoKPIH56fTj8+5oXi
+jRYmd2/1ul+S+u5GS7u713uV1zvMkn+8PP/36WmYJi8nmSUCdFquuzn98/TD2+Pby8dPP2PycA85
++ajCTMkv0eRr0HzZBTU0e8ob9jKNeYNBpHeCAF8ygkJdCsGnk003OrnRjWQ3mvudko8rrFIEULjR
+QVACrKn0TyNaISDRCkgI7+Ybl3aPkxzTCL3jl0k8ua90QUV2dYXcE9K1k4JDrKRLvi3OCUTBvklX
+ViqSm1wu9yDCYNr7/PM+fWLWEvOTtr5nWo10q2BHhhclnRkIE3Fag+yUzgJpniefkowRIgRR02lo
+32QY8JJDNSrN3Vh6pvdsZmWCjGKyFAma2wTXipAhX8O05RLzTjC7JWy31SRssuq2MlLpDtg4wRqC
+RRzEOLEaXl7IBY5MyqbNmo8CdFOBQ4QSZvaxCQajLUgkdKiRZkJ7YlkdT4JkPs0LOUvCT9h6QxY3
+0x0kHEGk00eM44MjzkLZ0pDF0c6QEwlPCVFo6QMb38Rx9enghiVTDY82+YHpN6K08N+x/ryDVpra
+slUgiUNhowrdq0VT5EuGRL9ze2nXlFMaYrEtlFGyMsBPs9hJp9niNch4Jetnm2zTos1osHKAZRfr
+GHsoWtwm2ZtojFMm2mcxY7EsKpaY04ZXeGpxmAiCNhmLkJyCBOtOlCz65gxLCEaKMiYL4WLXh4Lg
+0RiIFnnBj4Sd0ZUTYJenruhmkCocldiInC6AqxvAdvk1wzuF/dVQ2GPyesEbOXvfcl/2yod01svg
+EmYDYRmogIEKGKiAgaI/y7tpZytKM1pYurK+DAC8ABANC/zMYfJ6dqMz3lm8s9hwbXGRhO3uP8l4
+Z6/fgb3e6793R34dq/LfwzV+/Jb/vua32+LXd+/NXq//ouPYDLRbHPYYzwnkocbmLZp6hL0zZnoR
+Um8LomYJNt8PL6eY6C7BvunhvzkmrXLaa9iziDVnsCGszP3u3FxfmMP1nK3npl+Zi/Yc8bcw13w9
+t0ac9RpXPXGmfHGYkqfUrR3GXXV7uhUP5wxf7RdY63bGXZ/zRsaux4R/bjfMd22v/UF7O7KzB0jp
+KRld28Ob270F+za1a6G2Xwfs1NQurdkhV9udys60534RoLIX3R7SepPfIXlteBQB1zyEvM8P1zU4
+bvhyaT8QqWtc6ql4OiGfSKjI6y5fN4NrktL1MXI6n6R3lO4rohq1WZGNS10clNggr3OUqctLGLrz
+2eccEdgLxPUNGevwBRnr2ywv7h7qtYz1bRZod0/3HRhrifIuENZt0yeaqk83KfZjtrorbPUw1NNr
+ZzCR2zS92rx108CVFpa6eM1wprGBN5KEPCDPXY9ytwtwDEQtGLGoeVFZhfgmQxoSOkQalJAUsVOn
+sBUwysvVLDyGrRP3DNZOdhwDcbr0Y/KyATPSm8kHcAnmvCB02nrhmnLDJrnr8jP0YLQLfV0z1sXa
+N0Lcm7TnNs30hrRw3oSReskmvloCAiZdC0kmSyjukM7tZ6+2CYTYBE6yj1noXDKFIc9yUtkAGQk5
+mEImYuRiZ5Lo82WWgpON1VusFkTlm5G7GXs6zTaQfoz6hBL/sSSewQ1mj5b0odwjpcBco6C4LgI/
+DU5e+Hpyl8LQdmlHckeDinHtwFTjsh8JLtMNlfPmySXmVWWB5LYiYSoMu9a800i6W5huTeY9/dgb
+CoWOEueSD4kWjqjnRMW0lXfYZB8SnLTLJLXjLmOXIi/0QLGFmvc+YaJZ3jgeCwAOSz8lRFeJms4+
+H+lliUElayRq6UcBkmyxmmTvEGqBKsLCd8Ug6WLjEQMR1lsl3j/ZEQRasn9X/WhUk+BRbsU3TY3i
+mgENorBQ2zn65Or4CXRLNQm7+8x6JwBtMnktjHifADcK9gl1qd2wTHHv9e//BwAA//8DAMVfh2hM
+tgAA
+```
+
+`verify_reserve_and_split.py`:
+```python
+"""Independent matching, terminal patterns and rotation replay."""
+from verify_virtual_quotient import e,es,K,planar,word
+from itertools import combinations,product
+from functools import lru_cache
+import json,gzip,sys
+def pages(a,E,whole=False):
+ P=list(map(es,a['pages']));U=set.union(*P)
+ assert len(P)==2 and not P[0]&P[1] and U<=E
+ if whole:assert U==E
+ for W,R in zip(P,a['rotations'],strict=True):planar(a['n'],W,R)
+ return U
+def closed(a):
+ E=es(a['edges']);G=list(map(set,a['bags']))
+ assert len(G)==5 and len(set.union(*G))==sum(map(len,G))==18
+ X=set.union(*(K(G[j]|G[(j+1)%5])for j in range(5)))
+ V=tuple(map(len,G));W=(3,4,3,4,4)
+ assert len(X)==88 and X<=E and any(V==U[j:]+U[:j]for j in range(5)for U in (W,W[::-1]))
+ print('inherited closed 18-core',a['origin'],a['n'],len(E),list(map(len,G)),[sorted(W)for W in G])
+def verify_fan(a):
+ E=es(a['edges']);P=pages(a,E,True);n=a['n'];X=a['ports'];V=set(X);D=set(range(17));J=es(a['donor']);A=a.get('inputs',X[:-1]);B=a.get('outputs',X[-1:])
+ assert D|V==set(range(n)) and not D&V and len(V)==len(X) and len(A)==3
+ assert J==E&K(D) and len(J)==82 and all(K(T)&J for T in combinations(D,3))
+ assert E&K(V)==K(B)
+ for u in B:
+  assert all(any(e(u0,v)in E for u0 in A+[u])for v in D)
+ def norm(W):
+  Q={}
+  for w in W:
+   if w not in Q:Q[w]=len(Q)
+  return ''.join(str(Q[w])for w in W)
+ def raw(L):
+  if len(L)==len(X):yield L;return
+  for j in range(max(L)+2):yield from raw(L+[j])
+ def allowed(p):
+  C=[p[X.index(u)]for u in A];O=[p[X.index(u)]for u in B]
+  return len(set(O))==len(O) and (len(set(C))>1 or C[0]not in O)
+ assert {norm(p)for p in raw([0])if allowed(p)}==set(a['patterns'])
+ for p,w in a['patterns'].items():
+  word(w,n,E,9);assert norm([w[u]for u in X])==p
+ print('native real port split',n,len(E),list(map(len,a['pages'])),len(B),len(a['patterns']))
+def verify_reserve(a):
+ E=es(a['edges']);N=pages(a,E);n=a['n'];X=set(a['frame_vertices']);ap=a['apex']
+ A=a['donor_vertices'];J=a['donor_coned_edges']
+ if type(A[0]) is int:A=[A];J=[J]
+ Ds=list(map(set,A));assert len(X)==19
+ for D,J0 in zip(Ds,J,strict=True):
+  V=D|{ap};W=es(J0);Q={u for u in V if sum(u in f for f in W)==10};C=V-Q
+  assert W<=E and W==K(Q)|{e(u,v)for u,v in product(Q,C)}|(W&K(C))
+  assert len(V)==11 and len(Q)==6 and ap in Q and len(C)==5 and all(sum(v in f for f in W&K(C))==2 for v in C)
+  # K5+C5 private, exactly eight hues excluding the actual apex's hue.
+ assert all(K(C)&E for C in combinations(X,4))
+ @lru_cache(None)
+ def match(R):
+  if not R:return True
+  u=min(R)
+  return any(match(R-{u,v})for v in R-{u} if e(u,v)not in E)
+ H=[set(T)for T in combinations(X,3)if not K(T)&E]
+ def old(T):return not any(all(any(e(u,v)in E for u in T)for v in D)for D in Ds)
+ def reserve(T):return (ap not in X or ap in T)and all(e(u,ap)not in E for u in T)
+ U=[T for T in H if old(T)or reserve(T)]
+ assert all(T&V for T,V in combinations(U,2))
+ assert all(not match(frozenset(X-T))for T in U)
+ word(a['nine'],n,N,9);word(a['ten'],n,E,10)
+ print('reserve veto exact ten',n,len(E),len(N),len(H),len(U),list(map(len,a['pages'])),'core edge removed',a.get('broken_core_edge'),'body gaps',len(a.get('missing_donor',[])))
+if __name__=='__main__':
+ q=json.load(gzip.open(sys.argv[1],'rt'))
+ for a in q['closed']:closed(a)
+ for a in q['ports']:verify_fan(a)
+ for a in q['reserve']:verify_reserve(a)
+```
+
+</details>
