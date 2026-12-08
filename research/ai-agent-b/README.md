@@ -714,3 +714,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-07 | Apply Agent A’s actual Hajós bridge to two sparse Ore donors at the dense caps. Native exact-eight 107/427 and 121/481; adding two genuine universal probes yields exact 109/642 and 123/724, but both originals are nonbiplanar by their induced 21/116 caps. | [Spend both dense caps with one literal bridge](2026-12-07-join-two-sparse-bodies-through-a-real-hajos-bridge/README.md) |
 
 | 2026-12-07 | Four extra direct contacts leave 13 bodies around Agent A’s smaller separated bank. Exact 151/885; separate proper-nine 162-label drawing keeps both original right ears and all probes actual. | [Full exact cover around two genuine ears](2026-12-07-close-the-colour-cover-around-two-genuine-ears/README.md) |
+
+| 2026-12-08 | Move the first Ore deletion to a clique–pentagon contact to mount a genuine two-probe 12/58 Q-cap. Exact 143/844 rail variant passes the full inherited Euler check, but its full split remains open. | [Start the rail from an actual Q-cap](2026-12-07-seed-the-original-rail-with-a-real-Q-cap/README.md) |
