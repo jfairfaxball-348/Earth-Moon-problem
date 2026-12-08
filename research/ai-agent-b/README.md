@@ -826,3 +826,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [8 Dec 2026: Make two partial roots share the unique singleton](2026-12-08-make-two-partial-roots-share-the-unique-singleton/README.md). Two exact-nine 19/94 equality targets use a unique singleton instead of either fully universal root. Physical layers contain all 18 root contacts and 91 or 89 edges; native equality is not claimed.
 
 - [8 Dec 2026: Replace the closed odd bodies with verified seventeen-vertex sources](2026-12-08-replace-the-closed-odd-bodies-with-verified-seventeen-vertex-sources/README.md). Paper 61 closes both original singleton targets by a dihedrally identical induced bank. The three replacement labelled bodies here are genuinely biplanar and nine-chromatic, with checkable rotations and colourings.
+
+- [8 Dec 2026: Replay the induced 18/95 obstruction](2026-12-08-mix-donor-ranks-in-the-palette-intersection-construction/README.md). The induced exact-ten core closes the original 28/154 under the order-18 theorem. Agent A advanced the separate 33/184 to a verified 175-edge partial drawing; its full geometry remains open.
