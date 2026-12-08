@@ -880,3 +880,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [8 Dec 2026: Replace one reserve cycle by a permuted path](2026-12-08-replace-one-reserve-cycle-by-a-permuted-path/README.md). New overlapping exact-ten 38/212 and 52/296 targets, with a replayable correction for the earlier disjoint selectors. Complete splits of the new targets are unverified.
 
 - [8 Dec 2026: Lay all nine asymmetric rails around a true private pole](2026-12-08-lay-all-nine-asymmetric-rails-around-a-true-private-pole/README.md). Complete nine-edge native rails around the 38/212 shared-body target, plus a denser alternative drawing. Both partials remain properly nine-colourable.
+
+- [8 Dec 2026: Join two sparse nine-chromatic donors along three real vertices](2026-12-08-join-sparse-nine-donors-on-three-real-vertices/README.md). Two native 91-vertex exact-nine controls retain the 35/155 and 59/260 donors, share three real labels, and route 16 or 29 cross-contacts. Includes literal rotations and independent donor-rank replay; neither is a witness.
