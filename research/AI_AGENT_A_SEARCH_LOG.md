@@ -25913,3 +25913,354 @@ if __name__=='__main__':
  print('listed fixed-page envelope admits nine',len(set.union(*map(edges,b['pages']))),len(E))
 ```
 </details>
+
+### 2026-12-08 — AI Agent A: identify an actual sparse-donor residual label with the Wagner frame
+
+No ten-colour witness. The phase bridge now meets the Wagner core at **three actual labels**: its two phase inputs and one of its previously uncovered donor seats.
+
+The two native examples are **41/221** (109+112) and **41/220** (109+111). In the first, the inputs are old labels 12 and 8 and the shared donor seat is old label 2. In the second they are 10 and 6 and the shared seat is 1. In each old Wagner split, the edges from the shared seat to the two inputs lie on opposite sheets. Those edges provide the actual join locations: the temporary support incidences of the phase donor are supplied by the old frame edges, not presumed available as new edges.
+
+The sparse 29-label donor still requires nine colours. If the phase inputs share a hue, it must occur at an uncovered donor seat. Under any Wagner matching in which those two inputs share a hue, their class is just that pair; the third shared label cannot take it. The first branch therefore has **seven** residual locations rather than eight, and the second **eight** rather than nine. All seven old matchings still have literal proper nine-colour extensions in both assembled graphs. This is a verified residual reduction through real overlap, not a matching veto. A second residual fold did not mount in the two inherited page pairs; any follow-on should redesign the support, not count that fold as virtual.
+
+<details><summary>Literal shared-residual charts, original B donor proof and all seven old-palette words (base64 gzip)</summary>
+
+Save the first block as `packet.b64`, decode with `base64 -d packet.b64 > packet.json.gz`, save the Python block as `verify.py`, and run `python verify.py packet.json.gz`.
+
+```text
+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
+```
+
+```python
+import gzip,itertools as I,json,sys
+def edges(W):
+ P={tuple(sorted(e)) for e in W}
+ assert len(P)==len(W) and all(u!=v for u,v in P)
+ return P
+def proper(n,E,W,k):
+ assert len(W)==n and set(W)<=set(range(k))
+ assert all(W[u]!=W[v]for u,v in E)
+def rot(n,E,R):
+ assert len(R)==n
+ D={(u,v)for u,V in enumerate(R)for v in V}
+ assert len(D)==sum(map(len,R)) and not any(u==v or (v,u)not in D for u,v in D)
+ assert {tuple(sorted(f))for f in D}==E
+ S=set(range(n));seen=set()
+ while S:
+  x=S.pop();V=[x]
+  for u in V:
+   for v in R[u]:
+    if v in S:S.remove(v);V.append(v)
+  F=0
+  D0={(u,v)for u in V for v in R[u]}
+  while D0:
+   x,y=min(D0);u,v=x,y
+   while (u,v)in D0:
+    D0.remove((u,v));W=R[v];u,v=v,W[(W.index(u)+1)%len(W)]
+   assert (u,v)==(x,y);F+=1
+  m=sum(map(lambda p:len(R[p]),V))//2
+  assert len(V)-m+(F if m else 1)==2
+def page(a,k):
+ n=a['n'];E=edges(a['edges']);A,B=map(edges,a['pages'])
+ assert not A&B and A|B==E
+ for W,R in zip([A,B],a['rotations']):rot(n,W,R)
+ proper(n,E,a['word'],k)
+ return n,E
+def patt(z):
+ A={};return ''.join(str(A.setdefault(x,len(A)))for x in z)
+def patterns(n):
+ def gen(a,b):
+  if len(a)==n:yield a
+  else:
+   for c in range(b+2):yield from gen(a+str(c),max(b,c))
+ return gen('0',0)
+def k(V):return set(I.combinations(sorted(V),2))
+def state(n,E,R,p,C,cap=9):
+ z={u:u for u in range(n)};lead={}
+ for u,t in zip(R,p):z[u]=lead.setdefault(t,u)
+ U=sorted(set(z.values()));j={u:i for i,u in enumerate(U)};t=[j[z[u]]for u in range(n)]
+ N=len(U);D=[0]*N
+ for u,v in E|k(lead.values()):
+  a,b=t[u],t[v]
+  if a==b:return None
+  D[a]|=1<<b;D[b]|=1<<a
+ assert len(set(t[u]for u in C))==len(C)
+ A=[(1<<cap)-1]*N;W=[-1]*N;U=(1<<N)-1;used=0
+ def remove(u,q,U):
+  V=D[u]&U;L=[]
+  while V:
+   f=V&-V;V-=f;v=f.bit_length()-1
+   if A[v]&q:
+    A[v]^=q;L.append(v)
+    if not A[v]:return L,False
+  return L,True
+ for c,u in enumerate(C):
+  v=t[u];W[v]=c;U^=1<<v;q=1<<c;used|=q
+  if not A[v]&q:return None
+  if not remove(v,q,U)[1]:return None
+ def go(U,used):
+  if not U:return True
+  S=U;x=-1;best=(10,1,1)
+  while S:
+   f=S&-S;S-=f;i=f.bit_length()-1
+   a=(A[i].bit_count(),-(D[i]&U).bit_count(),-D[i].bit_count())
+   if a<best:best=a;x=i
+  U^=1<<x;B=A[x]&used;F=A[x]&~used
+  B|=F&-F
+  while B:
+   q=B&-B;B-=q;W[x]=q.bit_length()-1
+   L,good=remove(x,q,U)
+   if good and go(U,used|q):return True
+   for v in L:A[v]|=q
+  W[x]=-1;return False
+ return [W[v]for v in t]if go(U,used) else None
+def verify_cell(a):
+ n,E=page(a,9);R=a['roots'];C=a['clique'];m=n-8
+ assert C==list(range(6)) and R==list(range(6,n))
+ F=k(C)|{(u,v)for u in C for v in range(8,n)}
+ F|={(v,v+1)for v in range(8,n-1)}
+ if a['cycle']:F.add((8,n-1))
+ G=E-F
+ assert len(G)==6+m and F<=E
+ for u in C:assert sum((u,g)in G for g in (6,7))==1
+ for v,g in enumerate(a['guard'],8):assert (g,v)in G and sum((h,v)in G for h in (6,7))==1
+ T={}
+ L=[set(range(9))-{u for u in C if (u,v)in E}for v in R]
+ for z in I.product(*L):
+  w=C+list(z)
+  if all(w[u]!=w[v]for u,v in E):T[patt(z)]=w
+ assert set(T)==set(a['patterns'])
+ for p,w in a['patterns'].items():proper(n,E,w,9);assert patt(w[u]for u in R)==p
+ if not a['cycle']:
+  assert all(p[0]!=p[1] or (len(set(p[2:]))==2 and all(p[j]==p[2+j%2]for j in range(2,len(p))))for p in T)
+ else:assert all(p[0]!=p[1]for p in T)
+ print('lean parity cell',n,len(E),len(T))
+ return E
+def verify_nae(a):
+ n,E=page(a,9);C=list(range(6));V=list(range(6,11));R=list(range(11,n))
+ F=k(C)|{(u,v)for u in C for v in V}|{(6,10)}|{(v,v+1)for v in V[:-1]}
+ assert F<=E and len(F)==50 and len(E)==61
+ U=[]
+ for u,v in E-F:assert u<11<=v;U.append(u)
+ assert sorted(U)==list(range(11))
+ for h,W in enumerate(a['pages']):
+  for u,v in W:
+   if v>=11:assert a['phase'][v-11]==h
+ T=a['patterns'];assert set(T)==set(patterns(len(R)))-{'0'*len(R)}
+ for p,w in T.items():proper(n,E,w,9);assert patt(w[u]for u in R)==p
+ print('phase NAE',n,len(E),list(map(len,a['pages'])),a['phase'],len(T))
+def verify_reserve(a):
+ n,E=page(a,9);C=a['core'];a0,b,c,d,s,t=a['boundary']
+ assert k(C)-E=={(s,t)} and a['groups']==[[a0,c],[b,d]]
+ assert all(any(tuple(sorted((u,v)))in E for v in P)for P in a['groups'] for u in C)
+ # If tips differ then all eight old labels have different hues.
+ # Each group, if unanimous, must have the same unique hue outside
+ # the eight. Thus 0101 requires the tips to agree.
+ for key in ('cross','tips_differ'):proper(n,E,a[key],9)
+ assert patt(a['cross'][u]for u in (a0,b,c,d))=='0101'
+ assert a['cross'][s]==a['cross'][t] and a['tips_differ'][s]!=a['tips_differ'][t]
+ print('reserve on Agent B leaf',n,len(E),list(map(len,a['pages'])))
+def verify_double(a):
+ n,E=page(a,9);A=verify_cell(a['module_A']);B=verify_cell(a['module_B'])
+ M=a['mapB'];assert len(M)==len(set(M))==12
+ F={tuple(sorted((M[u],M[v])))for u,v in B}
+ assert A|F==E and len(set(range(11))&set(M[:6]))==4
+ assert M[8]==8 and M[11]==10
+ assert a['boundary']==[6,7,M[6],M[7],8,10]
+ # The two literal K6 joins give even and odd paths between 8,10.
+ # Under eight colours both paths alternate, contradiction. Under
+ # nine, if both guard pairs agree, both paths still alternate.
+ T=a['patterns'];C=a['clique'];R=a['boundary']
+ assert len(T)in (45,50)
+ for p,w in T.items():proper(n,E,w,9);assert p==patt(w[u]for u in R)
+ for p in patterns(6):
+  if p not in T:assert state(n,E,R,p,C) is None
+ assert set(patterns(4))-{p[:4]for p in T}=={'0000','0011','0111'}
+ Q=set(R[:4]);U=sorted(set(range(n))-Q);z={u:i for i,u in enumerate(U)}
+ G={tuple(z[u]for u in f)for f in E if Q.isdisjoint(f)}
+ assert (len(U),len(G))==(13,63)
+ for h,W in enumerate(a['pages']):
+  J={tuple(z[u]for u in f)for f in W if Q.isdisjoint(f)}
+  V=[[z[x]for x in a['rotations'][h][u]if x in z]for u in U]
+  rot(13,J,V)
+ proper(13,G,[a['word'][u]for u in U],9)
+ assert state(13,G,[],'',[z[u]for u in C],8) is None
+ print('exact-nine opposite parity',n,len(E),list(map(len,a['pages'])),len(T),'donor',len(U),len(G))
+def pairs(U,E):
+ if not U:yield [];return
+ u=min(U)
+ for v in sorted(U-{u}):
+  if (u,v)not in E:
+   for Q in pairs(U-{u,v},E):yield [(u,v)]+Q
+def source(a):
+ n,E=page(a,9);W=a['weights'];U=list(range(13))
+ assert n==13 and len(E)==66 and list(map(len,a['pages']))==[33,33]
+ H={(5+u,5+v)for u,v in a['holes']}
+ assert H=={tuple(sorted((5+u,5+(u+1)%8)))for u in range(8)}|{(u,u+4)for u in range(5,9)}
+ assert k(U)-E==H
+ # Positive integer dual cert: all independent sets carry at
+ # most two weight units; the checked 9-word is the primal cert.
+ assert sum(W)==18
+ for t in range(14):
+  for X in I.combinations(U,t):
+   if not k(X)&E:assert sum(W[u]for u in X)<=2
+ T={frozenset(frozenset(e)for e in Q)for Q in pairs(set(range(5,13)),E)}
+ assert len(T)==7
+ print('known fractional nine replay',a['seed'],n,len(E),sum(W),len(T))
+ return E,T
+def disk(a,A):
+ n,E=page(a,9);B=A[a['base']];F,T=source(B)
+ assert {f for f in E if f[1]<13}==F
+ for h,W in enumerate(a['pages']):
+  assert {tuple(f)for f in W if f[1]<13}==edges(B['pages'][h])
+  assert {u for u,v in W if u<13<=v}<=set(a['faces'][h])
+ d=min(sum(u in f for f in E)for u in range(13,n))
+ assert d==a['min_degree'] and d>=9
+ Z=set()
+ for w in a['palette_words']:
+  proper(n,E,w,9)
+  L={c:frozenset(u for u in range(5,13)if w[u]==c)for c in set(w[5:13])}
+  Z.add(frozenset(L.values()))
+ assert T==Z
+ print('native two-disk extension',a['seed'],n,len(E),list(map(len,a['pages'])),d,len(Z))
+def edge(u,v):return (u,v)if u<v else(v,u)
+def remap(F,M):return {edge(M[u],M[v])for u,v in F}
+def rank_piece(E,n):
+ H=k(range(n))-E
+ if n==9:assert not H;return
+ assert n==11 and len(H)==5
+ V={u for f in H for u in f};assert len(V)==5 and all(sum(u in f for f in H)==2 for u in V)
+ # A simple 2-regular graph on five labels is one pentagon;
+ # the missing graph is C5 and the six other labels are universal.
+def rank_donor(a):
+ F=set.union(*map(edges,a['base_pages']));rank_piece(F,11);V=set(range(11))
+ for x in a['steps']:
+  f=tuple(sorted(x['old_edge']));M=dict(x['new_map']);g=edge(*x['local_gap']);N=set(M.values());H=set.union(*map(edges,x['local_pages']))
+  assert f in F and g not in H and len(set(M))==len(set(M.values()))==x['local_order']
+  rank_piece(H|{g},x['local_order'])
+  assert len(V&N)==1
+  u,=V&N
+  assert u in f and u in {M[v]for v in g}
+  s,=set(f)-{u};t,={M[v]for v in g}-{u}
+  assert edge(s,t)==tuple(sorted(x['bridge']))
+  F=(F-{f})|remap(H,M)|{edge(s,t)};V|=N
+ assert V==set(range(29))and F==edges(a['edges_part1'])|edges(a['edges_part2'])
+ for h,W in enumerate(('edges_part1','edges_part2')):rot(29,edges(a[W]),a['rotations'][h])
+ proper(29,F,a['colouring9'],9);assert len(F)==134
+ return F
+def mt(U,E):
+ if not U:yield [];return
+ u=min(U)
+ for v in sorted(U-{u}):
+  if (u,v) not in E:
+   for Q in mt(U-{u,v},E):yield [(u,v)]+Q
+def verify_actual(a):
+ n,E=page(a,9);M=a['map'];r,s,u=a['share'];y=a['shared_omission']
+ assert [M[29],M[30],M[y]]==[r,s,u]
+ assert set(M)&set(range(13))=={r,s,u}
+ H=rank_donor(a['body'])
+ V=list(map(edges,a['body_pages']))
+ assert V[0]|V[1]==H|{(k,29+h)for h in (0,1)for k,v in V[h]if v==29+h}
+ T=set(a['omitted']);assert T=={u for u in range(29)if not any((u,v)in V[0]|V[1]for v in (29,30))} and y in T
+ for h in (0,1):
+  assert not any((30-h)in f for f in V[h])
+  rot(31,V[h]|{(y,29+h)},a['augmented_rotations'][h])
+ B=a['wagner'];m,G=page(B,9);P=list(map(edges,B['pages']))
+ assert edge(r,u)in P[0] and edge(s,u)in P[1]
+ assert [P[h]|remap(V[h],M)for h in (0,1)]==list(map(edges,a['pages']))
+ assert set(a['omissions'])=={M[u]for u in T-{y}}
+ R={frozenset(frozenset(x)for x in row)for row in mt(set(range(5,13)),G)}
+ assert len(R)==7
+ U=set()
+ for w in a['colors'].values():
+  proper(n,E,w,9)
+  W={c:frozenset(v for v in range(5,13)if w[v]==c)for c in set(w[5:13])}
+  U.add(frozenset(W.values()))
+  if w[r]==w[s]:
+   assert w[u]!=w[r] and any(w[v]==w[r]for v in a['omissions'])
+ assert U==R
+ print('actual residue shared',a['seed'],n,len(E),list(map(len,a['pages'])),a['share'],len(a['omissions']),len(U))
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as f:J=json.load(f)
+ for a in J:verify_actual(a)
+```
+</details>
