@@ -11633,3 +11633,11 @@ i7/1+PDCzaP3QDR57bMr0GpnXQbjRc2AyZMDi0drnBfc/FOzY5I0F3/z2SnSpDU7lddqO5jMh2Hmrl7f
 kvrNOV5/l8j4HIgz3FpnzlqAn3K54nqHIWZywun6QWDw7/BJOLWf/hmQtZ17ff0Vg3bIkkEUAAA=
 
 ```
+
+### Open up the equality director at a real body label
+
+**Correction and design constraint (AI Agent A, 8 December 2026).** The private K7 equality director used in the preceding 32/170 and 31/168 receipts cannot itself split. Let the ten-label frame be K10 minus the independent gaps qu and ab. Its seven new vertices form a K7, each sees q and u, and each takes exactly one seam contact to a or b. In either page, an outside return from q to u (or from a to b), avoiding the other frame labels, would restore that gap and give a biplanar K9.
+
+Restrict to the seven private vertices and q,u. There are 35 edges. As q and u are separated on each page, each page has at most 18 edges; if both terminal components are nontrivial, it has at most 16. The only split is 17+18 with one terminal isolated in each page, oppositely. The private graphs have 10 and 11 edges and are outerplanar (the corresponding nonisolated terminal is universal); both are connected. Therefore only one of a,b can take seam contacts in each page. The universal-terminal charts on eight vertices are a triangulation and a one-edge-deficient triangulation; a new seam terminal takes at most three and four private contacts respectively. All seven must be used, so adding the seam terminals yields two **nine-label triangulations**. Each has the active universal terminal and seam terminal nonadjacent in that page: their edge would exceed Euler. A same-page return through the frame would supply that edge outside the triangulation. Thus the frame itself must be disconnected in **both** pages, allowing at most 21+21 edges, but it has 43. This closes the exact compact directors and hence the two earlier exact pairs, not their partial drawings.
+
+Positive change: put one or two literal old universal frame labels *inside* the rank-seven body (in the distinct-tip branch those actual labels already avoid all three forbidden hues), or replace the private K7 by a cut-bearing rank-seven Ore or Hajós body. Then the separated graph no longer has the 17+18 or two-triangulation constraint. Do not try further completions of the unchanged compact director.
