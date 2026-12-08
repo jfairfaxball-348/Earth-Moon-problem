@@ -11499,3 +11499,113 @@ V=native(Z['native'],a['menus']);W=native(Z['arm'],Z['arm']['menus'])
 assert V-E==es(a['changed_native'])
 print('exact thin pair 48/257 inherited -15; still unlayered; native pair and arm',len(V),len(W))
 ```
+
+### A smaller equality pair with a real shared cut
+
+**8 December 2026, AI Agent A.** A literal K10 minus two disjoint edges is already a two-choice selector. Add a K7 whose vertices all see both tips q,u, and each see one endpoint of the other missing pair. In a nine-word, q and u being different would make the other pair match. That leaves the K7 only six hues. Thus the director forces q=u, without a detached rank-nine receiver. Two directors share the actual u and one actual old anchor, and an edge joins their two other tips. The result is an **exact 32/170**, inherited score **−15**, with a proper ten-word. Its native **32/165** prefix retains every original labelled prefix edge, including the tip-to-tip edge; the complete split remains unverified.
+
+The page carrying that joining edge must separate each tip from u in its own director after deleting the other shared body labels. Otherwise its outside path restores the missing tip edge in the opposite K10-minus-two selector, creating K9. Moving another actual old anchor into the shared interface gives a distinct **31/163** native chart that already satisfies this real cross-page cut. Keep the cut while filling coverage, rather than accepting any near-full assignment.
+
+```base64
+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
+
+```
+
+```python
+import gzip,json,itertools as it,sys
+def e(a,b):return tuple(sorted((a,b)))
+def es(U):return set(map(tuple,U))
+def K(V):return set(it.combinations(sorted(V),2))
+def joinpent(V,E,k):
+ A={v for v in V if sum(v in f for f in E)==len(V)-1};C=V-A
+ assert len(A)==k and len(C)==5 and E==K(A)|{e(a,b)for a,b in it.product(A,C)}|E&K(C)
+ assert all(sum(u in f for f in E&K(C))==2 for u in C)
+def planar(n,P,R):
+ T={(a,b)for a,S in enumerate(R)for b in S};assert len(T)==2*len(P) and {e(*f)for f in T}==P
+ assert len(R)==n and all(len(S)==len(set(S))and all(a in R[b]for b in S)for a,S in enumerate(R))
+ z=sum(not S for S in R)
+ while T:
+  a,b=s=min(T)
+  while (a,b)in T:
+   T.remove((a,b));S=R[b];a,b=b,S[(S.index(a)+1)%len(S)]
+  assert (a,b)==s;z+=1
+ c=0;V=set(range(n))
+ while V:
+  A=[V.pop()];c+=1
+  for u in A:
+   for v in set(R[u])&V:V.remove(v);A.append(v)
+ assert n-len(P)+z==2*c
+def score(N,E,bags,par):
+ ch=[[]for _ in bags]
+ for j,p in enumerate(par):
+  if p>=0:ch[p].append(j)
+ def rec(i):
+  U=sorted(bags[i]);over=set()if par[i]<0 else bags[i]&bags[par[i]]
+  own=E&K(U)-K(over);du=[x for x in U if x not in over]
+  children=[(sorted(bags[j]&bags[i]),rec(j))for j in ch[i]]
+  best={}
+  for m in range(1<<len(U)):
+   S={v for j,v in enumerate(U)if m>>j&1}
+   C=len(S-over);z=sum(u in S and v in S for u,v in own)-6*C
+   cells={min(3,C):z}
+   for boundary,f in children:
+    k=tuple(v for v in boundary if v in S);Z0=f[k]
+    Y={}
+    for a,w in cells.items():
+     for b,x in Z0.items():
+      c=min(a+b,3);Y[c]=max(Y.get(c,-99999),w+x)
+    cells=Y
+   key=tuple(sorted(S&over));D=best.setdefault(key,{})
+   for k,w in cells.items():D[k]=max(D.get(k,-99999),w)
+  return best
+ # Verify all edges are covered; occurrence bags have connected support.
+ for u in range(N):
+  nodes=[i for i,U in enumerate(bags)if u in U];assert nodes
+  assert sum(par[x] not in nodes for x in nodes)==1
+ assert set.union(*(E&K(U)for U in bags))==E
+ return rec(0)[()][3]
+
+a=json.load(gzip.open(sys.argv[1],'rt'));n=a['n'];E=es(a['edges']);t=a['native'];P=list(map(es,t['pages']));Y=P[0]|P[1]
+assert n==32 and len(E)==170 and Y<=E and not P[0]&P[1]and Y==es(t['edges']) and len(Y)==165
+for W,R in zip(P,t['rotations'],strict=True):planar(n,W,R)
+assert len(t['nine'])==n and all(0<=c<9 for c in t['nine'])and all(t['nine'][u]!=t['nine'][v]for u,v in Y)
+M=[{int(k):v for k,v in m.items()}for m in t['maps']]
+assert set(M[0].values())&set(M[1].values())=={3,4}
+for m in M:
+ F={m[i]for i in range(10)};C={m[i]for i in range(10,17)}
+ assert E&K(F)==K(F)-{e(m[0],m[1]),e(m[2],m[3])}
+ assert K(C)<=E and all(e(w,m[2])in E and e(w,m[3])in E for w in C)
+ assert all(any(e(w,m[j])in E for j in (0,1))for w in C)
+# If tips 2,3 differ then 0,1 must match in the ten-label frame.
+# The K7 avoids all three hues, impossible. Both tip copies therefore
+# match shared tip 3, contradicting the true edge between their other tips.
+assert M[0][3]==M[1][3] and e(M[0][2],M[1][2])in E
+w=a['ten'];assert len(w)==n and all(0<=c<10 for c in w)and all(w[u]!=w[v]for u,v in E)
+assert score(n,E,list(map(set,a['bags'])),a['parents'])==a['score']==-15
+print('exact thin equality pair 32/170 with native 32/165')
+```
