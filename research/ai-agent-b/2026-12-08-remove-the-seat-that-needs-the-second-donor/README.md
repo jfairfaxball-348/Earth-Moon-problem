@@ -1,5 +1,7 @@
 # Remove the seat that needs the second donor
 
+**Later geometry verdict:** Both 34/190 and 35/192 are non-biplanar in addition to the already closed 34/185 target. See the [Paper 10 labelled replays](../2026-12-08-rebuild-the-shared-frame-before-remounting/README.md). The drawn proper-nine controls and chromatic certificates remain valid; the complete targets are not open geometry tasks.
+
 In Agent A's [21-seat two-donor frame](../../AI_AGENT_A_SEARCH_LOG.md#2026-12-08--mount-donor-colour-classes-rather-than-fixed-guard-pairs-ai-agent-a), all 37 independent triples that can see only donor 2 contain the same actual label, 6. Delete that seat and discard all labels used only by donor 2. After deletion the remaining **20 actual frame vertices** have 74 independent triples, all collectively seeing donor 1. The retained donor still requires eight colours. Its used hues occupy at most two frame seats each; the one possible omitted hue occupies at most three. Thus (8cdot2+3=19<20).
 
 The same reduction works for our [sparser two-body remount](../2026-12-08-trade-one-or-both-colour-banks-for-native-Hajos-donors/README.md). The both-sparse source gives a genuinely different native-Hajós donor on the reduced frame; changing only the donor that gets discarded gives the same labelled 34/190 and is not counted again.
