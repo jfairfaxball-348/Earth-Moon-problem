@@ -8985,3 +8985,54 @@ for a in z['cases']:
  direct={u for u in range(q)if u!=p and e(u,q)in E}
  print(n,len(E),list(map(len,F)),'single donor, exact blocked targets',sorted(right),'direct',sorted(direct))
 ```
+
+### 8 December 02:07 UTC | Two fan vertices cover six real seats on the Ore bank
+
+The prior 59/302 drawing spent three donor vertices on each of its three target fans. I moved one of those vertices to a genuine direct probe contact and removed its redundant fan edges. This yielded the smaller **59/300** drawing: the entire 48/234 right bank, direct seat **23**, and all three earlier exclusions survive. The two remaining fan vertices are actual labels **49, 57**.
+
+Keeping only those two fan vertices made wider physical coverage possible. In **59/304** there are five covered right targets. In the balanced **59/306** drawing (**153+153**) there are six: **0, 17, 24, 31, 35, 42**. All six are original bank vertices; the single donor remains an intact \(K_6\vee C_5\), and each of the six sees both uncovered donor vertices. Direct seat 23 survives. Every graph has a proper nine-colouring. The new result is six separately excluded equalities from a single native donor, not a ten-colour witness.
+
+The gain came from changing the interfaces before adding edges, not from narrowing an old failed target. The two-vertex fan is now a lower-cost rail for covering more real seats; distinct repeatable landings on the same long sparse bank are the next useful problem.
+
+The gzip-base64 receipt replays with the script in the preceding entry, which checks colours, rotations, bank preservation and coverage. For the additional thin interface check, use `{u for u in D if e(q,u) not in E} == {49,57}` for every included case.
+
+```text
+H4sIAAAAAAACA+2b3XLjNhKF34XXuCD+SMDX+xYpV8rr0c7OReys7GS3KjXvvujTBxApS7Yke2bsCSo1bAMEWhBIdB/gi/4a
+/nnzsBmu/hruhquQzLD59HnzMFz98sto3LUpV49rwDXiOuE645pwzbjaUY1Vo92DtLPwZeHLwpeFLwtf1mibhGvG1WpTq22t
+NrbaGi4dnDk4c3Dm4MwZvZtwzdpGqjyaejT1aOqN1idcs7aRqoBGAY2C0ZqEa8YVjSJuR1RFrZqMXlGY0WXWQkKzpIXMSeEc
+ifW0gTbSTrS1faLNatWPpZ86a3Xa6rzViStPYaS1tOzn2E/9Ofpx9OPox9EPJ9R63ve873mfs2gD6wPrOXE2ssxZs5wwO/N7
+zRznzHHOHOfMcRYbaCPtpFb9JPpJ9JPoJ9FPop9i2d4lWvbz7Kf+Mv1k+sn0k+mHz9ONel+so/Vq9T7n23G+XX2THcucV8f5
+c0G/l9haTrRZLcYp1tI6Wq9W/UT6ifQT6SfST6SfYgNtpGU/z37qb6KfiX4m+pnoh8/Tzbw/8/7M+3xOjvPtON+O8+0yy5xX
+z/nzVr+X2EAbaSfa2i7RZrXB0bK/+nP05+jP0Z+jP0d/5bmMtJaW7QPbB7ZXv57+PP15+vP0x+frA+8H3g+8z+fmOf+e8+85
+/35imfPsOZ8+8fsmjjdxvInfP/H7J44/cfyJ4+f8+8z+mf0z+2f2z+yf2T+zP59XGLWfWEfraQNtpJ1o0Y/PKfA5iQ20kXai
+RXvHdpz/wPkPnv1qNA/sz3kNke05nwHzeP3VDLclFUruQzKM2Qz/0Zz4ezGzGT7fPPL2drgq0WYohfKhwz9KXbkfsoklRZbM
+VvJRyTMli0QTJxNnE8v7ODzc/7G9Lam2xMfh5u723/fFy2iG3+4/lcrxa2nx+w1zb0u7zKWXJtFF2lxnygPZMS7z3zLnMdsd
+z3Mtm62y1BlZ6aQsdCzbhJZN1O6yScsWzBLx3OyQXsgCfhnl96P7flR/GqVrfTwrSu+ib42mx6LrKqouo2j4TlHzpKi4H/1q
+1FtEsUuj1nPR6kk02o86rkWZuIoqNXrwPSsLP060KKcSBWg9baDFeipRwtI6Wk8baSEsR20n1tNKf8QXWk8baCfamRbtHe87
+9Y/IRFvLEy36BdYH9pcAdl3+aBuCc7YC7oCYX8n3nWSv+vywMl9L8tz0t6rs18rrPTm9lsnH5e++zK3y9mQ5Gw7JV8kke/J0
+JUt38vOY7Kxycy0ni01nysoqI/OZ8nBPFq7lYJV9+zJvIe/iKbLruJxq8ulc2bSSSwvZ85KsOSZjTpUt+QW5wkCD5xf4fkjA
+GWktraP1tIE20iYGIkvraCPtxAA00gbamTYxEDnaQBtpa+CqASgy8HjaiXamTQw8sJH3Mc4ScfpRRD+K+OhHETWWXyA+3/XR
+xAW55NkjippjzhXD/ciiH1n8DEcWVQPsbzbOOsJ4G42w2swsNMN4RDvsb3JWWmKx6Rlf2PyEA5ugQ9rD7mkQf4oWOWHzFF/Y
+RPlDm6lnNM2zm6yqefY3W1UDTWynWsgMd1/uNkUJFZlgSgg0RaCY8gryKiVX/ipOy30p+VIOpUb+S+hRXojyz6MU4MGjNsKH
+9Ckao5QiWgX4s3pHjq4ebx7/KFLMmuFf25vfNvjr9v7PzXbzabhyZvgyXOUi2P73uL359fFm+3nzKMJNcuPwsJE2RSEMn75s
+N7eP6Pv43/tft5uHzfZPKDw+52F7Xz7oy/2dHoKVJG7b6ZQpKQ2jnMs4S56mDsvyfeTLJUq8UrZUWjoZ+hoX/WVU9EnoQRNZ
+S+ILf6osxNwyT/P9FwVkRE+IBJEPrjkRGmcnSyzaTTsdMpmmhia0tOo6oFDaYhxW1VNJVHFe5NqShoxUl4ckEovZu5SKk9Ry
+fpMLGS1dO3kTzyItmkqBwELvDI9JX67STlJGlTaS1QxyY0u7UtGOmzAwpmCPQVch4iiAxE5ok3bHXqWr5AmDaGwQsxmeRQYY
+JA0DKVCiWktgXnu2dImmruUjqXBMNR6NLSucqekWYdEgiRoJnYsoXkqolpvTLqkEs0wRYZF9GYgs2iRTM7V4tug0MoVnfIm0
+S8AzSlHbT1iJJUyUVSb7Ex4QBx10Ql9noKcw9wkPknJXwoQ3y2A2oSIuorFpMUtiOQ6lHc6ik6nRElEWdYylCN9Sh7iLA2tb
+o5y4RBhnnR5sM1/JPQnpbX4giA3SGgbiF4dZ0jEkHCVJ5MELbmVdFn+GWQerQ3d2xnP7VL5EaZS4Q5IgNXLzM5lRdzwIZiO2
+NWXOsMwls5fCjILEwiAf6etmAStQptVgfa1UMnY92p3bvLa/iRj0bnMi+6RFiWtR32aMQNZgFd0iKqnfZR9lqqrm+sQs1m0Q
+dhC60DUCWB4utsNtkbL1LcmyBvBEZDlgJVXJVUZCX7mdv8grFaoMFh+6iUnwiDXThHuWPxEuqjaEttHlVJW9qXoOOrxJXxlF
+MCstvpCBXPoIG/L654X0a2pXQoJHxbS7PWM1OazniQIsiwPIR9Qt9FuNNc40tRTQ2+60H2VykiTh8GpIRpAXZWTEdHgk8uqP
+WBRWFkUJumQ9CY/bG4aWyKAA/YzohsciXzfrziZKFqmrhFl/t3IS1qCIGj73jAqH1Yl5rHKrKjcoHXSE1yrAIEh4SKBzkTVy
+BPU/qV6UEYxY1SglfNTY1jjkjb7Q1wLK3icfo9brmKxjsneAybiD6Lis47LzcBnDbqdmnZpdQs0sdWCnZ52evT09Y3C6XGp1
+ltZZWmdpnaW9A5ZWM+UFSr2ztc7WOlv7GdnaSJoWcJ1bacSJvXI3Bwq1Y2v+m7O18RBbE+JnXw/Y4vzDGRtS4xPS1hnbqxkb
+M9vfHbOdytjsx8JsUDZL0qY47CBrK/1/VtwWwKjIrVa4DWjsbXBbAMyBNgUwSyqqD+E2CFuEhypzSdCUC1Y9bDUSoHfT0rmx
+OQC9Ttw0Uj7laGeSuCPErUyZ8tHxKXnr2O0nw27vDbeFN8Zul+K2V2G2p4cCr8Zt8Z1gt2dxW+TnfAfs1nFbx23Lw+Ifhd3O
+xW3fG7vZS/Db67HbybjtIuwW6f8b4rfQMVzHcB3DdQzXMVzHcB3DXYrhYvsfsGPHch3LdSz3NlhuBHpb/qzN8QdwMw6ij//k
+zf+Yn7wBtFg5Hv+4ZO67YTlBatG0HFmxHJK5Mjke8+OItxI6FWrPAznlcFAlpsK5KmPkMLpxlBWQ2x2qv5LJHaFxpqaPBYcz
+5HPTLtGFXW5yaLFLrlFxYk1BrmG5mpOJ51Y0zrRoeZTJHQByUaHe80DuAI0DhDOVyZ1O4+LHBXK65vdpnKli+v0zufmNsdwI
+LLdicrpPWGI5DTEYV/vtnDMLPncKnHN42JClSz7X4FwVYspMK5zjL+NS424Vzr1M5vS3fd4/IXOQwkrm2HIB5zx/EPhqPhfe
+ENEJTf8GlO5NER1WVqd0ndJ1SveGlG59VtBpXad1ndZ1WvdxaF2ndJ3SdUrXKV2ndJ3SdUrXKV2ndJ3SdUr3rijd7sdz/of+
+eO40Stch3QeFdIuE+gKnY2rvqK6juo7qPgSqO4PTdUjXId3JkO766/8BU0KRb/h0AAA=
+```
