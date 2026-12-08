@@ -19969,3 +19969,176 @@ E8JIFlLE26FuVtYTnejNpO5w5M+gJSPU+QnKfaLAl5YOC3NgzEyhMR2116OGcrDUiLieEyKISqBLDovp
 XLuN33E5WGbaDJbJwTYX4U4n/IH1C2GOgs9sc0zXl30hEU9+uReC8KjjC8n4wT1qK78QGSXP+0KS/hl/1QuJN7yQ
 vPtC/vzzzZv/B0dboPprPgEA
 ```
+### 8 Dec 13:49–13:52 UTC | Reversing the shared edge changes which input the same real bridge can veto — AI Agent A
+
+**Two native 40/188 assemblies, still exactly eight-chromatic.** I independently replayed a background construction on B's roomier 19/93 signal and extended it to route a different input without changing the graph size. The local **21/94** splits both output seats `11` and `17` (copies `19` and `20`) and draws the real edge `19–20` on sheet 1. Groups `A=(1,6), B=(7,18), C=(11,19), D=(17,20)` have exactly **15/16** nine-colour agreement masks; only `0011` fails. Under that mask, coalescing the copies **in the colour argument** and using their actual connecting edge imposes inequalities `1–6`, `7–18`, `11–17` on the original 19 labels. There is then no independent triple, so nine colours cannot cover all 19 seats. All other masks have whole words.
+
+Copy vertex `20` is isolated on sheet 0 but is an endpoint of more than one real edge on sheet 1. In each of the constructions below, gluing the two copies reverses their roles on a real shared edge on sheet 1. On sheet 0 each copy's nonisolated part stays disjoint from the other, so a real bridge between the two parts does **not** require two old terminals to lie on a common face.
+
+| Actual shared edge | Actual cross bridge | Additional prohibited agreement | Exact whole masks |
+| --- | --- | --- | --- |
+| (19,20) | (11,38) | C in the first copy and D in the second | 176 of 256 |
+| (1,20) | (6,38) | A in the first copy and D in the second | 169 of 256 |
+
+Both have actual sheets **89+99**. In the second row, the re-used share `(1,20)` is a **different edge already in the local graph**. It makes `6` carry the first share hue precisely when A is selected, and the second copy's D output carries the same hue when D is selected. The bridge therefore rules out **56** formerly valid joint masks in this orientation, versus 49 in the first. All other masks are checked by literal proper-nine words or by matching the two local words' shared hues and renaming their seven ordinary colours. The proper-eight words and retained K8 give exact eight.
+
+This establishes **selectable relay geometry**: move the actual edge that is shared to change the input polarity being tested, with no complete-coverage gadget or hard identification of a copy pair. The extra bridge is not a measure of closeness. Another bridge in the same drawing would require a new plane check. In particular, it is not safe to concatenate bridges through already connected parts as though each were still joining separate components.
+
+**Replay.** Save `verify_nand_dec8_1310.py` and `verify_split_and_joint_triple_dec8_1310.py` from the earlier entries; decode the gzip data below and run `python verify_reversed_edge_dec8_1340.py native_typed_reversal_dec8_1340.gz`. The first row's 176 joint words are constructed from checked local categories during the replay. The second row includes all 169 literal words. Nothing requires a solver.
+
+
+**verify_reversed_edge_dec8_1340.py**
+
+```python
+import gzip,itertools as I,json,sys
+from verify_nand_dec8_1310 import e,es
+from verify_split_and_joint_triple_dec8_1310 import board,word,mask,lift
+
+def verify(z):
+ p=z['source'];a=z['local'];b=z['graft']
+ n,P,E=board(a);m,Q,F=board(b)
+ assert (n,len(E),m,len(F))==(21,94,40,188)
+ G=es(p['edges']);assert len(G)==93
+ M={v:v for v in range(21)};M[19]=11;M[20]=17
+ assert lift(E-{(19,20)},M)==G and (19,20)not in P[0]
+ assert len(P[0])==44 and len(P[1])==50
+ assert all(20 not in e for e in P[0])
+ X=G|{(1,6),(7,18),(11,17)}
+ assert all(es(I.combinations(T,2))&X for T in I.combinations(range(19),3))
+ A=[(1,6),(7,18),(11,19),(17,20)]
+ V={'%d%d%d%d'%w for w in I.product((0,1),repeat=4)}-{'0011'}
+ assert set(a['words'])==set(a['cat_words'])==V
+ K8=(0,3,5,7,8,9,10,13);assert es(I.combinations(K8,2))<=E
+ word(E,a['eight'],8,n);word(F,b['eight'],8,m)
+ for k,w in a['words'].items():word(E,w,9,n);assert mask(A,w)==k
+ for k,W in a['cat_words'].items():
+  for i,u in enumerate((11,17)):
+   X=W[str(u)]
+   exp=([0]if i==0 else [1])if k[i+2]=='1' else([1,2]if i==0 else[0,2])
+   assert set(map(int,X))==set(exp)
+   for j,w in X.items():
+    word(E,w,9,n);assert mask(A,w)==k
+    assert int(j)==(0 if w[u]==w[19]else 1 if w[u]==w[20]else 2)
+ U={v:v+21 for v in range(19)}|{19:20,20:19}
+ assert set(U.values())&set(range(21))=={19,20}
+ assert Q[0]==P[0]|lift(P[0],U)|{(11,38)} and Q[1]==P[1]|lift(P[1],U)
+ assert all(19 not in e for e in lift(P[0],U)) # The other active anchor.
+ def rename(w,end,phase,dest):
+  P={w[19]:phase,w[20]:1-phase}
+  if w[end] not in P:P[w[end]]=dest
+  L=iter(x for x in range(9)if x not in P.values())
+  for x in range(9):
+   if x not in P:P[x]=next(L)
+  return [P[x]for x in w]
+ H=[list(L)for L in A]+[list(U[j]for j in L)for L in A]
+ R={}
+ for x,y in I.product(sorted(V),repeat=2):
+  if x[2]==y[3]=='1':continue
+  w=rename(a['cat_words'][x]['11']['0' if x[2]=='1'else '2'],11,0,2)
+  W=rename(a['cat_words'][y]['17']['1' if y[3]=='1'else '2'],17,1,3)
+  z=w+W[:19]
+  word(F,z,9,m);assert mask(H,z)==x+y
+  R[x+y]=z
+ assert len(R)==176
+ print('exact eight',n,len(E),'15 local masks;',m,len(F),[len(W)for W in Q],len(R),'joint masks; 49 additional exclusions by one real bridge')
+ return R
+def typed(p,T):
+ W=verify(p);a=p['local'];n,P,E=board(a)
+ for b in T:
+  m,Q,F=board(b);assert (m,len(F))==(40,188)
+  u,v=b['share'];j=b['group_index'];assert (u,v,j) in ((1,20,0),(19,20,2))
+  A=[(1,6),(7,18),(11,19),(17,20)]
+  h=next(q for q in A[j]if q!=u)
+  X={w:21+w for w in range(19)}|{19:v,20:u}
+  assert (u,v)in P[1] and all(v not in e0 for e0 in P[0])
+  assert set(X.values())&set(range(21))=={u,v}
+  edge=e(h,X[17]);assert tuple(b['actual'])==edge
+  assert Q==[P[0]|lift(P[0],X)|{edge},P[1]|lift(P[1],X)]
+  B=[list(g)for g in A]+[[X[q]for q in g]for g in A]
+  assert B==b['groups']
+  V=set(a['words'])
+  Z={x+y for x,y in I.product(V,repeat=2)if not x[j]==y[3]=='1'}
+  C=b['mask_words'];assert set(C)==Z and len(C)==(169 if j==0 else 176)
+  for k,w in C.items():word(F,w,9,m);assert mask(B,w)==k
+  word(F,b['eight'],8,m)
+  print('typed shared edge',u,v,'bridge',edge,len(C),'exact masks')
+
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as f:z=json.load(f)
+ if 'typed'in z:typed(z,z['typed']);sys.exit()
+ W=verify(z)
+ if len(sys.argv)>2:
+  z['graft']['mask_words']=W
+  with open(sys.argv[2],'w')as f:json.dump(z,f)
+```
+
+**native_typed_reversal_dec8_1340.gz (base64)**
+
+```text
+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
+cP7y8v7lv7PdAvg8fgAA
+```
