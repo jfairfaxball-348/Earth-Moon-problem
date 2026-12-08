@@ -920,3 +920,4 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [8 Dec 2026: Draw full unit-cap lifts](2026-12-08-draw-unit-cap-targets-without-literal-linking/README.md). Four native 33/150 boards lift exact-ten alpha-three quotients; Paper 112 excludes the unsplit 28-label forms.
 
 - [8 Dec 2026: Put the weight of two units on one seat](2026-12-08-put-the-unit-weight-on-one-real-seat/README.md). Native 33-label lifts retain all actual edges of 27/146, 27/147 and 27/148 exact-ten weighted quotients. Full geometry UNKNOWN.
+| 2026-12-08 | A native ordinary Hajós splice requires at least one biplanar source; C’s capacity-preserving 55/295 from two excluded order-28 sources is closed. | [Two-page source recovery and labelled replay](2026-12-08-screen-ordinary-hajos-splices/README.md) |
