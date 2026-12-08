@@ -13726,3 +13726,153 @@ print('exact ten 26/144; physical',len(N),'old seams',sorted({4,11,j}),'missing'
 H4sIAAAAAAACA+1Z6W4bRwx+F/6eAOJce7xEH8AwAjnauAJsyZDUtIXhdy/5kbtey3J9JKlb1Ag8s7tDcjjkx2OUW9pQH2ugYXU57Kk/O1sEPg8yJowZY8FYMXYYeWGT0XLEFJWHg40ZY8FYMTYYW4wdRkhhk8ImhU1KDDZmjAVjxdhgbDF2GCElmhSZjJGNk42VjZeNmY2bjT0aezT2GG0y9qjsCVqkYM8VY4OxxdhhhBbJtMigzaDNoM2gzaDNRptHWjYyNgo2EuiRzRjZ1MmmToHYArEFYgvEFhNbTGwxcxazR7FNilmg2F7F9ipmgWJbFtuy2F4Vu1TsUrFLtV2q7dJgpbFvjX1rQdfat8597FDh0ctseumcfS4+NzZDKZ3B535ldyy7Z9l9yu5Gdj9ycrrkdMnpktMlp8u+nn09+3qe1mF6dsuxG0tn9hnr1Uyqc2czrKlz8tnpYFduXE7jclrna52vdb7W+Vrn63y98/XO1ztbjwvHMTuCo4dTvH8HXfL35O/A1nmgzfKw/jZ85IH/XB74yAD/XAZ4U+T/gIj/oZF+s/SCP0V6eTqU50HcvCpkHwXogzh5NkBeGxInw6CeQvzfQ/0BrI+Q/B0IPkLuU4gdEXgamSMSjxE3Q9QcQRNSjhBwdpTcH6X1MYPXo3x9Kg+/W9Idc+cskz5MjEdJsLnPd6fT2SyDTTlrlnuaJ3IKn84ZT+WK53LDw5zwVA54UeyjrA+/f94Py2vqS6Cv26uVNP3ydL28of6WFtQvAjH1HCjKSqBEfQqUqc+BCpgq9XJLaKhvArXUt4E66jvhEmZWbmUXfhYBYidiESF2IRYhYg9iESN2IBZBcm5iESXnJRZhck5iESfnoijyBLEURV5UfVQhkRdFnpyHosgTBFOsdoSo6t3JUdb7/XpzqQnNmuKpVav3iTSpLfbDsLI9v+6W12/sdd7a3by1n/m5vcfLrhQ/thVQTxyWh9/2gN1mvVFPNEGUCHLAIKYNbVjIX8QoKsr3LP+SvAuw8R2GpsOwAW8Fn662QidHEBr9U6niDPnWuMwiz1GdTsMfyy+HzzNNdlt5Xm83Vhu1pik3jwVRcwDrl4UIm4qQHjCkyW/ueNWohQ5abwISdkB6Fkgaq5okKDaC1lr9jDQekNThc1U5m9VakZeDu0IZo6NCHnEicxys0yqF+Q46a+oLWkq0ukiaCWMpC3iTb7N6E+8Tnz4mnL+ZlaPJIFpPg5dk3cMBxTiypr3giQ8HGxuyHFD0PCTcqEZnsBXWAvdOhcwiRlsBlazhoBVMESGHr45/QRuQrIA0ryecvIMuEbbVnBuQqcOYd9WyEr7AHvueGrZh4dFqkFRFmzAVA9lrAe+J9YTVGwl9dcdiVkS2YYw1kWLBERWqC0Wzl6VZhYFqKmrM8Z71Exxlbo7Ar9cHpU+qWIFvPemFeVkokxQ1y+ithN3CVK8UrNHslWclJUyFC7tWIDUCpmOF67Abas3Fcj9oVfnIru+bXQ/L3eVw+LjKn+oqZar/vht9Nq3eAy/fca1h769ee0F3V7z4ou7Xl3f7ya6adx41642vv/RC37qcZ37K07nOr2+LFzb9ju1HF//k3x1lWhKq5onVdrPdabdzS9fblWRs+mU3UKBfh6X0yWdWxa14RnQwEVW3IsWsr4RETR29uQA8rLgKwW643n4bJjHa891crTUpsbUlaSzCdLFbry61XkRzMOl9RdWyaKKL7epPTWZvjaoPfP9P8X0Y9gfFkbaT8fzu/E5blMvx/7qkoUm4LFRcDqwf9xKo/bU3/9X7cmhlDfwjGoNz9l7bokDv3/pb227YQIlP2m8rnPdfthJl/SeOd38B08w+hoQbAAA=
 ```
 </details>
+
+## 2026-12-08 — Mount the sparse rank-nine relay on four actual old frame vertices (AI Agent A)
+
+Starting from [Agent B's 27/147 two-frame-seat body](ai-agent-b/2026-12-08-one-unconed-rank-nine-body-with-two-true-frame-seams/README.md), I replaced its donor edge `18–26` with a covered Hajós patch whose other side is itself a sparse Ore rank-nine body. Existing frame labels **4 and 11** remain actual vertices in the old rank body. Existing frame labels **6 and 10** sit in the two different pieces of the new Ore patch; they are literal shared labels, not mates or aliases. This is a 41-vertex **232-edge** exact-ten target without a K9. The verified **224-edge** drawing (110+114) is a subgraph on exactly the same labels, retains the whole old frame, and has a proper nine-word. The full target's biplanarity is **unknown**.
+
+**Why it requires ten.** The actual old 59-edge frame forces port 2 to share one of the two hues on the adjacent ports 0 and 1; with three different hues, at least one of its two literal K7s must avoid all three. When the tested pair matches, every vertex of the rebuilt donor loses that common hue: each sees 2, or sees both 0 and 1. Eight colours would make the two endpoints of the deleted edge in each rank-nine Ore donor match. The identified hinge then forces both ends of the actual new bridge to match, contrary to that edge. The supplied ten-word is proper. Both the rank argument and actual rotations are checked below without a colouring solver.
+
+The target stays two below the total Euler ceiling, and the exact maximum of `e(S)−6|S|` over induced sets of size at least three is **−13**, so no inherited Euler violation remains. Applying [Agent C's triangle-support screen](shared/README.md#shared-checkpoint-temporary-agent-c-research-handoff-7-december-2221-utc), the literal deficient edges also fit the available fill budget. This is not a split certificate. The shorter 33/186 alternative that used a single K8 splice had induced score −11; the second Ore patch is what made room for the two extra old seats without that defect.
+
+**Next drawing move.** The places not yet drawn are `4–23, 14–21, 14–24, 17–25, 18–33, 29–31, 32–34, 39–40`. The latter four include genuine patch/bridge contacts, not artificially required page assignments. As a geometry redesign, the split K8 in the added patch can choose which of the two head endpoints each tail vertex sees without changing the palette proof (keep a nonempty split and all required frame coverage). I tested this switch jointly with page assignment rather than freezing the split; it has not removed the eight-placement gap so far. A complete two-page split must still be checked independently.
+
+<details><summary>Standalone verifier</summary>
+
+Save as `verify.py`. Decode the next block to `four-seats.json.gz`, then run `python verify.py four-seats.json.gz`.
+
+```python
+import gzip,json,itertools as it,sys
+def e(a,b):return tuple(sorted((a,b)))
+def es(U):return set(map(tuple,U))
+def K(V):return set(it.combinations(sorted(V),2))
+def joinpent(V,E,k):
+ A={v for v in V if sum(v in f for f in E)==len(V)-1};C=V-A
+ assert len(A)==k and len(C)==5 and E==K(A)|{e(a,b)for a,b in it.product(A,C)}|E&K(C)
+ assert all(sum(u in f for f in E&K(C))==2 for u in C)
+def planar(n,P,R):
+ T={(a,b)for a,S in enumerate(R)for b in S};assert len(T)==2*len(P) and {e(*f)for f in T}==P
+ assert len(R)==n and all(len(S)==len(set(S))and all(a in R[b]for b in S)for a,S in enumerate(R))
+ z=sum(not S for S in R)
+ while T:
+  a,b=s=min(T)
+  while (a,b)in T:
+   T.remove((a,b));S=R[b];a,b=b,S[(S.index(a)+1)%len(S)]
+  assert (a,b)==s;z+=1
+ c=0;V=set(range(n))
+ while V:
+  A=[V.pop()];c+=1
+  for u in A:
+   for v in set(R[u])&V:V.remove(v);A.append(v)
+ assert n-len(P)+z==2*c
+def score(N,E,bags,par):
+ ch=[[]for _ in bags]
+ for j,p in enumerate(par):
+  if p>=0:ch[p].append(j)
+ def rec(i):
+  U=sorted(bags[i]);over=set()if par[i]<0 else bags[i]&bags[par[i]]
+  own=E&K(U)-K(over);du=[x for x in U if x not in over]
+  children=[(sorted(bags[j]&bags[i]),rec(j))for j in ch[i]]
+  best={}
+  for m in range(1<<len(U)):
+   S={v for j,v in enumerate(U)if m>>j&1}
+   C=len(S-over);z=sum(u in S and v in S for u,v in own)-6*C
+   cells={min(3,C):z}
+   for boundary,f in children:
+    k=tuple(v for v in boundary if v in S);Z0=f[k]
+    Y={}
+    for a,w in cells.items():
+     for b,x in Z0.items():
+      c=min(a+b,3);Y[c]=max(Y.get(c,-99999),w+x)
+    cells=Y
+   key=tuple(sorted(S&over));D=best.setdefault(key,{})
+   for k,w in cells.items():D[k]=max(D.get(k,-99999),w)
+  return best
+ # Verify all edges are covered; occurrence bags have connected support.
+ for u in range(N):
+  nodes=[i for i,U in enumerate(bags)if u in U];assert nodes
+  assert sum(par[x] not in nodes for x in nodes)==1
+ assert set.union(*(E&K(U)for U in bags))==E
+ return rec(0)[()][3]
+
+def word(w,n,E,k):
+ assert len(w)==n and all(0<=c<k for c in w)and all(w[u]!=w[v]for u,v in E)
+def clique(E,n,k):
+ A=[0]*n
+ for u,v in E:A[u]|=1<<v;A[v]|=1<<u
+ def C(S,k):
+  while S.bit_count()>=k:
+   z=S&-S;S-=z
+   if k==1 or C(S&A[z.bit_length()-1],k-1):return True
+  return False
+ return C((1<<n)-1,k)
+def native(a):
+ n=a['n'];P=list(map(es,a['pages']));E=P[0]|P[1]
+ assert E==es(a['edges']) and not P[0]&P[1]
+ for W,R in zip(P,a['rotations'],strict=True):planar(n,W,R)
+ word(a['nine'],n,E,9);return E
+
+def ore(A,B,f,S):
+ x,y=f
+ assert len(A)==9 and len(B)==8 and x in A and y in A and x!=y and not A&B
+ assert S and S<B
+ return (K(A)-{e(x,y)})|K(B)|{e(x if u in S else y,u)for u in B}
+
+data=json.load(gzip.open(sys.argv[1],'rt'));b=data['base'];F=es(b['frame']);E=es(b['target'])
+assert len(F)==59 and len(E)==147 and E&K(range(12))==F
+assert F&K((0,1,2))=={(0,1)}
+U=set(range(3,12));assert {v for v in U if e(0,v)not in F}=={7,8} and (7,8)in F
+assert all({e(1,v),e(2,v)}<=F for v in U)
+assert K((3,4,5,6,7,10,11))|K((3,4,5,6,8,9,10))<=F
+# Three distinct hues leave at most one of 7,8 with hue 0. The other
+# literal K7 is disjoint from all three hues, contradicting nine colours.
+r,=b['donors'];C=set(r['head']);D=set(r['tail']);seams={4,11}
+Q=ore(C,D,r['removed'],set(r['split']))
+assert Q<=E and (C|D)&set(range(12))==seams
+# If Q had eight colours the missing endpoints of the head would
+# match, excluding that hue from the tail K8. Thus Q has rank nine.
+for a in data['candidates']:
+ Z=es(a['edges']);n=a['n'];x,y=a['orientation'];f=e(x,y);T=set(a['mode']['tail'])
+ assert f==tuple(a['replaced']) and f in Q and E-{f}<=Z and f not in Z
+ newold=set(a['new_seams']);assert len(newold)==2 and newold<=set(range(3,12))-seams
+ S=set(a['mode']['split']);assert T&S==S and S and S<T
+ if a['replacement']=='splice':
+  X=T
+  J=K(T)|{e(x if t in S else y,t)for t in T}
+  # Eight colours on the surviving old donor forces x=y. Then a
+  # new K8 sees the same unavailable colour at each of its vertices.
+ else:
+  O=set(a['mode']['head']);y1,z=a['mode']['bridge'];assert y1==y
+  assert O&(C|D)=={x} and not T&(C|D) and z not in C|D and z in O
+  R=ore(O,T,a['mode']['removed'],S)
+  assert e(x,z) in R
+  X=O|T
+  J=R-{e(x,z)}|{e(y,z)}
+  # Eight colours on old Q-minus-xy force x=y. Eight on the added
+  # rank-nine Ore donor minus xz force x=z. The real bridge yz forbids it.
+ assert len(T)==8 and not T&(C|D)
+ assert J<=Z and (X-{x,y})&set(range(12))==newold
+ assert (X|C|D)&set(range(12))==seams|newold
+ assert all(e(2,t) in Z or {e(0,t),e(1,t)}<=Z for t in (X|C|D))
+ # A repeat of hue 2 at 0 or 1 deprives the augmented donor of that
+ # colour everywhere. As 0-1 is literal, this exhausts nine colours.
+ word(a['ten'],n,Z,10)
+ assert not clique(Z,n,9)
+ P=list(map(es,a['pages']));N=es(a['native'])
+ assert P[0]|P[1]==N<=Z and not P[0]&P[1] and Z-N==es(a['missing'])
+ for W,R in zip(P,a['rotations'],strict=True):planar(n,W,R)
+ word(a['nine'],n,N,9)
+ adj=[set()for _ in range(n)]
+ for u,v in Z:adj[u].add(v);adj[v].add(u)
+ assert sum(len(adj[u]&adj[v])<2 for u,v in Z)<=4*(6*n-12-len(Z))
+ assert score(n,Z,list(map(set,a['bags'])),a['parents'])==a['score']<=-12
+ print('four literal seams',sorted(seams|newold),a['replacement'],n,len(Z),list(map(len,P)),a['score'],sorted(Z-N))
+```
+</details>
+
+<details><summary>Labelled rotations and the two colourings (gzip + base64)</summary>
+
+```
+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
+```
+</details>
