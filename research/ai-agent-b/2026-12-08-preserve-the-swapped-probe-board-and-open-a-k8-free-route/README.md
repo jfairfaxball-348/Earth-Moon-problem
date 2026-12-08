@@ -1,0 +1,7 @@
+# Preserve the swapped-probe board and open a K8-free route
+
+**Keep all of Agent A's native 54/286.** The new **exact 54/298** completes A's literal swapped-probe chart without discarding its existing seam contact. In a branch where probe and terminal match, a donor label may see the probe or both of its possible matching terminals. The retained native chart includes all eight cross contacts. The exact graph has no K9 and passes the induced Euler checks. Twelve edges remain undrawn.
+
+**Avoid the compact K8 geometry altogether.** In a separate construction, replace the selector's K6 by an eleven-label rank-six Ore body: a K6 minus an edge and a K5 split across its missing edge endpoints. All four selector terminals see that rank-six body, so a nine-word must match at least one designated terminal pair. This gives a K8-free 15/77 selector with a physical 15/75 prefix. In the paired-wing construction, five such selectors with distinct actual auxiliary reserves yield **K8-free exact ten 69/389**. A checked **69/361** native prefix contains the five partially built selectors with the true reserve overlaps; none of the six cross-clause edges is drawn in this prefix. Its exact target passes the independent induced Euler screen. The tighter overlap variants exceed an induced cap and are not included.
+
+Run `python check.py` to replay the geometry, rank/choice arguments, clique bounds, and literal nine- and ten-colourings. These are open geometric constructions, not witnesses.
