@@ -32923,3 +32923,205 @@ for s in S:
  assert clique(range(12))<=E|D
  print('private-path obstruction checked on supply',s['seed'],len(D),'required old nonedges')
 ```
+
+### 2026-12-08 19:10 UTC late constructive refinement — lower-density six-seat Hall pressure
+
+The [five-seat chart](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/72fb145d31bdb38da24042ae14c3a4fa8a66a91f) can grow a sixth real selector without keeping its full old support. Make room for selector 112 by releasing (26,110) and (56,110) on page one and transferring (59,60) from page one to zero. Then choose one proper old word in which each proposed fan sees all four designated old hues. Keep only the fan incidences using those four hues. This releases nine further spokes, none in a rank-nine body. The result is **113/630**, 321+309, with a literal K6 on 107–112; its total edge count is **lower** than the 112/632 starting chart. The three rank-nine bodies still have 193,189,193 edges. Each selector sees the same four old hues in that word, leaving the same five allowed hues for six mutually adjacent vertices. All **15** single-comparison releases extend that one old word. The ordinary whole graph is exact nine, with an independent proper nine-word. Every label survives the degree-nine peel.
+
+The selective support is compatible with the whole four-cap board: after the two already-used page transfers, verified **117/667** (337+330), all 15 same-word K6 releases and four independent cap releases with the K6 present. The extra caps themselves are present in all 15 K6 releases. Again the whole graph still uses nine. The positive change is an extra actual comparison seat while *reducing* retained support, rather than using edge occupancy as the target.
+
+Keep the K5, ring and Hall-amplification packets, decode the packets below and run:
+
+```sh
+python verify_selective_K6_dec8_1910.py native_selective_K6_packet_dec8_1910.gz native_K5_selector_packet_dec8_1910.gz open37_ring_packet_dec8_1840.gz
+python verify_K6_plus_caps_dec8_1910.py native_K6_and_caps_dec8_1910.gz native_selective_K6_packet_dec8_1910.gz open37_hall_amplification_dec8_1840.gz
+```
+
+`native_selective_K6_packet_dec8_1910.gz`:
+
+```text
+H4sIAAAAAAACA8Wa3Y4kqRGF36WvuUj+YV5lNVqNd1u2ZXvHmhnbF5bf3cQ5J6is6r+a7V1bLeUhIYgkIQuCj/73wy8PH2LM4eHx
+5z8+fn348MMPR4gfw7pmXAuuFdeGa8d14DpxjQeF9WKisH6kg0gPkS4ifSRaJvrK9JL1dJZlesmsnlX9sOfGkHAtuFZcG64d14Er
+2hb5/CXMhJ+EN0yon1A/BeZ3XAeuE1d4SayeWD2jYkbFHJjTcR24TlzRC5kvXGBbYFsCcwauKK4oqIHpgevEFU+v7KeG8haYnrii
+vCOrI6sza+Bm8Ga6wM1kPy9B96lrY+TomWZpkVap23XpoKZDGqXyk1QvqV5CvST/Sf6T/Cf5T/KvLl9Kf0tVL6FeVv2s+ln11eOm
+g+r2bEeRfZG9hsB0UPm8qvKq8qryqvet6rem8qbypZNKu6b37irv/NpNkxR+RkiTyvyh/Ck/U/071b6p/ph6v6n+nnrPqeeucZaW
+IZ3UKr9Vfqv8VvmtqldVr6relN3ET+Zgu0yztEirFD8qfRemWVqkVdqkss/S6oofpL4D0ypt1FmkyNe4m/p9k3Yq+mMp/a6fcKKO
+LFX9oXpT5VPl/hz2Q9Fzip5T9Jyq+6r7tjVL2Y7GcVmKcTGN0iTN0iptUvlpsm+yn66qx/6xOaN7Qk+OMXoCdfQtLsVUkfRNmmZp
+kaItk9900tRimqRZWqRuj1lTU37WnJ816ZsWaZXCPsouyi7KLsouKT8pP13yG5XrR84yyDLIMii6L/teFfRrz9Uz1s92UMshjdIk
+zdIirdIm7VL3I79V/qr8Vfmrsm/y2+SvyV/zcvnr8tPhZw3VpBbds51D7Rxq51A7h9o31J7Bz28p/U2995S/KX9T/qb8Tfmbeu8p
+v5pmlsJfOejHNEmztEirtEkHFf1ToupF1YuqF1Uvyi6pPKk8qTzJb2L7lqKfS5Zdll2WXZZdUX5RflF+1X3VfdtKv43jZmrjUjRO
+ZfA7KOp3U+Wz/RoHU9k1lY9Bnbqfsp+yx8/ftEqbFO3SclC0HBQtB0XjVLQc1IPlVf1umqWViveo6m/TLC3SSsU0VZPKE79n006l
+n8T3qCvOKtJOZXmRv8Lp0LRLB7UdUtnzuUXToCUYZFV5qKpZ2cNLm8pZUxOu6ZBOKp/Qtp2e4NNq7arRZdndonsbuptqeJfy4Rpm
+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
+```
+
+`verify_selective_K6_dec8_1910.py`:
+
+```python
+import json,gzip,sys
+from verify_native_core37_dec8_1740 import page,good,peel,clique,edge,E
+from replay_open37_rank_dec8_1840 import decide
+def load(f):
+ with gzip.open(f,'rt')as h:return json.load(h)
+a=load(sys.argv[1]);b=load(sys.argv[2])['result'];Z=load(sys.argv[3])
+P,G=page(a);Q,F=page(b);n=a['n'];T=a['selector']
+assert n==113 and T==list(range(107,113))
+L=E(a['spoke_releases'])
+for h,f in a['removed']:
+ f=tuple(f);Q[h].remove(f)
+for h,f in a['moves']:
+ f=tuple(f);Q[h].remove(f);Q[h^1].add(f)
+assert all(u<107<=v for u,v in L)
+assert [W-L for W in Q]==[{f for f in W if f[1]<n-1}for W in P]
+assert clique(T)<=G and peel(n,G,set())==set(range(n))
+assert all(set(C)=={u for u in range(107)if edge(u,v)in G}for v,C in zip(T,a['covers']))
+h=next(x for x in Z['rings']if x['seed']==0);D={x['seed']:x for x in Z['bodies']}
+for i,X in zip(h['donors'],h['maps']):
+ d=D[i];E0={tuple(f)for f in d['edges']if edge(X[f[0]],X[f[1]])in G}
+ s,k=decide(37,sorted(E0),d['clique'],8);assert not s
+ print('retained donor',len(E0),k)
+w=a['hue_word'];assert good(n,G-clique(T),w,9)
+assert all({w[u]for u in S}==set(range(4))for S in a['covers'])
+for x,y in clique(T):
+ V=w.copy();V[x]=V[y]=4
+ for i,v in enumerate(sorted(set(T)-{x,y}),5):V[v]=i
+ assert good(n,G-{(x,y)},V,9)
+print('native selective K6',n,len(G),list(map(len,P)),list(map(len,a['covers'])),'all 15 comparison releases')
+```
+
+`native_K6_and_caps_dec8_1910.gz`:
+
+```text
+H4sIAAAAAAACA72b744kqbHF36U/8yH5D/sq1sgay6PrK6291u7ItnR1393EOSeorOyu7pqdsTVSBQlEQAIJwS96/u/lby8/xdjD
+y5c//8+X315++sMfjhA/hfWb8VvwW/Hb8NvxO/A78RsPCurFREH9SAORFiJNRNpIrJloK9NKVussy7SSqZ6lfli7MST8FvxW/Db8
+dvwO/KJvke0vwUzYSXjDBP0E/RSY3/E78DvxCyuJ6onqGYoZijkwp+N34HfiF6OQ+cIFdQvqlsCcgV8UVxTUwPTA78QvWq8cp4by
+Fpie+EV5R1ZHVmfWwMPgw3QBM5PjvASGT0MbI2fPZJYsklXS63XJQZkOySgpO0l6SXrJ9XYDtJzUYlKLKez8JtklByVbWFJ6yfVo
+KMtQlqEsQ5oMk4MyqV7ychooUixS1DSZHJTsQVV5VXlVedWYVI1tU3lT+ZKTkvWaxqarvPOLMJkkYWeENCmZP5Q/ZWdqDqb6NzVC
+Uy86NSdTLzzV7loLkmVITsoqu1V2q+xW2a3Sq9Kr0puqN9UOpzod7KDJLFkkvbxTSkGryWSWLJJe3iQ7ZZasLielDGrRmPTnRjmL
+pPKloEVi0p+bZKfEmC3JltZWkChHlpT+kN5U+VT5lN2p8t1wxOpKRS0XtVzUctFyTVUFVQVtyyzJLjZO65KYVpNRMklmySrZJGWn
+qX5T/elSehxD25a6J9RyjNETyRNQ0ppeEttS0to2qXLsUybRqclvI2kbM5kks2SR9PrYoXW8ZJ0vWQeMySJZJVE/ql5Uvah6UfWS
+8pPy0y2/UfKsylkVsipkVSh6LvtZCto1cvWM9fkPynJIRskkmSWLZJVskl3S7chulb0qe1X2quo32W2y12SvebnsddnpshOxAec1
+Z5OSHR7q8FCHhzo81OGhjg51bHBBLknDUwMwZW/K3pS9KXtT9qYGYMqu9q0lYa8ctGMySWbJIlklm+SgxECVKL0ovSi9KL2oeknl
+SeVJ5Ul2E/u3JAa8ZNXLqpdVL6teUX5RflF+1XPVc9uSdhsn0KTNS9GElcEFUTTuJpXP/mseTKpeU/kYlFPPU/Wn6mNDMFklm2Sn
+5F5XdNAUHTRFB03RhBUdNPVgedUEmMySlRIvVDXwJrNkkayU2MFqUnniCjfZKWkn8YXq8vKKZKdkue/Rtchw4ZZpsksOynZIRslE
+ya3SEvT1qixUaVaO+ZJN5dTUpmxySE5KttB2PbXgW2/t0uiq2b1G9z50r6oJX5KNa+JNonwqfyp/7nxZmtr4kbCidrCqST3zjLAE
+dJBAFc1S0+ibbJJdckhOSuxDLWv/aYXTarJJdskhOSmpWDitrWhaW5VilWKVYpVilWKVYlO9pnr60JZkPe2YJiel51Pfd842VGGo
+gnbANvU89zMVulZ+PzwjnhP2En0t6ixZJT2/Sw7JSTkOySiZJGUHno1J2RuyN2RvyN6QvanneByeiJ5InsieqJ5onpBZLg8kiidQ
+Zy2AIunPXXJITkq+WdYbZfV4+WDKV6NFQ1VksMhgkcEig0UGi4aqyHCRwXIzSLenV1msslhlscpilcUqi1WDXDWY9WZIo9BkqclS
+k6UmS02aXeVd5V3lXS119b1rurq3NKQwpDCkMKQwlT+VP5k/Dj6bxHPcEg2MqGWARFECTQ6f/SEv2mSV9PwuOSQnJQbeZJRMktKf
+0p/S50k0fEcfRS0VtVTUUlFLRS1pik1myUIpQ1UGqgxUGdBMLkkDVYpVXfOJRQI5TRaaLGhGl6SFrvyu/L7zOQjdR3OowlAFnd9D
+5/KYyp/6UpFInjAT8whzUrIECZREDrXJLFkkq2Sn5JDPpIq6gk1dwUw2yU4phayKmsypyZyazFmUX5Rfdj4HcmqITaKgSQ691NCK
+RCJ5InuieKJ6YnjC1Qlchraq6QOJxM5JnsieKJ6onsD9+TikxlTaqbxTZafqTlE3bo24NeLWiFsj7dK0S9NdKe3lXZp3ad6lZeeV
+uzzwgaPuvLrz+l1qeor0Dqm4U3yPseuNXW/semPXm7t07lL3Q1aJ5yHFvIjUp/Dy989Coq/hZjnjTHKWhzjyYxB5ho/vAMd6gozz
+FVAcbzJE54V3pHC+zfw2s2t3jO4HIrlvRm0bsV3Q2j1S+w5kFi/o63uQ19Nk6w2Q9RTAOnGrN3nVa0x1xVIbO9U7zPSQKt2o0ZX+
+bMrzNMGpD0hNuxCZ8gGBeZe8nEBLO4OVE+6IZ7zxBJ14lkpcKcRH1CFdKEN7QBPqe/TgRAmudKDd3+4/vLX/sNt6f/t2fn8r/+jW
+/cxt+9EtO37jHfrdu/P1pny9Dj+4/j5xYfX75vU++vr+2S/3zQf3zPfvl6frZDxdH/+jd8N6uQv+Z++Ap6tdenBzu7upne5f43Lf
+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
+2oqPPTZsJ6s07jEpp39aYZ/+/99njzfZAkIAAA==
+```
+
+`verify_K6_plus_caps_dec8_1910.py`:
+
+```python
+import gzip,json,sys
+from verify_native_core37_dec8_1740 import page,peel,good,clique
+def read(f):
+ with gzip.open(f,'rt')as h:return json.load(h)
+a=read(sys.argv[1]);b=read(sys.argv[2])
+c=next(v for v in read(sys.argv[3])['grown']if v['seed']==a['base'])
+P,E=page(a);Q,F=page(b);R,G=page(c);n=a['n'];T=b['selector']
+assert n==117 and len(E)==667 and E==F|{(u,v+3)for u,v in G if u<110<=v}
+assert peel(n,E,set())==set(range(n))
+for h,f in a['extra_moves']:
+ f=tuple(f);Q[h].remove(f);Q[h^1].add(f)
+for h,W in enumerate(R):
+ for u,v in W:
+  if u<110<=v:Q[h^((a['phase']>>(v-110))&1)].add((u,v+3))
+assert Q==P
+assert {(u,s)for u,s,w in a['releases']}=={(u,1)for u in range(113,117)}
+for u,s,w in a['releases']:
+ assert good(n,{f for f in E if u not in f},w,9)
+ assert {w[v]for v in range(u)if(v,u)in E}==set(range(9))
+w=a['hall_word'];assert good(n,E-clique(T),w,9)
+assert all({w[u]for u in V}==set(range(4))for V in b['covers'])
+for u,v in clique(T):
+ W=w.copy();W[u]=W[v]=4
+ for j,x in enumerate(sorted(set(T)-{u,v}),5):W[x]=j
+ assert good(n,E-{(u,v)},W,9)
+print('native K6 + all four caps',n,len(E),list(map(len,P)), '15 comparison releases and 4 independent star releases')
+```
