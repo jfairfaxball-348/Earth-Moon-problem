@@ -836,3 +836,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [8 Dec 2026: Let each loosened pair have its own dark clique](2026-12-08-let-each-loosened-pair-have-its-own-dark-clique/README.md). The guarded singleton proof works with pair-dependent donor cliques, without a common secondary guard. Three exact-ten 37-label graphs have verified partial layers; the 193-edge variant removes seven edges from the prior exact two-seam count. None has a full verified split. Later labelled replay closes all three full targets by induced independence-two cores.
 
 - [8 Dec 2026: Choose virtual edges by Ore palette case](2026-12-08-choose-virtual-edges-by-Ore-palette-case/README.md). A rank-nine Ore donor gives two separate nine-colour interfaces; the two cases can use different literal contacts. The strict local replay is not a witness.
+
+- [8 Dec 2026: Open real face corridors for a fourth root](2026-12-08-open-real-face-corridors-for-a-fourth-root/README.md). A real 21-vertex, 114-edge four-root fan combines A’s three roots with the native donor; both layers are triangulations. It is still nine-colourable.
