@@ -9790,3 +9790,181 @@ for lo,hi,x,y in seams:
 x,y=b['q'],b['r'];assert {u for u in G if not ({e(x,u),e(y,u)}&E)}=={11,*b['missing']}
 print('nested saturated 89/99 closure verified; real first arm',b['n'],len(E),'extra omissions',b['missing'])
 ```
+
+### 8 December 02:37 UTC | Three private arms remove the need for a common hub
+
+**New exact original: 101/584.** The modified native six-port frame still forces two disjoint matching pairs in nine. It suffices to forbid **5–6, 7–8 and 6–9**: the two remaining nonedges 9–10 and 5–10 intersect, so cannot supply both matches. Instead of identifying an uncovered donor label across all arms, identify each uncovered label with a different actual left-clique vertex. The frame already joins this label to both terminals of its arm. Each completed rank-nine donor now independently forbids its designated pair from matching.
+
+This original needs ten, has a checked proper ten-word, and has a strictly slack inherited edge maximum **−15**. Its full two-page geometry is **unverified**.
+
+**All three rank-nine bodies are drawn together** on the actual modified frame, in a separate native **101/572** starter with sheets **285+287** and left attachment labels **0,2,1**. Both sheets have explicit checked rotations and the complete graph still has a proper nine-word. The only missing ingredient for this physical version's logical contradiction is donor coverage: four labels in each of the three independently ranked bodies still see neither terminal. This is not a claim that twelve predetermined edges can be inserted, or that this drawing is a subgraph of the particular 101/584 original above; the native receivers choose different split contacts and anchor identities.
+
+The constructive next move is to finish coverage in one real arm at a time without sacrificing the native split or changing the frame's implication. The replay checks the actual frame, every donor's rank argument, the two labelled boards and their colours, and the new inherited score. No ten-chromatic biplanar graph is claimed.
+
+```text
+H4sIAAAAAAACA+1c247cOJL9Fz1zgOQlePGvDBqNWre318C43FN270vD/76Mcw5VysrMctmemUZj68EVlhQRVFAUGXEOlX9s
+n+8efn33eXvzx3a/vYmnGLZ3v/z67tP25u9/P4X4U5h/E/5m/C34a/hb8bfhb8ffgb/xREHrLHPaZzrI9JDpItNHcbuI5iKa
+i2guormI5iKai2guornI5qZqpBbNK+0rHVR5oItKH5VOKr0095LQbEKzCc0mNJvQbEKzCc0mNjsvRJ5LFLQfdDDoYdDFWHZu
+mNFGRhsZbWS0kdFGRhuZbRQoFSgVKBUoFSgVKhkuGC4YLliIhaJSUCFSI0WKREHNZBRSoZdM95maeIzGx2h8fsbnN4XbVdxI
+Dfw/7q1yKEyRKDKFUQyIRM3Ea6lS0FemeaZBpkGhQeO1RteN5o2ajZqdmp3XOl13uh40HzQYTXftFg3d2BhD4/iaIlFkCqOg
+plHTeM0qRYOoNK80qDTAoOtop7OdHkqhqBSNokNYpEgU1DSjkAqdVTqr1MTb0Pk2dL4Gna9B52swQisUlaJR8FqPFImCmt0o
+pDIgxomCmngbBt+GwddgChrgbYiRY8JlliySJlklm2SXlD3GzZRZfrLssuyy7LLssuw42SS1m9RuUrtJ7Sa1m9RuUrtJ7Sa+
+SDHLPss+yz7LLssuyy7vdhjwLmWPIe9S+ln6eAdikf8i/0X3V9ROUTtF7RS1o1kgahqImgdcDkrqa2KIVXpVenpNo95Tl9Br
+ut72Y8woLk2ySkKvy8+gn3SiXYqcWFxi6kzsF5fr2CSrZJPskoMS/eUSftWvLk2ySjbJLjkoaa/+TkV2RXZFdkV2RXZFdkV2
+Jn2TvibVpFk1aVp1CX1NdS675KCknubApH6cksddeoN6+cTzObE/XRZJk6ySTbJLDkq8FznLLssuyy7LLssuyy7Lrki/SL9I
+v0i/SL9IX0tI1hqStYi4HJTUq7pedV2rQNYykJvOd50fPF8i52uXWbJImmSVbJJdclCa/FT5qbKrsquyq7KrssPUXpLaTWo3
+qd2kdpPaTWo3qd2kdhOn/JJln2WfZZ9ll2WXZZd3OyxGLmWP5cil9Kv0sT6VIv9F/ovur6idonaK2ilqx6Rv0jfpm/RN+ib9
+Kr0qvSq9Kr0qvabrbT/G2ufSJKsk9Lr8DPqxE+1MCaEpI7TEfnG5jk2ySjbJLjko0V8u4Vf96tIkq2ST7JKDkvbqbyuyK7Ir
+siuyK7IrsiuyM+mb9E36Jn2Tvkm/Sq9Kr0qvSq9KT/1oyldM+YQN6tUTz9fE/nRZJE2ySjbJLjko8V7ULLssuyy7LLssuyy7
+LLsi/SL9Iv0i/SL9In2TnknPpGfSM+lVXa86btLr0hs83yITTZdZskiaZJVskl1yUHb5GfIzZDdkN2Q3ZDdkp5w0qeGkhpMa
+Tmo4qeGkhpMaTmo4MZlrWfZZ9ln2WXZZdll2ebdDGu1S9kikXUp/SB+ZdSvyX+S/6P6K2ilqp6idonZM+iZ9k75J36Rv0q/S
+q9JT8t+U/buEXtP1th8jq3VpklUSel1+Bv30E+16ZHLrEkl1Yr+4XMcmWSWbZJcclOgvl/CrfnVpklWySXbJQUl79Xcvsiuy
+K7IrsiuyK7IrsjPpm/RN+iZ9k75JXwWUyy45KKmnyqqrH6fkcZfeKhVOPD9UOg/VzkPF81D17LJJdslByRdjZBlmGWYZZhlm
+GWYZ5mVYZFBkUGRQZFBkUJaBSdGkaFI0KdpSVD3psksOSik0XWjrRHeNn8L2+d399saxgDAn6hDDKUzVMN+VMBOEkHF2jkQc
+z1R6aiQcz+Dm/2kzl475byaI8zjqCs9k+HNLvzJTR3iO8prwr+FopoVoveCfn8m42mHn/wz3475O0JwTnFo5wbPf23zA26e3
+Hx/ebW/+NiuM7b8f7j68W4hTDNtvd+8fADhZYMnMCnHWwz/5RaFROxxlO+y0sKJb+FA8YjpHHGc8i70Idak70mIHTKM9VutT
+XkXH6nVE7BzTGhdAU3+ElRY6NA7wT7uEfB7BnoW6CKuIC1fwHvzX4Hnfict9M6L27wfGriBUZ1BPPz7h7cP7T5/e3//q/VcD
+Xs779/dz9DqygzdxloB4Z3zkT5fbw8fPd5/ff7znoPV3jj3a8Ca6W/XbzClCXp3hr6y/wXW/tRl24BPLeJ/4AExv23zXEKN3
+RYh6bwj2zFMYmt6huD9/99Uveup8R/Vc/dXV44FjTg+RSI5Hx2F/2t+L1bEetR4HZpseCLSdMEu1Ofi+HF7uGmx/udWTH+5+
+80t/bDlub2rYctrezPkh1e3NKWwnzg7zUkzz5BR5qkxRwlammJo2xbSb+rGFrU3Rw9anGGEb25s0vcTpJrmb6SdNP3E6muX9
+FqenWa5vcbqaZfgWp69ZZm9xOpvl9Rant1leb3G6m+X1Fqe/WV5vafrL01+a/rLf1/Q3y98tTX+zrN3S9Jc9iOlvlqdbmn5m
+ebql6WeWp1tyP9Nfnn7K6Utg8I3Bd9pFBF8YfGHwhcEXBl8YfGHwhcEXBl8YvCl4U/Cm4E3Bm4I3BW8K3hS8KXhT8FXBVwVf
+FXxV8FXBVz3BquCrgq8Kvir4tgevJz94PSH4xuAbg28MvjH4xuAbg28MvjH4xuC7gu8Kviv4ruC7gu8Kviv4ruC7gu8Kfij4
+oeCHgh8Kfij4oSc/KjthNHbC6OyEoeDnev9lvgB392//5yNejxPf7+3Tx98f3r77+f39L+/fvjte+K+7X9ckjmXZX7g5k82X
+bizCxU8AUQ3AIwNQvwCMLgBxW6h/hYJjdQEIWQBeFYAuBWBJhJF2l47LOaQUAPAEwDEBYMsibfxGgLYEYBUBiEBA/R5QjbMQ
+h1oOqOMDqueAWjag8gyoM1li7i69ZvdyM6D4CyjVAgqzxdlUn0q9MgsoawKKh4BUPyBxZ84OtRyQ8gck2gFpb0CSGpCSMhvd
+XXp675lpQJYYkNEFZGnI2JCePLy7/+xP5m9Mf5guFcyhzSfA+7ka/O+7fwvBRrtIw0jLSNNI20izSLtEu6RWaZdol9hMomam
+JkHn72XkGu0aDRstG02bbGnWaNdp19lqp12nXVcz1BxauuL3kXaFbF2RIS0LTQttC80K7Yx2xvaMdqYW2YxRs2pMxr8kyXfO
+7n2V1kvXiLznGLx0RuTVMyKvUPBko11je3p/O807NTu9dKmw9UFngzcxypHWG/0Kq1comEAVcnWFipqxjIyfUdOYxZhU6KzS
+WSXxV6lZRfz1KxwfM7VC5q7wmpGkM7JzJnYunvF4diTwGlO0RrKtkY9rJOI6qbdOzq2TzmOpvbNzdqTlWIEeCLmdUBMxl8uf
+Q7DxPkRgRBEYUQRGFIERRWBEERjPEXLtJcTcK9H2SrT9/ybaXkqs7cSYCLZa/hyijPchIqKIiCgiIoqIiCIiooiIeI5Yay8h
+2F4Js1fC7JUwewlhthNeIs5G+ZMIMN6ICIYmgqGJYGgiGJoIhrYIhucYs/YS5uyVCXtlwl6ZsCfMV5fmAU+5TfdcQBYHrOJF
+VNAFpnAAE27RRBfV/qHM/2YK6T9Yrvc/o6j+j1XT8XSjGL1VfJ4VlYei8GoReKX4u1XsPSnyLoq7s6LuR4u4K8XbV4q2W0Xa
+RfF1q9i6WjTp/o5FkF0rdq4UN99YzLyseHlarDwWKRdFyK2i46yYOBQDV5P/K0n/rST/SXJ/kdSfJfM/mrxfSdq/kqzfSs4v
+ku5bSfbVZFn3d0x+7VqSeyWp/cYk9mVJ69Mk9TE5vUg+byabZ0nkIQe8mvNdyfVu5XZPcrqLXO4sh/vRnO1KrvaVHO1WTnaR
+a93Kra7mSLq/Y85j13KbK6nMt6YuL0xVLjKTlZF80xaPH+dk2pF3ebpf5McplXakTW5sPvlxeqRdUiDft5PlX0oxPNne8ZfG
+4M8w95dj6z+MpT/B0Hes/AwbP2Dg4xzjPsO0d0z6gEGfYcwvxZIvseOF+X4zNnwDC76OAV/BfusNjPcM032K0T7FXoW1vgRj
+PcNUX46d/jBW+gQj3bHQM+zzgHGOcwzzDLPcMccDxniGIb4UK7zEBhem983Y3w2s7zrGdwXbqzcwvDPM7ikG9xRbE5b2Egzt
+DDN7OTT241DYEwhsh7rOoK0DhDXOIaozSGqHlA4Q0hlE9FIo6BL6WZDNN0M7N6Cc6xDOFeim3oJoziCZpwjLBXDCjcGPmw8j
+thOetNV2DpiQtdnXtw1yM55vxPN/GZv4Tti+27D1r2krsWl7bz5s+eWZDm8FmwdP8GvYIrw2FjdsSMza9FvRXsSuF98SmfD3
+pC3Ec1nATscIPyfoNlg3Tw62T5/vPv/+Cbve7h4+cEPgP7Er7AHbAT/c/fYbdmD+4VvBTgF7xox7xqo2zHHHnO8TjH+1fYL1
+ZfsEvRu8C07ogojuStgt5w65KRCBGuKs3BSHKDuCHIwxnhgjtlYm9Vlmp3mM3mseo3ebx+j95jF6x3mM3nMeo3edx+h95zF6
+33mM3nceo/edx+h9548oKdakWJNiTYo1KdasB+x950/Y+y5n9l0u7Lts7Lusvsvqu6y+y+q7svru7u3n3+/+8fMvH+8/PnBP
+3Ve2yT2/Ne7ZzXCrsceNw/i62f36sr59/McvP/tm+J+5+W8+Tt8H+U88rAc8rPMBn8K1HaKvA/5bB3zRgC8a8EUDvmjAFw34
+ogFfNOCLBnzRgDcNeNOANw1404A3DXhTrKZYTbGaYjXFWjXgqwZ81YCvGvBVA75qwFcN+KoBXzXgqwZ8uzLg01f3Zj6/H/PZ
+HZiXAx6f27rfenXAJw14zvDj6YCP4emu4NcB/z0DvmnANw34pgHfNOCbBnzTgG8a8E0DvmnAdw34rgHfNeC7BnzXgO+KtSvW
+rli7Yu2KdWjADw34oQE/NOCHBvzQgB8a8EMDfmjADw1430t9MeLjV3cEP78L+Nl9v1eGPL4Idcfj6pCPX658GZJPa40ZZ1+J
+zBvQjY3zL0bmu6h3dLzs65HpGKA+lrbqix2wdaxWXr1jE7gzTn4vx09N+kD7HR3mNBJ6gn3gWT52UVsAQHj2Xcq8M8DEmFuq
+zzZAazFdeJ2Ird8WAD1/7SMWIf9zVRUggUX0cR8dlvCx2DOwLDhrOy7hRxnBL8pleCcsvqZjUa9Y7M1z1fWzI/iCriEzyAfu
+CNlChb8sZ0wixOtFfBOExGDnkNpKHwoSB09/F1px2jfag7Hxm3FoImBYrPPimBJ26y9myB9qCodNbGj5wONYEMGD9sT/+HhL
+0MqLRSHikDyx9wNjErPTNv7fitPwHxdJE0C1IdQeFu0DOi7spI2jScHCTu40KKJ/gDqcYG78bSBvpeDE0I8FYZ1pJ0EQWE0e
+d0ZhLRuLWQR/grO2IxF+lDEIF5kyfDAuhqVjdatY9byasfWDEP5Jha+MFnbWJ8FZQTNdjNFYq6kJE2lePmGF3NmhttbRghXU
+3+2FT6T9MwdwMX4zzn4GrMHrvAhUw7cSi/PxlyuFw7YktHxgaPgCWUZBt5gdnzgStPLiR4gxmJdmfmBczXdCxv9bcRr+46Jf
+Akg0hNrDInRAtIWdjnH8yN0u2qZB0dwIZf8J5sZfVPJWCk4MnuB8O6dZoQ6YVR+3umBSH4vDBjOCs7ZjD36UMXEtmsR/3Sgs
+LqVjmq+Y/v3zlr6+3fcq2pcICzufk+CsoJkuLmisZcWEgnjdzKVi533aWlAKlhKvhBciEfevTMCy+M04zOBzbt7PCyDp+FRl
+sTk+Iadw2GeClg/cSw0iafxT3sXZ+GKSoJUX70FMobuWH5iWtZ1rwf8rLqCFuJiVAIYMwfawyBqwaOGRaXHUyD0vSqZB09wK
+qLA7dz6Hv9w1qOmEjp/Yv1sE6IrZHTM7izLVa92n3fMPGwHJYFxgpecCr7W/+wNbXz4CxMPcgSSYua/SYucEvvfTSExtPqcl
+TI8OfXsAPkU7bH3l20nAr3jPEt4rR0n93vzddoTz8HElEDo+loTH4ECaB+yDwUGwq59fCtnHrJrCQp39uvdgwQKHW2UFCzoB
+s3pCINoBwY6vByohcFEVpO8LchBPA0bAnxUW4Z1/qPhv0aJZ/EjbJEikgRAI2qYe8XHaaeH7XOEqOnJg+erhAOj7klYXNo8j
+JwHQ802sQsHp4c+BF7AaEbbaKYYEDZNJhYmhrUVODNzCohoq8K20Nm5EdLKfLBwLY6cEwNYciAHvZKxw5bS6DcQAxzQIGn8e
+OSwaCDQBejCKHCj+iHgNNsYD4PeYSVNY2LIjbj6uCxY1jDKWbyANMJMnjEHtZ0h4HeqBMAhc5wTcY9kVdwbc39+ghMGbHnco
+JzSYxQUkrEjF9LoA9ucidUJTea1YnjvqR+wqDhJW6UfY3pexuhB4HDnUj5dGv7oHzB+2+PGEyBW3RvxmwU4kJGiYTCpMDG0t
+CmLgFhahUImArm0YEZ3sJxsyEe9FAf/gZA7wv3cyfzjwtLoN8D9nGtAw/jxyWGQPyAD0YBQFUPwR8RpsTD9BmJCPZ0wJCz/2
+uaJj0mtYs1bpAmoAU3fiNKLdCfjCcYfjnRcInDYFz2NKFbsJdN9n1oj5Jz1uM01oMQvxT0FbG8hZA9wPgvddO69Vqj/+eCBW
+QMD94QDO+9JVF86OIwf0Me81MQQFpwfWTlzAkhPx0xQ7XZCgYTKpMDG0tYgG3sKiDSrm+r42VUT0Mk6ekH6MseP74F4OKL93
+M9Y19LJo4YxH4GsQWV+kC4vVAeaPPowC+os/JV6DjXc2v6WfZaWjK+3HUZtb1fFPX/4Pm13/5xJWAAA=
+```
+
+Portable replay: base64-decode the preceding block to `receipt.json.gz` and pass that file to this script.
+
+```python
+import gzip,json,itertools as it,sys
+def e(a,b):return tuple(sorted((a,b)))
+def es(U):return set(map(tuple,U))
+def K(V):return set(it.combinations(sorted(V),2))
+def joinpent(V,E,k):
+ A={v for v in V if sum(v in f for f in E)==len(V)-1};C=V-A
+ assert len(A)==k and len(C)==5 and E==K(A)|{e(a,b)for a,b in it.product(A,C)}|E&K(C)
+ assert all(sum(u in f for f in E&K(C))==2 for u in C)
+def planar(n,P,R):
+ T={(a,b)for a,S in enumerate(R)for b in S};assert len(T)==2*len(P) and {e(*f)for f in T}==P
+ assert len(R)==n and all(len(S)==len(set(S))and all(a in R[b]for b in S)for a,S in enumerate(R))
+ z=sum(not S for S in R)
+ while T:
+  a,b=s=min(T)
+  while (a,b)in T:
+   T.remove((a,b));S=R[b];a,b=b,S[(S.index(a)+1)%len(S)]
+  assert (a,b)==s;z+=1
+ c=0;V=set(range(n))
+ while V:
+  A=[V.pop()];c+=1
+  for u in A:
+   for v in set(R[u])&V:V.remove(v);A.append(v)
+ assert n-len(P)+z==2*c
+def score(N,E,bags,par):
+ ch=[[]for _ in bags]
+ for j,p in enumerate(par):
+  if p>=0:ch[p].append(j)
+ def rec(i):
+  U=sorted(bags[i]);over=set()if par[i]<0 else bags[i]&bags[par[i]]
+  own=E&K(U)-K(over);du=[x for x in U if x not in over]
+  children=[(sorted(bags[j]&bags[i]),rec(j))for j in ch[i]]
+  best={}
+  for m in range(1<<len(U)):
+   S={v for j,v in enumerate(U)if m>>j&1}
+   C=len(S-over);z=sum(u in S and v in S for u,v in own)-6*C
+   cells={min(3,C):z}
+   for boundary,f in children:
+    k=tuple(v for v in boundary if v in S);Z0=f[k]
+    Y={}
+    for a,w in cells.items():
+     for b,x in Z0.items():
+      c=min(a+b,3);Y[c]=max(Y.get(c,-99999),w+x)
+    cells=Y
+   key=tuple(sorted(S&over));D=best.setdefault(key,{})
+   for k,w in cells.items():D[k]=max(D.get(k,-99999),w)
+  return best
+ # Verify all edges are covered; occurrence bags have connected support.
+ for u in range(N):
+  nodes=[i for i,U in enumerate(bags)if u in U];assert nodes
+  assert sum(par[x] not in nodes for x in nodes)==1
+ assert set.union(*(E&K(U)for U in bags))==E
+ return rec(0)[()][3]
+
+Z=json.load(gzip.open(sys.argv[1],'rt'));a=Z['target'];b=Z['native'];E=es(a['edges']);I={u:i for i,u in enumerate(Z['old'])}
+K0={(5,6),(7,8),(9,10),(6,9),(5,10)}
+F=K(range(11))-K0
+assert E&K(range(11))==F==es(a['frame']['edges'])
+assert not any(K(G)<=K0 for G in it.combinations(range(5,11),3))
+blocked={e(x,y)for x,y in a['pairs']};assert blocked<K0
+assert all(len(set(i+j))<4 for i,j in it.combinations(sorted(K0-blocked),2))
+# 5 colours on the clique leave 4 for the six ports. Each colour
+# class has size at most two, so two disjoint port nonedges must match.
+# The unblocked pairs intersect; therefore at least one blocked pair matches.
+def donor(E,M):
+ D={M[i]for i in range(31)};assert len(D)==31 and len(E&K(D))==148
+ f=lambda u:M[I[u]]
+ O={f(u)for u in [47,*range(49,59)]};seams=[(59,69,50,54),(69,79,47,58)]
+ joinpent(O,E&K(O)|{e(f(u),f(v))for l,h,u,v in seams},6)
+ for l,h,u,v in seams:
+  J={f(w)for w in range(l,h)}
+  joinpent(J,E&K(J),5)
+  assert all(sum(e(w,f(t))in E for t in [u,v])==1 for w in J)
+ return D
+for M,(q,r),p in zip(a['maps'],a['pairs'],a['anchors'],strict=True):
+ M={int(u):v for u,v in M.items()};D=donor(E,M)
+ assert M[31]==q and M[32]==r and D&set(range(11))=={p}
+ assert all({e(v,q),e(v,r)}&E for v in D)
+ # A matched pair would now remove a hue from every vertex of a
+ # rank-nine donor, contradiction.
+w=a['ten'];n=a['n'];assert len(w)==n and all(0<=c<10 for c in w)and all(w[u]!=w[v]for u,v in E)
+assert score(n,E,list(map(set,a['bags'])),a['parents'])==a['score']==-15
+P=list(map(es,b['pages']));J=es(b['edges']);n=b['n'];assert P[0]|P[1]==J and not P[0]&P[1] and J&K(range(11))==F
+for W,R in zip(P,b['rotations'],strict=True):planar(n,W,R)
+for u in b['arms']:
+ M={int(x):u['map'][str(y)]for x,y in u['mapping'].items()};D=donor(J,M)
+ assert D==set(u['actual_donor'])
+ assert {v for v in D if {e(u['q'],v),e(u['r'],v)}.isdisjoint(J)}==set(u['actual_missing']) and len(u['actual_missing'])==4
+w=b['nine'];assert len(w)==n and all(0<=c<9 for c in w)and all(w[u]!=w[v]for u,v in J)
+print('exact 101/584, inherited score -15; actual native 101/572 starter, three private bodies')
+```
