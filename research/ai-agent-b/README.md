@@ -868,3 +868,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [8 Dec 2026: Share one reserve with a roomier Ore room](2026-12-08-share-one-reserve-with-a-roomier-Ore-room/README.md). One roomier Ore cone and one compact cone share a real apex; the new exact-ten 42/235 target draws 214 edges with both donors complete. Full geometry remains unverified.
 
 - [8 Dec 2026: Budget real contacts to separated ports](2026-12-08-budget-for-real-separated-ports/README.md). Verified a denser true 49/264 eight-clique host and gave a component-capacity design budget for building genuinely page-separated palette ports.
+
+- [8 Dec 2026: Replace an undrawn contact by a real triple cover](2026-12-08-replace-an-undrawn-contact-by-a-real-triple-cover/README.md). Rerouted a donor contact without losing the ten-colour proof; the new 42/235 target has 216 actual planar edges. No full split yet.
