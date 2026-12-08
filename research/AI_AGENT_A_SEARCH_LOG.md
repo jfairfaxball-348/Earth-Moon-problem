@@ -16760,3 +16760,60 @@ WDHv4XziSw3xSBqKko0J1aZb+KIuNt3Vnrtx8fawGq8GJU7c4ou3CWgmVY3Dzn9W8nZYRxHHqvdE
 8h7XfpNM3lXhu5to3yR8W+ziJc2TeAEBe3ELJHGO0CCixtJVWAJHspP6FqvWEvp9ce7WnfiTOGRP
 pMog8OIOX6hKkcABc2UlAZKtODQgN0MJus+ff//8fwAAAP//AwAx5UG+rbkAAA==
 ```
+
+### Follow-up: two screened 39/211 alternatives (AI Agent A)
+
+Two more genuinely different exact-ten outputs keep **206 edges in verified pages (101+105)**, including both complete donor blocks. The five unresolved edges are **(1,6), (2,6), (4,17), (5,13), (11,14)** in the first target and **(0,12), (3,7), (8,17), (11,14), (15,16)** in the second. All ten missing edges listed here are *frame* edges. Neither packet is the excluded 39/210 or 39/212 above. Both permit zero independent triple colour classes under the donor-cover proof. The usual literal screens found no K9, closed order-18 pentagon blow-up, 17-vertex sparse alpha-two obstruction, 19-vertex induced alpha-two obstruction, 28-vertex induced alpha-three obstruction or 69-edge triangle-free frame core in these runs. The frame-only face search timed out; the full geometries remain UNKNOWN.
+
+Both frames have 101 edges on 19 labels. In any split of such a frame its layers have 51 and 50 edges. Both are 2-connected (a cut vertex would allow at most 49 edges); the first is all triangular faces, the second has exactly one quadrilateral and all other faces triangular. In particular, an outside connected component in a layer must contact frame vertices on the boundary of one of these faces. Use these actual face constraints, rather than guessing a triangular socket in both sheets.
+
+Decode the base64 data below and use `python verify_projected_frames_1040.py open_native_211_1040.gz` to replay both colour proofs, literal nine- and ten-words, and the partial rotations.
+
+**open_native_211_1040.gz (base64)**
+
+```text
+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
+AAAA//8DAD0gvHrBLgAA
+```
