@@ -268,7 +268,43 @@ def main():
     # Each donor flips the bit and the physical pair overlaps close
     # a three-cycle. A proper nine-word of the quotient cannot exist.
     print(n,len(E),sizes,'native exact nine; reversed ends share no body vertex')
-    print(138,784,'exact ten, K9-free; full geometry UNKNOWN')
+    ends=[]
+    middles=[]
+    for d,m in zip(ds,map(dict,a['maps']),strict=True):
+        P=[{m[u]for u in W}|{m0}for W in d['panels']]
+        middles.extend(P[1:-1])
+        for j,k,b in [(0,1,0),(-1,-2,-1)]:
+            H=P[j]
+            h,=(H&P[k])-{m0}
+            x,y=(m[u]for u in d['steps'][b]['bridge'])
+            if x in P[k]:x,y=y,x
+            assert H&P[k]=={m0,h} and x in H-P[k] and y in P[k]-H
+            assert edge(x,y) in J and edge(h,y) not in J
+            assert any(clique(Y)<=(J&clique(P[k]))|{edge(h,y)}
+                       for Y in it.combinations(P[k],9))
+            ends.append((H,h))
+    checks=[]
+    for W in middles:
+        H=J&clique(W)
+        gap=clique(W)-H
+        if not (len(W)==10 and len(H)==43 and len(gap)==2 and
+                len(set(it.chain.from_iterable(gap)))==4 and
+                all(edge(m0,u) in H for u in W-{m0})):
+            continue
+        for (L,h),(R,k) in it.combinations(ends,2):
+            if L&R=={m0} and h!=k and W&L=={m0,h} and W&R=={m0,k}:
+                checks.append((tuple(sorted(W)),edge(h,k)))
+    assert len(checks)==6
+    # Same ownership for the two apex-hinge edges: the opposite sheet
+    # disconnects p,h,k in the middle, hence can have at most 18 edges.
+    # Opposite ownership: compare the two components containing p.
+    # Their exclusive sets contain h,k and have no cross edge in the
+    # full middle. If h-k is present impossible; if it is a gap, the
+    # gaps are disjoint and the exclusive sets must be {h} and {k}.
+    # Since p is universal, all other vertices belong to both p
+    # components. Each sheet then has an isolated label, so at most
+    # 21+21 edges, short of 43.
+    print(138,784,'exact ten, nonbiplanar by the two-end middle criterion;',len(checks),'literal footprints')
 
 if __name__=='__main__':
     main()
