@@ -21010,3 +21010,133 @@ qsNE7TBJOw6rd5iiHdcMOw6jd9BTcgiWWNwFxqVsGES9uRP1GGbUWzhRD1xGvVETM45bxgJmPVaQ+lFv
 tkzSo49J77uQ73sPfkf28cn7voeV59VFvmybJGXCk15lyXprJXtQ2TmA4c4RJHbW+yxZr65k3dnPevkkN7sOfLMH
 we//BekegyRlggAA
 ```
+### 8 Dec 14:02–14:07 UTC | Split universal palettes to obtain a genuinely positive three-pair condition — AI Agent A
+
+**New constructive direction; all objects are exact nine, not ten.** The ring's existing bridge vetoes disallow simultaneous agreements. This construction supplies the opposite polarity: a real native graph in which **at least one** of three nonedge pairs has to agree, with every such agreement mask attainable.
+
+Start with six anchor blocks and a literal five-cycle. Distinct anchor blocks are completely joined; an undivided block has one actual label and a split block has two nonadjacent labels. Each cycle vertex sees at least one vertex of each anchor block. Each unsplit anchor sees the whole cycle. For a split block, one copy sees cycle labels ((b,x,z)) and the other sees ((b,w,y)), where the cycle is (b,x,z,w,y,b). Thus the common hinge (b) sees both copies but the four other cycle seats use complementary contacts around a path. Independent planar layer partitions are included for all three sizes:
+
+| Split anchor blocks | Native vertices/edges | Actual planar sheets | Verified colour result |
+| ---: | ---: | ---: | --- |
+| 1 | **12/56** | 27+29 | Exactly nine; deleting **any** edge admits eight, with 56 literal words |
+| 2 | **13/63** | 32+31 | Exactly nine |
+| 3 | **14/71** | 36+35 | Exactly nine, exactly **7/8** copy-agreement masks |
+
+Here is the short rank proof. If an eight-colouring distinguishes at least two copy pairs, the six anchor groups consume at least eight hues, leaving none for their common hinge. If no pair differs, only two hues remain for the odd cycle. If just one pair differs, there is one spare hue for the hinge. Each of its cycle neighbours then uses the missing colour of its respective copy block. The two intervening adjacent cycle seats are both left with the spare hue, again impossible. The supplied nine-words certify the upper side. With **three** split groups, if all three pairs differ, the anchors consume all nine hues and again block the hinge. This proves the positive OR of copy agreements; all seven other masks have checked literal words. This is distinct from simply taking two cover cones or forcing copy equality by identifying vertices. There is no claim these exact-nine graphs are new to the literature.
+
+A complementary **14/68** alarm switch uses a different division of two actual probe copies and two new real cross-links. Its inherited eight-clique fixes all eight ordinary hues. The two test probes each omit a different anchor. If the common probe copies agree, their common hue is the shared default anchor hue; if it were the ninth hue, the real probe links and the alarm edge force two adjacent alarms into the same remaining anchor hue. The switch also forbids both test probes using their default hues under that copy agreement. Three literal conditioned states and a direct no-eight proof are included. The two native polarity mechanisms are now available as separate charts for a genuine overlap construction, not assumed to be geometrically composable.
+
+**Replay.** With `verify_nand_dec8_1310.py` and `verify_split_and_joint_triple_dec8_1310.py` from earlier entries, run:
+```sh
+python verify_split_sulanke_positive_dec8_1340.py native_split_positive_dec8_1340.gz
+```
+The standard-library replay validates both physical pages, the six-block structure and no-eight argument, all 56 deletion controls, and the entire positive-OR table.
+
+
+**verify_split_sulanke_positive_dec8_1340.py**
+
+```python
+import gzip,itertools as I,json,sys
+from verify_nand_dec8_1310 import es,e,rot
+from verify_split_and_joint_triple_dec8_1310 import board,word,mask,lift
+
+def kk(S):return es(I.combinations(sorted(set(S)),2))
+def structured(a):
+ n,P,E=board(a);B=a['pairs'];V=[list(x)for x in B+a['universals']]
+ C=a['cycle'];b,x,z,w,y=C
+ assert b==a['hinge'] and len(C)==5 and len(set(C))==5 and len(V)==6
+ assert all(len(g)==2 for g in B) and all(len(g)==1 for g in a['universals'])
+ assert sum(map(len,V))+5==n and set(sum(V,[]))|set(C)==set(range(n))
+ F={e(q,C[(j+1)%5])for j,q in enumerate(C)}
+ for j,g in enumerate(V):
+  for t in V[j+1:]:F|={e(u,v)for u,v in I.product(g,t)}
+  if len(g)==1:F|={e(g[0],u)for u in C}
+  else:
+   S=[{v for v in C if e(u,v)in E}for u in g]
+   assert {frozenset(p)for p in S}=={frozenset((b,x,z)),frozenset((b,w,y))}
+   for u,s in zip(g,S):F|={e(u,v)for v in s}
+ assert F==E
+ # In an 8-colouring, the mutually complete anchor blocks have 6+j
+ # colours, where j is the count of unequal pairs. If j>=2 the
+ # hinge, which sees all of them, is uncolourable. If j=0 only
+ # two colours remain for the odd 5-cycle. If j=1 the lone spare
+ # colour goes to the hinge. Its two neighbours take their respective
+ # missing copy colours, so each of the intervening adjacent
+ # cycle vertices is forced to the same spare hue.
+ # In a nine-word with three unequal pairs the hinge again fails.
+ word(E,a['nine'],9,n)
+ if len(B)==3:
+  W=a['exact_masks'];assert set(W)=={'%d%d%d'%t for t in I.product((0,1),repeat=3)}-{'000'}
+  for k,w in W.items():word(E,w,9,n);assert mask(B,w)==k
+ for h,f,R in a.get('aperture',[]):
+  f=tuple(f);assert list(f)in B and f not in E
+  rot(n,P[h]|{f},R)
+ if 'critical'in a:
+  W=a['critical'];assert {e(*map(int,k.split(',')))for k in W}==E
+  for k,w in W.items():word(E-{e(*map(int,k.split(',')))},w,8,n)
+ print('exact-nine independent-block split',n,len(E),[len(W)for W in P],len(B),'pairs',len(a.get('exact_masks',{})),'states',len(a.get('critical',{})),'deletion witnesses')
+
+def alarm(a):
+ n,P,E=board(a);assert n==14 and len(E)==68
+ assert kk(range(8))<=E and {(8,11),(10,12),(11,12)}<=E
+ assert {u for u in range(8)if (u,8)not in E}=={0}
+ assert {u for u in range(8)if (u,10)not in E}=={2}
+ assert {u for u in range(8)if (u,11)not in E}=={0,1}
+ assert {u for u in range(8)if (u,12)not in E}=={1,2}
+ assert {u for u in range(8)if (u,9)not in E and (u,13)not in E}=={1}
+ assert (9,11)in E and (12,13)in E
+ assert any({e(8,u),e(10,u)}<=E for u in (9,13))
+ # Any eight-word forces 8 and 10 to 0 and 2 respectively, forcing
+ # both adjacent alarms 11,12 to hue 1. Under the copy equality,
+ # reserve hue on the copies would force 8 and 10 to their defaults,
+ # again fixing both alarms to hue 1. Thus the copies must use hue 1;
+ # at least one of the probe vertices must instead use the reserve.
+ W=a['positive'];assert len(W)==3
+ word_set=set()
+ for w in W:
+  word(E,w,9,n);assert w[9]==w[13]==w[1]
+  word_set.add((w[0]==w[8],w[2]==w[10]))
+ assert word_set=={(False,False),(True,False),(False,True)}
+ print('exact nine',n,len(E),[len(W)for W in P],'copy agreement forces its default; 3 conditioned probe masks')
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as f:A=json.load(f)
+ for a in A['family']:structured(a)
+ alarm(A['alarm'])
+```
+
+**native_split_positive_dec8_1340.gz (base64)**
+
+```text
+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
+cDltsV/+8Q/2gx3sryMAAA==
+```
