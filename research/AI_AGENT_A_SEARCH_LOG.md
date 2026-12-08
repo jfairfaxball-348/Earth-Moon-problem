@@ -33846,3 +33846,83 @@ for J in range(1,1<<len(M)):
 print('retired original 104/611: exact induced 44/253 obstruction')
 print('mixed capture/real comparison',q['n'],len(G),'exact ten; stated module-induced density screen only')
 ```
+
+### 2026-12-08 19:40 UTC addendum — exact induced density screen for the two retained targets
+
+The **115/671** captured-anchor graph and **105/612** mixed graph pass the Euler edge bound on **every induced subset of order at least three**. This is an exact strengthening of the earlier screen over whole-cell unions and does not assert either graph is biplanar.
+
+For a particular graph triangle, force its three vertices in a maximum-closure instance. Each selected edge gives reward 1 and requires its two endpoints; each selected vertex costs 6. The maximum reward minus cost is the maximum of `e(S) − 6|S|` among subsets containing that triangle. The flow replay checks all 1,640 and 1,492 triangles respectively; both maxima are −12. For triangle-free induced sets, neighbours of any selected vertex are independent. Peel vertices whose current neighbour set has no independent seven; every removed vertex has degree at most six in any remaining triangle-free selected subset. The peel goes 115→5→0 and 105→3→0. Thus every triangle-free induced subset is 6-degenerate, which implies the desired bound (use the complete-graph bound at order at most six).
+
+This says the compact capture targets require a geometric, not a simple induced-Euler, decision. Keep the constructive restrictions on private paths and real overlaps. The known overfilled 104/611 remains retired.
+
+```sh
+g++ -O3 dense_induced_capture_screen_dec8_1940.cpp -o dense_induced_capture_screen_dec8_1940
+python check_capture_density_all_dec8_1940.py capture_chain_demands_dec8_1940.gz mixed_capture_blueprint_dec8_1940.gz
+```
+
+`dense_induced_capture_screen_dec8_1940.cpp`:
+
+```cpp
+#include <vector>
+#include <iostream>
+#include <list>
+#include <queue>
+#include <algorithm>
+using namespace std;
+struct Arc{int v,rev,c;};
+struct F {
+ vector<vector<Arc>> g;vector<int> d,it;
+ F(int n):g(n),d(n),it(n){}
+ void add(int u,int v,int c){Arc a{v,(int)g[v].size(),c},b{u,(int)g[u].size(),0};g[u].push_back(a);g[v].push_back(b);}
+ int push(int u,int t,int a){if(!a||u==t)return a;for(int &i=it[u];i<(int)g[u].size();i++){auto &e=g[u][i];if(e.c&&d[e.v]==d[u]+1){int f=push(e.v,t,min(a,e.c));if(f){e.c-=f;g[e.v][e.rev].c+=f;return f;}}}return 0;}
+ int maxf(int s,int t){int a=0;while(true){fill(d.begin(),d.end(),-1);d[s]=0;queue<int>q;q.push(s);while(!q.empty()){int u=q.front();q.pop();for(auto e:g[u])if(e.c&&d[e.v]<0)d[e.v]=d[u]+1,q.push(e.v);}if(d[t]<0)return a;fill(it.begin(),it.end(),0);while(int f=push(s,t,99999))a+=f;}}
+};
+int main(){
+ int n,m;cin>>n>>m;vector<pair<int,int>>E(m);
+ vector<vector<bool>>Q(n,vector<bool>(n));
+ for(auto &b:E){cin>>b.first>>b.second;Q[b.first][b.second]=Q[b.second][b.first]=true;}
+ const int source=n+m,sink=source+1;int s0=-999,c=0;
+ for(int i=0;i<n;i++)for(int j=i+1;j<n;j++)if(Q[i][j])for(int k=j+1;k<n;k++)if(Q[i][k]&&Q[j][k]){
+  c++;F f(n+m+2);for(int u:{i,j,k})f.add(source,u,100000);for(int u=0;u<n;u++)f.add(u,sink,6);
+  for(int l=0;l<m;l++){auto [u,v]=E[l];f.add(source,n+l,1);f.add(n+l,u,100000);f.add(n+l,v,100000);}
+  int v=m-f.maxf(source,sink);s0=max(s0,v);
+  if(v>=-11){
+   cout<<"violation "<<v<<" triangle "<<i<<" "<<j<<" "<<k<<" vertices";
+   for(int u=0;u<n;u++)if(f.d[u]>=0)cout<<" "<<u;
+   cout<<endl;return 0;
+  }
+ }
+ cout<<"triangles "<<c<<" maximum surplus "<<s0<<endl;
+}
+```
+
+`check_capture_density_all_dec8_1940.py`:
+
+```python
+import gzip,json,sys,subprocess,itertools as I
+def read(p):
+ with gzip.open(p,'rt')as f:return json.load(f)
+def ind(T,A,k):
+ if not k:return True
+ while T.bit_count()>=k:
+  z=T&-T;T^=z
+  if ind(T&~A[z.bit_length()-1],A,k-1):return True
+ return False
+for a in [next(x for x in read(sys.argv[1])['targets']if x['n']==115),read(sys.argv[2])]:
+ n=a['n'];E=a['edges'];G=[0]*n
+ for u,v in E:G[u]|=1<<v;G[v]|=1<<u
+ U=(1<<n)-1;Z=[n]
+ # Any triangle-free induced subgraph can delete these same rounds
+ # of vertices, one at a time, with current degree at most six:
+ # its neighbours at every deleted vertex form an independent set.
+ while U:
+  V=sum(1<<u for u in range(n)if U>>u&1 and ind(G[u]&U,G,7))
+  assert V!=U
+  U=V;Z.append(U.bit_count())
+ # Six-degeneracy gives e<=6n-21 above six vertices; at smaller
+ # sizes use the complete graph bound. This handles no-triangle sets.
+ d=f'{n} {len(E)}\n'+''.join(f'{u} {v}\n'for u,v in E)
+ c=subprocess.run(['./dense_induced_capture_screen_dec8_1940'],input=d,text=True,capture_output=True,check=True)
+ s=c.stdout.split();assert s[0]=='triangles'and int(s[-1])<=-12
+ print(n,len(E),'triangle-free peel',Z,c.stdout.strip())
+```
