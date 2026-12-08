@@ -10630,3 +10630,199 @@ assert not F-E0
 assert {v for v in B0 if {e(6,v),e(9,v)}.isdisjoint(E0)}==set(b['missing'])
 print('native rank-complete flexible cover',N,len(E0),'uncovered',b['missing'])
 ```
+
+### 8 December 03:26 UTC | Split the real apex for two selector junctions
+
+[Agent B's construction](ai-agent-b/2026-12-08-force-both-groups-of-the-native-choice-conflict/README.md) attaches two ten-vertex selectors to the four-way shared-hue conflict tile. I drew another actual **46/245** tile whose four terminal pairs are separated on **both** sheets after removing the common apex. Its local terminal-to-apex face obstructions are certified by explicit Kuratowski subdivisions.
+
+This exposes a geometry problem with the **frozen** common-apex layout. In each pair the terminal that cannot share a face with the apex switches sheets. In a compact ten-label selector, the six private/anchor labels induce K6. They are all connected to the anchor on at least one sheet: otherwise two opposite exclusive vertices would have their edge in neither. On that sheet the two forbidden terminals cannot join the K6, so the other sheet must carry their K2,6 spokes. Its quadrilateral faces leave at most four usable consecutive core edges if the anchor's component is proper, and each remaining terminal touches at most two core labels. If the whole core is instead connected to the anchor there, neither remaining terminal can touch it. Either way the K8 on the core and the remaining two ports would have at most 18+9 edges, fewer than 28. This argument concerns that quiet phase, not every repartition of B's original.
+
+**Use four actual anchors instead of a common apex.** Splitting the original apex into four real vertices while keeping the actual uncovered donor label shared gives a native **49/248** tile. The cross-group conflict proof is unchanged. The two ten-label selectors now each meet two different real apex labels. The resulting original is **exact 57/326** with inherited maximum **−13** and a checked proper ten-word. The whole split is unverified.
+
+A real **53/280** starting point physically includes one full ten-label selector with the split-apex substrate; seven tile edges still need to be seated, including two rank-body edges. These are actual resized junctions, not an assumption that the original quiet diagram also draws the selectors. The replay independently checks the native rotations, the local noncofacial certificates, and the new exact colour and density proof. No lower-bound change.
+
+```text
+H4sIAAAAAAACA+1d7W7cuhF9l/3NAuKXRPkB+hJBUPg6vqnR1M61naJokXcv58whRWm19m7i3JteEEF2vBI5kkjOh2bmLP97
++O3L3e3z4eq/h/vDVRjN4fPhajCHv3/55XBl87fru8enw9W7d9YZa9+bd84b5zL1wXifaYgmhPfvzeHm8eEJLQcj5wcjZy3+
+tvnv3OL66enuY75K/o5/74X9x1t0YvvBBHyO+Ez4nPGJi2ei521UMinRJm5Qopd32sQpK6e8vDbxyszrJb028crMK7OgTYIy
+C4GPIZ8RnzM+rZ6woz7soERbuEk7WSXaxCcQ8HVg6MyETzsowehiHDwu5TEaHq28tgo4EXAoYJgC7ieU02AScWxEqxGtJn7i
+tB1IPZ8i06TUWVI8cNDhFjqSTqRJqbaPPB95POrEZKrjEms75Tvy+MT2E9unStHOWdKgAyt0Vuodqdy/izrZQifSRDor1fYj
+z488PuqyEGpJ2U75Tjye2D6x/bxQzJYjjTrXmYaB1JNiPkddakIT6axU249sP/H8xOOTLkqhjpTtlG/i8ZntZ20fhoVi2Xih
++Q+RHBUOfKq8UKJUTqyesSonVuXEqig59tVzTuXSaXenMuSpCPSc1wt47R70CoFSHxtloSKl4mJVoqxKnq5DLj+uJr201bm3
+OuVWL231mlbH2+owW72mw2UcntrhYg7C4SA0Hn97/g3dE9Ao8nPCZ8In7jFqq5Eyh2OjHpv0W8KppMdmJZZrJlMdAs9n9JQl
+z4f1lAlPmQn8Hup3qD2RuUllq9JEOlPmLKlTmSsyqMcnHk/8PvP8rMcd1Wu2AiobXu9bZHIknUgTZXMgtZTBgbR895TFpLJW
+6UzZG0gdqacMUib1eOLxWb976nhPJe8taaTsRcpWpOxFylakDI38Pi7fA2VyVlkrVGUtsX2iTCa2nxeZ9KSBsgjrSUsgFMcd
+rGm2jLcfaBnXQtoaydiYyunYYA4ru7mW5LUVHVfGNO3ZVLsyrWuZXxvaqbW3RRGsza5bWd+1dljb4rQyycOeZfaLgd7oEd9o
+k9jolHlPs4SVghlXembYUzdxpXWmlfKxezpoXKmitNJIrlVMp9TTtFFS57oMK1U2tBotVr32ui9xrPfmHe23+Br7mjAt+pBu
+yK5aLK7JjnoMr6jJtKcuL3dpjtSr3ajZsVW357s8J9XysK+e167RaXVdXSbbuE4n1XdxqXbU+CvqvLpeK7X+Da7Y1gy4jTmY
+WrNwvqt20nzYfTOyduleMCtDY16qy3fKzBy7gifNzrBnfr7BZdyaK78xW6k1X+e7lCfNnDth7lrX8yXzZ1szWFzTXXO4uKyH
++7v722wUs9XLL5BZ15l8o/nvPI35/4hPi2NZ0PNZhxbSzuOoQ1t5+RQa0F5aKLd8EbyUPj18ebyRy+CdOOsMvhP/lr84c3jM
+JL8Z/+dwNZvDh4f7h0fcURYpcMiaMnPMWg1arjLLS3v1ttua83hkwq1t7NjaE3Yv2ojGLhSDcGwKihFwG5XfKvmiyhsdrVq5
+fXFoX9bnoxeHPQus1i9VO7y2anjsYsLmEyaqmCX7iimikaHFsSsjM/wwH+s152M7AOdO7Gnjby82/u4C428vNv7F4Lvj4Z83
+k7CsqcPNQ56I58cvt+bX609Pt/nIPx8+ZLlJWfAer+//8bd/3j093d1/hCTePPzr9jEL0+bgr9c3t39D5CqLrrWHK7AyB+sO
+V8L6q9HDuAyOosHXfLHn649YCe0dvNPucuj9e+nbtUHXBl0bdG3QtUHXBl0bdG3QtUHXBl0bdG2w0QZyR9efn8B7wAVn5NIz
+v6wUMq+sJ/zhKphDOFxlYY+Hq9EcxsPVZA5Tfg5zSNAYNnfOT40bET0it2Gd3NqGqygeORfA10YwtiM42wmsbQJvO4O5G5S7
+s8rdOeXu/A53F8Bd1FLm7kZwdxO4uwTubgZ3P4C7t8rdO+XuvXL3YYe7jzokI7j7Cdx9Anc/g3sYwD1YcA9OuQev3ENQ7iHK
+wLOa4XD96dPBHO4f7nWuoUqzSn63CKRrxGCVWj9a27qEd3LnouHyxLzbyHcRZopdqJJYpKNJG9Yo+WbZg7fEZd81SRi/CVlv
+s++7oecSWt7NqstVnA5Lm+KpiZASNS/R9hKlrlHsVVKxiU67o+izPpEPuFjJBIVNkHiTp98P9pZg7m7+Xa7iddjaPFPN1JQ4
+dYlvl7hwiRuv041NPNgfxXv1iULExUo6Kq7DtNuM/n64leHUE5l6+UuHrU121VRS2CQ2S2S2Rm5XickmIhuOIq54pMPjw/P1
+893DvTognrFS6WjwBJmzkUeUMc3jZSSKLqvOYA0aSVaIOciTnkeJgWEckqWIpjKDYCEPnjlHSJZIYE1UZu9IxC+7ShOlZjbZ
+pBoRQDmukzpLqFeF0+ixgECwhH/BaUTclzUzmauKJCK9uJDKcjZraoxFqIwr2SIz4GGy5MgRU7M+IkpmwBOPBgJI2dRRYI5q
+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
+```
+
+Portable replay: decode into `receipt.json.gz` and pass that filename to the following script.
+
+```python
+import gzip,json,itertools as it,sys
+def e(a,b):return tuple(sorted((a,b)))
+def es(U):return set(map(tuple,U))
+def K(V):return set(it.combinations(sorted(V),2))
+def joinpent(V,E,k):
+ A={v for v in V if sum(v in f for f in E)==len(V)-1};C=V-A
+ assert len(A)==k and len(C)==5 and E==K(A)|{e(a,b)for a,b in it.product(A,C)}|E&K(C)
+ assert all(sum(u in f for f in E&K(C))==2 for u in C)
+def planar(n,P,R):
+ T={(a,b)for a,S in enumerate(R)for b in S};assert len(T)==2*len(P) and {e(*f)for f in T}==P
+ assert len(R)==n and all(len(S)==len(set(S))and all(a in R[b]for b in S)for a,S in enumerate(R))
+ z=sum(not S for S in R)
+ while T:
+  a,b=s=min(T)
+  while (a,b)in T:
+   T.remove((a,b));S=R[b];a,b=b,S[(S.index(a)+1)%len(S)]
+  assert (a,b)==s;z+=1
+ c=0;V=set(range(n))
+ while V:
+  A=[V.pop()];c+=1
+  for u in A:
+   for v in set(R[u])&V:V.remove(v);A.append(v)
+ assert n-len(P)+z==2*c
+def score(N,E,bags,par):
+ ch=[[]for _ in bags]
+ for j,p in enumerate(par):
+  if p>=0:ch[p].append(j)
+ def rec(i):
+  U=sorted(bags[i]);over=set()if par[i]<0 else bags[i]&bags[par[i]]
+  own=E&K(U)-K(over);du=[x for x in U if x not in over]
+  children=[(sorted(bags[j]&bags[i]),rec(j))for j in ch[i]]
+  best={}
+  for m in range(1<<len(U)):
+   S={v for j,v in enumerate(U)if m>>j&1}
+   C=len(S-over);z=sum(u in S and v in S for u,v in own)-6*C
+   cells={min(3,C):z}
+   for boundary,f in children:
+    k=tuple(v for v in boundary if v in S);Z0=f[k]
+    Y={}
+    for a,w in cells.items():
+     for b,x in Z0.items():
+      c=min(a+b,3);Y[c]=max(Y.get(c,-99999),w+x)
+    cells=Y
+   key=tuple(sorted(S&over));D=best.setdefault(key,{})
+   for k,w in cells.items():D[k]=max(D.get(k,-99999),w)
+  return best
+ # Verify all edges are covered; occurrence bags have connected support.
+ for u in range(N):
+  nodes=[i for i,U in enumerate(bags)if u in U];assert nodes
+  assert sum(par[x] not in nodes for x in nodes)==1
+ assert set.union(*(E&K(U)for U in bags))==E
+ return rec(0)[()][3]
+
+
+def subdivision(F):
+ A={u:set()for e0 in F for u in e0}
+ for u,v in F:A[u].add(v);A[v].add(u)
+ while any(len(T)==2 for T in A.values()):
+  v=next(u for u,T in A.items()if len(T)==2);u,w=A[v];A[u].remove(v);A[w].remove(v);del A[v]
+  assert w not in A[u];A[u].add(w);A[w].add(u)
+ E={e(u,v)for u,L in A.items()for v in L}
+ if len(A)==5:return E==K(A)
+ return len(A)==6 and any(E=={e(u,v)for u in U for v in set(A)-set(U)}for U in it.combinations(A,3))
+def reach(n,W,q,drop):
+ A=[set()for u in range(n)]
+ for u,v in W:
+  if {u,v}&drop:continue
+  A[u].add(v);A[v].add(u)
+ S={q};V=[q]
+ for u in V:
+  for v in A[u]-S:S.add(v);V.append(v)
+ return S
+def replay(a,ps):
+ n=a['n'];E=es(a['edges']);P=list(map(es,a['pages']));assert P[0]|P[1]==E and not P[0]&P[1]
+ for W,R in zip(P,a['rotations'],strict=True):planar(n,W,R)
+ w=a['nine'];assert len(w)==n and all(0<=c<9 for c in w)and all(w[u]!=w[v]for u,v in E)
+ z=a['hub'];assert len(a['pairs'])==4
+ for i,(M,g,(q,r),p) in enumerate(zip(a['maps'],a['source'],a['pairs'],ps,strict=True)):
+  M={int(u):v for u,v in M.items()};D={M[u]for u in g['donor']};assert p in D and z in D
+  joinpent(D,E&K(D),6)
+  assert {u for u in D if {e(q,u),e(r,u)}.isdisjoint(E)}=={z}
+  assert all(e(p,v)in E for v in set(M.values())-{p})
+  if 'noncoface'in a:
+   assert {a['noncoface'][i][j][0]for j in range(2)}=={q,r}
+   for j,W in enumerate(P):
+    assert r not in reach(n,W,q,{p})
+    t,V=a['noncoface'][i][j];H=es(V);assert H<=(W&K(M.values()))|{e(p,t)} and subdivision(H)
+ for i,j in a['cross']:assert e(a['pairs'][i][0],a['pairs'][j][0])in E
+ return E
+Z=json.load(gzip.open(sys.argv[1],'rt'));b=Z['quiet'];replay(b,[b['p']]*4)
+a=Z['target'];t=a['tile'];V=replay(t,t['apices']);n=a['n'];E=es(a['edges']);assert V<=E
+for i,F in enumerate(a['selectors']):
+ S=set(F);gaps={e(*t['pairs'][j])for j in [2*i,2*i+1]}
+ assert len(S)==10 and E&K(S)==K(S)-gaps
+# Each ten-label selector forces one designated match in nine.
+# Each matched pair's hue must appear on the same actual hub,
+# while their representative cross-edge forces different hues.
+w=a['ten'];assert len(w)==n and all(0<=c<10 for c in w)and all(w[u]!=w[v]for u,v in E)
+d=score(n,E,list(map(set,a['bags'])),a['parents']);assert d==a['score']==-13
+print('opposed quiet 46/245 and split-apex native 49/248; exact target',n,len(E),'inherited',d)
+a=Z['prefix'];n=a['n'];E=es(a['edges']);P=list(map(es,a['pages']))
+assert E==P[0]|P[1] and not P[0]&P[1]
+for W,R in zip(P,a['rotations'],strict=True):planar(n,W,R)
+w=a['nine'];assert len(w)==n and all(0<=i<9 for i in w)and all(w[u]!=w[v]for u,v in E)
+t=a['base'];k=a['group'];O=set(t['pairs'][k]+t['pairs'][k+1])|set(t['apices'][k:k+2])|set(range(t['n'],n))
+gaps={e(*t['pairs'][i])for i in [k,k+1]};F=K(O)-gaps
+assert E&K(O)==F==es(a['F']) and len(O)==10
+assert E|es(a['missing'])==F|es(t['edges'])
+print('literal complete selector on the split-apex prefix',n,len(E),'remaining tile edges',len(a['missing']))
+```
