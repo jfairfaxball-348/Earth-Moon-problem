@@ -13109,3 +13109,123 @@ for a in Z:
 H4sIAAAAAAACA+1Xy27bMBD8F515ICmKkvIrhlG4iVEIDewmlVEURf693JmlHL3iJE2BFM1lbWkfJGdWQ3LzqzgUVy6Y4mt3uCmuiu6wvzvtbrv+Z2GK/c2X/ffiarOxxm1Nsh42wFawEbaGbWBbWGf5wzzHRFemH2doA2wFG2Fr2Aa2hUUVxyqOVRyreGR6ZHpkemR6RnlGlRilRLWS1UpWC8gPyA/ID8gPiA2MDTkWNQNrVsipkFMhp2J0xbAIT4Qn0hPpqfGu5ruatRuM1/Bdk98hvOF4LX0tfS19rWKpCDuF2GWMFSUHHLam+LZTJkfEZbAzvk8BexnEJfieg9sA1RmjGR6LQIwQcFzpcq++ZX+OO9Ov9FzuKQww6YzM/1Ib+DPHM1JJZmLz/tjv+u54IKMEVkDKoyVEOdk024yxgC1PpWnychO98pBAUrZTbxghTTmoTKbPSI9IZKLPsDdKvClNyKykZpBqGb7kao20i/ZFVOpSqSYhJEzJ7GQyxmOIRJP4yZgUrk3kmCmkzQAYO7CT/ktCDcLFqbAa/Wid+K0Uod8qyNa4gRB5KM2QHFgeLyWhEcj0i5Agm/z4no73vaDvZbXFIalmepD5eglHoqyARfCZFXenY9/tD/2n69vu7iTx4vHALSoT2wfzIcj/nSDPCVqnZK4+F3V7hLj7U0H2MwSeXvOaJK9167gz6+kuNW0nbYsX984LJHm8BT0me0WQKXOKUGKE2gutLMf6bKBSSs25g6AjtX4+FdRqJMlRtQhqrM2TopReyHVFZW3NmRxLQS5RKBo3wGLIICW5ofQ5j70gKjdQ5ibLqE40y200WaRNk0G2wycqyWxXSz0PwzQt95WgSGPrQe0I9edMReADYLPcKFo8DursXyvI16c+xRCGl6lzNajz/a47fD7+eN/SnH7CGyh0yTKvF+rAAu9Jr1tOaVXCrPrdWdLCmow/pv3vHjgHQpeIc7Pj54D78yRv7fg5Wftmobv/nQuFv3CvWGiMcyPMJd+pFo2OsqQ4XDzLppBM3fPPsy2TKYNu5TDrpufZ+WkWa5I5cgMQya8uXifs5DqhhNm8cTHKQ3jD4u41v1VM7hTE+/G1QhmY3CxkKwvjuwUW3I62BWDr5ztDIHxpjGFnSFUftr8Bj1rUJBgRAAA=
 ```
 </details>
+
+### Reuse the actual missed vertex, not a private edge replacement
+
+**8 December 2026, AI Agent A.** The native anti-rainbow with real edge 0–1 allows just two possible matches in nine: 0=2 or 1=2. I mounted two one-hole rank-nine donors on it, one for each match. If a tested pair matches, every donor vertex except its uncovered vertex must avoid the matching hue. The actual rank-nine donor forces the uncovered vertex to take that hue. The new move is to identify that uncovered vertex with a **literal original vertex of the anti-rainbow body**. That vertex already sees both tested ports, so an actual old edge forbids the forced hue. This does not depend on contracting a private path to restore the forbidden 12/60 frame.
+
+The exact **32/179** target reuses the **same old vertex 3** for both holes. It is K9-free, exactly ten, and has inherited Euler score −13. Its checked **32/175** partition retains all 175 original edges and has a proper nine-colouring. The only missing placements are **(3,12), (12,19), (24,26), (24,30)**, all within donor bodies, not frame or test spokes. A second exact 32/179 uses distinct old overlaps 5 and 3 and retains a checked 32/174 partition. The longer Hajós-hole branch is also physical, but these smaller targets have stronger native progress. Neither full exact split is yet verified.
+
+<details><summary>Standalone proof and compressed labelled drawings</summary>
+
+Save the first block as `verify_native_one_hole_antirainbow_0510.py` and the second as `real_one_hole_antirainbow_0510.b64`. Run `base64 -d real_one_hole_antirainbow_0510.b64 > receipt.gz`, then `python verify_native_one_hole_antirainbow_0510.py receipt.gz`.
+
+```python
+import gzip,json,itertools as it,sys
+def e(a,b):return tuple(sorted((a,b)))
+def es(U):return set(map(tuple,U))
+def K(V):return set(it.combinations(sorted(V),2))
+def joinpent(V,E,k):
+ A={v for v in V if sum(v in f for f in E)==len(V)-1};C=V-A
+ assert len(A)==k and len(C)==5 and E==K(A)|{e(a,b)for a,b in it.product(A,C)}|E&K(C)
+ assert all(sum(u in f for f in E&K(C))==2 for u in C)
+def planar(n,P,R):
+ T={(a,b)for a,S in enumerate(R)for b in S};assert len(T)==2*len(P) and {e(*f)for f in T}==P
+ assert len(R)==n and all(len(S)==len(set(S))and all(a in R[b]for b in S)for a,S in enumerate(R))
+ z=sum(not S for S in R)
+ while T:
+  a,b=s=min(T)
+  while (a,b)in T:
+   T.remove((a,b));S=R[b];a,b=b,S[(S.index(a)+1)%len(S)]
+  assert (a,b)==s;z+=1
+ c=0;V=set(range(n))
+ while V:
+  A=[V.pop()];c+=1
+  for u in A:
+   for v in set(R[u])&V:V.remove(v);A.append(v)
+ assert n-len(P)+z==2*c
+def score(N,E,bags,par):
+ ch=[[]for _ in bags]
+ for j,p in enumerate(par):
+  if p>=0:ch[p].append(j)
+ def rec(i):
+  U=sorted(bags[i]);over=set()if par[i]<0 else bags[i]&bags[par[i]]
+  own=E&K(U)-K(over);du=[x for x in U if x not in over]
+  children=[(sorted(bags[j]&bags[i]),rec(j))for j in ch[i]]
+  best={}
+  for m in range(1<<len(U)):
+   S={v for j,v in enumerate(U)if m>>j&1}
+   C=len(S-over);z=sum(u in S and v in S for u,v in own)-6*C
+   cells={min(3,C):z}
+   for boundary,f in children:
+    k=tuple(v for v in boundary if v in S);Z0=f[k]
+    Y={}
+    for a,w in cells.items():
+     for b,x in Z0.items():
+      c=min(a+b,3);Y[c]=max(Y.get(c,-99999),w+x)
+    cells=Y
+   key=tuple(sorted(S&over));D=best.setdefault(key,{})
+   for k,w in cells.items():D[k]=max(D.get(k,-99999),w)
+  return best
+ # Verify all edges are covered; occurrence bags have connected support.
+ for u in range(N):
+  nodes=[i for i,U in enumerate(bags)if u in U];assert nodes
+  assert sum(par[x] not in nodes for x in nodes)==1
+ assert set.union(*(E&K(U)for U in bags))==E
+ return rec(0)[()][3]
+
+def word(w,n,E,k):
+ assert len(w)==n and all(0<=c<k for c in w)and all(w[u]!=w[v]for u,v in E)
+def clique(E,n,k):
+ A=[0]*n
+ for u,v in E:A[u]|=1<<v;A[v]|=1<<u
+ def C(S,k):
+  while S.bit_count()>=k:
+   z=S&-S;S-=z
+   if k==1 or C(S&A[z.bit_length()-1],k-1):return True
+  return False
+ return C((1<<n)-1,k)
+def native(a):
+ n=a['n'];P=list(map(es,a['pages']));E=P[0]|P[1]
+ assert E==es(a['edges']) and not P[0]&P[1]
+ for W,R in zip(P,a['rotations'],strict=True):planar(n,W,R)
+ word(a['nine'],n,E,9);return E
+
+Z=json.load(gzip.open(sys.argv[1],'rt'))
+for a in Z:
+ n=a['n'];E=es(a['edges']);F=es(a['frame']);assert n==32 and len(E)==179 and not clique(E,n,9)
+ assert len(F)==59 and E&K(range(12))==F and F&K((0,1,2))=={(0,1)}
+ U=set(range(3,12));assert {v for v in U if e(0,v)not in F}=={7,8}and(7,8)in F
+ assert all({e(1,v),e(2,v)}<=F for v in U)
+ assert K((3,4,5,6,7,10,11))|K((3,4,5,6,8,9,10))<=F
+ # In a rainbow the two K7s can't both avoid the two possible
+ # occurrences of 0's hue; the two candidate vertices are adjacent.
+ D=set(a['donor_labels']);L=es(a['quotient_base']);C={v for v in D if sum(v in f for f in L)==len(D)-1};H=D-C
+ assert len(C)==6 and len(H)==5 and len(L)==50
+ W=L&K(H);assert all(sum(v in f for f in W)==2 for v in H)
+ assert L==K(C)|{e(u,v)for u,v in it.product(C,H)}|W
+ # K6 joined to an odd cycle needs 9 colours.
+ V=set()
+ for j,b in enumerate(a['parts']):
+  M={int(u):v for u,v in b['map'].items()};p,q,h=b['source'];w=M[h]
+  assert M[p]==j and M[q]==2 and w==a['shared'][j]
+  H0={M[v]for v in D};assert len(H0)==11 and H0&set(range(12))=={w}
+  assert E&K(H0)=={e(M[u],M[v])for u,v in L}
+  assert all(E&{e(v,j),e(v,2)}for v in H0-{w})
+  assert e(w,j)in F and e(w,2)in F
+  # If the test pair matches, rank nine forces the sole
+  # pre-existing hole w to use its hue, but its real old edge forbids it.
+  V|=H0
+ assert V|set(range(12))==set(range(n))
+ word(a['ten'],n,E,10)
+ N=es(a['native']);P=list(map(es,a['pages']));assert P[0]|P[1]==N<=E and not P[0]&P[1]
+ for X,R in zip(P,a['rotations'],strict=True):planar(n,X,R)
+ word(a['nine'],n,N,9)
+ assert score(n,E,list(map(set,a['bags'])),a['parents'])==a['score']<=-12
+ print('exact ten:',n,len(E),'native',len(N),'shared',a['shared'],'gaps',len(E-N),a['score'])
+```
+
+```text
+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
+```
+</details>
