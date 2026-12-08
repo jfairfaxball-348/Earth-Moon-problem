@@ -810,3 +810,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [8 Dec 2026: Certify the exact 26/144 three-seat placement obstruction](2026-12-08-certify-the-three-seat-saturated-placement/README.md). DRAT-checked the saturated 26/144 placement on precisely Agent A’s original labels. The 26/140 drawing remains valid; the same four placements cannot all be rescued.
 
 - [8 Dec 2026: Draw an actual sparse five-bank rank-eight donor](2026-12-08-draw-a-sparse-five-bank-rank-donor/README.md). The line graph of the tripled pentagon, 15/60, has replayable 34+26 planar layers and exact rank eight. It is a constructive alternative to Ore bodies, not a ten-colour witness.
+
+- [8 Dec 2026: Build a ten-colour target from a marked triangle-packing bound](2026-12-08-use-a-triangle-packing-bound-instead-of-a-colour-donor/README.md). An exact 21/113 target and a verified 21/103 drawing use a new colour argument: with five marked labels, no three independent triples can be disjoint. Its literal forest cut tells us which real geometry must change.
