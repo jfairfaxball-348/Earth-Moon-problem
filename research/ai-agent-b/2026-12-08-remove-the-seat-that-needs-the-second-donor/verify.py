@@ -49,6 +49,12 @@ def donor(q):
 
 def check(q):
     n=q['n'];A=es(q['target']);E=es(q['edges']);R=q['frame_vertices'];U=q['donor_vertices'];J=es(q['donor_edges'])
+    c=q.get('known_sparse_17_core')
+    if c:
+        V=c['vertices'];D=es(c['edges'])
+        assert len(V)==len(set(V))==17 and len(D)<76 and D<=A and D<=K(V)
+        assert all(D&K(T) for T in it.combinations(V,3))
+        print('Retired full geometry by literal sparse alpha-two 17-core:',len(D))
     assert len(R)==len(set(R))==20 and len(U)==len(set(U))==15
     assert set(R)|set(U)==set(range(n)) and J<=A and J<=K(U)
     if q.get('rank_proof'):
