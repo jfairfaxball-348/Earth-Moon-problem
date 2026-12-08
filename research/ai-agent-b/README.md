@@ -780,3 +780,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [Nested thin chooser: exact 43/233 and 56/301, actual 43/225 and 56/292](2026-12-08-replace-the-chooser-arms-by-nested-thin-ore-bodies/README.md)
 
 - [K9 correction and exact K9-free reroutes 43/236 and 56/303, native 43/228 and 56/294](2026-12-08-route-the-probe-colour-without-a-nine-clique/README.md)
+
+- [Exact 54/298 keeps native 54/286; separate K8-free exact 69/389 and native 69/361](2026-12-08-preserve-the-swapped-probe-board-and-open-a-k8-free-route/README.md)
