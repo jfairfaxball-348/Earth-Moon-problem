@@ -844,3 +844,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [8 Dec 2026: Draw a six-root clique on the existing nine-colour donor](2026-12-08-seat-two-four-root-cliques-on-the-same-real-edge/README.md). Two real K4 root modules share an edge, and the additional cross-links complete a native K6. Both layers have 63 edges and all six roots have degree at least nine; the graph is still nine-colourable.
 
 - [8 Dec 2026: Give a real independent triple its own donor cover](2026-12-08-give-a-real-triple-its-own-donor-cover/README.md). Two exact-ten graphs require genuinely three-way contact checks on all 28 frame triples. Their 184- and 185-edge drawn parts are proper nine; whole splits are unknown.
+
+- [8 Dec 2026: Draw a strict three-port Hajós interface](2026-12-08-draw-a-strict-three-port-Hajos-interface/README.md). A fully drawn 24/120 graph forbids equal colours on all three independent ports in a nine-colouring, yet each pair can share a hue. Both planar layers have 60 edges.
