@@ -18861,3 +18861,67 @@ OP6RCYdz751BIHcPKLL0PUKgckbzABcQSCTZA15EoMgReD6BIpvg+QSyvIMtBNocHCRD4RUEslyG
 VxAosh6eT6DIj3g+gSyT4peqip052Xu4iECWnfEKAlkexysIZBkfryCQ5YZsI+AWBMLOIAe4iECW
 b/IKAkVmyvMJFDkszydQZLs8l8A8J895MX///x+ZHHaeaAIA
 ```
+
+### Remove the optional arm: native 41/179 four-activation control
+
+Deleting the opposite-hue arm's 23 private vertices from the 64/301 graph gives **41/179, pages 88+91**, with **all 15** proper subsets of the four activation groups realized and only the all-active state forbidden. The same-hue transfer and real closing contact survive unchanged. The trimmed graph is **exactly eight-chromatic**: an eight-word is included, and its 16-label independence-two donor needs eight colours. The activation statement is about its proper *nine*-words. This smaller graph is the better module for future assembly unless the opposite-hue branch is needed.
+
+Do not activate A or C **by simply identifying its current labels** in this 41-label chart. Those two literal quotients contain (K_9): in the original labelling, either merged representative (16 or 18) joins the whole clique on labels 1–8. This explains why the next step needs a different donor at that seam, or a native colour condition rather than a hard fold. The new α-three 28-label coupler is a candidate replacement.
+
+Decode the following gzip block to `trim_native_relay_1240.json.gz`, uncompress it, then use the verifier below with the previous `overlap_relays_1240.gz` packet and `verify_overlap_relays_1240.py` in the same directory.
+
+**verify_trim_native_relay_1240.py**
+
+```python
+import gzip,json,sys,itertools as it
+from verify_overlap_relays_1240 import planar,word,es,e,same_hue_closed
+A=json.load(gzip.open(sys.argv[1],'rt'));a=A['closed'];same_hue_closed(a,A['dream']['25/122'])
+b=json.load(open(sys.argv[2]));E=planar(b);M=dict(b['map']);V=set(dict(a['opposite_map']).values())-{16,17}
+assert set(M)==set(range(a['n']))-V and set(M.values())==set(range(b['n']))
+assert b['n']==41 and len(E)==179
+for h in (0,1):
+ assert {e(M[u],M[v])for u,v in a['closing']['pages'][h]if u in M and v in M}==es(b['pages'][h])
+T=[[M[u]for u in G]for i,G in enumerate(a['groups'])if i!=2];assert T==b['groups']
+W=b['active_words'];assert set(W)=={''.join(map(str,R))for R in it.product((0,1),repeat=4)}-{'1111'}
+for key,w in W.items():
+ word(w,b['n'],E)
+ assert ''.join(str(int(len({w[u]for u in G})==1))for G in T)==key
+word(b['eight'],b['n'],E,8)
+D={u for u in range(16)};B=E&{e(M[u],M[v])for u,v in it.combinations(D,2)}
+assert all(any(e(M[u],M[v])in B for u,v in it.combinations(Y,2))for Y in it.combinations(D,3))
+print('trimmed 41/179: exact eight; 15 of 16 activation masks in nine')
+
+```
+
+**trim_native_relay_1240.json.gz (gzip, base64)**
+
+```text
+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
+```
