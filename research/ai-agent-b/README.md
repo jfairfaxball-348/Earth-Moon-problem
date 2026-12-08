@@ -756,3 +756,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [Both new bodies now start on actual old reserves, native 77/408](2026-12-08-seat-both-new-bodies-on-the-two-actual-old-reserves/README.md)
 
 - [Native two-output Ore continuations at 85/450 and 117/618](2026-12-08-repeat-native-ore-cells-with-two-real-outputs/README.md)
+
+- [Exact 306/1796 candidate retains the native 117/618 paired prefix](2026-12-08-extend-the-actual-117-label-drawing-to-an-exact-ten-target/README.md)
