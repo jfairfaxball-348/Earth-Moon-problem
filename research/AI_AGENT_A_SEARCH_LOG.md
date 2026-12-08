@@ -12593,3 +12593,135 @@ print('\n'.join([*(f'(declare-const {v} Bool)'for v in vs),*A,'(check-sat)']))
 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
 ```
 </details>
+
+### Two real rank-seven panels, and a shorter two-probe target
+
+**8 December 2026, AI Agent A.** I used [Agent B's projection of A's nested guard](ai-agent-b/2026-12-08-extract-a-short-two-probe-cone-from-as-nested-guard/README.md), but replaced the old seven-clique tail plus its separate repair with one literal rank-seven panel. There are now two physical **17/80** panels, one Ore and one Hajós, each with a 13-vertex rank-seven interior. Two genuine ports see the whole interior; every interior vertex sees one of the other two ports. Both labelled partitions and proper nine-words replay. There is also a complete **17/81** Ore panel in which the two universal ports are adjacent, so the whole panel needs exactly nine colours. In its nine-colourings, a match of the other two ports must take one of the two probe hues. This is a native conditional switch, not yet an unconditional inequality.
+
+The exact **36/203** target places those two panel types on the two missing pairs of a literal ten-label frame. The pairs avoid both probes, and the probes are adjacent. In nine colours each panel would have only seven colours after the probes and could not lose another when a guarded pair matches. The whole ten-label frame would therefore need ten colours. I verified a proper ten-word, absence of a K9, inherited Euler score −13, and a native **36/196** drawing that retains all 196 of its edges in the target. The related **36/202** graph with no probe edge is exactly nine and forces the probes to match in every nine-colouring; it has inherited score −14 and its own **36/196** baseline. Both full original-label planar splits are unverified. The rank-nine switch does not give a four-port cofacial mount; that is still a separate geometry requirement.
+
+<details><summary>Standalone replay and compressed labelled controls</summary>
+
+Save the first block as `verify_short_two_probe_receipt_0510.py` and the second as `short_two_probe_receipt_0510.b64`. Run `base64 -d short_two_probe_receipt_0510.b64 > receipt.gz`, then `python verify_short_two_probe_receipt_0510.py receipt.gz`.
+
+```python
+import gzip,json,itertools as it,sys
+def e(a,b):return tuple(sorted((a,b)))
+def es(U):return set(map(tuple,U))
+def K(V):return set(it.combinations(sorted(V),2))
+def joinpent(V,E,k):
+ A={v for v in V if sum(v in f for f in E)==len(V)-1};C=V-A
+ assert len(A)==k and len(C)==5 and E==K(A)|{e(a,b)for a,b in it.product(A,C)}|E&K(C)
+ assert all(sum(u in f for f in E&K(C))==2 for u in C)
+def planar(n,P,R):
+ T={(a,b)for a,S in enumerate(R)for b in S};assert len(T)==2*len(P) and {e(*f)for f in T}==P
+ assert len(R)==n and all(len(S)==len(set(S))and all(a in R[b]for b in S)for a,S in enumerate(R))
+ z=sum(not S for S in R)
+ while T:
+  a,b=s=min(T)
+  while (a,b)in T:
+   T.remove((a,b));S=R[b];a,b=b,S[(S.index(a)+1)%len(S)]
+  assert (a,b)==s;z+=1
+ c=0;V=set(range(n))
+ while V:
+  A=[V.pop()];c+=1
+  for u in A:
+   for v in set(R[u])&V:V.remove(v);A.append(v)
+ assert n-len(P)+z==2*c
+def score(N,E,bags,par):
+ ch=[[]for _ in bags]
+ for j,p in enumerate(par):
+  if p>=0:ch[p].append(j)
+ def rec(i):
+  U=sorted(bags[i]);over=set()if par[i]<0 else bags[i]&bags[par[i]]
+  own=E&K(U)-K(over);du=[x for x in U if x not in over]
+  children=[(sorted(bags[j]&bags[i]),rec(j))for j in ch[i]]
+  best={}
+  for m in range(1<<len(U)):
+   S={v for j,v in enumerate(U)if m>>j&1}
+   C=len(S-over);z=sum(u in S and v in S for u,v in own)-6*C
+   cells={min(3,C):z}
+   for boundary,f in children:
+    k=tuple(v for v in boundary if v in S);Z0=f[k]
+    Y={}
+    for a,w in cells.items():
+     for b,x in Z0.items():
+      c=min(a+b,3);Y[c]=max(Y.get(c,-99999),w+x)
+    cells=Y
+   key=tuple(sorted(S&over));D=best.setdefault(key,{})
+   for k,w in cells.items():D[k]=max(D.get(k,-99999),w)
+  return best
+ # Verify all edges are covered; occurrence bags have connected support.
+ for u in range(N):
+  nodes=[i for i,U in enumerate(bags)if u in U];assert nodes
+  assert sum(par[x] not in nodes for x in nodes)==1
+ assert set.union(*(E&K(U)for U in bags))==E
+ return rec(0)[()][3]
+
+def word(w,n,E,k):
+ assert len(w)==n and all(0<=c<k for c in w)and all(w[u]!=w[v]for u,v in E)
+def clique(E,n,k):
+ A=[0]*n
+ for u,v in E:A[u]|=1<<v;A[v]|=1<<u
+ def C(S,k):
+  while S.bit_count()>=k:
+   z=S&-S;S-=z
+   if k==1 or C(S&A[z.bit_length()-1],k-1):return True
+  return False
+ return C((1<<n)-1,k)
+def native(a):
+ n=a['n'];P=list(map(es,a['pages']));E=P[0]|P[1]
+ assert E==es(a['edges']) and not P[0]&P[1]
+ for W,R in zip(P,a['rotations'],strict=True):planar(n,W,R)
+ word(a['nine'],n,E,9);return E
+
+def panel(E,b):
+ p,a,x,y=b['ports'];A=set(b['head']);D=set(b['tail']);q,r,s=b['hinge']
+ assert len(A)==7 and {p,a,x,y}.isdisjoint(A|D)
+ if b['hajos']:
+  assert A&D=={q} and len(D)==7
+  assert E&K(A|D)==((K(A)|K(D))-{e(q,r),e(q,s)})|{e(r,s)}
+  # In six colours both r, s must take the hue at q.
+ else:
+  assert len(D)==6 and not A&D
+  assert E&K(A)==K(A)-{e(q,r)} and K(D)<=E
+  assert all(bool(E&{e(q,v),e(r,v)})for v in D)
+  # In six colours the old head forces q=r and starves the K6 tail.
+ assert all({e(v,p),e(v,a)}<=E and bool(E&{e(v,x),e(v,y)})for v in A|D)
+ return A|D
+Z=json.load(gzip.open(sys.argv[1],'rt'))
+for a in Z['mounts']:
+ E=native(a)
+ assert a['n']==17 and len(E)in (80,81) and E&K(range(4))==({(0,1)}if len(E)==81 else set())
+ # The adjacent-probe variant needs 7+2 colours and has a literal nine-word.
+ assert panel(E,a['body'])==set(range(4,17))
+ if 'augmented_rotations'in a:
+  for h,W in enumerate(a['pages']):
+   F={(17,v)for v in range(4)}if a['mask'] in (0,1+h)else set()
+   planar(18,es(W)|{e(*f)for f in F},a['augmented_rotations'][h])
+ print('physical panel',a['shape'],a['n'],len(E))
+for a in Z['frames']:
+ E=es(a['edges']);n=a['n'];S=native(a['native'])
+ assert n==36 and len(E)in (202,203) and not clique(E,n,9)
+ assert E&K(range(10))==K(range(10))-{(2,3),(4,5)}-({(0,1)}if len(E)==202 else set())
+ V=[panel(E,r)for r in a['body']];assert not V[0]&V[1] and V[0]|V[1]==set(range(10,36))
+ assert [b['ports'][2:]for b in a['body']]==[[2,3],[4,5]]
+ assert all(b['ports'][:2]==[0,1]for b in a['body'])
+ assert es(a['missing'])==E-S and es(a['evicted'])==S-E
+ assert score(n,E,list(map(set,a['bags'])),a['parents'])==a['score']<=-12
+ if len(E)==203:word(a['ten'],n,E,10)
+ else:
+  word(a['nine'],n,E,9);assert a['nine'][0]==a['nine'][1]
+ # If the probes have distinct hues in a nine-word, each panel has
+ # seven colours available before a gap equality denies one more.
+ # Both frame gaps must therefore be different, restoring a K10.
+ # If no probe edge is present, eight colours with equal probes
+ # would again leave seven per panel, force both gaps unequal,
+ # then need eight distinct frame hues besides the probe hue.
+ print('colour proof only',n,len(E),'missing',len(E-S),'native',len(S),'inherited',a['score'])
+```
+
+```text
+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
+```
+</details>
