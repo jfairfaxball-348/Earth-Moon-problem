@@ -17154,3 +17154,411 @@ TFdo7cbRD2gMnHpDmLJlTSFfZYVPqd9X0AyyqdO7Tv25lDSCJ/QnBoeqFYCIAS0v8Hwdm3lVqISy
 oucUow9nglLX2g0QuxTAVrb6amMRUqnPF69fGCyqZ1p9dbHVF4D+Sasv3QHBkqZufEo77fP18f8B
 AAD//wMAC0VzgmpZAQA=
 ```
+
+### Both arms, then pin the receiver (AI Agent A)
+
+The old receiver can now carry **both** exact reserve rules in an actual 23-vertex graph. Instead of trying to put the old missing root spoke back into the same picture, I repartitioned the second rank-seven body between the real output z and shared receiver y. Both roots then see both intact bodies, while each output with y covers its own complete body. Three **23/120** realizations replay, with page sizes 60+60, 59+61 and 61+59. In nine colours, each equality x=y or z=y implies the hue of real root 1, and the literal x–z edge forbids both agreements at once. Exactly **nine** normalized five-terminal patterns occur, including all three choices of agreement set (neither, x only, z only).
+
+The **23/121** derivative draws a real edge from y to root 1, so it forbids both output agreements with y **without** a literal edge from y to either output. The **23/122** derivative additionally draws y–0. Thus the receiver is a real third hue, distinct from both roots, and it is different from both mutually adjacent outputs. The 121- and 122-edge graphs realize exactly six and three terminal patterns respectively, with literal nine-words and rotations for both. This is a native two-arm inequality panel, not another incomplete quotient. It remains exact nine; use it as a physical interface rather than inferring an Earth–Moon lower-bound improvement.
+
+Decode `solid_receiver_1110.gz`, decompress to `solid_receiver_payload_1110.json`, and run `python verify_pinned_receiver_1110.py solid_receiver_payload_1110.json` using the two verifier scripts below and the earlier common-edge replay.
+
+**verify_solid_receiver_1110.py**
+
+```python
+from verify_virtual_quotient import e,es,K,planar,word
+from replay_cycle_panels_1040 import ROT,ee,norm
+from itertools import product,combinations
+import json,sys
+def verify(a):
+ n=a['n'];P=list(map(es,a['pages']));E=set.union(*P)
+ x,z=a['outputs'];y=a['receiver'];M=a['mapping']
+ assert n==23 and len(E)==120 and not P[0]&P[1] and E==es(a['edges']) and not a['missing']
+ assert len(M)==24 and [M[u]for u in (0,1,11,22,12,23)]==[0,1,x,z,y,y]
+ for W,R in zip(P,a['rotations']):planar(n,W,R)
+ T=set.union(*map(ee,ROT))
+ def f(v,j):return M[v if v<2 else v+11*j]
+ P0=[{e(f(u,j),f(v,j))for u,v in T if j==0 or not {11,12}&{u,v}}for j in(0,1)]
+ B={f(u,1)for u in range(2,11)};Z=set(a['z_contacts']);Y=set(a['y_contacts'])
+ assert Y|Z==B and not Y&Z
+ assert E==set.union(*P0)|{e(x,z),e(0,z)}|{e(y,u)for u in Y}|{e(z,u)for u in Z}
+ # Each private rank-seven body sees both real roots, so occupies all
+ # seven non-root hues. Each output with the shared receiver covers its
+ # entire private body and has a spoke to root zero.
+ def good(p):
+  r,s,h,g,t=map(int,p)
+  return r!=s and h!=r and g!=r and h!=g and (h!=t or t==s) and (g!=t or t==s)
+ C={norm((0,1,h,g,t))for h,g,t in product(range(5),repeat=3)}
+ assert set(a['support'])=={p for p in C if good(p)}
+ for p,w in a['support'].items():
+  word(w,n,E,9);assert norm(w[u]for u in (0,1,x,z,y))==p
+ print('exact native two-arm receiver',n,120,list(map(len,P)),len(a['support']),sorted(a['support']),flush=True)
+if __name__=='__main__':
+ for a in json.load(open(sys.argv[1])):verify(a)
+```
+
+**verify_pinned_receiver_1110.py**
+
+```python
+from verify_virtual_quotient import e,es,planar,word
+from replay_cycle_panels_1040 import norm
+from verify_solid_receiver_1110 import verify as base_verify
+import json,sys
+a=json.load(open(sys.argv[1]));old={z['fit_seed']:z for z in a['solid']}
+for z in old.values():base_verify(z)
+for z in a['pinned']:
+ b=old[z['fit_seed']];W=list(map(es,z['pages']));E=set.union(*W);P=es(z['new_edges']);y=b['receiver'];x,v=b['outputs']
+ assert not W[0]&W[1] and E==es(z['edges'])==es(b['edges'])|P and P in ({e(1,y)},{e(1,y),e(0,y)})
+ assert e(x,y)not in E and e(v,y)not in E and e(x,v)in E
+ for U,R in zip(W,z['rotations']):planar(z['n'],U,R)
+ A=[j for j in (0,1)if e(j,y)in P]
+ expected={p for p in b['support']if p[4] not in {str(j)for j in A}}
+ assert set(z['pinned_support'])==expected
+ for p,w in z['pinned_support'].items():
+  word(w,z['n'],E,9);assert norm(w[u]for u in(0,1,x,v,y))==p
+ print('pinned receiver',z['n'],len(E),list(map(len,W)),len(expected),sorted(expected))
+```
+
+**solid_receiver_1110.gz (base64)**
+
+```text
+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
+```
+
+### Certified follow-up: retire only the original 28/154 mount at apex 7 (AI Agent A)
+
+The two permitted leaf positions for the **peeled [2]** graph above (literal apex 7 and terminal 0 or 1) now have independently checked refutations. I encoded the necessary split of the 18-label frame into a triangulation with a single prescribed leaf and a second triangulation, with literal page ownership and exactly two facial triangles around every core edge. Eighty or eighty-two appended cuts exclude labelled Kuratowski subdivisions found in candidate pages; the standalone encoder also checks each cut by suppressing degree-two vertices and verifying K5 or K3,3. Both case formulas are UNSAT by independently verified reverse unit propagation, not merely a solver verdict.
+
+This retires the **original** 28/154 at apex **7**. It does **not** retire the new four-gap 28/154 at apex **3**, for which the necessary low-page leaf can ride a different actual vertex.
+
+Replay with the preceding `single_bank_kernels_1110.gz`, the two decoded `.cuts` files below, a C++17 compiler and libz3:
+
+```bash
+python certificate_leaf_portable_1110.py 7
+g++ -std=c++17 -O3 check_watched_rup_1110.cpp -o check_watched_rup_1110
+for i in 0 1; do
+  python simplify_cnf_units_1110.py certified_leaf_1110_7_${i}.cnf unit_leaf_1110_7_${i}.cnf
+  python z3_leaf_proof_portable_1110.py unit_leaf_1110_7_${i}.cnf leaf_7_${i}.drat
+  ./check_watched_rup_1110 unit_leaf_1110_7_${i}.cnf leaf_7_${i}.drat
+done
+```
+
+The two reduced CNF SHA-256 hashes are `a213fd25ea7e35ceb6ea9d24ce1fc4035952cfa8dde612c6f6f6e722b1691ac6` and `3e0ed8916a6401f6aacddcdd5aa4cc428114a730c6768ba07062fc73bbea625c`. In my replay the checker reached the empty clause after **68,725** and **53,187** verified RUP additions. The bulky generated text traces are not duplicated here; the checker does not trust libz3's exit status, checks the trace's premises against the exact CNF, and checks every addition before accepting the empty clause.
+
+**certificate_leaf_portable_1110.py**
+
+```text
+"""Compile human necessary frame geometry and certified minor cuts to simple CNF."""
+from itertools import combinations
+from pathlib import Path
+import json,sys,gzip
+def e(u,v):return (u,v)if u<v else(v,u)
+def K(S):return set(combinations(sorted(S),2))
+def kur(W):
+ N={}
+ for u,v in W:
+  N.setdefault(u,set()).add(v);N.setdefault(v,set()).add(u)
+ A={u for u in N if len(N[u])!=2}
+ if not N or any(len(N[u])<2 for u in N)or len(A)not in (5,6):return False
+ G=set();U=set()
+ for v in A:
+  for w in N[v]:
+   a,b=v,w
+   U.add(e(a,b))
+   while b not in A:
+    c,=N[b]-{a};a,b=b,c;U.add(e(a,b))
+   if b==v:return False
+   G.add(e(v,b))
+ if U!=W:return False
+ if len(A)==5:return G==K(A)and all(len(N[u])==4 for u in A)
+ if any(len(N[u])!=3 for u in A):return False
+ a=min(A);B={v for v in A if e(a,v)in G};L=A-B
+ return len(B)==3 and G=={e(u,v)for u in L for v in B}
+class CNF:
+ def __init__(self,n):
+  self.n=n;self.L=[];self.TRUE=self.var();self.put(self.TRUE)
+ def var(self):self.n+=1;return self.n
+ def put(self,*p):
+  S=set(p)
+  if any(-x in S for x in S):return
+  self.L.append(tuple(sorted(S,key=lambda v:(abs(v),v))))
+ def atleast(self,L,k):
+  if k<=0:return self.TRUE
+  if k>len(L):return -self.TRUE
+  p=[self.TRUE]+[-self.TRUE]*k
+  for j,l in enumerate(L,1):
+   C=[self.TRUE]
+   for r in range(1,k+1):
+    if r>j:C.append(-self.TRUE);continue
+    a,b=p[r],p[r-1];c=self.var()
+    # c iff a OR (b AND l).
+    self.put(-a,c);self.put(-b,-l,c)
+    self.put(-c,a,b);self.put(-c,a,l)
+    C.append(c)
+   p=C
+  return p[k]
+ def exact(self,L,k):
+  self.put(self.atleast(L,k));self.put(-self.atleast(L,k+1))
+ def cnf(self):
+  # Renumber by first occurrence for stable DIMACS and proof replay.
+  M={}
+  def ren(v):
+   k=abs(v)
+   if k not in M:M[k]=len(M)+1
+   return M[k]if v>0 else -M[k]
+  L=[tuple(map(ren,Q))for Q in self.L]
+  return f'p cnf {len(M)} {len(L)}\n'+''.join(' '.join(map(str,Q))+' 0\n'for Q in L)
+def make(E,n,r,v,cuts):
+ assert r!=v and e(r,v)in E and len(E)==6*n-14
+ R=sorted(E);P={e:i+1 for i,e in enumerate(R)};C=CNF(len(P))
+ def p(e,h):return P[e]if h==0 else -P[e]
+ for f in R:
+  if r in f:C.put(p(f,0 if v in f else 1))
+ for h in range(2):
+  X=set(range(n))-{r} if h==0 else set(range(n));W=E&K(X);L=sorted(W)
+  C.exact([p(f,h)for f in L],3*len(X)-6)
+  T={t:C.var()for t in combinations(sorted(X),3)if K(t)<=W}
+  J={f:[]for f in W}
+  for t,w in T.items():
+   for f in sorted(K(t)):
+    C.put(-w,p(f,h));J[f].append(w)
+  for f in L:
+   # If present, edge has exactly two facial triangles.
+   S=J[f]
+   for z in combinations(S,3):C.put(*[-w for w in z])
+   if len(S)<2:C.put(-p(f,h))
+   else:
+    C.put(-p(f,h),*S)
+    for w in S:C.put(-p(f,h),-w,*(z for z in S if z!=w))
+  for u in sorted(X):C.put(C.atleast([p(f,h)for f in L if u in f],3))
+ for h,O in cuts:
+  assert h in (0,1);W=set(map(tuple,O));assert len(W)==len(O) and W<=E and kur(W)
+  C.put(*[-p(f,h)for f in sorted(W)])
+ return C.cnf()
+if __name__=='__main__':
+ a=next(a for a in json.load(gzip.open('single_bank_kernels_1110.gz','rt'))if a['kind']=='peeled [2]');r=int(sys.argv[1]);X=set(a['frame_vertices']);E=set(map(tuple,a['edges']))&K(X);assert X==set(range(18))
+ for b in [u for u in (0,1)if e(u,r)in E]:
+  q=f'leaf_frame_geometry_1110_{b}_0.cuts'if r==7 else f'leaf_frame_new_seats_1110_{r}_{b}_0.cuts'
+  cut=json.load(open(q));s=make(E,len(X),r,b,cut)
+  Path(f'certified_leaf_1110_{r}_{b}.cnf').write_text(s)
+  print(r,b,len(cut),s.splitlines()[0],flush=True)
+```
+
+**simplify_cnf_units_1110.py**
+
+```text
+from pathlib import Path
+import sys
+p=Path(sys.argv[1]);a=[list(map(int,s.split()))[:-1]for s in p.read_text().splitlines()if s and s[0] not in 'cp']
+Q=set()
+while True:
+ U={C[0]for C in a if len(C)==1}
+ if not U:break
+ if any(-x in (Q|U) for x in U):
+  a=[[]];break
+ Q|=U;a=[[x for x in C if -x not in U]for C in a if not any(x in U for x in C)]
+M={}
+def r(x):
+ v=abs(x)
+ if v not in M:M[v]=len(M)+1
+ return M[v]if x>0 else -M[v]
+T=[list(map(r,C))for C in a]
+Path(sys.argv[2]).write_text(f'p cnf {len(M)} {len(T)}\n'+''.join(' '.join(map(str,C))+' 0\n'for C in T))
+print('unit shortened',len(Q),len(M),len(T))
+```
+
+**z3_leaf_proof_portable_1110.py**
+
+```text
+import ctypes as C
+import ctypes.util
+L=C.CDLL(C.util.find_library('z3') or 'libz3.so.4')
+P=C.c_void_p;S=C.c_char_p
+def sig(name,rt,args):
+ f=getattr(L,name);f.restype=rt;f.argtypes=args
+ return f
+cfg_new=sig('Z3_mk_config',P,[])
+cfg_set=sig('Z3_set_param_value',None,[P,S,S])
+cfg_drop=sig('Z3_del_config',None,[P])
+cx_new=sig('Z3_mk_context',P,[P])
+s_inc=sig('Z3_solver_inc_ref',None,[P,P])
+s_load=sig('Z3_solver_from_string',None,[P,P,S])
+s_check=sig('Z3_solver_check',C.c_int,[P,P])
+s_dec=sig('Z3_solver_dec_ref',None,[P,P])
+ctx_del=sig('Z3_del_context',None,[P])
+from pathlib import Path
+import sys
+sig('Z3_global_param_set',None,[S,S])
+global_p=sig('Z3_global_param_set',None,[S,S])
+tactic=sig('Z3_mk_tactic',P,[P,S]);tinc=sig('Z3_tactic_inc_ref',None,[P,P]);tdec=sig('Z3_tactic_dec_ref',None,[P,P]);mk=sig('Z3_mk_solver_from_tactic',P,[P,P])
+def run(cnf,out,ms=300000):
+ global_p(b'sat.drat.file',str(Path(out).resolve()).encode())
+ global_p(b'sat.drat.binary',b'false')
+ for key in ['scc','elim_vars','subsumption','probing','asymm_branch','bce','abce','bca','cut']:
+  global_p(('sat.'+key).encode(),b'false')
+ global_p(b'sat.simplify.delay',b'100000000')
+ c=cfg_new();cfg_set(c,b'timeout',str(ms).encode());X=cx_new(c);cfg_drop(c);t=tactic(X,b'sat');tinc(X,t);sol=mk(X,t);s_inc(X,sol)
+ raw=Path(cnf).read_text().splitlines()
+ for z in raw:
+  if z.startswith('p '):n=int(z.split()[2]);break
+ decl=[f'(declare-const p{j} Bool)'for j in range(1,n+1)]
+ def smt(x):return f'p{x}'if x>0 else f'(not p{-x})'
+ cl=[]
+ for z in raw:
+  if not z or z[0] in 'cp':continue
+  L=list(map(int,z.split()));assert L[-1]==0;L=L[:-1]
+  cl.append('(assert (or '+' '.join(map(smt,L))+'))'if L else '(assert false)')
+ s_load(X,sol,'\n'.join(decl+cl).encode());res=s_check(X,sol);s_dec(X,sol);tdec(X,t);ctx_del(X);print(cnf,res,flush=True)
+ return res
+if __name__=='__main__':run(sys.argv[1],sys.argv[2],int(sys.argv[3])if len(sys.argv)>3 else 300000)
+```
+
+**check_watched_rup_1110.cpp**
+
+```text
+// Stand-alone text RUP checker. Keeps every input/learned clause.
+#include <algorithm>
+#include <cstdlib>
+#include <fstream>
+#include <iostream>
+#include <set>
+#include <sstream>
+#include <string>
+#include <vector>
+using namespace std;
+struct DB{
+ vector<vector<int>> db,watch; vector<int> units,Q;vector<signed char>A;int n;
+ explicit DB(int n):watch(2*n+2),A(n+1,0),n(n){Q.reserve(n);}
+ int at(int x)const{return 2*abs(x)-(x<0);}
+ static vector<int> norm(vector<int> a){sort(a.begin(),a.end());a.erase(unique(a.begin(),a.end()),a.end());return a;}
+ void add(vector<int> a){a=norm(a);int i=db.size();db.push_back(a);
+  if(a.size()<2){units.push_back(a.empty()?0:a[0]);return;}
+  watch[at(a[0])].push_back(i);watch[at(a[1])].push_back(i);
+ }
+ int val(int l)const{return A[abs(l)]*(l>0?1:-1);}
+ bool bind(int l){
+  int u=abs(l);signed char v=l>0?1:-1;
+  if(!A[u]){A[u]=v;Q.push_back(l);return true;}
+  return A[u]==v;
+ }
+ bool refute(const vector<int>& C){
+  for(int l:Q)A[abs(l)]=0;Q.clear();
+  for(int l:C)if(!bind(-l))return true;
+  for(int l:units)if(!l||!bind(l))return true;
+  for(size_t j=0;j<Q.size();j++){
+   const int lit=-Q[j];auto &W=watch[at(lit)];
+   for(size_t k=0;k<W.size();){
+    int i=W[k];auto &L=db[i];
+    if(L[1]!=lit)swap(L[0],L[1]);
+    if(L[1]!=lit)abort();
+    const int v=val(L[0]);
+    if(v>0){k++;continue;}
+    bool found=false;
+    for(size_t r=2;r<L.size();r++)if(val(L[r])>=0){
+     swap(L[1],L[r]);W[k]=W.back();W.pop_back();
+     watch[at(L[1])].push_back(i);found=true;break;
+    }
+    if(found)continue;
+    if(v<0||!bind(L[0]))return true;
+    k++;
+   }
+  }
+  return false;
+ }
+};
+int main(int argc,char**argv){
+ if(argc!=3)return 1;ifstream fin(argv[1]),drat(argv[2]);string l;int n=0,m=0;
+ while(getline(fin,l))if(!l.empty()&&l[0]=='p'){string x,y;istringstream z(l);z>>x>>y>>n>>m;break;}
+ if(n<=0)return 2;DB D(n);set<vector<int>> base;int in=0;
+ auto read=[&](const string&s){istringstream z(s);int le;vector<int>C;
+  while(z>>le){if(le==0)return C;if(abs(le)>n)abort();C.push_back(le);}abort();};
+ while(getline(fin,l))if(!l.empty()&&l[0]!='c'){auto C=read(l);base.insert(DB::norm(C));D.add(C);in++;}
+ if(in!=m)return 3;int pos=0,adds=0;
+ while(getline(drat,l)){
+  if(l.empty()||l[0]=='c')continue;pos++;
+  if(l[0]=='d')continue;
+  if(l[0]=='i'){auto C=read(l.substr(1));if(!base.count(DB::norm(C))){cerr<<"invalid input at "<<pos<<endl;return 4;}continue;}
+  auto C=read(l[0]=='a'?l.substr(1):l);
+  if(!D.refute(C)){cerr<<"invalid RUP at "<<pos<<", accepted "<<adds<<" before: "<<l<<endl;return 5;}
+  adds++;if(C.empty()){cout<<"verified empty clause after "<<adds<<" RUP additions"<<endl;return 0;}
+  D.add(C);
+ }
+ return 6;
+}
+```
+
+**leaf_frame_geometry_1110_0_0.cuts (gzip, base64)**
+
+```text
+H4sIAAAAAAAAA81ZWbaDIAzdShfgR1EG31p6uv9tPAcgEJOAiG2/pEWBezOH1+s5PF6vcXhM72Ww
+PO36nIbHn38qsw6MnzB+woQJOzzm9Tn7iXmbeK9Dta68/h7DxLaHUtlIx5HbRmP8b4z/xWMovYy2
+gyiTjdy+JQYTQNifAGMiGFsNZvtwiktYghnNcqTje+QGGyaJDJeS4vwLLrxAsBT4N0iZWKU6z78K
+E8A18A+sA2WUMgE9psR/voFBW+X842Up/i3i/8CKCxu6sLYLH0e1i/jn8NXfMnhuiz4zNaF4sBjf
+GFFZ4nWDCMzxlTStGvPIYx5bMGPRsJixTDFZnWSqDviCFSGdFvGpIfcegGrZTJNmpsHC291ernaI
+QY2Olitei9klPmSnYPJnDOi0fyGA0wBqTjHZsMBOJoByYcKlQnIFldskMcYRBRJ0rgTIpsAqAO0f
+BindAojS+4OOU4EJByEQ9/R5x1ECnRuWIzQah5RdsMiFgNqDC5EdKIX5BNKjC4lIq1wIRsrZqebl
+jIPB9QB4cEf9AiAl00Io5EN9mQecy1UhPWpvDAsnwx4dFpT3H8pvfnBEd3tSRl7b4RVyQVwOnSop
+EpgVX+/vlgQTTQIsnUJbSKHPpdQsUqq4qMV8DalLdSRotgAY1JqpFXCtVua2V63G++ycMIEm2VUC
++5pYlqps6aBwiwMBZUqRJqjO6NS18F4ZCkqupRzeQc6MZ+EKx1YefhA9dplkJZE3TpLQ0KGBQhXw
+ciXBM11tlDjBzUVJCbBTAR+N8kT+gltFFfknHxpyCy/lKpX5Z8zKTpawVP6ZeknWFOX8k5JkE9I7
+8k/K6ZyQ6XWkpIPpJ9OJwCc0YMDoqfAo2+SNweXWRhtfMcrBpaZirJRua8UoS/eQlsvtNcroscS/
+rMcN7UO5+YVl+mVJ8q0qtg6+NY292h4FfEwaW5YaTvg6oLqaB4D6CKh4WZULki97FcgDUvKzVJSu
+B5OuBU5JG+6SqMafIY5GWUBVGV0Npj2vFsHUdgzqwbBBr2PT4XBtK99QtrdXSj2yyf9Ratbf2Sub
+4ogSF9Ok9+cjgFkOIHe98hFAtJcbfUGaHBufcj8ELkw/dfvD+4VmibASCNg6QoI2LHW7xynZ+x+z
+VOP9PSIAAA==
+```
+
+**leaf_frame_geometry_1110_1_0.cuts (gzip, base64)**
+
+```text
+H4sIAAAAAAAAA81ZWbaDIAzdShfQjyoCupae7n8bjyIECAmDYn1fpmI1l5uZ9/v1fLzf0/x8TOJj
+RCstVhJGkiApkLSVFlhdYHWBVQn3JNxTVvpY+ftRs7J9f0j/Jm2E2QuLF+xrVr+0+qXV/2szwsu+
+9AUfnfzjVlpAUvvnd8wTYJ4AywTapjsiQdJoRwLSJnwTj286gi/QNVP4Yuhe7352T3IqeMyiHTNl
+ohXMmFMOfcB8M6eCRSpa2E03RkZblFrvxezKA+wGI1z6OOUwn+R0TBwKTKaml+ArI7jIZsf4JBVn
+U+vNmAyPl5kMxsBb6kHvBPvs9M6Cfc7ooXr24GPvwNwJSDttttMTW6JPyt8pVLoLFU7nqUNpjC/Q
+zceXnixaq4wCeuHQwzvNA9pdV3e1Dyh3X7n7yt1PGJcRMKO5VddclbvaPxitpLvuG0Z8yX9hf2Df
+2qCz9gs6pqxGkOVlAikUYcGNqOAXcyUclGzTIkwqhgI25TGtbiHaLAspD4FItaAuZfc6UtczL3nm
+PZiFA+NB3AwGl/pFMFVmNgSqHQyEbMpoZBFCbEitYMxbhfv+5jxHuKt0193+PYWUS22DPWcGCcNc
+cvVll/qCiwyd6jM1BFKfKudj/yGBqFYgKwkkDWmD+RAEDCbXcO3MqGxSChlJ9tBE9sDuRxWquKnA
+FW6ufCEMsgkwixBc5uvEwqV6XLS1oupO9QojLbN0GCnlISvj6spdvSor0mB4DUBFsrj2fKZFIg7J
+baGArXIOhoJSbBMIEG5rSUD8ZMO/gmr72tuizK9+1rZTbVG5WT83UiSR/q6Vj5JP6t5EydNfx4Gy
+ofQJUssoKLWfQozCgUMhUFmUHgKGHtimJkJ1Xp1gthqY/qK0EUzIMvwwtqUojSIeBpOBuIyZAIZK
+lB0VNjcU4vsRKk50DhXODoU02oes8D42aB92jJJH91r64vCVx3sZk9SBSnkkRo2/TjEJSDuZpA5U
+GLerxo5+tyMaW8rZyi1Tewwhm//6rPmC9Pzj0yH+xI8q9QcUWj+eP5fdjp8/3+Z2TVNZPqxweedk
+ghgTQHmPZcv/8qkPZZX/OmkE4uJxevOZQn0fbk4a5RPbAs9UArzAjs+eCQXWmEKnfqYnCKQ4t9x8
+4p63dJ8/DYTVeBojAAA=
+```
