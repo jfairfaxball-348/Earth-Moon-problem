@@ -774,3 +774,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [Odd selector rings, exact 86/490 and 142/816, native 41/200 and 61/294](2026-12-08-build-an-odd-ring-over-two-actual-reserves/README.md)
 
 - [Shared reserves inside selectors: exact 26/133, native 26/127; signed exact 42/225](2026-12-08-bring-both-reserves-into-the-selector-frames/README.md)
+
+- [Actual A/B integration: native 50/269 and 70/379; exact 50/283 and 70/401](2026-12-08-combine-as-escape-bodies-with-bs-native-chooser/README.md)
