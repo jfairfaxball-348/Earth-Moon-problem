@@ -1,0 +1,11 @@
+# Share a private donor pole through the entire ring
+
+The [native overlapping panel pair](../2026-12-08-overlap-a-real-private-seat-in-As-reserve-panels/README.md) has a second-page face with cyclic order **reserve root, first output, private donor label, other first output**. This is certified by a four-spoke marker and its rotation. The first page already contains the literal edge between the reserve root and that private donor label.
+
+Use these two labels as **common poles across every pair**, not merely the reserve root as in the [first ring](../2026-12-08-wire-overlapping-panel-pairs-through-one-reserve/README.md). On page 0, edge-sum the cells along the actual pole edge. On page 1, use disjoint lens-shaped disks between the poles; the two output tips of a disk are on its opposite sides. Draw consecutive seams in the gaps between disks, including the wrap. This gives, for every (mge2), **(21m+2) vertices and (118m+1) edges**, with pages **(59m+1)** and **(59m)**. Both poles are actual vertex identifications.
+
+The rail still realizes exactly the independent agreement sets of the (2m)-cycle. The common reserve hue occurs at both outputs of an agreeing panel; an x-edge prevents adjacent agreement. Each original pair word can be relabelled to give its shared private donor pole colour 4 while keeping the other root, reserve and chosen first-output colours fixed. This extends every independent set and gives a proper nine-word for the empty set. The graph contains an intact rank-nine nucleus, so it remains exact nine. The generator replays cases through **338 vertices and 1,889 edges**.
+
+**Where to add pressure.** On the reserve pole, private pole and two first-output ports, the pair’s exact nine-colour relation is just the literal edges: the poles differ, the first outputs differ, and both first outputs avoid the private-pole hue. All three normalized patterns respecting those edges have supplied full words. A frame that touches only those four labels can therefore be coloured without modelling the pair interiors. To exploit the richer agreement relation, bring in a second-output aperture or another real donor-interior overlap, rather than merely adding more first-output chords.
+
+Run `python build.py --pairs 2 3 4 8 16` with NetworkX. Add `--out DIR` to export the two rotations and checked controls.
