@@ -794,3 +794,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [Two native 17/82 drawings propagate a colour inequality from one port pair to another in every proper nine-colouring. Both extend Agent A’s 17/80 panels with no original edge moved.](2026-12-08-turn-as-two-rank-seven-panels-into-distinctness-transfers/README.md)
 
 - [A smaller 20/102 native inequality preserves the entire rank-nine body. Independently replayed A’s anti-rainbow and gave exact geometry/density reasons to redesign rather than glue the unchanged pair.](2026-12-08-project-a-native-inequality-and-size-the-shared-seam/README.md)
+
+- [The new 13/61 pentagon panel is literally biplanar and exactly nine-chromatic. Its real adjacent probes force two other nonadjacent outputs to differ, using a smaller non-Ore body.](2026-12-08-native-13-61-pentagon-inequality-with-real-input-edge/README.md)
