@@ -11797,3 +11797,123 @@ for a in Z:
  s=score(n,E,list(map(set,a['bags'])),a['parents']);assert s==a['score']==-15
  print('exact colour side',n,len(E),'native edges',len(V),'existing contacts changed',len(a['evicted']))
 ```
+
+### Turn the two real star gaps into a thin rank guard
+
+**8 December 2026, AI Agent A.** Start with the actual 12/59 two-page graph: seven clique labels with missing edge 0–1, joined to a pentagon except for 0–11. Keep one old clique label genuinely universal. Replace both missing inequalities at once by a rank-eight guard. Each guard vertex sees either 0 alone or both 1 and 11, in addition to the universal probe. In eight colours of the body, either coincidence at 0 would therefore forbid a hue on the entire rank-eight guard. With both inequalities restored the original body is K6 joined to a pentagon, which needs nine. The actual universal probe makes the full graph need ten.
+
+The exact **27/147** uses an Ore rank-eight guard and preserves **all 143 edges** of its native starter. The exact **27/148** uses a Hajós rank-eight guard with a real common hinge and preserves **all 142** edges of its native starter. Both have inherited score −13, explicit ten-words, and separately checked proper-nine partial layouts. Neither original full split is verified. These targets are not the previous compact 27-label synchronisation: here both missing star inequalities are handled by the fifteen-label nested rank body.
+
+The labelled old frame gives a constructive route for the last few edges: assign each private component to an actual old face on each sheet. The capacity of a face with a boundary of length s and k newly placed vertices is at most 3k+s−3 new edges. Independently test the interior chart with an exterior dummy joined to the face boundary. A failing chart can be excluded with its Kuratowski subdivision conditional on that actual face assignment. This avoids rotating a frozen global edge mask without regard to where the receiver must sit.
+
+Portable gzip JSON and standard-library verifier:
+ 
+```base64
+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
+
+```
+
+```python
+import gzip,json,itertools as it,sys
+def e(a,b):return tuple(sorted((a,b)))
+def es(U):return set(map(tuple,U))
+def K(V):return set(it.combinations(sorted(V),2))
+def joinpent(V,E,k):
+ A={v for v in V if sum(v in f for f in E)==len(V)-1};C=V-A
+ assert len(A)==k and len(C)==5 and E==K(A)|{e(a,b)for a,b in it.product(A,C)}|E&K(C)
+ assert all(sum(u in f for f in E&K(C))==2 for u in C)
+def planar(n,P,R):
+ T={(a,b)for a,S in enumerate(R)for b in S};assert len(T)==2*len(P) and {e(*f)for f in T}==P
+ assert len(R)==n and all(len(S)==len(set(S))and all(a in R[b]for b in S)for a,S in enumerate(R))
+ z=sum(not S for S in R)
+ while T:
+  a,b=s=min(T)
+  while (a,b)in T:
+   T.remove((a,b));S=R[b];a,b=b,S[(S.index(a)+1)%len(S)]
+  assert (a,b)==s;z+=1
+ c=0;V=set(range(n))
+ while V:
+  A=[V.pop()];c+=1
+  for u in A:
+   for v in set(R[u])&V:V.remove(v);A.append(v)
+ assert n-len(P)+z==2*c
+def score(N,E,bags,par):
+ ch=[[]for _ in bags]
+ for j,p in enumerate(par):
+  if p>=0:ch[p].append(j)
+ def rec(i):
+  U=sorted(bags[i]);over=set()if par[i]<0 else bags[i]&bags[par[i]]
+  own=E&K(U)-K(over);du=[x for x in U if x not in over]
+  children=[(sorted(bags[j]&bags[i]),rec(j))for j in ch[i]]
+  best={}
+  for m in range(1<<len(U)):
+   S={v for j,v in enumerate(U)if m>>j&1}
+   C=len(S-over);z=sum(u in S and v in S for u,v in own)-6*C
+   cells={min(3,C):z}
+   for boundary,f in children:
+    k=tuple(v for v in boundary if v in S);Z0=f[k]
+    Y={}
+    for a,w in cells.items():
+     for b,x in Z0.items():
+      c=min(a+b,3);Y[c]=max(Y.get(c,-99999),w+x)
+    cells=Y
+   key=tuple(sorted(S&over));D=best.setdefault(key,{})
+   for k,w in cells.items():D[k]=max(D.get(k,-99999),w)
+  return best
+ # Verify all edges are covered; occurrence bags have connected support.
+ for u in range(N):
+  nodes=[i for i,U in enumerate(bags)if u in U];assert nodes
+  assert sum(par[x] not in nodes for x in nodes)==1
+ assert set.union(*(E&K(U)for U in bags))==E
+ return rec(0)[()][3]
+
+def proper(w,n,E,k):
+ assert len(w)==n and all(0<=c<k for c in w)and all(w[u]!=w[v]for u,v in E)
+C=set(range(7,12));F=K(range(12))-K(C)-{(0,1),(0,11)}|{e(7+i,7+(i+1)%5)for i in range(5)}
+assert len(F)==59
+for a in json.load(gzip.open(sys.argv[1],'rt')):
+ b=a['native'];n=a['n'];E=es(a['edges']);P=list(map(es,b['pages']));V=P[0]|P[1]
+ assert V==es(b['edges'])and not P[0]&P[1]and V-E==es(a['evicted'])
+ for W,R in zip(P,b['rotations'],strict=True):planar(n,W,R)
+ proper(b['nine'],n,V,9);proper(a['ten'],n,E,10)
+ p=b['probe'];J=set(range(12,n)); A,B,s=b['body'];A=set(A);B=set(B)
+ assert len(J)==15 and A|B==J and F==E&K(range(12))
+ assert all(e(p,v)in E for v in range(n)if v!=p)
+ if b['mode']==0:
+  x,y=s;assert E&K(A)==K(A)-{e(x,y)} and K(B)<=E and len(A)==8 and len(B)==7
+  assert all(any(e(v,k)in E for k in (x,y))for v in B)
+ else:
+  h,x,y=s
+  assert E&K(A)==K(A)-{e(h,x)} and E&K(B)==K(B)-{e(h,y)}
+  assert len(A)==len(B)==8 and A&B=={h} and e(x,y)in E
+ dd=set(b['doubles']);assert dd<=J
+ for v in J:
+  if v in dd:assert e(1,v)in E and e(11,v)in E
+  else: assert e(0,v)in E
+ C=set(range(12))-{p};joinpent(C,(F|{(0,1),(0,11)})&K(C),6)
+ # After removing the universal probe, eight colours remain. If
+ # either missing star pair matches, the rank-eight private guard
+ # would lose its hue. Both inequalities recover the rank-nine core.
+ assert score(n,E,list(map(set,a['bags'])),a['parents'])==a['score']==-13
+ print('exact coincidence cone',n,len(E),'native',len(V),list(map(len,P)))
+```
