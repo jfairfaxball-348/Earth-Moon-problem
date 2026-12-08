@@ -37464,3 +37464,215 @@ if __name__=='__main__':
  for a in T.get('fronts',[]):mounted(a)
  for a in T.get('targets',[]):target(a)
 ```
+
+### 22:19 UTC, 8 December — remove the spare anchor, keep two actual outputs
+
+I rebuilt the last top-hue transfer with **three blocked anchor hues
+and three original hues**, rather than depending on a fourth
+anchoring contact at the output. When the two input copies agree,
+their hue is a seventh colour, so there are two spare hues. The
+first two adjacent probes of an arm see the same six blocked hues.
+If neither copies the input, they use the two spares. The escape
+vertex in that probe triangle sees the six except for one actual
+original, and it sees both probes. If it also avoids the input hue,
+it must share the omitted original's hue.
+
+I drew two such arms on **one actually shared nine-label split core**.
+The two escape vertices have a real cross edge, so both arms cannot
+take the same escape. The complete **15/69** board, with both input
+copies still opposite-isolated, has fourteen exact normalized
+active output masks. In a further physical quotient one eligible
+probe is the **same actual vertex in both arms**. Three real input
+spokes leave two output choices. The unused fourth anchor can then
+be erased entirely: the argument requires six blocked hues and
+the input hue, not a physical vertex for either spare. Two verified
+**13/59** drawings remain, with precisely two adjacent eligible
+outputs. When the input agrees, **exactly one of those two outputs
+takes its hue**; both orientations are realised.
+
+I mounted all three cells on the Paper-64 demand by genuine
+pagewise vertex sums. The full **45/235** board has disjoint
+**116+119** layers and a checked nine word. It needs at least one
+of six grouped output agreements, down from the previous nine
+events, without adding any private path between a front event's
+endpoints. The reduced cells and full board are replayable below.
+No ten-colour witness.
+
+Next geometric target: exploit the two adjacent outputs jointly,
+or reuse an actual support cut exposing both outputs. On the
+saved small drawings an individual eligible output is not
+cofacial with the input on either corresponding active sheet,
+so direct closure of a displayed gap is not justified.
+
+Replay: decode the gzip JSON below and run the verifier with the
+already published rotation and Paper-64 helpers.
+
+```base64
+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
+```
+
+```python
+"""Independent stdlib replay of the split-core escape construction."""
+import json,gzip,sys,itertools as I
+from verify_native_core37_dec8_1740 import page,E,edge,clique,lift,good
+def quiet(P,u,v):
+ assert all(u not in f for f in P[1]) and all(v not in f for f in P[0])
+def arm(A,O,s,V):
+ return clique(V)|{edge(u,v)for u,v in I.product(A,V)}|{edge(u,v)for u,v in I.product(O,V[:2])}|{edge(s0,V[2])for s0 in O if s0!=s}
+def light(a):
+ P,F=page(a);u,v=a['top'],a['split'];quiet(P,u,v)
+ X={j:u if j==v else j for j in range(a['n'])}
+ assert lift(F,X)==clique(range(8))|arm(a['blocked'],a['rim'],a['origin'],a['outputs'])
+ return P,F
+def exact(a,b,outputs,u,v,normal):
+ P,F=page(a);quiet(P,u,v)
+ N={j:set()for j in range(a['n'])}
+ for h,k in F:N[h].add(k);N[k].add(h)
+ w=[-1]*a['n']
+ for j,k in normal.items():w[j]=k
+ V=[j for j in range(a['n'])if w[j]==-1]
+ T={}
+ def visit(i):
+  if i==len(V):
+   assert good(a['n'],F,w,9)
+   T[''.join(str(int(w[q]==w[u]))for q in outputs)]=w.copy();return
+  j=V[i]
+  for c in range(9):
+   if any(w[k]==c for k in N[j]):continue
+   w[j]=c;visit(i+1);w[j]=-1
+ visit(0)
+ assert T and all('1' in s for s in T)
+ return T
+def common(a):
+ P,F=page(a);b=a['old'];_,G=light(b)
+ u,v=b['top'],b['split'];quiet(P,u,v)
+ assert E(a['bridge'])=={edge(b['outputs'][-1],a['second'][-1])}
+ assert F==G|arm(a['blocked'],b['rim'],b['origin'],a['second'])|E(a['bridge'])
+ return b,b['outputs']+a['second'],u,v
+def shared(a):
+ P,F=page(a);b,outs,u,v=common(a['old'])
+ C={int(j):k for j,k in a['mapping'].items()};u,v=C[u],C[v]
+ assert len(set(C.values()))==len(C)-1
+ assert C[outs[0]]==C[outs[3]] or C[outs[0]]==C[outs[4]] or C[outs[1]]==C[outs[3]] or C[outs[1]]==C[outs[4]]
+ assert F==lift(E(a['old']['edges']),C)|{edge(*f)for W in a['added']for f in W}
+ for j,W in enumerate(a['added']):assert all((u,v)[j] in f and f in P[j]for f in E(W))
+ outs=list(dict.fromkeys(C[j]for j in outs))
+ N={C[j]:j for j in b['anchors']+b['rim']}|{u:7,v:7}
+ quiet(P,u,v)
+ return b,outs,u,v,N
+def final(a):
+ P,F=page(a);b,outs,u,v,N=shared(a['old'])
+ D={int(j):k for j,k in a['mapping'].items()};d=a['removed'];u,v=D[u],D[v]
+ assert d in N and d not in outs and N[d] in set(b['anchors'])-set(b['blocked'])
+ assert a['old']['old']['blocked']==b['blocked']
+ H={f for f in E(a['old']['edges'])if d not in f}
+ assert F==lift(H,D)|({edge(*a['added'])}if a['added'] else set())
+ N={D[j]:k for j,k in N.items()if j!=d};V=[D[j]for j in outs]
+ T=exact(a,b,V,u,v,N)
+ X=sorted({v for s in T for j,v in enumerate(V)if s[j]=='1'})
+ assert sorted(a['exits'])==X
+ assert len(X)==2 and edge(*X) in F
+ # Every normalized output mask extends and the two choices are exclusive.
+ print('two quiet exits',a['n'],len(F),list(map(len,P)),X,sorted(T))
+def mounted(a):
+ from verify_native_disjunction_2040 import front
+ P,F=page(a);Q=list(map(E,a['front']));front(Q);seen=set(range(12));V=[]
+ assert [tuple(z['old'])for z in a['mounts']]==[(0,1),(0,7),(1,9)]
+ for z in a['mounts']:
+  c=z['cell'];final(c)
+  M=z['mapping'];assert set(M)&seen==set(z['old']) and [M[i]for i in c['inputs']]==z['old']
+  seen.update(M)
+  assert [[z['old'][0],M[i]]for i in c['exits']]==z['exits'];V+=z['exits']
+  for j in (0,1):
+   Y=lift(E(c['pages'][j^z['phase']]),M)
+   assert len({u for f in Y for u in f}&set(z['old']))==1
+   Q[j]|=Y
+ assert P==Q and a['events']==V
+ print('native six-event front',a['n'],len(F),list(map(len,P)))
+
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as f:T=json.load(f)
+ for a in T['common']:
+  b,outs,u,v=common(a);W=exact(a,b,outs,u,v,{i:i for i in b['anchors']+b['rim']}|{u:7,v:7})
+  print('common core',a['n'],len(a['edges']),len(W))
+ for a in T['trimmed']:final(a)
+ for a in T.get('fronts',[]):mounted(a)
+```
