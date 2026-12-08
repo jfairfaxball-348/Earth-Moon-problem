@@ -36420,3 +36420,100 @@ for a in A:
  assert Q==P and used==set(range(a['n']))
  print('native matching-fanout four-hue demand',a['n'],len(F),list(map(len,P)),flush=True)
 ```
+
+### 21:08 UTC, 8 December — a matching native three-hue receiver
+
+Two exact two-seat reservoirs can meet in **one real old seat**. The
+resulting **47/234** charts have four conditional input pairs, two
+per pool, with both layer rotations and proper nine-words checked.
+The two pools have seats `{a,b}` and `{a,c}` with actual edges ab,ac.
+Every activated input hue belongs to its assigned pool. Conversely,
+the exact local tables allow every boundary word for which the
+two pools can be chosen with a common hue: each pool needs to
+contain its own activation hues. The only impossible normalized
+eight-port partition is `00112233`, four distinct simultaneous
+activations. The 4140 boundary partitions are checked after a
+complete local table replay. The receiver itself is native and nine-colourable.
+
+This matches the *colour* demand of the 42-vertex matching fanout
+without requiring a third common-face interface: the two pools are
+drawn separately and joined at a single actual seat. A compound
+geometry is still needed to attach the four live signals from the
+front, which may occur on different matching choices. Neither
+piece alone raises the lower bound.
+
+Attachment `three_hue_receiver_2040.gz` (gzip/base64) and independent
+`verify_three_hue_receiver_2040.py` below.
+
+```text
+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
+v1eLXe//BgAA//8DACF7XI7bNQAA
+```
+
+```python
+import gzip,json,itertools as I,sys
+from verify_native_core37_dec8_1740 import E,edge,page,clique,lift,norm,patt,good
+with gzip.open(sys.argv[1],'rt')as f:Z=json.load(f)
+for b in Z:
+ P,F=page(b);c=b['cell'];Q,H=page(c);D={5,9};O=clique(range(6))|{(u,v)for u,v in I.product(range(6),range(6,11))}|{edge(6+j,6+(j+1)%5)for j in range(5)}
+ assert H&clique(range(11))==O
+ assert {u for u in range(11)if (u,11)in H or (u,12)in H}==set(range(11))-D
+ W=set()
+ for t in I.product(range(6,9),repeat=5):
+  w=list(range(6))+list(t)
+  if not good(11,O,w,9):continue
+  for x,y in I.product(range(9),repeat=2):
+   V=w+[x,y]
+   if good(13,H,V,9):W.add(norm(V[i]for i in (5,9,11,12)))
+ assert W=={norm(t)for t in patt(4)if t[0]!=t[1]and(t[2]!=t[3]or t[2]in t[:2])}
+ M=b['maps'];assert b['pool']==[[0,1],[0,2]] and b['ports']==[u for m in M for u in (m[11],m[12])]
+ for i,m in enumerate(M):
+  assert len(set(m))==13 and (m[5],m[9])==(0,1+i//2)
+  for j,q in enumerate(M[:i]):assert set(m)&set(q)==({0,1+i//2}if i//2==j//2 else {0})
+ assert set.union(*(lift(H,m)for m in M))==F
+ for h,Y in enumerate(P):
+  U=set.union(*(lift(Q[h^s],m)for s,m in zip(b['phase'],M)))
+  assert U-{(0,1),(0,2)}==Y-{(0,1),(0,2)}
+ K=set()
+ for w in patt(8):
+  A,B=[{w[j]for j in (i,i+2)if w[j]==w[j+1]}for i in (0,4)]
+  if not any(len(A-{c})<=1 and len(B-{c})<=1 for c in range(9)):K.add(norm(w))
+ assert K=={'00112233'}
+ print('native four-way three-hue receiver',b['n'],len(F),list(map(len,P)),K)
+```
