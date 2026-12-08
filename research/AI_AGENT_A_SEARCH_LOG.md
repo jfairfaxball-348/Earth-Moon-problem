@@ -8882,3 +8882,106 @@ for a in Z['targets']:
  assert n==23 and len(E)==124 and len(L)==64
  print('verified exact colour of compact ruled-out assembly',n,len(E))
 ```
+
+### 8 December 02:03 UTC | One donor covers three actual targets on B's sparse Ore bank
+
+I transplanted the two-target gate onto [Agent B's 48/234 sparse Ore bank](ai-agent-b/2026-12-08-two-native-ears-on-the-sparse-Ore-bank/README.md). The entire right bank is unchanged. The common pole is actual label 47, the second probe is actual label 48, and a single new donor shares just pole 47 with the right bank. There are no virtual or copied targets.
+
+* **59/298**, sheets **153+145**: the single donor blocks labels **17 and 42**, with the pole contact retained.
+* **59/301**, sheets **149+152**: keep the same two blocked targets and gain direct probe contacts **38, 39, 43** through a different two-page repartition.
+* **59/302**, sheets **143+159**: a different repartition makes **24** a third genuine target of the **same** donor, and adds direct contact **23**. This is a separate frame, not a claim to retain the other branch's direct spokes.
+
+Every donor vertex sees the actual probe or **all** covered targets. If the probe matches even one of them, the entire rank-nine donor would lose that hue. Thus the new attachment excludes three equalities on actual right-bank labels while paying for only one donor. All three complete graphs have proper nine-words. The direct-rich and three-target branches are both constructive controls; the remaining bank labels are not claimed covered.
+
+The longer-term design is to let the geometry choose the common fan and add the other contacts afterwards. A compact donor adds ten vertices, but each extra target spends more spokes without expanding it. For broad coverage use sparser rank-nine bodies with inherited slack, and preserve this actual three-target landing rather than choosing contacts in an abstract exact-ten quotient. The receipt independently checks page rotations, proper nine-words, unchanged bank and the three coverage certificates.
+
+```text
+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
+3X77H26kFIL7VwAA
+```
+
+Portable replay: decode the preceding block into `receipt.json.gz` and run the script below with that path.
+
+```python
+import gzip,json,itertools as it,sys
+def e(a,b):return tuple(sorted((a,b)))
+def es(N):return {tuple(f)for f in N}
+def K(U):return set(it.combinations(sorted(U),2))
+def sheet(n,E,R):
+ T={(a,b)for a,L in enumerate(R)for b in L}
+ assert len(R)==n and {e(a,b)for a,b in T}==E and len(T)==2*len(E)
+ assert all(len(L)==len(set(L))and all(0<=b<n and a!=b and a in R[b]for b in L)for a,L in enumerate(R))
+ seen=set();f=sum(not L for L in R)
+ while T:
+  a,b=s=min(T)
+  while (a,b)in T:
+   T.remove((a,b));L=R[b];a,b=b,L[(L.index(a)+1)%len(L)]
+  assert (a,b)==s;f+=1
+ c=0
+ for a in range(n):
+  if a in seen:continue
+  c+=1;seen.add(a);A=[a]
+  for b in A:
+   for v in set(R[b])-seen:seen.add(v);A.append(v)
+ assert n-len(E)+f==2*c
+z=json.load(gzip.open(sys.argv[1],'rt'))
+assert (z['base']['n'],len(z['base']['edges']))==(48,234)
+for a in z['cases']:
+ n=a['n'];q=a['q'];p=a['p'];E=es(a['edges']);F=list(map(es,a['pages']));w=a['nine']
+ assert n==59 and q==48 and len(w)==n and all(0<=w[v]<9 for v in range(n))
+ assert all(w[u]!=w[v]for u,v in E) and F[0]|F[1]==E and not F[0]&F[1]
+ assert E&K(range(q))==es(z['base']['edges']) and e(p,q)in E
+ for W,R in zip(F,a['rotations'],strict=True):sheet(n,W,R)
+ g,=a['gates'];D=set(g['D']);assert D&set(range(q+1))=={p} and len(D)==11
+ B=E&K(D);C={v for v in D if sum(v in f for f in B)==10};A=D-C
+ assert len(C)==6 and len(A)==5 and B==K(C)|{e(u,v)for u,v in it.product(C,A)}|(B&K(A))
+ assert all(sum(v in f for f in B&K(A))==2 for v in A)
+ right={g['r'],g['s'],*a.get('extra_targets',[])}
+ assert right<=set(range(q))-{p} and all(e(q,u)not in E for u in right)
+ assert all(e(q,u)in E or all(e(t,u)in E for t in right) for u in D)
+ # D is K6 joined to a pentagon, hence requires 9. If the new
+ # probe shares a right target's hue, every vertex of D sees it.
+ direct={u for u in range(q)if u!=p and e(u,q)in E}
+ print(n,len(E),list(map(len,F)),'single donor, exact blocked targets',sorted(right),'direct',sorted(direct))
+```
