@@ -38244,3 +38244,274 @@ if __name__=='__main__':
  with gzip.open(sys.argv[1],'rt')as f:A=json.load(f)
  five(A['five']);six(A['six']);literal(A['literal']);rooted_octa(A['rooted']);dream(A['independent'])
 ```
+
+
+### 23:16 UTC, 8 December — sparse triangle-free interfaces and seven-hue rails
+
+**Two colours per side without actual internal comparisons.** A
+complete bipartite comparison isolates the two side palettes. A quiet
+three-port NAE or the independently replayed compact two-port nonedge
+inequality forces each side to spend at least two hues. The three
+fully native builds are **28/131** (69+62) with a K3,3 interface,
+**27/129** (64+65) with K2,3, and **26/128** (64+64) with K2,2. Each
+has a literal nine-colouring showing exactly four interface hues.
+There is no triangle in any of these induced interfaces. Two 27/131
+variants retain both NAE proofs after identifying one actual body
+vertex across the donors. This was a genuine fold, not an equality
+assumption. A separate **21/102** scaffold makes a real K5 disjoint in
+colour from a K2,3 comparison, with the triple side vetoing a single
+hue. Both pages and a proper nine-word are supplied; it imposes eight
+hues on those marked sites.
+
+**Higher boundary demand with partial-cover anchors.** The seven-hue
+principle from the last checkpoint now has native closures **31/165**
+(two rooted cells; 83+82) and **21/106** (one rooted cell; 52+54).
+In the smaller one a comparison to a single representative takes
+the place of the second cell. Four pairs spend four plus the number
+of splits. Each of the two true roots can borrow only from its own
+split exception. The head can borrow only from a different split,
+because it sees both exception sites and vetoes the monochromatic
+pattern on each remaining pair. This forces seven on the eleven
+real interface sites, and the supplied nine-words attain seven
+there. A separate **12/55** literal alignment spends eight: now
+the head and the corresponding root can only borrow *the same*
+omitted hue from an exempt pair, and their actual edge prevents
+simultaneous reuse. All these are two-page graphs, not ten-colour
+witnesses.
+
+Next constructive use: if the interface has p hues, added clique
+anchors can each borrow only from an untouched colour block. Use a
+matching between anchors and colour blocks, rather than requiring
+every anchor to meet every display vertex. The untrimmed seven-hue
+interfaces did not admit a three-anchor, ten-demand model under the
+tested boundary-only budget and K9 screen. This is why the next
+step is to cut redundant real contacts or recruit an actual
+interior donor vertex as an anchor, not force a denser full join.
+
+The archive and verifier below replay the literal labelled rotations,
+proper words and local colour proofs. No change to the lower bound.
+
+`selective_boundaries_2320.gz` (base64):
+
+```text
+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
+ItVUxAAA
+```
+
+`verify_selective_boundaries_2320.py`:
+
+```python
+"""Independent replay of triangle-free comparisons and selective anchor rails."""
+import itertools as I, gzip, json, sys
+from verify_native_core37_dec8_1740 import page,E,edge,clique,lift
+from verify_native_fano_2235 import quiet
+from verify_compact_nonedge_dec8_2135 import verify as compact
+
+def join(U,V):return {edge(u,v)for u,v in I.product(U,V)}
+def roles(a):
+ P,F=page(a);S=a['ports'];K=join(*S)
+ assert K<=F and len(S)==2
+ for r,z in enumerate(a['mounts']):
+  c=z['cell'];M=z['mapping'];j=z['role']
+  (quiet if j=='ports'else compact)(c)
+  assert set(M[u]for u in c[j])==set(S[r])
+  assert lift(E(c['edges']),M)<=F
+ # Each pair or triple side needs at least two hues; comparisons
+ # prevent reuse across sides, without a triangle in the interface.
+ assert len({a['word'][v]for v in sum(S,[])})==4
+ print('triangle-free comparison',a['n'],len(F),*[len(W)for W in P])
+def folded(a):
+ P,F=page(a);S=a['parts'];V=[]
+ assert join(*S)<=F
+ for c,M,U in zip(a['cells'],a['mounts'],S):
+  quiet(c);assert len(set(M))==len(M)
+  assert {M[i]for i in c['ports']}==set(U)
+  assert lift(E(c['edges']),M)<=F
+  V.append(set(M[:11]))
+ assert len(V[0]&V[1])==28-a['n']>0
+ assert len(set(a['word']))==9
+ print('folded native comparison',a['n'],len(F),*[len(W)for W in P])
+def rail(a):
+ P,F=page(a);parts=a['parts'];r=a['roots'];h=a['head'];J=a['exempt'];O=a['omissions']
+ assert len(J)==len(set(J))==len(r)
+ assert {edge(u,v)for U,V in I.combinations(parts,2)for u,v in I.product(U,V)}<=F
+ assert clique(r)|join([h],r)<=F
+ for b,j,o in zip(r,J,O):
+  assert o in parts[j]
+  assert join([b],set(range(8))-{o})|join([h],parts[j])<=F
+ C=[]
+ for z in a['mounts']:
+  b=z['cell'];quiet(b['old']);M=z['map'];v=set(z['ports']);C.append(v-{h})
+  assert {M[i]for i in b['old']['ports']}==v and lift(E(b['old']['edges']),M)<=F
+ for j,U in enumerate(parts):
+  if j in J:continue
+  assert set(U) in C or any(edge(h,v)in F for v in U)
+ # In a colouring with s split pairs, four+s colours occur in
+ # the pair groups. At most s outsiders reuse these colours:
+ # roots only borrow from their own distinct split exception,
+ # and a borrowing head uses a different split (not exempt).
+ assert len({a['word'][u]for u in range(9+len(r))})==5+len(r)
+ print('selective anchor rail',a['n'],len(F),*[len(W)for W in P],5+len(r))
+def aligned(a):
+ P,F=page(a);parts=a['parts'];r=a['roots'];h=a['head'];O=a['omissions']
+ H=F&(join([h],range(8)))
+ assert all(len({v for v in U if edge(h,v)in H})==1 for U in parts)
+ assert len(r)==3 and clique(r)|join([h],r)<=F
+ assert {edge(u,v)for U,V in I.combinations(parts,2)for u,v in I.product(U,V)}<=F
+ R=[]
+ for b,o in zip(r,O):
+  U,=[U for U in parts if o in U];R.append(tuple(U));assert edge(h,o)not in H
+  assert join([b],set(range(8))-{o})<=F
+ assert len(set(R))==len(r)
+ # Head and its paired root can only borrow the same (omitted)
+ # hue from an exempt split; head and root are adjacent.
+ assert len(set(a['word']))==8
+ print('aligned literal rail',a['n'],len(F),*[len(W)for W in P])
+def scaffold(a):
+ P,F=page(a);X,Y=a['partA'],a['partB'];U=a['anchors'];M=a['mapping'];c=a['cell'];quiet(c)
+ assert clique(U)|join(U,X+Y)|join(X,Y)<=F
+ assert lift(E(c['edges']),M)<=F and {M[i]for i in c['ports']}==set(Y)
+ # Five anchor colours, distinct from >=1 on X and >=2 on Y.
+ # The actual nine-chromatic donor is also present.
+ assert len(set(a['word']))==9
+ print('anchored three-side scaffold',a['n'],len(F),*[len(W)for W in P])
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as f:Z=json.load(f)
+ for a in Z['triangle']:roles(a)
+ for a in Z['folded']:folded(a)
+ for a in Z['rails']:rail(a)
+ for a in Z['aligned']:aligned(a)
+ for a in Z['scaffold']:scaffold(a)
+```
