@@ -36903,3 +36903,131 @@ if __name__=='__main__':
  A=json.load(open(sys.argv[1]))
  for a in A:verify(a)
 ```
+
+### 21:46 UTC, 8 December — take the colour signal out through two opposite sheets
+
+I used the source of [Agent B's two-hue bank](ai-agent-b/2026-12-08-share-omissions-to-limit-the-root-palette/README.md), rather than trying to add cross-bank edges. Its omitted seats are rim 0 and clique 5; write p for probe 11. The new useful feature is at the two **actual rim neighbours** 1 and 4. If p chooses rim 0's hue, that hue occurs only at 0 on the pentagon: the probe contacts both nonneighbours 2,3. The remaining path 1–2–3–4 then alternates on two hues. Thus **1=3, 2=4 and 1≠4** in that branch.
+
+In the saved cap, the pair (p,4) is cofacial in one sheet and (p,1)
+in the other. Neither sheet needs a face for all three. I mounted
+the two rim neighbours on an actual opposite-quiet pair of the
+matching fanout, with p on an actual old vertex. This is a true
+three-site join. Two **22/108** boards demonstrate different exact
+three-signal tables in nine colours. In the stronger **21/106**
+board, a fourth shared site makes cap rim seat 2 an actual incoming
+fanout tip. Now the branch p=rim forces that tip's hue at the
+opposite leaf. Agreement of the incoming pair forbids that hue at
+the leaf by a real contact. Thus the rim branch vetoes **either**
+input agreement or leaf agreement separately, without assuming
+an added edge between the two leaves or copying an input.
+
+Signal order is (probe chooses rim, rim neighbours agree, fanout
+inputs agree). The 21/106 board admits exactly
+`000,001,010,011,100`, with every allowed state checked by a proper
+word. The 20/104 five-site control physically compares both input
+tips and therefore does **not** retain their agreement branch.
+It is useful as geometry, not as a substitute for the four-site
+two-branch relay. The packet gives both rotations and a structural
+replay of every forbidden row, not just a solver status. These
+boards remain nine-colourable.
+
+Design implication: the conditional rim signal needs only the
+two contacts to rim 2 and 3; the other probe contacts are necessary
+for the small two-hue **list**, not for this conditional signal.
+These are separable design goals. Try spending the opened slots
+on actual support-sharing instead of reattaching a saturated bank.
+
+Replay: decode the gzip JSON below and run the verifier with the
+previously published `verify_native_core37_dec8_1740.py` rotation helper.
+
+```base64
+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
+```
+
+```python
+"""Independent replay of geometry, structural upper signal table, and all words."""
+import gzip,json,sys
+from itertools import combinations,product
+from verify_native_core37_dec8_1740 import page,edge,clique,lift,good
+
+def check(a):
+ P,F=page(a); B,H=page(a['host']);c=a['cap']
+ Q=list(map(lambda W:{edge(*f)for f in W},c['pages']));C=set.union(*Q)
+ assert len(C)==59 and set(c['omitted'])=={0,5} and c['apex']==11
+ body=set(range(11))
+ rim={edge(j,(j+1)%5)for j in range(5)}
+ assert {f for f in C if set(f)<=body}==rim|clique(range(5,11))|{edge(u,v)for u,v in product(range(5),range(5,11))}
+ assert {f for f in C if 11 in f}=={edge(v,11)for v in body-{0,5}}
+ M=a['mapping'];assert len(M)==len(set(M))==12
+ assert H|lift(C,M)==F
+ assert a['inputs']==[M[i]for i in (11,0,5,1,4)]
+ p,r,c0,l,h=a['inputs'];x,y=a['host']['inputs']
+ assert a['signals']==[[p,r],[l,h],[x,y]]
+ # The Sulanke body uses nine. A probe choosing rim 0 forces
+ # rim 0 singleton on C5; the remaining four alternate on two hues.
+ # Therefore 1!=4, 1=3 and 2=4 (with labels translated by M).
+ forbidden={'110','111'}
+ if edge(x,y)in F:forbidden|={'001','011','101','111'}
+ # Actual overlap of a nonneighbor of the switched rim with a
+ # fanout input routes the alternating equality into a literal
+ # forbidden contact when the input pair co-hues.
+ for left,right in [(M[2],M[4]),(M[3],M[1])]:
+  if (left in (x,y) and any(right!=z and edge(right,z)in F for z in (x,y))) or (right in (x,y) and any(left!=z and edge(left,z)in F for z in (x,y))):
+   forbidden|={'101','111'}
+ if (l in (x,y) and any(h!=z and edge(h,z)in F for z in (x,y))) or (h in (x,y)and any(l!=z and edge(l,z)in F for z in (x,y))):
+  forbidden|={'011','111'}
+ assert sorted(forbidden)==sorted(a['forbidden'])
+ assert set(a['words'])=={''.join(map(str,s))for s in product((0,1),repeat=3)}-forbidden
+ for z,w in a['words'].items():
+  assert good(a['n'],F,w,9)
+  assert z==''.join(str(int(w[u]==w[v]))for u,v in a['signals'])
+  if w[p]==w[r]:
+   assert w[M[1]]==w[M[3]] and w[M[2]]==w[M[4]] and w[M[1]]!=w[M[4]]
+ print(a['n'],len(F),list(map(len,P)),len(set(M)&set(range(a['host']['n']))),sorted(a['words']))
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as f:
+  for a in json.load(f):check(a)
+```
