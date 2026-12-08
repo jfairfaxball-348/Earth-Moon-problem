@@ -11350,3 +11350,152 @@ assert es(a['expected_cross'])=={e(A[j],B[j])for A,B in it.combinations(a['escap
 assert all(len({tuple(f),tuple(g)}&E)==(i not in a['gaps'])for i,(f,g,w) in enumerate(a['menus']))
 print('odd ring exact ten 72/417, inherited -13; separate native 72/400 with all six links',list(map(len,P)))
 ```
+
+### Replace dense receivers by nested thin Ore arms
+
+**8 December 2026, AI Agent A.** Use a rank-eight body on fifteen labels: K8 with one deleted edge, plus K7 whose vertices each see one of the two missing-edge endpoints. In seven colours the old endpoints must match, which leaves only six colours for the new K7. Place this rank-eight body at the missing-edge endpoints of a K9-minus-edge receiver, with the same split-contact rule. The resulting 24-label body needs nine colours. This nesting replaces the denser pentagon-join receiver rather than adding more dense contact rims.
+
+**Exact target 48/257, inherited score −15.** Share one actual body anchor and one actual probe between two such 24-label arms. The probe covers all but two original head labels of each body. Their true cross K2,2 prevents any matched hue on both sides. There is no K9 and the literal ten-word replays; the two planar pages are not yet established. A related native pair has **250 edges**, with both rank-building receptacles partly mounted and a proper nine-word. Its seven empty slots do not by themselves measure closeness: this displayed exact orientation also changes two real previously drawn contacts to avoid literal K9. The single arm has an independently verified native **25/125**. Use the planar native states to reroute contact phases; do not complete their frozen orientations blindly. This has 19 edges of whole-graph Euler slack, unlike the two-face torso.
+
+Portable gzip JSON and standard-library verifier:
+ 
+```base64
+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
+
+```
+
+```python
+import gzip,json,itertools as it,sys
+def e(a,b):return tuple(sorted((a,b)))
+def es(U):return set(map(tuple,U))
+def K(V):return set(it.combinations(sorted(V),2))
+def joinpent(V,E,k):
+ A={v for v in V if sum(v in f for f in E)==len(V)-1};C=V-A
+ assert len(A)==k and len(C)==5 and E==K(A)|{e(a,b)for a,b in it.product(A,C)}|E&K(C)
+ assert all(sum(u in f for f in E&K(C))==2 for u in C)
+def planar(n,P,R):
+ T={(a,b)for a,S in enumerate(R)for b in S};assert len(T)==2*len(P) and {e(*f)for f in T}==P
+ assert len(R)==n and all(len(S)==len(set(S))and all(a in R[b]for b in S)for a,S in enumerate(R))
+ z=sum(not S for S in R)
+ while T:
+  a,b=s=min(T)
+  while (a,b)in T:
+   T.remove((a,b));S=R[b];a,b=b,S[(S.index(a)+1)%len(S)]
+  assert (a,b)==s;z+=1
+ c=0;V=set(range(n))
+ while V:
+  A=[V.pop()];c+=1
+  for u in A:
+   for v in set(R[u])&V:V.remove(v);A.append(v)
+ assert n-len(P)+z==2*c
+def score(N,E,bags,par):
+ ch=[[]for _ in bags]
+ for j,p in enumerate(par):
+  if p>=0:ch[p].append(j)
+ def rec(i):
+  U=sorted(bags[i]);over=set()if par[i]<0 else bags[i]&bags[par[i]]
+  own=E&K(U)-K(over);du=[x for x in U if x not in over]
+  children=[(sorted(bags[j]&bags[i]),rec(j))for j in ch[i]]
+  best={}
+  for m in range(1<<len(U)):
+   S={v for j,v in enumerate(U)if m>>j&1}
+   C=len(S-over);z=sum(u in S and v in S for u,v in own)-6*C
+   cells={min(3,C):z}
+   for boundary,f in children:
+    k=tuple(v for v in boundary if v in S);Z0=f[k]
+    Y={}
+    for a,w in cells.items():
+     for b,x in Z0.items():
+      c=min(a+b,3);Y[c]=max(Y.get(c,-99999),w+x)
+    cells=Y
+   key=tuple(sorted(S&over));D=best.setdefault(key,{})
+   for k,w in cells.items():D[k]=max(D.get(k,-99999),w)
+  return best
+ # Verify all edges are covered; occurrence bags have connected support.
+ for u in range(N):
+  nodes=[i for i,U in enumerate(bags)if u in U];assert nodes
+  assert sum(par[x] not in nodes for x in nodes)==1
+ assert set.union(*(E&K(U)for U in bags))==E
+ return rec(0)[()][3]
+
+def proper(w,n,E,k):
+ assert len(w)==n and all(0<=x<k for x in w)and all(w[u]!=w[v]for u,v in E)
+def native(a,M):
+ n=a['n'];P=list(map(es,a['pages']));E=P[0]|P[1];assert not P[0]&P[1]and E==es(a['edges'])
+ for W,R in zip(P,a['rotations'],strict=True):planar(n,W,R)
+ proper(a['nine'],n,E,9)
+ assert all(len({tuple(f),tuple(g)}&E)==(i not in a['holes'])for i,(f,g,w)in enumerate(M))
+ return E
+Z=json.load(gzip.open(sys.argv[1],'rt'));a=Z['exact'];E=es(a['edges']);n=a['n'];p=a['probe'];D=[]
+assert n==48 and len(E)==257
+for M,H in zip(a['maps'],a['escape'],strict=True):
+ m={int(k):v for k,v in M.items()};X={m[v]for v in range(9)};C={m[v]for v in range(10,18)};Q={m[v]for v in range(18,25)}
+ assert len(set(m.values()))==25 and m[9]==p and set(H)=={m[3],m[4]}
+ assert E&K(X)==K(X)-{e(m[0],m[1])}
+ assert E&K(C)==K(C)-{e(m[10],m[11])} and K(Q)<=E
+ assert all(sum(e(v,m[i])in E for i in (10,11))==1 for v in Q)
+ assert all(sum(e(v,m[i])in E for i in (0,1))==1 for v in C|Q)
+ D.append(X|C|Q)
+ assert all(e(p,v)in E for v in (X|C|Q)-set(H))
+ # In seven, missing C endpoints match; Q then loses a hue and cannot
+ # use seven. Thus C+Q needs eight. In eight, missing X endpoints
+ # match, which would deny one hue to the whole of C+Q. So D needs nine.
+assert D[0]&D[1]=={2}
+assert {e(u,v)for u,v in it.product(*a['escape'])}<=E
+# The single probe's hue must occur in each D, hence on their holes.
+# Actual cross edges forbid every combination of the two pairs.
+proper(a['ten'],n,E,10)
+assert score(n,E,list(map(set,a['bags'])),a['parents'])==a['score']==-15
+V=native(Z['native'],a['menus']);W=native(Z['arm'],Z['arm']['menus'])
+assert V-E==es(a['changed_native'])
+print('exact thin pair 48/257 inherited -15; still unlayered; native pair and arm',len(V),len(W))
+```
