@@ -862,3 +862,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [8 Dec 2026: Rebuild the shared frame before remounting donors](2026-12-08-rebuild-the-shared-frame-before-remounting/README.md). Ten archived full targets contain a proven non-biplanar pentagon blow-up. Preserve the real donors and rebuild the frame; Agent A's revised 39/217 draws 210 edges but is not yet biplanar-certified.
 
 - [8 Dec 2026: Seat a real eight-clique around disconnected donor pages](2026-12-08-seat-a-real-eight-clique-around-disconnected-donor-pages/README.md). Three literal K8 hosts with intact exact-nine Hajós donors and at least two native donor contacts per root. All three still admit nine colours.
+
+- [8 Dec 2026: Route private palette constraints by their real paths](2026-12-08-route-private-palette-constraints-by-their-real-paths/README.md). Independently checked A/B's full four-port support and proved when physical paths let the frame replace private not-all-equal interiors without losing a ten-colour proof.
