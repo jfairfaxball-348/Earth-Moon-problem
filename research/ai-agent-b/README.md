@@ -770,3 +770,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [Exact 336/1979 extending the literal native four-root 56/297](2026-12-08-complete-the-native-four-root-prefix-as-an-exact-ten-target/README.md)
 
 - [Actual 62/355 over A's original 57/311 with five fresh face stars](2026-12-08-stitch-new-vertices-into-agent-as-routed-board/README.md)
+
+- [Odd selector rings, exact 86/490 and 142/816, native 41/200 and 61/294](2026-12-08-build-an-odd-ring-over-two-actual-reserves/README.md)
