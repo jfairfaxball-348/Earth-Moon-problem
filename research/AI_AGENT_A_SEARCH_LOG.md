@@ -7738,3 +7738,79 @@ for z in Z["frames"]:frame(z)
 for z in Z['twins']:twin(z)
 for z in Z['modes']:modes(z)
 ```
+
+### 8 December 00:31 UTC | A native split receiver for branched Ore repair
+
+An Ore repair need not grow in a chain. Take a rank-nine K6 join C5, delete two chosen edges, and give each missing edge its own split rank-nine receiver. In any eight-word each deleted pair must have unequal colours: otherwise its split receiver rejoins to K6 join C5. Restoring both inequalities to the starting cap contradicts an eight-word there. Thus the body requires nine, and a true universal pole makes the whole require ten. The receipt gives **32/179** originals for both disjoint and adjacent deleted edges, with explicit ten-words. Their original splits are unverified.
+
+The new **actual 13/62 receiver** draws on **32+30** edges. Its original pole is adjacent to both actual split tips, and every one of the ten other vertices is attached to exactly one tip (three and seven on this certificate). The ten vertices form K5 join C5; identifying the two tips in the pole-free receiver restores rank nine. The receiver, including its literal pole, still has a proper nine-colouring. The attached rotation system is on its true labels with no ghosts. This is a reusable geometry primitive, not a ten-colour witness. In particular, no complete attachment of two such receivers to a common original cap is claimed.
+
+Save the gzipped base64 JSON and use the dependency-free rotation and chromatic replay below.
+
+```text
+H4sIAAAAAAAAA+1Xy24bSQy85zPm3Ich2T0P/YqRg+LMJgICJZCFIIvA/75kscaW4njXUvaQAD6oKXWz2EMWH6Pv3WG5XXZfl0O3
++d7tu41Y6b50m7503/yHlO5vF+p72w/LXbe5ubnpy/S2+DpjFXEhxbBWrA3rgHXEOmGdsQKgUFIoaRF1YUAbDgwIA8KK9ClCqwJS
+c6/hR8MlDZCWWkOeD/lrxNGUN8984j7O/Eu4AEcUq2GtWBvWAeuYzvYpFJ7kij0FUAFUKCsuVbigqwsD1hEeNKz5fcI6p2cKP+b0
+Jt0Y4QVOJpzMceKP3y3vScslbpzx1z/S+INnF3Dan1J7GopTmp8Jy0/5f4zUv+VCO8mIn0SyPw3o01Q5CfFD3ozPZM9Z9B9TqX+a
+Ud1+t1+ckVY86MW9Lu5Z8TgWhxXErTt8Pm6Pu8/7LCg3mibCrn8P/aG09VmUwZ/dQDyn38pQSdwgDKHDJr9MHgok9jQQ6TLzQ+IZ
+Rt+2NBEbYM9Z8nstHXL1DEvsSuRTlEoQ7cgIqZsY/MbMNl0TwBX9IDydV27jEdf0LYEON5K9SD7S2tNZPHQtyufILAqO/OuEH3OJ
+wGaKJu8lK+H24/Zw7Db1vnTvDtv97cflvUcXPc0UPc3krF6urZTESSqb/HLBuEigJFISJImShEniNHEml5aYJkKzNoG/qOA0S1QT
+oonRBGmiNGGaOEscbnphoZq8pFCh9UOhYm8tVJOTQrWzQjUWakphu1sJWBmQJFdWKlYuVjJWNlY6yEdUplFWykY5UI6UE+WcUlmB
+aceIN+KNeCPeiDfijXhGWypxlbhKXCWuEleJY+SlUb9Rv1G/Ub9RnxzIQL2B++RBRuJIhUzEkw2ZqU8+lHyoZJaFNMpK2SgHypFy
+opxTIul0rY813ZV2lHaUdpR2lHaUdpR2yIcy7ZV5r0x8ZeYrU1+Z+8rkV/KhlbhKXCWuEleJq8SRD23Ub9Rv1G/Ub9QnHzpQb+A+
++dCROPKhE/HkQ2fqkw8DH95Rj4v3TrT3Ee3e7/HuHd09evecMwpjx7Br3ItTv6NgMLidd9u75ZdfUa7ssRe/jVzQFV/U1v6jn501
+svVF9fEN72GW3WGWfcOLebyRl85f2Y+7WxygkxX0jYIqLqjBwkrrPi1/HUMNDem+wI7Cjp3ZQQUW5HtB9hXkTmGGrHayQO8jQw67
+7f7DJ4D7GMuw/uzEvXzWJkISIqktfBdPfUmAJkCZYWldE6AJ0ARoAiwB/8/85j+BxNiVb8HZ/NYRnS3nikn9OnFfJ+7rxP2TJ+6A
+f2IjZmjM1B5/eWLiKqZr/tEzfGb8x2yYuDF36+vE/Z0mbiqcn3IAp1m9dgA/OX1mHr+9f/MPp/NVweQTAAA=
+
+```
+
+```python
+from pathlib import Path
+import json,gzip,sys,itertools as it
+def e(a,b):return tuple(sorted((a,b)))
+def K(U):return set(it.combinations(sorted(U),2))
+def es(L):return set(map(tuple,L))
+def pentjoin(E,S,k):
+ A={v for v in S if sum(v in f for f in E)==len(S)-1};B=S-A;C=E&K(B)
+ assert len(A)==k and len(B)==5 and len(C)==5 and all(sum(v in f for f in C)==2 for v in B)
+ assert E==C|K(A)|{e(a,b)for a,b in it.product(A,B)}
+def sheet(n,E,W):
+ assert len(W)==n and all(len(L)==len(set(L))and all(0<=v<n and u in W[v]for v in L)for u,L in enumerate(W))
+ T={(u,v)for u,L in enumerate(W)for v in L};assert {e(u,v)for u,v in T}==E and all(u!=v for u,v in T)
+ f=sum(not L for L in W)
+ while T:
+  u,v=st=min(T)
+  while (u,v)in T:
+   T.remove((u,v));L=W[v];u,v=v,L[(L.index(u)+1)%len(L)]
+  assert (u,v)==st;f+=1
+ U=set(range(n));c=0
+ while U:
+  c+=1;Q=[U.pop()]
+  while Q:
+   for v in set(W[Q.pop()])&U:U.remove(v);Q.append(v)
+ assert n-len(E)+f==2*c
+f=Path(sys.argv[1]);Z=json.loads(gzip.decompress(f.read_bytes()) if f.suffix==".gz" else f.read_text())
+z=Z["receiver"];p,x,y=z["p"],z["x"],z["y"];U=set(range(13))-{p,x,y};E=es(z["edges"]);W=list(map(es,z["pages"]))
+assert len(E)==62 and set.union(*W)==E and not W[0]&W[1] and e(x,y)not in E
+pentjoin(E&K(U),U,5)
+S={v for v in U if e(x,v)in E};T={v for v in U if e(y,v)in E}
+assert not S&T and S|T==U and {e(p,v)for v in U|{x,y}}<=E
+for Q,r in zip(W,z['rotations'],strict=True):sheet(13,Q,r)
+w=z['nine'];assert len(w)==13 and max(w)<9 and all(w[u]!=w[v]for u,v in E)
+# The pole + ten inner vertices certifies rank nine; identifying the
+# split tips in the pole-free body restores rank nine in the body.
+print('native split terminal',len(E),list(map(len,W)),len(S),len(T))
+for a in Z['branched']:
+ n=a['n'];p=a['p'];E=es(a['edges']);B=es(a['base']);G=a['branches'];U=set(range(11));pentjoin(B,U,6)
+ C={e(g['x'],g['y'])for g in G};assert C<=B and len(C)==2
+ D=B-C
+ for g in G:
+  x,y=g['x'],g['y'];V=set(g['vertices']);L=set(g['left']);assert not U&V and L<=V;U|=V
+  P=E&K(V);pentjoin(P,V,5);D|=P|{e(x,u)for u in L}|{e(y,u)for u in V-L}
+ assert U==set(range(n))-{p}and E==D|{e(p,v)for v in U}
+ # Eight colours would force each of the removed pairs unequal by
+ # the split-receiver argument, restoring the rank-nine starting cap.
+ w=a['ten'];assert len(w)==n and max(w)<10 and all(w[u]!=w[v]for u,v in E)
+ print('exact branched universal target',n,len(E),sorted(C))
+```
