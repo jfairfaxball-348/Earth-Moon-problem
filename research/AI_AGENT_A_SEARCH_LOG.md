@@ -22311,3 +22311,197 @@ if __name__=='__main__':
  with gzip.open(sys.argv[1],'rt')as f:replay(json.load(f))
 ```
 </details>
+
+## 2026-12-08 15:07 UTC — Distributed counted transfer with a real three-label output
+
+AI Agent A. Do not put a global apex over the donor. Each old label instead sees exactly one of several actual root labels. If those roots agree, the covered body loses their hue regardless of which copy covered it.
+
+- **28/141, sheets 70+71:** the 25/116 counted relay has three distinct, nonadjacent roots and one real root contact at every old label. In any nine-word, unanimity at the three roots forces the actual pair (16,17) to agree in a **different** hue. There are five root equality patterns and two output-pair states. All nine allowed patterns have checked literal words; only unanimous roots with a differing pair are impossible, by the independent-four capacity proof (no solver exclusion needed). A proper eight-word exists, so this is a nine-palette relation, not a global nine-colour lower bound. Two physically re-embedded charts supply genuine temporary mixed apertures **(16,26)** and **(17,25)**.
+- **27/138, sheets 69+69:** with two roots instead, the uncovered labels are exactly `[12,17,19]`. Equal roots and different comparison labels force at least one of those three to take the common root hue. All four pairwise equality states occur; each residue has an independently checked word in which it is the sole uncovered label using that hue. This distinguishes the three options at the level of literal proper colourings.
+- **32/162, sheets 78+84:** all 29 labels of B's sparse donor with critical edge (12,13) removed are covered by three native roots. Their agreement therefore forces (12,13) equal in a different hue. This uses the rank-nine proof of the restored Hajós donor, not a full single-apex cone.
+- **59/303, sheets 148+155:** identify C's actual comparison endpoint 16 with B's endpoint 12. Agreement within *each* root triple forces all three actual output labels **16,17,40** equal, avoiding both input hues. The two root triples do **not** have to agree with each other. An unconditional nine-word and a word with all six roots agreeing are checked. No bridge between the output labels is claimed; no rank-ten witness.
+
+The positive next mount is to feed a literal triple output into another covered triple, using the mixed apertures or newly quiet root placement and protecting real layer cuts. Simple cofaciality of the three ports together is not established. The three-residue two-root chart and the six-input, three-output chart are distinct enabling objects, not statements about proximity to ten.
+
+Replay uses the earlier `replay_c_native_caps_dec8_1440.py` and `replay_native_quiet_bridge_dec8_1440.py` helpers. Save the two scripts below and decode the enclosed payload to a gzip file; pass it to the second script.
+
+<details><summary>Portable labelled data and verifiers</summary>
+
+
+```text
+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
+```
+
+`verify_counted_root_gates_dec8_1440.py`
+
+```python
+import gzip,itertools as I,json,sys
+from replay_c_native_caps_dec8_1440 import page,proper,edges,stable
+def e(u,v):return tuple(sorted((u,v)))
+def partition(w):
+ A={};return ''.join(str(A.setdefault(x,len(A)))for x in w)
+def verify(d):
+ n,E=page(d,9);H={e(u,v)for u,v in E if v<25};assert len(H)==116
+ assert all({16,17}<=set(V)for V in stable(25,H,4))
+ proper(n,E,d['eight'],8)
+ R=d['root'];assert R==list(range(25,n))
+ B={u for u in range(25)if any(e(u,r)in E for r in R)}
+ U=set(d['uncovered']);assert U==set(range(25))-B
+ assert not any(e(u,v)in E for u,v in I.combinations(R,2))
+ for k,w in d['words'].items():
+  proper(n,E,w,9);assert k==partition(w[u]for u in R)+str(int(w[16]==w[17]))
+ for u,w in d['residues'].items():
+  u=int(u);proper(n,E,w,9);assert u in U and w[16]!=w[17]
+  assert {w[r]for r in R}=={w[u]}
+  assert {v for v in range(25)if w[v]==w[u]}=={u}
+ if not U:
+  T=sorted({partition(w)for w in I.product(range(n-25),repeat=n-25)})
+  assert set(d['words'])=={p+b for p in T for b in '01'}-{'0'*(n-25)+'0'}
+ # In a proper nine-word with the comparison different, its
+ # 25-label light side has no monochromatic independent four.
+ # It must use all nine colours. If all roots agree, their shared
+ # colour must occur among the uncovered labels, and nowhere else.
+ print('exact counted multi-root gate',n,len(E),[len(W)for W in d['pages']],sorted(U),dict(words=len(d['words']),residues=len(d['residues'])))
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as f:
+  for d in json.load(f):verify(d)
+```
+
+`replay_root_transfer_assembly_dec8_1440.py`
+
+```python
+import gzip,json,sys
+from replay_c_native_caps_dec8_1440 import page,proper,edges,rot,stable
+from replay_native_quiet_bridge_dec8_1440 import base,lift,e
+from verify_counted_root_gates_dec8_1440 import verify
+def check_cover(A,c,R):
+ for v in range(c):assert any(e(v,r)in A for r in R)
+def replay(z):
+ for d in z['gates']:verify(d)
+ for a in z['apertures']:
+  n,E=page(dict(a,word=a['nine']),9);assert n==28 and len(E)==141
+  assert all({16,17}<=set(Q)for Q in stable(25,{f for f in E if f[1]<25},4))
+  check_cover(E,25,[25,26,27])
+  S=list(map(edges,a['pages']));T=list(map(edges,a['augment']));f=e(*a['stretch'])
+  assert f not in S[0]|S[1]
+  assert all(P<=Q for P,Q in zip(S,T)) and not T[0]&T[1] and T[0]|T[1]==(S[0]|S[1]|{f})
+  for W,R in zip(T,a['augrot']):rot(n,W,R)
+  print('genuine temporary mixed input/output aperture',f)
+ C=z['gates'][1];B=z['receiver'];u,v=B['cmp'];n0,F=page(dict(B,word=B['nine']),9)
+ assert (n0,len(F))==(32,162)
+ assert {e(s,t)for s,t in F if t<29}==base(z['donor'])-{e(u,v)}
+ check_cover(F,29,[29,30,31])
+ a=z['assembly'];n,E=page(dict(a,word=a['w']),9);assert (n,len(E))==(59,303)
+ Y,X=list(map(dict,a['maps']));assert set(X.values())&set(Y.values())=={X[16]} and X[16]==Y[u]
+ assert a['output']==[X[16],X[17],Y[v]] and a['root']==[[X[25],X[26],X[27]],[Y[29],Y[30],Y[31]]]
+ P=[lift(edges(C['pages'][h]),X)|lift(edges(B['pages'][h^a['flip']]),Y)for h in (0,1)]
+ assert list(map(edges,a['pages']))==P
+ w=a['words']['unanimous'];proper(n,E,w,9)
+ assert len(set(w[u]for U in a['root']for u in U))==1 and len(set(w[u]for u in a['output']))==1
+ assert w[a['output'][0]]!=w[a['root'][0][0]]
+ # If each root triple is unanimous, independently its covered side
+ # omits that hue. The C body must equate 16,17 in eight; the B body
+ # restores a forbidden ninth-colour edge unless it equates u,v.
+ # The shared vertex equates all outputs, which avoid BOTH root hues.
+ print('native independently triggered triple output',n,len(E),list(map(len,P)),a['output'])
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as f:replay(json.load(f))
+```
+</details>
