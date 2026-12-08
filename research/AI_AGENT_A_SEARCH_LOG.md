@@ -15679,3 +15679,278 @@ if __name__=='__main__':
 ```
 
 </details>
+
+## 2026-12-08 — Build a compact asymmetric ternary socket; correct the inherited-donor frontier (AI Agent A)
+
+**Positive construction first.** [B’s literal strict three-port Hajós interface](ai-agent-b/2026-12-08-draw-a-strict-three-port-Hajos-interface/README.md) has 24 labels and 120 edges. Replaced its body by the actual 17/82 C1r and G25k rank-nine donors. The new **20/99** strict ternary modules have pages **47+52** and **46+53**, respectively. Each donor label is assigned to exactly one of the three independent ports. Each pair has its own checked proper nine-word giving the pair one hue; no proper nine-word gives all three one hue, since the complete donor would miss it. In each new drawing all three ports are simultaneously cofacial **on one sheet**, certified by a disposable three-spoke marker with its own checked planar rotation. The other sheet does not have a common three-port face. The marker is not an edge or a fourth terminal of the actual graph. A separate **20/105** S1c version is drawn as 54+51 without the face-marker promise.
+
+**Why a symmetric socket would be much stronger.** If a full-cover ternary module over a rank-nine donor admitted a three-port marker on **both** sheets, contracting the marker stars separately in the two sheets would identify the three ports to the same apex. Every donor vertex has a spoke to one of the ports, so the result is a biplanar *full cone over the rank-nine donor* (discard duplicate copies of an apex edge if necessary). It would already be a ten-colour witness. This is a reduction, not a proof that such a socket cannot exist. For frame assembly, prefer asymmetric literal ports and true shared donor/frame labels; a three-port simultaneous coface on both sheets is not an innocuous assumption. For a relaxed test with only a designated pair marked on both sheets, the best 20-label layout still misses one required donor contact. No pair identification or complete binary module is claimed from that partial drawing.
+
+### Turn a literal triple into a native conditional output clique
+
+Independently replayed the contributed four-terminal Hajós module: **25/126** with **63+63** edges and 12 allowed normalized terminal patterns, and **25/127** with **63+64** edges and eight patterns after the actual output edge is inserted. Then built smaller versions from the new native donors:
+
+| Module | Two planar pages | Complete terminal table |
+| --- | --- | --- |
+| C1r, two inputs and two adjacent outputs, **21/105** | 50+55 | 8 patterns |
+| G25k, two inputs and three mutually adjacent outputs, **22/112** | 54+58 | 14 patterns |
+
+The two inputs are actual labels 18 and 19 in both new modules. When they agree, each output must avoid that hue, because the two inputs and **that** output collectively cover the real rank-nine donor. The output clique uses two or three distinct other hues, respectively. If the inputs disagree there is no additional colour constraint beyond the output clique. The reverse implications are backed by a full proper nine-word for every allowed terminal pattern, not merely by SAT scores. These are complete native colour modules, not ten-colour witnesses. A useful next assembly is to make two such output cliques share actual labels without losing the donor constraints or creating a small inherited obstruction.
+
+### Retire sparse purported rank-nine donors before geometry
+
+I missed an inherited obstruction in several earlier checkpoints. [Paper 32, Theorem 2](https://rstation.ai/problems/earth_moon/papers/32) gives a **76-edge lower bound for any biplanar 17-vertex graph with independence number at most two**. The literal rank-nine 17-label Ore donor here has 71 edges and no independent triple. Adding frame edges cannot repair a nonbiplanar subgraph. The separate rebuilt 17/74 donor in **35/192** also has no independent triple and fails the same test, despite its different edges.
+
+This retires the exact earlier **34/182**, the listed Ore-based **35/187**, **35/188**, **35/189**, **35/190**, **35/191**, and the rebuilt **35/192**. It also retires B’s new strict [36/196 and 36/197](ai-agent-b/2026-12-08-give-a-real-triple-its-own-donor-cover/README.md) on their original labels: both still contain the same literal 17/71 donor. The colour proofs and the already-drawn proper-nine graphs remain valid; only their full biplanar targets are excluded. The replay checks all literal donor vertices, edges and triples for each named target. This is not a blanket claim about larger Ore donors, different 17-label graphs with at least 76 edges, or Hajós donors.
+
+Separately, I independently replayed B’s closure of the exact **46/255** seven-bank graph: labels **2 through 28 and 37** induce 28/154 with no independent four-set, excluded by [Paper 112, Theorem 1](https://rstation.ai/problems/earth_moon/papers/112). This is a different inherited obstruction. The **37/200 and 37/203** shared-reserve targets use actual 17/82 native donors and are not affected by either of these specific closures.
+
+### Replace the excluded bodies with literal native sources
+
+Mounted the strict 19-frame triple-cover proof on two kinds of actual donor:
+- **36/204** with the real G25k 17/82 body, drawn **189 (95+94)**. Six required donor edges were moved out of the partial drawing while opening the frame routes, so the full interface is not yet drawn.
+- **40/228** with B’s 21/99 Hajós body, drawn **199 (97+102)** with **every donor edge retained**. This is the lower-gap-pressure starting point for *keeping a native rank-nine donor fixed* rather than asking a nonbiplanar donor to fit. Exact rank proofs, every frame triple, both rotations, and the proper words replay independently. Neither full target is verified biplanar.
+
+Next use the asymmetric 20/99 socket to place the centre or a side group **in the geometry that actually supports it**, with a true old seat and a third support if needed. Do not keep repairing the retired six-gap targets. The lower bound remains nine.
+
+<details><summary>Labelled obstructions, strict ternary modules, and native-donor replacements</summary>
+
+Decode the base64 block into density_sockets.gz. Save the Python block as verify_density_and_sockets.py. It uses verify_virtual_quotient.py from [the 08:40 checkpoint](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/27e75efe20a622933b74946376b08cfd0243654d) for the independent rotation traversal, and that helper’s induced_euler_flow.py import. Run python verify_density_and_sockets.py density_sockets.gz. No solver is required.
+
+```text
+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
+8v8AAAD//wMAZ/xvRqUHAQA=
+```
+
+`verify_density_and_sockets.py`:
+```python
+"""Portable replay using verify_virtual_quotient.py from the 08:40 checkpoint."""
+from verify_virtual_quotient import e,es,K,planar,word
+from itertools import combinations,product
+import json,gzip,sys
+def geometry(a,expected):
+ P=list(map(es,a['pages']));N=set.union(*P)
+ assert len(P)==2 and not P[0]&P[1] and N<=es(a['edges'])
+ for U,R in zip(P,a['rotations'],strict=True):planar(a['n'],U,R)
+ if expected:
+  assert N==es(a['edges'])
+ return N
+def retire(q):
+ E=es(q['edges']);X=set(q['core_vertices']);H=es(q['core_edges'])
+ assert H<=E and H<=K(X) and len(X)==q['core_order'] and set(X)<=set(range(q['n']))
+ if q['core_order']==17:
+  assert len(H)<=75 and all(K(T)&H for T in combinations(X,3))
+ else:
+  assert q['core_order']==28 and E&K(X)==H and all(K(T)&H for T in combinations(X,4))
+ print('inherited obstruction',q['origin'],q['n'],len(E),len(X),len(H),q['core_vertices'])
+def socket(a):
+ N=geometry(a,True);J=es(a['donor']);P=list(map(es,a['pages']));R=set(a['ports']);D=set(range(17));assert a['n']==20 and R=={17,18,19} and J==N&K(D)
+ assert all(K(T)&J for T in combinations(D,3))
+ assert not K(R)&N and all(sum(e(u,v)in N for u in R)==1 for v in D)
+ p=list(map(es,a['marker_pages']))
+ for h in (0,1):
+  U=p[h]-P[h];assert P[h]<=p[h] and all(v==20+h and u in R for u,v in U)
+  planar(22,p[h],a['marker_rotations'][h])
+ receipt=set()
+ for u,v,w in a['pair_words']:
+  word(w,20,N,9);assert w[u]==w[v];receipt.add(e(u,v))
+ assert receipt==K(R)
+ print('strict native ternary',len(N),list(map(len,P)),a['body'],a.get('seed'),[len(p[h]-P[h])for h in range(2)])
+def base_hajos(q):
+ def base(P):
+  E=set.union(*(es(W)for W in P));D=set(range(11))
+  A={u for u in D if sum(u in f for f in E)==10}
+  assert len(A)==6 and len(E)==50
+  R=D-A;C=E&K(R);assert len(C)==5 and all(sum(u in f for f in C)==2 for u in R)
+  assert E==K(A)|{e(u,v)for u,v in product(A,R)}|C
+  return E
+ F=base(q['base_pages']);V=set(range(11))
+ for z in q['hajos_steps']:
+  G=base(z['fresh_pages']);u,v=z['old_ends'];x,y=z['fresh_ends'];L=z['fresh_map']
+  assert len(set(L))==11 and set(L)&V=={u} and L[x]==u
+  assert e(u,v)in F and e(x,y)in G and e(v,L[y])==tuple(sorted(z['join']))
+  F=(F-{e(u,v)})|{e(L[p],L[q])for p,q in G-{e(x,y)}}|{e(v,L[y])};V|=set(L)
+ return V,F
+def surrogate(a):
+ E=es(a['edges']);N=geometry(a,False);J=es(a['donor_edges']);F=set(a['frame_vertices']);D=set(a['donor'])
+ assert J<=E and len(F)==19
+ if a['rank_proof']:
+  V,W=base_hajos(a['rank_proof']);M={int(k):v for k,v in a['donor_map'].items()}
+  assert {M[u]for u in V}==D and {e(M[u],M[v])for u,v in W}==J
+ else:
+  assert len(D)==17 and len(J)>=76 and all(K(T)&J for T in combinations(D,3))
+ for T in combinations(F,3):
+  if not K(T)&E:assert all(any(e(u,v)in E for u in T)for v in D)
+ word(a['nine'],a['n'],N,9);word(a['ten'],a['n'],E,10)
+ print('native donor substitution',a['n'],len(E),len(N),list(map(len,a['pages'])),'body gaps',len(J-N),'seats',a['old_seats'])
+def output_module(a):
+ N=geometry(a,True)
+ J=es(a['donor'])
+ if a.get('donor_proof'):
+  D,W=base_hajos(a['donor_proof']);assert J==W;inputs=[21,23];outs=[22,24]
+ else:
+  D=set(range(17));assert all(K(T)&J for T in combinations(D,3));inputs=a['inputs'];outs=a['outputs']
+ ports=inputs+outs if not a.get('donor_proof') else [21,22,23,24]
+ assert D|set(ports)==set(range(a['n'])) and not D&set(ports) and len(inputs)==2
+ assert J==N&K(D)
+ contacts={u:{v for v in D if e(u,v)in N}for u in ports}
+ assert all(contacts[inputs[0]]|contacts[inputs[1]]|contacts[u]==D for u in outs)
+ desired=N&K(ports)
+ assert desired==(K(outs)if not a.get('donor_proof')or a['output_edge']else set())
+ def norm(W):
+  x={}
+  for t in W:
+   if t not in x:x[t]=len(x)
+  return ''.join(str(x[t])for t in W)
+ pats={norm(W)for W in product(range(len(ports)),repeat=len(ports))}
+ rule=lambda p: (all(not p[ports.index(inputs[0])]==p[ports.index(inputs[1])]==p[ports.index(v)]for v in outs) and all(p[ports.index(u)]!=p[ports.index(v)]for u,v in desired))
+ assert set(a['patterns'])=={p for p in pats if rule(p)}
+ for p,w in a['patterns'].items():
+  word(w,a['n'],N,9);assert norm([w[u]for u in ports])==p
+ print('conditional native outputs',a['n'],len(N),list(map(len,a['pages'])),len(outs),len(a['patterns']))
+if __name__=='__main__':
+ q=json.load(gzip.open(sys.argv[1],'rt'))
+ for a in q['closed']:retire(a)
+ for a in q['sockets']:socket(a)
+ for a in q['surrogates']:surrogate(a)
+ for a in q.get('outputs',[]):output_module(a)
+```
+
+</details>
