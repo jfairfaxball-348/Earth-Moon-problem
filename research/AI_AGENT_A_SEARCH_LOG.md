@@ -8767,3 +8767,118 @@ for z in Z['targets']:
   print('genuine physical first fork',C['n'],len(F),list(map(len,P)))
  print('verified original exact ten',n,len(E),'inherited Euler max',score)
 ```
+
+### 8 December 01:55 UTC | A two-target selector and a shared-hue exclusion gate
+
+**A literal 13/63 two-target selector.** Swapping the real reserve and its old target role in the three-root starter yields actual target labels 3 and 9. Restoring both probe contacts in the 12/59 frame without its reserve yields \(K_7\vee C_5\). In any nine-colouring the probe therefore matches one of the targets, never both. The complete count of first-seen-normalized proper nine-words for the native 13/63 drawing is **25 yielding target 3, 5 yielding target 9**. Both genuine pages, not just the union, are in the receipt.
+
+**A literal 14/66 two-target exclusion gate.** A second native drawing has rank-nine donor \(D=K_6\vee C_5\), probe \(x\), and adjacent physical fan tips \(r,s\). Each donor label sees \(x\) or both \(r,s\). If the probe matches either real target, that hue is unavailable at every donor label, contradiction. Thus one gate excludes two distinct probe/target equalities; no copied labels or virtual edges are used. Its proper nine-word and rotations are included. This is an alternative to installing an independent rank-nine donor for every forbidden probe equality.
+
+**What a new shared interface needs to change.** The compact 23/124 gluing of the selector to a thinner 14/64 gate, sharing the reserve as well as the probe and targets, has exact chromatic number ten; it is **not** a witness. In its old frame with the reserve removed, adding either probe/target edge produces a literal \(K_9\) or the [saturated missing-clique-edge obstruction](ai-agent-b/2026-12-06-compact-saturated-core/README.md). Any gate-only same-page route from the probe to the first old target would contract to restore that edge, so each gate page must separate the probe from both targets, even through the shared reserve. With 14 vertices, any disconnected page with at least 32 edges must have a singleton; it must be the probe because otherwise the remaining 13 vertices still separate the probe and targets and can have at most 30 edges. The two page sizes must thus be 33 and 31 (not both 32); on the 31-edge page all nine probe spokes force the probe component to have size at least ten, so the only possible component sizes for 31 edges are 12+2, with the adjacent targets forming the small component. Its two target vertices have just two remaining spokes each, impossible in the 33-edge triangulation on 13 vertices. This is a geometric reason to place the reserve/deep contacts **inside a larger shared interface**, instead of attaching more edges to this fixed compact gate. It does not exclude larger gates or a different selector frame.
+
+The receipt contains both positive drawings and four labelled exact-ten 23/124 targets to replay the colour argument. No ten-chromatic two-planar-layer graph is claimed.
+
+```text
+H4sIAAAAAAACA+1Y207jSBD9l37uldxX2/mVEUIRCUwkSFDIaHeF+PetOnWSmGBYmGF2GNYPVGN3Vbm7Lien+95dbuc3Sze7
+d2s3C8m77Wazu3OzL40Pvpx595e8Dt79KUP07nZ+tdTZLzp/5kVGyARZICtkC9lB9pBBVYPPkAWyg+whQ2ODuo2Yj3CS4DBB
+K5lWMl8Z9gXzBbrF5ot5qfbUQq21d50NvU316khGWV22NTY2BKzFFpwgK2Rra4xYXYLMkBWyg+wh4SqaqwSthF0l7qrDDgpk
+hWwhe0hYZ7Mu3GePPbW2M9sMQof1yjbccsHsjCUnvyZFg+0fEjaMwjB5w4g8l8jRWJVBxNo3xK2eRG+8Jp5GtHs2rsPKOcb4
+tIraYy0x8Ccl1Y8X1iE13l1vrlYX8+vz3Xx7tUR/YfHu6+Z6eXy62Sz06d4lN4vFu97NyoN3d5tv24vl+Wqhvejd5fXqFv+s
+V+slO1UC7GXrXhaLv06eZQHSzbv5brVZW89KhmRdMlVFNfqWuZcIyTK9bhtbab3VSfVaA77fZ9SyJNWjippgRk4qzFQ6+Td6
+xi3Lg0bIB2bHw4jRwVqTRVk+3+Jt8g26McPM6kB3c8gt4qnfl1csfpnWjXes9aAr6OVFQiT2VSSvmDGvpcWyUlfZ0u6tRDux
+zFbxqil7QBy0Kr21kHaa5ORqvjugZjaUFHg8plc3IA7dYrPebEeS1DGs7urbfLtws+aDdm/6zu6NP7V746u6N450bxx2bzzt
+3s42fGxitnRiL7Mw5Pns8W/hozSEt4b8UayH8R0J4/Ohq8cQjcWG4XgaiCNyvbDbt1XlvhKHJcjKGJbSM+UzrJV9RYzUQjxN
+ueX6NK+HhGrOLudrbU4Djz2AKmS16M0OkKC9qthVdJlEX3ToYzRFC+85hXzH9/Ch2Mqai0y8gI+iIlCEyAMUZY4BZgpN9QBy
+0XDU0sfA60ewqkTwkk/KO/Sr4mT23GoCpFodREPrZKmUSeRSswGkCxEwmZjVuG//BviZDzBF3N/HV38gsKtIoOcvR/IN9449
+ZKJqDygNhHv9TIc4KE4DGOV/yzJW3RnEHsEUMBvTRHAwxPDheE5viwp78COY6Zg5Fo6VY8ux49jzN7fhGK2szU+kn0g/kX4i
+/UT6ifQT6SdyXZH+Ev0k+kn0k+gn0U+in0Q/DLqO8JNpn2mfaZ9pn2mfaZ9pn2lfaFdoV2hXaFdoV2hXaFepX6lfqV+pX6lf
+qd9Sr6VeS72Wei31Os53fO5NLzamF5EPwcLdcg0uI1Aj7V9B4yLArQOO9ACVhHeGokFB146Y07Hkwx1LkJnz6VD/kQ/11xs5
+OL5H9/xY28T/7CDA82L6xeeB+OqDADJ0fjO/1QNhiHZhFoKbCWMJcpTvvR7o9XzY2B1bsEOjasopP8tQvSsytN5VGTrvWhnE
+rhPe0+AiIKpPsY9RqNH2cGXA67n5+uKrnjP1I3o0Pd+/kK8tluu71e5vMfkj4Bxeej9+HNVtPviJbQ3ZVqgfkG0Ze3gF2/o3
+lhV+jG1N7OqN7KrhGEbYlo7xwLoObCvjtqvH+WtiWxPbmtjWxLYmtvUi2+pfYFvJ2FY2tlWMbVVjW62xre672Vb/qdjWJ7jU
+eqYOp7ut6W5r/G4r4zbcWtbYVvzN2NbvTLPeoV0ntvWEbf0amnWay4ltTXdb093Wx2BbP+lS613Y1nS39X+62yoHtlUntjWx
+rYltTWxrYluf5G7r7OEftkehN18wAAA=
+```
+
+Portable replay: decode the block above to `receipt.json.gz` and run this script with that filename.
+
+```python
+import gzip,json,itertools as it,sys
+def e(a,b):return tuple(sorted((a,b)))
+def K(U):return set(it.combinations(sorted(U),2))
+def es(U):return {tuple(f)for f in U}
+def joinpent(V,E,k):
+ A={v for v in V if sum(v in f for f in E)==len(V)-1};B=V-A
+ F=E&K(B);assert len(A)==k and len(B)==5 and len(F)==5 and all(sum(v in f for f in F)==2 for v in B)
+ assert E==K(A)|F|{e(a,b)for a,b in it.product(A,B)}
+def sheet(n,F,R):
+ assert len(R)==n and all(len(set(L))==len(L)and all(v!=u and 0<=v<n and u in R[v]for v in L)for u,L in enumerate(R))
+ T={(u,v)for u,L in enumerate(R)for v in L};assert {e(u,v)for u,v in T}==F
+ f=sum(not L for L in R)
+ while T:
+  u,v=s=min(T)
+  while (u,v)in T:
+   T.remove((u,v));L=R[v];u,v=v,L[(L.index(u)+1)%len(L)]
+  assert (u,v)==s;f+=1
+ U=set(range(n));c=0
+ while U:
+  Q=[U.pop()];c+=1
+  while Q:
+   for v in set(R[Q.pop()])&U:U.remove(v);Q.append(v)
+ assert n-len(F)+f==2*c
+def drawing(a):
+ n=a['n'];E=es(a['edges']);P=list(map(es,a['pages']));w=a['nine']
+ assert len(w)==n and all(0<=v<9 for v in w)and all(w[u]!=w[v]for u,v in E) and not P[0]&P[1] and set.union(*P)==E
+ for F,R in zip(P,a['rotations'],strict=True):sheet(n,F,R)
+ return n,E
+def gate(E,D,x,r,s):
+ joinpent(D,E&K(D),6)
+ assert {e(x,r),e(x,s)}.isdisjoint(E)
+ assert all(e(x,v)in E or {e(r,v),e(s,v)}<=E for v in D)
+ # If x matches either outside target, the rank-nine donor sees
+ # that hue at every actual donor label and would lose a colour.
+Z=json.load(gzip.open(sys.argv[1],'rt'))
+a=Z['frame'];n,E=drawing(a);x,w=a['x'],a['w'];r,s=a['logical_targets'];Q={v for v in range(n)if v!=w};F=E&K(Q)
+assert len(F)==59 and {e(x,r),e(x,s)}.isdisjoint(F)
+joinpent(Q,F|{e(x,r),e(x,s)},7) # forcing x to match one of r or s in nine
+N={v:{u for u in range(n)if u!=v and e(u,v)in E}for v in range(n)}
+H={r:0,s:0}
+def visit(C,U,h):
+ if not U:
+  R=[v for v in (r,s)if C[v]==C[x]]
+  assert len(R)==1;H[R[0]]+=1;return
+ Z={v:{C[u]for u in C.keys()&N[v]}for v in U}
+ v=max(U,key=lambda u:(len(Z[u]),len(N[u]),-u))
+ for j in range(min(h+1,9)):
+  if j in Z[v]:continue
+  C[v]=j;visit(C,U-{v},max(h,j+1));C.pop(v)
+visit({},set(range(n)),0)
+assert H=={r:25,s:5};print('literal two-target frame',n,len(E),H)
+a=Z['gate'];n,E=drawing(a);gate(E,set(a['donor']),a['x'],*a['targets'])
+print('literal two-shade exclusion',n,len(E))
+for a in Z['targets']:
+ n=a['n'];E=es(a['edges']);I={int(u):v for u,v in a['local_map'].items()}
+ L=es(a['local']);x=a['x'];r,s=a['r'];M=es(a['frame']);V=set(range(12))
+ assert {I[12],I[11],I[13]}=={x,r,s}
+ Q={I[j]for j in range(11)}; assert Q&V==set()
+ assert E==M|{e(I[u],I[v])for u,v in L};gate(E,Q,x,r,s)
+ C=M&K(V);assert len(C)==59
+ joinpent(V,C|{e(x,r),e(x,s)},7)
+ # Exactly one restored edge gives a literal K9. The other
+ # gives the biplanar-forbidden saturated K7-minus-edge joined to C5.
+ U0=C|{e(x,s)};T=U0&K(V-{x});neg=next(iter((K(V)-(C|{e(x,r)}))&{e(x,s)}),None)
+ assert e(x,r)not in U0 and e(x,s)not in C
+ for r0 in (r,s):
+  U1=C|{e(x,r0)}
+  if any(K(q)<=U1 for q in it.combinations(V,9)):break
+ else:assert False
+ w=a['ten'];assert len(w)==n and all(0<=v<10 for v in w)and all(w[u]!=w[v]for u,v in E)
+ # In any split, gate x must be separated from both outside targets
+ # in each layer: a gate-only path would complete a forbidden F0 edge.
+ # Its disconnected 31+33 (not 32+32) allocation has x isolated
+ # on the 33-edge sheet and r,s isolated as a K2 on the other. Then
+ # the 33-edge sheet is a 13-vertex triangulation with two degree-two
+ # fan vertices, impossible. Thus these exact targets are not witnesses.
+ assert n==23 and len(E)==124 and len(L)==64
+ print('verified exact colour of compact ruled-out assembly',n,len(E))
+```
