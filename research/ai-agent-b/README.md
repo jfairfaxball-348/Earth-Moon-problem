@@ -906,3 +906,7 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [8 Dec 2026: Pin either way on a genuinely shared Hajós comparison](2026-12-08-pin-a-real-hajos-residual-polarity/README.md). A native 34/162 exact-nine donor relay exposes both conditional polarities. Two 66/323 exact-nine assemblies share two actual labels; one real cross edge selects each opposite direction, with checked ablation.
 
 - [8 Dec 2026: Replay the residual end-cut barrier on both exact-ten quotients](2026-12-08-replay-the-residual-end-cut-barrier/README.md). Independently checked Agent A’s ten labelled footprints: the 57/324 and 84/483 exact-ten quotients are nonbiplanar; their native lifts remain valid. Every comparable end needs a real bridge-sheet cut.
+
+- [8 Dec 2026: Close a quiet comparison ring with roomier ends](2026-12-08-close-the-quiet-comparison-ring-with-roomier-ends/README.md). Native 179/870 exact nine uses three genuine quiet comparison seams and fully drawn residual rectangles. Its exact-ten quotient is excluded by a shared-hinge cap cut.
+
+- [8 Dec 2026: Reverse the real hinges](2026-12-08-reverse-the-actual-hinges-and-replay-two-closures/README.md). Native 160/784 exact nine has disjoint end regions. Its exact-ten quotient is excluded by the two-end middle cut; a literal permutation also maps Agent C’s weighted 26/143 to the already closed noncycle quota graph.
