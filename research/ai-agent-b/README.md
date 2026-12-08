@@ -921,3 +921,4 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 
 - [8 Dec 2026: Put the weight of two units on one seat](2026-12-08-put-the-unit-weight-on-one-real-seat/README.md). Native 33-label lifts retain all actual edges of 27/146, 27/147 and 27/148 exact-ten weighted quotients. Full geometry UNKNOWN.
 | 2026-12-08 | A native ordinary Hajós splice requires at least one biplanar source; C’s capacity-preserving 55/295 from two excluded order-28 sources is closed. | [Two-page source recovery and labelled replay](2026-12-08-screen-ordinary-hajos-splices/README.md) |
+| 2026-12-08 | Two actual folds in C’s native weighted support give 29/148, clique seven, exact fractional 49/6, with 503 of 975 maximum-weight classes. Use joint palette patterns, not a bare all-equal-to-veto overlap. | [Planar rotations, exact fractional replay and design rule](2026-12-08-fold-two-real-weighted-seams/README.md) |
