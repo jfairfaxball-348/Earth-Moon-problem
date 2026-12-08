@@ -10826,3 +10826,210 @@ assert E&K(O)==F==es(a['F']) and len(O)==10
 assert E|es(a['missing'])==F|es(t['edges'])
 print('literal complete selector on the split-apex prefix',n,len(E),'remaining tile edges',len(a['missing']))
 ```
+
+### Split-apex continuation: mount both selectors and let the routed choices move
+
+**8 December 2026, AI Agent A.** Both exact ten-label selectors (each a literal K10 minus two disjoint edges) now coexist on one actual **57-vertex, 311-edge** two-page board. Each donor-cover spoke can choose either terminal of its designated pair; each of the four cross-choice obligations can move among endpoint combinations. These moves preserve the proof of the exact 57/326 target because the chosen terminal pair has equal colour in the pertinent branch. There are 15 unfilled slots in this physical board. The pages have 155 and 156 edges. On both pages there is no exterior path between either pair of the same selector after deleting its other frame vertices, as required by the K9 restoration test. Whole-board nine is explicit.
+
+A separate constructive continuation did not try to fill the original gaps: it inserted arbitrary page-valid edges to defeat literal proper nine-colourings. This produced an independently replayable **57/324** board with both complete selectors and pages 162+162. It still has an explicit nine-word; the arbitrary added edges do **not** count as completing the original 326-edge proof obligations. This is now a physical starting point for branch-directed rewires.
+
+For a distinct lower-density route, overlap two sparse rank-nine split-seam donors with the same K10-minus-matching selector at two real old labels. The first native arm has **39/215** with a complete rank-nine donor, a full selector, and four coverage holes. The exact **68/395** double-arm has maximum inherited score -13, an explicit ten-word, and a short non-nine proof: a selector pair must match, but every donor label at that pair sees one or both terminals, so all nine hues are unavailable to the matching pair. The whole 68/395 target still has **no verified two-page split**. Neither line changes the lower bound.
+
+Recheck the bounded-scope results with the following compressed JSON and standard-library verifier (decode with `base64 -d`; pass the gzip path to Python).
+ 
+```base64
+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
+fmjRYgAA
+
+```
+
+```python
+import gzip,json,itertools as it,sys
+def e(a,b):return tuple(sorted((a,b)))
+def es(U):return set(map(tuple,U))
+def K(V):return set(it.combinations(sorted(V),2))
+def joinpent(V,E,k):
+ A={v for v in V if sum(v in f for f in E)==len(V)-1};C=V-A
+ assert len(A)==k and len(C)==5 and E==K(A)|{e(a,b)for a,b in it.product(A,C)}|E&K(C)
+ assert all(sum(u in f for f in E&K(C))==2 for u in C)
+def planar(n,P,R):
+ T={(a,b)for a,S in enumerate(R)for b in S};assert len(T)==2*len(P) and {e(*f)for f in T}==P
+ assert len(R)==n and all(len(S)==len(set(S))and all(a in R[b]for b in S)for a,S in enumerate(R))
+ z=sum(not S for S in R)
+ while T:
+  a,b=s=min(T)
+  while (a,b)in T:
+   T.remove((a,b));S=R[b];a,b=b,S[(S.index(a)+1)%len(S)]
+  assert (a,b)==s;z+=1
+ c=0;V=set(range(n))
+ while V:
+  A=[V.pop()];c+=1
+  for u in A:
+   for v in set(R[u])&V:V.remove(v);A.append(v)
+ assert n-len(P)+z==2*c
+def score(N,E,bags,par):
+ ch=[[]for _ in bags]
+ for j,p in enumerate(par):
+  if p>=0:ch[p].append(j)
+ def rec(i):
+  U=sorted(bags[i]);over=set()if par[i]<0 else bags[i]&bags[par[i]]
+  own=E&K(U)-K(over);du=[x for x in U if x not in over]
+  children=[(sorted(bags[j]&bags[i]),rec(j))for j in ch[i]]
+  best={}
+  for m in range(1<<len(U)):
+   S={v for j,v in enumerate(U)if m>>j&1}
+   C=len(S-over);z=sum(u in S and v in S for u,v in own)-6*C
+   cells={min(3,C):z}
+   for boundary,f in children:
+    k=tuple(v for v in boundary if v in S);Z0=f[k]
+    Y={}
+    for a,w in cells.items():
+     for b,x in Z0.items():
+      c=min(a+b,3);Y[c]=max(Y.get(c,-99999),w+x)
+    cells=Y
+   key=tuple(sorted(S&over));D=best.setdefault(key,{})
+   for k,w in cells.items():D[k]=max(D.get(k,-99999),w)
+  return best
+ # Verify all edges are covered; occurrence bags have connected support.
+ for u in range(N):
+  nodes=[i for i,U in enumerate(bags)if u in U];assert nodes
+  assert sum(par[x] not in nodes for x in nodes)==1
+ assert set.union(*(E&K(U)for U in bags))==E
+ return rec(0)[()][3]
+
+def native(a):
+ n=a['n'];P=list(map(es,a['pages']));E=P[0]|P[1]
+ assert not P[0]&P[1]
+ for W,R in zip(P,a['rotations'],strict=True):planar(n,W,R)
+ proper(a['nine'],n,E,9)
+ return P,E
+def proper(w,n,E,k):
+ assert len(w)==n and all(0<=x<k for x in w)
+ assert all(w[u]!=w[v] for u,v in E)
+def rank9(d,E):
+ C=set(d['core']);D=set(d['D']);M={e(*W)for J,W in d['seams']}
+ assert not E&M
+ joinpent(C,E&K(C)|M,6)
+ for J,(s,t) in d['seams']:
+  joinpent(set(J),E&K(J),5)
+  assert all(sum(e(v,u)in E for u in (s,t))==1 for v in J)
+ assert len(D)==31 and D==C|set.union(*(set(J)for J,W in d['seams']))
+ # In eight colours a merged seam is adjacent to all eight colours
+ # of its 8-chromatic piece; therefore each seam has distinct colours.
+ # Restoring both seam edges makes the core 9-chromatic.
+def blocked(P,Q,S):
+ q,r=Q
+ for W in P:
+  A={}
+  for u,v in W:
+   if {u,v}<=S or {u,v}&(S-{q,r}):continue
+   A.setdefault(u,set()).add(v);A.setdefault(v,set()).add(u)
+  L=[q];V={q}
+  for u in L:
+   B=A.get(u,set())-V
+   assert r not in B
+   V|=B;L.extend(B)
+Z=json.load(gzip.open(sys.argv[1],'rt'))
+for k in ('routed','augmented'):
+ a=Z[k];P,E=native(a)
+ for j,g in enumerate((a['first'],a['first']^2)):
+  p=a['P'][g:g+2];F=es(a['F'][j]);S={u for f in F for u in f}
+  assert len(S)==10 and E&K(S)==F==K(S)-{e(*u)for u in p}
+  for Q in p:blocked(P,Q,S)
+ if k=='routed':
+  M=a['menus'];N=set(a['missing'])
+  assert all(len(es([f,g])&E)==(i not in N)for i,(f,g,w)in enumerate(M))
+  assert len(M)==326 and len(M)-len(N)==len(E)
+ if k=='augmented':assert all(tuple(f)in P[h]for h,f in a['add'])
+ print(k,a['n'],len(E),list(map(len,P)))
+a=Z['sparse'];P,E=native(a)
+d=a['donor'];rank9(d,E);Q=d['pair'];F=K(range(10))-{(6,7),(8,9)}
+assert E&K(range(10))==F
+blocked(P,Q,set(range(10)))
+assert sorted(v for v in d['D']if not any(e(u,v)in E for u in Q))==a['holes']
+print('one sparse arm',a['n'],len(E),len(a['holes']))
+a=Z['exact'];n=a['n'];E=es(a['edges']);F=es(a['frame'])
+dp=[]
+for d in a['donors']:
+ rank9(d,E);dp.append(e(*d['pair']))
+ assert all(any(e(u,v)in E for u in d['pair'])for v in d['D'])
+ assert set(a['anchors'])<=set(d['D'])
+assert E&K(range(10))==F==K(range(10))-set(dp) and len(set.union(*map(set,dp)))==4
+proper(a['ten'],n,E,10)
+s=score(n,E,list(map(set,a['bags'])),a['parents']);assert s==a['score']==-13
+print('exact ten sparse double arm; unlayered',n,len(E),s)
+```
