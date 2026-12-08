@@ -22652,3 +22652,201 @@ if __name__=='__main__':
  with gzip.open(sys.argv[1],'rt')as f:check(json.load(f))
 ```
 </details>
+
+## 2026-12-08 15:30 UTC — A real bridge joins two independent three-input locks
+
+AI Agent A. Applying the [shared Critical Bridge direction](https://github.com/jfairfaxball-348/Earth-Moon-problem/blob/6f635e0ae2a0c515615cfb94b8d3f48b5b6427b6/research/shared/README.md), I kept the known native 28/141 counted side and rephased B's covered 29-label broken Hajós donor **subject to a real page cut**. Its gap endpoints are separated on the bridge page after all 29 coverage contacts have been placed. This lets the new bridge be added even though the counted side's output pair is not cofacial.
+
+**Native exact-nine 59/304 and 58/304, both pages 151+153.** The input consists of two actual triples. Under nine colours, each triple can be unanimous separately. They cannot both be unanimous, even in different hues on the 59-label version: each triple independently excludes its hue from its own covered body; the counted side forces its output pair equal under eight, and the broken Hajós side forces its gap equal under eight. A genuine shared hinge then makes the two other output vertices equal, contradicting the **literal** bridge. All **24 of the other 25** pairs of three-port equality patterns have explicit proper nine-words, and the same bridge argument with no root assumptions excludes every global eight-word.
+
+The 58/304 version uses **two actual shared vertices**: the old hinge and roof label **26**, which is a member of both input triples. I mounted the counted side's existing mixed aperture (16,26) on a real right-side root-to-hinge edge. That right root is isolated on the opposite sheet; on the bridge sheet it lies on the hinge side of the separating cut. Thus the aperture becomes the one real shared interface edge and the bridge still lies in the detached component. The literal input triples are (25,26,27) and (56,26,57), with bridge (17,40). None of their ten boundary pairs has an individually forced equality or inequality under nine, but the joint unanimity state is excluded. This is the higher-order correlation, not a two-terminal quiet comparator masquerading as a witness.
+
+The next construction should use this actual mixed seam to connect the joint table to another native module. A tree of unconstrained pair interfaces does not provide a contradiction. No lower-bound change.
+
+Replay uses the standard-library helpers from the earlier counted and quiet-bridge entries. Decode the payload as gzip and pass it to the verifier below.
+
+<details><summary>Exact graph, embeddings and joint 24-state tables</summary>
+
+```text
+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
+dfz/JoVqprjz1H39+v+EmGaY25oAAA==
+```
+
+```python
+import gzip,json,sys,itertools as I
+from replay_c_native_caps_dec8_1440 import page,proper,stable,edges,rot
+from replay_native_quiet_bridge_dec8_1440 import base,e,lift,reach
+from verify_counted_root_gates_dec8_1440 import partition
+def verify(z,b):
+ C=z['left'];B=z['right'];n,E=page(dict(z,word=next(iter(z['words'].values()))),9)
+ assert len(E)==304 and n in (58,59)
+ H=edges(C['edges']);J=edges(B['edges']);F={f for f in H if f[1]<25}
+ x,y=B['cmp'];h=z['quiet_page'];M=dict(z['map']);Q=base(b)
+ assert {f for f in J if f[1]<29}==Q-{e(x,y)}
+ assert e(x,y)in Q
+ assert M[x]==16 and z['bridge']==list(e(17,M[y]))
+ common=set(M.values())&set(range(28))
+ if n==59:assert common=={16}
+ else:
+  q=B['anchor'];assert common=={16,M[q]} and z['left']['stretch']==[16,M[q]]
+  V=list(map(edges,B['pages']));assert e(x,q)in V[h] and not any(q in f for f in V[h^1])
+  assert not reach(V[h],q,y)
+  for G,A in zip(list(map(edges,C['augment'])),C['augrot']):rot(28,G,A)
+ U=[edges(W)for W in B['pages']]
+ assert not reach(U[h],x,y)
+ assert all({16,17}<=set(T)for T in stable(25,F,4))
+ assert all(any(e(u,v)in H for v in (25,26,27))for u in range(25))
+ assert all(any(e(u,v)in J for v in (29,30,31))for u in range(29))
+ S=[edges(W)for W in C['pages']]
+ W=[S[j^z.get('left_flip',0)]|lift(U[j],M)|({e(17,M[y])}if j==h else set())for j in range(2)]
+ assert list(map(edges,z['pages']))==W
+ assert W[0]|W[1]==E and not W[0]&W[1]
+ R=[[25,26,27],[M[v]for v in (29,30,31)]]
+ assert z['root']==R
+ Z=['000','001','010','011','012']
+ assert set(z['words'])=={a+b for a,b in I.product(Z,repeat=2)}-{'000000'}
+ for k,v in z['words'].items():
+  proper(n,E,v,9)
+  assert k==''.join(partition(v[u]for u in C0)for C0 in R)
+ if n==58:
+  for u,v in I.combinations(sorted(set(sum(R,[]))),2):
+   assert {w[u]==w[v]for w in z['words'].values()}=={False,True}
+ # If first triple unanimous, its root hue is excluded from the 25
+ # covered labels and the old 16/17 pair agrees in any eight-word.
+ # If second triple unanimous, its covered rank-nine donor with one
+ # removed edge cannot be coloured in eight unless that gap agrees.
+ # These conclusions do not require the two root hues to be equal:
+ # the actual shared label forces the two outputs to agree, but the
+ # actual bridge separates them.  The lower bound nine also follows
+ # by the same two bodies and bridge in any global eight-word, even
+ # without imposing root agreement, since each is already an eight
+ # word on the underlying bases.
+ print('native exact-nine, independently triggered NAND',n,len(E),list(map(len,z['pages'])),R,len(z['words']))
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as f:z=json.load(f)
+ b=z['donor']
+ for a in z['assemblies']:verify(a,b)
+```
+</details>
