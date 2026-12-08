@@ -33926,3 +33926,187 @@ for a in [next(x for x in read(sys.argv[1])['targets']if x['n']==115),read(sys.a
  s=c.stdout.split();assert s[0]=='triangles'and int(s[-1])<=-12
  print(n,len(E),'triangle-free peel',Z,c.stdout.strip())
 ```
+
+### 20:10 UTC, 8 December — native two-seat reservoir, exact ternary obstruction
+
+Two omitted donor vertices can be a useful resource rather than an unfinished
+cover. I took the 13/59 opposite-quiet cell from the previous packet, specifically
+seed 185. It keeps the rank-nine Sulanke body on labels 0–10 and deliberately
+omits old 5 and 9 from the two input contacts. These two actual old seats are
+adjacent. On nine colours the two inputs may take any unequal colours; if
+they agree, that hue occurs at one of the two seats. This is the *entire*
+four-terminal relation, not just a necessary condition. The verifier fixes
+the K6 hues and enumerates the C5 and the two input hues directly.
+
+Identify both seats across three cells, retaining their edge exactly once.
+There are two literal 35-vertex, 175-edge planar splits (aligned and alternating
+quiet phases). Of the 203 partitions of their six input labels into colour
+classes, exactly one fails: `001122`. In words, three distinct simultaneous
+agreements are impossible; all other partitions extend. More generally,
+for any number of cells glued only at the two labelled seats, a boundary
+word extends iff its activated pairs use at most two distinct hues. This
+follows by choosing distinct reservoir colours containing the activated hues
+and applying the full local relation in each private interior. The colour
+constraint needs no comparison edge or missing donor contact.
+
+Because opposite inputs are isolated on opposite sheets, all three input
+pairs can also be folded in both checked charts. The resulting **32/175**
+graphs are native, have literal nine-words, and constrain their three folded
+vertices to the same two actual hues. They do **not** yet impose three
+different hues. In these sheet assignments the folded comparison vertices
+are not suitable for adding even one inter-petal chord. The active cell
+components on 12 labels have 29 and 30 edges: with both output contacts
+absent, an active terminal and the two output seats would need a face of
+length at least five to be cofacial in their 2-connected active component.
+That would consume two units of sheet deficit, which neither has. This
+distinguishes active three-port exposure from seeing the two seats together
+or seeing the isolated input. Next constructive use: an actual higher-order
+activation or a sparser active footprint, not a denser complete-cover
+comparison. Bounds unchanged.
+
+Attachment: `two_seat_reservoir_dec8_2010.gz` (literal rotations, colour
+words and folds; gzip/base64). Replay:
+`python verify_two_seat_reservoir_dec8_2010.py two_seat_reservoir_dec8_2010.gz`,
+using the existing stdlib rotation helper from the native 37-core packet.
+
+```text
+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
+```
+
+```python
+"""Stdlib independent proof. Nine-colour relations factor at two actual seats."""
+import gzip,itertools as I,json,sys
+from verify_native_core37_dec8_1740 import page,good,edge,E,clique,norm,patt,rot,lift
+with gzip.open(sys.argv[1],'rt')as f:Z=json.load(f)
+c=Z['cell'];P,F=page(c);n=c['n'];assert n==13
+assert c['released']==[5,12]
+A={5,9};H=clique(range(6))|{(u,v)for u in range(6)for v in range(6,11)}|{edge(6+i,6+(i+1)%5)for i in range(5)}
+assert F&clique(range(11))==H
+assert {u for u in range(11)if (u,11)in F or (u,12)in F}==set(range(11))-A
+assert (11,12)not in F and (5,9)in F
+assert all(12 not in f for f in P[0])and all(11 not in f for f in P[1])
+# K6 anchor names break global colour symmetry; the C5 uses only 6,7,8.
+W=set()
+for c0 in I.product(range(6,9),repeat=5):
+ w=list(range(6))+list(c0)
+ if not good(11,H,w,9):continue
+ for x,r in I.product(range(9),repeat=2):
+  w0=w+[x,r]
+  if good(n,F,w0,9):W.add(norm(w0[i]for i in (5,9,11,12)))
+U={norm(t)for t in patt(4)if t[0]!=t[1]and (t[2]!=t[3]or t[2]in t[:2])}
+assert W==U
+print('one cell: exact two-seat relation',len(W),sorted(W))
+D={tuple(b['phases']):b for b in Z['rows']}
+for b in D.values():
+ Q,G=page(b);N=b['n'];M=b['maps'];S=b['basin'];T=b['ports'];k=len(M)
+ assert N==2+11*k and len(G)==59*k-(k-1)
+ assert all(m[9]==S[0]and m[5]==S[1]and len(set(m))==13 for m in M)
+ assert all(set(m)&set(q)==set(S)for m,q in I.combinations(M,2))
+ assert T==[u for m in M for u in (m[11],m[12])]
+ assert G==set.union(*(lift(F,m)for m in M))
+ for h in (0,1):
+  L=set.union(*(lift(P[h^p],m)for m,p in zip(M,b['phases'])))
+  assert Q[h]-clique(S)==L-clique(S)
+ # Basin colours may be chosen from the 9 hues. The activation hues must
+ # all lie in that two-element set, and the exact local table gives sufficiency.
+ R=set()
+ for t in patt(2*k):
+  if len({x for x,y in zip(t[::2],t[1::2])if x==y})<=2:R.add(norm(t))
+ assert set(b['words'])==R=={norm(t)for t in patt(6)}-{'001122'}
+ for t,w in b['words'].items():assert good(N,G,w,9)and norm(w[i]for i in T)==t
+ print('native reservoir',N,len(G),list(map(len,Q)),len(R))
+for a in Z['fold']:
+ b=D[tuple(a['source'])];Q,G=page(a);m=a['mapping'];T=b['ports'];n=b['n'];r=a['roots']
+ assert len(set(m))==a['n'] and m[:2]==[0,1] and r==[m[u]for u in T[1::2]]
+ d=[[u for u in range(n)if m[u]==v]for v in r]
+ assert {tuple(x)for x in d}==set(zip(T[::2],T[1::2]))
+ for h in (0,1):
+  W=E(b['pages'][h])
+  for u,v in d:assert not any(u in f for f in W)or not any(v in f for f in W)
+  assert lift(W,m)==Q[h]
+ assert set(a['word'][i]for i in r)<=set(a['word'][:2])
+ print('native folded list fixture',a['n'],len(G),list(map(len,Q)),r)
+```
