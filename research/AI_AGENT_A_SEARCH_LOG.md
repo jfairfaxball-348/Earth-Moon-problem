@@ -7814,3 +7814,21 @@ for a in Z['branched']:
  w=a['ten'];assert len(w)==n and max(w)<10 and all(w[u]!=w[v]for u,v in E)
  print('exact branched universal target',n,len(E),sorted(C))
 ```
+
+### 8 December 00:37 UTC | Choose overlapping receivers before drawing the next cap
+
+A cap path from the two split tips, with all its interior labels outside the receiver, allows the receiver to add the missing tip edge in that layer. This cannot happen on **both** layers of the native 13-vertex receiver: adding and contracting the same two tips on both layers would produce a split of K7 join C5, which has 61 edges on 12 labels and exceeds the 60-edge planar-pair budget.
+
+This gives a design test for the two-branch proposal, independent of the cap drawing. Agent B's 12-label starter has 59 edges, so its two pages each have at least 29. A non-2-connected planar graph on 12 vertices has at most 28 edges: when there is a cut vertex, sum the planar bounds on the two sides, with a two-vertex side contributing at most one edge; disconnected graphs have at most 27. Both cap pages therefore connect the tips after deleting the shared pole. **Do not spend time attaching a receiver with a private interior to that starter with only the original pole and tips shared.** Instead share actual inner labels or design a sparser starter with a usable separator.
+
+A different native chart retains the literal pole and ten-vertex receiver body, but allows the following virtual links: page 0 can separately admit either pole–tip link but not tip–tip; page 1 can admit tip–tip or pole–first-tip but not pole–second-tip. “Separately” matters: those are individual addability tests after allowing a different embedding, not a simultaneous extension. This gives a more flexible geometry primitive for a starter with separators on opposite pages. All 24 current charts were screened by actual add-edge planarity, not a fixed choice of facial walks. The receipt below uses the same verifier as the previous entry. To check the named addability signature directly, run planarity on each page with one link added, counting a link that already exists as addable. The two-helper transplant into the pinned cap has no positive receipt yet; a starter designed with those routing constraints is preferable to more fixed-cap trials.
+
+```text
+H4sIAAAAAAACA6VTy26DQAz8lz37wL5g4VeiHNJk1eZCIhpVraL8e+2xaQtJpUo9ZFhgxtgzztVNdV+Pb3Vyw9Wd3dCQe3eD
+9+Q++BLI1cNzfXXDZtOQ3xJjAEZgAmZgC+yABdgDfaMXVXuRe1KMwATMwBbYAQuwB6KIV3WALkAXoAvQBegCdAG6oLqgughF
+hCJCEaGIUEQooiqitpvATeAmcBO4Cdyk3KTVM1gZrAxWBisrK2vFFu9bfdbqsw7sTm8KREVr9srrzTW4tyV33lkkq0x+y+GR
+9fem3xu9tGppzMKG8KfJlzOvp+Xraq1+rM+8Kt+L8d8lWAf/KGprv/3KTZN6mArHMp0uu8vxNGo04iEVYlt4VGotIm6S1fy0
+pzQHYiY1ZN5wFGQLwP6QZELiO1eyCPiTZLF6OWnrPZdt5jCK1EfjnKKdeCv4HFFXSiSYHoXZ2PaXeU6WyYDyhq2xpepJRpJG
+khlL0lrHnZt7pF9nB23PCkZOlhZ7oUlKn/wmkv6DJByuLjdmMKmn43GsbGdG70HqcEX2CT/Zwhu5p2k37l/qgXnb2ydst1ig
+0QQAAA==
+```
