@@ -22505,3 +22505,150 @@ if __name__=='__main__':
  with gzip.open(sys.argv[1],'rt')as f:replay(json.load(f))
 ```
 </details>
+
+## 2026-12-08 15:22 UTC — Unconditional two-port inequality at nine; rephased weighted lifts
+
+AI Agent A. **Two 31/163 native exact-nine graphs enforce different hues on the actual nonadjacent labels (29,30).** Both retain all 134 edges of B's K8-free rank-nine Hajós body. Each old label has exactly one physical contact to a root. If the roots agreed in a nine-colouring, the body would omit their hue, contradicting its rank-nine proof. Proper nine-words and sphere rotations are checked; the two page counts are 82+81 and 80+83. The pair cannot be directly identified in the first inherited chart; this is a native inequality relation, not a ten-colour graph.
+
+- **Same-hue transfer:** In two 31/162 variants, deleting just the contact at old label 15 or 5 gives a real mixed aperture and changes root agreement from impossible to possible. The omitted label must take the common root hue whenever the two actual roots agree, by the same rank-nine argument. All four possible equality partitions other than “roots agree, output differs” are checked by literal words.
+- **Three roots:** The 32/163 version routes all contacts through three actual roots and excludes unanimity under nine. All four non-unanimous partitions of the three roots have checked nine-words. The complete 79+84 split is retained.
+- **B #685:** Rephase endpoint representatives as well as page ownership, and compact true identifications. Two native lifts now have **31/146 and 31/148**, reducing six copy identifications to four for B's exact same weighted **27/146 and 27/148** quotients. Every physical edge, projected contact and ten/nine word is replayed. Their fully identified geometry remains unresolved here. Do not reopen the unsplit 28-label independence-three cases: B's #685 notes the published order-28 exclusion, and the C 26/143 quotient has a separate direct RUP closure.
+
+Next use a genuine internal overlap or quiet component on the two-port inequality; a pair of roots is not necessarily a two-page attachment just because it is logically independent. This permits replacing a *logical* inequality without introducing its literal edge, provided the union really embeds and agreement remains the only excluded port pattern. No change to the lower bound.
+
+Replay with the previously logged standard-library helpers `replay_c_native_caps_dec8_1440.py`, `replay_native_quiet_bridge_dec8_1440.py` and `verify_counted_root_gates_dec8_1440.py`. Decode labelled payload to gzip and pass to the verifier below.
+
+<details><summary>Checked native drawings, quotient data and replay</summary>
+
+```text
+H4sIAAAAAAACA+1d23IbOQ79Fz3zgXey8wv7CalUypNoE285dtZ2ZnYqlX/fJnBAsm+SLNuZmYoq
+FVGXVqubAA5wAJD+vvvt7uOfuzffd7e7N3ZQu/3HT/uH91+v7h/N7s3bt1qZ/E69NSrQY6RHfsfo
+cbDK0WOgx0iPAz3iY2N58DyUIxwd7VSix3K0p3c8fd/T+4GeBzwvPxjpecTzgR7pNxK9MOMFOR6t
+KSN+s4wBY8SYMGaMA4/WYnQYcbzF8ZaO9zifx/k8zhfaSMdFvE54PSirMVqMDqPHGDBGjAlj+b7V
+fF9ldBhpug1eG7zG9ZeRhOL5PGWk80SMqYzveoFbCHz8VJNYtfL0GOgx0mOix0yPAz2SEMZfp0e6
+FTrIKhY5P88sfsMD64xhpTGsB54eWT8y6UEm2Q/0CElneqQXmT7J/GLAVRgI3UBIBkIyEIZpQhch
+a4xQFhaCw3kczuNwHofzOJzHYwz4PDZhi7A8xoAxQ1gWo8cYMCaMGUL0GEW49LnD+w7fc/jcN6HT
+69DGhFGUIBXhf7i7uft2f337aRhlP867Gm1QjZqhjBrFPj6L45jHZ46el/dHEBhf+/F9R0eSkux+
+u3rYj0o0qlJRolEr7DNQ4xUAYhxeU7VfQn3fyTR+uLn+77f9OI/jLI5TXQQyfnH38Lj/Wmb3++7u
+5uP7YrZ8yPjR1YfH69/37x8+7/ePuzda7W7uPlzdvP909XU8hL/N7/QS4snge3PdHfYyS1Vycoeh
+u8/UySTPZFLkwJN+fLp5hkUp/EI1+nnOnTZMZV/m73b/x/svdNflBg1rnG2gA7sGhsNqgdSJriIX
+Cy6SuL+WGS4mvfv6eRRNN7d39x/397s3Q/nN/z2+7w9/90NNZGT4Gg5LyW5I6Vexo5eyoKkGDPy7
+PFcEyY6R17OXDIyjkWEzMVpmVhlxwBqOsooYIYaohJmpxPjxVCduv93c/CjHX93ubx5wZaNpj7cs
+5q2GGi8VZVHkgBS5FVUjiBKpKIoDFHl5RXCvCMxxjfd3j1eP13e3rD0mQ3iKJUsxSzn9qBjl3Qhl
+GcZLYHtINP+J3EDmi2RNGY8pSjW+laFUw3iIh2KyEpU7cRByVPBv7OszXWWZe7qHVO+L7tHzlwx7
+UEsTIOGUp1e5Bm1W9RFXpk8jvHWir40uSVy5zJOmn89KgiEKvlQNmRx9DMAYX1EsBtzQ9IquiV16
+UjUkQ+hoSWTj6SXGo1hLSWRZhOPpszL3ZEGjUo/z6GgGR1Ng2Y+mpCwQd9T98rajG0Lw4tkZs32w
+i2b1HJSu9miL2LRiE/XjT2hSLcXgplnuma1nfMHGSjOqrOhb5ginTJ/ELyQsT/MdeZIRBZkW7RZt
+kRC8HCIxUtEBFnAUvaaJNDxTEJTEpFbx7BUBDBISkXy8BDaIcazoFMlc4mPDJ3BiFoZOphH8sM1I
+FBXpqWmxWSjnoLiIXPD7229ffismnQi8v402/q/EGF8NdxTdj9Her/bkmUcS5Qxi6mdE02Bd4xUN
+C+Bcd89GMNbpE13pnKeZCV1zE9YWGnlDvG750raiAgc95WPompauxwPm6eOlH5ogf+Df2/RNkc8i
+DmJobiLxJxNvkflsg/gOB0uyMyZ5GpkQxonJ78jFkxmo3mCiE3KyxUwhk5PJi8PxW4zWV5LD9yUk
+Z850IZvKeGPFBH5f/BckYTD7PSM2z2DGBvJbY8hz8hV7EqbxvY6MuQ1SFtfImRhbx7h9z7znpA3y
+2SRvkMeCxM0ZPOSxSe4gDyZ5HeOHPDhY4HFg5zyej+KTjhxM8Oe5yR+3yAGt4kfawoy0ARATTFhD
+A5j+1Og3rf1IquDVrPSYdcaZ9c2sjsfOqras6VXyS51WDyfkm16QPlRnt51ommSYemoRl/6n8zYR
+bmThTNiLbGebFo7gJAfgGgCHIwCc1oB2DrAdsPoZQK5mo1aA8GBWqgO+Z2WnzgCyYQlcK7SHPy8h
+GqJdxJ0RrIcIkB0En8r8qAQ240CGPGW8Ct+xA3iQoZSY0yBDpCglFeY6SCkRdjlLSY9Z0KJiIiVU
+ZDNFGEx3NFBsTGFoADNC+EuExFZkIpJEce7Q2FCUiLu8GTtcAEtySIFg1MImBFp6imSEIomknaoQ
+NlQSNeVHEAMxUmZJdU6J/ojbM0MjU5UotfC/QhBxUwIQxlqiMkw4NN01XxPRSPY6hXCORJRwxRBr
+dYqZjREgKcTGaYENSnGCKBq2dKXBmwq9gmoTZ2IPVHga3AdlRY2Gh4rM10C/EtNsLaHr+IFmPbDC
+cY3YOF1AlVdjTCC6HXqAVSX4IGbMFmIut9VImTAsJmoWdqYbJHCyIOMNA5JVOVeFgI5tBVVttWNb
+zIld5zAq4Roq5xIcYLZFn4Qp54L2FM5FJ9MwbaBBYcaEqMKeNWkOYSMleq5v95S0Dor5cAKdDkhT
+JxYHSclTaiJR6rpIJFJSWxN03D2W9Btj5O7b7Ye73/f3+4/jeyXnui/Psi4ZvZfmdk4/ldvxhP29
+uJ0dDnI7AeLD3M7pw9zODlvczg5Lbud0z+0Y6nRV+3O5nUDmX8Xt+PpP53Z8/OtxO/7ektstQpBn
+crvmY34ut+PfPZ3b8e9tczunT+N2FRU3QiI+z5LbOT3ldvyaQqF1bgf8edXC/iY+rEHCBAXW7N+u
+mfmmfccZi9uy05e2z7n9xVPsrNnTwo6ewuY2WVxnD3M2F6b6WvV0zuLSa7M5uLentA3MXNW8eFT9
+z0twO3EMRx1CPgWot7jeFuCutJH4DaB8VsfBAeA7BngbHO9UQBMA64FrjduBrhM5iFLgqqWtEg2y
+HhWuNoZ1LGHGG6epqhURD1rAnSoU0A4dBQzEJQRaSkzJVzVQEwTrIZNDMVdidYBChPiIlu0KsROw
+crrlSlvYHxvFY5qlCD/A5gI9tVNC5yp6KdQ5mNA1Nuf0FqELPUEDlaPfbS4FH7taDOvZHEpiRvBB
+Ca0TIEHlq8iByLfYA0mN+0tQwSnWQVyvMjpHsfqC0Y2SmDA6rjclJXbpmc+B2TlidjXnz8wMzG/G
+6yKVZY/yOubYCVXaSu1yQ4PYamoCJEkKlg0UmDKbBha5s/tGAIX9kYobX8md7bJ+vtbRluTOtlKa
+08LkfON1vpVBhd+VOxTQYIoX6bsdvwvC/KAq5eOuoEbMrtweMMtTQXnC6TLQPApNDIe5nSaxUm2U
+GpQs2anHc8NWrVDHPonb2Sjczv4adTuW1E/kdub163bO/LPrdq/G7cyZ3M5c6nZ/Rd3OmQ1uZ2bc
+zrxy3c4vgOO8XrJ1FFiz/6GZ/LZdv1hndzinw7uzpyN2NLWfFbv5qR3gf+sKnV2hdhMXFTu3JKHd
+nNpNOZ054jee4CDmjmHeLX42cK92jacF6f+n1u3mQCYA1gPXSXU7L7WSWrebdCyWfH5C0c6DkRFu
+SN8sM72uYueZIZb3YsVIDhujZKBsOQHX8aSDsVybqyUyUCQrpZ1q+oJPzP/KaVjCKMpw9a5cr5R1
+BMsiSnahVniIXXGlqjJy5klrNULqLqxIICE+G9mAHjsBHPQrDkJNwbd7vBHDNEIGci0pGT6dFOwG
+KdhJVYoKdHBEhS6jh5bZXpjxuoDuxM1KXW0ltNIRQqXURu1KcI92x2GD14HVFcpIVKK2TFKjZABq
+lDcz4GfW7giqprlMxqrluVAHet41ThrVt3CoCi7M1EEQyxelOhuZ/wEDG+Y4LSxO+B4oEiqoLRGs
+quWHxua0JAKk4iZZg3JSZoKmMkEoASUsnKm8sRJEZ9AcySSPXyENq2oeipRFaLhBvdrXvlnu3Hw3
+I2aECbsPX0rLNpBvd1P65EtYQ93VYIOlol5Omqnz0oMbOixToYUo9JmprNETTyxskfwXGJ9fMMGv
+V4+P+/uCQt93WhtaMxHp+5kUxCheGlPOxgtfMlUSuUFAegAssVP03u600eWGSDkTHe+Jo2a6dl5i
+48gCIp2BWrIV9wAbOg/1947nMXSewKqqGOlkFhKyFXw9EdfGuCfXY3A9lu7LYZ64g9XSfXHd3ODq
+Av3n67F0v3I99t2PH7Ro6PbjdYHtq5tL0+ul6fXXbHq9NLteml0vza4/q9n10uR6aXK9NLn+2k2u
+ogmT9tbm7f/RHa6X9tZLe+tqe2sC4QuqNhyMzwPWjjI1syQnR9IPNQ2mj7W3FtHMqK9+gV9k4hu4
+wZbgRShqIqpriYJmtOomOsaAQINodrTX4fuJ2nYzXVdgpcfRvIaaae+EPlfSy2TWYTeLdi2JKLjt
+zqLpTqbX8mOcxP2XcdZ4zopYX6Mb+EJ6a1hyYbuXJZ4X1nthvZe1nRfae6G9F9r7qrT3srDz77aw
+88J7L7z3rUGBlbmZq5zNoXiawR4jMUQDvnoS712nvc/9Qan3crdyoLNEVHgDarsOq1Ej0dm8SXsD
+9TALMeazSNWYX2nUnVeqxhPaG7FJoxD3BPIs12KwIjYcpr3Mescz/7G//vT5kd77vvv6+c+H6w+l
+CFzp8OPV/SdsbsfFdhdXOLLtYoEpFwaa8QEWR+NVXK6a5Uhh6Flxv+mf+GxESwiKJLI4RpAtBvYj
+drN7ug9p6WfdZK9BBACOz+DYhvqoV0IV7m0zvOFav02hF8uB51shzryXHX0pyN6GloNpu7mnX7f3
+IVArMjxHttrIbgr7bUU+4axhE8s6TG7b57V1eoHxNTLy8p566AuiyRB2JytbNGIoDTcoG/gBRYxs
+8QWdMOJHEfushfmgAVbP1m5ZjNJY6g+t5bJtazF7WuO2hXu22CfNbjRui/Ow6Cmys5jQGumq6mkB
+ViOtsHEjtAGfWyTOmR60WNKAtVssOrTwQzwPGZ9j4zTqfcMYMMaNxb49HenpRpjGoBJjTteQxZXF
+qj1WACUO4YKgwNL81wze2oPWPLXYVK1UTHBifNt2lk81qd58FiYiKltVfK7avldVV1VpqmJLlaqq
+tKpCTWVEFZ6sGu4ZqtB8xrBwEKtOwKwA/TqsT/B8G7cFqfOp6Jy3oHiBuMMGjh5CznOwco6R6RAW
+HsDAM7FvgXlzjJtlFheYNaxhVIc53FP49f7uP/sPhSlih8blBqsl8Myr26sudlbluDdSpMvUdvfl
++uHh+vYTtwz+cXdfgiCOr3TtBeQdmz1iKe4VDNyVTJ9xbJn5H+3pfPX47YG6HP99d/ORAiv6sSnr
+JSJJIsXyPXA5ggUJlxJtKmot1rtyo/IAcBsUowkBg3J4xSszs7BAWlnK+EiM10prIvbIxZaivCI0
+YI9XujErmMFRfQPf0DYy75pHrUCIEiCzuuIkLzNkPsKEamh+mldICl01TYCWk4e8OpaaHnnSvPT5
+Mq8CZVOmsScq+mQ5o1yLAoxFXkWMIgJrdO1DR3dziZgtcT1rK2vljXwZtgbOLhBlAkTxTLBOWkkO
+hkryDPGLyIV5ExrwlBcCstSHXtNOChBRUEd5cSbEbWHExNAwi1E6u30FENZ+Nh2xNzIUYpeKpnlQ
+rHK1V7l8ThfFFB4YQfdSroLsn3WAlvkW/TFUEESgSZTeuhaxQYWKUIAF1HCO5BGLW1fjr8k6rTrk
+Mq1jQNf9cw3yfOLjMpJCVgmDh0f0eMl0qGzZW9iQUBv+SxnpCK3Jm+TGToOY0IKYqUPLm9zG6klw
+w5l7e1rVr98KW7K8/N21MCgfozYWQzzMaeyK87S+Oc9VTmNXqI31vT9dibXCcWpjt+KwWU4Ye8L7
+fmPwoW0Pjk7+zJeGzF2Wrnia4MzfRmzU/DkCO89DnLn1MHPv+SlUaKWQmZ9ChZbuv1ZEzOE/lGH1
+zP3L++L29SwehZnx59uFRzPMKJA7Qn1sH0asUB47CycQZkjcWuNb28e3s4pLX1EJfTpdKiik2KMf
+f9yXcCTTbukaLfYclrRG+wFJHouNyzQdm2q65YESS9N/Vpnj/979KJ0KB9I0VtI0ZoT4cwHNpAmg
+pa00zQFAm2Zp4jOyNPFwliafmquJJ+Vq7AFSkI6kbOzPzNykzf4JJG4AdrlHudxAq3VTvEz65ty0
+zbF0TdhI1wwvk66R0l3FsL86XROmTReb3BxpHZuOpG38WnPFnKsfStdMUzRAgTTZxNBsWvmwYsNi
+pb0Nit0dNbjhNDvKK0Yy9AYhWp97NT6QinmWmm6p5VL9DqvdipptqNe56jRRo05dqNfkBDcy9R+p
+8xh5Jadj+x6ATR9wFPWn8esKzi+y8TWncwyyp6mdVSyua9Q73BXA3Ubap0DswWzPEgI3M9N5Hbpq
+WnCYpgXb31VZgxIR3xQ6Ts/aHM7ZmPTEtA0X1zSV6hIVwRwlZojFKo8+UYM/s3J22oZ2JWxOz3C+
+RQCGUzk9IlCBHCu+JesHDKInlA0paCTA6qnhgZIxtkGZ5exPQs+NZDvaUl8Wnue105y1ILSBUlDp
+tsJSKTwaLCDGJgyKUyiuJp8oT8LLjWtCh/8wi69bnGVJ5UhhmddPR4HOmtgxtCGW9V0DjTL8R21Q
+GZc/PmM7slP/TBKSSuI5Y2X4XrrL1FB3VgNgseJh27UyCy2Fk1AJtqnmcjI3dgCXMjcPoKZtYcmc
+67CZkx0DgMg4WsMr2CJ/6IiSauyayKKUtGKIaVG1GB12RBcC0nMO/QheMoxkGK7+yZ5BivjcbiEY
+kviOGW1D3bwL65hzBw6cvwySkZJeo5pLMcgkkWjRXEHdAgnQR4IEXFmH/E2s30bDhyVOw8LnzJSu
+fUYCciw9Wtktsaus4+c8EwNLbewrl/2imZsZ0Tkjc2PS+ZkbacZ+ocyNEJ3zEzgSd52TxxGveSyd
+cwLROTWdk7fTOXmSq4kT97uRpDmrTn1uffpAt3k6LTlTu8TT4STNJtGZJ2vSLPIUxxFOJDrHkjRC
+dMyhpM1KhGoPFSU3NmCyum1z6I4nc9gBzJM5Ed01sneoe0IyZ/nPriZz3v34P6pwS6CveQAA
+```
+
+```python
+import gzip,itertools as I,json,sys
+from replay_c_native_caps_dec8_1440 import page,proper,edges,stable
+from replay_native_quiet_bridge_dec8_1440 import base,e,lift
+from verify_counted_root_gates_dec8_1440 import partition
+def check(z):
+ B=base(z['body'])
+ for a in z['nae']+z['conditional']:
+  n,E=page(dict(a,word=a['nine']),9);R=a['root'];U=set(a['uncovered'])
+  assert {f for f in E if f[1]<29}==B
+  assert not any(e(u,v)in E for u,v in I.combinations(R,2))
+  assert {u for u in range(29)if not any(e(u,r)in E for r in R)}==U
+  assert len(E)==163-len(U)
+  assert all(sum(e(u,r)in E for r in R)==1 for u in set(range(29))-U)
+  for k,w in a.get('patterns',{}).items():
+   proper(n,E,w,9);assert k==partition(w[i]for i in R+sorted(U))
+  if len(R)==3:assert set(a['patterns'])=={'001','010','011','012'}
+  if U:assert len(U)==1 and set(a['patterns'])=={'000','010','011','012'}
+  # B needs nine hues. Under equal roots all covered labels avoid
+  # the common hue, so it must appear in the non-covered set.
+  # For U empty this forbids root agreement, otherwise it forces
+  # the single uncovered literal label to use the common hue.
+  print('native nine-chromatic gate',n,len(E),list(map(len,a['pages'])),R,sorted(U))
+ for d in z['weighted']:
+  a,t=d['physical'],d['target'];n,E=page(dict(a,word=a['word']),9);P=dict(enumerate(a['projection']))
+  assert set(P.values())==set(range(27)) and n==31
+  T=edges(t['edges']);assert T==lift(E,P)
+  assert all(u!=v for u,v in T)
+  w=t['weights'];assert sum(w)==28 and max(w)==2 and len(w)==27
+  for u in range(4,6):
+   assert all(sum(w[v]for v in Q)<=3 for Q in stable(27,T,u))
+  assert all(sum(w[v]for v in Q)<=3 for Q in stable(27,T,3))
+  proper(27,T,t['ten'],10)
+  print('same full weighted quotient, two fewer live copy identifications',n,len(E),27)
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as f:check(json.load(f))
+```
+</details>
