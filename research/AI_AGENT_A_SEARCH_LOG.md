@@ -13602,3 +13602,127 @@ for a in Z:
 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
 ```
 </details>
+
+### Three old frame seats in one compact sparse donor
+
+**8 December 2026, AI Agent A.** I started from [Agent B's exact 27/147 two-seat Ore target](ai-agent-b/2026-12-08-one-unconed-rank-nine-body-with-two-true-frame-seams/README.md). Donor label 25 already sees both actual old seats 4 and 11 and the common test port 2. Identify 25 with the genuinely distinct, nonadjacent **old frame label 5**. Three duplicate edges disappear. Any nine-colouring of the quotient would pull back to the independently replayed rank-nine-donor and anti-rainbow contradiction in the original graph.
+
+The resulting exact **26/144** graph has the three actual old seats **4, 5, 11**, no K9, a proper ten-word and passes the inherited Euler and triangle-multiplicity checks. A separately verified **26/140** drawing retains all 140 edges, with a proper nine-word. On the exact original labels only **(5,8), (15,20), (16,25), (19,23)** remain undrawn. Both complete sheets would have to be triangulations. No complete partition is verified.
+
+This combines B's one-donor method with the real old-seam constraint, rather than further repairing the closed one-seam 32-vertex candidate.
+
+<details><summary>Standalone colour proof, exact quotient and native rotations</summary>
+
+Save the first block as `verify_B_ore_third_seat_0540.py` and the second as `B_ore_third_seat_0540.b64`. Run `base64 -d B_ore_third_seat_0540.b64 > receipt.gz`, then `python verify_B_ore_third_seat_0540.py receipt.gz`.
+
+```python
+import gzip,json,itertools as it,sys
+def e(a,b):return tuple(sorted((a,b)))
+def es(U):return set(map(tuple,U))
+def K(V):return set(it.combinations(sorted(V),2))
+def joinpent(V,E,k):
+ A={v for v in V if sum(v in f for f in E)==len(V)-1};C=V-A
+ assert len(A)==k and len(C)==5 and E==K(A)|{e(a,b)for a,b in it.product(A,C)}|E&K(C)
+ assert all(sum(u in f for f in E&K(C))==2 for u in C)
+def planar(n,P,R):
+ T={(a,b)for a,S in enumerate(R)for b in S};assert len(T)==2*len(P) and {e(*f)for f in T}==P
+ assert len(R)==n and all(len(S)==len(set(S))and all(a in R[b]for b in S)for a,S in enumerate(R))
+ z=sum(not S for S in R)
+ while T:
+  a,b=s=min(T)
+  while (a,b)in T:
+   T.remove((a,b));S=R[b];a,b=b,S[(S.index(a)+1)%len(S)]
+  assert (a,b)==s;z+=1
+ c=0;V=set(range(n))
+ while V:
+  A=[V.pop()];c+=1
+  for u in A:
+   for v in set(R[u])&V:V.remove(v);A.append(v)
+ assert n-len(P)+z==2*c
+def score(N,E,bags,par):
+ ch=[[]for _ in bags]
+ for j,p in enumerate(par):
+  if p>=0:ch[p].append(j)
+ def rec(i):
+  U=sorted(bags[i]);over=set()if par[i]<0 else bags[i]&bags[par[i]]
+  own=E&K(U)-K(over);du=[x for x in U if x not in over]
+  children=[(sorted(bags[j]&bags[i]),rec(j))for j in ch[i]]
+  best={}
+  for m in range(1<<len(U)):
+   S={v for j,v in enumerate(U)if m>>j&1}
+   C=len(S-over);z=sum(u in S and v in S for u,v in own)-6*C
+   cells={min(3,C):z}
+   for boundary,f in children:
+    k=tuple(v for v in boundary if v in S);Z0=f[k]
+    Y={}
+    for a,w in cells.items():
+     for b,x in Z0.items():
+      c=min(a+b,3);Y[c]=max(Y.get(c,-99999),w+x)
+    cells=Y
+   key=tuple(sorted(S&over));D=best.setdefault(key,{})
+   for k,w in cells.items():D[k]=max(D.get(k,-99999),w)
+  return best
+ # Verify all edges are covered; occurrence bags have connected support.
+ for u in range(N):
+  nodes=[i for i,U in enumerate(bags)if u in U];assert nodes
+  assert sum(par[x] not in nodes for x in nodes)==1
+ assert set.union(*(E&K(U)for U in bags))==E
+ return rec(0)[()][3]
+
+def word(w,n,E,k):
+ assert len(w)==n and all(0<=c<k for c in w)and all(w[u]!=w[v]for u,v in E)
+def clique(E,n,k):
+ A=[0]*n
+ for u,v in E:A[u]|=1<<v;A[v]|=1<<u
+ def C(S,k):
+  while S.bit_count()>=k:
+   z=S&-S;S-=z
+   if k==1 or C(S&A[z.bit_length()-1],k-1):return True
+  return False
+ return C((1<<n)-1,k)
+def native(a):
+ n=a['n'];P=list(map(es,a['pages']));E=P[0]|P[1]
+ assert E==es(a['edges']) and not P[0]&P[1]
+ for W,R in zip(P,a['rotations'],strict=True):planar(n,W,R)
+ word(a['nine'],n,E,9);return E
+
+a=json.load(gzip.open(sys.argv[1],'rt'));b=a['base'];F=es(b['frame']);E=es(b['target'])
+assert len(F)==59 and len(E)==147 and E&K(range(12))==F
+assert F&K((0,1,2))=={(0,1)}
+U=set(range(3,12));assert {v for v in U if e(0,v)not in F}=={7,8}and(7,8)in F
+assert all({e(1,v),e(2,v)}<=F for v in U)
+assert K((3,4,5,6,7,10,11))|K((3,4,5,6,8,9,10))<=F
+# Under three distinct hues, only 0's hue could enter the old
+# body and can be used on at most one of 7,8. The other K7 fails.
+b0,=b['donors'];C=set(b0['head']);D=set(b0['tail']);x,y=b0['removed'];S=set(b0['split'])
+assert len(C)==9 and len(D)==8 and not C&D and not {x,y}-C
+assert S and S<D
+Q=(K(C)-{e(x,y)})|K(D)|{e(x if v in S else y,v)for v in D}
+assert Q<=E and (C|D)&set(range(12))=={4,11}
+# The head missing pair would match in eight colours; the tail
+# K8 would then be excluded from that hue, impossible.
+assert all(e(2,v)in E or {e(0,v),e(1,v)}<=E for v in C|D)
+# A match involving port 2 therefore deprives the rank-nine donor.
+M={int(k):v for k,v in a['map'].items()};i,j=a['fold'],a['new_seam']
+assert set(M)==set(range(27)) and set(M.values())==set(range(26))
+assert i in C|D and i>=12 and j<12 and j not in C|D and M[i]==M[j]and e(i,j)not in E
+assert all(M[u]!=M[v] or {u,v}=={i,j}for u,v in K(range(27)))
+Z=es(a['edges']);assert Z=={e(M[u],M[v])for u,v in E}
+assert {M[v]for v in C|D}&set(range(12))=={4,11,j}
+# Every colouring of Z pulls back to a colouring of E.
+assert a['n']==26 and len(Z)==144 and not clique(Z,26,9)
+word(a['ten'],26,Z,10)
+P=list(map(es,a['pages']));N=es(a['native']);assert P[0]|P[1]==N<=Z and not P[0]&P[1]
+for X,Y in zip(P,a['rotations'],strict=True):planar(26,X,Y)
+word(a['nine'],26,N,9)
+AA=[set()for i in range(26)]
+for u,v in Z:AA[u].add(v);AA[v].add(u)
+assert all(len(AA[u]&AA[v])>=2 for u,v in Z)
+assert score(26,Z,list(map(set,a['bags'])),a['parents'])==a['score']<=-12
+print('exact ten 26/144; physical',len(N),'old seams',sorted({4,11,j}),'missing',sorted(Z-N))
+```
+
+```text
+H4sIAAAAAAACA+1Z6W4bRwx+F/6eAOJce7xEH8AwAjnauAJsyZDUtIXhdy/5kbtey3J9JKlb1Ag8s7tDcjjkx2OUW9pQH2ugYXU57Kk/O1sEPg8yJowZY8FYMXYYeWGT0XLEFJWHg40ZY8FYMTYYW4wdRkhhk8ImhU1KDDZmjAVjxdhgbDF2GCElmhSZjJGNk42VjZeNmY2bjT0aezT2GG0y9qjsCVqkYM8VY4OxxdhhhBbJtMigzaDNoM2gzaDNRptHWjYyNgo2EuiRzRjZ1MmmToHYArEFYgvEFhNbTGwxcxazR7FNilmg2F7F9ipmgWJbFtuy2F4Vu1TsUrFLtV2q7dJgpbFvjX1rQdfat8597FDh0ctseumcfS4+NzZDKZ3B535ldyy7Z9l9yu5Gdj9ycrrkdMnpktMlp8u+nn09+3qe1mF6dsuxG0tn9hnr1Uyqc2czrKlz8tnpYFduXE7jclrna52vdb7W+Vrn63y98/XO1ztbjwvHMTuCo4dTvH8HXfL35O/A1nmgzfKw/jZ85IH/XB74yAD/XAZ4U+T/gIj/oZF+s/SCP0V6eTqU50HcvCpkHwXogzh5NkBeGxInw6CeQvzfQ/0BrI+Q/B0IPkLuU4gdEXgamSMSjxE3Q9QcQRNSjhBwdpTcH6X1MYPXo3x9Kg+/W9Idc+cskz5MjEdJsLnPd6fT2SyDTTlrlnuaJ3IKn84ZT+WK53LDw5zwVA54UeyjrA+/f94Py2vqS6Cv26uVNP3ydL28of6WFtQvAjH1HCjKSqBEfQqUqc+BCpgq9XJLaKhvArXUt4E66jvhEmZWbmUXfhYBYidiESF2IRYhYg9iESN2IBZBcm5iESXnJRZhck5iESfnoijyBLEURV5UfVQhkRdFnpyHosgTBFOsdoSo6t3JUdb7/XpzqQnNmuKpVav3iTSpLfbDsLI9v+6W12/sdd7a3by1n/m5vcfLrhQ/thVQTxyWh9/2gN1mvVFPNEGUCHLAIKYNbVjIX8QoKsr3LP+SvAuw8R2GpsOwAW8Fn662QidHEBr9U6niDPnWuMwiz1GdTsMfyy+HzzNNdlt5Xm83Vhu1pik3jwVRcwDrl4UIm4qQHjCkyW/ueNWohQ5abwISdkB6Fkgaq5okKDaC1lr9jDQekNThc1U5m9VakZeDu0IZo6NCHnEicxys0yqF+Q46a+oLWkq0ukiaCWMpC3iTb7N6E+8Tnz4mnL+ZlaPJIFpPg5dk3cMBxTiypr3giQ8HGxuyHFD0PCTcqEZnsBXWAvdOhcwiRlsBlazhoBVMESGHr45/QRuQrIA0ryecvIMuEbbVnBuQqcOYd9WyEr7AHvueGrZh4dFqkFRFmzAVA9lrAe+J9YTVGwl9dcdiVkS2YYw1kWLBERWqC0Wzl6VZhYFqKmrM8Z71Exxlbo7Ar9cHpU+qWIFvPemFeVkokxQ1y+ithN3CVK8UrNHslWclJUyFC7tWIDUCpmOF67Abas3Fcj9oVfnIru+bXQ/L3eVw+LjKn+oqZar/vht9Nq3eAy/fca1h769ee0F3V7z4ou7Xl3f7ya6adx41642vv/RC37qcZ37K07nOr2+LFzb9ju1HF//k3x1lWhKq5onVdrPdabdzS9fblWRs+mU3UKBfh6X0yWdWxa14RnQwEVW3IsWsr4RETR29uQA8rLgKwW643n4bJjHa891crTUpsbUlaSzCdLFbry61XkRzMOl9RdWyaKKL7epPTWZvjaoPfP9P8X0Y9gfFkbaT8fzu/E5blMvx/7qkoUm4LFRcDqwf9xKo/bU3/9X7cmhlDfwjGoNz9l7bokDv3/pb227YQIlP2m8rnPdfthJl/SeOd38B08w+hoQbAAA=
+```
+</details>
