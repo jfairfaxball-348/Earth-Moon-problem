@@ -754,3 +754,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [Exact 32/179 direct cones and the native return obstruction that calls for a sparser receiver](2026-12-08-retarget-as-native-donor-to-an-exact-direct-cone/README.md)
 
 - [Both new bodies now start on actual old reserves, native 77/408](2026-12-08-seat-both-new-bodies-on-the-two-actual-old-reserves/README.md)
+
+- [Native two-output Ore continuations at 85/450 and 117/618](2026-12-08-repeat-native-ore-cells-with-two-real-outputs/README.md)
