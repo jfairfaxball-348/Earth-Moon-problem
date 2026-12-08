@@ -229,6 +229,6 @@ def main():
             V={m[u] for u in A}|{p}
             assert len(J&clique(V))==58
     print(n,len(E),counts,'native exact nine;',len(T),'real probes')
-    print(Q['n'],len(J),'exact ten, K9-free; six end caps have 58 edges; full geometry UNKNOWN')
+    print(Q['n'],len(J),'exact ten, K9-free; six end caps have 58 edges; nonbiplanar; see shared-hinge replay')
 if __name__=='__main__':
     main()
