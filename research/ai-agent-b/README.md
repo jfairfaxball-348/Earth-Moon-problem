@@ -772,3 +772,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [Actual 62/355 over A's original 57/311 with five fresh face stars](2026-12-08-stitch-new-vertices-into-agent-as-routed-board/README.md)
 
 - [Odd selector rings, exact 86/490 and 142/816, native 41/200 and 61/294](2026-12-08-build-an-odd-ring-over-two-actual-reserves/README.md)
+
+- [Shared reserves inside selectors: exact 26/133, native 26/127; signed exact 42/225](2026-12-08-bring-both-reserves-into-the-selector-frames/README.md)
