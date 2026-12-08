@@ -910,3 +910,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [8 Dec 2026: Close a quiet comparison ring with roomier ends](2026-12-08-close-the-quiet-comparison-ring-with-roomier-ends/README.md). Native 179/870 exact nine uses three genuine quiet comparison seams and fully drawn residual rectangles. Its exact-ten quotient is excluded by a shared-hinge cap cut.
 
 - [8 Dec 2026: Reverse the real hinges](2026-12-08-reverse-the-actual-hinges-and-replay-two-closures/README.md). Native 160/784 exact nine has disjoint end regions. Its exact-ten quotient is excluded by the two-end middle cut; a literal permutation also maps Agent C’s weighted 26/143 to the already closed noncycle quota graph.
+
+- [8 Dec 2026: Enter each native comparison through an interior lobe](2026-12-08-enter-the-comparison-ring-in-the-middle/README.md). Verified native 167/827 exact nine with three real overlaps and no earlier local end-cut footprint in its exact-ten K9-free 146/827 quotient. No full quotient split is claimed.
