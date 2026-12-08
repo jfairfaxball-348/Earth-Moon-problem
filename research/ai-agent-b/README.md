@@ -762,3 +762,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [The 51-edge frame needs one actual common anchor; exact common-root 71/407 alternative](2026-12-08-both-dense-frame-receivers-need-the-same-real-cut/README.md)
 
 - [Exact 56/323 using two ten-label selectors on the original 46/245 conflict tile](2026-12-08-force-both-groups-of-the-native-choice-conflict/README.md)
+
+- [A’s unchanged 32/167 closes by the full C4 frame proof; new exact 30/165 genuine overlap](2026-12-08-four-cross-gaps-need-real-overlap-with-the-frame/README.md)
