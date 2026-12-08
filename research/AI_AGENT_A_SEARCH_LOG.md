@@ -7832,3 +7832,94 @@ pzQHYiY1ZN5wFGQLwP6QZELiO1eyCPiTZLF6OWnrPZdt5jCK1EfjnKKdeCv4HFFXSiSYHoXZ2PaXeU6W
 khlL0lrHnZt7pF9nB23PCkZOlhZ7oUlKn/wmkv6DJByuLjdmMKmn43GsbGdG70HqcEX2CT/Zwhu5p2k37l/qgXnb2ydst1ig
 0QQAAA==
 ```
+
+### 8 December 00:48 UTC | Build the cap around its actual first arm; start genuine dual-pole modes
+
+**Native first arm, 22/117 (58+59).** Start with the checked 13-vertex split receiver and grow the cap around it, rather than trying to transplant into the old 59-edge cap. The resulting 12-label cap has 57 edges and holes **11–12, 11–14, 11–15, 19–21**. The first pair already has its own actual receiver; on eight body colours its endpoints cannot match. The other three holes are not claimed repaired. The literal 22-label graph has a proper nine-word. This is a positive first-stage chart for future multi-arm work.
+
+**Native two-gap seed, 10/43 (23+20).** The only missing pairs are **0–1** and **8–9**. The four cross edges are split into the two complementary matchings. This physical seed does not require a ghost edge. It anchors a different **19/92 (49+43) native Hajós near-cone**: its pole-free, selector-free body is an eight-chromatic Hajós splice of K8 and K5 join C5. In seven colours, the left deleted endpoints match; the real bridge therefore restores the right deleted inequality, which is impossible on seven. Pole **8** is actually universal to that body; selector **9** sees the whole dense left cap. There are nine actual reserves in the first checked chart. Any proper nine-word uses either the pole hue at the selector, or the hue of a reserve. The explicit nine-word is checked.
+
+**Use palette alternatives, not new universal spokes by default.** In two such modules with actual common pole and selector, a cross-contact scheme that forbids reuse of a hue across both reserve sets would force the selector to use the pole hue. Seek a jointly drawn small reserve interface, or two bodies whose palette alignments already exclude most pairs. Merely drawing near-universal probes is not enough: on a vertex-critical rank-eight body, omitting any one contact allows a nine-word for an additional probe adjacent to the pole, by giving that omitted vertex the singleton eighth body hue. Use the native charts to build alternate rank-eight cores and joint constraints, not another sweep of the same isolated probe.
+
+**Independent cross-check of B's synchronized mode reduction.** On our **26/142** target the left 12-label half in B's separation cut is itself the known nonbiplanar 12/60 saturated core: labels **2,3,4,5,6** are universal there, and the missing edges are the disjoint **0–1** and the complement five-cycle on **7,17,25,8,18**. This is a literal isomorphism to [the proof-checked saturated core](ai-agent-b/2026-12-06-compact-saturated-core/README.md), so no search of the right half can rescue this unchanged original. Together with B's direct right-half obstruction of **27/145**, this redirects the synchronized idea to independently drawable, sparser mode testers.
+
+Decode the following gzip-base64 receipt and run the dependency-free checker. These are the actual shared labels and rotations, with no ten-colour biplanar witness claimed.
+
+```text
+H4sIAAAAAAACA+1X224bOQz9l3nWgy4jjZS/6HMQGG7rbbzY2KmdbR+K/PuSh9RYM3bsOOkGWGBfRI9I3chD8vhX98d6t39a
+LHcP3c2vbtPdeG+6x+7G0rj8ttp3N7e3t9bkO0NjweiciCAiihCdZ50zAWOPMWJMGAeMGWPBiM08jDyMvHGeRMDqAEXAioAV
+wTgrgq16LOllLuIj4pCIJVGskuiTfA1QZTm5iHBWdM7Js1gOKotIz1u4oPNBX9rL+1kmlYPKrBLro+qj6qPq46iX/ZLqB50f
+9NxB9VnnC8/TD/a8OB6jhKTHKHFJGAeJkRUhtk7MnFg4NZFAy6HY1Mkyj7099vbYz8OPHlHxNSoJ44CgRIzyO2MsEiyP0BQJ
+kERmQGCgydAU0XAAksqsgYAjvAbKyztYRpVJ5aAyqywi5W1e9wm6Lui6oHZB7XqVUWXS/ZLapXFe9htUn/mbItStvmoWXROp
+SbrZSdb5SfL1kxw8FcqamLbNT39tlto2WVsktIn7AipOZvQBKOeyOzY5fgJItsXTcfI3CBsrwfBCPZiA71Ac7PkakWa1Ip+q
+GR8A2eEUdK+tUQeoX6xV9lTNem1qXKptWb+1xnVflo+aP78xBdxxMHuV8f/gflBwRToO8v32LymTbWQmEamWu9Xjcr1bfSVj
+te02y6f1j9ViDdqy2z7R53Yj1IUSmk42eI9hLzrNb5qnimSSibUmeC2CxWTD9YKyX0sW/UjGaSmjZdnQM0fqwXOeV0jp0TLP
+dyOziGpJW/CERjrRuUEKC5lbXIv9JS6im/Jp0iJ4EW5eWUEyCNkYVQSILSyeWWPZNzwFKxLmCk5xNeDq4cwWuDFrB50tZgR/
+xGwwQjm4HdC7egNQYesMA+oAdPOgHc7XrkEvIQWVblNqQ2B/1pZveDP2uZR8bnjaC6xGBh6ms9Rp0nq4sNPPjI9i8ADpawlv
+lkYxGHlRxlzCmwPQYA+JWgzgLDgjWQt9wKSXSWQgQo1Q0o5WfefNWAmAGpyZNFm0lbELOaVZpR3LAYUOXYhxvVlvVgRZCydG
+gJOf59iR7C6aCdCwLxg4+e7ZdE8/t4tvXCBB3t2Mtvsz/KJ2/jT2+WlPzye79bQnH7rxtP8WxC1jLMpTW8ZTjlhInDGPyjJa
+ZlEaFnHgDH3T8yuqpKOXOQG7jnpdS5NeT4xeQ4XOk5+X6E4lONX1E2fMayPDi4ElBxV1A2e2LI96cU5PhqBcjrYFNK06oACs
+VjOR8zBo1tZEJYjTL0ZB4LXydBRRcTDfodSwKOTl6gGplbX2ap3mk8heuJvTCjugzEwyKaHueJSGJmPul39u9zVfCv7sZtN9
+727KO7DyEk2/RE7eQMXDfwBqiJk9MOlc2TVun8UvWfySxS9Z/JLVL3ZGupXvuVq21amullp1q7MHnvYmfnctjwtqd4a35RlP
+yy0Pa/7wZ8bua6v32wH3UVX/tcGfRX0S3SZ6k6g13p94u3p55tXr288sz97XhdpsSBfAfQnM/XtAewKs+QiUTQUdQGBryeWC
+HkDwIr7AOfmR3ffFw3rPqHXCez3ITl+Jp/w36D6B3Zw1+bxbUwXmjfAi4voP2x+g+uKi7tNiv/1794VMaG33eL/cC2dy3CKO
+2psTeh4r0QIRdP922wM6lTE7Yd/9rBfC13bMhMoMo9DCXAml7KKQ4KNqFogb5cLy76FCCpQzj/R0MEpQp93X/d4GDOBO2nB9
+lnBc0PwR2lko8AHDvXJyh789Y33tYYrYVrR6M2I+KHWGK8XO68Lqix7WQM7d3fPzP7WezyfsFgAA
+```
+
+```python
+"""Replay the native sparse first arm and the literal Hajós quasi-cone."""
+import gzip,itertools as it,json,sys
+def e(a,b):return tuple(sorted((a,b)))
+def K(U):return set(it.combinations(sorted(U),2))
+def es(X):return {tuple(f)for f in X}
+def join_pent(U,E,k):
+ H={v for v in U if sum(v in f for f in E)==len(U)-1};J=U-H
+ F=E&K(J);assert len(H)==k and len(J)==5 and len(F)==5 and all(sum(v in f for f in F)==2 for v in J)
+ assert E==K(H)|F|{e(a,b)for a,b in it.product(H,J)}
+def planar(n,W,R):
+ assert len(R)==n and all(len(set(L))==len(L)and all(0<=v<n and v!=u and u in R[v]for v in L)for u,L in enumerate(R))
+ T={(u,v)for u,L in enumerate(R)for v in L};assert {e(u,v)for u,v in T}==W
+ f=sum(not L for L in R)
+ while T:
+  u,v=start=min(T)
+  while (u,v)in T:
+   T.remove((u,v));L=R[v];u,v=v,L[(L.index(u)+1)%len(L)]
+  assert (u,v)==start;f+=1
+ U=set(range(n));c=0
+ while U:
+  Q=[U.pop()];c+=1
+  while Q:
+   for v in set(R[Q.pop()])&U:U.remove(v);Q.append(v)
+ assert n-len(W)+f==2*c
+with gzip.open(sys.argv[1],'rt')as f:Z=json.load(f)
+for k,z in Z.items():
+ n=z['n'];U=set(range(n));E=es(z['edges']);P=list(map(es,z['pages']));c=z['nine']
+ assert set.union(*P)==E and not P[0]&P[1]and all(0<=c[v]<9 for v in U)and len(c)==n and all(c[u]!=c[v]for u,v in E)
+ for W,R in zip(P,z['rotations'],strict=True):planar(n,W,R)
+ if k=='first_arm':
+  p=z['p'];H=es(z['holes']);x,y=z['repaired'];Q=es(z['cap']);V={0}|set(range(11,22))
+  assert len(V)==12 and E&K(V)==Q-H and len(H)==4 and e(x,y)in H
+  join_pent(V,Q,7)
+  S=U-V;assert len(S)==10;join_pent(S,E&K(S),5)
+  assert all(sum(e(v,a)in E for a in (x,y))==1 for v in S)
+  assert E==(Q-H)|(E&K(S))|{e(v,a)for a in (x,y)for v in S if e(v,a)in E}|{e(p,v)for v in S}
+  assert {e(p,v)for v in U-{p}}<=E
+  # On eight body colours, equal tips would remove their common hue
+  # from the K5+C5 receiver, which needs eight. The arm repairs this hole logically.
+ elif k=='two_gap':
+  assert E==K(U)-{(0,1),(8,9)}
+  assert {(0,8),(1,9)}<=P[0]and {(0,9),(1,8)}<=P[1]
+ elif k=='hajos':
+  p,q=z['p'],z['q'];B=U-{p,q};Q=set(z['Q']);V=B-Q|{0};a,d=z['removed'];b,d0=z['bridge']
+  assert (a,b,d0)==(0,1,d)and Q&V=={a}and len(V)==8
+  T=E&K(B);F=T&K(Q);join_pent(Q,F|{e(a,d)},5)
+  assert T==(K(V)-{e(a,b)})|F|{e(b,d)}
+  assert {e(p,v)for v in B}<=E and e(p,q)not in E
+  assert set(z['q_miss'])=={v for v in B if e(q,v)not in E}
+  # With seven body colours, the K8-minus-ab lobe has a=b.
+  # The real bridge then enforces a!=d and restores rank eight on Q.
+  # Deleting p from a whole 9-word leaves exactly eight body colours.
+  # If q differs from p, its hue occurs only among actual q_miss labels.
+ print(k,n,len(E),list(map(len,P)))
+```
