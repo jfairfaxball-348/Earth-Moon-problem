@@ -225,7 +225,7 @@ def main():
                 W={u for f in F for u in f if edge(u,x) in F and edge(u,y) in F}
                 assert not any(clique(K)<=F for K in it.combinations(W,6))
             print(n,len(E),L,'exact nine; both pin ablations and all',len(T),'single probe releases')
-            print(57,324,'exact ten, K9-free quotient; full geometry UNKNOWN')
+            print(57,324,'exact ten, K9-free quotient; see independent end-cut verdict')
             continue
         a0=edge(*a['selective_cross'])
         jj,={j for j in range(2) if edge(s[j],t[j])==a0}
