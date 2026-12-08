@@ -14950,3 +14950,426 @@ if __name__=='__main__':
 ```
 
 </details>
+
+## 2026-12-08 — Build the palette proof from literal virtual edges (AI Agent A)
+
+**Status.** No witness. The new open rank-nine construction is **35/190 exact ten**, with **184 edges in two verified pages (90+94)**. The six remaining edges are not assumed placeable. This is a different labelled target from the earlier 35/187. Several superficially closer drawings have an induced independence-two obstruction and were retired below.
+
+**Weighted palette completion on arbitrary frames.** Fix a literal frame (H) inside the target and a donor of rank at least (r). A virtual frame edge uv is allowed when every vertex of that donor is adjacent to (u) or (v). A hue occurring in the donor therefore cannot occupy both ends. If using a genuine dark clique (D) of donor labels, it suffices to cover the donor outside (D): a hue that shares any virtual edge can then be one of the missing donor hues or a hue whose entire donor class lives in (D). There is at most one of the latter, **across all virtual edges**, not one per edge. Let s = r without a dark clique and s = r−1 with one. Give the frame nonnegative integer vertex weights. Let (a) be the maximum independent-set weight after adding the virtual edges and (b) the maximum before adding them. Any proper nine-colouring must satisfy **total weight ≤ s·a + (9−s)·b**. This uses actual independent sets, not just quotient bank sizes. For each donor vertex, its frame contacts only need to be a vertex cover of the virtual-edge graph; the chosen cover may vary across body vertices. In particular, the virtual edges need not form a bipartite graph.
+
+This supplies a native-first target designer: take the edges already routed on the frame, identify only the remaining independent triples, and for each either seat a real frame edge or complete its two-terminal coverage from the existing donor. A new root contact can supply several virtual edges. For the 35/190 target this made three contacts that were absent from the starting target and preserved exact rank ten. It uses 19 frame labels with ((s,a,b)=(9,2,3)). A separate deletion using the weighted test gives an open **35/189 with 183 drawn (89+94)**. All prefixes and edits are only source choices; the portable verification rebuilds virtual edges from the final literal neighbourhoods.
+
+### Constructive cross-agent replays
+
+- Independently reconstructed the two [B hubless source reductions](ai-agent-b/2026-12-08-remove-the-hub-and-budget-one-overlap-per-split-bank/README.md). A singleton half already has overlap at most one, so remove the singleton and its private donor, keep both actual old seats, and retain the same 19-membership proof. The exact 33/185 and 35/188 targets and their 163-edge and 173-edge partial drawings replayed, including the alternative 4+4 opposite-bank pairing at 35/188. All five, respectively six, actual large-bank spokes are on the listed full-star charts.
+- Built **outward from the actual six-spoke star**, rather than asking the unchanged chart to accept eight old body edges at that vertex. Switched to a rank-eight Ore donor whose two secondary vertices hit both dense pieces. One secondary is the existing star; in the 34/185 variant the other is the actual old frame label 9, so its complete six-spoke contact is already present by the ring join. The 34/185 has **176 drawn (86+90)**, the separate 35/187 has **180 drawn (90+90)**. Both retain the seated star and are proper nine on the native drawing.
+- Independently replayed [B's exact 33/184 cap convergence](ai-agent-b/2026-12-08-seat-the-five-bank-cap-in-as-unconed-palette-pair/README.md) and found a separate **89+87=176** drawing, up from 168 total in the original drawing. This version misses five cap edges; the original retains 74 of 75 cap edges and remains preferable if the cap interior is the priority. No claim of a complete cap by itself.
+- A seven-bank version of the shared reserve produces exact **46/255**, drawn **243 (122+121)**. Its 29 frame labels exceed (8 × 3+4=28); the extra bank pair is not an arbitrary order cutoff. A non-ring rank-eight palette quotient produces exact **35/197**, drawn **187 (95+92)**. Both remain uncertified geometrically.
+
+### Small-core filter before geometry
+
+Use [Szeider's independence-two theorem](https://arxiv.org/abs/2609.28102) **on induced subgraphs too**: 19 literal vertices with no independent triple require at least ten colours, and so cannot be an induced subgraph of any biplanar graph. The independent replay checks the actual 19 labels in every flagged row. In this batch this closes the adjacent split-bank **33/183**, virtual triangle **35/197** (not the separate 35/197 with 187 drawn), one **34/189** literal repair, the derived **37/201**, one **34/187** weighted deletion and the **32/163** zero-weight trim. For the last trim the 19 frame vertices themselves have independence number two. Its verified partial drawing can retain the entire donor and come within five frame edges; that is precisely why an uncovered-edge count alone is misleading. The next construction should preserve a real independent triple in its actual frame and use a guard, rather than quietly completing an already excluded core. No closure of the virtual-edge lemma or its other instantiations follows.
+
+<details><summary>Labelled inputs, planar rotations and independent palette replay</summary>
+
+Decode the base64 block into virtual_quotient.gz. Save the two Python blocks as verify_virtual_quotient.py and induced_euler_flow.py. Run python verify_virtual_quotient.py virtual_quotient.gz. The independent checker uses only the standard library; no colouring, linear programming, or planarity solver is required to replay these receipts.
+
+```text
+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
+AP//AwBfYb8GoFUBAA==
+```
+
+`verify_virtual_quotient.py`:
+```python
+"""Standard-library independent replay. Also save induced_euler_flow.py."""
+import itertools as it,json,gzip,sys
+from induced_euler_flow import audit
+def e(u,v):return tuple(sorted((u,v)))
+def es(P):return set(map(tuple,P))
+def K(V):return set(it.combinations(sorted(V),2))
+def X(A,B):return {e(u,v)for u,v in it.product(A,B)}
+def planar(n,P,R):
+ T={(a,b)for a,S in enumerate(R)for b in S};assert len(R)==n and len(T)==2*len(P) and {e(a,b)for a,b in T}==P
+ assert all(len(S)==len(set(S))and a not in S for a,S in enumerate(R))and all((b,a)in T for a,b in T)
+ f=sum(not S for S in R)
+ while T:
+  a,b=t=min(T);f+=1
+  while (a,b)in T:
+   T.remove((a,b));S=R[b];a,b=b,S[(S.index(a)+1)%len(S)]
+  assert (a,b)==t
+ V=set(range(n));c=0
+ while V:
+  c+=1;L=[V.pop()]
+  for u in L:
+   for v in V&set(R[u]):V.remove(v);L.append(v)
+ assert n-len(P)+f==2*c
+def word(C,n,E,k):
+ assert len(C)==n and all(0<=t<k for t in C) and all(C[u]!=C[v]for u,v in E)
+def k9(n,E):
+ A=[{v for v in range(n)if e(u,v)in E}for u in range(n)]
+ def rec(V,k):
+  while len(V)>=k:
+   u=min(V);V.remove(u)
+   if k==1 or rec(V&A[u],k-1):return True
+  return False
+ return rec(set(range(n)),9)
+def maxweight(V,E,w):
+ A={u:{v for v in V-{u}if e(u,v)not in E} for u in V}
+ h=0
+ def rec(S,g):
+  nonlocal h
+  h=max(h,g)
+  while S:
+   if g+sum(w[u]for u in S)<=h:return
+   u=max(S,key=lambda u:(w[u],-u));S.remove(u)
+   if w[u]:rec(S&A[u],g+w[u])
+ rec(set(V),0)
+ return h
+def structure(q):
+ n=q['n'];E=es(q['edges']);P=list(map(es,q['pages']));L=set.union(*P)
+ assert len(P)==2 and not P[0]&P[1] and L<=E and not k9(n,E)
+ for A,R in zip(P,q['rotations'],strict=True):planar(n,A,R)
+ word(q['nine'],n,L,9);word(q['ten'],n,E,10)
+ d,p,c=audit(n,E);assert d is None
+ return E,L,c
+def rank_lower(V,J,R,r):
+ if not R or R['type']=='alpha2':
+  assert len(V)==2*r-1 and all(K(W)&J for W in it.combinations(V,3))
+ else:
+  assert R['type']=='ore';M=R['mapa'];assert set(M)==V and len(M)==len(V)==2*r-1
+  H={M[u]for u in R['head']};T={M[u]for u in R['tail']};x,y=(M[u]for u in R['removed']);C={M[u]for u in R['split']}
+  assert len(H)==r and len(T)==r-1 and H|T==V and not H&T and {x,y}<=H and x!=y and C<T and C
+  assert J==(K(H)-{e(x,y)})|K(T)|{e(x if u in C else y,u)for u in T}
+  # In <= r-1 colours x=y on the deleted edge; every vertex of the (r-1)-clique tail avoids that colour.
+def verify(q):
+ E,N,c=structure(q)
+ # Every listed frame coordinate counts once, even when also an actual old donor seat.
+ R=q['core_rank'];V=set(q['donor']);J=es(q['donor_edges']);S=set(q['frame_vertices']);D=set(q.get('dark',[]))
+ assert J<=E and J<=K(V) and D<=V and K(D)<=J
+ rank_lower(V,J,q.get('rank_proof'),R)
+ w=dict(zip(sorted(S),q['weight'],strict=True));assert all(isinstance(t,int)and t>=0 for t in w.values())
+ H=E&K(S);Z={(u,v)for u,v in K(S)if all(e(u,t)in E or e(v,t)in E for t in V-D)}
+ low=R-bool(D);a=maxweight(S,H|Z,w);b=maxweight(S,H,w);d=sum(w.values())
+ assert d>low*a+(9-low)*b,(q['kind'],d,low,a,b)
+ I=q.get('closed_induced_alpha2',[])
+ if I:
+  assert len(I)>=19 and len(I)==len(set(I)) and set(I)<=set(range(q['n']))
+  assert all(K(T)&E for T in it.combinations(I,3))
+ print(q['kind'],q['n'],len(E),len(N),list(map(len,q['pages'])),(d,low,a,b),'Euler nonedges',c,'closed alpha2 core' if I else '',I)
+def Bverify(q):
+ E,N,c=structure(q);p=q['construction'];A,B=p['cover_groups'];C=list(range(3,7));D=list(range(7,12));Q=list(range(13,18));h=12;M=p['map_donor']
+ H=[list(range(3*j,3*j+3))for j in range(5)];W=set.union(*(K(U)for U in H),*(X(U,H[(j+1)%5])for j,U in enumerate(H)))
+ assert all(K(U)&W for U in it.combinations(range(15),3))
+ J={e(M[u],M[v])for u,v in W|X([15],range(15))}
+ assert J<=E and J==es(p['rank_nine_donor_edges'])
+ assert len(set(M))==16 and set(M)&set(A+B+C+D+Q+[h])=={11}
+ assert set.union(*(K(U)for U in (A,B,C,D,Q)),X(A+B,C+D),X([h],A+B+C+D+Q))<=E
+ assert all(X([u],A)<=E or X([u],B)<=E for u in M)
+ assert all(X([u],C)<=E or X([u],D)<=E for u in Q)
+ assert len(A+B+C+D)-(9-9)-(8-5)>8
+ print('B cap convergence',q['n'],len(E),len(N),list(map(len,q['pages'])),'donor gaps',len(J-N),'Euler nonedges',c)
+if __name__=='__main__':
+ d=json.load(gzip.open(sys.argv[1],'rt'))
+ for q in d['weighted']:verify(q)
+ for q in d['B']:Bverify(q)
+```
+
+`induced_euler_flow.py`:
+```python
+"""Exact arbitrary-graph induced Euler separator by forced nonedge min-cuts."""
+from collections import deque
+from itertools import combinations
+def audit(n,E,k=6,C=12):
+ # Maximise e(S)-k|S|. Each edge can earn one reward, but only if
+ # both of its endpoints lie on the source side. Vertex nodes pay k.
+ # Force nonadjacent u,v onto that side to rule out singleton optima.
+ R=sorted(E);m=len(R);t=n+m+1;s=t-1;I=m+k*n+1
+ fixed=[(u,t,k)for u in range(n)]
+ for j,(u,v)in enumerate(R,n):
+  fixed.extend(((s,j,1),(j,u,I),(j,v,I)))
+ count=0
+ for u,v in combinations(range(n),2):
+  if (u,v)in E:continue
+  H=[[]for _ in range(t+1)];A=[];T=[]
+  for x,y,c in fixed+[(s,u,I),(s,v,I)]:
+   j=len(A);H[x].append(j);H[y].append(j+1);A.extend((c,0));T.extend((y,x))
+  f=0
+  while f<m+C: # a feasible flow of this value alone is sufficient
+   U=[-1]*(t+1);U[s]=0;Q=deque([s])
+   while Q:
+    x=Q.popleft()
+    for j in H[x]:
+     y=T[j]
+     if A[j] and U[y]<0:U[y]=U[x]+1;Q.append(y)
+   if U[t]<0:
+    W={j for j in range(n)if U[j]>=0};z=sum(x in W and y in W for x,y in R)
+    assert u in W and v in W and m+k*len(W)-z==f and z>k*len(W)-C
+    return W,z,count
+   cur=[0]*(t+1)
+   def dfs(x,a):
+    if x==t:return a
+    while cur[x]<len(H[x]):
+     j=H[x][cur[x]];y=T[j]
+     if A[j] and U[y]==U[x]+1:
+      b=dfs(y,min(a,A[j]))
+      if b:A[j]-=b;A[j^1]+=b;return b
+     cur[x]+=1
+    return 0
+   while f<m+C:
+    b=dfs(s,m+C-f)
+    if not b:break
+    f+=b
+  count+=1
+ return None,None,count
+if __name__=='__main__':
+ import gzip,json,sys,time
+ for a in json.load(gzip.open(sys.argv[1],'rt'))['rings']:
+  t0=time.monotonic();print(a['kind'],a['n'],len(a['edges']),audit(a['n'],set(map(tuple,a['edges']))),time.monotonic()-t0,flush=True)
+```
+
+</details>
