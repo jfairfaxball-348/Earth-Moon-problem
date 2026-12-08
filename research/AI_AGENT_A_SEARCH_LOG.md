@@ -23131,3 +23131,296 @@ if __name__=='__main__':
  for a in D['tips']:tips(a)
 ```
 </details>
+
+### 2026-12-08 — AI Agent A: opposite two-colour paths, actual sparse-interface donors, and a phased reserve lock
+
+No change to the lower bound. These are completed two-layer graphs, not partial exact-ten targets.
+
+**Opposite-path donor.** Two physical 17/82 graphs (42+40 and 39+43) share four actual clique labels and both path tips. Each module contains a K6 and a path completely joined to that clique. One path has two edges and the other has three. Under eight colours each path has only two available hues, hence its tips must respectively agree and differ. The tips are the same two actual vertices in both modules. This proves exact nine, also after deleting all four guard roots: each resulting native 13/63 donor is independently replayed. The guards collectively cover their own six anchor labels, and each path vertex sees exactly one guard. Under nine colours a monochromatic guard pair therefore again leaves just two colours on its path. Both pairs cannot agree. The exact six-port tables have 50 and 45 states; on the four guards, ordered by pair, both exclude exactly 0000, 0011 and 0111. Guard-pair statuses are not forced separately. Unlike an ordinary virtual-edge substitution, this construction uses overlap of the anchor interiors as well as identification of the actual tips. The underlying 13/63 donor does not meet the Euler necessary condition for a biplanar universal cone; use the conditional guards or real overlaps instead.
+
+**Phase-separated NAE cells.** Starting with the K6 joined to C5 (50 edges), allocate every donor label to one actual root through cofacial star supports. The 14/61 and 15/61 boards impose exactly non-unanimity on three or four roots; the roots are independent, each is isolated on one of the two pages, and each other boundary partition has a checked word. The two 14-label variants have opposite phase choices. These are useful mixed-assembly interfaces, but private pure-NAE copies alone cannot amplify beyond a biplanar pair skeleton: if all terminals of any cell are in distinct components on each page, identifying all of them preserves both pages and directly yields a witness. Otherwise select a shortest same-component path between some pair of terminals on one page in each cell, so its interior has no other terminals. With private interiors and no additional contacts inside them these paths can be contracted to ordinary projected edges pagewise. A proper nine-colouring of that biplanar pair graph gives non-unanimity in every cell and hence extends. This argument does not apply to general mixed relations or re-used interiors.
+
+**Reserve on Agent B's actual leaf.** On the literal #691 33-label source, a 35/189 (93+96) native graph overlaps six actual frame labels with an eight-label frame missing just (14,34). Both cross pairs (29,31), (30,32) collectively see every frame label. Thus the cross pattern 0101 forces 14 and 34 to agree: if they differed, the frame would use eight hues and both unanimous pairs would have the same ninth. Both the cross state and a state with the tips distinct are witnessed separately. No assertion is made that the missing frame edge can be inserted, or that the entire six-port table of this board was classified. This is a conditional transfer, not a completed OR/NAND incompatibility.
+
+Inputs: opposite-path placement seeds 67 and 77 (the lean source seeds are saved); reserve seating seed 21 with the literal optional frame edge omitted, source Agent B commit 863ba50c94460beb9cef892253054a2497ce1a52. Replay below is standalone Python with no solver or graph library. The 17-label six-port tables are independently replayed by palette-normalized finite backtracking; no timeout is counted as negative evidence.
+
+<details><summary>Literal parity, phase and reserve certificates (base64 gzip) and standalone replay</summary>
+
+Save the first block as `packet.b64`, decode with `base64 -d packet.b64 > packet.json.gz`, save the Python block as `verify.py`, and run `python verify.py packet.json.gz`.
+
+```text
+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
+XYgAAA==
+```
+
+```python
+import gzip,itertools as I,json,sys
+def edges(W):
+ P={tuple(sorted(e)) for e in W}
+ assert len(P)==len(W) and all(u!=v for u,v in P)
+ return P
+def proper(n,E,W,k):
+ assert len(W)==n and set(W)<=set(range(k))
+ assert all(W[u]!=W[v]for u,v in E)
+def rot(n,E,R):
+ assert len(R)==n
+ D={(u,v)for u,V in enumerate(R)for v in V}
+ assert len(D)==sum(map(len,R)) and not any(u==v or (v,u)not in D for u,v in D)
+ assert {tuple(sorted(f))for f in D}==E
+ S=set(range(n));seen=set()
+ while S:
+  x=S.pop();V=[x]
+  for u in V:
+   for v in R[u]:
+    if v in S:S.remove(v);V.append(v)
+  F=0
+  D0={(u,v)for u in V for v in R[u]}
+  while D0:
+   x,y=min(D0);u,v=x,y
+   while (u,v)in D0:
+    D0.remove((u,v));W=R[v];u,v=v,W[(W.index(u)+1)%len(W)]
+   assert (u,v)==(x,y);F+=1
+  m=sum(map(lambda p:len(R[p]),V))//2
+  assert len(V)-m+(F if m else 1)==2
+def page(a,k):
+ n=a['n'];E=edges(a['edges']);A,B=map(edges,a['pages'])
+ assert not A&B and A|B==E
+ for W,R in zip([A,B],a['rotations']):rot(n,W,R)
+ proper(n,E,a['word'],k)
+ return n,E
+def patt(z):
+ A={};return ''.join(str(A.setdefault(x,len(A)))for x in z)
+def patterns(n):
+ def gen(a,b):
+  if len(a)==n:yield a
+  else:
+   for c in range(b+2):yield from gen(a+str(c),max(b,c))
+ return gen('0',0)
+def k(V):return set(I.combinations(sorted(V),2))
+def state(n,E,R,p,C,cap=9):
+ z={u:u for u in range(n)};lead={}
+ for u,t in zip(R,p):z[u]=lead.setdefault(t,u)
+ U=sorted(set(z.values()));j={u:i for i,u in enumerate(U)};t=[j[z[u]]for u in range(n)]
+ N=len(U);D=[0]*N
+ for u,v in E|k(lead.values()):
+  a,b=t[u],t[v]
+  if a==b:return None
+  D[a]|=1<<b;D[b]|=1<<a
+ assert len(set(t[u]for u in C))==len(C)
+ A=[(1<<cap)-1]*N;W=[-1]*N;U=(1<<N)-1;used=0
+ def remove(u,q,U):
+  V=D[u]&U;L=[]
+  while V:
+   f=V&-V;V-=f;v=f.bit_length()-1
+   if A[v]&q:
+    A[v]^=q;L.append(v)
+    if not A[v]:return L,False
+  return L,True
+ for c,u in enumerate(C):
+  v=t[u];W[v]=c;U^=1<<v;q=1<<c;used|=q
+  if not A[v]&q:return None
+  if not remove(v,q,U)[1]:return None
+ def go(U,used):
+  if not U:return True
+  S=U;x=-1;best=(10,1,1)
+  while S:
+   f=S&-S;S-=f;i=f.bit_length()-1
+   a=(A[i].bit_count(),-(D[i]&U).bit_count(),-D[i].bit_count())
+   if a<best:best=a;x=i
+  U^=1<<x;B=A[x]&used;F=A[x]&~used
+  B|=F&-F
+  while B:
+   q=B&-B;B-=q;W[x]=q.bit_length()-1
+   L,good=remove(x,q,U)
+   if good and go(U,used|q):return True
+   for v in L:A[v]|=q
+  W[x]=-1;return False
+ return [W[v]for v in t]if go(U,used) else None
+def verify_cell(a):
+ n,E=page(a,9);R=a['roots'];C=a['clique'];m=n-8
+ assert C==list(range(6)) and R==list(range(6,n))
+ F=k(C)|{(u,v)for u in C for v in range(8,n)}
+ F|={(v,v+1)for v in range(8,n-1)}
+ if a['cycle']:F.add((8,n-1))
+ G=E-F
+ assert len(G)==6+m and F<=E
+ for u in C:assert sum((u,g)in G for g in (6,7))==1
+ for v,g in enumerate(a['guard'],8):assert (g,v)in G and sum((h,v)in G for h in (6,7))==1
+ T={}
+ L=[set(range(9))-{u for u in C if (u,v)in E}for v in R]
+ for z in I.product(*L):
+  w=C+list(z)
+  if all(w[u]!=w[v]for u,v in E):T[patt(z)]=w
+ assert set(T)==set(a['patterns'])
+ for p,w in a['patterns'].items():proper(n,E,w,9);assert patt(w[u]for u in R)==p
+ if not a['cycle']:
+  assert all(p[0]!=p[1] or (len(set(p[2:]))==2 and all(p[j]==p[2+j%2]for j in range(2,len(p))))for p in T)
+ else:assert all(p[0]!=p[1]for p in T)
+ print('lean parity cell',n,len(E),len(T))
+ return E
+def verify_nae(a):
+ n,E=page(a,9);C=list(range(6));V=list(range(6,11));R=list(range(11,n))
+ F=k(C)|{(u,v)for u in C for v in V}|{(6,10)}|{(v,v+1)for v in V[:-1]}
+ assert F<=E and len(F)==50 and len(E)==61
+ U=[]
+ for u,v in E-F:assert u<11<=v;U.append(u)
+ assert sorted(U)==list(range(11))
+ for h,W in enumerate(a['pages']):
+  for u,v in W:
+   if v>=11:assert a['phase'][v-11]==h
+ T=a['patterns'];assert set(T)==set(patterns(len(R)))-{'0'*len(R)}
+ for p,w in T.items():proper(n,E,w,9);assert patt(w[u]for u in R)==p
+ print('phase NAE',n,len(E),list(map(len,a['pages'])),a['phase'],len(T))
+def verify_reserve(a):
+ n,E=page(a,9);C=a['core'];a0,b,c,d,s,t=a['boundary']
+ assert k(C)-E=={(s,t)} and a['groups']==[[a0,c],[b,d]]
+ assert all(any(tuple(sorted((u,v)))in E for v in P)for P in a['groups'] for u in C)
+ # If tips differ then all eight old labels have different hues.
+ # Each group, if unanimous, must have the same unique hue outside
+ # the eight. Thus 0101 requires the tips to agree.
+ for key in ('cross','tips_differ'):proper(n,E,a[key],9)
+ assert patt(a['cross'][u]for u in (a0,b,c,d))=='0101'
+ assert a['cross'][s]==a['cross'][t] and a['tips_differ'][s]!=a['tips_differ'][t]
+ print('reserve on Agent B leaf',n,len(E),list(map(len,a['pages'])))
+def verify_double(a):
+ n,E=page(a,9);A=verify_cell(a['module_A']);B=verify_cell(a['module_B'])
+ M=a['mapB'];assert len(M)==len(set(M))==12
+ F={tuple(sorted((M[u],M[v])))for u,v in B}
+ assert A|F==E and len(set(range(11))&set(M[:6]))==4
+ assert M[8]==8 and M[11]==10
+ assert a['boundary']==[6,7,M[6],M[7],8,10]
+ # The two literal K6 joins give even and odd paths between 8,10.
+ # Under eight colours both paths alternate, contradiction. Under
+ # nine, if both guard pairs agree, both paths still alternate.
+ T=a['patterns'];C=a['clique'];R=a['boundary']
+ assert len(T)in (45,50)
+ for p,w in T.items():proper(n,E,w,9);assert p==patt(w[u]for u in R)
+ for p in patterns(6):
+  if p not in T:assert state(n,E,R,p,C) is None
+ assert set(patterns(4))-{p[:4]for p in T}=={'0000','0011','0111'}
+ Q=set(R[:4]);U=sorted(set(range(n))-Q);z={u:i for i,u in enumerate(U)}
+ G={tuple(z[u]for u in f)for f in E if Q.isdisjoint(f)}
+ assert (len(U),len(G))==(13,63)
+ for h,W in enumerate(a['pages']):
+  J={tuple(z[u]for u in f)for f in W if Q.isdisjoint(f)}
+  V=[[z[x]for x in a['rotations'][h][u]if x in z]for u in U]
+  rot(13,J,V)
+ proper(13,G,[a['word'][u]for u in U],9)
+ assert state(13,G,[],'',[z[u]for u in C],8) is None
+ print('exact-nine opposite parity',n,len(E),list(map(len,a['pages'])),len(T),'donor',len(U),len(G))
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as f:X=json.load(f)
+ for a in X['paths']:verify_cell(a)
+ for a in X['doubles']:verify_double(a)
+ for a in X['nae']:verify_nae(a)
+ for a in X['reserve']:verify_reserve(a)
+```
+</details>
