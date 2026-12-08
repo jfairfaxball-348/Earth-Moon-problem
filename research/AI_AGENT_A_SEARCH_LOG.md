@@ -14288,3 +14288,359 @@ for a in data['targets']:
 H4sIAAAAAAACA+1b227jNhD9Fz+zgHiRSO6vLILA3aiLoFm7iNM+tMi/l3PmUJZkKVE2bZG2fhEtcoaiOLcjzviP3Zfj4enx+LD79MfusPtkk9md+v5u98mZXX/3tT/tPn3+3Bh7Y8rV4epxtdpltc+yM2jTatNpE0tjwWzBbJXZKrNVZqvMVpmtMltldmBzJuDa4trhqqMJV6td4PCg9aD1oPVG+xOuVrtAG0AVQBWM9iRcM6620UbGW6PXiGvCNeMKqlapOox3GO8w3ul4p+MRIxEjUUeijiT0Je1L2pf1LuuuZd21rLuWddey7lrmrlE6luKxlI+lgCwlZCkiWyVRRVFlUYVhz3SQpSOdI50jHWVgKQTrOe45zn233Hgb2M/NlRb93EZp482N2R32T/e/9W/TxA+jglfl+3cr3y97esGZ8s0UbUHD3ESZxlq0oDlrKkMtGetHXtSCscTHMlapjsWyKI41Mbxhu9uXthfbWn6smW03scqpOXYXpkcTGtlTNaS0ajZLRjI1jKkxvNsM3EzNF9V5pKZzNSzqV/Tv2/3pdH/4Su9Xw1oZ+HF/+Pn2dP87tNOZsjUG24OBUdxWpSv7Y8pbY3/4NpC5wQpkcYXziIcdD8I9MBgl3z0ej08yYDsscXe4P/S3p6f906+l1+p9GS7yLXxlXqyoMQH3bWldubNlvrKE3d39Tz/1j/3haTzD0FmmiWR1YI+YKnEij+kT1lS4ueDPMDa8T6SNCnO5GZRWFhAxYaL1yWiZPVSbKy9LV1iNrZDqDhYz47NpaGUt+iBZnayt+i2PdQzmYwZji7iz2PAORNU0sUZ5Z11oi3GHgUbVQ/YOVgfuptqYqpnXzfWggJn5yl61LRg7mEqZpMZHvIxoOcSFefEQsQ28EJYSz5aiv2QqU9eBeaoemepKxJBEd8p+GSgTjUT3vIypRTWcRLjz2UcLVeaeWf3loYllLR1Uvdi6wbZY3cZg1MhEkZ/6w0N/Ot1SJ1WFHJYhStAZD5Ua6+Rz4do/fu2h4wDDIb+CgRXttutA2CtPSBfBQT1bu45BvHrCsAY+wETnTN9cyFR8Xsc8udQJBO0M7FSGoJMFelh9WEgbELRXLQgvgxivfjikFfiCt2x1/CXgYtF4vcMzl2GM1aY9+/Ei9qCNdjp26hxOJ3E6i9dZvM6Cx8wxkUXjtQHFptDglQQMGxCS57jSryMkTzceVpCRjlOwo1Dj6VMCQ7WnOwmXCEjbpK1jv2O/q/1ZW52nI19Hvo58Hfk68nXko2DF0hNbWr5jv7NsHVuvrfIl0ifSJ9In0ifSJ9Jn0mXSZdJl0mVVGWlbbSsf5OIa5ZPWsfVsA9tWW7VHytNZ0lvSW9Jb0lOejsbvHOkc6Rzpqp070nmOe45TvtJiPLA/qBykjWwT26yt8gXyUd6O8naUt6O8HeXtaMaO8nWUr6N8HeUrLehodo525yhHR8tzif2Ul6O9OcrBUQ6e9uHp6aQNbFttA/sD+0Pt79iSXz2eJ78nvye/J78nvyc/7Uda8AfylbZjG9nW8axtaNhyXPlb8rXka8nXkq8lX0s++k3fkb4jfUf6jvSdhgBpHVvQR9JH0kfSR9JH0tMV+kS6RLpEukQ6OkSfOZ45njlO/xca7ZfWsUW/5b3VfZc2sG3ZdmxBT/kGyjdQvoHyDZRvoPwC5Rcov+DP44hWgeOB45RPoHxCy37uf+D+B+6ntOn144p10PAOtLARJlzxwRUffAh8MMcF/zAe+NtxwEeP///XuP9R4/01zv8L4/z4ZPgytm+J5tNYXQOxn8Tcy2B7DrND5Iyr0fIyTr4SDRcDn10Lctuj28IJtIax9RPnGoamYamGo3MYmoaZGk7eGj5eCxv57ObX3Hn7svtedtcb3LOduV87dbeDe80r7tSO3ecLbjLO3OCi+7t0d4ObmritkVtacUerbmfuZtbcy7vcypp7mJs/zf0i/zPC7ltQ+RYk7pawdxwh7Deg6gqn0wg0rwPkRRBMvDsBusS0A1J1U2Q6R6QXCDRMEWdFmCFuQ5SrCHKGHCsSXEV6WxHeVmQXxghujtQuEVlFUGtIqyKnAVlNENUZSQ1IqRkhpRcQ0oCE1hBQWEE4a4jmNSTzGnKxLyGTOQIh4hiQxfcigw0I4Bzxl5Nw1cvz7nzmqZqaZmeCPHMbzp5wxjPL1RnN5Khdj3N1DJzM1Qnbz/3joX/QTMWp3yNnEZmjk3yHKuau//Zjf3dXFn77bf+LpO40rySR0cAoDKKYQUwqOitJEnkDg+Bh6jSn46+PX/pbLQxqzO7h+GV/WTHU/EUVQ99Xp/GGAo1NxUFvKcxgznZbfQZ93GtlGlSo9WqNqARLRRtJh96ctM5U4reWcNTyh/9iHdGH0s+/UjOvOjnRyffq4nvLifxCNcwL1URnlRq0otumCUs6cPGpWEU8q4hZLIXZWvW1JpY1MUy2f6FMZl5WVO330nAX64reZYrVBsfGtVB9N7WavG4h8XVjiLNqrfk3c1iqxhpp5WpVkR+FqnFZUvwHioyAeoR1a3WRVm5YFOK0qN74zuoij6oUB2apNIrziW6en80ZXLkzuAoR6PACXAFtG2BmA8Rr8ElrgFYNsKoB8iwQUGpROM0EXLk1cHUtx75WxF7Lsa/l2Ndy7Gs59rUc+1qO/RHLsZ+fZVn9/uFW1nYreEXPouRwjTimYKO1lTpU82pZrpToWpTrRvxyAH0t+xNLeaM+GEtoMO6A5Or9ZHl4z6e+oKqiRQ3mk4Li+rzMqmJbfnnwNniOjOsORvQEjDlWfwfM3KBHRvV5ODP7cnwsb/VDkeesSl1O+IKQajpGV60pQUGGyF8IgYK3hBVYmltIQLw4/ExYrcBhb03N6FE7JBkod6jidonV5i6bmh3SonOeR3esSfdN1UBaF+aQ/JGIgVZIDZX9irUqu57y20YLvn01DdzTgTjZ7CE7B+mlmj+TQ0ibzZB7iziedDierDUd8VzOSWv1knITbuT2zChTh6SeQeoM1ElP45H7A8+QgcOmJIMsGk/7A3gtOoYMGlkyNkNPerHxcl4qmTr1J0jOySZH7HdifkHUBQX42MNGVTfi0W09gg2Yin5OPxX8KAPdmZqo0m+LoZShGaXDzLjGwJkhhRZxl4dEm3yM2HPazpkhOZcxFuRhDg9th+xaGZMPmmhqZg8aKAP4mKl5QnTUfJsZF020QgwdHhKM3iAdKW8hrxVGX001bWf0wwnfaYhY+IOFGyKVREJ5fo2LUFDZPMwd8HqyvJpyC+JRmAhrYV4sQusYv0KshtzwnyBBj8VbKFT9V4TsGPyHZs641bKQoGsL0Qw5bCP/RUEabPgziExqGjNUchmG/PIAh+dZngtYaGfN7Qw5MBzlD2mkBnonL2lqNsqqdsEaa+YJGa5RmfI5j9WYIeslWSzDrPmQDhA2ByvLVf+RltOsgYzmmtEyWOMoRcVsWIenMNxqIBFvLZpvYe8eGQmHZSeZm38W0b+nZJlaU6re1JSefnGLSrVAe0jh4As8iPhdzYKhC9/iov41mQU/K/rWDQkr5JrMkJFSf9zonX7JC3HLxFnEGD/51X6QvMKkoaaw1GiqzEUl9SSg5qjaUXoKK/I8H2DqXF4PJhkEV/j6nkygZwRisKjJ6j999G9C/BeQCJTvVw8hNCl4c/N88/wn7x8JXAY+AAA=
 ```
 </details>
+
+## 2026-12-08 — Turn covered palette bounds into genuine odd rings (AI Agent A)
+
+[Agent B's mixed-rank palette bound](ai-agent-b/2026-12-08-mix-donor-ranks-in-the-palette-intersection-construction/README.md) can use a covered pair in place of a single clique bank. In a hypothetical proper nine-colouring, the bank labels exclude the hub hue. For a covered pair, a hue common to its two cliques is absent everywhere in its donor. A **rank-nine donor need not see the hub** to disallow all overlaps; a rank-eight donor that does not see the hub still limits the overlap to one. A coned rank-seven or rank-five donor has the corresponding eight-hue capacity instead.
+
+I put these bank demands on an actual pentagon of joins instead of making a complete join of two palette unions. Consecutive bank palettes are disjoint, so one hue can occupy at most two banks, and eight hues provide only sixteen bank memberships. Two exact examples with genuine old seats:
+
+| Exact ten target | Verified physical subgraph | Bank demands in a nine-word | Actual old donor seats |
+| --- | --- | --- | --- |
+| **32/177** | **32/170**, 87+83 | 3,4,3,4,3 | **4,6,7** |
+| **34/185** | **34/177**, 90+87 | 5,3,3,3,3 | **8** |
+| **33/185** | **33/174**, 88+86 | 4,3,4,3,3 | **17**, with an unconed rank-eight donor |
+
+All have a literal ten-word and no K9. The actual drawings have nine-words, not ten-colour obstructions. Both rank-nine rows pass the inherited Euler screen with score −15; the third row has score −13. No complete split is claimed.
+
+Separately, I reused Agent B's **two** palette unions but replaced the coned rank-eight body with an **unconed rank-nine Ore donor**, keeping a coned rank-five donor for the other pair. Their overlaps are bounded by 0 and 3, so the 12 group labels demand at least nine hues outside the outer hub. This gave **34/182 exact ten with a verified 34/176 drawing** (90+86), a proper ten-word, score −15, and one actual old donor seat, label **11**. Full geometry is unknown. Six gaps are `0–4, 1–8, 7–32, 17–20, 22–25, 27–28`. The first two are frame contacts, so preserving a complete frame in the next layouts matters. The rank-nine body is unconed, not a missing collection of alleged hub spokes. Next, reassign the split-tail endpoint ownership and place the bank and donor seats on actual compatible faces, without changing who is covered.
+
+### Replayed cross-agent geometry receipts and small-core screen
+
+The 07:36 cross-check supplied genuine additions to [B's stretched apex drawings](ai-agent-b/2026-12-08-keep-every-apex-spoke-while-stretching-the-five-bank-body/README.md) and the separate 33-vertex mixed-rank target. I independently checked labelled edge ownership, rotations, apex spokes, and proper eight-words. Results:
+
+- **23/108** (50+58) towards 23/109 exact nine. Added 0–13 and 0–18 without deletions; gap **3–19**.
+- **30/141** (70+71) towards 30/143 exact nine. Added 9–12 and 25–27 without deletions. A subsequent re-embedding placed **142 edges** (74+68), leaving only **1–12**. This is a different rotation, not a monotone addition to 141.
+- **33/163** (86+77) towards B's exact-ten 33/184, with the three supplied additions and no deletion. Re-embedding then gave **33/175** (89+86), still with all apex spokes and a proper eight-word. This preserves geometry progress without asserting colour-criticality of the native graph.
+
+I also independently checked the exact **18/95** induced core on labels `1–10,20–27` of B's 28/154. The apex and a K4 leave only four colours for two triangles, forcing at least two shared hues. A K7 sees one whole triangle at each vertex, so those two hues are absent throughout it. Together with the restricted ten-word this proves exact ten on 18 vertices. [The order-18 theorem](https://rstation.ai/problems/earth_moon/papers/1) therefore excludes the unchanged 28/154. This is a use of that theorem, not a new replay of its dependencies. It does not exclude 33/184 or the new ring designs.
+
+<details><summary>Odd-ring verifier and gzip/base64 receipt</summary>
+
+Save as `verify-ring.py`; decode the following data to `ring.json.gz`; run `python verify-ring.py ring.json.gz`.
+
+```python
+import gzip,json,itertools as it,sys
+def e(a,b):return tuple(sorted((a,b)))
+def es(U):return set(map(tuple,U))
+def K(V):return set(it.combinations(sorted(V),2))
+def joinpent(V,E,k):
+ A={v for v in V if sum(v in f for f in E)==len(V)-1};C=V-A
+ assert len(A)==k and len(C)==5 and E==K(A)|{e(a,b)for a,b in it.product(A,C)}|E&K(C)
+ assert all(sum(u in f for f in E&K(C))==2 for u in C)
+def planar(n,P,R):
+ T={(a,b)for a,S in enumerate(R)for b in S};assert len(T)==2*len(P) and {e(*f)for f in T}==P
+ assert len(R)==n and all(len(S)==len(set(S))and all(a in R[b]for b in S)for a,S in enumerate(R))
+ z=sum(not S for S in R)
+ while T:
+  a,b=s=min(T)
+  while (a,b)in T:
+   T.remove((a,b));S=R[b];a,b=b,S[(S.index(a)+1)%len(S)]
+  assert (a,b)==s;z+=1
+ c=0;V=set(range(n))
+ while V:
+  A=[V.pop()];c+=1
+  for u in A:
+   for v in set(R[u])&V:V.remove(v);A.append(v)
+ assert n-len(P)+z==2*c
+def score(N,E,bags,par):
+ H=[[]for _ in bags]
+ for j,p in enumerate(par):
+  if p>=0:H[p].append(j)
+ for u in range(N):
+  nodes=[i for i,U in enumerate(bags)if u in U]
+  assert nodes and sum(par[x] not in nodes for x in nodes)==1
+ assert set.union(*(E&K(U)for U in bags))==E
+ def solve(i):
+  U=sorted(bags[i]);idx={x:j for j,x in enumerate(U)}
+  O=sorted(set()if par[i]<0 else bags[i]&bags[par[i]])
+  H0=[idx[x]for x in O];A=[0]*len(U)
+  for u,v in (E&K(U))-K(O):
+   A[idx[u]]|=1<<idx[v];A[idx[v]]|=1<<idx[u]
+  mask0=sum(1<<j for j in H0);C=[([idx[x]for x in sorted(bags[i]&bags[j])],solve(j))for j in H[i]]
+  ne=bytearray(1<<len(U));R0=[[-999999]*4 for _ in range(1<<len(O))]
+  def proj(z,L):
+   return sum(((z>>k)&1)<<j for j,k in enumerate(L))
+  for z in range(1<<len(U)):
+   if z:
+    t=z&-z;b=z-t;ne[z]=ne[b]+(A[t.bit_length()-1]&b).bit_count()
+   c=(z&~mask0).bit_count()
+   r=[-999999]*4;r[min(c,3)]=ne[z]-6*c
+   for L,Y in C:
+    f=Y[proj(z,L)];v=[-999999]*4
+    for a,p in enumerate(r):
+     if p<=-999000:continue
+     for b,w in enumerate(f):
+      if w>-999000:
+       k=min(a+b,3);v[k]=max(v[k],p+w)
+    r=v
+   T=R0[proj(z,H0)]
+   for j in range(4):T[j]=max(T[j],r[j])
+  return R0
+ return solve(0)[0][3]
+def word(w,n,E,k):
+ assert len(w)==n and all(0<=c<k for c in w)and all(w[u]!=w[v]for u,v in E)
+def clique(E,n,k):
+ A=[0]*n
+ for u,v in E:A[u]|=1<<v;A[v]|=1<<u
+ def C(S,k):
+  while S.bit_count()>=k:
+   z=S&-S;S-=z
+   if k==1 or C(S&A[z.bit_length()-1],k-1):return True
+  return False
+ return C((1<<n)-1,k)
+def native(a):
+ n=a['n'];P=list(map(es,a['pages']));E=P[0]|P[1]
+ assert E==es(a['edges']) and not P[0]&P[1]
+ for W,R in zip(P,a['rotations'],strict=True):planar(n,W,R)
+ word(a['nine'],n,E,9);return E
+
+def graph(a):
+ n=a['n'];E=es(a['edges']);G=[[set(B)for B in Q]for Q in a['groups']]
+ V=[set.union(*Q)for Q in G];J=set.union(*V)
+ assert len(G)==5 and len(J)==sum(map(len,V)) and 0 not in J
+ frame={e(0,v)for v in J}|set.union(*(K(B)for Q in G for B in Q))
+ frame|={e(u,v)for h in range(5)for u,v in it.product(V[h],V[(h+1)%5])}
+ assert frame<=E and es(a['frame'])==frame
+ demand=[len(B)for B in V];seats=[];covered=set()
+ for q in a['donors']:
+  h=q['node'];R=set(q['vertices']);assert R and h not in covered;covered.add(h)
+  X,Y=G[h];T=set(q['covered_second']);assert 0 not in R and not R&V[h] and T<=R
+  assert all(e(u,v)in E for u,v in it.product(X,R-T))
+  assert all(e(u,v)in E for u,v in it.product(Y,T))
+  if q['coned']:
+   assert q['rank']==7 and len(R)==7 and K(R)<=E
+   assert all(e(0,v)in E for v in R)
+  elif 'head' in q:
+   C=set(q['head']);D=set(q['tail']);A=set(q['split']);x,y=q['removed'];k=q['rank']
+   assert len(C)==k and len(D)==k-1 and not C&D and C|D==R and {x,y}<=C and A and A<D
+   assert ((K(C)-{e(x,y)})|K(D)|{e(x if v in A else y,v)for v in D})<=E
+   # k-1 colours on the near clique forces x=y and then
+   # the whole k-1 tail clique must avoid their hue.
+  else:
+   assert q['rank']==8 and len(R)==15
+   assert all(E&K(Y)for Y in it.combinations(R,3))
+  cap=8 if q['coned'] else 9
+  demand[h]-=cap-q['rank']
+  seats.extend(q.get('old_seats',[]))
+  assert set(q.get('old_seats',[]))==R&J
+ assert covered=={h for h,Q in enumerate(G)if len(Q)>1}
+ assert sum(demand)>16
+ # The bank labels all avoid the apex hue. In nine colours
+ # each bank can use at least demand[h] other hues; consecutive
+ # palettes are disjoint, so across a pentagon the eight hues
+ # can supply at most sixteen bank memberships. Contradiction.
+ N=es(a['native']);P=list(map(es,a['pages']))
+ assert P[0]|P[1]==N<=E and not P[0]&P[1] and E-N==es(a['missing'])
+ for W,R in zip(P,a['rotations'],strict=True):planar(n,W,R)
+ word(a['nine'],n,N,9);word(a['ten'],n,E,10)
+ assert not clique(E,n,9)
+ B=list(map(set,a['bags']));assert score(n,E,B,a['parents'])==a['score']<=-12
+ print('rank-certified odd palette ring',n,len(E),list(map(len,P)),'shared',seats,'bank demands',demand,'induced',a['score'])
+a=json.load(gzip.open(sys.argv[1],'rt'))
+for q in a:graph(q)
+```
+```
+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
+```
+</details>
+
+<details><summary>Two-pair verifier and gzip/base64 receipt</summary>
+
+Save as verify-pairs.py; decode as pairs.json.gz; run python verify-pairs.py pairs.json.gz.
+
+```python
+import gzip,json,itertools as it,sys
+def e(a,b):return tuple(sorted((a,b)))
+def es(U):return set(map(tuple,U))
+def K(V):return set(it.combinations(sorted(V),2))
+def joinpent(V,E,k):
+ A={v for v in V if sum(v in f for f in E)==len(V)-1};C=V-A
+ assert len(A)==k and len(C)==5 and E==K(A)|{e(a,b)for a,b in it.product(A,C)}|E&K(C)
+ assert all(sum(u in f for f in E&K(C))==2 for u in C)
+def planar(n,P,R):
+ T={(a,b)for a,S in enumerate(R)for b in S};assert len(T)==2*len(P) and {e(*f)for f in T}==P
+ assert len(R)==n and all(len(S)==len(set(S))and all(a in R[b]for b in S)for a,S in enumerate(R))
+ z=sum(not S for S in R)
+ while T:
+  a,b=s=min(T)
+  while (a,b)in T:
+   T.remove((a,b));S=R[b];a,b=b,S[(S.index(a)+1)%len(S)]
+  assert (a,b)==s;z+=1
+ c=0;V=set(range(n))
+ while V:
+  A=[V.pop()];c+=1
+  for u in A:
+   for v in set(R[u])&V:V.remove(v);A.append(v)
+ assert n-len(P)+z==2*c
+def score(N,E,bags,par):
+ H=[[]for _ in bags]
+ for j,p in enumerate(par):
+  if p>=0:H[p].append(j)
+ for u in range(N):
+  nodes=[i for i,U in enumerate(bags)if u in U]
+  assert nodes and sum(par[x] not in nodes for x in nodes)==1
+ assert set.union(*(E&K(U)for U in bags))==E
+ def solve(i):
+  U=sorted(bags[i]);idx={x:j for j,x in enumerate(U)}
+  O=sorted(set()if par[i]<0 else bags[i]&bags[par[i]])
+  H0=[idx[x]for x in O];A=[0]*len(U)
+  for u,v in (E&K(U))-K(O):
+   A[idx[u]]|=1<<idx[v];A[idx[v]]|=1<<idx[u]
+  mask0=sum(1<<j for j in H0);C=[([idx[x]for x in sorted(bags[i]&bags[j])],solve(j))for j in H[i]]
+  ne=bytearray(1<<len(U));R0=[[-999999]*4 for _ in range(1<<len(O))]
+  def proj(z,L):
+   return sum(((z>>k)&1)<<j for j,k in enumerate(L))
+  for z in range(1<<len(U)):
+   if z:
+    t=z&-z;b=z-t;ne[z]=ne[b]+(A[t.bit_length()-1]&b).bit_count()
+   c=(z&~mask0).bit_count()
+   r=[-999999]*4;r[min(c,3)]=ne[z]-6*c
+   for L,Y in C:
+    f=Y[proj(z,L)];v=[-999999]*4
+    for a,p in enumerate(r):
+     if p<=-999000:continue
+     for b,w in enumerate(f):
+      if w>-999000:
+       k=min(a+b,3);v[k]=max(v[k],p+w)
+    r=v
+   T=R0[proj(z,H0)]
+   for j in range(4):T[j]=max(T[j],r[j])
+  return R0
+ return solve(0)[0][3]
+def word(w,n,E,k):
+ assert len(w)==n and all(0<=c<k for c in w)and all(w[u]!=w[v]for u,v in E)
+def clique(E,n,k):
+ A=[0]*n
+ for u,v in E:A[u]|=1<<v;A[v]|=1<<u
+ def C(S,k):
+  while S.bit_count()>=k:
+   z=S&-S;S-=z
+   if k==1 or C(S&A[z.bit_length()-1],k-1):return True
+  return False
+ return C((1<<n)-1,k)
+def native(a):
+ n=a['n'];P=list(map(es,a['pages']));E=P[0]|P[1]
+ assert E==es(a['edges']) and not P[0]&P[1]
+ for W,R in zip(P,a['rotations'],strict=True):planar(n,W,R)
+ word(a['nine'],n,E,9);return E
+
+a=json.load(gzip.open(sys.argv[1],'rt'))
+for q in a:
+ n=q['n'];E=es(q['edges']);G=list(map(set,q['groups']));A=set.union(*G[:2]);B=set.union(*G[2:]);u=12
+ assert len(G)==4 and not A&B and A|B==set(range(12))
+ F={e(u,v)for v in A|B}|set.union(*(K(S)for S in G))|{e(x,y)for x,y in it.product(A,B)}
+ assert es(q['frame'])==F<=E
+ D=q['donors'];assert len(D)==2
+ limits=[]
+ for h,d in enumerate(D):
+  assert h==d['pair']
+  M=d['mapa'];R=set(M);R0=set(range(len(M)));X,Y=G[2*h:2*h+2];S=set(d['second'])
+  assert len(R)==len(M) and R.isdisjoint(X|Y|{u}) and R&(A|B)==set(d['old_seats'])
+  assert all(e(x,M[t])in E for x,t in it.product(X,R0-S))
+  assert all(e(y,M[t])in E for y,t in it.product(Y,S))
+  k=d['rank'];t=d['internal']
+  if t.get('kind')=='clique':
+   assert len(R)==k and K(R)<=E
+  elif t.get('kind')=='five-bank':
+   assert len(R)==15 and k==8 and all(K(S)&E for S in it.combinations(R,3))
+  else:
+   H=set(t['head']);T=set(t['tail']);x,y=t['removed'];V=set(t['split'])
+   assert len(H)==k and len(T)==k-1 and H|T==R0 and not H&T and {x,y}<=H and V and V<T
+   W=(K(H)-{e(x,y)})|K(T)|{e(x if z in V else y,z)for z in T}
+   assert {e(M[i],M[j])for i,j in W}<=E
+   # In k-1 colours the near-clique forces x=y, so the tail K(k-1)
+   # cannot use that hue, contrary to its size.
+  if not d['naked']:assert all(e(u,v)in E for v in R)
+  limits.append((9 if d['naked'] else 8)-k)
+ assert sum(map(len,G))-sum(limits)>8
+ # Every group excludes the outer apex hue. Each common hue of
+ # the two groups is denied to its rank donor everywhere.
+ # The unions of the pairs have disjoint palettes, so the bound
+ # on their total minimum hue count contradicts a nine-word.
+ P=list(map(es,q['pages']));N=es(q['native'])
+ assert P[0]|P[1]==N<=E and not P[0]&P[1] and E-N==es(q['missing'])
+ for W,R in zip(P,q['rotations'],strict=True):planar(n,W,R)
+ word(q['nine'],n,N,9);word(q['ten'],n,E,10)
+ assert not clique(E,n,9)
+ assert score(n,E,list(map(set,q['bags'])),q['parents'])==q['score']<=-12
+ print('exact ten mixed pair',n,len(E),list(map(len,P)),q['score'],limits,'seats',[d['old_seats']for d in D],'missing',sorted(E-N))
+```
+```
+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
+```
+</details>
+
+<details><summary>Received chart verifier and gzip/base64 receipt</summary>
+
+Save as verify-charts.py; decode as charts.json.gz; run python verify-charts.py charts.json.gz.
+
+```python
+import gzip,json,itertools as it,sys
+def e(a,b):return tuple(sorted((a,b)))
+def es(U):return set(map(tuple,U))
+def K(V):return set(it.combinations(sorted(V),2))
+def joinpent(V,E,k):
+ A={v for v in V if sum(v in f for f in E)==len(V)-1};C=V-A
+ assert len(A)==k and len(C)==5 and E==K(A)|{e(a,b)for a,b in it.product(A,C)}|E&K(C)
+ assert all(sum(u in f for f in E&K(C))==2 for u in C)
+def planar(n,P,R):
+ T={(a,b)for a,S in enumerate(R)for b in S};assert len(T)==2*len(P) and {e(*f)for f in T}==P
+ assert len(R)==n and all(len(S)==len(set(S))and all(a in R[b]for b in S)for a,S in enumerate(R))
+ z=sum(not S for S in R)
+ while T:
+  a,b=s=min(T)
+  while (a,b)in T:
+   T.remove((a,b));S=R[b];a,b=b,S[(S.index(a)+1)%len(S)]
+  assert (a,b)==s;z+=1
+ c=0;V=set(range(n))
+ while V:
+  A=[V.pop()];c+=1
+  for u in A:
+   for v in set(R[u])&V:V.remove(v);A.append(v)
+ assert n-len(P)+z==2*c
+def word(w,n,E,k):
+ assert len(w)==n and all(0<=c<k for c in w)and all(w[u]!=w[v]for u,v in E)
+def clique(E,n,k):
+ A=[0]*n
+ for u,v in E:A[u]|=1<<v;A[v]|=1<<u
+ def C(S,k):
+  while S.bit_count()>=k:
+   z=S&-S;S-=z
+   if k==1 or C(S&A[z.bit_length()-1],k-1):return True
+  return False
+ return C((1<<n)-1,k)
+def native(a):
+ n=a['n'];P=list(map(es,a['pages']));E=P[0]|P[1]
+ assert E==es(a['edges']) and not P[0]&P[1]
+ for W,R in zip(P,a['rotations'],strict=True):planar(n,W,R)
+ word(a['nine'],n,E,9);return E
+
+a=json.load(gzip.open(sys.argv[1],'rt'))
+for q in a['charts']:
+ n=q['n'];E=es(q['target']);N=es(q['native']);P=list(map(es,q['pages']))
+ assert (P[0]|P[1])==N<=E and not P[0]&P[1]
+ if q['monotone']:assert es(q['baseline'])<=N
+ for W,R in zip(P,q['rotations'],strict=True):planar(n,W,R)
+ word(q['word'],n,N,q['upper'])
+ assert all(e(n-1,v)in N for v in range(n-1))
+ assert E-N==es(q['missing'])
+ print('checked pages',n,len(E),len(N),list(map(len,P)),'upper',q['upper'],'missing',sorted(E-N))
+q=a['small_core'];C=set(q['labels']);E=es(q['edges'])
+assert C=={*range(1,11),*range(20,28)} and len(E)==95
+assert all(set(f)<=C for f in E)
+A=set(range(1,5));X=set(range(5,8));Y=set(range(8,11));V=set(range(20,27))
+assert K(A)|K(X)|K(Y)|K(V)<=E
+assert all(e(u,v)in E for u,v in it.product(A,X|Y))
+assert all(e(27,v)in E for v in C-{27})
+assert all({e(u,v)for u in X}<=E or {e(u,v)for u in Y}<=E for v in V)
+w=dict(zip(sorted(C),q['ten']));assert len(w)==18 and all(0<=v<10 for v in w.values()) and all(w[u]!=w[v]for u,v in E)
+# After apex and K4, the two triangles share at least two of four
+# hues. They are both absent from every vertex in the attached K7,
+# leaving it at most six colours. Hence this core needs ten.
+print('checked 18/95 exact ten core')
+```
+```
+H4sIAAAAAAACA+1dXXOkOBL8L/2sBySBhOavbExceHd9cxPhtSds793DxPz3Q1lZQtDQ0D1fjlleGjcIGkqVWSKrJH8+/fGfu+fXl9O73z6fHk/vnDen3+9e7h8+Pt4P+35rjH1vhk+HzxafHT6t7LKyzwbZRGmdj1kjnx6fLT47fFo5YOWIlUM4x6G1Q2uH1k5aO2ntpLWT1h7tPNp5E/AZ8dnj08oB18jGyiaf2eKcFue0OKfFOa0c7nCgw4EOBzo5ELArYFcwCZ+2kY3FBs0iGkQ0iNIgSoMoDXoc6uVQL4d6OZRkZ5KdSR4/yeMnefxEAzfSxrIz8tZz28pW2qnF1eRqcxrd0riW1rU0r/X8TqNZWsd20t15G7ntuU2yhcnz1nKL8wLbB7YPbB/YPrA9rWgj20W2i2wX2Y7GtD2P9zze8zgtahP3J+6n/Vwj3x3t5GCP9+b0evf84f51n/v7dRTg5t8aGGCpAxMHJq7ExOPd68f/3v+amDjAcIDhKjB8uvtwn4dM62BY8uotB5647JaDXvI3WzxslxtVjrPqKbb0tGyrno6znp306N6eWbT48MftrLLAIVOOOKeFq0FfsE1Qr8J5DtY5PNdguAW/M7j1NbxuhdNOmBAOAx6en16H8PD0KJgY/N04YqE1+SZp6dY0+ZDTvhnsavJvDZcz6jEDPow1Df4a7FPYcDBV5eoOzZph9wAAZdbs5kY9NOWv2WC03dCT6D4rWIVjo78sLpRvyuI7Lp1viK6rXo37dOqu6sOmGD17tvHFjfPpHbA+NMg3mxFigIN8Z8Ojw731Fk1GwnBKqLrcaH+Xh4qm+GD+7UCWiEafrsUtNUZ8Oz9R3jH4NcxVXHzYl60m/RD48JHGcMNJ0ahT4qFh/Xys4Ai2zb0zdpUzVp1N/MRhd8SjZZc0hV/7/KCNum5ug5+BkZUF6NM9zBaECfOfPW6XXRmGZ4v59vBTAaf1uFMLx/zf0/Ofg08O14Vb5caDBbNh4ZnZjiF3Gkxk4UzDDZz+/vTp/vn0rjenv54en16f8rvw6/Pf98P3jy8vHx8/ZD/HWPr9F4P3Zt9cem/2G2/PLt0wHEpXDYfSjuEQGl0gwbQ28kn7Rj7pfOQjHInOjdJgJWSlpZHPdMiT9g151HeEGxk88pbnC8cxEFntnAtDpLTC0Wk2REoMnOnGIVLayeVp59AorQyNGJhdWhkapVmgTowFntuW247bwG3ktueWbCvnOZ7neJ7jeY7nOZ5HuzrP9p7tPdt7tvdsT7u7lu1atmvZrmU79ovreLzjftrdBbYP3E87u8jvtKeD3S5oCH7fW9PBCLcxgvsnE0M8COKHEkT8FkSxJqwcY4aDIY6hwz+ZGc5VppETFiHv10A+QfICbonSCSYnWtIF5N2AsjWFyS2jQtFQvH/L69OKl8+8u3jtlvfOvXTinQveFy9515o3daN3xDOvECXM7QsGSv0bBL+kf80JfEnymgpf6aLWWHPqrdw54Ux3rkPOONHZKdcpZxUuW+SwNHLSnJvanRwUNrhmzil7XzsmXCHcsCC5tSQHD+EomY5oVwOZRuU20gPUtU55wGpPqgoGySdkaaWTr558AKGnoWo17I8EfBGpICBlJUXxjku5NEa5/IWMkQ/L7ybjVC3SMKHYo3pUYAutiHcGfJuC+p7CG0QjNaz0Ub5wBt/YkxlqFWqxQ7GZ4Y59jt1mTYFqwJ+Q1vLltG8jxT6RxuQ2+nwNcFF+Yj+YvYc2mgHtKFDm3iIsFdadWNMUiS6iSZ/1Kkp++ToNAevRkblbBLS523uBTQd1MBgamuCFvUWGo7KJTuoFUtYbwjjDzlAxtaJaaheKypZPnAwiGpX7qBBb3JZSqiVxiFpq+Sty6zpYoUyaEQIjN3A3pcWEXupH2EmvKth6U6DZm4KaDgcUk5ZdDGUafY7fIS8EI87dUJjOZ4oTOSNwroTFLB0Oj0RZ0VNGdBAXI0RG6ZwsOTrowC0kx26/zKhxEu93h9x4yI3HO8MhNx5y4yEmHHLjISr8CLnxKqI4GOJgiIMhfhnZseaG7iLyV7A+RfIZhmfw7NchOcUfkTeD3KyQzV6HqimarkXRgiCVllEx9f5Kjpx4+Q5Bqpt56dw7+yXvWvOmyovSFd4yhpF2M2jMSvE2Y0DcS/K1ZL1A3oWu7VIl3lyUTjWXLojPK1y4WXGXlrjtCi6bc1aouWkHF21x0Jxz0hKngEvO5UfHgjOpo6JYmFWsrGBpViKXq2XhwzjqZFLuCpFHagEF1J5iVJGGOmpaYVSSxjq/wNK0BNEG8h9qx1BnV8r7Aq7ZjphuC1s0qmmqvmwppZFQRJq0Ywc0vDNrROwqPdtMBWjHC2k/iviFG+xESywiZq1nxTHciNCl5G2rPoJgVaKFipMFsKpVRenu/LQW+lTWA1FxGQ2LGqOhUAaXRkmiGArKcQFyPTgo1mqJu6wBmtxxEfYKMGxLzRJaYi5EzCqYFDG2higEvljCKXWdcnEOsnA9V7qjoY6dn0+LDquKQ0IvoT00SMWoSMmiB0MrtkElZPWmwNLMuj8h31rFDQmxUpFHfVHUYOkjxV8yBWUo1qTiqH0r4qP2reKW3gMDNaaUOwK3uEknwmtTi5Ai8IqcLyJkQ9nXUnyUv3KvR8iVHWRJIHFRhPz33cPLVIVEOCzq49kkwfrtQSqzpTBb6rKT+JBdquPu1su5rZwHBmQYHItS5SqOAUZO95dnlYC5hRQMIxI1blurHP68TB+eQ2+UcY5QgJxZYplfm3PiqoGPN17K+P35PBNXBbhW2rXSjgTcafDDsU6O0TODjqK8DJz85kQTgauXnf7CtJMoxEx+nswecJL/8fLNz+vaOcbyHFt5TfFG2fqV+nZJ7WidryOSGeUs0WIZ5SwtX5GUnO95vuf5xKOl7TPNddwGbiPHcNzvuN/vnNbiN6ax+JVpK35rmgoTWP7SdJW89bL1i9NXCBvHfnB2nNay8SYk7auxJVnOMzsm2/M3Ftk/ji3lO+3g6Ht5a7l1ZWyJrRzveZzPn8cXllsgriGk+Fwe9zsTRc/1jVWear47XXVXs1a8mbu6MwbrfyqPhbfMZnw3+EpSa34SubVTknNhJ9m1X0d6Kv/4nXP4/MbcPb9rzt4bJMWVVzAlybVXr1vJc/pC/hVk2lxDqrWA/LOHfd0x+jtGf29n9LeXCI9R4IzI0o8YDda6dl1I211NBgryCt6K4WuReSP85kjbRFa3gZS4DxmKhOLha5695tFrnmy/rccWT/1BHnqDZ4p2/naj5jxe7o+A3Va4mwW61Qh3IXAtRqCzkFOFlF2hZAwZJQRMQsHeEKDUP59QX1F2TdV1LbmvKI/UdSa3k3+cqOS55JBDD7pTrkkcrtFSJM2dwO5kN3hI0x7Vk96obzodLeQ/RRdXl1ekQqcd2QeXiHQS0ElhnnyJaAqVeM5u965wi5f6V87OF61T+UCKUAvLJNbjFjqBXJt/vKxDgG8l7qlG61DE6aUbWM/ZFZbJd0BOgvKKE7UjRFIPhTK8Oos0y9gebMOU5bAH6JZQgVsLFRlIuW4sdJAVWbCGum/E373kKZzMzYd1OphCFG6vpc9SjooiZSmWtVnmRfVvZpWALmKDoSXcGN0ToPp7WceAcreNUq0sMSqxeJW4zxflSgFEN8u3yxjUMX9D7CMvYRgHRZ+HL7nsVhqvTEMgY6mCBpWxiuZcN65RsaHOz4URYAs8uXSYriEAi5DQxDOYD2DKAGsaiKBfrTmA9AEHYI3UkItXNFTcxU97Izp8JwGB8G3KGEgzhpK9kswJBHp8kYUMnNbBc5GRMqBBpfZYBd/Bj2rUtuerGATk2Dr83VLLh81YZtyivBiLWKC1pn3cNSXH3aiEWfJ+V7Sjjhkea2u9o9IfQq0rhLGMo05x1u/L4dL7sb7nguOPDMTxDnq8gx4ZiCMDcWQgjgzEkYE4MhBHBuJKUj3Y9AY2/Rk0+ivy5zfize/Nl9fy5C/Hj9+LF78LH9aJjVDxnjJeGilrSjxkibX3zHVemRDKXr6YcUM6ZwPCewp2P1k/VZG6luA4Q+QKAq9F3BxZa8iZI0YRcjUCtjx/zdPbfa9HUw++4LnzBMctHrocqGMdnHdH5eVwfHMcnsbeSdCtpqptRs2laFji31IuYynI1WFtLb9xXQSrpnhNItM8Aq1FlO08h0aC+bSGixGhMPycweerqcwZuZ0xbix+WRjVLuRLAuTcZCpqYeV61sxF4EbWwJMFvSvcBqVbqtSZO3EqbrNEfsyMCGUyLwNRdrh+M+YMpJepfksixUgtOxIPzKAUVimLU7Rj2gQSsS1kpdkBN6ZURNF3ZXUUkA9bMAVTMhzeQckeWQnXLJykqYaRPJhyKIQkInthV0m5jFyFqnVfOk2U+JK2Qapg7MiRM5AuQAql1d413pY4glzLsKtVymE9O9cp7jVfFFT3l4RRC+Oikr7khTTf4iRzgnVUWi6JYqVDyjoubsylIKOTygo7SJNIOstxhWZkTEhjSAUxUdKV/Ido/GKEYEoyxWOxaLqR5k00N+JL4gTJI6TgOLSAweDGVVUAeQI5G8metJrw0EDJ1AmP9FyxWQMVJglwsIhZII7jiTKFQdbeURagzzW6ugsJROY+SFZGiQFTKrhMtO1Lvk3px8iaO03xbfGcRmmBC9Po6uCRCUsvcwdlElIZV8lC3JItTUbn1OTcp3qmJLom0yo6I5OOZCKFxbQKWR5Gp1F4/NWiI4OssoN9+XrXTK5gj1G1iiWhojMKyyCjnv9azS7JpPdl+LWXv+4eHv71x9Pz8CufTw93v98/vJS8UYv8UPacVC1uo3NLmFMcfuh0/yeHkze/w9Lprn5rdXHHDHCJupb/EeHysv1c20oWPuf6TPXccP1PCjLDzDGG11MK+U8W0CJIi6DBm4v+O85MDWNgn722Om749upl045Bf4z23PAlVqaouXYcCSzN+ub8VtdWQ4MLL1ESUjlachwuuWacR7rz5arMLNw1G3pr9vOFZfHC2fJ4WVm/f8T6S5IOdYA1IjzSnxIOMgrj+y9f/g9DCny55WwAAA==
+```
+</details>
