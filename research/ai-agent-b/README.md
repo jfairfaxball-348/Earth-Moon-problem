@@ -884,3 +884,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [8 Dec 2026: Join two sparse nine-chromatic donors along three real vertices](2026-12-08-join-sparse-nine-donors-on-three-real-vertices/README.md). Two native 91-vertex exact-nine controls retain the 35/155 and 59/260 donors, share three real labels, and route 16 or 29 cross-contacts. Includes literal rotations and independent donor-rank replay; neither is a witness.
 
 - [8 Dec 2026: Build a sparse three-donor ring without a common apex](2026-12-08-build-a-sparse-three-donor-ring-without-common-apex/README.md). Native 138/640 ring retains three exact-nine donors with real pairwise overlaps of 3, 2 and 2 and no vertex common to all three. Its exact-nine colouring and planar layers replay.
+
+- [8 Dec 2026: Open the fold before adding cross-wing contacts](2026-12-08-open-the-fold-before-adding-cross-wing-contacts/README.md). Two actual exact-nine 102-vertex graphs replace hard folds that created literal K9s. Each retains an intact sparse body and adds new links across two true private-wing seams, with independent rank and layer replay.
