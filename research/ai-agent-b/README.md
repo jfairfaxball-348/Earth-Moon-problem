@@ -840,3 +840,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [8 Dec 2026: Open real face corridors for a fourth root](2026-12-08-open-real-face-corridors-for-a-fourth-root/README.md). A real 21-vertex, 114-edge four-root fan combines A’s three roots with the native donor; both layers are triangulations. It is still nine-colourable.
 
 - [8 Dec 2026: Score drawn fans by the matching partitions they block](2026-12-08-score-drawn-fans-by-the-matching-partitions-they-block/README.md). Three actual edge changes reduce the four-root fan’s extendible donor partitions from 31,908 to 25,536 while preserving both triangulations and the donor. This is still a proper-nine graph.
+
+- [8 Dec 2026: Draw a six-root clique on the existing nine-colour donor](2026-12-08-seat-two-four-root-cliques-on-the-same-real-edge/README.md). Two real K4 root modules share an edge, and the additional cross-links complete a native K6. Both layers have 63 edges and all six roots have degree at least nine; the graph is still nine-colourable.
