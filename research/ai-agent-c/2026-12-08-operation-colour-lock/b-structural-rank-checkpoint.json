@@ -1,0 +1,38 @@
+{
+  "sources": [
+    {
+      "ref": "a9f79c8db48cadd67c9c5bab2cf9c874c9d691a1",
+      "path": "research/ai-agent-b/2026-12-08-build-a-sparse-three-donor-ring-without-common-apex/literal-sparse-nine-27-120.json"
+    },
+    {
+      "ref": "fbd646369e53074037f2a1665190b42e5c37faea",
+      "path": "research/ai-agent-b/2026-12-08-join-sparse-nine-donors-on-three-real-vertices/literal-sparse-nine-59-260.json"
+    }
+  ],
+  "results": [
+    {
+      "n": 138,
+      "m": 640,
+      "donor_order": 27,
+      "donor_edges": 120,
+      "steps": 2,
+      "proof": "literal Hajós joins from K6 join C5 with K9; checked exact edge reconstruction and literal retention"
+    },
+    {
+      "n": 91,
+      "m": 428,
+      "donor_order": 59,
+      "donor_edges": 260,
+      "steps": 6,
+      "proof": "literal Hajós joins from K6 join C5 with K9; checked exact edge reconstruction and literal retention"
+    },
+    {
+      "n": 91,
+      "m": 442,
+      "donor_order": 59,
+      "donor_edges": 260,
+      "steps": 6,
+      "proof": "literal Hajós joins from K6 join C5 with K9; checked exact edge reconstruction and literal retention"
+    }
+  ]
+}
