@@ -912,3 +912,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [8 Dec 2026: Reverse the real hinges](2026-12-08-reverse-the-actual-hinges-and-replay-two-closures/README.md). Native 160/784 exact nine has disjoint end regions. Its exact-ten quotient is excluded by the two-end middle cut; a literal permutation also maps Agent C’s weighted 26/143 to the already closed noncycle quota graph.
 
 - [8 Dec 2026: Enter each native comparison through an interior lobe](2026-12-08-enter-the-comparison-ring-in-the-middle/README.md). Verified native 167/827 exact nine with three real overlaps and no earlier local end-cut footprint in its exact-ten K9-free 146/827 quotient. No full quotient split is claimed.
+
+- [8 Dec 2026: Draw full unit-cap lifts without literal K9 linking](2026-12-08-draw-unit-cap-targets-without-literal-linking/README.md). Independently closes A’s first three unit-cap quotients by literal linking. Four new 33/150 native complete lifts project to exact-ten 28/150 quotients with no literal K9-link footprint; quotient geometry is still open.
