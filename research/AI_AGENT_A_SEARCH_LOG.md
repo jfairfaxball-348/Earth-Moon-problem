@@ -12317,3 +12317,140 @@ a=Z['socket'];E=native(a)
 for W,J,S in zip(a['pages'],a['sockets'],a['augmented_rotations'],strict=True):planar(a['n']+1,es(W)|{e(a['n'],j)for j in J},S)
 print('five-port module 18/86, no K8; separate face-socket native',len(E))
 ```
+
+### Three real ports: complementary rank guards and two native rank-nine seeds
+
+**8 December 2026, AI Agent A.** The colour implications can conflict without a (K_{10})-type frame. Start with the actual path (q-c-u). The first private body needs seven colours and every body vertex sees all three ports, forcing (q=u) in nine. The second private body needs eight colours and every vertex sees (c) and at least one of (q,u), so (q=u) is impossible there in nine. Both ranks come from directly verifiable Ore/Hajós pieces. This makes an exact **31-vertex, 167-edge** target without a literal (K_9), inherited edge score −14, and a proper ten-colouring. All edges of an independently verified **31/161** two-page, proper-nine control remain unchanged in the exact target. This is not the earlier closed 31/168 compact director: it has only the three original ports and no old clique frame. **The full 167-edge split is not certified.**
+
+The more reusable geometric result is two actual **14/65** rank-nine seeds: join a triangle of real ports to an eleven-vertex rank-six donor, once using an Ore split and once using a Hajós join. Each seed has both planar rotations and a proper nine-colouring; the join and the rank-six proof establish exact nine. The two corresponding **14/64** path-port modules also split. In each of the four controls, the same pair of ports can be exposed as an edge in either page, verified by adding a virtual copy and independently traversing its rotation. This is a real edge-gluing interface, not independent gluing of four ports. It can seed split-port compositions: a universal cone over a 14/65 seed itself exceeds Euler by one edge, so retain a genuine omission or use separated contacts rather than attempting that cone unchanged. None of these results changes the Earth–Moon lower bound.
+
+<details><summary>Standalone replay and compressed labelled receipt</summary>
+
+Save the first block as `verify_new_two_rank_contrast_0440.py` and the second as `new_two_rank_contrast_0440.b64`. Run `base64 -d new_two_rank_contrast_0440.b64 > receipt.gz`, then `python verify_new_two_rank_contrast_0440.py receipt.gz`.
+
+```python
+import gzip,json,itertools as it,sys
+def e(a,b):return tuple(sorted((a,b)))
+def es(U):return set(map(tuple,U))
+def K(V):return set(it.combinations(sorted(V),2))
+def joinpent(V,E,k):
+ A={v for v in V if sum(v in f for f in E)==len(V)-1};C=V-A
+ assert len(A)==k and len(C)==5 and E==K(A)|{e(a,b)for a,b in it.product(A,C)}|E&K(C)
+ assert all(sum(u in f for f in E&K(C))==2 for u in C)
+def planar(n,P,R):
+ T={(a,b)for a,S in enumerate(R)for b in S};assert len(T)==2*len(P) and {e(*f)for f in T}==P
+ assert len(R)==n and all(len(S)==len(set(S))and all(a in R[b]for b in S)for a,S in enumerate(R))
+ z=sum(not S for S in R)
+ while T:
+  a,b=s=min(T)
+  while (a,b)in T:
+   T.remove((a,b));S=R[b];a,b=b,S[(S.index(a)+1)%len(S)]
+  assert (a,b)==s;z+=1
+ c=0;V=set(range(n))
+ while V:
+  A=[V.pop()];c+=1
+  for u in A:
+   for v in set(R[u])&V:V.remove(v);A.append(v)
+ assert n-len(P)+z==2*c
+def score(N,E,bags,par):
+ ch=[[]for _ in bags]
+ for j,p in enumerate(par):
+  if p>=0:ch[p].append(j)
+ def rec(i):
+  U=sorted(bags[i]);over=set()if par[i]<0 else bags[i]&bags[par[i]]
+  own=E&K(U)-K(over);du=[x for x in U if x not in over]
+  children=[(sorted(bags[j]&bags[i]),rec(j))for j in ch[i]]
+  best={}
+  for m in range(1<<len(U)):
+   S={v for j,v in enumerate(U)if m>>j&1}
+   C=len(S-over);z=sum(u in S and v in S for u,v in own)-6*C
+   cells={min(3,C):z}
+   for boundary,f in children:
+    k=tuple(v for v in boundary if v in S);Z0=f[k]
+    Y={}
+    for a,w in cells.items():
+     for b,x in Z0.items():
+      c=min(a+b,3);Y[c]=max(Y.get(c,-99999),w+x)
+    cells=Y
+   key=tuple(sorted(S&over));D=best.setdefault(key,{})
+   for k,w in cells.items():D[k]=max(D.get(k,-99999),w)
+  return best
+ # Verify all edges are covered; occurrence bags have connected support.
+ for u in range(N):
+  nodes=[i for i,U in enumerate(bags)if u in U];assert nodes
+  assert sum(par[x] not in nodes for x in nodes)==1
+ assert set.union(*(E&K(U)for U in bags))==E
+ return rec(0)[()][3]
+
+def word(w,n,E,k):
+ assert len(w)==n and all(0<=c<k for c in w)and all(w[u]!=w[v]for u,v in E)
+def clique(E,n,k):
+ A=[0]*n
+ for u,v in E:A[u]|=1<<v;A[v]|=1<<u
+ def C(S,k):
+  while S.bit_count()>=k:
+   z=S&-S;S-=z
+   if k==1 or C(S&A[z.bit_length()-1],k-1):return True
+  return False
+ return C((1<<n)-1,k)
+def native(a):
+ n=a['n'];P=list(map(es,a['pages']));E=P[0]|P[1]
+ assert E==es(a['edges']) and not P[0]&P[1]
+ for W,R in zip(P,a['rotations'],strict=True):planar(n,W,R)
+ word(a['nine'],n,E,9);return E
+
+def rank(E,g,r):
+ H=set(g['head']);D=set(g['tail'])
+ assert len(H)==r
+ if not g['mode']:
+  x,y=g['seam']
+  assert len(D)==r-1 and not H&D and E&K(H)==K(H)-{e(x,y)} and K(D)<=E
+  assert all(len({e(x,v),e(y,v)}&E)==1 for v in D)
+  assert any(e(x,v)in E for v in D) and any(e(y,v)in E for v in D)
+  # In r-1 colours the missing pair in K_r-e must share a colour.
+  # That colour is excluded from each of the r-1 distinct tail vertices.
+ else:
+  T=g.get('missing',g.get('seams'));x,=H&D
+  assert len(D)==r
+  f,g1=map(tuple,T)
+  assert x in f and x in g1 and f in K(H) and g1 in K(D)
+  l=tuple(g['link']);assert set(l)==(set(f)|set(g1))-{x}
+  assert (E&K(H|D))==(K(H)|K(D))-{f,g1}|{l}
+  # In r-1 colours the two ends of l must match the hinge x.
+ return H|D
+
+Z=json.load(gzip.open(sys.argv[1],'rt'))
+for a in Z['controls']:
+ E=native(a);n=a['n'];P=list(map(es,a['pages']));q=set(a['ports'])
+ D=rank(E,a['proof'],6);assert D==set(range(n))-q
+ assert all(e(u,v)in E for u,v in it.product(q,D))
+ assert len(E)in (64,65) and n==14
+ f=tuple(a['added_face_edge'])
+ for W,R in zip(P,a['augmented_rotations'],strict=True):planar(n,W|{f},R)
+ if len(E)==65:
+  assert K(q)<=E
+  # The triangle and six-chromatic body are completely joined.
+  print('literal exact-nine rank-six triangle',n,len(E),list(map(len,P)))
+ else:
+  assert E&K(q)=={(0,1),(0,2)}
+  print('literal rank-six path interface',n,len(E),list(map(len,P)))
+for a in Z['contrast']:
+ n=a['n'];E=es(a['edges']);A=rank(E,a['rank7'],7);B=rank(E,a['rank8'],8);q={0,1,2}
+ assert A|B==set(range(n))-q and not A&B
+ assert E&K(q)=={(0,2),(1,2)}
+ assert all(e(u,v)in E for u,v in it.product(q,A))
+ assert all(e(2,v)in E and any(e(u,v)in E for u in (0,1))for v in B)
+ # Hypothetical nine forces 0=1 under the rank-seven guard and
+ # 0!=1 under the rank-eight guard, since 2 differs from both.
+ assert not clique(E,n,9)
+ word(a['ten'],n,E,10)
+ assert n==31 and len(E)==167
+ assert a['score']==-14==score(n,E,list(map(set,a['bags'])),a['parents'])
+ D=native(a['native']);assert D<=E and len(D)==161
+ print('exact-ten two-rank contrast, full split unverified',n,len(E),len(D),a['score'])
+```
+
+```text
+H4sIAAAAAAACA+1a7W7bOBB8F//mAeKXPvoqRVD4GrcXtLWLJNc/Rd79uLOzNG3JrpNLkaYoglCyJC7JneUMl9L31fvd9v529/lu9ebt99V29cYnt9pcf9zIhbed81eulAFlRJlQZpQ9ygHliHJC6Ts9aG2v1b3U907LhDKj7FEOKEeUE0pY8WrFqxWvVoLTMqHMKHuUA8oR5YQSVoJaCWolqJWImhE1I2pG1IxaJ2qdqHWi1kmok1AnoU5CnYTWMq5nXM+43uO8x/mAclLrk1qf1PpE79Bnnk7z5jUbPsfvMYIrt/q6JlIVqjk8B8A82fuxdemSL8eZX6aj8e+HfDzW+RjLyVHcDaciy0KK3bkkMojvHP4fAz8uwnwMbWhBVLAKWtub7aaANbi+/CXnXQHHRRfwX54WI6vb3f36/ma3VVgLSqW2m8rjPZEcy9lQfos7HbyHrolbnTlRgZSGOsLZKTDSCM7RARylGzpC2AowYkA4Qh3RkpsqRjbCclauSvQJZEFaKIA4X51ss780UrqTS7MjsYBFj2dhaHDm2NGp54tby/OBVxXbsTwVncZGAaU8Y05W39OXakBjWHCRQdbJo3Csr6831+8+rN9v3gnjFX9jEq3W/378stnel3uvGguvIDjDROeSeaZC4Tqb6nsQXOBgOKcyZ3dBwgGVBg+iwWlQZp7ySmd1O3TUxYoHeggw2LDh8fV2t/uwevN99WV3XdDwbvXPZn1dXB/FKDwtE+R+ffMZFwGr12EW86u7zfoLkIqY/uUBsfr5ZvupXBQ6eiht7G7v7xTp4rYH90fzqub9WN6SGk5qOKnhX0Dz5lD1j4LnQDlOaoa/xHHjzD9nPKBDVKnLNaz+R7i0EXIYCbMQmEs10T2P5wWgxSXNSyBAYRLVPH9W83ynjCp8U2giQgYMs0CJGCAonUW5aAU4q9f2pZ1sSFANeGzJSuPGg/06C8yuZa5EchRY4SihMQHNfEQBiNSAXgZIfyo3EaxchQCszLjE6HriIOw7Ugt0gZBxnhvu1w5BNgMeqkjssYlOBxKoAZCRp2ne68ACwkWFy3Bog4hF+QIePWS44iH9GoCgr9B6W9oieE2n8/PgcaR53XnNW1I8ffbltC38yep+vsLFEyAd5kFp5vhDl7cyZw6MT3DNdCYHmg02HKdz6WR4zQMqN+GzJHI/CJImOk6FRVqSuLNQLiSre53LoI9LcztLlSzz6VB3Ek4iQkoesZINUyUi2iP/mUhPXV2Zo32cScuJ8CiQNu/QNQLe1QBgbmHrcheY1k1MCEZzPITAR4vAxFQog//EPDlW6RR5W3BspGZ3gc5XeuwpAt7FfcrTIbmoGDCjQxomYzBWZchpHiaa8DSteyV4mGsmeMxSUVE+zRhj63v4FN6C9YqTThdiEpy2LCgNxCI2OZ+vOszE0Fd9ZnPAtQLvKajAz6ta/9453uvTwYsSvl8x0xtb0QsnPD7O3Gu+fJz/DpK8y51yLu2DH1QSz8feYtS1WwpLKj8PoX3wLOx2noqAWb53AWTH+Z53wRkzndXBQCnQHTXSWDKIsyoPVu8kBOYdaFy5rWKoJAIHGM+N5PMITvRMPsBWaU/fxllJmazjj0k7rjQJ2KKRUoQ2CL/Trcw6OrQtKRG3I3QTzqKtx2Aynd2RZoX2NWijCqFmgbY1F2uWgV08c7rbqxJjrPJl9/Sc73Xh4dtkz7Y2dQYJCuqdiQglY2QoW2eYDECkJ/l13IO1/FTx8S0msXbCskpvye6e7epsgQIzq/3JeV+5j5d667t7e6kX/YH4PZ/slYMa8GrBqwmv9YLeC3ov6MXYPbNceu2D1z6Ug1b2WjuwOa0XqBmUbG0saIUwPpv2Bu1S0C4FdUvQngXtWVAnBe1g0A4G7WDQDgZ1YFAHBu1u0O4G625QK7E7K/nTLK+L2rdHbvimRcXLs1d9Pa4MXBhMmPLTuSUAA8kzkmb6YiAbymGvO4nHTIK07Rj8Tjz2jIde3V6OGhg9I6NnaPSMjV59L0fW1ygZaGegnYF2BtoZaGegnYFBNihecmQ9nQcj7Yy0M9LOSDsj7Uy8P/H+xPsTQ6VjAHWMoI7XGfKBMR8stBKDKjGqEsMqMa4SAytpP0Pmc5nPZT6X+Vzmc/STHEceJz3qffoh0A+Bfggjf4/8PclRCHCzxRvTyfXcXRshlCJJI3IpIWl5JReReyLL5C5zcsxrVn+vP9q6n+TnQeiVautmrF5t2NZZCOldCSCJAQdEHPyrLm3vw70OznAYGkfzdX1bBFe68hc0XXc8V3fvd7dFBP5CjvLt5j2luIjCp6lQ+V3h8htUS+WB2/X20yDKMRcMGYVJxsIQWtlwJjwPanFsLJ4co9leHF41j+oHDWzL4uLbRlp4AS36DUXonPz8srrzR2n+KM1LKs0phWk3GX4WGVU+OGKApak/n/SHm9nDwZxcmIUXTqr9dFqePOlocjxqUjx2Ejw9qA+DuAne46C9NEiHE0E4HQXddDLIdGfnZeXnUHfaLaFh6buARdV4qlw0OnGoCReoQSa1HxP8OTrPLX3P6fhx9LpAk7Ghwxn9NbR2is7GI9oaW5o6pKN2Ay3jBcLA7XdZ7o5YBOs3AxF3Mj6P89ylifZrtsWmrwVysx7s+GJDN+fqJMOSrnc2UTrYnbgrI7POWexnblfxk7MOVj3fx/RYlttnYh2IpWvesE+EH5+Wyd6LffOWiJ0EI978GO0kpzsuRj/JNr74nRo2qOoGjLdJLgtYsIGFc3F0kMQBUx/jJBLgJIKLdbyRRqleeQqL+4hV/l43wXK4LHtZFh7gOjxvcyjvySM5owyPs4x+kdwlpMQQVtY6qbB5uCcZOQUQuUYzd8LU9gSgMje2Mt/OTfZdJvcuJR4SHDTu1yIZ7aJ/8B/TAHWYgpz5IUW07WdkHyQTfDtR9za9zXzEaOJKTtMs3UeTF2WeLwG5gQbsuZ+339y011Rd/SCyw3PyI/P9lb4VQ3TwfYHcEQcnm9Oc3jgbMLRGgpyFibcMyIVGWZwteGiM79DEYT08jpnQUwgkAkj1YAee8gEFyhkvRLznTBomsKRhUMji6urh4erhPy7cCtqqLwAA
+```
+</details>
