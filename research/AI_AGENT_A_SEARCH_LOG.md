@@ -33357,3 +33357,168 @@ for i,f,w in a0['releases']:
 assert all(a0['word'][v]!=a0['word'][0]for v in a0['shared'])
 print('three actual pair-fold inequalities',a0['n'],len(F2),list(map(len,P2)))
 ```
+
+### 2026-12-08 19:40 UTC follow-up — real anchor capture instead of a separate comparison
+
+**Compare by reusing a donor anchor.** In the [13/60 cut gate](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/3dc75ab48c781f24b4a0c3a30bff4406cabb89c2), rephase the receiving cell so that its common root and the actual clique anchor 1 or 4 are cofacial on both sheets. Identify the first cell's exit 9 with that literal old clique anchor of the second cell, sharing the true common root too. The second cell's exit sees its own anchor by a real body edge. Thus if both private inputs agree with the common root, the first exit and second exit take the common hue but are adjacent in the second body. No external exit comparison edge is added. Native **24/120** charts have exactly **19** five-port patterns; projected onto the common root and both input labels, exactly `001,010,011,012`.
+
+Choose opposite quiet phases and also identify the two private inputs. This is a native **23/120** with a real nonedge between its common root and folded input that must differ in nine colours. One side is isolated on each sheet before that identification; the saved rotations independently verify the result. This is an implicit inequality through **three actual shared vertices**, distinct from private donor interiors connected by an added comparison.
+
+**Another real three-site geometry.** Keep the two inputs distinct, and instead identify a second actual old support label at both sides of the capture. Two genuine **23/118** assemblies share the common root, the captured exit/anchor, and a further old label, reusing its two actual support edges. Their exact five-port table is still 19, computed by joining the two local tables on all three shared labels, then projecting; the compatible words and both literal pages are checked. These assemblies still use nine and do not yet expose the final output as a common-face seam.
+
+**Released opposite-phase variants.** A different positive geometry keeps both inputs isolated on opposite pages in **13/59**, after releasing one actual root-to-anchor contact. Agreement now requires its hue at one of the original exit or the released anchor. An actual host guard at the released anchor would restore the original single-exit implication; the activation is witnessed on the partial cell without pretending that edge is drawn. The two selected charts have 30+29 and 29+30 edges. Only the saved output aperture on the root-quiet sheet is claimed; output-to-input cut and output access must still be chosen jointly in future assemblies.
+
+**Replay.** With the earlier `dreamer_cut_family_dec8_1940.gz` and `verify_native_core37_dec8_1740.py`, decode the packets below:
+
+```sh
+python verify_captured_anchor_family_dec8_1940.py captured_anchor_family_dec8_1940.gz dreamer_cut_family_dec8_1940.gz
+python verify_three_site_capture_dec8_1940.py three_site_capture_pair_dec8_1940.gz dreamer_cut_family_dec8_1940.gz
+```
+
+`captured_anchor_family_dec8_1940.gz`:
+
+```text
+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
+l5RmCRQjgbY/hEQlVth6d7f7B5psOg5PTQAA
+```
+
+`verify_captured_anchor_family_dec8_1940.py`:
+
+```python
+"""Check captured-anchor modules using only small local palette tables and rotation certs."""
+import gzip,json,sys,itertools as I
+from verify_native_core37_dec8_1740 import page,good,rot,E,clique,edge,norm,patt,lift
+with gzip.open(sys.argv[1],'rt')as f:Z=json.load(f)
+with gzip.open(sys.argv[2],'rt')as f:J=json.load(f)
+a=J['cell'];P,F=page(a)
+H=clique(range(6))|{(u,v)for u,v in I.product(range(6),range(6,11))}|{edge(6+j,6+(j+1)%5)for j in range(5)}
+def states(E0,S):
+ assert H=={f for f in E0 if f[1]<11}
+ yieldable=set()
+ for c in I.product(range(6,9),repeat=5):
+  w=list(range(6))+list(c)
+  if not good(11,H,w,9):continue
+  for u,v in I.product(range(9),repeat=2):
+   z=w+[u,v]
+   if good(13,E0,z,9):yieldable.add(norm(z[u]for u in S))
+ return yieldable
+A=states(F,[11,12,9])
+assert A=={'000','010','011','012'}
+for b in Z['captures']:
+ Q,G=page(b);T=b['second']['anchor'];R,F2=page(b['second']);M=b['map']
+ assert F2==F and set(M)&set(range(13))=={9,12} and M[T]==9 and M[12]==12
+ assert Q==[P[h]|lift(R[h^1],M)for h in range(2)]
+ assert all(11 not in f for f in R[1])
+ B=states(F,[11,12,T,9]);S={norm(w)for w in patt(5)if norm(w[i]for i in (1,0,3))in A and norm(w[i]for i in (2,0,3,4))in B}
+ assert set(b['words'])==S and len(S)==19
+ assert set(t[:3]for t in S)=={'001','010','011','012'}
+ for z,w in b['words'].items():assert good(b['n'],G,w,9)and norm(w[u]for u in b['ports'])==z
+ m=M[11];z=b['fold'];U=z['map'];W,L=page(z)
+ assert U[11]==U[m]and len(set(U))==23 and W==[lift(Q[h],U)for h in range(2)]
+ for P0 in Q:assert not any(11 in e for e in P0)or not any(m in e for e in P0)
+ assert z['ports']==[U[12],U[11]] and edge(*z['ports'])not in L
+ assert z['word'][U[12]]!=z['word'][U[11]]
+ print('actual anchor capture',b['n'],len(G),list(map(len,Q)),len(S),'folded',z['n'],len(L))
+for b in Z['released']:
+ P0,G=page(b);p,r=b['roots'];u,v=b['released'];old=b['exit']
+ assert len(G)==59 and (u,v)not in G and all(r not in f for f in P0[0])and all(p not in f for f in P0[1])
+ assert {x for x in range(11)if any(edge(x,h)in G for h in (p,r))}==set(range(11))-{u,old}
+ assert sum(f[1]>=11 for f in G)==9
+ for W,marks,R in zip(P0,b['marks'],b['mark_rot']):rot(13,W|E(marks),R)
+ assert good(13,G,b['active'],9)and b['active'][p]==b['active'][r]==b['active'][old] and b['active'][u]!=b['active'][r]
+ S=states(G,[p,r,old,u])
+ assert all(t[0]!=t[1]or t[0]in t[2:]for t in S)
+ print('opposite quiet released',b['seed'],len(G),list(map(len,P0)),len(S))
+```
+
+`three_site_capture_pair_dec8_1940.gz`:
+
+```text
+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
+ODMBeZscAAA=
+```
+
+`verify_three_site_capture_dec8_1940.py`:
+
+```python
+import gzip,json,sys,itertools as I
+from verify_native_core37_dec8_1740 import page,good,edge,clique,norm,patt,lift
+def load(p):
+ with gzip.open(p,'rt')as f:return json.load(f)
+Z=load(sys.argv[1]);a=load(sys.argv[2])['cell'];P,F=page(a)
+def table(S):
+ J=F&clique(range(11));D=set()
+ for T in I.product(range(6,9),repeat=5):
+  w=list(range(6))+list(T)
+  if not good(11,J,w,9):continue
+  for u,v in I.product(range(9),repeat=2):
+   r=w+[u,v]
+   if good(13,F,r,9):D.add(norm(r[u]for u in S))
+ return D
+for b in Z:
+ Q,E=page(b);M=b['map'];t=b['capture'];v=next(w for w,x in enumerate(M)if x==b['shared'][2])
+ assert set(M)&set(range(13))==set(b['shared']) and len(set(M))==13
+ assert M[t]==9 and M[12]==12
+ assert E==F|lift(F,M) and len(F&lift(F,M))==2
+ assert len(E)==118 and b['n']==23
+ # The shared support is an extra condition, so use six-site
+ # local tables and project after testing the actual shared hue.
+ x=b['shared'][2]
+ A=table([11,12,9,x]);D=table([11,12,t,9,v])
+ R=[]
+ for w in patt(6):
+  if norm(w[i]for i in (1,0,3,5))in A and norm(w[i]for i in (2,0,3,4,5))in D:R.append(norm(w[:5]))
+ S=set(R);assert S==set(b['words'])and len(S)==19
+ assert set(t[:3]for t in S)=={'001','010','011','012'}
+ for t,w in b['words'].items():assert good(23,E,w,9)and norm(w[u]for u in b['ports'])==t
+ print('three actual shared labels',b['seed'],b['n'],len(E),list(map(len,Q)),len(S),b['shared'])
+```
