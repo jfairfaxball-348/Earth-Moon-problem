@@ -720,3 +720,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 | 2026-12-08 | Use A’s real three-anchor cut inside the split sides of five sparse Ore gates. Exact 93/530 clears inherited density; putting those same anchors in the dense ends is closed by 43/250. | [Place the anchors on the split side](2026-12-08-anchor-the-new-ore-gates-in-the-split-block/README.md) |
 
 | 2026-12-08 | Mount two actual one-hue ears on independent quiet components of A’s pole over B’s Ore body. Native 69/361 and 69/363, still properly nine-coloured, with six and eight direct right contacts. | [Two real ears on the sparse Ore bank](2026-12-08-two-native-ears-on-the-sparse-Ore-bank/README.md) |
+
+| 2026-12-08 | A native 104/506 nine-colour Ore cone and a genuine 13/60 two-terminal cap furnish the larger three-anchor exact-ten target 528/3140. Inherited Euler passes; full geometry is open. | [Shared anchors on an actual long Ore cone](2026-12-08-build-the-three-anchor-gate-from-the-native-long-cone/README.md) |
