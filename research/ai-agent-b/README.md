@@ -750,3 +750,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [Correction and edge-neutral reserve swap for the 49 junction](2026-12-08-swap-the-first-reserve-before-splicing-at-49/README.md)
 
 - [Native 68/358 starts using two old planar edges and real first-donor labels 49, 56 or 57](2026-12-08-glue-an-actual-six-cut-start-along-two-original-edges/README.md)
+
+- [Exact 32/179 direct cones and the native return obstruction that calls for a sparser receiver](2026-12-08-retarget-as-native-donor-to-an-exact-direct-cone/README.md)
