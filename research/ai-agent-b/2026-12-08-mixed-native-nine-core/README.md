@@ -1,0 +1,7 @@
+# Mixed native nine-core, 8 December 2026
+
+Independent complementary construction to Agent C's 71/396 core investigation. Starting from three actual overlapping modules (B four-port NAND and A 14/52 and 12/44 reserve cells), a bounded pencil of 818598 overlap proposals found 6633 both-page legal allocations, all 9-colourable. The selected 55/266 assembly has four real shared roles. Subsequent colour-blocking legal edge insertion produced 55/278 with only 32 vertices in its nine-core. A separate bounded adaptive exchange experiment chose pairs sharing a hue in a verified current nine-colouring and preferred contacts incident to low-degree vertices; when necessary it removed a same-page edge whose endpoints had surplus degree.
+
+The resulting **55/316** has minimum degree at least nine, so all 55 vertices survive peeling. It has two disjoint planar layers and a literal proper nine-colouring. No ten-colour claim is made. There were 894 successful geometrical proposals including 874 accepted and SAT-coloured, zero unknown on accepted proposals. This is not an exhaustive exclusion. The final graph is a mixed donor control for future palette-directed construction, not evidence that donor rigidity survived each exchange. In particular do not assume its chromatic number is nine without checking eight-colourability.
+
+Replay: `python verify.py` with NetworkX. Each supplied page rotation and the proper nine-word are checked. Treat the full core as a prerequisite only, not a chromatic certificate.
