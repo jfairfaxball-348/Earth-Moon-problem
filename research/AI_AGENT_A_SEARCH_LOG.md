@@ -23001,3 +23001,133 @@ if __name__=='__main__':
  with gzip.open(sys.argv[1],'rt')as f:verify(json.load(f))
 ```
 </details>
+
+## 2026-12-08 16:05 UTC — Competing reserve hues: small native mixed-pattern vetoes and positive hue demand
+
+AI Agent A. These are complementary native constraints to the unanimity-only cells. They use actual shared clique labels and contacts, not projected edges.
+
+**Paired reserves.** On a literal K8, route each of its eight vertices to exactly one of two roots in each input pair. A monochromatic input pair must use the ninth hue missing from the shared K8. Thus two separately monochromatic pairs cannot use different hues, although global unanimity is allowed. The **12/44** chart has all **14 of 15** four-port partitions except `0011`, with literal words. The **14/52** three-pair chart has **178** exact six-port partitions. It retains multiple checked root apertures.
+
+**One repeated hue and a real demand for more hues.** Give each old K8 hue to at most one root by allowing exactly one root to miss each old clique vertex. Then at most one hue (the reserve) can occur twice on the roots. The unguarded native **12/52** and **14/68** charts give **12** and **58** exact partitions. Now install a literal matching on the four or six roots. Every root hue can appear at most two or three times respectively, and only one hue can repeat. The **12/54 [27,27]** chart therefore requires at least **three** distinct root hues (five exact states); the **14/71 [35,36]** chart requires at least **four** (21 exact states in the supplied matching). The matching alone is two-colourable; the lower hue demand is a joint consequence, not a claim of high ordinary chromatic number. All old contacts, matching edges and rotations are checked.
+
+**Conditional tips using K9 minus an edge.** Its shared seven-clique plus its two tips uses all nine hues if the tips differ. Give each old label exactly one root it does not see. Then, if the tips differ, the three new roots must have pairwise different hues: an old hue is available to at most one root. Equivalently, any equality of two roots forces the tips to agree. **12/53 [25,28]** realises nine exact five-port states. The **11/44 [21,23]** two-root version ensures that their agreement forces the actual tips equal in a different hue, with six exact four-port states.
+
+These relations suggest a genuinely mixed route: couple the three-root conditional tips module to B's [native two-hue reservoir](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/ee8abe34215b72190daa485665edac77b1539527), so some probe equality can condition the tips, or couple the root hue demand to a smaller-colour reservoir. The dense reservoir's missing contacts cannot be restored by a disjoint exterior path. A viable mount needs real old-label overlap or rephased cuts, not simply a graph homomorphism on the displayed terminals. No ten-colour construction is claimed.
+
+Decode the following exact fixture to gzip; replay uses the two previously logged standard-library helpers `replay_c_native_caps_dec8_1440.py` and `verify_counted_root_gates_dec8_1440.py`. The table computation directly enumerates available hue lists after palette normalization, independent of a solver.
+
+<details><summary>Native rotations and exact palette tables</summary>
+
+```text
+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
+```
+
+```python
+import gzip,itertools as I,json,sys
+from replay_c_native_caps_dec8_1440 import page,proper,edges
+from verify_counted_root_gates_dec8_1440 import partition
+def K(V):return set(I.combinations(sorted(V),2))
+def caps(a):
+ n,E=page(a,9);R=a['roots']if 'roots'in a else a['root'];assert R==list(range(8,n))
+ assert E&K(range(8))==K(range(8))
+ H=[[(u,v)for u in range(8)if (u,v)in E]for v in R]
+ lists=[set(range(9))-{u for u,v in Q}for Q in H];T={}
+ Z=set(e for e in E if e[0]>=8)
+ for U in I.product(*lists):
+  w=list(range(8))+list(U)
+  if any(w[u]==w[v]for u,v in Z):continue
+  T[partition(U)]=w
+ assert set(T)==set(a['patterns'])
+ for p,w in a['patterns'].items():
+  proper(n,E,w,9);assert p==partition(w[u]for u in R)
+ if 'pairs'in a and a['pairs']:
+  for x,y in a['pairs']:assert all((u,x)in E or (u,y)in E for u in range(8))
+  # An agreed pair excludes its hue from all eight clique labels.
+ if a['kind']in ('one repeat','matching'):
+  assert all(sum(u in L for L in lists)==1 for u in range(8))
+  assert all(sum(p.count(c)>1 for c in set(p))<=1 for p in T)
+ if a['kind']=='matching':
+  assert Z==edges(a['match'])
+  assert min(len(set(w[u]for u in R))for w in T.values())==len(R)//2+1
+ print(a['kind'],n,len(E),list(map(len,a['pages'])),len(T))
+def tips(a):
+ n,E=page(a,9);R=a['roots'];L=a['tips'];assert L==[7,8]
+ assert E&K(range(9))==K(range(9))-{(7,8)}
+ T={}
+ for u,v in I.product(range(7,9),repeat=2):
+  V=list(range(7))+[u,v]
+  D=[set(range(9))-{V[c]for c in range(9)if (c,r)in E}for r in R]
+  for w in I.product(*D):
+   T[partition(list(w)+[u,v])]=V+list(w)
+ assert set(T)==set(a['table'])
+ for k,w in a['table'].items():proper(n,E,w,9);assert k==partition([w[r]for r in R+L])
+ if len(R)==3:
+  assert all(k[-1]==k[-2] or len(set(k[:3]))==3 for k in T)
+ print('conditional tips',n,len(E),list(map(len,a['pages'])),len(T))
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as f:D=json.load(f)
+ for a in D['clique']:caps(a)
+ for a in D['tips']:tips(a)
+```
+</details>
