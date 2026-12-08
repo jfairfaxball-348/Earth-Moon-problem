@@ -177,9 +177,9 @@ def main():
     for j,w in enumerate(a['words']):
         word_state(n,E,w,T,[sites],[(g0,g1)],j)
     print(n,len(E),L,'exact nine, both conditional polarities')
-    for a in pkt['joined']:
+    for a in pkt['joined']+[pkt['both']]:
         n,E,L=geometry(a)
-        assert n==66 and len(E)==323 and list(map(tuple,a['gaps']))==[g0,g1]
+        assert n==66 and len(E)==(324 if 'both_pins' in a else 323) and list(map(tuple,a['gaps']))==[g0,g1]
         m=dict(a['donor_map'])
         V=set(m.values())
         assert set(m)==X and len(V)==29 and V&X==set(g1)
@@ -191,12 +191,47 @@ def main():
         Z=[{m[u] for u in W} for W in end]
         valid_sites(X,s,E,D,T,end)
         valid_sites(V,t,E,project(D,m),T,Z)
+        gaps=[(g0,g1),(project({g0},m).pop(),g1)]
+        if 'both_pins' in a:
+            assert list(map(tuple,a['both_pins']))==[edge(s[j],t[j]) for j in range(2)]
+            assert edges(a['both_pins'])<=E
+            # The shared second gap synchronises the one residual
+            # choice, and both choices are forbidden by actual edges.
+            proper(E,a['nine'],n,9)
+            for j,f in enumerate(map(tuple,a['both_pins'])):
+                word_state(n,E-{f},a['both_ablation'][str(j)],T,[s,t],gaps,j)
+            Y={int(t):w for t,w in a['release'].items()}
+            assert set(Y)==T
+            for u,w in Y.items():
+                proper(E,w,n,9)
+                h,={w[t] for t in T-{u}}
+                assert w[u]!=h
+            z=min(T)
+            J=project(E,{u:z for u in T})
+            assert z==56 and len(J)==324
+            proper(J,a['nine'][:z]+[9],57,10)
+            # Cross edges between the private parts form a matching.
+            # All other body cliques lie in a donor with clique size seven.
+            C={e for e in E if set(e)&(X-V) and set(e)&(V-X)}
+            assert C==edges(a['both_pins'])
+            assert len({u for e in C for u in e})==4
+            assert {e for e in E if set(e)<=X}==D|{edge(*s)}
+            assert {e for e in E if set(e)<=V}==project(D,m)|{edge(*t)}
+            # Each new residual edge alone can create no K8 here:
+            # the residual endpoints in opposite end panels have no
+            # common neighbour clique of size six.
+            for F,rv in ((D,s),(project(D,m),t)):
+                x,y=rv
+                W={u for f in F for u in f if edge(u,x) in F and edge(u,y) in F}
+                assert not any(clique(K)<=F for K in it.combinations(W,6))
+            print(n,len(E),L,'exact nine; both pin ablations and all',len(T),'single probe releases')
+            print(57,324,'exact ten, K9-free quotient; full geometry UNKNOWN')
+            continue
         a0=edge(*a['selective_cross'])
         jj,={j for j in range(2) if edge(s[j],t[j])==a0}
         assert a0 in E
         # Both donors share their g1 comparison, so both choose the
         # same residual position. The real cross edge rules one out.
-        gaps=[(g0,g1),(project({g0},m).pop(),g1)]
         word_state(n,E,a['nine'],T,[s,t],gaps,1-jj)
         word_state(n,E-{a0},a['ablation'],T,[s,t],gaps,jj)
         print(n,len(E),L,'exact nine; cross edge',a0,'selects position',1-jj,'and deletion recovers opposite')
