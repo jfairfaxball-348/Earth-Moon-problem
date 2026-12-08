@@ -766,3 +766,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [A’s unchanged 32/167 closes by the full C4 frame proof; new exact 30/165 genuine overlap](2026-12-08-four-cross-gaps-need-real-overlap-with-the-frame/README.md)
 
 - [Actual four-label overlaps in both bodies, with native 56/294 and 56/297 drawings](2026-12-08-seat-actual-heads-on-a-four-label-overlap-frame/README.md)
+
+- [Exact 336/1979 extending the literal native four-root 56/297](2026-12-08-complete-the-native-four-root-prefix-as-an-exact-ten-target/README.md)
