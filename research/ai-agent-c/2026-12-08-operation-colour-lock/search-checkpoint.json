@@ -1,0 +1,307 @@
+{
+  "head_at_start": "73e904ca05fa679f69c1b7fee6b483494349f09a",
+  "single_columns": [
+    "n",
+    "m",
+    "nonedges",
+    "first_page_planar",
+    "both_mapped_pages_planar",
+    "additional_duplicate_ownership",
+    "all_colourable"
+  ],
+  "single": [
+    [
+      71,
+      377,
+      2108,
+      55,
+      2,
+      6,
+      8
+    ],
+    [
+      95,
+      496,
+      3969,
+      116,
+      2,
+      8,
+      10
+    ],
+    [
+      103,
+      526,
+      4727,
+      259,
+      5,
+      9,
+      14
+    ],
+    [
+      138,
+      640,
+      8813,
+      696,
+      85,
+      15,
+      100
+    ],
+    [
+      91,
+      428,
+      3667,
+      235,
+      28,
+      9,
+      37
+    ],
+    [
+      91,
+      442,
+      3653,
+      200,
+      12,
+      8,
+      20
+    ]
+  ],
+  "joint_columns": [
+    "loop_rejected",
+    "duplicate_partition",
+    "distinct_independent_partitions",
+    "sat",
+    "unsat",
+    "unknown"
+  ],
+  "joint": [
+    [
+      71,
+      377,
+      [
+        1,
+        0,
+        27,
+        27,
+        0,
+        0
+      ],
+      [
+        6,
+        0,
+        50,
+        50,
+        0,
+        0
+      ]
+    ],
+    [
+      95,
+      496,
+      [
+        1,
+        0,
+        44,
+        44,
+        0,
+        0
+      ],
+      [
+        8,
+        0,
+        112,
+        112,
+        0,
+        0
+      ]
+    ],
+    [
+      103,
+      526,
+      [
+        2,
+        0,
+        89,
+        89,
+        0,
+        0
+      ],
+      [
+        24,
+        0,
+        340,
+        340,
+        0,
+        0
+      ]
+    ],
+    [
+      91,
+      442,
+      [
+        13,
+        0,
+        177,
+        177,
+        0,
+        0
+      ],
+      [
+        220,
+        0,
+        920,
+        920,
+        0,
+        0
+      ]
+    ],
+    [
+      91,
+      428,
+      [
+        49,
+        0,
+        617,
+        617,
+        0,
+        0
+      ],
+      [
+        1585,
+        0,
+        6185,
+        6185,
+        0,
+        0
+      ]
+    ],
+    [
+      138,
+      640,
+      [
+        183,
+        12,
+        4755,
+        4755,
+        0,
+        0
+      ],
+      [
+        12417,
+        507,
+        118408,
+        118408,
+        0,
+        0
+      ]
+    ]
+  ],
+  "joint_scope": "All pair and triple subsets of the 189 foldable pairs, separately per graph, deduplicated by independent partition, except ring triple loop capped at 16s; all accepted colour queries yielded checked words. Geometry not required to rule out ten for these SAT partitions.",
+  "b3_inherited_joint": {
+    "counts": {
+      "1": [
+        12,
+        12,
+        12
+      ],
+      "2": [
+        53,
+        52,
+        52
+      ],
+      "3": [
+        104,
+        97,
+        97
+      ],
+      "4": [
+        86,
+        72,
+        72
+      ],
+      "5": [
+        24,
+        18,
+        18
+      ]
+    },
+    "total_independent": 279,
+    "both_pages_planar": 251,
+    "all_colourable": 251,
+    "source_pairs": [
+      [
+        1,
+        27
+      ],
+      [
+        1,
+        28
+      ],
+      [
+        1,
+        29
+      ],
+      [
+        1,
+        33
+      ],
+      [
+        11,
+        20
+      ],
+      [
+        11,
+        21
+      ],
+      [
+        12,
+        20
+      ],
+      [
+        12,
+        21
+      ],
+      [
+        23,
+        45
+      ],
+      [
+        23,
+        47
+      ],
+      [
+        23,
+        49
+      ],
+      [
+        28,
+        70
+      ]
+    ]
+  },
+  "positive": {
+    "n": 86,
+    "m": 482,
+    "pages": [
+      243,
+      239
+    ],
+    "prior": [
+      86,
+      435
+    ],
+    "additions": 47,
+    "seed": 20261208,
+    "subsequent_single_fold_scan": {
+      "nonedges": 3173,
+      "first_page_planar": 11,
+      "both_mapped_pages_planar": 0,
+      "additional_duplicate_ownership": 0,
+      "duplicate_tests": 795
+    }
+  },
+  "configuration": {
+    "networkx": "3.6.1",
+    "sat": "system libz3 SMT-LIB Boolean exactly-one, clique symmetry breaking; single query cap 2500 ms, joint query cap 2000 ms; no UNSAT against 9 in geometrically screened candidate scope",
+    "joint_ring_cap_seconds": 16
+  }
+}
