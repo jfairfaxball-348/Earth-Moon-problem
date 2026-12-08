@@ -36291,3 +36291,132 @@ int main(int argc,char**argv){
  cout<<"CERT boards "<<K<<" cycles "<<cycles<<" seats "<<seats<<" splits "<<planar<<endl;
 }
 ```
+
+### 21:07 UTC, 8 December — native front demanding four distinct activated hues
+
+This is a positive fan-out rather than another fixed-equality front.
+The new relay has eight old sites whose complement is triangle-free,
+three actual adjacent apex anchors, and two opposite-isolated inputs.
+The joint input neighbourhood covers the eight sites and all three
+anchors. If the inputs agree in nine colours, four hues are absent
+from the eight-site body. Its independence number is at most two.
+Eight sites using at most five hues need at least three disjoint
+monochromatic pairs, necessarily in three *different* hues.
+The agreeing input gives a **fourth distinct activated hue**.
+The possible output pairs are the actual body nonedges, not a
+preset instruction to make any one pair equal.
+
+I mounted one such relay on each of the three events of the drawn
+Paper-64 front, with the same old apex 2 and true edge sums on each
+sheet. Independently replayed **42/214, 42/217, 42/217** charts,
+all exact nine and all carrying the four-hue demand. The attachment
+uses 13-site relay charts with actual split cut ports; these replace
+an earlier exploratory 12-site version whose discarded contact
+would not exclude one of the apex hues. The attached verifier checks
+all three apex exclusions explicitly.
+
+The resulting output is a family of three-edge matching events in
+a small body. A constructive next test is to couple it to a native
+reservoir of at most three hues via actual overlapping supports,
+without trying to fill the forbidden local output edges. No ten-colour
+split yet.
+
+Attachment `native_matching_fanout_2040.gz` (gzip/base64);
+`python verify_matching_fanout_2040.py native_matching_fanout_2040.gz`
+uses the existing native-disjunction and rotation helpers.
+
+```text
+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
+```
+
+```python
+"""Independent replay of four distinct activated hues on a 42-vertex native front."""
+import gzip,itertools as I,json,sys
+from verify_native_core37_dec8_1740 import page,E,edge,clique,lift,good
+from verify_native_disjunction_2040 import front,join
+with gzip.open(sys.argv[1],'rt')as f:A=json.load(f)
+for a in A:
+ P,F=page(a);Q=list(map(E,a['front']));G=front(Q);d=a['cell'];J,H=page(d)
+ W=set(d['old']);S=set(d['apices']);x,y=d['inputs'];D=clique(W)-H
+ assert len(W)==8 and len(S)==3 and all(not(clique(j)<=D)for j in I.combinations(W,3))
+ assert clique(S)|join(W,S)<=H
+ assert {u for u in W|S if any(edge(u,v)in H for v in (x,y))}==W|S
+ assert all(y not in f for f in J[0]) and all(x not in f for f in J[1])
+ # After agreement, three apex hues and the input hue are barred.
+ # The eight old sites therefore use at most five hues, each on
+ # at most two sites. At least three colours each occur twice on
+ # old sites, and the three colours differ from the active input.
+ w=d['active'];assert good(d['n'],H,w,9)and w[x]==w[y]
+ used=set(range(12));r=a['root'];assert a['events']==[[0,1],[0,7],[1,9]]
+ for f,b in zip(a['events'],a['rows']):
+  M=b['map'];h=b['phase'];assert M[d['root']]==r and [M[x],M[y]]==f
+  assert set(M)&used=={r,*f};used.update(M)
+  for k in (0,1):
+   U=lift(J[k^h],M)
+   assert {v for e in U for v in e}&{v for e in Q[k]for v in e}=={r,f[k^h]}
+   assert edge(r,f[k^h])in U&Q[k]
+   Q[k]|=U
+ assert Q==P and used==set(range(a['n']))
+ print('native matching-fanout four-hue demand',a['n'],len(F),list(map(len,P)),flush=True)
+```
