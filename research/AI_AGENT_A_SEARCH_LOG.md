@@ -32615,3 +32615,206 @@ for u,v in clique(T):
  assert good(n,E-{(u,v)},W,9)
 print('native K5 + all four caps',n,len(E),list(map(len,P)), '10 comparison releases and 4 independent star releases')
 ```
+
+### 2026-12-08 19:10 UTC integration — one private activation label per branch
+
+Rephase the native **15/76** cell with omitted edge (3,7), input labels 13 and 14, and actual exit 3. In the new chart, root 14 and exit 3 are cofacial on **both** pages, verified using a temporary (3,14) spoke in each page. Keep root 14 common and leave each input 13 private. Its branch now activates on a *single* equality, input 13 with the real common root. This replaces each three-private-root unanimity of the [earlier packing](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/72fb145d31bdb38da24042ae14c3a4fa8a66a91f) by one physical private label.
+
+Using the verified split-cone scaffolds of the [six-way comparison construction](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/5dad3eef5624342bd215ef5f3f2ae3923a01ccec) gives native **57/310**, **71/390** and **85/471**, with complete comparison graphs K4, K5 and K6. Their exact allowed activation masks are still the empty set or a singleton, now witnessed by two local three-port words and the earlier implication, with all full words saved. The size of the six-way graph drops from 199 to **85** actual labels; a positive supply still has to be mounted.
+
+There is also a useful selectable guard. Keep the temporary edge (3,14) as one *actual* edge, in either owning page. This gives two charts of a **15/77 implicit inequality**: input labels 13,14 are still a real nonedge but must differ in nine colours, since agreement would force exit 3 equal to root 14. Keeping all such spokes in the compact K6 packing makes a real K7 on the exits plus root, and gives **85/477** (236+241), with every private input forced away from the root hue. Each spoke is independently necessary for its own veto: removing just that spoke gives a literal nine-word activating just its branch. The analogous **57/314** and **71/395** charts also pass all releases. Every full graph here is still properly nine-colourable.
+
+**Next interface constraint.** The success opens the output seam, not the private input seam. On the saved 15/76 chart, (13,14) still does not admit a common-page comparison on either sheet. A dense supply glued at only those two vertices cannot be assumed to work. Design a larger actual overlap or a cut on the other side while keeping the already drawn output relation. For proposed demand sources, see [the eighteen-vertex independence-two census](https://rstation.ai/r/earth_moon/posts/70) and [the disjoint-eight-clique obstruction](https://rstation.ai/problems/earth_moon/papers/109): do not reopen the private two-K8 architecture for an 18-site paired palette.
+
+**Replay.** Decode the packets below and keep the preceding small-supply/exit certificate. Run:
+
+```sh
+python verify_compact_exit_pack_dec8_1910.py compact_exit_pack_packet_dec8_1910.gz small_supply_exit_packet_dec8_1910.gz
+python verify_compact_guard_switch_dec8_1910.py compact_guard_switch_packet_dec8_1910.gz compact_exit_pack_packet_dec8_1910.gz
+```
+
+`compact_exit_pack_packet_dec8_1910.gz`:
+
+```text
+H4sIAAAAAAACA+1daW8dNxL8L+8zFxjepP5KYASKrWSNJFZgO5tdLPzfl11dnEszerqyOjwwMC0NyRoOj+rqx9bzf0/vr3777XTx
+39On04WN5nT14ZerL6eLH34YjH1n2tXh6nENuEZcE64Z14JrxdUOarS11eZW2ltgWaM/B1wjrgnXjGvBteIKLKtYVrGsYjmj14Br
+xDXhmnEtuFZcgeIUxSmKUxSP9h7tPdp7tPdo79Hea3uv7b22D2gS0CSgSUCTgCZBmwRtEnoTKw+LqB1RL2q9qBUSEJLeS9o29SJ0
+N6NGRtusFbKWFG1V9GbRR1X9rSpG1ZuWcyIWv2NA35nTH5ec+HG282Ii/c7czWeNIx0Xw+5uDHSeD+5iVNO9RnJz9OxsoFZDdMto
+cBTWy/7mgt9a6m62uNN8+Z5bt7sr1s7XaJqtSA5HHNfdfD1Na2exaOpigcxWhq4BmfzP118vv368/qQLQGalNeY8tcE0Mg863212
++3u3gZVfWqdN6O9ajEyBabPboKVsXAXtnu3dn9Zpuytrq6/21sTkPtke7TnVBmiO89katSVldNJr+zkaeZThis5mwP2AKW3T0cpD
+qyGjYNJISk5+9tJynLE22g2tNPw2vKb2mZCR5Qy1ceCGb8uAQ+TwCgI49EVZjU5ya9cWk7xLQN+jVJEH6hQN0qeARdEexpvW6DQ6
+Y/vUyST9df35Q5sfi1cv8pLoTGr/5PWll+0Zp69Xv//RqukT8duPbXofOLGtbzfntt2sj5xbq9P7mLk1/kln14bnm2Dfp/inyy9X
+p4vBnL5cXbW5TvWbOV1//vjLx0+Xh5M+nPTCSc/90b6T3vNHy1mpdxjnPsJu5YFWg2rnw1hv99OLIXuQg7655PMZB72jWlZL9uYy
+vW2BzqRMX259cblxOS298+0L5A5OOoFptSF4maTsdXr6lIM6I/iucFLBp6gtzQrfEoQM2uTYqbMwntNbjE6VTLERnvWcVOXvoMMr
+XkRfRegeBKx0LatAnqBzmVYOWugdPgDKIXMqo8nK4GWaI7gQ9SwLtywkb/r4dpbOZFr4KM5JBTcrn0eUylsbKg28tLqYACIHe+t6
+EI/hDYVqu6dPeJiT/un6w386obsnJvTHUfhDSfv+NH0fft5g5C0qXuyqJd9iO52j0DPc+UDSPMOWt72b7S/wIOo7w3l3I7t9ekt9
+l90cdB3tHdKaM9aKrnTTh5GrMnZNpyoSVVaq4otOJBVNIN6SooyS05KZBlJPVPIh81D/Ukxy3DrjbNPNONYDu7egmRnDbNPLkltm
+FKKsJDQSSSDZwFO2Mf2rk8V2jc2SslkiLdJuyc02SmRbz+kl220ULe6WbLcpm20yr2WnpGyW4D030fItbfZ6UPRpmyUFJW2i3v9T
+OH6AoreN6c3JnS4a3fvThTencLoI5hRPF03Rpyb2zSmfLrI51dNFafVbs9qMtJPmraW1LRz4fPX79b8kOCg9SnCDhAlfrv/8/P7q
+x38B7urfHyXiy7Li23K5/irrxTIkfN/af57WT+o7u8g+k21x+uXPy88ffrz+65PUa73+evnTb1d4laH1CvsM6x47xfNaEFi1pX0a
+pO8Ic2TXcAzh/AJGCTzWalnUwm5GnLRdy6FWwFN6LY+w0KKdffdN3unny/cfJUj64efL375cGVzfyRC9v/704cffL/9YbCl5U8y7
+hUYqU807uOJ7RFVbvvgegdQdPy66KU27X7pXuHSPQGntfN125LPhgkeFr9J+GvhxYdsx/sWC/+m6LUaZEailmI/w927z2YzW8FwQ
+6Q3GxM22/lW1jr+7QBvVet73mbbQsl3g/WhpHS3atbdMtJm20Fa1bqC1tI6W7bU/kf1plniOeA54ifiJ+In4ifiJ+In4ifiJ+In4
+ifiJ+In4mbiZuJm4mbiZuJm4mbiZuJm4mbiZuIV4hXiFeIV4hXiFeIV4hXiFeEUXarNYqbYSrxKvEq8SrxKvEq8SryqeG7S+2EAb
+aVFuFUdspE20vRw71LGeI45jPcdyz/ae98NkgcN5dpwH14TeQGtpHa2nDbSRNtFm2o5T1QbiBeIFbPhB8cX23z1toI20iTbTFtqq
+Fvhiiaf4lriWuJa4lriWuJa4lriWuJa4lriWuI54jniOeI54jniOeI54jniOeE7XkffE8cTxxPHE8cTxxPHE8cQJrE/e8OSNZrU8
+EifyfmT7OJbreyXWS8RJrJdYntk+836ZLHA4v4HjH1r/Am2kTbSZttBWtXGgtbTEAc+JJV4kXgReIH4gPvlSbKGtahWfPBrIo4E8
+KjbQEk/xI3EjcSNxI3EjcSNxI3EjcSNxI3EjcRPxEvES8RLxEvES8RLxEvES8TLbZ7bPbJ/ZPrN9ZvvM9pntC+sX1iusV1heiVN5
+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
+```
+
+`verify_compact_exit_pack_dec8_1910.py`:
+
+```python
+"""Check a portable one-private-input transfer and its actual comparison cliques."""
+import gzip,json,sys
+from itertools import combinations
+from verify_native_core37_dec8_1740 import page,rot,E,edge,clique,lift,good
+with gzip.open(sys.argv[1],'rt')as f:Z=json.load(f)
+with gzip.open(sys.argv[2],'rt')as f:P0=json.load(f)
+a=Z['cell'];P,G=page(a);b=Z['original']
+assert any(v['edges']==b['edges']and v['exit']==b['exit']and v['roots']==b['roots'] for v in P0['exits'])
+assert G==E(b['edges'])
+p,r=b['roots'];o=b['exit'][1];s=edge(o,r)
+assert tuple(a['temp'])==s and s not in G
+for W,R in zip(P,a['temp_rot']):rot(15,W|{s},R)
+for a in Z['boards']:
+ W,E0=page(a);k=a['k'];B=list(map(E,a['cmp']));M=a['maps'];n=a['n']
+ assert n==14*k+1 and len(M)==k
+ assert not B[0]&B[1] and set.union(*B)==clique(range(k))
+ assert all(len(m)==len(set(m))==15 and m[r]==r for m in M)
+ assert all(set(x)&set(y)=={r}for x,y in combinations(M,2))
+ assert set.union(*(set(x)for x in M))==set(range(n))
+ for X,R in zip(B,a['cone_rot']):rot(k+1,X|{(t,k)for t in range(k)},R)
+ assert W==[set.union(*(lift(P[h],m)for m in M))|{edge(M[u][o],M[v][o])for u,v in B[h]}for h in (0,1)]
+ assert not any(edge(r,m[o])in E0 for m in M)
+ # The earlier exact two-input implication gives p=r => o=r
+ # in each cell. The exits form K_k, so there can be at most one.
+ assert set(map(int,a['words']))==set(range(-1,k))
+ for i,w in a['words'].items():
+  assert good(n,E0,w,9)
+  t=[t for t,m in enumerate(M)if w[m[p]]==w[r]]
+  assert t==([]if int(i)<0 else [int(i)])
+ print('compact one-input K'+str(k),n,len(E0),list(map(len,W)),k+1,'exact modes')
+```
+
+`compact_guard_switch_packet_dec8_1910.gz`:
+
+```text
+H4sIAAAAAAACA+1cy24cORL8F515KL5J/8rAB2PtWSxmYA1sA3MY+N+XGRlkVbO71NKqF5KlulR2k8xoPjMjiyn9c/f9x6evnz/9
+ef/1y92H3/65+3r3wUZz9+Xzv798bwW/LcZ+NO3p8PR4BjwjngnPjGfBs+JpFxWqbVXdir4FljX6OeAZ8Ux4ZjwLnhVPYFnFsopl
+FcsZfQY8I54Jz4xnwbPiCRSnKE5RnKJ46Hvoe+h76Hvoe+h71feq71W/CdEM0AzQDNAM0AzQDKoZVDOoZlDNiNYR7aK2i9ogASFp
+WVLd1KvQ64wWGbpZG2StKapVtLDoT1X9VhWjaqHl0ojEd8zrR3P31yeu/1j0fLKefmcJt4vHCY8ns+/O5jtv5/jS5KYnTejFSbSb
++Zpm6oFJ4WTMh+B8+1/a+G6z1dN2M1/bxbv71253bNrsT05HHNtvu63WLXSyd+rJPtlsEN0Ksge+3f/49OM/9191H8jiNGUuV5tM
+I+ugy94WuY+7Tax8aZ1uMCb04RYjq2BkTaVmsx+krI9g3bGtVHZZ3/cNx+Sx3sFwi7QfkiqHaZYlbUptcxld99o+RyM/Zbi3s1lQ
+3gCwrm1NWovQ2shUmDTslJPPXnTHsrUpb3il/UKbY1P7csj0cpnaZPDwt73AeXIYhAAufWdWoyvd9NqOMtzmuSkv0lL3TGpfCkaq
+K8NCa3QtnbF9/WSl/r7/9rktUkLXHFRLw/OYACta0v7u/u+vX77dfVja8b7/9kOW1eLXf5rD7h92/7XY/cPgP87gT5vw9dj9c6MP
+X/A8o++hH55j9G9q8m14Oavv/ze7b8/sfqv7/q9Pv/9+/+fnTv5jPpzAk5xAE9rQ08SlN+gZmgw6TpFVpWO5C5RRJSZCJOt9pqS+
+pz5mSiTro6WkfoR+G32izJSFsqp0C6WldJTU1/5F9q9J4jniOeAl4ifiJ+In4ifiJ+In4ifiJ+In4ifiJ+Jn4mbiZuJm4mbiZuJm
+4mbiZuJm4mbiFuIV4hXiFeIV4hXiFeIV4hXiFa5b4bpU4lXiVeJV4lXiVeJV4lXFc4u2FxkoIyXqreKIjJSJstfjADu2c8RxbOdY
+76nvWR5WCRyus+M6uOYgFkpL6Sg9ZaCMlIkyU3acqjIQLxAvwBAsii+yf/eUgTJSJspMWSirSuCLJJ7iW+Ja4lriWuJa4lriWuJa
+4lriWuJa4jriOeI54jniOeI54jniOeI54jndR94TxxPHE8cTxxPHE8cTxxMnsD3th6f9aFLrI3EiyyP146jXcSW2S8RJbJdYn6mf
+WV5WCRyub+D8h9a/QBkpE2WmLJRVZVwoLSVxYOdEEi8SLwIvEJ/2MtBeiiyUVaXi044G2tFAOyoyUBJP8SNxI3EjcSNxI3EjcSNx
+I3EjcSNxI3ET8RLxEvES8RLxEvES8RLxEvEy9TP1M/Uz9TP1M/Uz9TP1C9sXtitsV1hfiVNZXqlf13oZT1y0nUhHGShRb1VfJMrd
+KgUncl0j5v1VvWEjg3npuOsyxwg7nKLscAh3yhEGF0iTr9/z8bNvj5OvjlsffMH3usnXnvjYjS99rA/d85lp8o2zT7zmA92pbxs+
+zF3xWbOvqpPvqVufcsGXpFPfsesz4hN9xI5P6Da+2/7Z5l+18Wmy3WGyzTs2+cwW+1PbOmxnvGwrh410OzaxPtEG7tm8MNm22aY9
+ZMN+lfcklyKz27wuOY2D4hTv1Cmu2Ytn9uKYvfgln8YrIy4JT4w/rsUd6TTOGHGFP40jduMGdykO2PD9meeHLZ/vPP4CX9/j6Xv8
+3E58PJ7y7Efz6yu8evBpN/HmvOXJGz6cLvHbDY+d+WvZ8lTy00s8dI9/7vHOOPHMOvHHx/LGa3wxTPywTjzQn/K9wdtO+NuGp838
+zG15GPjXTa6xyuu+yTKgG+1Utw3b5sDIDMpmIVcSDtKOGE+hMAYDvtGOqVoEJ+xmNV6obUMU7mTAjIzLq21px9OiHrMChrEhRShO
+K5vxG+KFfnjTyVeDaS1AuQbrAQEc3Af0DKCZhkH4jQG7M51LOVVpraUfatscQG3sFKOdIB4yIQIGNMJ4kspgjV9tNaiFATEyoD1G
+6mnbwHsMWIXMNWgo6gfpkeLBioS9bIgVtLIZ5CqiI0KpBpsB0V05zYLuWBqujJYOnXNmcKSCb621xai88pfW1PXjJSdWDxEcvQFN
+aKdMBxWFlOiZ0TGBPRhwHgNG0w7aaguaekV9MqDbqBxkRooH2xF2siFM6Ig1gzRV7FShSoOtgNAPzhK0L1ENk2AJLzFgZaZzINnw
+CYOJGFUmP2l9v+0dr5wp94Lv/MW/4diK4ZaJVLvjUWZxTBLO44Jz1d9tZlQWHI8NRRBvjoPjcZ4qzlZYXb54aezFNGgBGMp4CQhe
+MsIdsAR0QNv1qCWYwTcCjmc0nYjIDy4oSLAnJAPgPaZHggKwqUt6qOVjVhoFN4zJiTgpCwxfGBxByiLOv8X566+sMo6RxzEvqFEr
+0SlNxnmKQO5eWoocfa988/wmzAFwejA7AfDoR+HprWhh1W503oGCJO0cfT5ojOkBr2h33hLlY28mesPLYt9XHBScSDkMubt21CSc
+jrBGExanKONEORxnGInAaBb7K6huDxwWFHTXuuAA9hdLEeZCz2X37xmWw/HwevxgVLPRaQUaL+gvXXrQnU0TIdqdllR87M1kqOc3
+YBaHfL0B02MnZ17vx+xZrWWdH3VtV27qhCGES3Un2RR/3H0I5u77X/d/6BsdP0KD/jqjv75ow+rZFtkeF23Pv2hrQMtx33bL+7ag
+MyqS9Ym/k6if8nEv93L3coXrc9zPHfdzt7ifc7qfjnu6457uWfd0iZ74Td7XNdn6VyirSoxXpKV0lJ4yUEZK4sB/iiReIl4GXiE+
+7bxIS+koPWWgjJSJMlMWSuIpfiVuJW4lbiVuJW4lbiVuJW4lbiVuVdy0KJ5IR+kpA2WkTJSZslDiPbylvqW+pb6lvqW+pb6lvqW+
+Y3vHdo7tHOs9cTzLPfX9qNfxkPck8h6RRaXWR+pHlqdVAofrmjDvr+a+9wEG/Rpuf+db3/m2N58y1sFQ02u+9d0wtuP298Hb38FE
+jtvf1377e+oBw6lH655s14PNnitPnihvPMwlzxImTzJ7EP9Ej7HnIcrkCWYP8JDFf8d/RXDy+uLsetxdvibvrydOr8s3ryPildcP
+xzX6O7pGv5BeelynX7hOPw/LbnCtfjkc2guD9sKfOoU7fgpjHhu+XAtbyhSm+CkcyVPYES6FEZtwYQ4T0jYcQBhwk7+iwn1jkkv6
+15t8oHkHMmirGQeagHCWd7DJODCDty7GrVa4pxkYjzGvOQg9ItBEA3Oag0A6nlBDfg7+u3qDs7wDhwJmH2j+Q0896Kx/pB502j2l
+HiirBoEf2QfPyDtIMt07mQdvIe1gk3BgOtsEK11tJZMMjN+mH/RgT3MMzGn6AY1eQA2pNCjrevk5pxyA4ZqeeMDchzyuG0HQR9ZB
+Z8pT1gEvM7PZJB5sUw7IR5t1oAER4mLAPU1ihJOq6aQTl61yzoWUGlBpA6JsUl0tYQMQMoqTEXDcthxZijuJBund8HBoRdO5uMBY
+fAuDBINiDSoMti6gMMuCJXQXPVvMoNYJ31rrinFZpb3S9/ym/spSTrcMMGKO9Vo8MRejrZqLK9u7nIjxQBbGheQL01MzOnM2p7kY
+nQgi/aHTOwfz1e+4mH9helJG55Kai0HDxSwMUnXmX5iekfGaEjEQJ6y5GCG9s2QMtfebbAxlBK82J4MMDIfGw4wU2Cu30kNhbDAp
+Fcaph/ARNsbCMiUYQzWiZLEIAKHj13A9SEHsvCvAtvWX3xV4MFuD/Fl0JNG2ZQP2qla1c04UBNg28j1QWNMDUdEmZ5W6sjaTsb5o
+TgrrIusC6sKcr2KRrxIfna/SY/Cet1KO/xJyu7yVhhSO9JWXSF8JOvMiWZ/5O4X6xR5pLi+f5lK4Tke6y5Hucst0F6f76kh7OdJe
+bpL2kujJj/SXI/3lOekvi+6jt5kG0whmY/CO0lMGykiZKDNloawqC3HAz0QSrxCvAM8Rn3ZeZKRMlJmyUFaViu+I74jviO+IT+Yu
+MlImykxZKKtKxfXE9cT1xPXEJR8VmSgzZaGsKhWPPFWkowRepH6kfqR+pH6kfqR+pH6kfmL7xHaJ7RLrM3EyyzP186jX8RS2K8Qp
+bFdYX6lftbwsq0QkwnUtmPdXnUaVw9tIo1ojorL8CmlVmwjhSK96xD/X2DDfI83qSLP6tdOsThlEmRhBuMIAZs9vTz358NR+xzOX
+yRPPHjg/zePuelg3edLZgz7kMX+pNLTpz/l+mWy0zdvEeuXt4ZGl9q6y1M7+uOrIUnsgS+38LcqRrXYpW+3CW4LnZ61djs73ovK9
+aNxP0XeeourHRtPXomg3Rc15io7tFAWXS1HtJnqdolatZ3SqUentsvpy+GWy+trQ2+zdLLcvh/eX3pdl4CG95Qy/6/9YyL+l/yv0
+9CS/N5Tfx1CnWUoaUwlMDMIak+nAiwRR5MDMcES8YxClGcRgzeQOryAAGfWwYIhlNuGXFI/4TOKpTYgHrWpGmJfllxDcjfgK9Hx9
+r6l98XRRFS0DehZMj9rE7AUMx2NcUSMq6bu9aYZjeukkRxldlcGO9EawfbGKI89xpEDa5f+X7aiucZPz+P6yHXUzbBIe31m2o/61
+w5TwqBHBO8p21H+7Btbwi2Q9kqHDlmSYVgfimEb4IGUZZtbDdyydrcPuRtjgBaZcHUseWZ/SRJWt9gUkHmWk5vIt6jcEFgbhCOx3
+jw8i/M2iJl/qLAB4DYOwBAUFfWZIgCjH9Hc7ot3DmoyPvZkM99UmfuIXsvia60mh6clJof3V18efH3/+F53m8MFLdAAA
+```
+
+`verify_compact_guard_switch_dec8_1910.py`:
+
+```python
+import gzip,json,sys
+from verify_native_core37_dec8_1740 import page,good,edge,clique
+def read(f):
+ with gzip.open(f,'rt')as h:return json.load(h)
+A=read(sys.argv[1]);B=read(sys.argv[2]);g=B['original'];p,r=g['roots'];o=g['exit'][1]
+f=edge(r,o);X,F=page(B['cell'])
+for a in A['standalone']:
+ W,E=page(a);h=a['owner']
+ assert W==[U|({f}if h==i else set())for i,U in enumerate(X)]
+ assert E==F|{f} and a['ports']==[p,r]
+ assert a['word'][p]!=a['word'][r]
+ # The earlier exact 15/76 implication sends input agreement
+ # to equality on f. Here f is real, so the inputs differ.
+ print('compact implicit inequality',a['n'],len(E),list(map(len,W)),h)
+for a in A['scaffold']:
+ b=next(z for z in B['boards']if z['k']==a['k']);T=[edge(r,m[o])for m in b['maps']]
+ P,E=page(a);Q,G=page(b)
+ assert T==list(map(tuple,a['spokes']))and E==G|set(T)
+ assert P==[U|(set(T)if h==a['owner']else set())for h,U in enumerate(Q)]
+ assert clique([r]+[m[o]for m in b['maps']])<=E
+ for j,t in enumerate(T):
+  w=b['words'][str(j)]
+  assert good(a['n'],E-{t},w,9)and w[t[0]]==w[t[1]]
+ assert all(a['word'][m[p]]!=a['word'][r]for m in b['maps'])
+ print('guarded compact packing',a['n'],len(E),list(map(len,P)),a['k'],'independent release spokes')
+```
