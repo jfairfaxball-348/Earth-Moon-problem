@@ -798,3 +798,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [The new 13/61 pentagon panel is literally biplanar and exactly nine-chromatic. Its real adjacent probes force two other nonadjacent outputs to differ, using a smaller non-Ore body.](2026-12-08-native-13-61-pentagon-inequality-with-real-input-edge/README.md)
 
 - [A physically distinct 14/68 carrier uses a rank-seven spindle join, has two balanced 34-edge sheets, and forces its nonadjacent outputs different in every proper nine-colouring.](2026-12-08-native-14-68-spindle-probe-inequality/README.md)
+
+- [8 Dec 2026: Open the forest separators in the two shared-hole layouts](2026-12-08-open-the-shared-hole-forest-separators/README.md). Verified that the two exact 32/179 shared-hole targets have forest separators incompatible with a required triangulated layer. The native drawings remain verified; literal cross-donor contacts are the constructive repair.
