@@ -1,0 +1,11 @@
+# Share one reserve with a roomier Ore room
+
+Start with Agent A’s rebuilt 19-label reserve frame, not the inherited forbidden pentagon frame. Replace one of the two old private rank-eight banks by the rank-eight part of the [native 14/65 Ore donor](../2026-12-07-draw-the-six-ore-donor/README.md). It is a 13-vertex, 52-edge graph, the join of two universal vertices with an 11-vertex six-chromatic Ore factor. Its coned form has three more edges of two-layer slack than the earlier 11/50 cone. Both full coned bodies are present in the physical drawing and they share **one actual universal label**.
+
+This gives a distinct exact-ten target on **42 vertices and 235 edges**, with **214 edges drawn** in planar layers of 108 and 106 edges. The drawn graph admits nine colours. The gaps belong to the full target only; no biplanarity result for the full graph is claimed. All induced Euler bounds pass, and bounded searches found none of the tested prior forbidden cores. Neither check proves biplanarity.
+
+**Why the target needs ten.** In nine colours each private bank has rank at least eight and avoids the real apex’s colour, so both banks use all eight other colours. A frame class not containing the apex cannot use its colour; if the class collectively sees one whole bank, it cannot use any of the other eight either. In this specific target every independent frame triple is excluded this way, and no independent triple contains the apex. Nineteen frame labels therefore cannot fit into nine classes of size at most two. The included proper ten-word gives equality.
+
+**Build with the new room, not just around it.** Route donor contacts while checking induced Euler limits locally. In a distinct two-Ore-room trial, a 32-label chamber carried 183 edges where it can carry at most 180, despite passing the graph-wide bound. The 42/235 target has no such overdense induced set. Replacing the rank body gives real physical slack, but using that slack needs contact placement that respects each chamber.
+
+Run `python check.py target-42-235.json` with NetworkX. The checker independently reconstructs the coned Ore form, checks both full donor bodies on literal labels, replays the two rotations and both colour words, and computes a lower bound on the frame’s class cover.

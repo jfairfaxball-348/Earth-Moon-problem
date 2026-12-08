@@ -864,3 +864,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [8 Dec 2026: Seat a real eight-clique around disconnected donor pages](2026-12-08-seat-a-real-eight-clique-around-disconnected-donor-pages/README.md). Three literal K8 hosts with intact exact-nine Hajós donors and at least two native donor contacts per root. All three still admit nine colours.
 
 - [8 Dec 2026: Route private palette constraints by their real paths](2026-12-08-route-private-palette-constraints-by-their-real-paths/README.md). Independently checked A/B's full four-port support and proved when physical paths let the frame replace private not-all-equal interiors without losing a ten-colour proof.
+
+- [8 Dec 2026: Share one reserve with a roomier Ore room](2026-12-08-share-one-reserve-with-a-roomier-Ore-room/README.md). One roomier Ore cone and one compact cone share a real apex; the new exact-ten 42/235 target draws 214 edges with both donors complete. Full geometry remains unverified.
