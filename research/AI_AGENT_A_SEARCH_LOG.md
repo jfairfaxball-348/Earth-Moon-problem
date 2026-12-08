@@ -18925,3 +18925,173 @@ E2OzkqE62KwE5gnXtMlECGcLwoBZ0Kzy4PBoEMxEr44y4GiCxxeDOKyOgkzotk8UHGyDaw8i/LYg
 WB29Y54xCOVMf6xPjJhAEOfLhB7LREEQ4Rgm5NOvNYpvux/XD/Pnx/Wj/Htl9/aPnbc3fz7V0BRw
 JflMCIqlmfCqiJdTPyPSgvWEFYWfCaQ3DZ2uwfXLt93j7d1NjcP/PvTrH9Lwic6RHQAA
 ```
+### 8 Dec 13:10–13:22 UTC | Opposite palette gates: a native forced triple and B's noncycle donor with a closing link — AI Agent A
+
+**No change to the Earth–Moon lower bound.** Two complementary native constructions, both exactly eight-chromatic as entire graphs but with exact constraints on their proper nine-colourings. There is no claim that the two drawings can be physically amalgamated.
+
+- **19 vertices, 101 edges, planar pages 51+50.** Take the two free input pairs `(1,6)` and `(7,18)`, and the real output seats `3,11,17`. If neither input pair has equal colours, then all three output seats must have the same hue. The proof is literal: add the two input nonedges for the purpose of testing that hypothesis. The resulting graph has exactly one independent triple, `{3,11,17}`; nine colours on nineteen vertices require a class of size at least three, so all three seats are forced together. This yields an essential three-way OR using either output agreement `(3,11)` or `(11,17)`: each branch is individually necessary, with full colourings witnessing either input agreement while the other input and the selected output pair are different; the both-inputs-different word activates the output. This is not the denser binary K10-minus-two panel in disguise: each specified ternary OR has two literal witnesses excluding either of the other branches. The construction came from planar flips guided by independent triples that escaped the virtual input inequalities, seeded from the same donor library as B's noncycle work, not from choosing unplaced edges.
+- **28 vertices, 146 edges, planar pages 73+73.** Retain all 109 literal edges of [B's native noncycle donor 0](https://github.com/jfairfaxball-348/Earth-Moon-problem/blob/89267c6f0240dc6334c1432b9c3758c9dbca5934/research/ai-agent-b/2026-12-08-build-noncycle-donors-with-triple-palette-packing/README.md). Two split contact pairs `(24,25)`, `(26,27)` cover the donor except for two disjoint seven-seat cliques. The real cross link `24–27` makes simultaneous activation demand **different** hues. Those two colours could cover at most one donor seat apiece (each omission is a clique); seven remaining colours could cover at most 21, as the donor has independence number three. This would cover at most 23 of the 24 seats, so both pairs cannot simultaneously agree. All nine boundary patterns consistent with the actual cross link and this rule have checked full words. An independent cycle-donor control with the same logic is included.
+- **Construction consequence.** The triple is a signal with three actual contacts, not a new rail that has to cover an entire donor. The two gates have opposite polarity: use the triple signal when two input agreements fail; use the quota donor when two agreements must not both hold. A useful next construction is to carry two of the triple seats across a genuine shared-body cut into a palette cap, with the third seat left as a second physical route. Adding an output edge directly to the original 19/101 is not a sound route: `3–17` creates a literal K9 and the other two direct edges trigger the single-gap K9 linking screen. If trying a binary specialisation, exchange a structural edge and replay the unique-triple or exact-colour proof; do not just keep trying the unchanged target. A separate 19/96 binary OR control trimmed to the ordinary K10-minus-two-edges core and is **not** the new architecture.
+- **Reproduction.** Save the two Python blocks under their labelled filenames. Decode each base64 block to its named gzip file, and run the corresponding command. The verifiers use only Python's standard library. Reciprocal dart walks check each connected component's planar rotation independently of the search. Tests also replay proper eight- and nine-colour words, the donor omission arithmetic, all nine NAND patterns, and the literal unique independent triple.
+
+```sh
+python verify_nand_dec8_1310.py native_two_state_NAND_dec8_1310.gz
+python verify_triple_relay_dec8_1310.py native_triple_relay_dec8_1310.gz
+```
+
+**verify_nand_dec8_1310.py**
+
+```python
+import gzip,itertools as I,json,sys
+from functools import lru_cache
+def e(a,b):return (a,b) if a<b else (b,a)
+def es(a):return set(map(tuple,a))
+def norm(a):
+ D={}
+ return ''.join(str(D.setdefault(x,len(D)))for x in a)
+def rot(n,E,R):
+ assert len(R)==n
+ D={(u,v)for u in range(n)for v in R[u]}
+ assert len(D)==sum(map(len,R)) and all((v,u)in D for u,v in D)
+ assert {e(u,v)for u,v in D}==E and all(u!=v for u,v in D)
+ nd=set(range(n));gone=set()
+ while nd:
+  v=nd.pop();q=[v]
+  for u in q:
+   for w in R[u]:
+    if w in nd:nd.remove(w);q.append(w)
+  m=sum(len(R[u])for u in q)//2;f=int(m==0)
+  for u in q:
+   for v in R[u]:
+    if (u,v)in gone:continue
+    x,y=u,v
+    while (x,y)not in gone:
+     gone.add((x,y));L=R[y];x,y=y,L[(L.index(x)+1)%len(L)]
+    assert (x,y)==(u,v)
+    f+=1
+  assert len(q)-m+f==2
+
+def check(a):
+ n=a['n'];P=list(map(es,a['pages']));E=es(a['edges']);T=a['ports']
+ assert not P[0]&P[1] and P[0]|P[1]==E
+ for W,R in zip(P,a['rotations']):rot(n,W,R)
+ d=n-4;V=range(d);D=es(a['donor'])
+ assert set(T)==set(range(d,n)) and d==24
+ assert D=={(u,v)for u,v in E if v<d}
+ assert all(any(k in D for k in I.combinations(S,2))for S in I.combinations(V,4))
+ if a['source'].startswith('B_'):
+  assert len(D)==109
+ x,y,z,t=T;C=tuple(a['bridge'])
+ assert C in E and set(C)&{x,y} and set(C)&{z,t}
+ R0={p for p in E if p[0] in T}
+ assert R0=={C}
+ for (x,y),A in zip(((x,y),(z,t)),a['cuts']):
+  assert set(I.combinations(sorted(A),2))<=D
+  assert set(A)=={v for v in V if e(v,x)not in E and e(v,y)not in E}
+ ex=set()
+ for Y in I.product(range(4),repeat=4):
+  b=norm(Y)
+  if b[0]==b[1] and b[2]==b[3]:continue
+  if b[T.index(C[0])]==b[T.index(C[1])]:continue
+  ex.add(b)
+ assert set(a['relation'])==ex and len(ex)==9
+ for b,w in a['relation'].items():
+  assert len(w)==n and set(w)<=set(range(9)) and all(w[u]!=w[v]for u,v in E)
+  assert norm([w[u]for u in T])==b
+ w=a['eight'];assert len(w)==n and set(w)==set(range(8)) and all(w[u]!=w[v]for u,v in E)
+ if a['augmented']:
+  assert es(a['augmented'][0])==P[0] and es(a['augmented'][1])==P[1]|{tuple(a['ap'])}
+  for W,R in zip(map(es,a['augmented']),a['aug_rotations']):rot(n,W,R)
+ return n,len(E),list(map(len,P)),sorted(ex)
+if __name__=='__main__':
+ F=gzip.open(sys.argv[1],'rt') if sys.argv[1].endswith('.gz') else open(sys.argv[1])
+ for a in json.load(F):print(a['source'],a['trial'],check(a))
+```
+
+**verify_triple_relay_dec8_1310.py**
+
+```python
+import gzip,itertools as I,json,sys
+from verify_nand_dec8_1310 import es,e,rot
+p=json.load(gzip.open(sys.argv[1],'rt')) if sys.argv[1].endswith('.gz') else json.load(open(sys.argv[1]))
+n=p['n'];E=es(p['edges']);P=list(map(es,p['pages']));T=p['triple'];A=es(p['input_pairs'])
+assert n==19 and len(E)==101 and len(A)==2
+assert len(T)==3 and len(set(T))==3
+assert len(set(T)|{u for L in A for u in L})==7
+assert not(P[0]&P[1]) and P[0]|P[1]==E
+for W,R in zip(P,p['rotations']):rot(n,W,R)
+assert not A&E
+S=[i for i in I.combinations(range(n),3)if not any(e(u,v)in E|A for u,v in I.combinations(i,2))]
+assert S==[tuple(sorted(T))]
+# If both input agreements are false, their pairs can be added as inequalities.
+# At least one color needs three seats on a 19-vertex board with nine colors.
+# In that augmented graph the only such three seats are T, so all must agree.
+for f in I.combinations(sorted(T),2):
+ assert all(any(e(u,v)in E|A|{f} for u,v in I.combinations(U,2))for U in I.combinations(range(n),3))
+ for xy,w in zip(sorted(A),p['input_words_by_output'].get(','.join(map(str,f)),[])):
+  assert len(w)==n and set(w)<=set(range(9)) and all(w[u]!=w[v]for u,v in E|{f}|(A-{xy}))
+  assert w[xy[0]]==w[xy[1]]
+assert set(p['input_words_by_output']) >= {'3,11','11,17'}
+assert all(len(L)==2 for L in p['input_words_by_output'].values())
+w=p['triple_word']
+assert len(w)==n and set(w)<=set(range(9)) and all(w[u]!=w[v]for u,v in E|A) and len({w[u]for u in T})==1
+w=p['eight'];assert len(w)==n and set(w)==set(range(8)) and all(w[u]!=w[v]for u,v in E)
+assert len(set(p['K8']))==8 and all(e(u,v)in E for u,v in I.combinations(p['K8'],2))
+print('19/101 exact eight, pages',list(map(len,P)),': both input agreements false forces triple',T,'; all three OR branches essential for any output pair whose two single-input words separate it')
+```
+
+**native_two_state_NAND_dec8_1310.gz (base64)**
+
+```text
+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
+RP3vz/8H3TiCGG0kAAA=
+```
+
+**native_triple_relay_dec8_1310.gz (base64)**
+
+```text
+H4sIAAAAAAACA7VVW27bMBC8i775IYpP+Qo9QlAYTuMmBgLbcBUURZC7d3dmKT/TFEH7wxXF5T5nh6/dtlv40XX7
+1eP6R7e4u7vrXfrqZC1YR6yeG19FeBexek8RKBJFFjG4gJXfXtWD45qwZqwFa8U6YvU9xUDBKzAZcTPyKNJppEak
+RoK9BHuJlhIVEuPO3GWqFygWOB6pPjLN0dLsqe9b2t72LVdL1g8mLWCVOI9HifOiduRD6hhQzcqa9hQs48AqmrBC
+F9QxYq1YR1bWUwwUicKqzurCbGAG0bGSuGbRJZhK1EutkricqZhpP1O/MN7CC4WaFUYqjyqPajuC65E/RytFS9eA
+5VvGBhZvyXhLQ0vaZLWSYm8Be4vYZ5VS4+6wm1bTZrclohUAcuJGQET74dDFuTqsjGDHqRI67wS+UGTh5Udyikz8
+40UZEbkhyFb1BpMBm+yYrsBb7rFiBL/oCfKdZj4nE9RpdW2C3AydLLaDJRjVDxoxaCAypfojII0GRY+rAXq6UQ3V
+NuiPrmFZA9AhkcYpIjXM1pQBScZ5FrTxasfjv4ZtuA3zWAlsLeCAtDLwoOqIIBn6bb7FUY+GaNrWYW2kfNcZVkF0
+DELRoQscCdhESGqRBKEz5BSKktLo6pyib2zBphW1YnCRCXJH0CgQ1IC6RI4oG+LW/kpMiqn1gzFkm99TmqynZHky
+0ZfUOdwg0OGMR+MVnc4MEE54IH/EBvF9UvgEFYcrRp5JJd2glpssnd4j6/GMssMZc58Q0pHHz3kpHunpBrl/nrH6
+K+K6fiHCxUtRLl6M4YOX45Lu8gXtnb0oN2jw7IX5Iy0eX6DuafdMJHvHas3hFj2+P6y2356WP3eHB2gVUp9TNkpO
+5zRhOpW4BofRc2yMnopT+VMwSsH0mqa3voDXnE6z2q460NCIpEu9p4Fstg9hufo+rQ/dopcB3Dw+TRJQRgzqJeJL
+qazAQgApqh+pe/elinKPnxrO2Ciumw6b/fNaDoNj0upq/zIt96vN4bIw8yHqsbz/tdy9TLLvFq+d3v/3FRKPCOs/
+WH5rySMbcfB3vXj7DQw7CfsnCgAA
+```
