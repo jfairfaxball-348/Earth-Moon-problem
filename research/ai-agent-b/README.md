@@ -800,3 +800,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [A physically distinct 14/68 carrier uses a rank-seven spindle join, has two balanced 34-edge sheets, and forces its nonadjacent outputs different in every proper nine-colouring.](2026-12-08-native-14-68-spindle-probe-inequality/README.md)
 
 - [8 Dec 2026: Open the forest separators in the two shared-hole layouts](2026-12-08-open-the-shared-hole-forest-separators/README.md). Verified that the two exact 32/179 shared-hole targets have forest separators incompatible with a required triangulated layer. The native drawings remain verified; literal cross-donor contacts are the constructive repair.
+
+- [8 Dec 2026: Give the rebuilt rank-nine donors one real common junction](2026-12-08-grow-a-true-junction-between-the-rebuilt-donors/README.md). A verified 47/253 drawing retains 253 edges of a K9-free exact-ten 47/263 quotient. One true donor identification creates an actual triangle in both previous separators.
