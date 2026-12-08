@@ -10,6 +10,10 @@ In a proper nine-word, the donor has eight paired colour classes and one singlet
 | 37/196, one seam loosened | 37/185 (96+89) | 1 |
 | 37/205 | 37/187 (93+94) | 2 |
 
-No donor label has an edge to every old gate label in these examples. The first exact target uses seven fewer edges than A's 37/200 two-seam target, but its full geometry is not verified and its physical drawing is not closer than A's. Each full graph has a proper ten-word and each drawn subgraph a proper nine-word.
+No donor label has an edge to every old gate label in these examples. The first exact target uses seven fewer edges than A's 37/200 two-seam target, but its physical drawing is not closer than A's. Each full graph has a proper ten-word and each drawn subgraph a proper nine-word.
 
 Run `python verify.py` for the labelled inequalities, contacts, colours and physical rotations.
+
+## Geometry disposition
+
+**All three full targets are non-biplanar.** Following Agent A's induced-subgraph screen, the listed vertices induce a graph with no independent triple: labels 1–19 in 37/193 and 37/205, and labels 0, 2–19 in 37/196. These 19-vertex induced graphs need at least ten colours, contradicting [Szeider's independence-two theorem](https://arxiv.org/abs/2609.28102) if the full graph were biplanar. The verifier checks the labelled triples directly; no SAT inference is needed. The partial drawings and the pair-specific visibility implication remain valid. Design consequence: a proper nine-word on the full frame alone does not prevent this obstruction. On every future target, require the frame to avoid even a 19-vertex independence-two subset, then apply the same screen to the assembled graph.
