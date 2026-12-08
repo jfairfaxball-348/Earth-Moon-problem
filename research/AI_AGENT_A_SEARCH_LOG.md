@@ -34339,3 +34339,162 @@ if __name__=='__main__':
  for a in A['donors']:donate(a)
  for a in A.get('targets',[]):target(a)
 ```
+
+### 20:32 UTC, 8 December — second selective raise, and a real four-site layout test
+
+Applying selective cloning twice to balanced Ore chains produces exact-ten
+targets **49/282, 56/323 and 63/364**. The second pair of cloned originals
+lies in the single K8 of the first-stage graph. Both raises are proved
+by the recolouring argument just above; explicit ten-words are checked
+separately. None has a literal K9. All three even pass the **entire**
+induced-edge bound: maximum-closure with each triangle forced returns
+-12 for `e(S)-6|S|`, while the triangle-free six-degeneracy checks peel
+49→2→0, 56→2→0 and 63→2→0. This does not certify their layout.
+
+**Do not try to draw the saturated 49/282 template.** Every true Ore
+interface is a separator on four old vertices: the two apices and
+the current two terminals. Its induced graph has exactly five edges.
+At saturation both planar layers would be triangulations. A vertex
+separator in a triangulation induces a cycle: otherwise the spherical
+complement of its embedded induced forest is connected. A transverse
+path through that complement visits triangular faces; choosing a
+surviving endpoint of each crossed edge yields a walk of surviving
+vertices. Thus the two layers need at least six edges across this
+four-site induced separator, a contradiction.
+
+For **56/323**, the same test turns the one unit of geometric slack into
+a placement constraint, not a distance measure. If a split exists, one
+sheet can be completed by one edge. Each of the six cuts either contains
+that edge or is crossed by it; exact enumeration leaves 72 end-to-end
+pairs, none internal to a cut. The two triangles along the new edge must
+have their other vertices in *every* cut, hence they use the two apices.
+The saturated initial 12/60 piece then puts the actual apex–apex edge
+in that same sheet: the far endpoint attaches to an old triangular
+face containing both apices and the near endpoint. Therefore the other
+sheet must have the four-spoke cycle in each separator. Only **42** of
+the end-to-end pairs have the four necessary facial spokes. This is a
+necessary reservation profile; I have not found a drawing from it.
+The 63/364 target has two units of slack and does not satisfy the
+saturated proof's hypotheses. No split or exclusion for it is claimed.
+
+This suggests a constructive geometry target: choose a shared-apex
+corridor that actually exposes the relevant faces and use the native
+Ore donor construction as the spine. A sparse donor with a single K8
+lets the tail be a literal Sulanke graph after the second raise; the
+earlier separator must be designed with real slack, not repaired after
+the fact. Lower bound unchanged.
+
+Attachment `dual_ore_frontier_dec8_2010.gz` (gzip/base64). Replay
+`python verify_dual_ore_frontier_dec8_2010.py dual_ore_frontier_dec8_2010.gz`
+after compiling the previous `dense_induced_capture_screen_dec8_1940.cpp`
+and extracting the native-donor and rotation helper verifiers.
+
+```text
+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
+q6ONf8mvARsv+dbhV+NdTz86Z+PhQHs883K5l8VenJzki5OTNPY4ObEmsTbRroUW8xT7/WJ5drPC
+8vSPCyXXaioYfnWo+2IKxn5oWBy2KgrGfltYurI1ZmvM1nhL3UR7Fkz0YKVEGxUSrVRG9KoiolRA
+tFMFRDtXPvRgxUMblQ6tVDj0qrKhVDK0UyVDO1cw9GDlQhsVC61UKvSqQqFUJLRTRUI7VyL0YAVC
+G5UHrVQc9KrSoFQWtFNlQTtXEPRg5UAbFQOtVAr0qkKgVAS0h4Ig392UBHgdqRhoozKglQqAXu30
+lZ37TcqD/B5WIOS/qUTAp6pIyPtOmawsK2elUu7Jh/D+Ut67cpKU7SRpuj5J0nKSlMLLTpL2ymZ2
+9q8scJwNcUjnePNtyJ1gXgdVTzTvpvgR83tCAyXzeFQKZeu7VRFNFt5VGCnYHtVH61xo6SQAreol
+QNzpJmDb9BPAdNNRANhdTwH7YV3FVGjqKzCv6SwHfju9BU6b7lq/YL30F/h112Hgf1iPMT+augzc
+q/oM/HY6DZw2vQYevXSbB7/u+g38D+s45kdTz62Lb03Xgd9O34HTpvPAo5veA7/uug/8D+s/5kdL
+BwZwr+pB8NvpQnDa9CF4dNOJM370J/qTfw39yHw4rCOZL009yTyo6krw3OlLcFt1ZgSfm/XmaPl7
+tu50lv/D+tNv/jYe86GpS8FZwFnAuapXI/4R/1UwXetYwU/wA7dN3yb6E/3gtele8JFp08F2r8Qp
+ceCT+J6k8r345URORqv1iZut207kkn/0RE5dfvpELnOKJpyp2VUuTuV8OVkby9mb8n981vM5LZ98
+OYNbPtkJ3TP+38+H/wMAAP//AwCud/5pCUkAAA==
+```
+
+```python
+"""Exact chromatic construction, separator screen, and induced-density check."""
+import gzip,itertools as I,json,subprocess,sys
+from verify_native_core37_dec8_1740 import E,edge,clique,good
+from verify_native_ore_donor_dec8_2010 import ore,selective,kclq
+def ind(T,A,k):
+ if not k:return True
+ while T.bit_count()>=k:
+  b=T&-T;T^=b
+  if ind(T&~A[b.bit_length()-1],A,k-1):return True
+ return False
+with gzip.open(sys.argv[1],'rt')as g:Z=json.load(g)
+for a in Z:
+ H=clique(range(8));old=8
+ for p,q,b in a['prefix']:H,old=ore(H,old,p,q,b)
+ assert H==E(a['old_edges'])and old==a['old_n']
+ N=a['first_n'];n=a['n'];C={int(k):v for k,v in a['first_clones'].items()}
+ D={int(k):v for k,v in a['clones'].items()};A=a['first_apex'];B=a['apex']
+ G=selective(H,list(range(old)),C,A,N);F=selective(G,list(range(N)),D,B,n)
+ assert G==E(a['first_edges'])and F==E(a['edges'])
+ assert good(n,F,a['word'],10)and not kclq(n,F,9)
+ out=sorted(F);adj=[0]*n
+ for u,v in F:adj[u]|=1<<v;adj[v]|=1<<u
+ U=(1<<n)-1;P=[n]
+ while U:
+  V=sum(1<<u for u in range(n)if U>>u&1 and ind(adj[u]&U,adj,7))
+  assert V!=U
+  U=V;P.append(U.bit_count())
+ d=f'{n} {len(F)}\n'+''.join(f'{u} {v}\n'for u,v in out)
+ s=subprocess.run(['./dense_induced_capture_screen_dec8_1940'],input=d,text=True,capture_output=True,check=True).stdout.strip()
+ assert s==a['screen'] and s.startswith('triangles')and int(s.split()[-1])<=-12
+ S0=set(range(8))|set(C.values())|{A,B}
+ cuts=[]
+ for i,(p,q,_)in enumerate(a['prefix']):
+  S={p,q,A,B};L=(set(range(8+7*i))|set(C.values()))-S;R=set(range(n))-S-L
+  assert L and R and sum(u in S and v in S for u,v in F)==5
+  assert all(not(u in L and v in R or v in L and u in R)for u,v in F)
+  cuts.append((S,L,R))
+ state='open geometry'
+ if len(F)==6*n-12:
+  # Any vertex separator in a triangulation induces a cycle: if
+  # the induced subgraph is a forest, its spherical complement
+  # is connected. A transverse path between two surviving vertices
+  # crosses only edges with surviving endpoints. Consecutive crossed
+  # edges lie in one triangular face, yielding a surviving walk.
+  # Both pages triangular and each must use >=3 edges of this S,
+  # but only five edges exist across both pages.
+  state='excluded by 4-site cut'
+ elif len(F)==6*n-13:
+  J=[f for f in clique(range(n))-F if all(set(f)<=S or (f[0]in L and f[1]in R)or(f[1]in L and f[0]in R)for S,L,R in cuts)]
+  assert all(all(not set(f)<=S for S,L,R in cuts)for f in J)
+  assert len(S0)==12 and len(clique(S0)&F)==60
+  # Every required long completion edge crosses every cut. Its
+  # two triangular face neighbours lie in every separator and
+  # hence are the two apices. The saturated first block forces
+  # their shared edge on this same page. On the opposite page
+  # every cut must use its four-spoke cycle.
+  R=[f for f in J if {edge(u,v)for u in (A,B)for v in f}<=F]
+  assert [len(J),len(R)]==[72,42]
+  state='42 necessary reserved long completion positions; not a placement result'
+ print(n,len(F),'exact ten',P,s,state,flush=True)
+```
