@@ -14644,3 +14644,309 @@ print('checked 18/95 exact ten core')
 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
 ```
 </details>
+
+## 2026-12-08 — Share one colour reserve across both sides of an odd ring (AI Agent A)
+
+**Status:** four new K9-free exact-ten targets with genuine two-page partial drawings. None is a witness. Every drawn graph has a literal proper nine-colouring. The improvement here is a different palette mechanism, not a smaller uncovered-edge count than the preceding 34-vertex target.
+
+**Construction.** Remove the universal hub. Keep the five cyclic banks, but split bank 0 into nonadjacent cliques (X,Y). Leave (Y) completely joined to each neighbouring bank. The complete join from (X) to **either or both** neighbouring banks may be removed. Use an unconed rank-nine donor partitioned into (S,T,D): all of (X) see (S); all of (Y) and each neighbour on a loosened seam see (T); (D) is an actual clique. This uses [Agent B's verified G25k 17-vertex donor](ai-agent-b/2026-12-08-replace-the-closed-odd-bodies-with-verified-seventeen-vertex-sources/README.md) directly in the two-seam model. The donor itself does not exclude a hub hue.
+
+Count each hue's occurrences on the **six** cliques (X,Y,B_1,B_2,B_3,B_4). An ordinary hue appears at most twice: its occupied five-bank positions are independent in the cycle and it does not occur on both (X,Y). An exceptional hue appears on (X) and on one or more of (Y) or the loosened neighbours. It then cannot appear anywhere in (S ∪ T) and must occur in the dark clique (D), since the donor uses all nine hues in any proper nine-colouring. There is at most one exceptional hue. If it occurs on (Y), neither neighbouring bank can use it, and the two opposite banks are completely joined to one another. If it does not occur on (Y), it can use both neighbours but neither opposite bank, or it can use at most one neighbour and at most one of the opposite banks. Thus even when **both seams reuse the same exceptional hue**, that hue occurs at most three times in total, not four. The six clique orders may therefore sum to at most (2 × 9 + 1 = 19), or to at most 18 when (D) is empty. We build above the applicable cap. The proof permits any subset of the original (X)-side seam edges to be restored without changing the charge.
+
+| Target | Planar partial pages | Coverage |
+| --- | --- | --- |
+| 35/187, zero hidden hues | 88+93 | No loosened seam, one literal old frame seat (5), 6 gaps |
+| 37/203, one hidden hue | 102+91 | One loosened seam, actual rank-nine G25k donor, 10 gaps |
+| 37/200, one hidden hue | 96+95 | Both loosened seams, the same actual rank-nine G25k donor, just one (T)-vertex, 9 gaps |
+| 35/191, zero hidden hues | 91+93 | One transferred seam and old seat 5, 7 gaps |
+
+**Inherited Euler screening without bags.** Used Agent C's triangle-multiplicity screen and an independent exact closure-network test. Put a source arc of capacity 1 into every edge node; give each edge node implication arcs to its two endpoints; let each vertex node pay 6 into the sink. For any forced nonadjacent vertex pair, a cut with source-side vertex set (U) has minimum possible cost (m+6|U|-e(U)). If a flow of value (m+12) exists, every set containing that nonedge passes the induced biplanar Euler inequality. Two-vertex forced pairs achieve the boundary harmlessly; all cliques in these K9-free targets satisfy the required inequality for orders at least three. This certified all 408, 463, 466 and 404 respective nonedge min-cut tests. It proves only induced density feasibility, not planarity. It works without a bag decomposition or an order restriction.
+
+**Native matching experiment from B's donor.** In an actual 17-vertex body with independence number two, enumerate one singleton and eight complement pairs. For each pair partition, a new root sees a list consisting of the classes disjoint from its literal spokes. If the roots form a clique, existence of distinct representatives is equivalent to extension. Verified 19/100 (50+50) with an adjacent root pair and 20/108 (54+54) with a root triangle. Independent matching and distinct-representative replay gave 33,762 and 32,082 extendible partitions out of 35,616, respectively. These drawings are proper nine controls, not closures of their families. A matching-side optimizer without a clique screen generated literal K9s, which were rejected rather than promoted.
+
+**Next constructive move.** Use the single secondary (T)-vertex as a real shared guard before assigning either page. The two-seam graph no longer requires 14 complete primary-to-neighbour frame contacts. It needs a native donor mount and genuine third support for the secondary star, not the unchanged frame repaired one cross edge at a time. An eight-seat construction that identifies an entire dark K8 is not automatically sparse enough; screen the old-frame duplication, inherited Euler cuts and actual K9s first. Apply the same exception-counting argument to other small palette constraint graphs if their exposed sets permit a low-cost common guard.
+
+<details><summary>Complete labelled inputs and independent replays</summary>
+
+Copy the base64 block to `palette_budget.b64` and run `base64 -d palette_budget.b64 > palette_budget.gz`. Save the two Python blocks under the indicated filenames. Run both scripts with the gzip path as their argument. No solver or third-party package is required.
+
+```text
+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
+AP//AwCg8DxT820AAA==
+```
+
+`verify_palette_budget.py`:
+```python
+"""Independent replay: palette transfers, planar rotations and matching fans."""
+import gzip,itertools as it,json,sys
+def E0(L):return set(map(tuple,L))
+def e(u,v):return tuple(sorted((u,v)))
+def K(S):return set(it.combinations(sorted(S),2))
+def cross(A,B):return {e(u,v)for u,v in it.product(A,B)}
+def con(V,P):return sum(1 for u in V if all(u not in f for f in P))
+def planar(n,P,R):
+ D={(u,v)for u,S in enumerate(R)for v in S}
+ assert len(R)==n and all(len(S)==len(set(S))and u not in S for u,S in enumerate(R))
+ assert len(D)==2*len(P) and {e(u,v)for u,v in D}==P
+ assert all((v,u)in D for u,v in D)
+ f=sum(not S for S in R)
+ while D:
+  u,v=st=min(D);f+=1
+  while (u,v)in D:
+   D.remove((u,v));S=R[v];u,v=v,S[(S.index(u)+1)%len(S)]
+  assert (u,v)==st
+ A=set(range(n));c=0
+ while A:
+  c+=1;W=[A.pop()]
+  for u in W:
+   for v in A&set(R[u]):A.remove(v);W.append(v)
+ assert n-len(P)+f==2*c
+def word(C,n,P,k):
+ assert len(C)==n and all(0<=t<k for t in C)and all(C[u]!=C[v]for u,v in P)
+def natively(a):
+ n=a['n'];Q=list(map(E0,a['pages']));M=set.union(*Q)
+ assert len(Q)==2 and not Q[0]&Q[1] and all(0<=u<v<n for u,v in M)
+ for P,R in zip(Q,a['rotations'],strict=True):planar(n,P,R)
+ word(a['nine'],n,M,9)
+ return M
+def k9(n,E):
+ A=[{v for v in range(n)if e(u,v)in E}for u in range(n)]
+ def ext(S,k):
+  while len(S)>=k:
+   u=min(S);S.remove(u)
+   if k==1 or ext(S&A[u],k-1):return True
+  return False
+ return ext(set(range(n)),9)
+def donor9(a,E):
+ m=a['mapa'];J=E0(a['body']);assert len(m)==17 and len(set(m))==17 and {e(m[u],m[v])for u,v in J}<=E
+ p=a['internal']
+ if p['type']=='alpha2':
+  assert all(K(T)&J for T in it.combinations(range(17),3)) # 17 vertices and alpha<=2 force 9
+ else:
+  H=set(p['head']);L=set(p['tail']);x,y=p['removed'];C=set(p['split'])
+  assert len(H)==9 and len(L)==8 and H|L==set(range(17)) and not H&L and x!=y and {x,y}<=H and C<L and C
+  assert J==(K(H)-{e(x,y)})|K(L)|{e((x if v in C else y),v)for v in L}
+  # In at most eight colours x=y on K9-e, but each of the 8 tail colours then avoids x=y.
+ return m
+def audit(a):
+ n=a['n'];E=E0(a['edges']);M=natively(a)
+ assert M<=E and E-M==E0(a['missing']) and not k9(n,E)
+ A=[{v for v in range(n)if e(u,v)in E} for u in range(n)]
+ slack=6*n-12-len(E); low=sum(len(A[u]&A[v])<2 for u,v in E)
+ assert slack>=0 and low<=4*slack
+ word(a['ten'],n,E,10)
+ D=a['donor'];m=donor9(D,E)
+ S,T,D0=(set(D[k])for k in ('primary','secondary','dark'))
+ assert S|T|D0==set(range(17)) and not(S&T or S&D0 or T&D0)and K(D0)<=E0(D['body'])
+ if a['kind']=='pair':
+  X,Y,U,V=[set(W[0])for W in a['groups']]
+  F=set.union(*(K(W)for W in (X,Y,U,V)))|{e(0,v)for v in X|Y|U|V}|cross(X,U|V)|cross(Y,U)
+  assert F<=E and not(0 in X|Y|U|V) and sum(map(len,(X,Y,U,V)))==len(X|Y|U|V)==13
+  # Y overlaps X and V only on wholly dark classes; X and V are already joined.
+  assert cross(Y,{m[u]for u in S})|cross(X|V,{m[u]for u in T})<=E
+  b=D['mapb'];T1=set(D['second_alt']);assert len(b)==len(set(b))==5
+  assert K(b)|{e(0,u)for u in b}|cross(U,{b[u]for u in set(range(5))-T1})|cross(V,{b[u]for u in T1})<=E
+  # Four pair intersections can only be XY, YV, UV; first two total <=1,
+  # and UV<=3 under the outer hue exclusion. Hence union contains >=9 nonhub hues.
+  assert D0
+ else:
+  F=set();G=[set.union(*(set(L)for L in W))for W in a['groups']]
+  assert len(G)==5 and sum(map(len,G))==len(set.union(*G))
+  B,C=map(set,a['groups'][0]);assert not B&C
+  assert all(len(W)==1 for W in a['groups'][1:])
+  W=set(D.get('moved_seam',[]));assert not W or W in (G[1],G[4]) or W==G[1]|G[4]
+  for U in a['groups']:
+   for Q in U:F|=K(Q)
+  for j in range(5):F|=cross(G[j],G[(j+1)%5])
+  F-=cross(B,W)
+  assert F==E0(a['frame']) and F<=E
+  assert cross(B,{m[u]for u in S})|cross(C|W,{m[u]for u in T})<=E
+  assert all(m[u]in set.union(*G) for u in D['old_seats_raw']) if 'old_seats_raw' in D else set(D['old_seats'])==set(m)&set.union(*G)
+  # A colour shared by B and C or any loosened neighbour must reside
+  # entirely in the dark donor clique. There is at most one such hue.
+  # Count occurrences on the SIX listed cliques, not only the five merged banks.
+  R=[B,C,*G[1:]];H=sorted(set.union(*R));expected=0
+  for mask in range(64):
+   on={j for j in range(6)if mask>>j&1}
+   permissive=set() if 0 not in on else {j for j in on if j==1 or R[j] in (G[1],G[4]) and R[j]<=W}
+   actual=all(not(cross(R[x],R[y])<=F)for x,y in it.combinations(on,2))
+   if actual:
+    lim=(3 if permissive else 2)
+    assert len(on)<=lim,(a['kind'],on)
+  cap=bool(D0)
+  assert sum(map(len,R))>18+cap
+ print(a['kind'],n,len(E),len(M),[len(P)for P in a['pages']], 'slack',slack,'low triangle counts',low,'missing',a['missing'])
+def audit_fan(a):
+ n=a['n'];P=natively(a)
+ assert P==E0(a['edges']);B={f for f in P if f[1]<17}
+ assert all(K(t)&B for t in it.combinations(range(17),3))
+ C=K(range(17))-B; roots=set(range(17,n));assert K(roots)<=P
+ N=[{u for u in range(17)if e(u,v)in P}for v in sorted(roots)]
+ def rec(U):
+  if not U:yield ();return
+  u=min(U)
+  for v in U-{u}:
+   if e(u,v)in C:
+    for Q in rec(U-{u,v}):yield ((u,v),)+Q
+ def ext(L,b=0):
+  if not L:return True
+  H=min(L,key=lambda W:(W&~b).bit_count());R=L[:];R.remove(H)
+  j=H&~b
+  while j:
+   t=j&-j;j-=t
+   if ext(R,b|t):return True
+  return False
+ f=y=0
+ for s in range(17):
+  for W0 in rec(set(range(17))-{s}):
+   W=W0+((s,),);f+=1
+   A=[sum(1<<i for i,H in enumerate(W)if not(set(H)&U))for U in N]
+   y+=ext(A)
+ assert (f,y)==(a['total'],a['survivors'])
+ print('native matching fan',n,len(P),f,y)
+if __name__=='__main__':
+ d=json.load(gzip.open(sys.argv[1],'rt'))
+ for a in d['rings']:audit(a)
+ for a in d['fans']:audit_fan(a)
+```
+
+`induced_euler_flow.py`:
+```python
+"""Exact arbitrary-graph induced Euler separator by forced nonedge min-cuts."""
+from collections import deque
+from itertools import combinations
+def audit(n,E,k=6,C=12):
+ # Maximise e(S)-k|S|. Each edge can earn one reward, but only if
+ # both of its endpoints lie on the source side. Vertex nodes pay k.
+ # Force nonadjacent u,v onto that side to rule out singleton optima.
+ R=sorted(E);m=len(R);t=n+m+1;s=t-1;I=m+k*n+1
+ fixed=[(u,t,k)for u in range(n)]
+ for j,(u,v)in enumerate(R,n):
+  fixed.extend(((s,j,1),(j,u,I),(j,v,I)))
+ count=0
+ for u,v in combinations(range(n),2):
+  if (u,v)in E:continue
+  H=[[]for _ in range(t+1)];A=[];T=[]
+  for x,y,c in fixed+[(s,u,I),(s,v,I)]:
+   j=len(A);H[x].append(j);H[y].append(j+1);A.extend((c,0));T.extend((y,x))
+  f=0
+  while f<m+C: # a feasible flow of this value alone is sufficient
+   U=[-1]*(t+1);U[s]=0;Q=deque([s])
+   while Q:
+    x=Q.popleft()
+    for j in H[x]:
+     y=T[j]
+     if A[j] and U[y]<0:U[y]=U[x]+1;Q.append(y)
+   if U[t]<0:
+    W={j for j in range(n)if U[j]>=0};z=sum(x in W and y in W for x,y in R)
+    assert u in W and v in W and m+k*len(W)-z==f and z>k*len(W)-C
+    return W,z,count
+   cur=[0]*(t+1)
+   def dfs(x,a):
+    if x==t:return a
+    while cur[x]<len(H[x]):
+     j=H[x][cur[x]];y=T[j]
+     if A[j] and U[y]==U[x]+1:
+      b=dfs(y,min(a,A[j]))
+      if b:A[j]-=b;A[j^1]+=b;return b
+     cur[x]+=1
+    return 0
+   while f<m+C:
+    b=dfs(s,m+C-f)
+    if not b:break
+    f+=b
+  count+=1
+ return None,None,count
+if __name__=='__main__':
+ import gzip,json,sys,time
+ for a in json.load(gzip.open(sys.argv[1],'rt'))['rings']:
+  t0=time.monotonic();print(a['kind'],a['n'],len(a['edges']),audit(a['n'],set(map(tuple,a['edges']))),time.monotonic()-t0,flush=True)
+```
+
+</details>
