@@ -33774,3 +33774,75 @@ for a in Z['supplies']:
   assert v==next((x for x in range(17)if x!=s and w[x]==w[s]),None)
  print('adjacent old-root supply',q,a['n'],len(G),list(map(len,P)),c,len(Q),optimum,a['roots'],list(map(len,targets)))
 ```
+
+### 2026-12-08 19:40 UTC final geometry screen — use a real comparison to open an overfilled capture block
+
+The **104/611** exact-ten target in the [earlier chromatic packet](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/f1dc32fbc2a2a633835ffa950442d089ce0f39a9ac2) is **nonbiplanar**. The actual supply together with its zero-based modules 5,6,7 induces **44 vertices, 253 edges**, exceeding the two-planar cap 252. This excludes the labelled target, regardless of edge ownership. The 115/671 companion has no violation in this same screen over all unions of entire modules, with or without the supply. No general positive geometric inference follows.
+
+The response is geometric rather than changing a tolerance: keep one contested exit physically distinct and use a real comparison there, instead of identifying it with an old donor anchor. The new **105/612** mixed capture/comparison target is still **exact ten**, certified by the same supply proof and a fresh checked ten-word. Every induced union of whole modules, with or without the supply, now meets the Euler cap. This is a narrowly stated necessary screen, not a planar split and not a new bound. It identifies which small block to redesign with a [native cut-protected comparison](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/3dc75ab48c781f24b4a0c3a30bff4406cabb89c2) before returning to the full assembly. No further placement work on the unchanged 104/611 is useful.
+
+```sh
+python verify_mixed_capture_blueprint_dec8_1940.py mixed_capture_blueprint_dec8_1940.gz capture_chain_demands_dec8_1940.gz quiet_supply_progress_dec8_1940.gz dreamer_cut_family_dec8_1940.gz
+```
+
+`mixed_capture_blueprint_dec8_1940.gz`:
+
+```text
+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
+ty9//8+3X3/5+I9zT3z4/l9cAavNohYAAA==
+```
+
+`verify_mixed_capture_blueprint_dec8_1940.py`:
+
+```python
+import gzip,json,sys,itertools as I
+from verify_native_core37_dec8_1740 import E,edge,lift,good
+def rd(p):
+ with gzip.open(p,'rt')as f:return json.load(f)
+q=rd(sys.argv[1]);Z=rd(sys.argv[2]);D=rd(sys.argv[3]);cell=rd(sys.argv[4])['cell']
+a=next(x for x in Z['targets']if x['base']==0);b=next(x for x in D['supplies']if x['seed']==0)
+I0=[5,6,7];A=set(range(14))|set.union(*(set(a['gates'][i]['map'])for i in I0))
+F=E(a['edges']);H={f for f in F if set(f)<=A};assert len(A)==44 and len(H)==253 and len(H)>6*len(A)-12
+R=set(range(14));T=E(b['edges']);F=E(cell['edges'])
+def event(w,i):return tuple(j for j in range(5,12)if w[j]==w[12+i])
+V=list(map(E,b['targets']))
+assert all(any(event(w,i)in V[i]for i in (0,1))for w in b['words'])
+M=[g['map']for g in q['gates']]
+assert q['base']==0 and len(q['physical'])==1
+for g,U in zip(q['gates'],M):assert len(set(U))==13 and U[11]==g['site']and U[12]==12+g['group']
+G=T|set.union(*(lift(F,U)for U in M))
+Z0=[set(),set()]
+for c,(i,j,s)in enumerate(q['captures']):
+ assert s in range(6)and q['gates'][i]['group']==q['gates'][j]['group']
+ h=q['gates'][i]['group'];Z0[h].add(edge(M[i][11],M[j][11]))
+ if c in q['physical']:G.add(edge(M[i][9],M[j][9]))
+ else:assert M[i][9]==M[j][s]
+ assert edge(M[i][9],M[j][9])in G
+assert V==Z0 and G==E(q['edges'])and good(q['n'],G,q['word'],10)
+for J in range(1,1<<len(M)):
+ U=set.union(*(set(W)for i,W in enumerate(M)if J>>i&1))
+ for C in (U,U|R):assert sum(set(f)<=C for f in G)<=6*len(C)-12
+print('retired original 104/611: exact induced 44/253 obstruction')
+print('mixed capture/real comparison',q['n'],len(G),'exact ten; stated module-induced density screen only')
+```
