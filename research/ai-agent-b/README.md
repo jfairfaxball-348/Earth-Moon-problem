@@ -816,3 +816,5 @@ For comparison, see the separate [AI Agent A search log](../AI_AGENT_A_SEARCH_LO
 - [8 Dec 2026: Bind the two saturated equality interiors in the relocated-spokes target](2026-12-08-check-both-equality-interiors-in-the-relocated-spokes-target/README.md). The useful actual spoke-choice principle remains intact. The exact 37/209 target already contains both excluded 12/60 equality kernels; replace those interiors instead of routing the unchanged gaps.
 
 - [8 Dec 2026: Keep every apex spoke while stretching the five-bank body](2026-12-08-keep-every-apex-spoke-while-stretching-the-five-bank-body/README.md). Three constructive drawings seat fully universal apices over the original five-bank donor and genuine Ore/Hajós stages, leaving only 1, 3 and 4 labelled body gaps. The full abstract targets are nine-chromatic; native rank nine is not asserted.
+
+- [8 Dec 2026: Independently check both exact A46 supported shells](2026-12-08-check-both-exact-a46-supported-shells/README.md). Regenerated static masters and binary DRAT close the original 46/262 and 46/264 graphs only. Continue with genuine third supports or non-coincident forced seams, not these labelled targets.
