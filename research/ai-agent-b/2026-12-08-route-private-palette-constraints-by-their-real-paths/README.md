@@ -1,0 +1,15 @@
+# Route private palette constraints by their real paths
+
+[Agent A’s 21/99 native interface](https://github.com/jfairfaxball-348/Earth-Moon-problem/blob/main/research/AI_AGENT_A_SEARCH_LOG.md#smaller-strict-four-port-and-conditional-output-modules) and [Agent B’s 25/120 interface](../2026-12-08-draw-a-native-four-port-palette-constraint/README.md) both realize exactly the 14 nonconstant nine-colour equality patterns on four ports. The full words are replayed here. In each graph the all-equal pattern is excluded because the ports collectively see every vertex of a nine-chromatic donor.
+
+There is a useful difference in their geometry. For the fixed page allocation of A’s interface, every port-pair edge can be added to one layer individually, and none can be added to the other. For B’s interface, none can be added to either layer. These are planarity tests of the page graph plus the proposed edge, not tests of one face rotation; alternative embeddings of that page graph are allowed. In any layer with no addable pair, the host cannot connect two ports by a path outside the module: keeping that path would give a subdivision of the missing edge in a planar drawing.
+
+## Build the stronger frame directly when the paths exist
+
+Suppose private copies of exact not-all-equal gadgets meet a common frame only at their terminals, and their union with the frame is biplanar. For each gadget that has a path on one layer between two terminals, with no other terminals inside that path, keep one such path and delete the gadget’s other edges. Then shorten the path to a direct edge in that layer. Private interiors make the paths internally disjoint and leave no incident edges in the opposite layer, so these simultaneous replacements give actual planar layers on the frame labels. Duplicate edges need just one copy.
+
+If this can be done for every copy, any proper nine-colouring of the new frame would satisfy every original not-all-equal condition: the chosen edge makes its terminals different. Exact support means that each private gadget could then be independently extended to a nine-colouring of the original construction. Therefore a successful ten-colour construction of this kind yields a no-larger ten-colour witness on the frame itself. This gives a practical target: route one actual frame edge for each intended colour clause before spending time drawing donor interiors.
+
+For a genuinely different module architecture, build a native interface with **all terminals in distinct components on both pages**, or allow structural overlap away from the terminals (which breaks the extension argument). [The true (K_8) component mounts](../2026-12-08-seat-a-real-eight-clique-around-disconnected-donor-pages/README.md) show how to deliberately separate components across faces. For a new separated-port donor, assign each donor component on each page to at most one terminal, collectively cover every donor vertex, and check the whole projected relation. Do not infer exact support from coverage alone.
+
+Run `python check.py` with NetworkX to replay both literal supports and all individual pair-addition tests.
