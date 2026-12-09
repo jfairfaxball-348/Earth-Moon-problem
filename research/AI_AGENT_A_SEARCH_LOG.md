@@ -50996,3 +50996,58 @@ R5wflV5g/PxR1T3mXm7ceh5xflTJj/VvDYZi80c3AAA=
 ```
 
 </details>
+
+### 09:01 UTC, 9 December — a compact choice drives two sparse guards with real shared controls
+
+Use the native **12/59** anchor to choose exactly one of the pairs `(0,1)` and `(0,5)`. Rather than joining another dense anchor to those noncofacial pairs, mount two **13/45** guards on their genuinely quiet sides. Both initial guards fit because the selected input pair is in separate components of each guard sheet. Then identify the two guard activation pairs across the two modules, and share one **actual** output endpoint between them. Two resulting native **31/148** drawings have sheets **74+74** and **77+71**. The three compared pairs are `(14,21),(12,16),(12,23)` or `(14,21),(12,16),(12,25)`. Their exact masks are **0–6**: if the common activation agrees, the two comparisons from the shared output site cannot both agree. The other root choice is still represented, not removed by a fold. Both output comparisons are separated on the same one sheet, reversed between the two layouts. Their other endpoints are not all in separate components, so this is not a claim of a freely attachable three-port disk. Both graphs are exactly nine, by the retained 12-vertex anchor and proper-nine words. No lower-bound change.
+
+Replay `paired_native_choice_1586.gz` (SHA-256 `9faabf479f6d1752f26464f37e24273e348e8825cf5e8df8460095d0f8e04ccf`) by executing its JSON `checker` in the `three_disjoint_ports_1438.xz` namespace and calling `replay_paired_native_choice(r['records'])`.
+
+<details><summary>Two paired-choice drawings (base64)</summary>
+
+```text
+H4sIAAAAAAACA+1ZC28TSRL+K6M5CWxo0HT3PB3NSsGXEGC5hWxASF5fNJtMEoMz9trjZIHNf7969Xhs4jzE3UmnQwL39HRNdU3V
+91XXVL76R2fl0ady5vf836rj8sSbldNx8flwWoxm5fFhVdSji/Lw6GwyOio7p93eb5V3Mpl5hTeqvFOceft5MXg4nyxmR+XD4dZz
+mk2L2Rxnu0F+OiumZ5397tauluvn3a3L/PngYQUCz4J8n69e4kVRwU4zmPVxNi6Li3IOs4N8PJrXnfNi2qkX03Gp4Gk0ENa6XbSh
+mM/LWe2Btlwbr6iOvXFZdXaDbp5HGc0vYcUuVzSshBE+uhfku8FfX8vOS7Xo4qst8NX6V1uv8vL4tJx3ZkV1WnaeBd3uk71g610+
+L+tO9+miGk2qziM0CW6oVyt24BavYAcc36ENtHExHnfmi/MObVAG5EcYYIKyxms2f9fWVXYe9btwczfAm38De72zYu6BVZ+8uqye
+ejsX5eyzV42q8snlZHbsTSqvPiu934t56YE3J/Ny7pV/Fkf1+DOslWBccfK0tQGaVU1qCHxxBMGhaKidztuuenQw0I8hnKNquqgP
+689TDMZgNBySn0ZoKjvH0I23eIMic4qC9BJvlpHbUfvLte5WlT8LtuD+/OelCE4DBTsCBI/K87KqXYBR/0f1mjxXLc7LWVGXJP4z
+QdLzpmcIvCm4hoz8ONz6lH9jOtydzsp88FL14Xo46PU6T7Q3OvFAcjIbwX4A90lFkuUY/Ke7Q9Iurhq8HtRDNKVGQ9A7n4bDPAed
+bSkEyOunF8V4Aejpdh/gnP1UdSHQOIUnug0Y1+RB5JLUvckHb/8aj07q8riz01k6dnD2z+nZsKtek9fP1NtVr7wRm6vH+eUTg5e7
+uKdD7Jvu1oecHN2Bt4YLcPHWnlCzWEfxB7CmynMbrlj7YcXagiADQpqF2OJdhc/uNc/twUyHKYP4AABan83K0gNcLoqxNxkfe6Nj
+CMDoZHREQZh7xQwADBf1rBhV9dybQJy8PxaTGgOlPMTsvIRMAy/tTYtxWcMIpi/Op/T807VXATMvIach+sDWhpEfBguw/cPgggK7
+UBfozZYsatnezgfAQ5B9DdLDhqgHgwDwiVNCJuGRnN/vb3rAPLkGlaJkA8CH7RdxVMELtb39uN+XEJwuitnx4XQyq0Envd32NpiX
+5zDo4Ur4+n20+4Fc6iFq0LjJ+3xAD6lH/T7t+iUfnBP3zpdkT7tAGHB7PUI3HxKsDukU6TAS1J4anAhjT1Zf6D0+e/7TTx8f6OHN
+QhDdDgt2hyse+JJzvmBjkpW8i/GkA6KV0AqX0H6FhMYZ/lcJsUtGec4PXXRbEPgymnbIv5iP/liMyiYXTWcAx87Df2wfvHi/473Z
+frG/83evv/fLi/6Ot//Lu4Od/YdKdmXgq2XUykq1Nu6q9+pLS786GS/mZ/nBbFHCTr7yZ+URpPS53xt89Su/Z7Xy6Vm4MRgEKgQn
+Biqm34R+NQRvoJWl35R+M/qVBZ3wwEuGbxrNg4HBkFKjIvrFZy3dsXTH0maWNrOk34oM6YcBVYUkG5JsSOshr0c0iZSJeEhosLgU
+k86YFSQsnvAs5Vkm72DFeivmW7Ef9ohkjGVMZMx4pBfUkaxHoicSPZGsxyIfyzyR9UTmqeyXyjwTxwV834A9oYyRjLiPCWUe8nvj
+KPfJAUb8gWMqY8Yjr8dyP5b7icyTZg5ycAEoMIQFS78p/WaMDs2D4XjTb0i/5DkKmFYCEQaFZiixa9kzhjQbkjYkbWgXwwEyDgQJ
+/aYcfk2hjulXsCD3jAwhDyxCryYeiB0aUgJDxpDQDAmyUt4MoRHJGMuYyJgJVIxAwcoYyihQoQ0RGomMAgWexwKZuIEEzxORS5uR
+1zMeERoEES0Q0PyaOKY8coit3LcCBSuhtbIeynrYQIPnscjHIpfKeirzjKAxhHwyqSl1ADdV4jiLxFJgOgJcEbzZbKCuYqKCBAoE
++AygRPIOzOEFFeBToADbKEQ57MYGJQpylLJNlCBXoQKBFCMUgwci8CqkFrYBPaHCvSwFn7ONc6uQDwxBHivHPgxdQMabht54CZaH
+kuqUywB4Hx7GvKG0Y7rIWVoC7UJmNA7DajmcuGNEN0godHxdUh4uE3p/l+IgFHQX08JaeEJayNBjjuQJSlHqWIbWJYYEnUREQZYD
+CyEmyADmM/BRIafAd4kixDMZApIgz8NCKtyV0wDDSsiGa5QIKPhsVOi4CHcYKkBmvKTAIqVhd841SEfFWRzZT6jJQBiE0CYQolXZ
+lB3MTs8c3JUDNZpOxieOYRQ76/hI3o/lRkyqhGaaMIxCqjkcMgYE85TdF1N4UomudfwheGQcBrxEb3KYHFsxSpS9FRGyOXYa2mYo
+oBuuEjBQzgpSmFqxYl4jH/GDDQiJmpEnkE0hCgH9R4whCQLkD8zQtYhGlItJnufwIn6r9kN6o03ONhodJwzmPZCncgMlTwr4ylH0
+i/XYyqyGKuS6CTwPpYzf++oHfi9QvvZ7UJYYv2eUb6FGUX7o90LlR34vUn7s92LlJ34vUX7q91LlZ34vg6fgYY1P4+PwvAYFYJ+v
+QQVEz9egBOz3NaiBkPoaFEEcfQ2qIMq+BmUQcF+DOoiyb0AfxNM3oM+gPWgQ6DOgD/ztm5D1G9AHsfFNLHKgDyLrG9AHofEN6IMI
++xb1gX6L+kC/NWyPxVcMrpTPHQ90Q8Wav6cwa1ddm+ute1daNxZV2VppdYfS4U41w+byIPumSLBSHtypVFirA76tAG444VKXwZYH
+2t2Os9tOMalKUznEQudQOcGYoHKKLdO21uKMZc5mX1+TrFNJstel61vyM+YOw/JmPT+vZGdI5Ov5KJGMhLlomWm4QUe85+4cSJM+
+v/yzOIePKGLAxufJsFgyXQR3I1kZIqOoa+gYZVcZZRss3vVLxLTinbQokTYYSoQDLSak/Jz71qBamYkRtcicLil9XVHdkDNugVvI
+aVrgTlcgblqEbZW9Ma8s2WtW0G+uRX9G/uJ/AQUjRtQZAjluJ7RIpOaywgq+Srgk1EaokEqwrAM3epes583R/+gkZhRSSOwj4wh/
+/Fa4mAiktWkh2FDNlzgYawIMJ1CCccSnF3sU+YggFgQEjtyIrYwYtQLmgAlCvwFVqBEdpomIEMJuEGrW0B2BrEANICigCnHDc4Gs
+XPecblav2y+4cT8jVYFbIwYhX0YzepuwAaVkYlgcF7+X47n4g2hPlSOViqGrpqncgqIM2NjqhxLHA9yA2qvNtNXGYr0o4jq31LMI
+qDbQlC/kgJfzXY53Od3lcJezXY52Odm1nOxaTnZNJ/uV+ooaA3oWNAR8zGs+3S0f6iGf6REf6Qmf6Ckf6Bme46wd2yqo3RrWbu0V
+YgMbgFJOWdMqBLGMCjFj3acns54nNndoolsaNe58vWfFcHtTxra/vG9vymT/0dZMstqi0dmGVk2y1rIJbmjZ3NSiidutmmu+uze0
+bla/w6PmO7wZ0/Z3uWvZ0AfgTfXWPZszWbt/d/e6y/5bOjXJxk7N9/ZoXG8mcp9kMqY88qdaqydj7tKTabXtgrX2nSO5lTGRMWv3
+ZJY9mKZtt6ldl33TnrutJ6M1HYKcJFzdKi0Hw00MjlUkSaBVyq7UsZFyh3dG1VbovllToTDXtK6gpTL4fgVt0nzSE62WzVQjn/eC
+SmkrhYrbJ9SlcTmAZq0mW6ikN9PKH8qlRG69hBJbWuFuTSxhtqRO1iXlRK1uhnz7O4JLr2bJbP40dzxuPt6XXZhw2XGlXoGhtlUs
+jA4b2Yg/s7HYBx3fVPrSnTHmupK/3U3Z2KDJyNTQcW/zB4B13w7XfADY1QZNJuWca5gkTQfJNI0Mx0HriCqxTEnWNr00jMN6B8dQ
+eeX6aMLCSEnzJ5N2jPR2lGs166Yza4PG2RkjWboq1GiRPh9FBBczTlaWu36RI6CAQFIZPKq5B0caYKdW2cgOt1L6hvSbSuVFpSvM
+Ivm2+c6eTHTnngzPsBmzOvnf68lQLyaU3kzEeqknE96vJ4N6f/RkfvRkfvRkfvRkfvRkfvRk/q96Mvr2nkzwX+7JBFRhNNrxeLd8
+qod8qEd8psff3ZNxf0qn3oz8aetqePUv5XSbC9IqAAA=
+```
+
+</details>
