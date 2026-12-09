@@ -214,8 +214,7 @@ vertex occurs. Denote the optimal guaranteed payoff by Psi_e.
 Adamaszek and Barmak, On a lower bound for the connectivity of the
 independence complex of a graph, Discrete Math. 311 (2011),
 2566-2569, Theorem 1,
-https://doi.org/10.1016/j.disc.2011.08.004 (verify bibliographic
-DOI against the journal page before publication),
+https://doi.org/10.1016/j.disc.2011.06.010,
 prove eta(Ind(F)) >= Psi_e(F) for homotopical eta. The preprint
 statement is also available at
 https://mate.dm.uba.ar/~jbarmak/indep-revised2.pdf .
@@ -322,8 +321,8 @@ triple representative simultaneously with matching choices;
 they are not covered here.
 
 The most useful next problem is to exploit the forced q closed
-neighbourhoods: each contains five private candidates in disjoint
-underlying K7 groups and has a unique I-parent in G. Use the
+neighbourhoods: each contains five private candidates outside its own
+underlying K7 group (not necessarily in five different groups) and has a unique I-parent in G. Use the
 maximum-cardinality K8-hitter exchange, exterior palette rigidity,
 and actual 12-criticality to rule out sufficiently many such
 closed high sites, or prove a stronger degree-weighted explosion
