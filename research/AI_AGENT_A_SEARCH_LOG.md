@@ -50736,3 +50736,38 @@ yweavyhbPbap1hVdcZvWMxxE83XFtP3/PCyHbC+0LVtPtoc+z//+B+d+33IVFwAA
 ```
 
 </details>
+
+### 08:31 UTC, 9 December — native conditional XOR without the third chord
+
+Two independently checked **20/100 exact-nine** graphs draw the conditional XOR entirely in two planar layers (**48+52** and **50+50**). The activation pair is `(11,18)`; the two comparison pairs are `(0,1)` and `(5,13)`. In this order, the exact agreement masks are **0, 2, 3, 4, 5, 6**. When the activation pair agrees, exactly one comparison agrees; when it differs, all four comparison outcomes extend. Both activated cases have literal proper nine-words. These graphs drop six edges from a 20/106 closed-shadow design, retaining the XOR implication after each deletion rather than retaining every original physical contact. No third-comparison chord was added.
+
+**Don't identify the activation pair in these examples:** each resulting quotient contains the literal `K9` on `(0,10,11,12,14,15,16,17,18)` in the packet's quotient labels. The native result is the guarded relation, not an unconditional XOR block or a ten-colour witness. For a different repair, mark both endpoints of the old third comparison, use distinguished shadow hues when both require recolouring, and preserve their actual nonedge. Another direction is to keep activation genuinely conditional and have a larger palette circuit constrain it without identification.
+
+Replay packet `native_conditional_xor_1462.gz`, SHA-256 `4c6db49313bbaa9968bdcb4d2f5270a47e673758278370c7dd6e0ac5adb4bcf4`. Decode base64/gzip as JSON `r`; use the independent namespace loaded from `three_disjoint_ports_1438.xz`, also execute `r['checker']`, then call `replay_conditional_xor(r['witnesses'])` there.
+
+<details><summary>Conditional XOR replay (base64)</summary>
+
+```text
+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
+```
+
+</details>
