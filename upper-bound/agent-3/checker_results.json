@@ -1,0 +1,96 @@
+{
+  "tests": {
+    "graphs": 40,
+    "marked": 355,
+    "assignments": 100166,
+    "structural": 686,
+    "max_bad": 3,
+    "triangle_free_marked": 390,
+    "representatives": [
+      {
+        "visited": 2,
+        "complete": true,
+        "obstruction": null,
+        "status": "ALL_BOUNDARY_PARTITIONS_EXTEND"
+      },
+      {
+        "visited": 2,
+        "complete": false,
+        "obstruction": {
+          "colors": [
+            0,
+            null,
+            1
+          ],
+          "lists": [
+            []
+          ]
+        },
+        "status": "OBSTRUCTION"
+      },
+      {
+        "visited": 1,
+        "complete": false,
+        "obstruction": null,
+        "status": "UNKNOWN_BUDGET"
+      },
+      {
+        "double_wheel": [
+          45,
+          56
+        ],
+        "sphere": [
+          [
+            0,
+            23,
+            28,
+            7
+          ],
+          [
+            0,
+            9,
+            8,
+            1
+          ],
+          [
+            0,
+            9,
+            8,
+            1
+          ],
+          [
+            1,
+            7,
+            12,
+            7
+          ]
+        ],
+        "lists": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      }
+    ]
+  },
+  "archived_s004_fixed_boundary": "no extension, empty center list",
+  "baseline": "63c1f9bc976b4b06834a23dec44035b5414e7065"
+}
