@@ -68,11 +68,6 @@ The joint charge is necessary, not an upper bound on order or deficit. It should
 [Mixed charge for selected K4/K5 endblocks, whole K3/K4 components and C5s](mixed-charge.md) gives an additional overlap-safe joint bound.
 
 
-## What follows when all nine support sites have degree 12
+## At zero support excess
 
-Under this extra hypothesis a **heavy whole C5 is impossible**. A heavy proper C5 can survive the argument only if its support contains K5 and has independence number at most three. In particular the result applies to the corresponding configurations in the maximum-degree-12 case of the upper-bound problem.
-
-Fix an eleven-colouring outside the low path or cycle and temporarily uncolour the nine support sites A as well. If the low core has s sites (four for the proper endblock, five for a whole component), each support list has at least `s−1+d_{G[A]}(v)` colours: it lost s neighbours to the removed low core and has degree 12. If a nonadjacent pair of support sites has a common list colour, give it to both and greedily extend through A, since all lists exceed their support degrees. A repeat on A then extends through the low core as in the blocking proof above. Therefore each colour occurs in lists on at most `ω(G[A])` sites, and
-`9(s−1)+2e(G[A]) ≤ 11·ω(G[A])`.
-
-For the proper endblock, the degree-excess blocker inequality at degree 12 forces α(A)≤3 and hence e(A)≥9; the displayed inequality yields 45≤11·ω(A), so ω(A)≥5. For the whole pentagon the blocker inequality instead forces α(A)≤2 and e(A)≥16, giving 68≤11·ω(A), so ω(A)≥7. But a K7 on A with an actual edge of the low cycle gives K9, impossible. No bounds on other high degrees are assumed. The argument does not exclude a whole C5 when some degree excess is present on its support.
+The [stronger list-capacity analysis](zero-excess-heavy-blocks.md) excludes both proper and whole heavy pentagons if all nine high support sites have degree 12. It also excludes heavy proper K5 and whole K4 under the same assumption on their respective supports. It does not require a global maximum degree bound.
