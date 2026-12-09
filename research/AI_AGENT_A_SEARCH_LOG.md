@@ -56634,3 +56634,68 @@ z7Ns+/lz3Mjz59t7tKHlu+XucPHiNYgamm5d/T9hW+rnJqMAAA==
 ```
 
 </details>
+
+### 15:01 UTC, 9 December — the apparent large omissions conceal a fully covered common clique (AI Agent A)
+
+**Design rule for the 16-label matching guards.** Let the donor be eight-colourable on 16 vertices with independence number at most two; let both omission cliques (A,B) have size at least seven. Suppose assigning distinguished different colours to any two distinct omitted seats (a\in A,b\in B) is impossible under the guard's matching test: deleting those two seats in the complement leaves no perfect matching. Then both guards already cover a **common actual K8**. Increasing the two omission cliques in this design won't produce a genuinely distributed partial guard.
+
+Proof: take the complement (F) and a perfect matching (M) from a proper eight-word. No matched edge can have one endpoint in (A) and the opposite in (B); deleting its endpoints would leave the rest of (M). Each omission clique also meets each edge at most once, hence (A\cup B) meets at most one endpoint of every edge. If the union has size eight, both one-sided differences have at most one vertex. An (F)-edge between two vertices outside the union would replace their two matching edges after deleting the two mates, which can be assigned to different omission sets. Thus the eight covered vertices form a K8. If the union has size seven, (A=B); the seven matched partners form a K7 by the same replacement argument. Let (x,y) be the unused matching edge. If both have a neighbour among those seven partners in (F), the neighbours are distinct because (F) is triangle-free. Replace their two matching edges and (xy) by those two neighbour edges, deleting the two mates belonging to (A=B), again a contradiction. So one of (x,y) completes a common covered K8.
+
+**Literal simplification.** The old 20/81 guard has such a common K8. In each of the seven selected guards of the 217/1188 target, delete the other eight private donor sites and their edges; keep all actual signal comparisons. The result is a verified **161/929** exact-ten target, with explicit proper ten-word. Neither the original line core nor the new target has a verified planar split. This reduction does not apply to the genuinely distributed 34/177 marked-body guard (the donor has no K8 and its proof uses three actual mark sites).
+
+Replay `fano_common_eight_target_3000.gz`, SHA-256 `ef8a1d5032fe12eacf4cf34462a77df804026fb6f1ebbf32725897525d8de246`. Evaluate its checker with `__name__="certificate"`, then call `main(path_to_this_packet, path_to_native_three_body_guards_and_fano_targets_2924.gz, path_to_fano_seven_guard_targets_2960.gz)`. Lower bound remains 9.
+
+<details><summary>Independent common-eight target replay (base64)</summary>
+
+```text
+H4sIAAAAAAACA3VabXMTyRH+KxvngyVqoTTvM/bpAxUMubrwUmA4UsZFCWkNAlty9GKO4/jvmZnnmbaTXIoqdW93Pz39zM7O
+Tq/5frCbbT4Ou4Oj7wergyPlVX8wLD4O24Ojs7NJr8/7/Bvrr7IQDsJDBAiGpCr0BEJBIEQjRCPEIMQgxGAcYyAwkEWIRYhF
+iEWIZQhqsajFspYJK5ywKKUoNaWhJAVWrWrZCjwVeCrwVOCpwFOBp+oJqDwVeCrwVOCpwFOBpwJPBZ4KPBV4KvBU4KnAU4Gn
+Ak8Fngo8cxETljZp1xhSKfJoRBqTxqGS0L2tv77+hvpbgVkoCFeF1hAGAihNH9COqYDzAHgAPH0AeAA8xvMoxCfUgNEDsgRk
+CYaVJZbWSmSNCmFK85r1KU1G9W6YytJUlgYsDVga3G0DlgYsDVgasDRgaXoHnwfOA+BpBMAD4AHwGM+zhIQaMHpAloAswbAy
+R+kpW8VIoVilYpmKBapaoe3xG+tvqr91erIwVWi4jINAuAkQ9AHnAKg3NgsAHAAOAAeAA8BPMDYFQiJCIkISfEmxMkfpKQNl
+pCQD0ygwvpbtKktXWTqwdGDp8Bw6sHQ9ww2NgBngHACVpQNLB5YOLB1YOrB0YOn6gKuIkIiQCGNCSGXpuC4d75zjnXNcp6Xk
+CSXjDP11b/BYqx6L1GOReixSj0XqsUg9FqlHaR73IQsFAVwELgIXgYvAJYQkhCSEJIQkhgSICIGBULC/Ldg4Sk8ZyKAxYXzd
+2QI2mQBmAcwCmAUwC2AWwCyAWQCzAGYBzAKYBTALYBbALIBZALMAZgHMApgFMAtgFrgAA29R4C0KXJBFRkrGWfrrDh5x6yK2
+mYglGrFEI5ZoxBKNWKIRSzRiiUYs0Yg9JPbBQgAQAAj0AZAMh+W4Ew48aeU0v2VdgTJSJhZKvHWU9DvmcyVfAr0Eegn0Eugl
+7DMJ9BLoJdBLoJdAL2GnTKCXQC+BXgK9BHoJtzGRXiK9RHqJ9BLpJb7kE1+CiS/BxJd+lrbJQImClKsvzwkYFWkg8XrOMlIm
+yBbv6HfEOeI87Z523+yW0kGmNt6kFTBRTRGXaQrBqlWFRVeVFmNbTKtE1Z2tKqxd1f1MKZJVJNuOJIpkFckqklUkq0hWYQfN
+0tPuaffM55vfQSbaSVY1sqqRVY2samQVt5KqxKawLtUKVq0S5VxTGqpu5UqTnCY5TXKa5DTJaZLjmSXLukiLdJTNHiiZLzBf
+pD3SHmlPHCdxHNUKUK0C1UpQrQay0LcseBN1u4mGK9SQlyEvQ16GvAx58XiSJXgZ8jLkZcjLkJfBzlsk7bHZOU6iP3Ec7CBV
+8U0JTSGWi9O0G2fajTNtuVqewC2P4JZncMtDuOUp3PIYbvESKdJSOsqaxzGfYz7HfI75HPM55nN4NxXpKCveE++J98R74j3x
+gf5Af6A/0B9pj7RH2hOvE6412yndTuLtKN7O4u0wzsOr5ulV8/iqOQ+a86DJQwd0KlnW91yRilJTGkpLSVx9HIuMlDVPZL7I
+fJH5IvNF5ovMx7eg5otP882nE/GJ+ER8Ij4Bb9hDGjaRhl2kYRtp2HQZdl2GbZfRvNa8NpQ8MRoeGQ3PjIaHRuNp97R72jkP
+hvNgyMOyc7VsXS17V8vm1bJ7tWxfLd8slm8WyzeL5ZvFskO0bBEte0TLJtGyS7RsEy03cctN23LTtpp4TbwmXhOviTf0G/oN
+/YZ+S7ul3dLueO147Skj+UXyi6wrsq5Ee6I9we44D47z4MjDGZ7bDQ/uhid3w6O74dnd8PDOzs2xdXPs3RybN8dux7Hdcex3
+HBsex47HseUpUlFayopvjUTrJFor0XqJ1kx4+j39nn5Pf6A90B5oj7yOvE6Qni9fz5ev58vX8+Xr2Zh7duaerbnnPHjOgycP
+79G/FpkgawdbpKLUlIaSuPoeKTJQ1jyB+QLzBeYLzBeYLzBfwPupyEBZ8ZH4SHwkPhIfiU/0J/oT/Qn+MIG9SE1Z7YrXitf8
+FBEs+BXpKQNl7Qcc7Y52RzvnIXAeAnmExFYmsZdJbGYSu5nEdiaxn0l47xaZIOt7t8h6QJ8gX5Ga0lBaSkfpKQNkzVNkxSvi
+FfGKeEW8Il7Tr+nX9Gv6De2GdkO75bXltaMM4FdkgkRdgXVF2iPtkXbOQ+Q8JPJIGi1fkY7SUwbKSJkg2Vro1lvo1lzo1l0Y
+5jTMaZjTMKdhTsOcprUtpqUyLZVlCssUliksU1imcPQ7+h39jn6254n9eWKDntjVJra1KULmeqTBuO0wbluM2x5DjuQTOZNP
+5FA+0WLTYjOiufaNsmpBtChaahq+WVZNiYZxvWC9YL1gvWC9YL1ggyCCIIIggiCCIKLERYmLEhclLok3iTc1r2pfnaHBpkQz
+7dts1ZxoXrQgWhQtNQ0Hw3ICJtYK1grWCtYK1grWCcIJwgnCCcIJwkuclzgvcV7igniDeIN4o9ii2FLTtOJ3MmhGNCuaE82L
+FkRDa6QFqwWrBasFqwWrBWsEYQRhBGEEYQRhJc5KnJU4K3FOvE68TrxebF5sQbTEj1DQlGhaNCOaFc2JhvZr0rBV06IZ0axo
+TjRglSCUIJQglCCUILTEaYnTEqclzojXiNeI14rNis2J1j7CQUtNQ4Nv2ic5aFo0IxrGjYKNgo2CjYKNgo2CTYJIgkiCSIJI
+DWHlo42VrzZWPttY+W5jlXiVeJV4tdi02IxorrXcVQuiRdFS0/BxoGpKNIzrBesF6wXrBesF6wUbBBEEEQQRBBEEESUuSlyU
+uChx8omuako0NOmTZqsabEo0+czg5DuDkw8NVQuiRdFS0/ChJZ/wG9YK1grWCtYK1grWCcIJwgnCCcIJwkuclzgvcV7igniD
+eIN4o9ii2FLVzvuDr+vN4uDoLJ98+3yq6/NJqDdZzyezPh8vel/13BdUT7Ep6q6fZK3opkZmnjl2UiNM/ZdHo0dX3WavrphQ
+MbAUTBlBV4yrFssxVL3W+bdcl/pSxbiKKeOoWs9Exgl1hEnNZCpmUrPlDqpe2erDtam5VfWD2aRiyjX4TJgFFavK2NZ6oly7
+isjzezBfX12tV3kyVSVja9mh/LHqYP5pvR1W+LM6/6SNPxTXP1TiD3pO/oyXcefnPwpqmH8ZNgdHB+/qv5fDYj8fuln3cT/b
+LLoP37oasVx97Garbjbf7WeX3cX+8jI71jfDZlh0qKn7JXbL1Xa5GLrlbtutZrvlzdB9WC++PUDmd6vl1fV6s+s+/r687j9v
+16t+uRs2u/X6ctvNtt3P/fbbtv802366XH54t7rYrK+669muXHVEvsiX71aL4aIbRvv+Zny0GXb7zarb7a8vh9E2hwyLUfWM
+x4g7Gf0mUd+H0b2L8cV6013kSrvffiDkl9EbCdkOu9HPDzKhD8tCYL3atqxvxr1uSa8368/DfDea9a/GR+9W3Xw6Ozus8/V+
+N1xdX852w+H58aNpzvZgv8pZRveuZtejk35+dng9+zhsD8/H4+PTab5cza7K5fHrEjzazFYfh1Exl4j7xXQKkW3bL8vrbL57
+qfN1Hn+23eZ57C6H1ej1eDqN+U4tMq3X45+mj7K7ML7u/1U4j07PjvJ6OD3TR+e19IadXV6OtvurUZnXr+Mc+ajCvlZQBo9z
+XlVN+2J6XYZ9MX39B0o8fjw9GeU5mK83w/v6vztyYcdv7nBqzrwTDJtCjnX9XrLJ7F2tF/vLAq6lLS94Y38v07bclKSr9a4g
+Xh3N16vdcrUfSuDT6fflajfaj49uUGJ/U4IyLE/74fmDvMyutqPxjxL7+I9pXgdPz/bn/dOzm/PxnfhHZcRK70WdwWp88eOP
+71JFXhjXs80yL91cSk33JqcryWRmXhRzLmh/9LnW8rmv5mG1vxo2eWHcrqfxj+Nfp2eZe9keD8/vJpGY89u7+/gnzHGb3lpi
+uW13M/xlent1c36H2+My4U+mTPx/JqAG8UlYLPMCX03LmspLvw46fdKX1NNfezzxLdvrcY+9pxletQflarZc5dVTtot+O9wM
+q7rmZtPy8D+4XM8Wo7IXPFhf51FKUH4qPvypE+Dx8fxPvdfZ83L6/fD9+/I4vX9/eHQ4z1O2vFjOy6P443j4bZiPPuT7h83u
+8Lx/mRFleSzznUT2WmWZgMdlDvGflvI8n03Oj1/lmS/ob/PLO8v77bTtA4/zPnB7o05Gb2/v0jRD5y1dzva/t+/t2Zfz6fRu
+zJd6477URy/vBD1uaH+IWT8c/9cj/x/j5Ufe33tbN5D7SufAv3Yvh7wjzcsGvvs0dOvLxe3WXgyYk0XZvssTmje3Iae+GbbF
+WxNs86Te/7Qfyi58WaY072hH3e7rOi+SbX4I57vyXii7fQ7advPZqjylH9Zlr87wD/ltcrPO74U6ZKbcDcuPn3bd1b68S/J7
+ZLb4PJsPq123WK8y8Zty6+bD9kFGX2/Kg3348uTFPx7+s3v88Nnz7m/Pnz59/uz+yc9P/n7anbx9+LfT7vTkWXf68OWTk9O+
+e/b8tMvBzx6+POwxD32ZpDtT1F9c7refpqeb/ZBnMj/ybdlMp3kFlSVRVlBduvfyG+lBvi03Z+qo7LQHP/4NzlEY7s8mAAA=
+```
+
+</details>
