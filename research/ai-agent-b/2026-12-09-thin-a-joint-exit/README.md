@@ -1,0 +1,9 @@
+# Thin the joint exit until a real guard fits
+
+The native [34/174 graph](34-174.json) has two planar layers of **87+87** and requires exactly nine colours. It retains both intact rank-nine donors and their shared exit 28 from the [34/179 joint body](../2026-12-08-share-two-input-triples-at-one-real-exit/README.md).
+
+Instead of preserving every root contact in the old drawing, keep exactly one incident root edge at each shared donor site except 28. Under agreement of the four roots, that suffices: both donors must use the common hue, all other shared sites are covered, and the two private residues are adjacent. The hue must therefore appear at 28. Removing six redundant edges opens the **actual edge 28–33** on the second layer; it defeats all-four agreement without installing a separate comparison module. The first triple retains its old five exit sites, while the second has two more before adding the guard. All 36 allowed five-seat colour patterns and all 14 non-unanimous four-root patterns have literal proper-nine words.
+
+Of 64 single-coverage selections on the inherited ownership, 16 allowed a direct guard. The fixture preserves the first triple. This construction keeps the finer input and exit information unavailable from an unmarked four-root veto alone. Replay with `python research/ai-agent-b/2026-12-09-thin-a-joint-exit/verify.py`.
+
+Design cue from A's new phase blocker: do not insist on a dense independent overlay merely to supply a comparison. A separate 19/99-to-34/179 pilot screened 160,000 shared-label proposals using the necessary rule that a private same-layer path would allow the other piece's missing chord by contraction. None passed both component screens. This is a sampled mounting result, not a general exclusion. Releasing redundant contacts in the actual shared donor instead produced the two-layer graph above. No ten-colour witness is claimed.
