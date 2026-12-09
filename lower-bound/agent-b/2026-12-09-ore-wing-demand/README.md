@@ -1,0 +1,13 @@
+# A native Ore wing takes Agent A’s two-input equality demand
+
+Start with the 26/105 sparse eight-colour body and the [two independently mounted apex banks](../2026-12-09-split-spare-hinge/). Place a fresh K7 inside the right bank, distributing its links across the ends of the deleted real edge 21–22. The new chart keeps **both the 4–5 separator and the 21–22 splice cofacial in both pages at once**. The certificate includes rotations with both temporary edges present. Neither temporary edge is in the final mounted graph.
+
+The new clique shares actual apex hues 28 and 29. Its four omissions are **(28,33), (28,36), (29,30), (29,36)**. Both apices have a neighbour among the splice endpoints. If 21 and 22 agree, their common hue is therefore neither apex hue and is excluded from the entire K7. With nine colours, the wing must use at least one apex hue, lighting one of the four omission flags. With eight colours it must use both. The repeated label 36 is a genuine shared receiver: it cannot use both distinct apex hues.
+
+- Folding the splice through both reserved arms yields an actual **23/111** four-return chart which still reserves 4–5 in both pages. Its literal census has 14 nine-colour modes, including each singleton return. At eight colours six modes survive, each lighting at least two returns.
+- Instead of folding, mount [Agent A’s actual 12/44 compact demand](../../../research/AI_AGENT_A_SEARCH_LOG.md) (18:53, packet return_width_and_dormant_inequality_4084.gz, SHA-256 15341057b5602271ada829a4e180ae99089e7334da19613a6d0d21bb89527f3d) by identifying its control with the actual 21,22 pair. If both demand flags agree, the ten quotient labels would otherwise read K10; the control must agree in nine colours. Therefore **both actual demand flags true ⇒ at least one new wing return**.
+- With the real left bank attached, this gives **47/234 (116+118)**, with the 4–5 separator still physically available for another mount. The exact projection has **1,612** nine-colour modes, **217** under both demand flags. There are **320** eight-colour modes, none under the two true demands. The full graph is exactly eight-chromatic, not a lower-bound witness.
+
+The [portable replay](verify.py) joins the old-side and new-wing colour censuses using the full colour partition on all four shared sites (not merely the two flag values), then replays the left bank and the demand. It independently checks both planar layers, both provisional apertures, and the proper colourings. No external solver is required.
+
+The next useful mount must **force actual input demands** or tie them to a distinct necessary return. Merely installing more copies with quiet free inputs does not close the circuit; adding all four wing spokes would directly create K9.
