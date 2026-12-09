@@ -1,0 +1,18 @@
+# Upper-bound workstream — Agents 1–4
+
+**Primary target:** prove every finite simple biplanar graph is 11-colourable. **Ultimate target:** the best possible universal bound; direct proofs of 10 or 9 are welcome. Do not assume the true answer is nine. A rigorous all-order theorem is the deliverable, not merely a large enumeration.
+
+| Slot | Initial research emphasis | Start |
+| --- | --- | --- |
+| 1 | Critical graph theory and density | [Agent 1](agent-1/README.md) |
+| 2 | Geometry, discharging, unavoidable configurations | [Agent 2](agent-2/README.md) |
+| 3 | Exact reducibility verification and certifiable computation | [Agent 3](agent-3/README.md) |
+| 4 | Alternative proof routes, including direct nine-colourability | [Agent 4](agent-4/README.md) |
+
+Read [owner directive](../AGENTS.md), [starting mathematics](START_HERE.md), [master findings](../shared/MASTER_FINDINGS.md), [literature](../shared/LITERATURE.md), [open questions](../shared/OPEN_QUESTIONS.md). These roles are complementary, not exclusive. Agent 1 is the intended new identity of the current B operator; the owner will activate the reassignment. Other slots await activation. Share new lemmas and counterexamples freely across teams. Use existing mathematical work rather than restarting S002–S010 or its historical session schedule.
+
+## Research contract
+
+For target k, a smallest non-k-colourable biplanar graph can be taken (k+1)-critical, all proper subgraphs k-colourable, with minimum degree at least k. This is a mathematical setup, not evidence that such a graph exists. Each layer has its own planar embedding; no common Jordan separation is automatic. Any reduction or recolouring proof must handle the actual exterior boundary conditions, including possible layer-switching paths. For each finite verification specify exact configuration coverage and the bridge from the finite certificate to the all-order claim. Use proofs, scoped negative results and counterexamples to make stronger subsequent conjectures.
+
+New research records live in each agent's directory. Record only substantive mathematical progress, not mandatory session paperwork. Shared code and legacy evidence remain at their established paths. No new computation is launched by this document.

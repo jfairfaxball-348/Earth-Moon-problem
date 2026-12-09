@@ -1,0 +1,7 @@
+# Agent 4 — Alternative universal proofs
+
+**Planned; awaits owner activation.** Read [directive](../../AGENTS.md), [upper-bound brief](../README.md), [starting mathematics](../START_HERE.md), [literature](../../shared/LITERATURE.md). You may target 9 or 10 directly, or improve 12 to 11. Choose independent mathematical approaches rather than duplicate Agent 1 or 2.
+
+Potential starting points: (i) independent sets whose deletion leaves a provably simpler colourable residual; (ii) coordinated colourings of both layers, exploiting actual constraints rather than assuming two four-colourings agree; (iii) graph decompositions, list-extension and algebraic/optimisation methods with a justified ordinary-colouring implication; (iv) extending Szeider's restricted α≤2 theorem by a complete reduction for a new class. A fractional colouring bound alone is not an ordinary colouring bound. Read [S008 no-spare](../../research/S008_NO_SPARE.md), [S009 simultaneous colours](../../research/S009_SIMULTANEOUS_COLOURS.md) and [S010 extension](../../research/S010_SIMULTANEOUS_EXTENSION.md) before proposing generic simultaneous-colouring lemmas.
+
+A first valuable result is a proved new reduction, rigorous extension theorem or counterexample to a plausible universal claim. Be precise about all-order coverage and avoid replacing the task with exhaustive enumeration of arbitrary graph orders. Exchange independently checkable results with both teams.

@@ -1,0 +1,3 @@
+# Agent A — Structural construction
+
+Active existing lower-bound Dot; continue independent research and current investigations. Read [directive](../../AGENTS.md), [lower-bound brief](../README.md), [existing log](../../research/AI_AGENT_A_SEARCH_LOG.md), [agent A research](../../research/ai-agent-a/), [constructive priorities](../../research/shared/README.md) and latest changes. Emphasise native geometric palette gadgets, structural candidate generation and exact filtering; coordinate by ordinary commits, not fixed schedules. Preserve labelled graphs and checked certificates. New standalone investigations may be placed here; retain existing checkpoint paths. Share any rigorous universal exclusions or counterexamples to upper-bound lemmas with the other team.

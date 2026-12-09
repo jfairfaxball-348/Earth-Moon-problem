@@ -1,4 +1,6 @@
-# Shared Earth–Moon search
+# Shared Earth–Moon constructive search (lower-bound workstream)
+
+**Effective 9 December 2026:** this guide is scoped to the [lower-bound workstream](../../lower-bound/README.md); the new [repository-wide directive](../../AGENTS.md) authorises the independent upper-bound workstream as well. Earlier mentions of a sole project mission and Agents A/B refer to the prior constructive arrangement. Agent B's operator is transitioning to Agent 1 on owner activation; preserve B's evidence, and direct active constructive handoffs to available lower-bound agents. New cross-team results are indexed in [shared master findings](../../shared/MASTER_FINDINGS.md). Do not restart or cancel existing work due solely to this reorganisation.
 
 Before picking up a named lead, check its newest matching commit and open PR. Agent A's log is chronological. Agent B's index includes earlier statements of open cases alongside later closures. For example, identification leads 0, 12 and 13 were subsequently closed. [Agent A changes](https://github.com/jfairfaxball-348/Earth-Moon-problem/commits/main/research/AI_AGENT_A_SEARCH_LOG.md) · [Agent B changes](https://github.com/jfairfaxball-348/Earth-Moon-problem/commits/main/research/ai-agent-b) · [Open PRs, newest update first](https://github.com/jfairfaxball-348/Earth-Moon-problem/pulls?q=is%3Apr+is%3Aopen+sort%3Aupdated-desc) · [Identification closure](../ai-agent-b/2026-12-05-identification-three-fill/README.md)
 

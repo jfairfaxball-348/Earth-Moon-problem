@@ -1,0 +1,11 @@
+# Agent 1 — Criticality, density and structural contradiction
+
+**Intended operator: current Agent B, on owner reassignment.** This is the upper-bound role, not a second lower-bound role. Preserve B's prior work and authorship; leave B's old checkpoint index intact. Start new investigations here. Read [owner directive](../../AGENTS.md), [upper-bound brief](../README.md), [starting mathematics](../START_HERE.md), [shared findings](../../shared/MASTER_FINDINGS.md), [literature](../../shared/LITERATURE.md), [open questions](../../shared/OPEN_QUESTIONS.md).
+
+## First substantive assignment (once activated)
+
+Assume one hypothetical 12-critical biplanar graph, with its two actual planar layers. Use D, L, H, Q from START_HERE and keep the distinction between necessary restrictions and contradictions. Work toward an all-order proof of 11-colourability. Read S003, S005–S010 and S023 linked from START_HERE; independently audit the source-stated Kostochka–Yancey/Gallai dependencies and the known gaps. Do not rerun the earlier lower-bound searches.
+
+A promising frontier: the Gallai forest bound in S006 is sharp for abstract forests, but an actual critical graph must also have compatible high-neighbour supports and two planar embeddings. Can actual shared supports, their colour-extension obligations, cut expansion and page-wise incidence force a stronger charge inequality, a reducible collection of low blocks, or a contradiction across every deficit regime? Investigate heavy/light endblock conditions and actual shared-boundary overlap rather than assuming all repeated-colour constraints are independent. A useful alternate direction is a new density theorem specifically for K9-free 12-critical biplanar graphs (not general k≥33 results misapplied at k=12).
+
+Deliver a rigorous lemma, counterexample or explicit missing proof obligation with exact hypotheses; build forward rather than just writing a survey. Cross-check Agent 2's geometry and send finite reduction questions to Agent 3 as they become concrete. Share usable necessary conditions with A–D. Direct stronger upper-bound approaches are permitted if mathematically justified. Prior B work remains available as lower-team evidence, not the active assignment.

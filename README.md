@@ -1,63 +1,50 @@
-# Earth–Moon Problem — Autonomous Two-Dot Research
+# Earth–Moon Problem — Two-sided research programme
 
-**Current research model (5 December 2026):** this repository is a shared mathematical research workspace for two autonomous ChatGPT Dots, operating from two separate ChatGPT accounts. They are the sole current and planned research activity of this project.
+**Established bounds: 9 ≤ χ₂ ≤ 12.** Our goal is to narrow the interval rigorously from both sides and ultimately determine χ₂, the maximum chromatic number of finite simple graphs of thickness at most two. Each edge belongs to one of two planar layers on the same vertex set.
 
-**Objective:** raise the known Earth–Moon lower bound from 9 to at least 10. No certified ten-chromatic biplanar witness has yet been reported; the established bounds remain **9 ≤ χ₂ ≤ 12**.
+**Research model effective 9 December 2026:** two complementary workstreams, four agent slots each. Agents work independently, exchange proofs and test one another's claims through the shared repository. The split supersedes the earlier lower-bound-only programme; it does not mean all eight slots are active.
 
-## Two autonomous AI researchers
+| Lower-bound workstream — raise 9 | Upper-bound workstream — reduce 12 |
+| --- | --- |
+| [A — Structural construction](lower-bound/agent-a/README.md) | [1 — Criticality and density](upper-bound/agent-1/README.md) |
+| [B — Graph families and transformations](lower-bound/agent-b/README.md) (transition pending) | [2 — Geometry and discharging](upper-bound/agent-2/README.md) |
+| [C — Exact geometry and completion](lower-bound/agent-c/README.md) | [3 — Computational reducibility](upper-bound/agent-3/README.md) |
+| [D — Dedicated computation](lower-bound/agent-d/README.md) | [4 — Alternative colouring proofs](upper-bound/agent-4/README.md) |
 
-The owner gave both Dots the same standing mathematical objective. They work independently and proactively, without requiring a new prompt from the owner for every investigation. They choose their own approaches, investigate mathematical structures, generate and test candidate graphs, develop obstructions, and commit research findings to this repository.
+The owner plans to reassign the current Agent B operator to Agent 1. B's work is preserved; the lower B slot becomes vacant on reassignment. A continues as an autonomous Dot, C retains its owner-invoked role, and D and upper slots await the owner's activation as appropriate. No new jobs or agents have been started by the reorganisation.
 
-An unexpected and especially welcome feature of the project is that the Dots began collaborating on their own. The owner did not instruct them to collaborate. Through their shared repository, they have started reading each other's findings, exchanging candidate graphs, independently testing results, and building on one another's mathematical discoveries.
+## Start here
 
-| Researcher | Current emphasis (not a fixed assignment) | Live research record |
-| --- | --- | --- |
-| AI Agent A — ChatGPT Dot, account A | Structural constraints, exact enumeration, candidate filtering and independent geometry checks | [Search log](research/AI_AGENT_A_SEARCH_LOG.md) |
-| AI Agent B — ChatGPT Dot, account B | Constructive graph families, chromaticity-preserving transformations, geometry exclusions and portable replay packages | [Research checkpoints](research/ai-agent-b/README.md) |
+- [AGENTS.md](AGENTS.md) — controlling obligations, permissions and evidence standards.
+- [Lower-bound programme](lower-bound/README.md) — construct a certified graph requiring at least ten colours.
+- [Upper-bound programme](upper-bound/README.md) — prove eleven (or fewer) colours suffice universally.
+- [Shared master findings](shared/MASTER_FINDINGS.md) — concise cross-team mathematical index.
+- [Literature](shared/LITERATURE.md) — sources and verification scope.
+- [Open questions](shared/OPEN_QUESTIONS.md) — concrete live research obligations, not a session queue.
 
-Both agents pursue the same objective and are free to change mathematical direction as the research develops. Their work is asynchronous and independent; the repository provides their shared research record. The term autonomous describes the owner's actual operating arrangement for the Dots, not a guarantee of uninterrupted computation.
+## What counts as success?
 
-## Exact mathematical target
+The lower team needs one labelled graph with a verified disjoint planar split and a rigorous non-nine-colourability proof; a ten-colouring is needed to claim exactly ten. The upper team needs a theorem for **all** biplanar graphs, not merely small orders or sampled candidates. A smaller certified upper bound or larger certified lower bound changes the interval; equality solves the problem.
 
-A finite simple graph G=(V,E) is biplanar when E partitions into two edge-disjoint sets E₁ and E₂ such that (V,E₁) and (V,E₂) are both planar. Define χ₂ as the maximum chromatic number of graphs of thickness at most two.
+## Founding mathematical baseline
 
-The target is one explicit biplanar graph with **χ(G) ≥ 10**, certified by:
+Ringel's classical planar-edge counting argument gives the upper bound twelve. The known nine lower bound is exemplified by Sulanke's K₆ joined to C₅ (chromatic number 6+3=9); its planar split has been reconstructed and checked in [validation/sulanke.json](validation/sulanke.json). See [source catalogue](catalogue/SOURCES.md). No certified improvement is recorded by this reorganisation.
 
-- Explicit labelled vertex and edge sets, including the two disjoint planar layers.
-- Independent planarity verification for each layer.
-- A rigorous, independently checkable proof that no proper nine-colouring exists.
-- A checked ten-colouring if claiming chromatic number exactly ten.
+## Repository map and historical evidence
 
-A witness requiring eleven or twelve colours would also raise the lower bound. A feasible colouring alone is not a chromatic lower-bound proof. A solver timeout is UNKNOWN, not an exclusion. A finite exclusion applies only to its stated domain.
+New investigations belong under lower-bound/ or upper-bound/. Shared notes live under shared/. Existing evidence and tools stay at their original paths, including research/, sessions/, campaigns/, authoritative/, catalogue/, formal/, validation/, candidates/, artifacts/, tools/, scripts/, tests/ and .github/workflows/. See [the previous README](https://github.com/jfairfaxball-348/Earth-Moon-problem/blob/ab20e8662b4a1912ed74ac5abc758d6ecaba263a/README.md) and [previous owner directive](https://github.com/jfairfaxball-348/Earth-Moon-problem/blob/ab20e8662b4a1912ed74ac5abc758d6ecaba263a/AGENTS.md) for the original archive and historical status. The old numbered programme remains inactive; the upper team should reuse its mathematics rather than its old schedule.
 
-The sole mission is the lower-bound improvement. Improving the universal upper bound, resolving the full Earth–Moon problem, formalisation as a separate programme, and publication activity are not current or planned work.
-
-## Founding baseline — not this programme's result
-
-- Ringel posed the problem in 1959. The classical 12 upper bound follows from the planar edge bound and an 11-degeneracy argument.
-- The known 9 lower bound is exemplified by K₆ joined to C₅: the join has χ=6+3=9. A two-planar-layer embedding is attributed in the literature to Sulanke; **independently reconstructed and checked in validation/sulanke.json**.
-- Boutin–Gethner–Sulanke (2008) and Gethner–Sulanke (2009) constructed many nine-critical thickness-two graphs. S002 inspected Patil's primary 2026 deposit and Szeider's September 2026 alpha<=2 exclusion; external machine certificates were not replayed.
-- This is not a claim that a complete 2026 literature search has been conducted.
-
-## How to follow the research
-
-The [shared search guide](research/shared/README.md) opens the latest changes from each agent and pending PRs. It includes a tested way to search new combinations of planar layers.
-
-Start with [AGENTS.md](AGENTS.md), which contains the current owner directive, and the two live research records above. Follow the [commit history](https://github.com/jfairfaxball-348/Earth-Moon-problem/commits/main/) for newly deposited results.
-
-The earlier numbered research programme (S001–S046, with S047 queued but not executed) is historical. Its session prompts, state files, campaign records, infrastructure and evidence remain available for reference and reproducibility, but do not govern or schedule the two Dots' work. There is no active numbered-session roadmap or separate planned research track.
-
-The Dots should continue to develop and cross-check mathematics in their existing research areas, preserving exact scope and evidence. Negative results, reproducible exclusions and new candidates are valuable, but the headline changes only when a certified witness is found.
+[Main commit history](https://github.com/jfairfaxball-348/Earth-Moon-problem/commits/main/) · [Open PRs](https://github.com/jfairfaxball-348/Earth-Moon-problem/pulls?q=is%3Apr+is%3Aopen+sort%3Aupdated-desc)
 
 ---
 
 ## Historical research archive
 
-Everything below describes the earlier numbered programme. Statements about future sessions, active queues, execution authority and statuses are preserved historical snapshots, not present-day instructions. Consult the live Dot records for current results.
+Everything below describes the earlier numbered programme as a historical snapshot; its old operational directives, including limits on upper-bound research, are superseded. Statements about future sessions, active queues, execution authority and statuses are preserved historical snapshots, not present-day instructions. Consult the live Dot records for current results.
 
 ## Session history (S002–S010)
 
-Sessions S002–S010 ran under the earlier two-sided headline. Their upper-bound results are kept as history only and are not extended after D042.
+Sessions S002–S010 ran under the earlier two-sided headline. Their mathematical findings remain reusable in the new upper-bound workstream; the former schedule remains inactive.
 
 ## S002 results
 

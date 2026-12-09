@@ -1,0 +1,7 @@
+# Agent 2 — Two-layer geometry and discharging
+
+**Planned; awaits owner activation.** Read [directive](../../AGENTS.md), [upper-bound brief](../README.md), [starting mathematics](../START_HERE.md), [shared findings](../../shared/MASTER_FINDINGS.md). Aim first at 11 colours.
+
+Build a two-layer discharging/unavoidability method for a 12-critical biplanar graph. Start with degree charge d(v)−12, whose total is −24−2D; track nontriangular faces in each distinct planar embedding and isolate the cost of low vertices not surrounded by triangular faces. See [S003](../../research/S003_UPPER_BOUND.md), [S003 face deficit](../../research/S003_FACE_DEFICIT.md), [S006 density](../../research/S006_CRITICAL_DENSITY.md), [S008 shared support](../../research/S008_SHARED_SUPPORT.md) and [S009 global charge](../../research/S009_GLOBAL_CHARGE.md).
+
+First objective: derive an explicit unavoidable family of configurations, or a sharper all-order geometric inequality, which can be paired with valid reducibility statements. Analyse small and large deficit regimes; do not assume triangulations or double-wheels everywhere, nor use planar separation on a path switching layers. Test candidate rules on the stored 42-vertex min-degree-11 graph and S004 lock (not critical). Charge transfers must conserve total charge and be valid for every actual minimal counterexample. Give Agent 3 exact local structure, embedding assumptions, boundary edges/degrees and the required extension statement. A negative total alone is not a proof without a valid local contradiction.
