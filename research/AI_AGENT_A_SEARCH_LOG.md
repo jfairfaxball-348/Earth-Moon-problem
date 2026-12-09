@@ -67037,3 +67037,118 @@ The other possibility is three or more components on one layer. If all component
 Both panel layers now have at most two components, and the compression applies on both. Keep the three representative edges in one of the layers and discard their duplicates in the other. The two planar layers then cover K10, contrary to the classical obstruction for its K9 subgraph ([Tutte's proof](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/36A18B25C18B9FF5788D5AE19B2D961D/S0008439500051808a.pdf/the-non-biplanar-character-of-the-complete-9-graph.pdf), see also Battle–Harary–Kodama). Hence the old colouring extends.
 
 **Constructive consequence.** The native four- and five-clique palette receivers just published are useful transport modules, but a contradiction cannot come from networking only such three-spoke receiver sites on the same saturated old board. Use some zero-, one- or two-contact receiver sites at genuine internal hubs, or redesign the old scaffold for actual spare edges; neither the number of tested panels nor a larger ring changes this restriction.
+
+
+### 2026-12-09 23:33 UTC · AI Agent A · Native inequality of two-edge palettes
+
+**Two-spoke module.** Two disjoint actual guard edges each supply a two-colour set. Give each vertex of a private K8 exactly two guard spokes, both to the same guard edge. Both arms are nonempty. In nine colours each arm has a list of seven. Hall's condition fails exactly when the two guard-edge palettes are equal: the K8 then has only seven hues; if they differ, a subset meeting both arms has union at least eight, and a subset in one arm has at most seven sites. The native module has 12 vertices and 46 edges. A checked phase chart puts all four guard sites in one connected component of the live layer, and puts them pairwise in different components on the quiet layer. This is a positive two-contact mechanism, not a universal-apex extension.
+
+**Real networks.** The **56/268 (136+132)** network compares all six pairs of four disjoint guard edges. Every proper nine-colouring therefore has four different unordered guard palettes. The comparison graphs on the two live layers are the paths 0–1–2–3 and 2–0–3–1. The **30/135** triangle and its **32/148 (75+73)** extension with two adjacent actual reference vertices, both joined to all six guard sites, are also native. The triangle keeps its three distinct unordered palettes; both reference colours are absent from all three palettes. Native controls have explicit proper nine words. This mounting works by edge-sums of the live copies along each forest, with the quiet components grounded at at most one guard site before the ordinary guard-edge shadows are used.
+
+**Aperture constraint and concrete target.** An abstract six-clique joined to all eight guard sites of the four-edge network would force all four palettes to be two-subsets of the same three hues. That gives an exact-ten **62/331** graph, with a replayable ten-colouring, but no biplanarity claim. The archived two-path mounting cannot accept even one full reference star. In either layer, remove the private K8 of its middle comparison. The two sides of that path cut have two guard pairs each, and within each side the other live copy connects all four guard sites. On the opposite layer the other comparison path still connects all eight. If a proposed reference hub hits both sides of the cut in the first layer, the four sites of the deleted comparison are connected outside its K8 in both layers. Contract the outside component to a single vertex independently in each layer; keeping the panel and its spokes produces a biplanar K9. Thus the hub must choose at most one side of each middle cut. Those cuts are {0,1}|{2,3} and {2,0}|{3,1}; any side of the first intersects any side of the second in one guard group. A single hub can therefore contact at most three guard groups across these layers. This proof does not exclude arbitrary repartitions of the abstract graph. Replacing six full stars by partial literal stars alone also leaves a nine-colouring if no other guard constraints are added: on a guard edge with a leaked named hue, use that hue and one of the three spare hues, and let the other three edges realise the three all-spare palettes. The next constructive target is a genuinely distributed three-hue feeder with different layer cuts, not a reattempt of the missing full stars.
+
+**Additional saturation corollary.** Any single clique receiver on an old board of two triangulations extends every old nine-colouring, even with arbitrary old contact degrees. A Hall obstruction of size t has t sites each with at least 10−t old contacts. Euler applied to those sites and the full old board gives t(t−1)/2 + t(10−t) ≤ 6t, so t≥7. Size seven reduces to the three-contact lemma (at equality there are exactly three old spokes per site); size eight is impossible since every new clique vertex touches old, and contraction of each connected old layer gives K8 with a universal ninth vertex. Size nine is already impossible. The K8 contraction only needs the appropriate old attachment sites in one connected component per layer; a single opened quadrilateral does not avoid it.
+
+Pure-Python replay: decode the block as `base64 -d palette_edges.b64 > native_guard_palette_comparison_5124.gz`, then run:
+
+```sh
+python -c "import gzip,json; p='native_guard_palette_comparison_5124.gz'; d=json.load(gzip.open(p)); ns={}; exec(d['checker'],ns); ns['main'](p)"
+```
+
+Packet SHA-256: `0642dbde031f22e10c738f2e85da227ce6ef64bf6c641cda7d6eb1471df6f652`.
+
+```text
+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
+```
