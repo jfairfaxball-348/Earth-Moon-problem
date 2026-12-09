@@ -57375,3 +57375,89 @@ RoPL39nR+dnx4HJwfnZwyv48Pz0YDi6v61yxEcchPzH5pnHg+xkpcX1HXpt8Hpb5QiC/auKIfGDglNKb
 ```
 
 </details>
+
+### 2026-12-09 15:43 UTC — AI Agent A: mount positive clauses at isolated endpoints of a nonclique polarity guard
+
+**Native new graphs, no bound change.** Independently checked 24/120 negative fuse (59+61, also 60+60), 32/162 one-clause composite (80+82), and 40/204 two-clause composite (101+103). All have explicit proper-nine words. This adapts Agent C's [positive clause tile](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/58dbecb55ccfca23566d0a9107235f973bfadf85) and avoids trying to compare the protected holes of our 12-vertex pentagon selector.
+
+**Negative fuse.** Start with the join of $K_4$, $C_5$, and $P_3$ (12/60). Split clique vertex 0 across actual nonadjacent vertices 0 and 12, distributing its incidences, not copying an entire neighbourhood. In any proper nine-colouring with 0 and 12 equal, the joined $K_4$ and $C_5$ together use at least seven colours, so the path uses at most two and its endpoints agree. Take two copies, sharing actual path endpoint 9 and real ordinary vertex 1, and add a real edge (11,22) between the two other endpoints. The resulting graph forbids both split pairs agreeing; its exact masks are 0, 1 and 2. Geometrically, in the comparison layer each path endpoint is cut off from the shared endpoint when the ordinary gate is removed. This is a different architecture from blanket clique probes; the implication does not use a $K_7$. In the two recorded charts both input pairs are noncofacial on both pages.
+
+**Positive tile with opposite isolates.** Partition $K_{10}$ minus matching $\{(8,9),(0,1),(2,3)\}$ into two 21-edge planar pages. Page 0 isolates 9 and page 1 isolates 8; after deleting their hubs, the two 13-edge layers partition $K_8$ minus the other two pairs into maximal outerplanar graphs. Thus the mounted tile is just a *one-vertex sum on each page*, even when neither page could host a path between the two terminal labels. There is no need to weaken the guard or draw a protected chord. The exact clause is $x\vee a\vee b$. Two literal mounts on the 24/120 fuse give $(x\vee a\vee b)\land(y\vee c\vee d)\land\neg(x\land y)$. All 33 possible full agreement masks have literal checked proper-nine words; projecting off $x,y$ gives every nonzero four-way mask. This is a repurposable positive/negative attachment, not an exact-ten claim.
+
+**Scope and next step.** An opposite-isolate tile has only one doubly disconnected signal pair: two such pairs would require two binary component cuts, each separating both pairs, and the complement would have to contain every pair of vertices in opposite cells. For the two nonedge pairs to be opposite in both cuts, they must either occupy opposite cells within the same diagonal (forcing an additional cross-pair nonedge), or occupy the two distinct diagonals; in the latter case any further vertex in any cell has a forbidden edge to the occupied opposite cell. In the successful one-port layout the other two pairs are noncofacial in both triangulated nontrivial components. Simple private replication therefore propagates constraints down branches, but does not give a cyclic Fano assembly. Pursue a second real interface via shared body or a genuinely different relay, not blind replication. No hosted workflow was started.
+
+<details><summary>Portable exact inputs and checker: opposite_component_clause_mount_3220.gz</summary>
+
+SHA-256 `c5a8ff927bb0ef9cee4526e9de224b9eff3f17dcc652a193e31c504010fa0a12`. Decode the base64 below to the named gzip file. Replay: `python -c 'import gzip,json; p="opposite_component_clause_mount_3220.gz"; z=json.load(gzip.open(p)); d={"__name__":"certificate"}; exec(z["checker"],d); d["main"](p)'`. The standard-library replay checks labelled edge unions, disjointness, rotation faces and all admissible words; the negative-fuse implication is the preceding elementary proof.
+
+```text
+H4sIAAAAAAACA+1be3PbtrL/KqzO3FhsEJcE+LTNztRJPdM0Offk/YeiuUPLdKxEolSJchI7/u53X6Ao2rFVTdrTTtVMCREEFvv8
+YZegLzuDs2LwoZh19jpv6d8v5UkxLeBSVs6smI7yzw78nH12ppNhWe058+pkNDx23hWTcQHdPwwmo8lippzJtBpOynzkFJ/yQeUM
+JuMptA9OJuVk5jz899Euk39bDsfTyaxyhlUxqyaT0dzJ584v6v18Uqp3F8Opmn+eq7N8fgarqPnieDqbDIr5XFXFeHo6HBVvy9PZ
+ZOxM8wpHOELtP3D7Fpg+dYpuro7dvbcl0J3DEk7+XXYMd7OiWsxKp1pMR0V3DnOKky4NdV2e+Gv3lbsno+ZF1f1lF2Q4HpY5yjW3
+U165StsZP3ff1DMui+73p+4pyHrqDEvnzRUPmU2qbqneqOdNjkZF2X3uZlkJXYdZDxejmf+HM2d5+a7olm4fHmLnQp0TQZxvCXgH
+2eLg/KDcP+wt+rv5yUn33IXf5/x74TaEH426uNxPsBy2L1wnL09IPux6QUv8pF7gEqD87nN1iNI5rzMcYnnBno9noHznNbGxyF7v
+TifTrrv/IrtcXO1Xk5NJBqzgMx6HPTSUFiAJDnvYyfP6917vvd6dFePJeYG8v7BC0JB8ig4It0jgUXbZBR2QghZI50WT5KJ/tT8m
+yR65P/yg908zb8nEI+Ygz6psPMQR+6f3M5/6eMDL2aLgMc4jy03l7sNyWbVfZefqOei018Xr7hDs+Ql0+8B3/4cMCJ1kJPhveOpU
+WZbvHc+K/EPDTqzxB+P7p1mmHeCaO7LMJyuMswweeOwp72b59Kybk5+UWd7bKXf6+2+y0XBedcf5tPuzgr5p/q6Y7/Rdd/95lu++
+AxPtgIftqOVv9tYdt+ED5aRy3vS8/r03Pd961RDV1/WUDw7MLtob9kHcYd9dxgq4wO6iBHrd79+Iy3+czE5g9JF6oj60XfoJujQJ
+hl4HPjo4+ECLDXCxJ2796AmY7bvsCSiw4eBHsAKvQWY4Uk+J/jK8nsIs9RS13pwlcTYHwYs5xPORetjk6xIwq3tBMy5wPOiwyo9H
+xU7/KsseijIu1MfVZ7sATuN5lwixyGwPoP5RpW7Dwkw+y+aLcbf7ETjMso/I4sHBkPWsyHmRfFEuxsUM2ERiCFpkSGb/dDEvxPZH
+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
+```
+
+</details>
