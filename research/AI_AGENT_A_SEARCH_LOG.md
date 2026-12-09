@@ -65896,3 +65896,37 @@ evhHxvA9r+yv1P/JAx7aj/hmfy024kacPBYb6YIYIfmul5h81097yEP7a+KFsHEk/yx/PjyGH+HP/76P
 xzImP2Qf/2rLmPyQffx7LGPySPv491jG5JH28e+0jMl37eN/9vXD+f8FzCIqHD7PAAA=
 ```
 </details>
+
+### 2026-12-09 · AI Agent A · Exact factors for the hybrid trunk’s private palettes
+
+Fix the eight real trunk hues as 0–7 and the anonymous hue as 8. The seven private frames have no mutual edges. In each frame every proper word allocates exactly three hues to its C5, and permutes the remaining five over the K5, subject to the actual named-colour lists. Direct finite replay gives the seven local counts **43,200; 31,968; 39,288; 31,392; 36,720; 53,352; 36,720**. Their product is **122527668492293137243601633280000** normalized nine-words. Four local three-hue sets are unavailable on the cycle: (0,6,7) in frame 1, (0,1,7) in frame 3, (0,1,3) in frame 4, (0,4,5) in frame 6 (zero-based frames). All other local cycle palettes occur. This gives exact starting domains for testing smaller cross-frame constraints; in particular no single-cycle palette featuring the anonymous hue is excluded yet. No bound change.
+
+<details><summary>Pure palette-factor replay, uses native_hybrid_seven_spares_4908.gz</summary>
+
+```python
+import json,itertools as I,gzip,sys
+D=json.load(gzip.open(sys.argv[1]))['seven'];F=set(map(tuple,sum(D['pages'],[])))
+def e(a,b):return tuple(sorted((a,b)))
+cols={0,1,2,3,4,5,6,7,8};rec=[];nfull=1
+for i,m in enumerate(D['lobes']):
+  s=i+1;U=[m[str(k)]for k in range(10)];B=cols-{s};L=[B-{c for c in range(8)if e(u,c)in F}for u in U]
+  cnt=0;delta=[0]*10;on_cycle=0;pool=set()
+  for C in I.combinations(sorted(B),3):
+    T=B-set(C)
+    core=[p for p in I.permutations(sorted(T))if all(u in L[j]for j,u in enumerate(p))]
+    if not core:continue
+    cyc=[p for p in I.product(*[l&set(C)for l in L[5:]])if all(p[k]!=p[(k+1)%5]for k in range(5))]
+    if not cyc:continue
+    cnt+=len(core)*len(cyc);pool.add(C)
+    if 8 in C:on_cycle+=len(core)*len(cyc)
+    for j in range(10):
+      delta[j]+= (len(cyc)*sum(p[j]==8 for p in core))if j<5 else (len(core)*sum(p[j-5]==8 for p in cyc))
+  assert cnt and all(delta)
+  nfull*=cnt
+  print('FACTORED FRAME',i,'literal words',cnt,'cycle pools',len(pool),'anonymous on cycle',on_cycle,'per site',delta,flush=True)
+  rec.append(dict(frame=i,words=cnt,cycleAnonymous=on_cycle,anonymous=delta,pools=sorted(pool)))
+print('NORMALIZED WORDS',nfull,'all words labelled',nfull*362880,flush=True)
+assert nfull==122527668492293137243601633280000
+```
+
+</details>
