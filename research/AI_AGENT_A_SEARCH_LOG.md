@@ -51311,3 +51311,34 @@ zKm0BcuC3WDcd84psxZHWuAzJxv7vKzNyC60GsPT4en/A/Jn2vOVfgAA
 ```
 
 </details>
+
+### 09:32 UTC, 9 December — a sparse conditional colour copy and the limit of the direct double fold
+
+Remove the single leaf from the 13/45 guard, leaving **12/44** (20+24). The free site `1` is now isolated in both sheets. If the activation `(3,10)` agrees, its quotient on the non-isolated sites is `K10` minus one edge, so the comparison roles `0,5` have the same hue in nine colours. Thus the two quiet comparisons `(1,5)` and `(0,1)` have identical truth values when activated. In the order `(3,10),(1,5),(0,1)`, the exact masks are **0,1,2,4,6,7**. This is a positive colour transfer, complementary to the negative-clause adapters; the activation is not forced. Replay `small_guard_colour_copy_1672.gz` (SHA-256 `e025b19cff4ca86d59ee3f184acdb7a52a0d832ae0321dc732f8311e8c161dde`): execute its JSON `checker` in the `three_disjoint_ports_1438.xz` namespace and run `replay_small_colour_copy(r['record'])`.
+
+For the 41/191 construction, **don't treat two individually drawable folds as simultaneously drawable**. After both the output and the soft guard comparison are identified, view the result as an inner guard body plus an outer split host sharing `centre` and `hub`. Adding their missing comparison in the inner body forms `K9` on original guard labels `0,3,5,6,7,8,9,10,12`. Any same-layer path between the seam ends in the outer body would allow that chord by contraction. Thus a drawing of this double fold requires the outer seam ends to be disconnected in both sheets. Identifying those ends in the outer body then gives a drawing of the **smaller 29/146 old output quotient**. Its planarity remains open in our bounded runs; this is not a structural exclusion of the 29/146 graph. Search for that smaller drawing or change the guard body, rather than repeatedly remounting this larger quotient.
+
+<details><summary>Conditional colour copy replay (base64)</summary>
+
+```text
+H4sIAAAAAAACA31WbU/bSBD+K9Z+KHY1PXkdv6euhE6kqlQV0gakUxohQzbg4jiW7dByaf77zcxunKRwSDDO7rw/8+zaG3F7r24f
+VCNS8b2aq4XVqLrMn67bZV6W17ercrVu8FE/2bmTfq+sj9ldk9f3dj49uVvnzfxk5gxHuz1neAqXWVm0nb3Ma7tb16UCtLxHw+s6
+L5oWzZ3h5AWTetV0WltluKxOZsOLvdkZm+R3ik2wjIaMFo1S123RKTReZmjXulRXo7q8qKiwG7Kaq1J1CgtFt7xtVdNZOkGWSc/K
+q7lVqsoeOVnm+7y8sapVZxWVtdTaYoHu9mZhLVaNtSDFR6tY7M0WW1ii9+ggflnaTa/e+40cCtiqzp5M5cx5o395M/TeNFvONpm6
+WNjpPhbZXKKB3bv97t2cdzs3ykj5GpXf3tsVjOHtwqG8Y8p7sS8BI6Qz57jUOm+6oitW1fW6IsmUwCAjmOrifwD7qmq9VE3eKXvi
+IAAPHz78eCNnrxthUbY2dKhN+4FsEP9l3j7QMMmT95q8ulN2zNOt62xTpAWHLfbKytkO63p6iiDMslMEajjOzHRGUNfkeZUROM5f
+3Ij9lriDGzBGXpmGadhXWIl0Gbjx783lNsvUHLmF+7x3uRvd+IgypuQsm7ogwQMfQoiIVdwDPJLHv0Vt702JtT9XzZwapcNj0QJr
+fYSkr6ddL235/r1pFuxf8OQ8h/Fx+gsTP06fCMQHgqgpqs4++XI6+XR1Zp1/OXv37dPkzPr7/PP55Vd8XPxzAhVoZsMEDmrqDxUq
+4cJxYFGu2/ts0qwVIihANOoWyxTpRlQilR4IPnginU6xcQ/n7UKMEgFgGbAMWUYstTZhKYkgAzb12chndcCmoZG0ExmZsGS3mBcJ
+LfCJaX1OHrKMWCYspasfUqd0OWXAMmQZs2S9zwqf/X3297UiYNvAlJewZEXIi1AvIh0+1quEVlicaFYdA6Sb52qIHtgmGkLCuxqu
+GLcHHMjTaID+hSgAtQoa0QjNfEC8OXkMhCTXzFkJaYLEp/iIApjq8I/Lwy7IPjSwYB2JaRgXMSAsHJYgAXIP2BE0wrin0QuBoAWN
+WIKLXaUIKIbE8rj3n8wWzOlRGaikqjzyRTNsXPCLYsenwTGfBv0YjycWHczNlKrHKr1+iJpEgRnPnySKjdzNy9vNi1vFpeZUcMCm
++BmbXO0nufGeQeFzBnnPGGQGIb0Dohsiufrh7fkU6dWeVp4pUx7RK2G8dgwjdhFtpMckoHQaL9z3OdpA4wOxoRz1T+YaZaJegHMy
+2Cb0oyewpP2YQZI0edRoVhGLSc9M0V2RMuKAHD3c9446zVGDkmZUqFmmwZd8k3J5hquaAS7EO2x8ZnhwzDd9CUuWLrMOPflkaBNm
+2CtGvY7gcI2GiKtZ4LLXy36u0bzkJ3vtS/ncV/NpH9nrJA9A8JcTdeP3pDR3LirL/EaVrcEj4PlKZgQGQnvcwXFgKAQzmW0xGH1o
+UTAzdWlOAN2xYv+hdmBBY0Jd/7WFh5heEvSRRYfaFakLwuPdgUjxfeGLFE95IFIfRCjSAEQk0hBELNIIRCLSGIREtwQfEv3QXZK/
+xPLM1xpH4zdWP2n9uj2Y7f9eOHxDRfjvMWt81gzM1RAahElz6BPxYZJsP/gjWsgT09Fococ+A77RI/aTTFq8Wbbb/wC8NRY+WQsA
+AA==
+```
+
+</details>
