@@ -330,3 +330,41 @@ bound using additional algebraic exclusions. No assumption that
 the original I exists independently of the external reported
 first-stage theorem is made. No improvement to the unrestricted
 Earth-Moon interval 9 <= chi_2 <= 12 is claimed.
+
+## 7. Checkpoint audit and base-packing corollary
+
+The capacity identity in section 3 also records the earlier base-packing
+observation: in a nontrivial pure-pair forest, M_T has seven pairwise
+disjoint bases. By Edmonds' matroid union/base-packing criterion, t
+disjoint bases exist iff |E-X| >= t(r-r_M(X)) for every X subset E.
+It suffices to check flats X (replace X by its closure without changing
+rank and only shrinking E-X). Equation (1) gives this with t=7.
+A disjoint union of stars K1,3 is an abstract sharpness control for
+the integer guarantee: each star has rank two and fifteen candidates,
+so eight disjoint bases are impossible. Packing bases alone does not
+guarantee an independent base, which is why section 4 uses the
+independence complex.
+
+Repository checkpoint (9 December): all 68 nonzero conflict
+coefficients in the two committed checker tables were independently
+recomputed from the exact files on main by memoized signed coefficient
+extraction: 23 K5,5, 41 K4,4 joins and four ear patches. All target
+degree and exponent caps passed. This is an exact replay of the
+committed data, not a claim to have executed a hosted workflow.
+The first-stage external theorem remains a dependency rather than
+an internal theorem. The published Aharoni-Berger Theorem 4.5 and
+Aharoni-Holzman-Howard-Spruessel Theorem 4.3 statements were checked
+again against the article text. The latter PDF screenshot endpoint
+failed; the theorem statement and proof text were accessible.
+
+For completeness, the earlier audit of the first-stage algebraic
+patterns checked the following two signed coefficients, using the
+orientation (x_u-x_v) for u<v, consecutive blocks numbered in order:
+* A path of five K3 blocks with complete joins between consecutive
+  blocks: target (0,2,3,3,5,6,4,5,6,3,4,5,0,2,3), coefficient -1.
+* A ring of five K3 blocks with complete joins between consecutive
+  blocks, plus vertex 15 complete to blocks 0 and 4:
+  target (3,6,7,1,5,6,2,4,6,2,5,6,0,5,6,2), coefficient -1.
+These are the two individual algebraic patterns audited in the
+external first-stage investigation; they do not verify all
+configuration coverage or the entire external K8-hitter argument.
