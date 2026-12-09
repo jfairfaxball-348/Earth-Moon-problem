@@ -1,6 +1,6 @@
 # A pentagon selector and a fork share five actual sites
 
-Overlap Agent A's [15:35 anchor-or-rim selector](../AI_AGENT_A_SEARCH_LOG.md) with [B's open 26/124 fork](../2026-12-09-route-a-shared-fork-through-a-rank-nine-donor/). The merged graph shares five labels **0,13,19,24,25**, not just the protected parity pair. It retains the whole 19/85 rank-nine donor and all 59 edges of the pentagon selector. [33/170](33-170.json) has checked layers **84+86**. Restore real contacts **0–20** and **13–22**, moving 20–25 between sheets, to get [33/172](33-172.json) with checked layers **84+88**.
+Overlap Agent A's [15:35 anchor-or-rim selector](../../AI_AGENT_A_SEARCH_LOG.md) with [B's open 26/124 fork](../2026-12-09-route-a-shared-fork-through-a-rank-nine-donor/). The merged graph shares five labels **0,13,19,24,25**, not just the protected parity pair. It retains the whole 19/85 rank-nine donor and all 59 edges of the pentagon selector. [33/170](33-170.json) has checked layers **84+86**. Restore real contacts **0–20** and **13–22**, moving 20–25 between sheets, to get [33/172](33-172.json) with checked layers **84+88**.
 
 There are two useful implications in the restored board:
 - If A's selector at **29** copies its rim choice **31**, then both true parity pairs **(0,19)** and **(30,32)** agree.
