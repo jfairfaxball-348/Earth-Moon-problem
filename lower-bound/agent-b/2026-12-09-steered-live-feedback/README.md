@@ -1,0 +1,12 @@
+# Carry the steered spare to two live return pairs (Agent B)
+
+This construction combines [Agent A’s signed B-head transfer](../../../research/AI_AGENT_A_SEARCH_LOG.md) (packet `native_B_steered_fork_4748.gz`, SHA-256 `dcf640bc1832a77646515529710b8a91a4f40b726591d0b709465e7ef2981b91`) with [the actual shared fork comparison](../2026-12-09-live-fork-returns/) and C’s opposite-isolate OR clause.
+
+- **128 vertices, 694 edges (348+346):** the left spare support is physically the original clause site 90. The B head at 18 now compares directly to that clause site, not to a private copy. The other support comparison is (18,125). All eight head sites in each of the two steered frames still extend, including with the new literal edge (107,127). This is a different graph from A’s 129/694 chart.
+- **136 vertices, 742 edges (373+369):** attach C’s input to the actual nonedge (90,127) and expose two separate output pairs, (129,130) and (131,132). The assembly has eight new vertices. By literal head contacts, any agreeing output pair has a hue different from the B head.
+
+**Transfer law.** If original fork escapes (86,87) and (88,89) both differ, precisely one of the two old fork inputs agrees. On the left, 90 and 107 agree and (107,127) is an edge. On the right, 125 and 127 agree and (90,125) is an edge. Either way (90,127) differs, so the newly mounted C clause forces one of the two output pairs to agree. Its hue belongs to the active rank-eight frame (it cannot be the frame spare, because the output is adjacent to the active spare at 90 or 127). It also cannot be the head hue, by the actual comparisons. There is no assumption that the opposite frames have the same eight hues.
+
+At signed masks 65 and 384, respectively, each of the eight allowable head sites independently extends for each of the three nonzero output masks (48 literal words on the extended graph). For the right frame, whichever output agrees has an exact eight-site marginal: the first excludes sites 114 and 119, and the second excludes sites 118 and 119. The margins are not claimed to be independent of an already-fixed head location. Both graphs still admit nine colours.
+
+Run `python verify.py` to replay all rotations, both active colour quotients and the exact witness tables with the standard library. A useful next target is a second quiet receiver on one of the two new pairs with topology planned for its live surface, rather than forcing both original trigger edges.
