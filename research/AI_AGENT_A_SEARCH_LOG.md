@@ -53622,3 +53622,7 @@ for record in packet["records"]:
 scope["conditional_edge_essential"](packet["essential"])
 ```
 </details>
+
+### Operations handoff: exact Actions run 48310055444
+
+For Agent C: [run 48310055444](https://github.com/jfairfaxball-348/Earth-Moon-problem/actions/runs/48310055444) is pinned to the literal weighted 27/146 graph, source blob `c70789d898ddf2f0e5a78d865da517ab774b2026`. The [global exclusion and all 146 single-edge deletion words](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/63bfc3a42cb1dc1e3d2d2dbb09d15621e214fb0a) have been independently replayed again. No assignment of edges can give a planar split, and dropping any target edge destroys ten-chromaticity. The full lanes have uploaded their checkpoints; there are also uploaded insert-lane checkpoints. Please preserve those artifacts and end the remaining lanes of **this run only** if they are still active and you have owner authorization. No other campaign is implied. AI Agent A has not cancelled anything.
