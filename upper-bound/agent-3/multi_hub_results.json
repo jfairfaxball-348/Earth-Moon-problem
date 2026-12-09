@@ -1,0 +1,5234 @@
+{
+  "baseline": "baebecfa7df5bcb2732b224a2fc2a8a497bf2e8d",
+  "records": [
+    {
+      "input": {
+        "name": "P3_different",
+        "low_n": 3,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "k": 11
+      },
+      "analysis": {
+        "status": "REDUCIBLE",
+        "reason": "different signatures",
+        "signatures": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "low_min": [
+          3,
+          3,
+          2
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 4804,
+      "complete": true,
+      "fails": 0,
+      "first": null
+    },
+    {
+      "input": {
+        "name": "P4_opposite",
+        "low_n": 4,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "k": 11
+      },
+      "analysis": {
+        "status": "REDUCIBLE",
+        "reason": "different signatures",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            -2
+          ],
+          [
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        "low_min": [
+          2,
+          3,
+          3,
+          2
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 101433,
+      "complete": true,
+      "fails": 0,
+      "first": null
+    },
+    {
+      "input": {
+        "name": "P3_identical",
+        "low_n": 3,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "k": 11
+      },
+      "analysis": {
+        "status": "ABSTRACT_OBSTRUCTION",
+        "reason": "exact clique exception",
+        "signatures": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "low_min": [
+          3,
+          2,
+          3
+        ],
+        "high_min": [
+          2,
+          2
+        ],
+        "blocks": [
+          {
+            "v": [
+              1,
+              2
+            ],
+            "d": 1
+          },
+          {
+            "v": [
+              0,
+              1
+            ],
+            "d": 1
+          }
+        ],
+        "variable_hubs": [
+          [],
+          []
+        ],
+        "static_palettes": [
+          [
+            3
+          ],
+          [
+            2
+          ]
+        ],
+        "lists": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "count": 4804,
+      "complete": true,
+      "fails": 1,
+      "first": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "input": {
+        "name": "triangle_different",
+        "low_n": 3,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "k": 11
+      },
+      "analysis": {
+        "status": "REDUCIBLE",
+        "reason": "different signatures",
+        "signatures": [
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            0,
+            -1,
+            0
+          ]
+        ],
+        "low_min": [
+          4,
+          3,
+          3
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 12278,
+      "complete": true,
+      "fails": 0,
+      "first": null
+    },
+    {
+      "input": {
+        "name": "P5_three_hubs_capacity",
+        "low_n": 5,
+        "high_n": 3,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "cross_edges": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ]
+        ],
+        "k": 5
+      },
+      "analysis": {
+        "status": "REDUCIBLE",
+        "reason": "variable block capacity",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        "low_min": [
+          3,
+          2,
+          4,
+          2,
+          3
+        ],
+        "high_min": [
+          3,
+          3,
+          3
+        ],
+        "block": [
+          2,
+          3
+        ],
+        "required": 2,
+        "capacity": 1,
+        "assigned_hubs": [
+          1,
+          2
+        ]
+      },
+      "count": 420779,
+      "complete": true,
+      "fails": 0,
+      "first": null
+    },
+    {
+      "input": {
+        "name": "star_three_hubs_obstruction",
+        "low_n": 4,
+        "high_n": 3,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "cross_edges": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "ABSTRACT_OBSTRUCTION",
+        "reason": "exact clique exception",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        "low_min": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "high_min": [
+          3,
+          3,
+          3
+        ],
+        "blocks": [
+          {
+            "v": [
+              0,
+              1
+            ],
+            "d": 1
+          },
+          {
+            "v": [
+              0,
+              2
+            ],
+            "d": 1
+          },
+          {
+            "v": [
+              0,
+              3
+            ],
+            "d": 1
+          }
+        ],
+        "variable_hubs": [
+          [
+            2
+          ],
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        "static_palettes": [
+          [],
+          [],
+          []
+        ],
+        "lists": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      "count": 715,
+      "complete": true,
+      "fails": 1,
+      "first": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "input": {
+        "name": "high_path_nonclique",
+        "low_n": 3,
+        "high_n": 3,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "cross_edges": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "k": 5
+      },
+      "analysis": {
+        "status": "REDUCIBLE",
+        "reason": "nonclique high patch",
+        "signatures": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "low_min": [
+          4,
+          2,
+          4
+        ],
+        "high_min": [
+          2,
+          3,
+          2
+        ]
+      },
+      "count": 2278,
+      "complete": true,
+      "fails": 0,
+      "first": null
+    },
+    {
+      "input": {
+        "name": "high_odd_cycle_nonclique",
+        "low_n": 3,
+        "high_n": 5,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        "cross_edges": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "k": 6
+      },
+      "analysis": {
+        "status": "REDUCIBLE",
+        "reason": "nonclique high patch",
+        "signatures": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "low_min": [
+          6,
+          2,
+          6
+        ],
+        "high_min": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "count": 71648,
+      "complete": true,
+      "fails": 0,
+      "first": null
+    },
+    {
+      "input": {
+        "name": "P3_extra_hub_slack",
+        "low_n": 3,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "k": 5,
+        "high_min": [
+          3,
+          2
+        ]
+      },
+      "analysis": {
+        "status": "REDUCIBLE",
+        "reason": "extra hub slack",
+        "signatures": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "low_min": [
+          3,
+          2,
+          3
+        ],
+        "high_min": [
+          3,
+          2
+        ]
+      },
+      "count": 923,
+      "complete": true,
+      "fails": 0,
+      "first": null
+    }
+  ],
+  "small": [
+    {
+      "input": {
+        "name": "P3_01_01",
+        "low_n": 3,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "UNRESOLVED",
+        "reason": "all marker signatures zero",
+        "signatures": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "low_min": [
+          3,
+          4,
+          1
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 28,
+      "complete": true,
+      "fails": 2,
+      "first": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          0,
+          1,
+          2
+        ],
+        [
+          3
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "input": {
+        "name": "P3_01_02",
+        "low_n": 3,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "REDUCIBLE",
+        "reason": "different signatures",
+        "signatures": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "low_min": [
+          3,
+          3,
+          2
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 152,
+      "complete": true,
+      "fails": 0,
+      "first": null
+    },
+    {
+      "input": {
+        "name": "P3_01_12",
+        "low_n": 3,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "UNRESOLVED",
+        "reason": "all marker signatures zero",
+        "signatures": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "low_min": [
+          2,
+          4,
+          2
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 60,
+      "complete": true,
+      "fails": 1,
+      "first": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3,
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "input": {
+        "name": "P3_02_01",
+        "low_n": 3,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "REDUCIBLE",
+        "reason": "different signatures",
+        "signatures": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "low_min": [
+          3,
+          3,
+          2
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 152,
+      "complete": true,
+      "fails": 0,
+      "first": null
+    },
+    {
+      "input": {
+        "name": "P3_02_02",
+        "low_n": 3,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "ABSTRACT_OBSTRUCTION",
+        "reason": "exact clique exception",
+        "signatures": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "low_min": [
+          3,
+          2,
+          3
+        ],
+        "high_min": [
+          2,
+          2
+        ],
+        "blocks": [
+          {
+            "v": [
+              1,
+              2
+            ],
+            "d": 1
+          },
+          {
+            "v": [
+              0,
+              1
+            ],
+            "d": 1
+          }
+        ],
+        "variable_hubs": [
+          [],
+          []
+        ],
+        "static_palettes": [
+          [
+            3
+          ],
+          [
+            2
+          ]
+        ],
+        "lists": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "count": 152,
+      "complete": true,
+      "fails": 1,
+      "first": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "input": {
+        "name": "P3_02_12",
+        "low_n": 3,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "REDUCIBLE",
+        "reason": "different signatures",
+        "signatures": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "low_min": [
+          2,
+          3,
+          3
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 152,
+      "complete": true,
+      "fails": 0,
+      "first": null
+    },
+    {
+      "input": {
+        "name": "P3_12_01",
+        "low_n": 3,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "UNRESOLVED",
+        "reason": "all marker signatures zero",
+        "signatures": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "low_min": [
+          2,
+          4,
+          2
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 60,
+      "complete": true,
+      "fails": 1,
+      "first": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3,
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "input": {
+        "name": "P3_12_02",
+        "low_n": 3,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "REDUCIBLE",
+        "reason": "different signatures",
+        "signatures": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "low_min": [
+          2,
+          3,
+          3
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 152,
+      "complete": true,
+      "fails": 0,
+      "first": null
+    },
+    {
+      "input": {
+        "name": "P3_12_12",
+        "low_n": 3,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "UNRESOLVED",
+        "reason": "all marker signatures zero",
+        "signatures": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "low_min": [
+          1,
+          4,
+          3
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 28,
+      "complete": true,
+      "fails": 2,
+      "first": [
+        [
+          0
+        ],
+        [
+          1,
+          2,
+          3,
+          0
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "input": {
+        "name": "P4_01_01",
+        "low_n": 4,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "UNRESOLVED",
+        "reason": "all marker signatures zero",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "low_min": [
+          3,
+          4,
+          2,
+          1
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 152,
+      "complete": true,
+      "fails": 5,
+      "first": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "input": {
+        "name": "P4_01_02",
+        "low_n": 4,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "REDUCIBLE",
+        "reason": "different signatures",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            -2
+          ]
+        ],
+        "low_min": [
+          3,
+          3,
+          3,
+          1
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 400,
+      "complete": true,
+      "fails": 0,
+      "first": null
+    },
+    {
+      "input": {
+        "name": "P4_01_03",
+        "low_n": 4,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "UNRESOLVED",
+        "reason": "all marker signatures zero",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "low_min": [
+          3,
+          3,
+          2,
+          2
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 880,
+      "complete": true,
+      "fails": 2,
+      "first": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "input": {
+        "name": "P4_01_12",
+        "low_n": 4,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "UNRESOLVED",
+        "reason": "all marker signatures zero",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "low_min": [
+          2,
+          4,
+          3,
+          1
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 152,
+      "complete": true,
+      "fails": 1,
+      "first": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3,
+          0,
+          1
+        ],
+        [
+          2,
+          3,
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "input": {
+        "name": "P4_01_13",
+        "low_n": 4,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "REDUCIBLE",
+        "reason": "different signatures",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        "low_min": [
+          2,
+          4,
+          2,
+          2
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 336,
+      "complete": true,
+      "fails": 0,
+      "first": null
+    },
+    {
+      "input": {
+        "name": "P4_01_23",
+        "low_n": 4,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "UNRESOLVED",
+        "reason": "all marker signatures zero",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "low_min": [
+          2,
+          3,
+          3,
+          2
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 880,
+      "complete": true,
+      "fails": 2,
+      "first": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "input": {
+        "name": "P4_02_01",
+        "low_n": 4,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "REDUCIBLE",
+        "reason": "different signatures",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            -2
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "low_min": [
+          3,
+          3,
+          3,
+          1
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 400,
+      "complete": true,
+      "fails": 0,
+      "first": null
+    },
+    {
+      "input": {
+        "name": "P4_02_02",
+        "low_n": 4,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "ABSTRACT_OBSTRUCTION",
+        "reason": "exact clique exception",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            -2
+          ],
+          [
+            0,
+            0,
+            0,
+            -2
+          ]
+        ],
+        "low_min": [
+          3,
+          2,
+          4,
+          1
+        ],
+        "high_min": [
+          2,
+          2
+        ],
+        "blocks": [
+          {
+            "v": [
+              2,
+              3
+            ],
+            "d": 1
+          },
+          {
+            "v": [
+              1,
+              2
+            ],
+            "d": 1
+          },
+          {
+            "v": [
+              0,
+              1
+            ],
+            "d": 1
+          }
+        ],
+        "variable_hubs": [
+          [],
+          [],
+          []
+        ],
+        "static_palettes": [
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            2
+          ]
+        ],
+        "lists": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            2
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "count": 152,
+      "complete": true,
+      "fails": 1,
+      "first": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1,
+          2,
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "input": {
+        "name": "P4_02_03",
+        "low_n": 4,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "REDUCIBLE",
+        "reason": "different signatures",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            -2
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "low_min": [
+          3,
+          2,
+          3,
+          2
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 880,
+      "complete": true,
+      "fails": 0,
+      "first": null
+    },
+    {
+      "input": {
+        "name": "P4_02_12",
+        "low_n": 4,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "REDUCIBLE",
+        "reason": "different signatures",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            -2
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "low_min": [
+          2,
+          3,
+          4,
+          1
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 152,
+      "complete": true,
+      "fails": 0,
+      "first": null
+    },
+    {
+      "input": {
+        "name": "P4_02_13",
+        "low_n": 4,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "REDUCIBLE",
+        "reason": "different signatures",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            -2
+          ],
+          [
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        "low_min": [
+          2,
+          3,
+          3,
+          2
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 880,
+      "complete": true,
+      "fails": 0,
+      "first": null
+    },
+    {
+      "input": {
+        "name": "P4_02_23",
+        "low_n": 4,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "REDUCIBLE",
+        "reason": "different signatures",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            -2
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "low_min": [
+          2,
+          2,
+          4,
+          2
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 336,
+      "complete": true,
+      "fails": 0,
+      "first": null
+    },
+    {
+      "input": {
+        "name": "P4_03_01",
+        "low_n": 4,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "UNRESOLVED",
+        "reason": "all marker signatures zero",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "low_min": [
+          3,
+          3,
+          2,
+          2
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 880,
+      "complete": true,
+      "fails": 2,
+      "first": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "input": {
+        "name": "P4_03_02",
+        "low_n": 4,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "REDUCIBLE",
+        "reason": "different signatures",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            -2
+          ]
+        ],
+        "low_min": [
+          3,
+          2,
+          3,
+          2
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 880,
+      "complete": true,
+      "fails": 0,
+      "first": null
+    },
+    {
+      "input": {
+        "name": "P4_03_03",
+        "low_n": 4,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "UNRESOLVED",
+        "reason": "all marker signatures zero",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "low_min": [
+          3,
+          2,
+          2,
+          3
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 880,
+      "complete": true,
+      "fails": 3,
+      "first": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "input": {
+        "name": "P4_03_12",
+        "low_n": 4,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "UNRESOLVED",
+        "reason": "all marker signatures zero",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "low_min": [
+          2,
+          3,
+          3,
+          2
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 880,
+      "complete": true,
+      "fails": 0,
+      "first": null
+    },
+    {
+      "input": {
+        "name": "P4_03_13",
+        "low_n": 4,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "REDUCIBLE",
+        "reason": "different signatures",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        "low_min": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 880,
+      "complete": true,
+      "fails": 0,
+      "first": null
+    },
+    {
+      "input": {
+        "name": "P4_03_23",
+        "low_n": 4,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "UNRESOLVED",
+        "reason": "all marker signatures zero",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "low_min": [
+          2,
+          2,
+          3,
+          3
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 880,
+      "complete": true,
+      "fails": 2,
+      "first": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "input": {
+        "name": "P4_12_01",
+        "low_n": 4,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "UNRESOLVED",
+        "reason": "all marker signatures zero",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "low_min": [
+          2,
+          4,
+          3,
+          1
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 152,
+      "complete": true,
+      "fails": 1,
+      "first": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3,
+          0,
+          1
+        ],
+        [
+          2,
+          3,
+          0
+        ],
+        [
+          0
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "input": {
+        "name": "P4_12_02",
+        "low_n": 4,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "REDUCIBLE",
+        "reason": "different signatures",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            -2
+          ]
+        ],
+        "low_min": [
+          2,
+          3,
+          4,
+          1
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 152,
+      "complete": true,
+      "fails": 0,
+      "first": null
+    },
+    {
+      "input": {
+        "name": "P4_12_03",
+        "low_n": 4,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "UNRESOLVED",
+        "reason": "all marker signatures zero",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "low_min": [
+          2,
+          3,
+          3,
+          2
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 880,
+      "complete": true,
+      "fails": 0,
+      "first": null
+    },
+    {
+      "input": {
+        "name": "P4_12_12",
+        "low_n": 4,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "UNRESOLVED",
+        "reason": "all marker signatures zero",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "low_min": [
+          1,
+          4,
+          4,
+          1
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 28,
+      "complete": true,
+      "fails": 2,
+      "first": [
+        [
+          0
+        ],
+        [
+          1,
+          2,
+          3,
+          0
+        ],
+        [
+          1,
+          2,
+          3,
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "input": {
+        "name": "P4_12_13",
+        "low_n": 4,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "REDUCIBLE",
+        "reason": "different signatures",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        "low_min": [
+          1,
+          4,
+          3,
+          2
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 152,
+      "complete": true,
+      "fails": 0,
+      "first": null
+    },
+    {
+      "input": {
+        "name": "P4_12_23",
+        "low_n": 4,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "UNRESOLVED",
+        "reason": "all marker signatures zero",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "low_min": [
+          1,
+          3,
+          4,
+          2
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 152,
+      "complete": true,
+      "fails": 1,
+      "first": [
+        [
+          0
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          3,
+          1,
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "input": {
+        "name": "P4_13_01",
+        "low_n": 4,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            1,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "REDUCIBLE",
+        "reason": "different signatures",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "low_min": [
+          2,
+          4,
+          2,
+          2
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 336,
+      "complete": true,
+      "fails": 0,
+      "first": null
+    },
+    {
+      "input": {
+        "name": "P4_13_02",
+        "low_n": 4,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            1,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "REDUCIBLE",
+        "reason": "different signatures",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            -2
+          ]
+        ],
+        "low_min": [
+          2,
+          3,
+          3,
+          2
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 880,
+      "complete": true,
+      "fails": 0,
+      "first": null
+    },
+    {
+      "input": {
+        "name": "P4_13_03",
+        "low_n": 4,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            1,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "REDUCIBLE",
+        "reason": "different signatures",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "low_min": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 880,
+      "complete": true,
+      "fails": 0,
+      "first": null
+    },
+    {
+      "input": {
+        "name": "P4_13_12",
+        "low_n": 4,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            1,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "REDUCIBLE",
+        "reason": "different signatures",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "low_min": [
+          1,
+          4,
+          3,
+          2
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 152,
+      "complete": true,
+      "fails": 0,
+      "first": null
+    },
+    {
+      "input": {
+        "name": "P4_13_13",
+        "low_n": 4,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            1,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "ABSTRACT_OBSTRUCTION",
+        "reason": "exact clique exception",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        "low_min": [
+          1,
+          4,
+          2,
+          3
+        ],
+        "high_min": [
+          2,
+          2
+        ],
+        "blocks": [
+          {
+            "v": [
+              2,
+              3
+            ],
+            "d": 1
+          },
+          {
+            "v": [
+              1,
+              2
+            ],
+            "d": 1
+          },
+          {
+            "v": [
+              0,
+              1
+            ],
+            "d": 1
+          }
+        ],
+        "variable_hubs": [
+          [],
+          [],
+          []
+        ],
+        "static_palettes": [
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            2
+          ]
+        ],
+        "lists": [
+          [
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "count": 152,
+      "complete": true,
+      "fails": 1,
+      "first": [
+        [
+          0
+        ],
+        [
+          1,
+          2,
+          3,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          3,
+          0
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "input": {
+        "name": "P4_13_23",
+        "low_n": 4,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            1,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "REDUCIBLE",
+        "reason": "different signatures",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "low_min": [
+          1,
+          3,
+          3,
+          3
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 400,
+      "complete": true,
+      "fails": 0,
+      "first": null
+    },
+    {
+      "input": {
+        "name": "P4_23_01",
+        "low_n": 4,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "UNRESOLVED",
+        "reason": "all marker signatures zero",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "low_min": [
+          2,
+          3,
+          3,
+          2
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 880,
+      "complete": true,
+      "fails": 2,
+      "first": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "input": {
+        "name": "P4_23_02",
+        "low_n": 4,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "REDUCIBLE",
+        "reason": "different signatures",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            -2
+          ]
+        ],
+        "low_min": [
+          2,
+          2,
+          4,
+          2
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 336,
+      "complete": true,
+      "fails": 0,
+      "first": null
+    },
+    {
+      "input": {
+        "name": "P4_23_03",
+        "low_n": 4,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "UNRESOLVED",
+        "reason": "all marker signatures zero",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "low_min": [
+          2,
+          2,
+          3,
+          3
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 880,
+      "complete": true,
+      "fails": 2,
+      "first": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "input": {
+        "name": "P4_23_12",
+        "low_n": 4,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "UNRESOLVED",
+        "reason": "all marker signatures zero",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "low_min": [
+          1,
+          3,
+          4,
+          2
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 152,
+      "complete": true,
+      "fails": 1,
+      "first": [
+        [
+          0
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          3,
+          1,
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "input": {
+        "name": "P4_23_13",
+        "low_n": 4,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "REDUCIBLE",
+        "reason": "different signatures",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        "low_min": [
+          1,
+          3,
+          3,
+          3
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 400,
+      "complete": true,
+      "fails": 0,
+      "first": null
+    },
+    {
+      "input": {
+        "name": "P4_23_23",
+        "low_n": 4,
+        "high_n": 2,
+        "low_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "high_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cross_edges": [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "k": 4
+      },
+      "analysis": {
+        "status": "UNRESOLVED",
+        "reason": "all marker signatures zero",
+        "signatures": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "low_min": [
+          1,
+          2,
+          4,
+          3
+        ],
+        "high_min": [
+          2,
+          2
+        ]
+      },
+      "count": 152,
+      "complete": true,
+      "fails": 5,
+      "first": [
+        [
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          3,
+          1,
+          0
+        ],
+        [
+          2,
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    }
+  ],
+  "summary": {
+    "named_cases": 9,
+    "named_profiles": 619662,
+    "small_cases": 45,
+    "small_profiles": 18932,
+    "small_classified": 25
+  },
+  "archived_degree11_scan": {
+    "counts": {
+      "low_triples": 266,
+      "hub_components": 607,
+      "reducible": 188,
+      "obstruction": 115,
+      "unresolved": 304
+    },
+    "first": {
+      "C": [
+        0,
+        12,
+        16
+      ],
+      "S": [
+        13,
+        34
+      ],
+      "analysis": {
+        "status": "REDUCIBLE",
+        "reason": "different signatures",
+        "signatures": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "low_min": [
+          4,
+          2,
+          3
+        ],
+        "high_min": [
+          3,
+          2
+        ]
+      }
+    }
+  }
+}
