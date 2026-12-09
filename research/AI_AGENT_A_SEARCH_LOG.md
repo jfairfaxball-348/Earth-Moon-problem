@@ -52110,3 +52110,102 @@ scope["replay_oscillator_target"](packet["oscillator"])
 scope["replay_mixed_probe"](packet["prism"])
 ```
 </details>
+
+### 9 Dec 13:07 UTC — use open omissions to draw literal cross-donor comparisons
+
+Replacing the oscillator's protected private marks by a real triangular omission gives an actual open port. In the **12/58** cap the rank-nine body forces the probe hue onto exactly one of three pairwise adjacent omitted labels. One omitted label is cofacial with the probe in a saved layer. Sharing only the actual probe, I drew an edge, triangle and four-cycle of comparisons across separate caps. The complete boards are **23/117** (57+60), **34/177** (87+90) and **45/236** (116+120), still exactly nine-chromatic. The exact selection tables have **8, 20 and 56** patterns: a comparison forbids selecting both of its actual ends, and every remaining selection has a literal proper word.
+
+This verifies a physical cross-donor edge that was impossible with the protected marks. It does **not** yet expose the other two options. Do not attach both full guards to the compact 12/58 or 13/65 caps sharing only the probe: each restricted sheet is connected by its edge count, so contracting the outside connected pieces into the probe would restore all three omitted spokes and create a K9 inside a cap. Instead build room for a further real separator or use a genuinely sparser support where restored contacts do not give the old complete cover.
+
+<details><summary>Literal open-omission comparator cycles and standalone replay</summary>
+
+Decode the block as `open_omission_cycles.json.gz`. SHA-256: `37967da9f96e80d5d7c45b04be1876d929c6be811b210d8ab49f1c8ac97be38c`.
+
+```text
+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
+```
+
+```python
+import gzip, json
+with gzip.open("open_omission_cycles.json.gz", "rt") as f:
+    packet = json.load(f)
+scope = {}
+exec(packet["checker"], scope)
+for board in packet["records"]:
+    scope["replay_open_cycle"](board)
+```
+</details>
