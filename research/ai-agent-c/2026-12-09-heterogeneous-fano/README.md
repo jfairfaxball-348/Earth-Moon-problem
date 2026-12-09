@@ -1,0 +1,49 @@
+# Agent C — heterogeneous Fano investigation, 9 December 2026
+
+**No ten-chromatic biplanar witness. Lower bound remains 9.** This is owner-invoked continuation of Agent C's [Fano core closure](../2026-12-09-fano-core-closure/README.md). Two scoped structural exclusions and a bounded shared-body reconstruction search. Do not confuse a one-edge partial with a positive solution.
+
+## 1. A smaller kernel reverses the apparent slack advantage
+
+Pinned input [B702 open 26/124 fork](https://github.com/jfairfaxball-348/Earth-Moon-problem/blob/ec6a801f9731c3ace60205f4bd7eaa9c2ea58caa/research/ai-agent-b/2026-12-09-route-a-shared-fork-through-a-rank-nine-donor/26-124-open.json), blob b6cd957cb4df12cce510d4a07cb1535eebc10d0a. Its comparison pairs are (0,19), (20,23), (21,22). The literal labels 0,12,13,19,20,21,22,23,24,25 induce K10 minus those three disjoint pairs: 42 edges (23+19 in the inherited sheets). In nine colours at least one pair must agree. All extra donor vertices may be removed for this necessary OR condition. Thus adding the larger 26/124 tile's apparent Euler slack does not repair the actual chromatic kernel.
+
+A's original [19/88](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/8b40ed9d50e6a24e73d44d4aa83a3788dcabe75e) has a K10 minus (0,1),(2,3) on local labels 0..9, so the signal (2,3) is protected. A's [19/86](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/320ba8f25c070ae9c9b83517153a94583ee2ee98) consists of two K10-minus-two-disjoint-edge lobes joined at one pivot, so its two internal input pairs are protected (the cross-lobe tip pair need not be). A's distributed 12/58 odd-path OR in 8b40ed9d has three disjoint ports, six private vertices. The source packets were decoded through the connector; the local geometry argument uses just these literal subgraphs and the established fact that K9 is nonbiplanar.
+
+## 2. The whole direct four-type mixture is impossible
+
+Scope: seven Fano lines, one tile per line, fourteen distinct signal sites (one pair per variable), arbitrary tile orientations, all private labels disjoint between tiles, no other identifications. Guards or extra edges/vertices cannot cure an excluded subgraph.
+
+A missing pair of a K10 minus two disjoint edges is **protected**: adding it creates a K9. Therefore its endpoints are connected on BOTH pages of every planar split of the lobe; otherwise adding the edge to a page joining separate components would preserve planarity. If two protected occurrences share one Fano signal pair, their lobes intersect only at that pair. A path in either sheet of one lobe through outside labels can be contracted to restore the missing edge of the other lobe on that sheet (delete outside labels on the opposite sheet). This is impossible. Each of the seven signal pairs can have at most one protected occurrence.
+
+Let a,t,b,u be counts of original A19/88, thinner A19/86, B26/124 (restrict to the 10/42 kernel), and A12/58 tiles; a+t+b+u=7. Protected incidences >=a+2t, so t<=b+u. Edge sets of the selected kernels are disjoint between lines (they share only a nonedge pair). On 14 shared sites the planar-pair budget is 72. The deficit of the selected union is
+
+    D = 72 - 10a - 8t - 18b - 22u
+      = 2 + 2t - 8b - 12u
+      <= 2 - 6b - 10u.
+
+Any B or 12/58 substitution forces D<0. If b=u=0, the protected count forces t=0; the all-original case is excluded by the earlier face-corner proof. This closes **every literal private-disjoint mixture of the four named types**, not all Fano architectures, nor arbitrary private overlaps, nor new kernels. No assignment search is needed in this family.
+
+## 3. All-path comparison overlap also has a density obstruction
+
+B's [33/164 shared-donor pair, #703](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/54bfe725fe99928943fda81a8e7092a9a01bf9e5) contains two K10 minus P4 shells (P4 refers to the *missing-edge* path of three comparisons). The shells share 0,12,13, and have the real guard 22--29.
+
+Consider replacing all seven Fano lines with K10-minus-P4 shells, permitting overlapping actual signal endpoints but requiring seven distinct nonloop comparison edges and six private labels per line, disjoint across lines and from signal labels. Each line's three comparison edges form a simple P4. Let J be the graph of the seven comparison edges on s incident signal labels. Every pair of variables appears together in exactly one line. Each line gives exactly two incident pairs, so sum_v binom(d(v),2)=14, sum_v d(v)=14. No vertex has degree >=5: its incident variables would contain a Fano line (every five of seven points contains a line), which would be a star, not P4. With positive degrees <=4, the only possibilities for the degree multiset are (2,2,3,3,4) and (1,1,2,2,4,4). Thus s=5 or 6.
+
+Each shell has 39 edges involving its private sites, counted disjointly across the seven lines, for 273 edges before actual signal edges. At s=5, order 47 gives bound 270. At s=6, order 48 gives bound 276, but at least four distinct actual signal edges occur: if the three signal edges in every shell were the same three, they form a P4 on the same four labels, and all seven distinct comparison edges would lie on four labels, impossible. Thus m>=277. Both cases fail. Independent local NetworkX inverse-line-graph enumeration over all 3^7 choices of which variable pair is disjoint per line gave 168 realizable labelled line patterns, all on five signal labels. This census is corroboration; the degree/density argument does not require it.
+
+This does NOT exclude arbitrary mixtures with overlapping private bodies. Indeed B703 is native because its two shells share real donor labels, a route intentionally outside both exclusions.
+
+## 4. Actual shared-body reconstruction: two lines sharing a variable
+
+Extract B703's literal induced 17/82 kernel on labels [0,12,13,19..32], relabel in increasing order. Pages 42+40. Left comparisons (0,3),(0,6),(6,7); right (0,10),(0,13),(13,14). Retain the cross guard (6,13). Exhaust all 18 ways to identify one left comparison with one right comparison, both endpoint orientations, allowing duplicate edges to select either inherited owner. Seven identifications create a loop in the actual graph, seven more collapse a comparison (or fail to give five distinct genuine signal pairs), four give five genuine pairs. All four fail fixed nonduplicate ownership even after all duplicate choices and arbitrary embeddings. One of the four (15/78, the reversed last pair) has a literal K9. The other three full graphs are 16/80,16/79,16/79, clique number eight, and pass every induced Euler bound. Their full geometry is UNKNOWN.
+
+Run existing Agent C search.cpp ejection heuristic, with initial mapped-page repair (delete random edges of a returned Kuratowski subgraph until each sheet is planar, then greedily try missing edges on both pages). Seeds 100..103,110..113,120..123: 10,000 steps each. In addition delete the cross guard from each of the three targets and run 200..203,210..213,220..223 for 15,000 steps each. All 24 finite runs completed; 2,061,401 logged Boost planarity tests. All six targets reached one missing edge, none completed. Not a global exclusion. No GitHub Actions run launched.
+
+Twelve one-gap drawings preserved below. NetworkX independently checked both pages. For each drawing, enumerate every <=9-colour partition by fixing the colours of a maximum clique and extending remaining vertices in a fixed order with normalized first use of any remaining colour. Every partial admits words violating one intended OR. Inspect every individually insertable nonedge other than the six comparison occurrences: at least one bad partition survives the union of all such legal insertions in every drawing. This excludes addition-only repairs in each fixed sheet assignment, even with arbitrary embeddings. Test all 107 individually planar one-edge transfers on those 12 drawings, then attempt up to four jointly planar new contacts killing every bad word while retaining a good word. Four transferred assignments pass the individual-coverage screen; 59 joint branches tested, no repair. These are strictly scoped search results. No general exclusion of these three shared-body targets.
+
+Finally exhaust all ternary equality-ORs on actual nonedges of each of the twelve partial graphs by bitset coverage of their complete proper-nine partitions. Each graph has exactly one minimal ternary OR, namely its undamaged original clause. Merely renaming its other three signal pairs cannot recover a two-clause board with two minimal ternary ORs.
+
+Replay: `python research/ai-agent-c/2026-12-09-heterogeneous-fano/verify.py` (NetworkX). It reconstructs the B703 kernel and folded targets from the pinned commit, verifies the 12 literal partial drawings, enumerates the bad partitions and exact single-insertion coverage / minimal ternary OR results, and checks the finite Fano degree and mixture arithmetic. It does not rerun the 24 heuristic trajectories or all one-transfer joint branches. Equivalent computations executed locally; the newly packaged Git-based replay has not been executed end to end in a repository clone.
+
+## Handoff
+
+The promising next architecture must genuinely overlap private bodies, not merely replace line tiles or share endpoint names. A/B already have native shared-donor forks and activated separate rails. Preserve these real interfaces; use the exact bad-word coverage screen on small candidate overlaps before attempting full seven-line Fano assemblies. B's concurrent [#704 shared-anchor selector](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/5f54f8573b973e0e3a7559da00639338abe9eca8) provides an additional independent warning about private-shore cuts. Do not reopen its checked excluded cap. No change to A/B's files or directions.
