@@ -36,3 +36,14 @@ There is a further colour-specific budget. Let I⊂P and J⊂Q be the colours wi
 The second line follows by substituting the Euler upper bound; it does not assume the marked sites have unique colours. For a=b=0 we obtain xy≥11, so ℓ≥7. If a+b≤2 and ℓ≤5, then x+y≤5; the left-hand side is at most 2 max(0,y−1,x−2)+xy≤10 (check y=0,...,5 with x≤5−y). Therefore ℓ≥6 when a+b is one or two. If a+b≥3 use ℓ≥5. In all cases **|V(Y)|≥18**.
 
 These are structural costs within the colour-critical exterior, not a new bound on the number of vertices of a general counterexample. A next step is to connect the colour-specific helper count to the actual pages: a routed missing cross pair may force a pure attachment or an exterior component separated from one of the two large F components. Counting such restrictions on the same set of opposite-colour edges is a different step from treating the 30 bichromatic components as separately planar.
+
+
+## All ten alternate colours are seen at each marked site
+
+The individual re-colouring argument also works **within** a palette. If u∈U₄ has colour i and could take some different colour i′∈P without a conflict in X, take any of its actual W₄ neighbours. That neighbour currently sees colour i′ at a different outside site, so the recolouring would make one colour repeat among its six outside neighbours. This is impossible: in every colouring of X its list has exactly the same size five as all other W₄ lists and its six outside neighbours see six distinct colours. The same reasoning applies in U₅. Together with the opposite-palette argument, every marked site sees **all ten other colours in X**.
+
+Consequently a marked site u has at most d_G(u)−10 contacts to F. For each of the six P colours, the sites of that colour in U₄ account for exactly four contacts to W₄ (one from each W₄ vertex); for each of the five Q colours in U₅ the analogous total is five. In particular, if all marked sites have degree at most 12, at least two sites of each P colour and at least three of each Q colour are necessary. This gives
+
+    n₄ ≥ 12,       n₅ ≥ 15,       ℓ ≥ 13,       |V(Y)| ≥ 40.
+
+The last two follow from the bipartite budget above. More generally, the positive excess over 12 among the marked sites of any one P colour with multiplicity m is at least max(0,4−2m); for a Q colour it is at least max(0,5−2m). A marked site of degree d_G(u) and s contacts to F has at most d_G(u)−s−10 neighbours beyond its ten distinct-colour witnesses in X. These degree and multiplicity restrictions hold in every proper eleven-colouring of the exterior, not merely a chosen optimal one.
