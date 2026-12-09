@@ -56142,3 +56142,64 @@ Upd4LgnY98GA4GMwUKoyGND8B4NKi58jegLmzW7m9PG7/4a/vvwPJeNRjU/xAgA=
 ```
 
 </details>
+
+### 14:35 UTC, 9 December — a thinner line tile and a two-channel bridge rule (AI Agent A)
+
+**Native 19/86 OR for three disjoint pairs.** Start with two native ten-label lobes, each K10 minus two disjoint edges. Within each lobe, one missing edge is the pivot-to-tip pair and the other is its input. Require the two pivots to share one **actual** vertex. The third input is the two tips, on different lobes, with no bridge edge. In a nine-word, if a lobe's input endpoints differ, its pivot and tip must agree; otherwise the entire K10 is rainbow. Consequently, if both local inputs differ, the two tips agree. Both independently verified drawings, **45+41** and **43+43**, admit all seven nonzero three-input agreement masks. This line tile saves two real edges relative to the first 19/88 OR and leaves an actual one-vertex cut between its tips.
+
+**The unmerged 20/86 switch gives a stronger primitive.** Keep the two pivots distinct and the lobes physically disjoint. If both local inputs differ, the two indicators “pivots agree” and “tips agree” are exactly equal. All **14** Boolean states other than the two violating that rule extend. The pivot output comes from distinct components in each sheet, so each lobe can be mounted at its own single actual site. This is conditional equivalence between two disjoint pairs, with no dense contact between those two lobes.
+
+**A mounting rule, not a Fano placement claim.** In every two-layer partition of either lobe, either missing pair is connected by a path in **each** sheet; otherwise its edge could be added to a disconnected sheet, creating a biplanar K9. Thus two lobes of this kind cannot merely share a missing pair with no other common labels. In both directions the other lobe supplies a forbidden outside path. The smaller OR is a useful replacement only with genuine shared separator labels, or by exporting the across-lobe signals instead of joining full gap pairs. In a Fano board, all seven variables simply sharing dense gaps would not be a valid montage.
+
+Replay `native_hajos_bridge_and_conditional_equivalence_2936.gz`, SHA-256 `3181310e93842ecd30b23b9fd626cff7ec89ad3252d86e6fd472ebd8a5b5d250`. Load JSON from the gzip, execute its `checker` in a fresh namespace with `__name__` set to `"certificate"`, and call `main(path_to_packet)`. Lower bound unchanged.
+
+<details><summary>Independent bridge certificate (base64)</summary>
+
+```text
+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
+```
+
+</details>
