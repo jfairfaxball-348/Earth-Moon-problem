@@ -45,3 +45,22 @@ The [14/45 control](c5-shore-control.json) has certified layers 26+19, a pentago
 For any nonempty family of t heavy proper C5 endblocks, their four-site noncut cores are disjoint. Let A be the union of their nine-site high supports. Keep just the 36t core-to-support edges; the restrictions of both pages are bipartite. Thus 36t ≤ 4(4t+|A|)−8 and **|A|≥5t+2**. Because the inequality holds on every subfamily, Hall's theorem gives five distinct representatives per support (replace each support by five copies). It says nothing about making those representatives independent or selecting compatible repeated colours; an internal high edge can belong to multiple support sets.
 
 The same bipartite bound limits a common intersection of two, three or four supports to at most six, five or four vertices respectively (otherwise K₇,₈, K₆,₁₂ or K₅,₁₆). Also, if two nonadjacent high sites have common low neighbours in several of these cores, at most one page can carry a route for that pair across the **whole family**. Indeed choose the union of the one or two witnessing four-site cores for the deletion; every component has a vertex adjacent to both retained sites. This is a global compatibility restriction, not yet a simultaneous colouring theorem.
+
+
+## A joint edge/excess charge, even with overlapping supports
+
+Let t count any selected family of heavy pentagons (proper endblocks or whole low components). Write H for vertices of degree at least 12, e_H for e(G[H]), and Q for the sum of q_v=d_G(v)−12 over H. Then **7t ≤ 3e_H+3Q**. Two companion tradeoffs are **8t ≤ 3e_H+6Q** and **9t ≤ 3e_H+9Q**. The terms e_H and Q are global; support overlaps are not counted as independent reservoirs.
+
+For one support A, put k=α(G[A]). The proved restrictions give k≤6 and e(A)≥4. If k≤3 then e(A)≥9; if k=4 then e(A)≥6. These elementary bounds follow from α≥81/(9+2e): take the independent set of vertices that precede all their neighbours in a random ordering, and apply Cauchy–Schwarz to the sum of their selection probabilities.
+
+For an independent k-set Z⊂A, the [S008 blocking argument](../../../research/S008_NO_SPARE.md) gives ∑_{v∈Z}q_v ≥ 3k−11 for a proper pentagon, and ≥4k−11 for a whole pentagon. To recall the charge, colour the exterior of the noncut path or whole cycle with 11 colours. Recolouring two vertices of Z with a common available hue would leave at most eight distinct colours on A. There are then three hues for the interior, with its two path endpoints (if applicable) each losing at most one to the cut vertex, so it extends. Each colour is therefore blocked at at least k−1 sites by exterior neighbours outside Z. Count the 11(k−1) blocking edges plus four or five low contacts per site, and subtract 12k. This uses actual common neighbours, not simply matching palettes.
+
+For (λ,c)=(1,3),(2,2),(3,2) it follows that
+`e(A)+λ·∑_{v∈A}min(q_v,c) ≥ 6+λ`.
+If k≤3 use nine edges; if k=4 use six edges and one unit of excess. If k≥5 use four edges and at least four units of excess, which still contribute at least c after truncation.
+
+Now let r_v be the number of selected supports containing v, and d_v its degree in G[H]. The selected noncut or whole low cores are disjoint and each gives at least four distinct low contacts to v, so 4r_v+d_v ≤ 12+q_v. At v, the sum of all local charges above is at most `r_v·(min(d_v,8)/2+λ min(q_v,c))`. If r_v≤3, this is at most 3d_v/2+3λq_v. If r_v≥4, subtract 3d_v/2 and bound the remainder by 
+`(r_v−3)·min(d_v,8)/2 + 3λr_v`.
+For r_v=4 this is at most d_v/2+12λ≤3λq_v. For r_v≥5 it is at most 4(r_v−3)+3λr_v≤3λ(4r_v−12)≤3λq_v. Sum over v to obtain the three inequalities. No assumption on maximum support overlap or on disjoint high edges was needed.
+
+The joint charge is necessary, not an upper bound on order or deficit. It should be combined with independent information on e_H or Q, not treated as a contradiction by itself.
