@@ -1,0 +1,163 @@
+name: Agent C weighted completion
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/agent-c-weighted-completion.yml'
+permissions:
+  contents: read
+concurrency:
+  group: agent-c-weighted-completion
+  cancel-in-progress: false
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [146, 147, 148]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/ai-agent-c
+            research/ai-agent-b/2026-12-08-put-the-unit-weight-on-one-real-seat
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned checker and compile existing solver
+        run: |
+          python -m pip install networkx==3.6.1
+          if [ ! -f /usr/include/boost/graph/boyer_myrvold_planar_test.hpp ]; then sudo apt-get update && sudo apt-get install -y libboost-dev; fi
+          g++ -O3 -std=c++17 research/ai-agent-c/search.cpp -o "$RUNNER_TEMP/search"
+          sha256sum research/ai-agent-c/search.cpp research/ai-agent-c/2026-12-09-weighted-completion/run_actions.py
+      - name: Replay original weighted certificates
+        run: python research/ai-agent-b/2026-12-08-put-the-unit-weight-on-one-real-seat/verify.py
+      - name: Test actual incumbent and bounded solver
+        run: |
+          python research/ai-agent-c/2026-12-09-weighted-completion/run_actions.py --target ${{ matrix.target }} --seconds 15 --steps 5000 --smoke --solver "$RUNNER_TEMP/search" --out evidence
+          test -s evidence/incumbent.json
+          test -s evidence/receipt.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-${{ matrix.target }}
+          path: evidence/
+          retention-days: 60
+          if-no-files-found: error
+  search:
+    needs: smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        target: [146, 147, 148]
+        lane: [0, 1]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/ai-agent-c
+            research/ai-agent-b/2026-12-08-put-the-unit-weight-on-one-real-seat
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install checker and compile existing solver
+        run: |
+          python -m pip install networkx==3.6.1
+          if [ ! -f /usr/include/boost/graph/boyer_myrvold_planar_test.hpp ]; then sudo apt-get update && sudo apt-get install -y libboost-dev; fi
+          g++ -O3 -std=c++17 research/ai-agent-c/search.cpp -o "$RUNNER_TEMP/search"
+      - uses: actions/download-artifact@v4
+        with:
+          name: smoke-${{ matrix.target }}
+          path: evidence
+      - name: Start independent lane
+        run: |
+          rm -f evidence/search.log evidence/receipt.json evidence/best-*.txt
+          printf 'Target %s lane %s commit %s\n' '${{ matrix.target }}' '${{ matrix.lane }}' "$GITHUB_SHA"
+      - name: Search block 1 (one hour)
+        if: ${{ success() }}
+        run: python research/ai-agent-c/2026-12-09-weighted-completion/run_actions.py --target ${{ matrix.target }} --lane ${{ matrix.lane }} --phase 1 --seconds 3240 --steps 1000000 --solver "$RUNNER_TEMP/search" --out evidence
+      - name: Preserve block 1 checkpoint
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: weighted-${{ matrix.target }}-lane-${{ matrix.lane }}-block-1
+          path: |
+            evidence/incumbent.json
+            evidence/WITNESS.json
+            evidence/receipt.json
+            evidence/search.log
+          retention-days: 60
+          if-no-files-found: warn
+      - name: Search block 2 (one hour)
+        if: ${{ success() }}
+        run: python research/ai-agent-c/2026-12-09-weighted-completion/run_actions.py --target ${{ matrix.target }} --lane ${{ matrix.lane }} --phase 2 --seconds 3240 --steps 1000000 --solver "$RUNNER_TEMP/search" --out evidence
+      - name: Preserve block 2 checkpoint
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: weighted-${{ matrix.target }}-lane-${{ matrix.lane }}-block-2
+          path: |
+            evidence/incumbent.json
+            evidence/WITNESS.json
+            evidence/receipt.json
+            evidence/search.log
+          retention-days: 60
+          if-no-files-found: warn
+      - name: Search block 3 (one hour)
+        if: ${{ success() }}
+        run: python research/ai-agent-c/2026-12-09-weighted-completion/run_actions.py --target ${{ matrix.target }} --lane ${{ matrix.lane }} --phase 3 --seconds 3240 --steps 1000000 --solver "$RUNNER_TEMP/search" --out evidence
+      - name: Preserve block 3 checkpoint
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: weighted-${{ matrix.target }}-lane-${{ matrix.lane }}-block-3
+          path: |
+            evidence/incumbent.json
+            evidence/WITNESS.json
+            evidence/receipt.json
+            evidence/search.log
+          retention-days: 60
+          if-no-files-found: warn
+      - name: Search block 4 (one hour)
+        if: ${{ success() }}
+        run: python research/ai-agent-c/2026-12-09-weighted-completion/run_actions.py --target ${{ matrix.target }} --lane ${{ matrix.lane }} --phase 4 --seconds 3240 --steps 1000000 --solver "$RUNNER_TEMP/search" --out evidence
+      - name: Preserve block 4 checkpoint
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: weighted-${{ matrix.target }}-lane-${{ matrix.lane }}-block-4
+          path: |
+            evidence/incumbent.json
+            evidence/WITNESS.json
+            evidence/receipt.json
+            evidence/search.log
+          retention-days: 60
+          if-no-files-found: warn
+      - name: Search block 5 (one hour)
+        if: ${{ success() }}
+        run: python research/ai-agent-c/2026-12-09-weighted-completion/run_actions.py --target ${{ matrix.target }} --lane ${{ matrix.lane }} --phase 5 --seconds 3240 --steps 1000000 --solver "$RUNNER_TEMP/search" --out evidence
+      - name: Preserve block 5 checkpoint
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: weighted-${{ matrix.target }}-lane-${{ matrix.lane }}-block-5
+          path: |
+            evidence/incumbent.json
+            evidence/WITNESS.json
+            evidence/receipt.json
+            evidence/search.log
+          retention-days: 60
+          if-no-files-found: warn
+      - name: Summarize
+        if: always()
+        run: |
+          if [ -f evidence/receipt.json ]; then cat evidence/receipt.json | tee -a "$GITHUB_STEP_SUMMARY"; fi
+          if [ -f evidence/WITNESS.json ]; then echo 'Complete split found; independently replay the artifact before headline claim.' | tee -a "$GITHUB_STEP_SUMMARY"; fi
