@@ -84,3 +84,13 @@ for name,z in zip(J['names'],J['samples']):
         assert len(w)==n and set(w)<=D and all(w[a]!=w[b] for a,b in E)
         assert sum((w[a]==w[b])<<i for i,(a,b)in enumerate(T))==int(m)
     print(name,len(U),len(E),list(map(len,P)),len(allowed),[sorted(map(int,z['returns'][str(1<<i)]))for i in range(2)])
+
+# In the last drawing the actual 24--44 edge couples the other support
+# of each lane. If both triggers differ, one and only one lane is active.
+# Left: 7=24, which excludes 44 by 24--44 (42 was already excluded).
+# Right: 42=44, and 7--42 excludes that common hue.
+z=J['samples'][-1]
+E=set.union(*map(edges,z['pages']))
+assert z['ident']=={'26':7} and {e(24,44),e(7,42)}<=E
+assert [{m[u]for u in J['support']} for m in MP]==[{24,26},{42,44}]
+assert all(w[7]!=w[44] for k in ['1','2'] for w in z['returns'][k].values())
