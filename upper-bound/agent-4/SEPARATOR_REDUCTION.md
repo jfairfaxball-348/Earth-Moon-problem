@@ -1,0 +1,22 @@
+# Geometric separator reduction for minimum-order counterexamples
+
+9 December 2026. Hand proof, no solver or new compute jobs. Builds on INDEPENDENT_SETS_AND_INTERFACE_GLUING.md and Agent C's Critical Bridge path-contraction argument. No priority claim; no improved universal bound.
+
+## Theorem
+For k>=2, if a non-k-colourable biplanar graph exists, a minimum-order such graph G is 3-connected (provided |V(G)|>=4). In particular this applies to k=9,10,11. For k=2 the triangle is an exception to the order requirement.
+
+Proof: minimality gives connectedness and excludes cut vertices by permuting colour names on proper sides. Suppose a genuine 2-separation A,B with common vertices x,y and nonempty private sides. Both induced sides are k-colourable. If xy is an edge, align their two distinct colours and glue. Otherwise the signature dichotomy forces A to admit only equality and B only inequality (exchange names if necessary). Fix a disjoint planar edge partition of G.
+
+If B has an x-y path on either page, take a simple such path, retain A on both pages and only the path on its page. Its internal vertices are private to B. Contract all but its last edge on that page, giving A+xy with a planar split. This smaller graph cannot be k-coloured, since A forces equality. If neither page of B has an x-y path, identify x,y in B on both pages. They lie in different connected components on each page, so each identification preserves planarity. Suppress duplicates (if any) and retain one owner per edge. No loop is created because xy is absent. The quotient is smaller and non-k-colourable: a colouring lifts to B with equality. Contradiction in either case. The theorem requires minimum order in the whole biplanar class, not just vertex criticality.
+
+## Stronger local reduction: simultaneous quiet independent sets
+
+Let G be a minimum-order non-k-colourable biplanar graph, v a vertex, and I a nonempty independent subset of N(v). If |I|>=2 and on each page of G-v every component contains at most one member of I, then identifying all members of I in G-v preserves both planar layers (iterated vertex sums). If deg(v)-|I|+1<=k-1, the smaller quotient has a k-colouring by minimality, lifting to G-v with I monochromatic. At most deg(v)-|I|+1 colours appear on N(v); extend to v, contradiction. Thus such a quiet set is impossible. In particular for degree k, any nonadjacent neighbour pair must be connected on at least one page of G-v. This is stronger than a fixed-colouring Kempe lock in the sense that it is a necessary page-connectivity restriction independent of the chosen colouring; it does not assert a monochromatic page path.
+
+More generally any independent partition of N(v) with at most k-1 classes whose simultaneous quotient of G-v is biplanar gives the same contradiction. One sufficient geometric test is to perform identifications sequentially, checking that the two current vertices are in different components on both pages at each step. Original pairwise quietness within each class alone is not enough for multiple classes: earlier merges can connect components.
+
+## Three-separator extension (conditional)
+If a genuine separator S of size three is independent and one side B contains a connected subgraph on a single page meeting S exactly at its three terminals, with private interior, that alone does NOT allow completing a triangle on S in the other side A: contracting a tree produces at most a tree or a star, not necessarily a triangle. A sufficient condition is three paths, one for each pair of S, whose interiors are private to B and mutually disjoint within each page (paths on different pages may share private vertices, since their contractions are independent and private vertices are discarded). Retain A and these paths, contract each path interior in its own page, and obtain A with S completed to a clique, suppressing duplicate edges. Minimum order implies this augmented A is k-colourable and therefore A admits an all-distinct signature. If B also admits that signature, G is k-colourable. The missing step is guaranteeing compatible signatures or a valid smaller quotient when three-terminal signatures conflict. No claim of 4-connectivity.
+
+## Scope
+This excludes all genuine 2-separations in minimum-order counterexamples, not all cyclic or three-terminal interfaces. It does not exclude highly connected biplanar graphs and does not lower 12. No literature novelty check or independent peer review yet.
