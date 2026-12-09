@@ -50705,3 +50705,34 @@ FIA4dNbtdcuJd9vntki3Ce4IlE8XeZRCXl0AAAAA8Fd/6wUvPpoAAYHgAZreDIYqWGCxxGf7AgAAAAAE
 ```
 
 </details>
+
+**08:29 UTC follow-up: retire the literal third-chord route for the 19/99 gate.** Adding `(11,15)` creates a literal `K9` on `(0,10,11,12,14,15,16,17,18)`, so no repartition can draw that augmentation. No proper edge-subgraph of this particular 19/100 augmentation preserves the unconditional XOR: all 100 single-edge deletions have a proper nine-word making the first two bits either both zero or both one, and further deletions retain that word. This does not affect the native 19/99 third-bit relation; its **zero mask is forbidden**. Instead, use a marked-root closed shadow with a real shadow-to-partner contact to turn the third agreement off only when the marked root uses the receiver hue. That would yield *conditional* XOR without adding the clique-completing chord. The construction and its activated quotient still need physical drawings.
+
+Small replay packet `xor_k9_chord_1450.gz`, SHA-256 `445e3486f976d1f94898942d0d525750972549c3495ec70b102fd826cde1b46c`: after base64/gzip decoding, assert the listed clique is complete, and for every `(f, mask, word)` verify `word` is proper off `f` and has the indicated equalities on `portal_pairs`. The packet covers each edge exactly once.
+
+<details><summary>Single-deletion colour words (base64)</summary>
+
+```text
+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
+```
+
+</details>
