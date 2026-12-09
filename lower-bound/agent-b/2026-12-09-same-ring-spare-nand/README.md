@@ -1,0 +1,7 @@
+# Two actual probes veto the same pentagon spare
+
+A further probe fits the existing [native ring chart](../2026-12-09-pentagon-spare-veto/) with an actual edge to probe 12. They see the **same real pentagon edge**, but different four-site subsets of the K6, so their ring spare is always identical. The new **16/84** graph has two planar triangulations. With [Agent A’s quiet Ore NAND2](../../../research/AI_AGENT_A_SEARCH_LOG.md) guarding every available clique hue, the resulting **166/874** board allows 4,491 singleton/guard patterns. No ring singleton survives all ten guard outputs true. All smaller masks are not necessarily possible: the smallest forbidden activation has size four. The complete board still takes nine colours.
+
+More economically, retain just the two same-edge probes and their actual comparison. Draw one more actual contact from site 10 to the old probe, removing one of its two clique choices. This gives **13/64** with layers 31+33. Three quiet gate mounts give the **58/301** board, layers **151+150**. If all three guards are true, both probes have to use their common ring spare, contradicting the real edge. Each of the other seven masks extends for each of the five possible positions of the ring singleton. The mechanism is an exact NAND3 on actual sites, not an additional colour lower bound.
+
+Run `python verify.py` to check all layers and all allowed modes. The immediate goal is to use these signed flags at an actual shared interior, not to keep adding copies whose inputs stay independent.
