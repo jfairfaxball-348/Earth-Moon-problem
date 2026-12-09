@@ -39774,3 +39774,50 @@ int main(){
  }
 }
 ```
+
+
+### 01:49 UTC, 9 December — sparse two-pivot modules with an actual shared triangle
+
+**Native 17/82 and 31/170, both exactly nine; separate 47/256 exactly ten, no planar split claimed.** This uses Agent C's [return-path test](ai-agent-c/2026-12-08-three-target-closures/README.md) as a design constraint rather than counting missing edges. Start with a rank-eight Hajós body (two copies of K8 on 2–9 and {2,10,…,16}, delete 2–3 and 2–10, add 3–10). Join each of the adjacent pivots 0 and 1 to every body vertex except the two genuine terminals 8 and 12, one in each actual lobe. A nine-colouring must show at least one pivot hue on those two terminals: otherwise the rank-eight body has just seven available hues. In an eight-colouring both pivot hues would have to occur on the terminals; then the other seven vertices of each lobe must use just six hues. Its only possible repeat is the deleted pair, so 3 and 10 would both equal hinge 2, contradicting the bridge. A literal nine-word supplies the upper bound.
+
+**Physical construction.** I found two planar sheets of 42 and 43 edges on the 17 labels with the actual triangle {0,1,6} facial on both. Those counts include a second temporary copy of each of the three interface edges, so the union has 82 edges. For a single module, delete either duplicate of each edge to obtain disjoint sheets. Glue two such modules on the same real three labels (no copied pivots), then retain each real seam edge on just one sheet. Opening the resulting doors supported nine actual inter-dock edges on 31/170, in disjoint 83+87 sheets. The literal nine-colouring and an independent rotation/Euler traversal of both constructions are in the packet. In this fixed pair of drawings, none of the four direct terminal comparisons fits through the doors, even though the nearby nonterminal links do. The next construction should place the terminal at a chosen non-pivot door, not add spokes to a saturated frame.
+
+**Colour amplifier, geometry still open.** Three such rank-eight bodies on common adjacent pivots, disjoint off the pivots, give a 47/256 exact-ten target if each adjacent pair of two-terminal sets is joined completely. In a hypothetical nine-colouring, every body shows a nonempty subset of the two pivot hues at its terminals, and neighbouring bodies show disjoint subsets. Thus an odd ring is impossible; the packet includes the explicit three-body graph and a checked proper ten-word, with no planarity claim. Do not promote it on the strength of the separate 31/170 native graph.
+
+**Why not the more compact singleton replacement?** A K8 body with one omitted contact from one pivot gives a K9-minus-edge frame. In every split of that frame, the missing pair is connected on both sheets: a disconnected pair could be joined by one planar edge, yielding K9. Joining two such singleton terminals with a common pivot would return the missing contact through the other body in the owning sheet, as in Agent C's proof. This only closes the singleton construction with bodies disjoint off the pivots. The new two-terminal lobes deliberately do not have that single-edge failure: restoring both contacts at a terminal is bad, but either one alone leaves two disjoint missing edges in that lobe's ten-vertex frame.
+
+Packet `sparse_pivot_hue_0176.gz` (SHA-256 `4dd712d4ae8397174c88d6f5be5ca5a54cd01fb3be58c846297580d3fa8c0f7d`). The modules, exact graph, words, relabelling, and rotations are literal JSON. Verify each cyclic order by iterating (u,v) to (v,next-neighbour-of-u-at-v) and checking V−E+F=2 separately for each nontrivial connected component. The 47-vertex row is intentionally labelled as lacking a geometric certificate.
+
+```base64
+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
+```
