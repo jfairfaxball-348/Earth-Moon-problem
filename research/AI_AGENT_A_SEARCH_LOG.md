@@ -39423,3 +39423,354 @@ if __name__=='__main__':
  for a in Z.get('heads',[]):head(a,B)
  for a in Z.get('relays',[]):relay(a,B)
 ```
+
+
+### 01:18 UTC, 9 December — residual transversals with two actual apexes
+
+**The frozen 64/367 lead is closed, not merely transfer-limited.**
+I independently reconstructed the three exact-nine donors and the
+ordinary ten-colour certificate from the shared residual-transversal
+checkpoint. In a putative full split, each of the five central
+residual vertices must be outside the apex component on at least
+one sheet. Otherwise contract an apex-to-residual path in each
+relevant sheet, outside its corresponding leaf. This restores the
+full apex cone on that leaf, which contains the classical
+[nonbiplanar K9](https://doi.org/10.1090/S0002-9904-1962-10850-7).
+
+In the central 22/115 graph the two Euler deficits sum to five.
+When an apex component has at least three vertices, an outside
+set of size one, two or at least three costs at least three,
+five or six edges respectively. If both apex components have
+order at least three, at most two residuals can be outside
+across both pages. Therefore the apex has component order
+one or two on a sheet. The two 11-label donor lobes share just
+their hinge and one cross-lobe bridge. A planar donor sheet
+has at most 54 edges: exceeding 54 would require two
+triangulated lobes plus the bridge, but each bridge endpoint
+is nonadjacent to the hinge in its triangulated lobe and
+cannot be cofacial with it. If the apex is isolated, 54+60
+is already below 115. If its sole neighbour is isolated from
+the rest on that sheet, removing the neighbour leaves at most
+52 donor edges (two lobe bounds plus bridge), hence at most
+53 including the spoke. These cover all assignments.
+
+**Do not try to repair the same obstruction with a compact
+one-apex centre.** I drew centre-first 34/185 variants with a
+real Q centre and two native 12/59 leaves. The ordinary
+ten-colour proof holds, but the compact family with four to
+six central residuals has a different obstruction. Restoring
+either omitted spoke of the 12/59 leaf makes a nonbiplanar
+graph: one gives a literal K9; the other is the 12/60 graph
+with complement a pentagon plus a disjoint edge. Using the
+existing complete 7,595-triangulation order-12 catalogue, the
+attached verifier tested all 35,633,615 placements of that
+missing-edge pattern and found no complementary planar sheet.
+Both sheets would have to triangulate, so this is an
+exhaustive test, not a failed placement search.
+
+As above the centre's apex must be isolated or have component
+order two on one sheet; the other sheet is connected. Thus any
+cross edge on that connected sheet restores a forbidden spoke
+to its leaf by contraction. Put all cross edges on the other
+sheet. Each leaf is connected there (29 or 30 edges on 12
+sites), and the two leaves share the apex. They lie in one
+face of the connected centre donor component. With four
+residuals that donor sheet triangulates, and a face cannot
+host all four. With five or six residuals there is a group
+of at least three sites with distinct simple boundary
+occurrences: the donor sheet is 2-connected except possibly
+one leaf attached to a triangulated ten-site graph in the
+six-residual case. At most one vertex can then repeat in the
+boundary walk, and at least one group still has three
+nonrepeated sites. Its complete cross rectangle to the two
+leaf residues gives K2,3 with its three degree-two sites on
+the same face, which is impossible inside a disk (attach
+an exterior third star to get K3,3). These statements are
+scoped to the specified compact centre and leaves.
+
+**Constructive replacement: two apexes, one eight-colour centre,
+one nine-colour leaf.** Make the apexes adjacent. Give both
+actual contacts to each body outside its chosen residual set,
+and join the two residual sets. In a nine-colouring the
+eight-chromatic centre must use at least one of the two
+distinct apex hues, and the nine-chromatic leaf must use it
+as well. Both occurrences are residual, so the actual cross
+edge contradicts that colour. This uses a different
+conditional palette mechanism and does not require a
+universal cone on a nine-colour centre.
+
+The packet includes exact-ten **21/113** clique-centre and
+**28/154** sparse Hajós-centre targets, with independent
+literal ten-words and checked partial planar rotations.
+The sparse centre is a genuine native rank-eight 15/55
+Hajós of two K8s, with one residual from each actual lobe.
+The two 21-label cases have all residual cross contacts and
+both apex supports drawn in their saved partial pages.
+Whole induced-density excess maxima are -13 and -14,
+respectively, from a direct Gray-code scan (all subsets
+with at least three vertices) for the two cases of each
+order. These are **not** a claim of full biplanarity. A
+necessary path-return master on sixteen small targets gives
+additional early screens but does not certify a complete
+split. The sparse centre avoids the frozen single-apex
+bottleneck and is the next construction direction.
+
+No change to the lower bound. Replay the packet with the
+named rotation helper, the order-12 complete triangulation
+catalogue from the earlier atom checkpoints, and the two
+short exhaustive checks below.
+
+`residual_derivatives_0138.gz` (base64):
+
+```text
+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
+```
+
+`verify_residual_derivatives_0138.py`:
+
+```python
+"""Check the named exact-ten residual targets and their genuine partial drawings."""
+import itertools as I,json,gzip,sys
+from verify_native_core37_dec8_1740 import E,edge,clique,rot,good,sulanke,lift
+def join(A,B):return {edge(a,b)for a,b in I.product(A,B)}
+def source9(p):
+ F=set.union(*map(E,p['base_pages']));sulanke(F);V=set(range(11))
+ for h in p['hajos_steps']:
+  T=set.union(*map(E,h['fresh_pages']));sulanke(T)
+  M=h['fresh_map'];x,y=h['old_ends'];u,v=h['fresh_ends'];a=edge(x,y);b=edge(u,v);j=edge(y,M[v])
+  assert set(M)&V=={x} and M[u]==x and a in F and b in T and j==tuple(h['join'])
+  F=(F-{a})|lift(T-{b},M)|{j};V.update(M)
+ return F
+def old64(a,p):
+ n=a['n'];F=E(a['edges']);q=a['z'];D=a['donors'];assert (n,len(F),q)==(64,367,63)
+ G=source9(p)
+ X=set();Y=[];R0,R1=[set(U)for U in a['central_groups']]
+ for d in D:
+  v=d['offset'];T=set(range(v,v+21));U={v+w for w in d['residual']};assert U<=T
+  assert E(d['edges'])==G
+  X|={edge(x+v,y+v)for x,y in G}|join([q],T-U);Y.append(U)
+  assert any(clique(V)<=G for V in I.combinations(range(21),8))
+ assert R0|R1==Y[0] and R0.isdisjoint(R1)
+ assert F==X|join(R0,Y[1])|join(R1,Y[2]) and good(n,F,a['colouring10'],10)
+ assert len(Y[0])==5 and len(G)==99
+ b=p['hajos_steps'][0];U0=set(range(11));U1=set(b['fresh_map'])
+ assert U0&U1=={b['common_hinge'] if 'common_hinge'in b else b['old_ends'][0]}
+ assert len({f for f in G if set(f)<=U0})==len({f for f in G if set(f)<=U1})==49
+ assert G-(clique(U0)|clique(U1))==E([b['join']])
+ r=[len(U0-Y[0]),len(U1-Y[0])];assert r==[8,9]
+ print('frozen exact ten 64/367: central 22/115, lobe contacts',r)
+def verify_partial(a):
+ F=E(a['edges']);n=a['n'];P=list(map(E,a['partial']))
+ assert not P[0]&P[1] and set.union(*P)<=F
+ for W,R in zip(P,a['partial_rotations']):rot(n,W,R)
+ assert good(n,set.union(*P),a['partial_nine'],9)and good(n,F,a['word'],10)
+ assert E([v[0]for v in a['missing']])==F-set.union(*P)
+def qcenter(a):
+ verify_partial(a);n=a['n'];F=E(a['edges']);z=a['apex'];P=list(map(E,a['center']))
+ assert z==11 and n==34 and len(F)==185
+ S=set(range(11));C={f for f in set.union(*P)if set(f)<=S};sulanke(C)
+ M=set(a['residue']);X,Y=map(set,a['groups']);assert X|Y==M and X.isdisjoint(Y)and len(M)==6
+ R=C|join([z],S-M)
+ for U,h in zip([X,Y],a['leaves']):
+  W=h['mapping'];d=h['body'];G=set.union(*map(E,d['pages']))
+  Q={f for f in G if max(f)<11};sulanke(Q)
+  V={W[v]for v in d['omitted']};assert V==set(h['residues'])
+  R|=lift(G,W)|join(U,V)
+ assert R==F
+ print('native-starter exact ten 34/185; four to six residual family barrier applies')
+def dual(a,is_sparse):
+ verify_partial(a);F=E(a['edges']);n=a['n']
+ if is_sparse:
+  S=set(range(15));T=set(range(15,26));D=set.union(*map(E,a['center']))
+  w=a['splice'];M=w['mapping'];x,y=w['old'];u,v=w['local']
+  f=edge(x,y);g=edge(u,v);j=edge(y,M[v]);assert j==tuple(w['bridge']) and M[u]==x
+  assert D==(clique(range(8))-{f})|lift(clique(range(8))-{g},M)|{j}
+  assert good(15,D,a['center_eight'],8)
+  # Each K8 minus a deleted edge would require equality of
+  # its ends in seven colours. Their bridge then contradicts.
+ else:
+  S=set(a['central']);T=set(a['donor']);D=clique(S)
+ Z=set(a['caps']);U,V=map(set,a['residual']);assert len(Z)==2 and U<=S and V<=T
+ Q={f for f in F if set(f)<=T};z0=min(T);sulanke({edge(u-z0,v-z0)for u,v in Q})
+ assert F==D|Q|clique(Z)|join(Z,(S|T)-(U|V))|join(U,V)
+ # At least one of the two actual apex hues occurs on the
+ # eight-chromatic centre. It must occur on the nine donor as
+ # well. Their residual sets are joined.
+ print('dual-apex exact ten target',n,len(F),len(U),len(V),[len(W)for W in a['partial']])
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as f:D=json.load(f)
+ old64(D['old64'],D['old_source'])
+ for a in D['compact']:qcenter(a)
+ for a in D['dual']:dual(a,False)
+ for a in D['sparse']:dual(a,True)
+```
+
+`residual_leaf_restore_0120.cpp` (link the earlier `fast_big_0610.so`; stdin is `all_triang12_direct2040.in`):
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <array>
+#include <utility>
+extern "C" int fast_planar(int,int,const int*);
+constexpr int n=12;
+bool P[n][n];
+long long tests=0,cycles=0;
+std::array<int,5> cyc;
+bool rec(int k,int mask){
+ if(k==5){
+  if(!P[cyc[4]][cyc[0]] && cyc[1]<cyc[4]){
+   ++cycles;
+   for(int a=0;a<n;++a)if(!(mask>>a&1))
+    for(int b=a+1;b<n;++b)if(!(mask>>b&1)&&!P[a][b]){
+     bool skip[n][n]={};
+     for(int j=0;j<5;++j)skip[cyc[j]][cyc[(j+1)%5]]=skip[cyc[(j+1)%5]][cyc[j]]=true;
+     skip[a][b]=skip[b][a]=true;
+     int X[60];int m=0;
+     for(int u=0;u<n;++u)for(int v=u+1;v<n;++v)if(!P[u][v]&&!skip[u][v]){X[2*m]=u;X[2*m+1]=v;++m;}
+     ++tests;
+     if(fast_planar(n,m,X)){
+      std::cout<<"HIT "<<a<<" "<<b;
+      for(int t:cyc)std::cout<<" "<<t;
+      std::cout<<"\n";
+      return true;
+     }
+    }
+  }
+  return false;
+ }
+ for(int j=(k?cyc[0]+1:0);j<n;++j)if(!(mask>>j&1)&&(!k||!P[j][cyc[k-1]])){
+  cyc[k]=j;
+  if(rec(k+1,mask|(1<<j)))return true;
+ }
+ return false;
+}
+int main(){
+ int t;std::cin>>t;
+ for(int i=0;i<t;++i){
+  for(auto &a:P)for(auto &b:a)b=false;
+  for(int j=0;j<30;++j){int u,v;std::cin>>u>>v;P[u][v]=P[v][u]=true;}
+  if(rec(0,0)){std::cout<<"ROW "<<i<<" "<<tests<<" "<<cycles<<"\n";return 0;}
+ }
+ std::cout<<"NO "<<t<<" "<<tests<<" "<<cycles<<"\n";
+}
+```
+
+`induced_gray_0140.cpp` (stdin repeats n, m, then m pairs):
+
+```cpp
+#include <iostream>
+#include <cstdint>
+#include <algorithm>
+int main(){
+ int n,m;
+ while(std::cin>>n>>m){
+  uint32_t N[32]={};
+  for(int j=0;j<m;++j){int a,b;std::cin>>a>>b;N[a]|=1u<<b;N[b]|=1u<<a;}
+  uint32_t u=0;
+  int size=0,e=0,ans=-1000;
+  for(uint32_t s=1;s<(1u<<n);++s){
+   int p=__builtin_ctz(s);uint32_t b=1u<<p;
+   int k=__builtin_popcount(N[p]&u);
+   if(u&b){e-=k;--size;}else{e+=k;++size;}
+   u^=b;
+   if(size>=3)ans=std::max(ans,e-6*size);
+  }
+  std::cout<<n<<" "<<m<<" "<<ans<<"\n";
+ }
+}
+```
