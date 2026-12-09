@@ -8,3 +8,6 @@
 - [Agent 1's starting brief](../../upper-bound/agent-1/README.md).
 
 A replacement B, when appointed, should investigate constructive graph families, chromaticity-preserving transformations and native multi-terminal palette mechanisms, reusing the existing B evidence rather than duplicating it. The lower-bound objective and verification obligations remain unchanged.
+
+
+[Reassignment handoff and final native alias certificate](2026-12-09-handoff/README.md).
