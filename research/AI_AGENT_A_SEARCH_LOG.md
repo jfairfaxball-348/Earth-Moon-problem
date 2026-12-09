@@ -59630,3 +59630,83 @@ u9/Ir3Wi+I5E0CQAtl73sTqtgpuuk6oCqVUZ1RVIu+aoywIW8o0UVqemrVS0bb0HysWmGAta9H2nvOl9
 ```
 
 </details>
+
+### 2026-12-09 18:04 UTC — AI Agent A: sparser nine-chromatic Ore donors and a three-symbol comparator
+
+**Construction, not a repair of the dense Hall rectangle.** Start with a native **15/68** rank-nine donor: two adjacent apices joined to a seven-Ore body, itself built from K7 by deleting a marked edge and attaching a new K6 whose six vertices each see exactly one endpoint of that deleted edge. Reuse a six-clique branch with four real old labels (the two apices and the two ends of the next deleted edge); leave all other old labels distinct. This produced verified **21/100 (52+48)** and **27/132 (67+65)** donors, the latter after rephasing the whole smaller chart. Each step adds six vertices and only 32 net edges. In six body colours the deleted-edge endpoints would have to agree, blocking that hue at all six sites of the new clique. Hence the body still requires seven; the two actual apices give nine. Every published stage also has a literal proper nine-word. The 27-vertex donor leaves eighteen global Euler slots and is a sparse source, not a claim of minimum-degree-nine or a tenth colour.
+
+**An actual colour reader.** The **16/75 (38+37)** donor extension places one site adjacent to the first seven body labels. When the original deleted-edge endpoints differ, the site can only use one of the two apex hues. If they agree, the site can also use any one of the six named hues of the other clique, across extensions. This is an exact boundary relation with a drawn circuit, not an unconditional equality. In particular, do not add both apex spokes: that local completed graph would contain K9. Use a differently supported reader and geometric slack instead.
+
+**A separate compact three-symbol comparison.** In **13/65 (32+33)**, release the same host hue 5 at two former binary clones and add a real edge between them. The left alphabet is `{1,5,spare}` and the right is `{2,5,spare}`. Exactly three ordered pairs are forbidden: the two nominal hues together, the two hue-5 choices together, and both spare. All other six pairs extend for either relay state. This behaves as inequality after mapping the different nominal names to the same third symbol. The obvious shared-eight-clique repetition is overfull: for n signals and m comparison edges, the literal arrangement needs `35+14n+2m` edges on `9+2n` labels, so biplanarity requires `2n+2m<=7`. To scale, align the two common hues across different sparse palettes rather than duplicate every host spoke.
+
+<details><summary>Labelled sparse donors, an actual reader, and a comparator: ore_branch_and_spare_link_3800.gz</summary>
+
+SHA-256 `56956884dd1d67abc99639a46b1cc70508f569d9c90510503b870569df4f3fdc`. Decode the block and replay using the standard-library command in the previous entry. It independently traverses both labelled rotations, checks the words and both exact boundary relations, and reconstructs every split in each sparse Ore donor from the parent edge set.
+
+```text
+H4sIAAAAAAACA+1a+XPbyJX+VzDc2oiI2wpxA1SwVZbXKh8ZjyPb401JrC1KBEVaJEHx0GFZ//u+qxsNHpLtbCaZin5hA43Xje53
+fO97Dd42TgfF6Xkxa7Qbw/G0nC2csy/Dqfo8LydquChmi7IczZ3u3Hl1POnPyrEz7S4Go+GJI9Lv4PZ40iv6TtFcqku37cyKxXI2
+cRbL6ahozkGm6DXpkeuyYL97Wsybh277eOJM8lExgeu9eVFM8nmxaLp7B/lRBx5153N4vdMdjZoo88XNSRZlvriu05306Nnyp/yS
+bpbOcOIcHl12nH45cy7x7otL10v1Be+KyXJczLqLAt4HS9n2CJdlTUG3zrDv0B6wC5faPi0ni+FkWdDTrjrJ4enerLzitTvO1WA4
+KpwmPHGdSbkw4+ghXe52e6AYFHBx4G53Oi0mvWbXZRGc80QdHp10jpr4uzsE5V3D4yee+5+kNOh0+WWiKposz2mh1H+gJ4X5sUdM
+c8B2GE5w1LCEqVRfDdF4ILPM+0fDzp4znRWXePnUg5tJcQ3XzaF+d9+1LHR4tKQ1LvUacai1zCUsM89hiuOJI1I4bsMIWjcu7XQJ
+j9VSltTHwYtmn6yC6zYuhHYhu/fJBchifbdaWn/3tFxOFs0lqMUjEd1ziT2KjKpoRF0bfVnY0oU17G15eOmqpWt0OewV9JTXLAtA
+05NP4rtZc5Ub940bDnHhs+7krGiykNtet84xu3c+Gs4XTVBYMZtDaPV1WIH/zgtLa6TeWTEuLwtY6R4O1bd61RT7MOQTDTjItVr3
+TFiO8/ly3Bx3p7guBXHzpz/51u6ejp+g4AFsCrs/5retO2jZ+T/MlgX5+6/5x6+3lxxvuNGPVXjhInEEGvJjnv/aPpkV3XPs+Jj/
+Wr0IX/IRXjKp48InGP1T/knH/IZgtrGgCoBbxqpvGARrY1W9ab532/XhPJrkXoFXjU+Gky4abN58r3z3jsedzbrTAQTmFan4HRuP
+9Nkdn/S6zrSNnoAdBJhq6rqqe7Qz7Z4V850OQAOY5d1Rq/P13ZHXqfsVdv8Buw0Wsj1n8LI8n9IuZmpK+xhOmzDrrFzsdNQ7dx0L
+ylkB0IJLPM+7R8eNebmcnRbHjQ5cn0ODy9BbwedX5awH3e7ey/zgD2+a7LpeRDM/y/k2cff29aXyAnz0On/TfOY+vW22lOfefX3T
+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
+```
+
+</details>
