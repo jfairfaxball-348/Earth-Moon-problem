@@ -64,3 +64,5 @@ Now let r_v be the number of selected supports containing v, and d_v its degree 
 For r_v=4 this is at most d_v/2+12λ≤3λq_v. For r_v≥5 it is at most 4(r_v−3)+3λr_v≤3λ(4r_v−12)≤3λq_v. Sum over v to obtain the three inequalities. No assumption on maximum support overlap or on disjoint high edges was needed.
 
 The joint charge is necessary, not an upper bound on order or deficit. It should be combined with independent information on e_H or Q, not treated as a contradiction by itself.
+
+[Mixed charge for selected K4/K5 endblocks, whole K3/K4 components and C5s](mixed-charge.md) gives an additional overlap-safe joint bound.
