@@ -48786,3 +48786,5 @@ CoNogpNaDhtwrrbR2UOPmNg3vws7firAoxwytYux1QAAAABUbZrbRovzmgABxawDmoAkH8cW0rHEZ/sC
 ```
 
 </details>
+
+**07:59 UTC refinement of the two-receiver argument.** Although neither receiver of the labelled 307/1812 graph is universal, this particular independent-mark construction does not escape the universal-cone route: deleting the two marks leaves a **305/1796** induced cone with apex `p`. If its body had an eight-word, giving both independent marks the colour of their shared shadow would extend it to an eight-word of the original donor. Thus the smaller cone is also exact ten. For a genuinely different test, mark an **actual edge** (or an overlapping cluster with edges) and check that the largest cone centred at `p` after deletion really is nine-colourable. The native mounted hinge and literal cone gates above are unchanged.
