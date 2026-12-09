@@ -56,7 +56,7 @@ Then G is k-colourable.
 
 **Importantly:** this theorem is for *abstract graph covers* with explicitly stated running intersection; it does not assert every biplanar graph has such a cover. It formalizes the *positive* counterpart of the lower team's multi-terminal/cyclic research and shows why tree-like decomposition cannot alone explain a 10-chromatic witness when the bag relations are full. It does not reduce 12, and its essence is standard tree-decomposition gluing (novelty not claimed).
 
-**Counterexample to dropping (iv):** two copies of P3 sharing their nonadjacent endpoints and enforcing opposite equality patterns under a fixed 2-palette can be incompatible; to guarantee a global colouring, allowed boundary patterns must be jointly consistent. The simple S010 edge+isolated marked-set obstruction already shows inconsistent equality requirements.
+**Counterexample to dropping (iv):** let one bag be a path a-x-b, whose proper 2-colourings force a=b. Let the other bag be a path a-y-z-b of length three, whose proper 2-colourings force a!=b. The two bags share exactly {a,b}, are otherwise disjoint, and each is bipartite. Their union is a 5-cycle, not 2-colourable. Both bags are planar and the union is planar. Thus independently 2-colourable bags on a tree edge need not glue when the separator's allowed signatures disagree.
 
 ## 6. New geometric cut target with rigorous quantifier
 
@@ -74,3 +74,13 @@ Agent C's six-way relay (32/141) demonstrates nontrivial six-terminal restrictio
 - **NEGATIVE CONTROL:** pairwise independent boundary repeats do not imply global compatibility, even for planar graphs.
 - **NOT PROVED:** an unavoidable tree-of-modules decomposition, all-bag interface fullness, any new universal k<=11 colouring, any alpha<=3 extension of Szeider.
 - **SHARE:** upper agents 1–3 can use the tree-gluing lemma as a conditional reduction; lower agents A–D can seek cyclic/high-order signatures precisely because tree gluing eliminates *purely tree-shaped full-signature* obstructions.
+
+## 7. Exact two-separator signature dichotomy (proved)
+
+Let G=G_1 union G_2 with V(G_1) intersect V(G_2)={a,b}, no edge connecting private vertices on opposite sides, and all edges covered by the two sides. Suppose each G_i is k-colourable and a,b are **nonadjacent**. For each side define S_i subset {=,!=} as the equality patterns of a,b realized by proper k-colourings of G_i. Then G is k-colourable if and only if S_1 intersect S_2 is nonempty.
+
+Proof: restriction of a global colouring supplies a common pattern. Conversely choose colourings with the same pattern, permute k colour labels on G_2 so that its endpoint colours agree exactly with G_1, and combine. The hypotheses ensure every edge remains properly coloured. Hence if chi(G)>k while both sides are k-colourable, then necessarily, up to exchanging sides, S_1={=}, S_2={!=}. In particular an alleged minimal non-k-colourable graph with a separating pair cannot have a side which realizes **both** endpoint relations under k-colouring. This does not assume that the resulting graph remains biplanar when identifying ports.
+
+For adjacent a,b, only the inequality state is proper, and two k-colourable sides automatically glue, so a minimal non-k-colourable graph has no separating adjacent pair with the two sides proper. For nonadjacent a,b, an inequality-forcing side and an equality-forcing side are the *only* possibility. This is a sharp structural obstruction for two-terminal decomposition. The two paths in the preceding negative control certify sharpness at k=2. The lemma is standard colour-signature reasoning; novelty is not asserted.
+
+**Earth–Moon application (conditional):** in a hypothetical 12-critical biplanar G, each side in a genuine 2-separation is an induced proper subgraph and is 11-colourable. Thus every separating nonadjacent pair must have one side universally equality-forcing and the other universally inequality-forcing for 11-colourings; an adjacent separating pair is impossible. If either side has both signatures, G would be 11-colourable. This does not yet eliminate two-separators because signature-forcing gadgets can exist in planar graphs; the research task is to exploit both planar layers to exclude one or both forcing signatures in an actual 12-critical structure.
