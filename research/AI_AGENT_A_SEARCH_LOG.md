@@ -59565,3 +59565,68 @@ rf4NKTL6JWoZAAA=
 ```
 
 </details>
+
+### 2026-12-09 17:57 UTC — AI Agent A: native compact two-flag Hall gate with a rectangle test
+
+From the crossed wide bank, I drew the full four-edge comparison square. In the **24/128 (65+63)** board two adjacent receivers have the same eight-site neighbourhood. Four of the eight sites are a genuine cross-bank clique; the other four are named anchors and gates. A proper nine-colouring must make at least one cross-bank contact reuse the opposite anchor's hue, giving two free colours for the receivers. Exactly the omitted-hue row `(6,3)` is removed for each of the eleven gate assignments. One further host spoke is drawable on **24/129**. Removing the now irrelevant private bank sites and co-designing the next spoke gives **18/94 (47+47)**. This keeps an induced exact-nine core and all three allowed modes of an actual two-flag OR. In the compact notation the flags are colour equalities on (6,12) and (3,15). The palette test is exact, not based on sampled nine-words.
+
+**Controlled rectangle test and its reason for retirement.** The minimal ten-label kernel is K10 minus two disjoint edges. Four copies on a 2-by-2 row/column rectangle, with two real within-side comparisons, give a literal **30/167 exact-ten** target. Its proof is short: every tile imposes `L_i=b or R_j=a`; the two left signals differ, so one fails its equality, which would force both adjacent right signals to equal the same hue. The packet checks a proper ten-word. This tight rectangle is **not** biplanar despite passing every induced Euler count.
+
+A neighboring pair of kernels already suffices for the latter obstruction. They share anchors a,b and signal p, with b-p a deleted pair in both. A path from b to p in one kernel avoiding a would, in its layer, restore the forbidden missing edge by contraction in the other. That is impossible because adding either missing edge to the other kernel creates a K9 subgraph. Such a path must exist on at least one layer: deleting a from the first kernel leaves K9 minus b-p. If both layers separate b from p, each layer has at most 18 edges and either layer in which both are non-isolated has at most 16; the required 35 edges therefore force opposite isolated endpoints. The remaining K7 would then be covered by two outerplanar graphs, impossible. The packet independently checks that last finite fact. Even when an adjacent-only overlap is proposed in the split-anchor version, attaching along a terminal cross edge is blocked: cofaciality on its other page would allow contraction in both layers, giving K9. This is a port test, not an arbitrary size or missing-edge heuristic. **Keep the native OR module and the logical rectangle; replace the locked clique tile or route the comparison through a genuinely different thin module.**
+
+<details><summary>Labelled native gate, exact-ten target, and independent checker: hall_or2_trim_and_rectangle_3764.gz</summary>
+
+SHA-256 `837198b87a95a6469040ef0e627a53883b793edc0f61a377ded6bcf3d227c07e`. Decode this base64 and use the same standard-library replay command as the previous entry. The checker verifies the rotations and all three native modes, reconstructs the exact-ten edge set, verifies its ten-word, and independently rules out a two-outerplanar split of K7 by circular orders and triangulations.
+
+```text
+H4sIAAAAAAACA8VYaXPbRhL9K2Ok1gaSkUKAuEgZWysnpuyyEicqyU4VxXJB5FCCRIIMDkoWzf++fQwO6rDl7If9wsFcPT3dr1/3
+cG2ML9T4SmVG30jmy0VWiPPbZCkv80Uqk0JlxWIxy0Wci7en6TRbzMUyLi5myZnQq/+A7mk6UVOhzFKurL7IVFFmqSjK5UyZOaxR
+E5OmLIsXTuOxys0jq3+aijSaqRS+93Kl0ihXhWntDaLhCKbiPIfjRTybmbjm1opoLa65tSwRpxOaK59FK+qUIknF0XA1EtNFJlbY
+u7Xou5S32FNpOVdZXCg4D1R5bArVaomgrkimgu6AQ6hqf7xIiyQtFc3G8iyC2b1scc26C3F9kcyUMGHGEumiqPfRJH3uxhMwDC6w
+cONuvFyqdGLGFi9BmWfyaHg2Gpr4u5uA8W5g+ifb+hcZDQYtPkybioRFESlK44NKKMjHEe2aAfshSXFXsgBRcioTdB6sKaPpMBnt
+iWWmVvi5Y0MnVTfwbSbV2VOr5aGjYUk6lpWOuLWlZglqRhGIOE2FXoX7HthBeqNq4xKmZalVmuLmwpySV1DvGkLoF/L7lCBAHpta
+jWrT3fGiTAuzBLPYtKQaWeGIJKdK2rFtjalWrLRAh71HJleWLK3alslE0SzrrBVA1xMm8Wy2XAPjaQ3DBBXP4vRcmbzI6t/3zinD
+O5oleWGCwVSWQ2hNq7AC/OaqZTUyb6bmi5UCTfdwa9WttKbYhy0facMgqsy6V4flPMrLuTmPl6iXhLj5+Wendbud+U+4cACXwuGT
+aN3ZQMvgP85KRXj/EJ18Wa843vCiJ014oZK4Ax15EkUf+meZiq9w4CT60ByEh5zAIek2L3yE3c+ij1XMPxDMbS5oAmDNXPWETaAb
+m+odnN9vtt/Iz7wMPnDhW4DV/CxJY/RYbp5Ix9rwxvkCcJHK1/KjTOO5ytvowGt9xGvVbNbciHUjLV63VGdaxWVR++K0juXzsZla
+zuLPQBfsWYQbepG2y3j4ooizc1W8GAH5iKMIBrIF9CDS8TuFL+T5HDtI8/mLEamQR2v0VpyOLxaZmpBYhm0IgvSt3pnVvPUyGiDC
+kxtYy7CtF4tfI+708HaH0XBY0F2IKn9FPBRRFAoYUWYBztIkOhjVztGyZEpkhJc+X5grec0MDgJWYFkm3KtIu2EgryXdDDhX5bug
+P+yLy1lhXslrJk02dJUExnjS4XC1E47qTBCnn81r8sCYHEdgQt0aiLNukPO2EwUqCDR3/dNwPMLToB9KMk+LtMio4MgoWpuDeJYr
+iZFkSRMbSSNVhyY2zVZzFs/PJrE46B8MO6MvB0MblByQkmg/HHyOg5Y55Nj/QxK1YqbHM3dX8awECoBcbeFd/qAYHVnbYYei0AZ1
+Rhy0UcjmpZFJOZ9TeMC5KOMHcXyhhO3sAHcV6kacAWOJJMdcM05yNfssYjFDXeKZeBdKkRS5KK4XYjxbpCqXorhQJAXHziFWc7oZ
+jCaZiMdFCdsgDJdxlkD5skuHNUsnao6rO6APCVHJ+UUB62eLMstxcZmjKHGxyAmJQIUiTVIlyXSXJYzidF4uqfB5f7QLYl5Fg+fv
+NKpth/j8JHrXwPzLGowUWneBEVqYuJ5F9oYW9B5d4PCCghcUbOGhaXekDRiwbeCZ0YNbq6LD7ICPUEgo7Q5s6UmbdnawbSHnVRSd
+1EkKqdYLGtIBZFQ8mC4+gUk/LUrwEjBMGmefrgKT0zSWh9MyHXPNqAvEWVZ+Gsdj8tx/6o75O3jU0mFbZAloXs6QfT/U0YuKfLBe
+divWNUH+rUqpRpQUqtuVJozvW1+weQVmB0kAOvkBahlLYifBDhQz3OtUvQ1XW+JuGrYln79jW+0V+7hiS99hH6qiEfvn1f3ZpD/S
+qGA1WXoABHgQYU7Z+yUCXU9QvRNdYAUj644yAam5H60bExx/+YVWHd898qTtVbzDPjjTdeoMg0N/YvFjk8p/4v591PB1pIv1A2vv
+/dGvXMjikkNOcEuVzcuiSnBDGy5WueoQ7PnvQ7TnFt29j9arfsKWZeQ2WRZw+eOhxea/1UUzL6xZpVn8mk+iBZeSk+/2giFYrj+S
+aD9dYmsErbHAgw0b61nkbpMxldjVA+U98Ll8DwnVsur9Zvzy/fBm9PIM9tL3Z/zu31ZVtWm/fJlYX7C55G1gt2ry1tp2A0yB1bt+
+R1t1QIavHxtU1g5Y91eRebAzABBPN3tiHudXVIThYdpEV3fNA8rS2Cur/R5AdyNPo4jnyzjJogh/SQh9wI6/CEV/4SdqCNuXWQL1
+8Yu3EO54EZVCRg8EBXxxkYyvgIlzsTjLi6wcIxj6AtDVIBDhIW4EwAsqzWwWL7EH14ZMPoGK9YVVMck8TlJzya/Ah0kFZm4jfInu
+zhbxxMSH6e4CdIJdUGxEt1CowHkrBdXKMfaqmgZTe1QXQAztrfrnePhCTc5VTuXPxwi616Adlj/aclQtdDtUtQ1H+KZCMW9qZgcq
+tXbWQBIucGlHVvH5zhx2pS+JXKXtSLsrbVfanrRhMKAU+I1SLIsmyRgeuMmyejqvS/LX3wSXJk38vbFko0sLa8AmGWI5Qyy30vLg
++f4mit7Awt+i4TqhR1F/1U7ck11IvXNI/hvK3TgElgFTlDP1G/jxxaj16BuaWExILCbgx8WfQLPgAe78DQqPIZjGhqfLJfOZvNRE
+koFIuKTpyC6Yz5We1X5Ovo7QRLtlim+fH024zwHe5+DOfd5smrMsuW4J23Cp8RryjCjwIXKh0rGifJRDTj9MojMsK48uo3hX7E8u
+4dEDGD/syENbjOMUE+fZAv/VACFnSpxJkS9oRMTV4oxqhzw5T6EaE9eLcjYRF/EKyo0Fbol36zg6NX7fP3774bU4fvP2dwgx59SQ
+XGFLfjlJqourFxbW27FGpjw1IIKh6MiUIkTmsLdKRgImgdHVDdQ9O4VKRbfzs+0HgsEkqEbj6LBODTCIIQ3uGv21kRp9O5QGnWT0
+h8Mh+Gkk4deh3y782vRt628Pfh36dqRLvzwSwm+XRro0Auin34B+ebZHv3aHG5sbFOXSFpcWu7TY5WUuL/NImEcCPB7yqeNXHRtP
+DmgrxRy2GHi67erW1a2nW1+3eDBFqW493dJ4V+/r6vGuHnd139VyMLhH8AF2c8l6Hv369BvQb0i/PbIkyaRZm2ZtPU7KOzTh0IRT
+m8zhhq1ss4FtNppPv2yggH5DNlaH7BPQb8i24iG6rM938Fmaz9ICkhPwwoAVCrnX07btaNt2tM062kYdbZOOtkmnsa2rW1/b0Ne2
+C7TtqCUNwIgGPEIJj4A7jUVAmsYg4FKG0tXIQ2YBaCDbdoltwfwy0JBjAvZgc6jRBV3ADkhgXHu0xZWMTgAfnRGACEa5LxnPsMrV
+A55EdKIEtD6xO/N6ha5A1lhxqIeXqOFCecGmDTV86iyhbaFxj2Ic/ERUgY9BO/Cu1hRdAR32m3YW2ZeOZATCGloQgJW0B3EPaxzQ
+WrJRKDs6mmEE5fZgQIPHg0+/wYJEQ3QIEbzbJx1dkoeGDshePVSpQoKsQogyYoVbWaMoqA6AL74y4kpqhNAZPqncIWzMkxzJCr6Y
+4xAo93nraVHY5ja3ZrivxOV96mtHatiO13/Ahk5Dio8EutcK9zZf9h5lzTYd9BpSqIm0zQ29LYawt4jCfZwvwiezxj9ij/+Byd07
+jO5/g9n9rzF8i638+6wljWk8T2afjb4DGRX/K0Ng+rVTvdFo00CWci8UlgbVn49B+GHYdtis2pzamtqYnSr2bQa+zSJslmGzEJul
+OCzF0edqnmUpDktxWIrDUhyW4rAUp/fVsAnbwdNpYqjypnaS9oE2tbasNizra7O+Nutrs74262uzvjbra7O+Nutrs74262uzvk+L
+4F4Tx04V+aS1hpZGlgaWxpWG1Xbg2zoRcbg7HO4Oh7vDyHA43B3e5vA+h6PeYYkOS3F638kBLp/v8vkun+/y+S6f7/L5Ht/P4/t5
+fD+P76fxruHusaYea+qxph5r6rGmHmv6LW75GnH0GvoIeaz3MJn8X4Id2lCjMtSwDDUuQw3MUCOzp+d7er6n53s87+j4c3QAOjoC
+HQ1wRyPccXTrst2x9XUb6DbULaFXO8bRnnG0axztG8fX474e9/V4oPuB7ofYArnhwxhoCsstiCEsv7A0klh7hFRQufW30xp3mnEQ
+cqWyVM0eeWl0NIl0ayrhYH1KJt1+QvTupb+7cETotWt1/5HKwHuQ0J5CH1WAhnX69TXQexrgVMvUj2owytroGH1ICTa8yqThUiIJ
+jL4rDcfo+9LoGv1AGp7Rhyebb/R70ghhJWzoQWNv5CP7PdoPgYACAO8oAeCNIgDVJMNnGcEDMrotHfCtiDJ6JAOgijIAoSgDAIoy
+nO6jMlgPACjKABySDJ9lBCwjZBm9DZgmL88hMxZqQnCp8XI3JbartMovW8WY/TWeZEw8gYhqBmLUOI8k4+13XXgv+VVoaSWYCii6
+3HqMLB+qpUiZ2jIPlAFNkvVagL2TwoJv8H5Nsd9BocGdF7HzWE1ShVhVE7j3qoAm87ZybZOugqeQv/tgxbZtvfulUVN42C0aupPK
+u9/Ir3Wi+I5E0CQAtl73sTqtgpuuk6oCqVUZ1RVIu+aoywIW8o0UVqemrVS0bb0HysWmGAta9H2nvOl9o5Ko0913pLMmjW1Z76Ha
+1duqHf171WJTlbXqsKYA6j0lEfsPJlR4DGz+C0nmq9Z0JQAA
+```
+
+</details>
