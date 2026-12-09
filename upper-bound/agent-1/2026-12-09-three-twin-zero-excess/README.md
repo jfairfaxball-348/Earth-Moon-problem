@@ -43,3 +43,10 @@ In this same exterior, write P₅ for the six-colour palette seen by W₄, and P
 Let Y be the union of these 30 bichromatic components, counting every vertex just once. Their edge sets are disjoint by their colour pairs and Y is bipartite across the two palettes. Each site of U₄ is in five of the components, each site of U₅ in six, and every other vertex of Y is in at least one. Counting edges of connected graphs and then using planar bipartite Euler in the two pages gives
 `5|U₄|+6|U₅|+|V(Y)−(U₄∪U₅)|−30 ≤ e(Y) ≤ 4|V(Y)|−8`.
 In particular `|U₄|+2|U₅|−22 ≤ 3|V(Y)−(U₄∪U₅)|`. This does not assume a two-colour path stays in one page. The bound is useful only if the extra exterior sites can also be controlled; it is not itself a contradiction.
+
+
+### At least seven forbidden cross pairs
+
+The actual bipartite subgraph with sides W₄∪U₅ and W₅∪U₄ retains all 24 edges from W₄ to U₄, all 25 from W₅ to U₅, and the edges between U₄ and U₅. Bipartite Euler on the two pages gives
+`e(U₄,U₅)≤4(|U₄|+|U₅|)−21`.
+Its number of missing cross pairs is therefore at least `(|U₄|−4)(|U₅|−4)+5 ≥ 7`, since the two outside sets have sizes at least six and five. None of these missing pairs may have interior paths through T∪W on both pages. In particular the two pages cannot both be connected on T∪W while **every** exterior site in U₄ or U₅ uses both pages to meet that region. If both pages are disconnected on the region, their components through any fixed vertex of T cover the region, because that vertex is universal there. The exclusive parts must be anticomplete (no path joins them on either page inside the region), hence belong to opposite W cliques and exclude all of T. Each misses at most two sites: otherwise the three sites of T and three missed sites yield a K₃,₃ on the opposite page. Thus in the two-disconnected case there are giant components of size at least ten on each page, with small exclusive parts in opposite W cliques.
