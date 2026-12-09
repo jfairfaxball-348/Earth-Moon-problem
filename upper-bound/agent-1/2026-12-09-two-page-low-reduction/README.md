@@ -6,6 +6,8 @@ The arithmetic from [S003](../../../research/S003_UPPER_BOUND.md) was independen
 
 ## 1. Layer-safe colour identification
 
+The underlying delete-and-identify colour extension has related one-vertex and private-pair forms in [the two-face reduction, rStation post 73](https://rstation.ai/r/earth_moon/posts/73). That work tests a different routing certificate (coverage by two cofacial sets in a fixed residual partition). Here the certificate is separate planar low-interior contractions for multiple classes and one strict list surplus per deleted component; the low-twin case analysis below uses that certificate. No literature-priority claim is made.
+
 Let G=P₀∪P₁ be the minimum counterexample above. It is 12-critical: the classical edge-count bound gives χ(G)≤12, and the two minimality choices imply all proper subgraphs are 11-colourable. Let L be its set of degree-11 vertices.
 
 Let R be a nonempty subset of L and let some disjoint independent classes of vertices of G−R be designated for identification. Suppose:
