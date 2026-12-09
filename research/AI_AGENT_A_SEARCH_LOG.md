@@ -39008,3 +39008,199 @@ if __name__=='__main__':
  for z in D['borrow']:borrow(z)
  for z in D['relay']:relay(z)
 ```
+
+
+### 00:16 UTC, 9 December — a sparse mixed-port anchor chart
+
+**Fold opposite pages, not two active sites on the same page.**
+In the 25/121 four-port Hajós chart, choose one query from each
+page’s active pair and identify them. In either sheet one of
+the two is isolated, so the identification preserves planarity.
+A duplicated contact is kept once. The resulting three-query
+chart has one genuine mixed site and two quiet sites of opposite
+ownership. Its 21-vertex critical body and every essential
+query contact survive. A monochromatic triple would lift to a
+monochromatic four-site display in the original graph.
+
+A common K5 cap puts each quiet query’s spokes on its inactive
+page. The mixed query uses one of the two cap sheets, where it
+is the only physical attachment of the donor to that cap.
+On the other sheet, a real donor vertex can occupy the
+pentagonal window as in the compact construction. This yields
+a **29/150** sparse predecessor. Three independently replayed
+**29/152** charts (77+75 and 76+76) complete the sixth anchor’s
+query contacts while retaining the mixed site. The six actual
+clique roots and the guarded query triple require eight display
+hues, attained by a proper nine-colouring.
+
+**A different way to spend the gap.** A separate native family
+leaves the donor-root contacts partial and uses an actual
+outside head to see all three queries and the five outside
+anchors. The head sees at least seven hues and needs an eighth
+on that display. Two **30/158** graphs use sheets **78+80** and
+**76+82**, with literal words attaining the display count. This
+separates the job of keeping a drawable mixed site from that
+of consuming the next hue. The sparse 29-vertex charts have
+ten edges of global Euler slack, which is not a claim that all
+ten edges can be placed in one face.
+
+Direct physical aperture checks gave proper-nine single-star
+controls, not a ten-colour witness. The next attachment should
+use real root overlap and a selective borrowed-colour block,
+rather than a universal connection to the whole display. No
+change to the lower bound. The packet and verifier below replay
+the fold, both drawings, and the marked-colour demands.
+
+`mixed_hajos_0038.gz` (base64):
+
+```text
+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
+```
+
+`verify_mixed_hajos_0029.py`:
+
+```python
+"""Independent replay of an opposite-owner fold and the live cap."""
+import gzip,itertools as I,json,sys
+from verify_native_core37_dec8_1740 import page,E,edge,clique,lift,good
+from verify_four_face_hajos_2337 import check as four_face
+def join(U,V):return {edge(u,v)for u,v in I.product(U,V)}
+def mixed(a):
+ P,F=page(a);b=a['body'];Q,G=four_face(b);D=a['fold'];T=b['ports'];V=a['ports'];q=a['mixed']
+ assert len(D)==b['n'] and len(set(D))==len(D)-1
+ J=[v for v in T if D[v]==q];assert len(J)==2
+ assert len(set(D[v]for v in T))==3 and sorted({D[v]for v in T})==V
+ assert all(D.count(D[v])==1 for v in range(b['n'])if v not in J)
+ for Y in Q:assert sum(any(v in f for f in Y)for v in J)==1
+ B=lift(G,D);W=list(map(E,a['body_pages']))
+ assert not W[0]&W[1] and B==set.union(*W)
+ assert all(W[k]<=lift(Q[k],D)for k in (0,1))
+ x=a['roots'][0];R=a['roots'][1:];C=clique(R);h=a['wide'];sp=E(a['root_spokes'])
+ assert len(R)==5 and x not in V
+ for k in (0,1):
+  old=W[k]|(sp&P[k])
+  U=[v for v in V if not any(v in f for f in old)]
+  assert len(U)==1
+  assert P[k]==old|(C&P[k])|join(R,U+[x if k==h else q])
+ assert F==B|sp|C|join(R,[x]+V)
+ # The quiet opposite-site fold only identifies exterior ports.
+ # Monochromatic new ports would lift to monochromatic old four.
+ print('mixed site and true cap',a['n'],len(F),list(map(len,P)))
+def eight(a):
+ P,F=page(a);b=a['base'];mixed(b);_,G=page(b);R=b['roots'];V=b['ports'];x=R[0]
+ assert F==G|join([x],V) and F-G==E(a['added'])
+ assert clique(R)|join(R,V)<=F
+ # Six anchor hues plus two query hues. If provided, replay
+ # a literal proper nine-colouring using eight on the display.
+ w=a.get('eight_word')
+ if w:
+  assert good(a['n'],F,w,9)and len({w[v]for v in R+V})==8
+ print('sparse native eight-hue display',a['n'],len(F),list(map(len,P)),bool(w))
+def head(a):
+ P,F=page(a);b=a['base'];mixed(b);_,G=page(b);R=a['roots'][1:];V=a['ports'];y=a['blocker']
+ assert V==b['ports'] and len(R)==5 and y not in R+V
+ assert F==G|join([y],R+V)
+ assert clique(R)|join(R,V)<=F
+ # Five anchor hues and at least two query hues all excluded at
+ # the actual head, with no assumption on the old root's hue.
+ w=a.get('eight_word')
+ if w:assert good(a['n'],F,w,9)and len({w[v]for v in R+V+[y]})==8
+ print('mixed-port single head',a['n'],len(F),list(map(len,P)),bool(w))
+def two_heads(a):
+ P,F=page(a);b=a['folded'];mixed(b);_,G=page(b)
+ R=a['roots'];V=a['ports'];H=a['heads']
+ assert V==b['ports']and len(R)==5 and len(H)==2 and not set(H)&set(R+V)
+ assert clique(R)|join(R,V)|join(H,R+V)|clique(H)<=F
+ assert G<=F
+ print('mixed-port two-head palette',a['n'],len(F),list(map(len,P)))
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as f:A=json.load(f)
+ for a in A['eight']:eight(a)
+ for a in A['head']:head(a)
+ for a in A.get('two',[]):two_heads(a)
+```
