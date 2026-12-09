@@ -18,6 +18,10 @@ This gives the following **necessary and sufficient** condition on all external 
 - **195/1098 (546+552)**: 4 watched tips, 20 paired flags, exact rank **one**. Without fixing the reference choices this gives an unconditional OR of all **40** individual flags, with each single-indicator case genuinely attainable.
 - **265/1499 (747+752)**: 6 watched tips, 30 paired flags, exact rank **three**. In particular three positive pairs in one tip row or one guard column cannot discharge the demand. The verifier replays every minimal matching placement in all 16 reference settings: **3,840** full witness words. This is an exact labelled matching topology, not a count of edges or a virtual adjacency assumption.
 
+### Compact projection: OR20 on two fixed rows
+
+In the 265-site board two of the six watched tip hues (literal labels **0** and **7**) are outside both guarded pairs. They remain eligible in *all* the reference phases. At most two other watched hues can appear in the guard, so a rank-three matching must use at least one of these two rows. Retain only their ten cells, deleting the other twenty private interiors. This is a native **125/699** graph giving an exact **unconditional OR20**, in every fixed reference setting. Any chosen hot output in either retained row can be combined with the two unchosen hues of the two guarded pairs at distinct guard vertices; those two rows no longer have tiles. Thus any nonzero output mask extends. The verifier reconstructs and checks both rotations of this induced board directly.
+
 ## Smaller unordered readout
 
 A separate **99/540 (266+274)** board uses the edge-free Ore re-split on two opposite directed mappings of the same two guard vertices and two tip hues, with an Agent C quiet OR3 on each output. When the two guard vertices take exactly the two designated tip hues, whichever permutation occurs makes its corresponding two-output group hot. Both mapping directions remain literal. All **6,400** guard/reference contexts replay, including 80 active; the verified local product specifies the rest of the output choices.

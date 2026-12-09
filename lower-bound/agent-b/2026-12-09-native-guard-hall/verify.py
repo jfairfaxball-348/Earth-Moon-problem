@@ -233,3 +233,24 @@ for refs,w in host_words(B,MM,S):
             assert valid(w0,F,9);count+=1;worst+=int(set([u,v])==set(t))
 assert count==6400 and worst>0
 print(f'99/540: exact unordered two-hue readout, {count:,} checked guard/reference contexts, {worst} active')
+
+# Compress the rank-three fan by retaining only the TWO tips outside
+# the two guarded pairs. Both remain eligible regardless of reference
+# choices. Projecting out the other tiles leaves a 20-output OR:
+# the other two eligible watched hues can always fill two distinct
+# unretained matching rows, while at least one retained row is required.
+Z=J['rank3'];B=Z['host'];H=Z['phase'];T=set(B['seen'][1-H]);M0=[M(m)for m in Z['maps']]
+P0=set(sum((B['ghost'][k]for k in B['guard_refs']),[]))
+extra=T-P0;assert extra=={0,7}
+keep=set(range(55))
+for (t,g),m in zip(I.product(sorted(T),B['guards']),M0):
+    if t in extra:keep|=set(m.values())
+new=dict(zip(sorted(keep),range(len(keep))))
+assert len(keep)==125
+sizes=[]
+for p,r in zip(pages(Z),Z['rot']):
+    A={edge(new[u],new[v])for u,v in p if {u,v}<=keep}
+    R=[[new[v]for v in r[u]if v in keep]for u in sorted(keep)]
+    sphere(R,A);sizes.append(len(A))
+assert sum(sizes)==699
+print('125/699: exact unconditional OR20 after keeping two always-eligible tip rows')
