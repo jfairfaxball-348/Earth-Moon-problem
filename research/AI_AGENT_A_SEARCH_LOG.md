@@ -39204,3 +39204,222 @@ if __name__=='__main__':
  for a in A['head']:head(a)
  for a in A.get('two',[]):two_heads(a)
 ```
+
+
+### 00:50 UTC, 9 December — six quiet sites from B's strict Hajós donor
+
+**Separate the real page roles before recombining them.** I
+reused B’s [24/120 strict three-port Hajós chart](ai-agent-b/2026-12-08-draw-a-strict-three-port-Hajos-interface/README.md).
+Give each mixed query a different physical label on each of
+its two pages. The 21/99 exact-nine body and all 21 real
+contacts stay put. This produces a **27/120** graph, 60+60,
+with three exclusively active sites per sheet. The six sites
+cannot be monochromatic: the body would lose that colour
+everywhere. The packet contains a literal nine-word for
+**every one of the other 202 equality patterns**, so this
+is an exact six-variable relation, not just a veto.
+
+**A different real interface vertex on each page.** Fold two
+opposite-page pairs. There are now two genuinely mixed sites
+and a quiet site for each page. Hang a common K5, split into
+complementary cycles, from the two cap contacts on each sheet.
+Choose opposite mixed sites to share with the donor; on each
+sheet the other cap contact was quiet. This gives native
+**30/150** graphs, 75+75. The K5 avoids the query palette, so
+the display needs seven colours, attained by an explicit
+proper nine-colouring.
+
+Then attach another split donor at the two mixed sites of this
+cap. Give one shared site each distinct active ownership in
+the new copy, and opposite-fold the private sites in pairs.
+The append touches one already drawn site per sheet, even
+though it shares *two actual sites* in the full graph. This
+produces **53/270** controls, 135+135, with a second exact
+non-unanimity relation on the two shared sites and two fresh
+sites. The new interior can extend every non-unanimous
+assignment on its boundary by the six-site table; it does not
+require a full virtual overlay at either old site.
+
+The complementary two-hue bank is the natural partner, but
+its shared-edge rotations alone do not authorize comparisons
+between its probes. A sufficient geometric feature worth
+checking upstream is a separation of the two real seam sites
+in one restricted donor page after removing the probe, with
+the two seam–probe spokes cofacial. Then a planar triangular
+bipyramid can carry three probe inequalities in that page.
+For a fully covered donor, adding both spokes would already
+make a cone, so this criterion calls for an honest native
+geometry check, not a shortcut. The bounded layouts did not
+produce that certificate. No lower-bound change.
+
+The archive replays the pages, the 202 words, the actual
+folds and the two differently owned attachments.
+
+`B_six_port_0095.gz` (base64):
+
+```text
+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
+x/QIPj81gs8gErIQwo+O5rNonkwBk0z7onqC8tE4FLXFcmcGKEmVcWG6SfK8sE1crO4wiP6Ux8o/
+phPHoj6DsNyyNqHcrRScRkMU8WDqVhlHlJHwsVQvOiPrRHlcKSMSTlss15xNghAri2MxZIXNVOVk
+FSSCXXCDclowQ1WmKgxFAYrcF3U2FKU6y7NRShMaxPg3DqpLq82gI9bMqQTRpfJ5YQ1nG0rI/4jw
+3rO4DwI+tayr7h6fyWAE4HUohU9VyLaB7CHExtF+xK2vwPcV+B4tth9x6yt4PVpsX+Hp0WL7CkCP
+FtujxfZosf1Npb+p9CNu3XzvR9z6Ebd+xK0fcetH3PoRt37ErR9x60fc+hG3fsStD34/4tajxVq0
+2Js0jd/T6CYg3UUkWwZtY4VukLBtRtjd4HWHkO3ziboRIXd8pLxngVn/yctgX+6e153Nh+jKkGgx
+hKztJ+r6KlkPWfvfF7L2rbZCexyv8Ng26duPV/QTdf1EXT9R10/U9QX99x1y+g1Ffj9R10/U9ZDi
+f4GQ4ufMzX6irp+o6/vpfmjI+PqY3Q+JHX/uRJ0/fqLOv/mJOt9P1PVA/j89kP/eobofGtS/n6h7
+hyfqqLCOnpKzM3IT9qM67DbNKifKVhtb0p8RzU7reGE+J5pPd6oyXPcZRdi0n6jrK/B9Bb5/NK6f
+qOsreP2jcX2Fp380rq8A9I/G9Y/G9Y/G9TeVfqKun6jrJ+r6ibp+oq6fqOsn6vqJun6irp+o6yfq
++om6fqKun6jrJ+r6ibr+0bgjH417yxN1/tSJOuusnajjUj7N8x//BgAA//8DAFWiqGK2/AAA
+```
+
+`verify_B_six_port_0091.py`:
+
+```python
+"""Independent rotation, rank, split ownership and colour-table replay."""
+import itertools as I,json,gzip,sys
+from verify_native_core37_dec8_1740 import page,E,edge,clique,lift,sulanke,norm,good
+def join(U,V):return {edge(u,v)for u,v in I.product(U,V)}
+def donor(a):
+ t=a['donor_proof'];F=set.union(*map(E,t['base_pages']));sulanke(F)
+ L=set(range(11))
+ for s in t['hajos_steps']:
+  Z=set.union(*map(E,s['fresh_pages']));sulanke(Z)
+  u,v=s['fresh_ends'];x,y=s['old_ends'];M=s['fresh_map'];assert len(set(M))==11 and set(M)&L=={x} and M[u]==x
+  f=edge(x,y);g=edge(u,v);h=edge(y,M[v]);assert f in F and g in Z and h==tuple(s['join'])
+  F=(F-{f})|lift(Z-{g},M)|{h};L.update(M)
+ assert L==set(range(21)) and F==E(a['donor_edges']) and len(F)==99
+ # In an 8-colouring the two deleted edge ends in each Q
+ # piece must agree; the actual Hajós bridge contradicts it.
+ return F
+def split(a):
+ P,F=page(a);b=a['source'];G=donor(b);n=b['n'];assert n==24
+ V=a['ports'];assert V==list(range(21,27))
+ assert P==[{edge(u if u<21 else u+3*j,v if v<21 else v+3*j)for u,v in E(b['edges_part'+str(j+1)])}for j in (0,1)]
+ C={v:{u for u,w in F if w==v}for v in V}
+ assert set.union(*C.values())==set(range(21)) and sum(map(len,C.values()))==21 and G<=F
+ # The actual book of 202 words proves every other partition
+ # allowed. Uniform is ruled out from the exact nine body.
+ V0={norm(W)for W in I.product(range(6),repeat=6)}-{'000000'}
+ assert set(a['table'])==V0 and len(V0)==202
+ for k,w in a['table'].items():assert good(a['n'],F,w,9)and norm(w[u]for u in V)==k
+ print('B sparse split, six ports, every non-unanimous pattern',a['n'],len(F),list(map(len,P)),len(V0))
+def cap(z,a):
+ P,F=page(z);Q,G=page(a);M=z['fold'];V=z['ports'];R=z['roots'];N=z['mixed'];H=z['cap']
+ assert len(M)==27 and len(set(M))==25 and all(M.count(M[u])==1 for u in range(21))
+ assert len(N)==2 and sorted({M[u]for u in a['ports']})==V and len(V)==4
+ B=[lift(W,M)for W in Q]
+ assert {set0 for set0 in N}==set(H[0])&set(N)|set(H[1])&set(N) and set(H[0])&set(H[1])==set()
+ C=clique(R)
+ for j in (0,1):
+  U={u for f in B[j]for u in f}
+  assert len(set(H[j])&U)==1 and (set(H[j])&U)<=set(N)
+  assert P[j]==B[j]|join(R,H[j])|(C&P[j])
+ assert F==lift(G,M)|C|join(R,V)
+ assert len({z['display_word'][u]for u in R+V})==7 and good(z['n'],F,z['display_word'],9)
+ # The folded query sites still cover the whole exact-nine
+ # donor; caps attach at different literal sites on each sheet.
+ print('alternating actual overlap',z['n'],len(F),list(map(len,P)),7)
+def head(z,a):
+ P,F=page(z);r=z['base'];cap(r,a);_,G=page(r)
+ assert F==G|join([z['head']],r['roots']+r['ports'])
+ assert len({z['display_word'][v]for v in r['roots']+r['ports']+[z['head']]})==8 and good(z['n'],F,z['display_word'],9)
+ print('alternating outside head',z['n'],len(F),list(map(len,P)),8)
+def relay(a,b):
+ P,F=page(a);z=a['base'];cap(z,b);Q,G=page(z);M=a['mapping']
+ X=a['shared'];assert (set(M)&set(range(z['n'])))==set(X)
+ assert len(M)==27 and len(set(M))==25 and all(M.count(M[u])==1 for u in range(21))
+ assert sorted({M[u]for u in b['ports']})==a['relay'] and len(a['relay'])==4
+ T=list(map(E,b['pages']))
+ for j in (0,1):
+  W=lift(T[j],M);assert len(set(X)&{u for f in W for u in f})==1
+  assert P[j]==Q[j]|W
+ # This is precisely a clause from the fully checked 6-site
+ # table, with two opposite ownership identifications.
+ assert F==G|lift(E(b['edges']),M)
+ print('two-site alternating attachment',a['n'],len(F),list(map(len,P)))
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as f:Z=json.load(f)
+ B=Z['six'];split(B)
+ for a in Z['caps']:cap(a,B)
+ for a in Z.get('heads',[]):head(a,B)
+ for a in Z.get('relays',[]):relay(a,B)
+```
