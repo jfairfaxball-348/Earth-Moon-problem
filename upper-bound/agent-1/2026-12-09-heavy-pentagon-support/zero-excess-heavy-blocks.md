@@ -14,9 +14,9 @@ Other light or smaller heavy blocks and supports with positive degree excess are
 Let T be the noncut low core (proper block) or whole low component. Its order r is four, except for the whole pentagon where r is five. The high support A is the same actual set at every site of T. A repeated colour in A lets an eleven-colouring outside T extend through T: it leaves enough colours to colour the clique, or three for the path/cycle, with at most one further loss at a path endpoint due to the cut vertex. In the clique cases T has an entirely common outside set W; W=A for a whole block and W=A∪{z} for a proper endblock with low cut vertex z. A repeat anywhere in W also suffices in those clique cases.
 
 Fix the colours outside T∪S, where S=A, or S=W in the common-boundary clique case. The list at a site v∈S has size at least `r−1+d_{G[S]}(v)−(d_G(v)−12)`, hence strictly greater than its internal S-degree by the degree assumptions (z has degree 11). If nonadjacent sites share a list colour, precolour both and greedily extend over S, then over T, a contradiction. Thus lists on independent sets are pairwise disjoint, and each colour occurs only on a clique of S. In particular
-[
- (r-1)|S|+2e(G[S])-sum_{vin S}(d_G(v)-12)le11,omega(G[S]).
-]
+
+`(r−1)|S| + 2e(G[S]) − ∑_{v∈S}(d_G(v)−12) ≤ 11·ω(G[S])`.
+
 For S=A and r=4, a nonadjacent pair has sum of A-degrees at most five, and an independent triple has sum at most two.
 
 The [independent-set blocker count](mixed-charge.md) gives `∑_{v∈Z}(d_G(v)−12) ≥ (r−1)|Z|−11` for independent Z⊆A (clique or pentagon). Hence α(A)≤3 if r=4, and α(A)≤2 if r=5. Use also the elementary bound α(A)≥|A|²/(|A|+2e(A)) explained in the mixed-charge note.
