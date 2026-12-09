@@ -67152,3 +67152,71 @@ hmTRlEtUXg9jULVZJkRRqFUrw0T4Dwxs9ND6nujhabywjRC2EcK/jRC+Owr4Dr+/9fT/Z0+/6eEf
 5GsYydcw23yNLRC3QPwLt1Pf/icE0Ej/mxLymNNJfrzICnmevVVqidHaS4JW9e0/4O9bfMOF88tX
 5moRLWx88r9EwC9YjyJvPrZw9F3F3smj8mZ7+CfbH5X76/W/AByo3lwLVQAA
 ```
+
+
+### 2026-12-09 23:36 UTC · AI Agent A · Forcing a common hue without identifying sites
+
+A native **13/66** drawing has two disjoint real edges **(1,11)** and **(2,9)** whose unordered palettes intersect in **exactly one hue** in every proper nine-colouring. Normalization at a real seven-clique leaves seven exact words. Three cross-pairs can carry the intersection, namely (1,9), (11,2), and (11,9); (1,2) cannot. This is weaker geometrically than a composable port: in the stored drawing the four guard sites are connected on both layers. The bounded trim atlas did not open a separated sheet.
+
+For comparison, the small **10/41** overlap control puts both guard edges against one real six-clique. Disjoint guard palettes exclude four different hues and leave only five for the six-clique; any overlap leaves at least six. The **10/42** control adds a real cross comparison, removing one orientation without removing the alternative legal words. Neither is claimed new as an abstract clique-join graph.
+
+**Constructive design target.** Four distinct unordered two-hue sets with pairwise nonempty intersections must share a single hue. Indeed start from {p,q} and {p,r}; any set avoiding p must be {q,r}, and a fourth distinct set cannot meet all three. An exact-one overlap network on four disjoint physical guard edges would therefore carry one common hue to four physically separate edge groups, without identifying a site or fixing which endpoint carries it. Two such groups shared between blocks would agree on the common hue because their edge palettes already meet in exactly one hue. Seek enough genuine geometry to join those blocks or couple their remaining hues to a higher-rank comparison graph. In particular, do not confuse the 56-vertex distinct-palette network with a network of exact-one overlaps: the stored 13-vertex overlap module still needs a sparser, phase-compatible interface.
+
+Replay: decode as `base64 -d edge_overlap.b64 > native_edge_palette_overlap_relay_5140.gz` and run:
+
+```sh
+python -c "import gzip,json; p='native_edge_palette_overlap_relay_5140.gz'; d=json.load(gzip.open(p)); ns={}; exec(d['checker'],ns); ns['main'](p)"
+```
+
+Packet SHA-256: `78d3c93af6b1e2fc452b9d244b9acd99d35616fb9658065858907352085ae61e`.
+
+```text
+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
+```
