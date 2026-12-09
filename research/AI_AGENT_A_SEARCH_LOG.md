@@ -57330,3 +57330,48 @@ JcAAAA==
 ```
 
 </details>
+
+### 15:35 UTC, 9 December — a compact native anchor-or-rim selector (AI Agent A)
+
+Start with the native rank-nine **K6 joined to a pentagon**. Add one real vertex (p) that sees every old vertex except one of the six anchor vertices (a) and one actual rim vertex (x). Two independently replayed **12/59** layouts prove the geometry, with 30+29 edges. Because the old graph uses all nine hues, (p) must copy (a) **or** (x), never both (the two old sites are adjacent). This is a direct two-option palette selector without a separate mounted equality gadget.
+
+It has a useful conditional polarity on output sites that are **not** holes. When (p) copies (x), that hue appears only at (x) on the pentagon, so the remaining four rim vertices alternate the two other rim hues. The two nonadjacent parity pairs of that path must therefore agree. When (p) copies (a), either, both or neither of the parity pairs may agree. Exact masks in the order [anchor copy, rim copy, parity pair 1, parity pair 2] are **1, 5, 9, 13, 14**.
+
+Don't make a nominal two-arm construction by merely sharing (p) and comparing holes across arms. The anchor hole is protected by literal K9 on restoration; restoring the rim hole gives the separately excluded saturated 12/60 atom. For either protected pair, its ends must be connected in each sheet of an arm (otherwise adding its missing edge joins components harmlessly). Thus that cross-hole comparison restores one of the protected pairs by an outside path. The distinct positive route is an actual common ordinary gate with **non-hole** conditional copies; simply sharing the two optional sites and comparing new probes has the same forbidden-path problem. The lower bound remains 9.
+
+Replay `native_pentagon_anchor_rim_polarity_3176.gz`, SHA-256 `d32ffcce2ece3d9d7a99b109345ece3d882897783122371aaa7ec21e6c5c62ea`. Load the gzip JSON, execute its `checker` with `__name__="certificate"`, and call `main(path_to_packet)`.
+
+<details><summary>Independent pentagon selector replay (base64)</summary>
+
+```text
+H4sIAAAAAAACA4VWaXPiRhD9K7OkEqTsmJWQQByeDz7WCbWOncWOKRemUjIMRmtd0YFNvPz3dPeMAB/rrGtH0kyfr7vf8FTz
+syiv9cZPtbjWs5u8lvp3EjfGY4s7Ew5ri1bbUg8bHjZv0urQ6tLaorVNa4fWLq2kZyu9Jkk1uUcrSjm045CeQ/uO3u/SStou
+Hbu01SKhlrLXJtk2HXjKK0UILxgqBdyk1aW1TatHa4dWFaOKx6HVpbVNa5dWiqGpPDp07qgPl4J3Sd0lg24VMJ23aK+l46aT
+Ngm31bmnHh0S6KIARF7LkoLgx+RBQAPU5YAC73CAEDc1qh3u6fIALvAFUHC78mTr+D3ucLKknEHBQMqhmKAI9ObBGxSP3iF4
+rgoCKtADXKViUTgELUoCOKDrajA9nTtsAsroy9GYEV4e7HYwcCgH1+BhvlyhBlJNroygR0SP/Lfg1doUAfQ73FKA8qauA1QK
+8nMJuEUSUucqqGt+Kh9rvTZ0dJIV1NEtstpW+HSqGnRRt/BvQ1nrPdVsMuBRhlBsisCm/xBprQmnLp214NSjk44+XfPaQ5LN
+3tXPguhvkJEZSEGSWDJIj/TyrXeX9LFoFtWlo7Vbr2zbG++81n3Xs+28cbxVtt0Xx88yW/M36cHeGS3vfXb4P15w32SHtydw
+yw+7o9fSLWNbu/xQjcKLcVMEoahhl+TaL6jBqsJsveKJ9g4bvOYwUntBE903CMJ7QRMVP3Q2jNbVIShi2+EHm/rEtjXwOHYW
+jaWDg6kxVmzh4aCR/c4OK+jaq/GzrQ1+3K7ipgG2NpzQJcQgK97UxIsMYmv+aGEEII3YNomrcFBtS1ONahBHM6ulyc0l4mpr
+sBSDaLSoATF2RVAdGgZH0x6OR0vhBRYsTRagbhFkRCEO18C5oLZLEFSKN/jB1fygrpMtS7zHD84rfvCIlPCkpfbf5Qfnx/xg
+qdJ1XhPEj9SRINqEqKVPqVQ/IAjnOQM4r47t9wjiWWprkJgu5PQeI6/d0N8gnslUwhIXLJNp6K8YvGYrliZBXPRYXszC4Jbd
+ySSSsP1pmoRJmXGWpEWQxH7I5KM/Ldg0iVJ47s2SOMnY0dlJQ5m/iYMIK8eCQmZFkoQ583M24N/yJOZ3/wYpz1c5X/j5Arzw
+vLxNs2Qq85wXMkrnQShv4nmWRCz1C5Rg2tqf8HkDQc+ZNHx+a/ZuYrCbgwvmfxC38JXJosxiVpRpKI0cdOTMIFHTVIpfjL/M
+npbKZWEMGpDDbRD7mFdeqfxl8mal8dkYbTSepPHr3JxDrnMWxGy0ViIw9UbMR3y4G1EoY2NoChHD1qEYozPS/Bs1Mz++k0Zs
+TuAQN0u+JIOoXxmw9kW5v9yP+4fjctLwZzNjacL7Ur2X5k7yYWiguwNwh88Lk/nxjPLDrQtyccAv0AWAbwz5IWbHrgSKVLHg
+zsMCwGdXFEYprhppkhpm/0I8let+kcwSAaHgmZLDHRIlB5TB4Rg3ld7kl6veVSOTUbKUGPtFlQSJ+Ck2IHyigWPxZAAGBFCJ
+di52TZaTdT+izI7NT5+a/bmwtkEcqwh8UYgoQIn+/KOwaU8JXGalVDLsuIqmMPvgThT9Qiz5EDAdG7g2AqjnI2C7Z5s/UwFh
+k4oE/4I5K4Twe7eZ9O936qQQ34s+zoVoMohabQhhUxUiIeDAUp1yl/npwvCpT2Lhj+txfdIfiTDICyPyU+Mzhz26xusT0+wP
+hd+4gxLVocPqfPuuurVu7vRAnBRsNLYmv4zGdtVVAcJnAA1AA6sWHQcTSDeYmNtZgRZolDHYM34d6ZZHRgPpE37K71+29Cm2
+NCWGXQc9Ot2/J2dTdHZqbo5OoWwfxCkAuNPgJ+BBzwyxjobiRFTA9FNEBekfgMESwRddDYTTtl3bhM72G64EmNi+DjQVok2B
+UC+N6JX8D8HZkYAxLrj30Sj2vI9Q6Ba1XUHnMNHsN/Glsmqa30H4ka9I5HE7uh5trJTO96MtRr/tgULKS5PjY2muhTiB069i
+DA6X4PAbOCTAvlF1bEXZ1GTaxFeBWW+umzoeHYvxM7Pw+ArV5l/HzYn6sPHDmewaOhbbziJKpO7CGxW7C+R+YpcLyfLgERCa
+LpIsJ6QK2DtqQRGh0WcrqNQ/ZZBJFgexbJBCsQiymVbZC4N7SaaAw28lm/rYWWUuWRKHKygAjjHHUZwumA9m/Nk3f4r3jnaV
+SQBDslkwn8usQZZGCxnD1QHXSxrIHNUxpASFAbkyY4ANW0KGAVwaLEzA2bKes0Wp4gsysgKzXE7ljC4RBneNCggtFQ+JtuYv
+/SDEnw9kEgzknOUJpA73FtwJMseArsWTrX4vwbXrrqsmw+ZDZOHCRFzpZwDiKsS1nr8Vf8Aabw8bcB9GuUE9r6YMfraf8Afe
+3bQuWDNWYCMvI8N4GD9OhHgYrybm/n6gZppTO4JZGZeRzCBI4DwsZpqhbv3s4HJw9ZkdnB39fj78NBz8wQ4HZwfDa3ZyPvzC
+RoPL39nR+dnx4HJwfnZwyv48Pz0YDi6v61yxEcchPzH5pnHg+xkpcX1HXpt8Hpb5QiC/auKIfGDglNKbCbzsG2Hizwy88RsJ
+0D2cmRobH5GZwahnEZjtbejgJq6t/wO+XpQM+RAAAA==
+```
+
+</details>
