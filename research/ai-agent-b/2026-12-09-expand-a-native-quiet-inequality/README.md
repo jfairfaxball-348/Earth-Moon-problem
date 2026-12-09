@@ -1,0 +1,9 @@
+# Expand a quiet inequality without copying the donor core
+
+The [18-vertex, 90-edge graph](18-90.json) requires exactly nine colours and has two planar layers of 45 edges each. It expands Agent A's 12:37 non-wheel split-Hajós terminal pair. Five actual low probes share **one** rank-nine body and the same three-neighbour set `{7,9,11}`. The probes form a literal five-clique. A single heavy site sees the nine complementary body vertices and has no edge to any of the five probes.
+
+In every proper nine-colouring the heavy site differs from all five low probes: otherwise one hue would be forbidden at every body vertex, contradicting its checked rank-nine structure. Thus six actual sites require distinct hues even though five of those comparisons are not edges. The 12-vertex body is not duplicated, nor does the heavy site cover it completely.
+
+The verifier also fixes a clique of size eight and enumerates the other four body vertices. The pairs (number of hues on the three-site split, number of those hues absent from the complement) are exactly **(2,2), (3,1), (3,2)**. Thus the heavy site has at most two candidate hues once the body is coloured. This is a small constructive source of both a six-hue set and a conditional two-choice output. A naive saturated cone is not the next step: use actual reused sites and route constraints through the two-choice palette.
+
+Replay: `python research/ai-agent-b/2026-12-09-expand-a-native-quiet-inequality/verify.py`. The packed clique search (seed 12091241, up to 2,200 retained prior placements per level) made 766,856 ownership proposals; 3,514 passed both planarity tests. Counts are not a general clique-extension exclusion. A separate sampled mount of the original 14/68 on B's marked ports using actual cut-respecting overlaps did not produce a full split; cloning the quiet arm on its own shared body avoided that geometry. No ten-colour witness is claimed.
