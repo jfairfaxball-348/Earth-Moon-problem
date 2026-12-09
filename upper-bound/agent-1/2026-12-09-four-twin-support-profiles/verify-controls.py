@@ -38,25 +38,35 @@ def components(E,S):
             for a in Q:N[a]=Q
     return N
 
-for name in ('connected-control.json','triangle-free-control.json'):
+for name in ('connected-control.json','triangle-free-control.json','triangle-free-c7-control.json'):
     z=json.loads((D/name).read_text());P=geom(z);E=set.union(*P)
     T=set(range(4)); A=set(range(4,12))
-    assert z['n']==12 and len(E)==42+(2 if name.startswith('connected') else 0)
+    assert z['n']==12 and len(E)=={'connected-control.json':44,'triangle-free-control.json':42,'triangle-free-c7-control.json':45}[name]
     assert set(I.combinations(sorted(T),2))|set(I.product(T,A))<=E
     assert all(sum(a in e for e in E)==11 for a in T)
     C=[components(q,T)for q in P]
     B={a:[{min(C[i][t])for t in T if (t,a)in P[i]}for i in (0,1)]for a in A}
     F={e for e in E if set(e)<=A}
-    assert F=={(a,b)for a,b in I.combinations(sorted(A),2)if all(B[a][i]&B[b][i]for i in (0,1))}
+    forced={(a,b)for a,b in I.combinations(sorted(A),2)if all(B[a][i]&B[b][i]for i in (0,1))}
+    assert forced<=F
+    if name!='triangle-free-c7-control.json':assert forced==F
     if name.startswith('connected'):
         assert all(C[i][0]==T for i in (0,1))
         assert F==set(I.combinations(range(4,8),2))
         w=z['word8']; expected=8
         assert set(I.combinations(range(8),2))<=E
-    else:
+    elif name=='triangle-free-control.json':
         assert not {e for e in P[0]if set(e)<=T}
         assert F=={(4,6),(5,6),(7,9),(8,9)}
         w=[0,1,2,3,4,4,5,4,4,5,4,4]; expected=6
         assert set(I.combinations([0,1,2,3,4,6],2))<=E
+    else:
+        assert not {e for e in P[0]if set(e)<=T}
+        R=z['cycle']; assert len(R)==len(set(R))==7 and set(R)==A-{z['isolate_on_W']}
+        assert F=={tuple(sorted((a,b)))for a,b in zip(R,R[1:]+R[:1])}
+        w=[0,1,2,3]+[4]*8
+        for a,c in zip(R,[4,5,4,5,4,5,6]):w[a]=c
+        expected=7  # The join of a four-clique and an odd cycle needs 4+3.
+        assert not any(not set(I.combinations(S,2))&F for S in I.combinations(sorted(R),4))
     assert len(set(w))==expected and all(w[a]!=w[b]for a,b in E)
     print(name,'planar pages',list(map(len,P)),'exact colours',expected)
