@@ -80381,3 +80381,10 @@ ju8v16UQKT+ktgUDWRO8jVmwI+hNl8YohIB7Km5nUoQAEtgNiGw4RigJAgX0ngPJS2JzhKDtejYBoRBE
 kg+S2yUT82v5rnw8E+7nRRabAftfvZoOrkavXqXp0atXOIBXr47w7ZLjW7xbnNKw4MfJ4Pr1DVq8X6bN9f8AtXQ/
 nCaLAAA=
 ```
+
+
+**14:38 UTC replay addendum.** Before activation, each 23/119 board has a proper eight-word. Each of the two equality conditions is essential for its XOR: release just that condition and both formerly forbidden settings 00 and 11 have explicit nine-words while the other condition still holds. Checked all ten words against the full edge sets. Receipt rows are `[[board, released_pair_index, common_output_bit], SAT, word]`, with board order as in the preceding packet, activation pairs sorted lexicographically, output pairs (0,1),(2,3), and released_pair_index = -1 for a standalone eight-word. Edges and rotations are unchanged. The JSON bytes below have SHA-256 `f0fb4daaefbfeeb6f1ec5f096aade39d918c4acee6f2b3300a7db040f565a4e0` (no trailing newline).
+
+```json
+[[[0,-1,0],1,[4,6,0,5,4,4,2,3,7,1,1,5,0,7,4,1,3,2,0,5,6,0,3]],[[0,0,0],1,[6,4,8,0,2,5,6,1,7,3,0,1,3,7,6,2,5,3,1,0,4,1,8]],[[0,0,1],1,[4,4,8,8,2,6,7,0,5,3,3,0,1,7,6,2,5,3,1,0,4,1,8]],[[0,1,0],1,[1,4,3,0,8,8,7,2,5,3,0,6,1,8,7,3,6,5,2,0,4,1,8]],[[0,1,1],1,[1,1,0,0,8,4,3,6,5,2,2,1,7,4,5,3,2,7,8,6,0,1,8]],[[1,-1,0],1,[5,6,0,6,0,1,2,3,4,7,6,3,7,0,2,4,7,3,6,5,1,2,2]],[[1,0,0],1,[6,5,8,5,0,1,2,3,4,7,5,6,8,0,3,7,4,2,5,8,1,7,8]],[[1,0,1],1,[5,5,8,8,0,1,2,3,4,6,7,3,5,6,4,7,3,1,2,5,0,2,8]],[[1,1,0],1,[7,8,7,5,0,1,2,3,4,6,5,3,7,4,3,6,0,2,5,7,1,8,8]],[[1,1,1],1,[7,7,5,5,0,1,2,3,4,6,6,3,8,2,6,1,3,0,5,4,8,7,8]]]
+```
