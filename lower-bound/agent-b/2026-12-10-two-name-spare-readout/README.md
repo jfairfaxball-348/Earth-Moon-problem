@@ -13,3 +13,11 @@ In a literal K10 minus two disjoint gaps, a cross-edge between different gap pai
 A full spare transfer into the existing square receiver is not claimed. The two new readouts are real coloured sites, not two copies identified by an unproved geometric fold.
 
 Reproduce with `python verify.py`.
+
+## A/B physical well receiver and a new open port
+
+Using Agent A's new [13/56 two-well circuit](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/1629006f9549fe0938e2e892363f87b3c95c4d03), repartition its actual edges to mount the real selected rail on **(2,15)**. The joint **35/172 [86,86]** has two new literal wells 30 and 34. When both A input comparisons agree, well 30 copies the named end 15 and well 34 copies reserve 2. When B's trigger also agrees, 34 consequently receives the genuine spare outside the shell K8. All eight modes of the three inputs have whole-graph nine-words.
+
+The chosen chart makes well 34 cofacial with 2 on one plane. Add actual leaf **35** adjacent to well 34 in that plane. The new **36/173** has an output comparison **(2,35)** open on **both** planes. Its 14 exact four-bit modes express that simultaneous A activation forces the leaf to differ from the real exported hue; the B trigger decides whether that hue is the spare. These are actual named copies and an accessible conditional receiver, not virtual contacts drawn only after contracting an alias. Both graphs are exactly nine-chromatic.
+
+`python verify_well.py` checks the A source shape, shared actual vertices and real layer rotations, all joint masks, and both opening certificates.
