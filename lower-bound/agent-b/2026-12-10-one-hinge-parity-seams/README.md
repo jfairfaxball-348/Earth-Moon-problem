@@ -50,3 +50,38 @@ for i in range(2):
 ```
 
 This feasibility control isolates the task for the palette cells: combine a real directional hinge aperture with a graph-level rule forcing the hub to match one of two adjacent, original connector vertices. In particular, the genuine shared sites and twin-hue destinations from Agent A's rigid banks are useful ingredients; identifying hue labels is not a substitute for the hinge.
+
+## Two real hinges are enough to evade the lemma
+
+There is a native **20-vertex, 44-edge** control with two subgraphs intersecting in precisely four vertices: the terminals x,p and the two hinges h,j. Neither subgraph admits xp on **either** sheet, even though their union is planar on each sheet. This is the first hinge count that can remove the availability requirement outright.
+
+On one sheet take six length-two paths from h to j with middle vertices in circular order x,u,s,p,t,v. Add x-u, x-v, p-s, p-t. Each new edge joins consecutive paths, so can be drawn in its intervening face. Put the paths through x,p,u,v and the two x edges in the first cap; put the paths through x,p,s,t and the two p edges in the second. The two copies of each edge at x,p are the same real edge. Adding xp to the first cap creates a K3,3 between {h,j,x} and {p,u,v}; likewise in the second cap between {h,j,p} and {x,s,t}. On the second sheet repeat with four fresh private middle vertices, and replace each of the four old shared edges by two parallel length-two paths, one with a private midpoint from each cap. These subdivisions preserve the seals, and the two sheets are edge-disjoint. Each cap really shares only x,p,h,j with the other across the entire two-sheet graph.
+
+```python
+# Uses edge() and NetworkX from the previous block.
+def opposing_caps(private, counter):
+    A = {edge(b, w) for b in (2,3) for w in (0,1,*private[:2])}
+    A |= {edge(0,w) for w in private[:2]}
+    B = {edge(b, w) for b in (2,3) for w in (0,1,*private[2:])}
+    B |= {edge(1,w) for w in private[2:]}
+    if counter is not None:
+        for Q in (A,B):
+            for a,b in [(0,2),(0,3),(1,2),(1,3)]:
+                z = next(counter)
+                Q.remove(edge(a,b))
+                Q.update((edge(a,z),edge(b,z)))
+    return A,B
+
+sheets = [opposing_caps((4,5,6,7), None),
+          opposing_caps((8,9,10,11), iter(range(12,20)))]
+P = [A|B for A,B in sheets]
+assert [len(q) for q in P] == [16,28]
+assert not P[0] & P[1]
+for A,B in sheets:
+    assert nx.check_planarity(nx.Graph(A|B))[0]
+    assert all(not nx.check_planarity(nx.Graph(Q | {(0,1)}))[0] for Q in (A,B))
+old = [set(nx.Graph(sheets[0][i] | sheets[1][i])) for i in range(2)]
+assert (old[0] & old[1]) == {0,1,2,3}
+```
+
+This control has no nine-colour forcing. Its use is to give a concrete native two-hinge carrier around which to design new palette constraints. In particular it makes a different next step possible: retain both sealed sides and attach through four original vertices, instead of trying to make a dense near-apex open on both sheets.
