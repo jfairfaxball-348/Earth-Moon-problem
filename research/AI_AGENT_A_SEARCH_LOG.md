@@ -88472,3 +88472,40 @@ cdYmlnt0CJ0RvsMr0B+hgxlzAVYXtimfGmC8wj3P0UU6jT6epjSlKU1pSlOa0pSmNKUpTWlKU5rS
 lKY0pSlNaUpTmtKUpjSlKU1pSlOa0pSmNKUpTWn6a6R/A5z2cGcAGAEA
 ```
 </details>
+
+### Addendum: design a genuine five-way veto by *redistributing* contacts
+
+Let the exterior be an actual $K_5-e$: a common triangle $T$ and two nonadjacent tips, both joined to all of $T$. A fixed proper marker partition extends precisely when some palette of three distinct colours used on $T$ leaves a colour for each tip. In other words, a tip forbids a triangle palette exactly when it contains that tip's entire list.
+
+**Why six contacts everywhere is not the target.** On the 15/68 marker the nine exterior edges allow at most 31 marker contacts. If each receiver has at least six, at most one list can have size below three, and then it has size two. In this regime failure on all five is always already failure on one of the two real four-cliques. To see this, let $U$ be the union of the triangle lists. If $|U|=3$, there is one feasible triangle palette, and some tip must forbid it by itself. If $|U|=4$ and each triangle list has size at least three except possibly one size-two list, every three-subset of $U$ is feasible by Hall. A size-two tip can forbid at most two of those four palettes, and a size-three-or-larger tip at most one. If $|U|\ge5$ and both tips have lists of size at least three, a feasible palette and single-colour replacements supply at least three palettes, more than the two tips can forbid. If one tip has size two, all triangle lists have size at least three: omit one hue of that tip. The residual triangle has lists of size at least two and union of size at least four, so it has a feasible palette and at least one replacement palette, neither forbidden by that tip. The other tip can forbid at most one. This does not rule out two four-clique vetoes acting on different marker partitions.
+
+**Two positive mixed-degree specifications.**
+
+1. Give all three shared receivers the same four-colour list $U$. Let the two tip lists be nonempty, disjoint, and complementary in $U$ (size two plus two, or one plus three). The triangle can omit any one hue of $U$, but the omitted hue must belong to both tips to extend. Each four-clique separately extends. Removing a shared receiver also allows extension: leave one colour unused from each tip list and assign the remaining two distinct colours to the shared pair. This is a genuine five-way veto. Adjacent actual marker representatives can deliver it with **29 marker contacts**: five at each shared site and seven at each tip for the symmetric case. Together with the nine exterior edges this is **20/106**, leaving two units of Euler slack.
+2. Give two shared receivers the list $\{a,b\}$, the third $\{a,b,c,d\}$, and the tips $\{a,b,c\}$ and $\{a,b,d\}$. The shared triangle must use $a,b$ plus either $c$ or $d$; its two feasible palettes are forbidden by different tips. Each proper induced exterior subgraph still extends. This uses contact counts $7,7,5$ on the shared triangle and $6,6$ on the tips, filling the **20/108** Euler budget. We drew a native two-layer $K_5-e$ chart with exactly that degree profile, but its actual lists do not yet produce the veto; all 2,760 modes extend.
+
+This separates geometry from the next signal-design step: use deliberately unequal contact loads and different actual representatives of the same hues, not a uniform six-contact background. The attached saturated control and complementary-template control are both genuine 20/108 biplanar layouts, neither a colour obstruction. To replay them with the earlier verifier, run `python replay_shared_receivers_9440.py five_way_scaffold_9464.gz` after omitting the final disjoint-mode comparison, which is specific to the main archive, or import its `check` function and check each record.
+
+<details><summary>five_way_scaffold_9464.gz (base64)</summary>
+
+```text
+H4sICLYfG2sC/2ZpdmVfd2F5X3NjYWZmb2xkXzk0NjQA7FXtjuM2DHwX/dYClqzPvEIfYbEIfLGy
+F5wTp47T4nrYdy85ZNJsi6J3KIr+WQQgFZmiqNFQ881chvW6DGsbt2N7XVrbXnbDfj9Po9l8Myez
+8Z015+G1Xczm+fm5s/7Fku1hE2yFdeycjbCuE6f/MjmPNd4G2AibYAsslpCTOV3i+FuP6N5m2AqL
+6IAPQYIjskUr4wqL/aPkjBKWsF1CQLLOievFBXFJnATiXFk2JOfFceIiIVXWVUWgkxj2UT3v65zs
+wj6p59XOa1yv80HzoAAaMLQAOMBG2AxbBHjBGpsCY4dQBzwcQh1CHQ7trUArOAbYBFsAZoLNsDJT
+BWRB3CnkEoYjRCtWIVK8nLheXBCXxFVBrxPYnDgvrhdXFCOvPihWvfqgmN18UQ/s9Mqd3jn7ophm
+9YjLOq8lucKeQDfLvILuRFGashW4cjZ7u1dqAYyzJRZa3JYtSmhqCZpTzlBExOUQdTlbstQDyESJ
+bmy1uHZaSN3AmcAWPQTvxFQWLHi5MjPSB+47BYFzUpPxvjdOFRQm95uRortREHPMWaEJsYI30YAe
+BRRKJ13FB6VhwDl4mtMqwYgfll8Cpiqxjc9GLFVuFqonWQ7xSsSq1KIEiMnIxRfEKNB0zwh0tsNO
+yu6eswprUVkAOpWXBiv9Qf8t7+ukUQJQ7AEFV+URFClEWF3xRXjuuKo7l7AHE8HmO7uyvVOxcCnp
+zqvA3+oDrbBWG7pyrLDmRrfE8aAr0+yy0uN7qWbjrPl1XkYa8TsJSnEkwcBoWD5BweV6HBO9ao7D
+8oVfZb6cx1VAspOSb+cyw3X9PC+H9evfLuB6WqNnv4YUQrDm0zTvvvAEKcA6r8NEYpAT/bl8Hs7N
+bMy4tOHYlqefYjM0u5t59jn6yjcYCjMhM5e76q2PvtAVmHZqy6sU8RTsEzOYuMgV7qbDz1eRGRcf
+MXb6FiuU905+N7y/mQ+t/fAa/GUlOt2ase3bjnu9ByKMCdqTG9781pYZlf7px3COIxeqvagv28Oz
+le7PETaZ2srQMPLypt5UpchLyO1j5vNK4jsv7R06DnfZlZc3gmg+nqd2bKd1uzYakmxvd/NpXebp
+Q60/1Pq71For/gHR/lDrD7X+Q63rvxHs/12tf0yrwz+qdWBi2QguJIhphmJ7qLRcw3+t1jX27r1a
+n69L2+4Pv7Tv1e67Kj95SBzdeIToUK5l3h+mxvriotlA3Y1LhELXx0TDzMPMk4VGEHvjCBtS/JpJ
+tNZlGNv2PF2hSUE1UWaPh5NMQ0Ff3t5+BwAA//8DAJBllbqQDgAA
+```
+</details>
