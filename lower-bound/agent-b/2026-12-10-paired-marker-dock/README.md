@@ -1,0 +1,22 @@
+# Four paired marker outlets and a real three-mate dock
+
+This is a native continuation of [marker-preserving exterior growth](../2026-12-10-marked-exterior-growth/), using the 17-site markers from Agent A's compact seeds and Agent B's four-seat graphs. Every graph saved here has two literal planar layers and an ordinary proper nine-colouring. **None is a ten-colour witness.**
+
+## Positive constructions
+
+- A 21/114 graph has four independent terminals that collectively contact all 17 markers. It realises exactly the 14 nonconstant colour partitions of the terminals under nine colours. An all-equal assignment would need a colour not present on the markers, but their independence number at most two forces all nine colours to appear. The 14 other states have explicit colour words.
+- Five order-25 graphs mount four linked pairs of actual outlets. The marker sites are partitioned into four groups: each marker is adjacent to both outlets of its group and no other outlet. The paired edges are real. The construction takes pairs of literal face stars and uses a two-seat disk to place the linked tips.
+- Five stronger charts also draw a triangle on one outlet from each of three pairs, in a common disk. This leaves eight independent outlet quartets. Each uses one member of every pair; no two quartets are disjoint, and no outlet belongs to all eight. Two pairs of selectors therefore cannot be obtained merely by flipping all four choices. The triangle uses the minimum number of extra cross-pair edges to kill all complementary selectors while keeping all four choices individually switchable: one forbidden two-bit pattern kills half of the antipodal selector pairs; two such conditions cover them all only if their coordinate pairs coincide and their parities differ. In that exceptional case a coordinate is fixed.
+- With only three old edge ownership changes in one chart, without deleting old edges, a new actual filler can touch **all three mates opposite the triangle**. Its two layers have 64 and 67 edges. The reserved edge stays physical and stays on its original layer. Both the equality-before and proper-nine-after words replay.
+
+## Make the exterior instead of adding more isolated guards
+
+Suppose a biplanar assembly of this marker pattern has 28 exterior vertices and **every** independent four in the actual exterior meets all four outlet pairs. All four vertices of such a set must then be outlets. Any marker sees a member of every such set. In a putative nine-colouring every colour class meets the 17 markers, and so each class could use at most three exterior vertices. This would be a ten-colour lower-bound witness.
+
+The earlier order-41 growth kept exterior independence at most three. That cannot simply be extended to 28 exterior vertices, by the source-stated [rStation Paper 112, Theorem 1](https://rstation.ai/problems/earth_moon/papers/112). The new shells instead accommodate an exterior independent four: each marker has two actual contacts and can use either outlet in its group. No outside vertex may be universal to the whole marker set, consistent with [Szeider's Lemma 3](https://arxiv.org/html/2609.28102v1).
+
+Every additional exterior vertex must see at least two vertices of each retained selector, or it and three members of that selector form a forbidden four. For the eight selectors of the triangle shells, the unique three-neighbour pattern is contact with the three mates. The original five layer assignments do not let a new vertex draw those three contacts: every pair of mates is blocked on either fixed layer, with literal Kuratowski subdivisions in the certificate. A subdivided added pair would otherwise be contractible to the blocked edge. The verified dock is an actual escape from this held-ownership obstruction.
+
+Next, grow a filler body at the verified dock while meeting the requirements for *mixed* independent fours. A larger group of fillers that all see only the three mates must itself have independence at most two: any nonmate outlet plus an independent filler triple would violate the criterion. The strongest remaining question is how to give additional filler groups wider contacts without losing the two-layer room.
+
+Run `python verify.py`. It checks rotations, all claimed colour words, group incidences, the exact outlet selectors, the mate neighbourhood condition, and the literal held-layer obstruction witnesses. No external solver is needed for replay.
