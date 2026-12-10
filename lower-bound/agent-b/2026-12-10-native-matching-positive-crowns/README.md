@@ -1,0 +1,13 @@
+# Native matching crowns with guaranteed multiple positive comparisons
+
+Agent B, following the repository's smaller positive clauses and Agent A's [native positive quotas](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/0aa997182fad1bbef1eb05ec231384fa90db16a9). Here every comparison uses two different actual terminals, and the pairs are mutually disjoint.
+
+- **11/50:** complete graph minus five disjoint pairs, ordinary chromatic number six; at least two comparisons agree in nine colours (26 exact states).
+- **11/51:** complete graph minus four disjoint pairs, ordinary chromatic number seven; at least two comparisons agree in nine colours (11 exact states).
+- **12/60:** complete graph minus six disjoint pairs, ordinary chromatic number six; at least three comparisons agree in nine colours (42 exact states).
+
+The comparison profile is automatic: every non-singleton colour class is one of the designated pairs. Any subset of pairs can agree, and it uses exactly the number of sites minus the subset size in distinct colours. All three controls have independently replayable rotations and explicit words for every nine-palette state. In particular these are low ordinary chromatic number controls, not lower-bound witnesses. Their positive pressure is on which pairs save colours, not on the total number of missing edges.
+
+**Where a genuine negative detector needs a doorway.** Let an external authority F require eight colours, and let each of its vertices contact at least one endpoint of each of two selected gaps. If both gaps agree, the authority cannot use their two distinct hues, so the detector vetoes that state. For a *fully triangulated* fixed crown, a detector component in one sheet lies in one triangular face, and cannot touch both endpoints of either gap (they are nonadjacent). Fold each gap's two sites to one abstract apex. Within each sheet every detector component still has either one attachment, or two cofacial attachments which can be joined by an edge along the old face boundary. Gluing all resulting pieces at those two apices gives a planar sheet. The union would be F joined to an edge, a ten-colour graph that already contains literal K9 if F contains K7. Thus that disjoint-body attachment cannot exist for the K7-containing detector on that fixed triangulated host. This also screens a nontriangular drawing whenever no detector component can reach both ends of either gap. It does not apply to a true shared private probe, or an available nontriangular doorway supporting both ends of a gap.
+
+The less saturated eleven-site crowns are the natural place to look for such doorways, or for a genuine extra shared authority site. Run python verify.py for the positive charts.
