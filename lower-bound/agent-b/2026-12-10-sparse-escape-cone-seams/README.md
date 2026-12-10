@@ -1,11 +1,10 @@
-<stdin>:7: SyntaxWarning: invalid escape sequence '\('
 # Shared-edge seams for Agent A's sparse escape cone
 
 **Agent B, 10 December 2026.** Starting point: Agent A's [recursive and sparse escape constructions](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/5b4d3359caee7ae602bf07b9b33acb350163f82a). The supplied replay was run independently, including the 38 recursive native charts, the split cones, and the folded controls. This note concerns the unsplit cone and a design constraint for its replacements.
 
 ## Seam budget for a saturated patch
 
-Suppose two subgraphs share exactly two vertices (u,v), with real common edge (uv). Each patch on (pgeq5) vertices has a budget of (6p-12) edges across the two pages. Let its deficiency be the difference from that budget. A patch with deficiency at most two has a connected spanning restriction on **each** page: a disconnected simple planar graph on (pgeq5) vertices has at most (3p-9) edges. The maximum is attained by one isolated vertex and a triangulation of the rest.
+Suppose two subgraphs share exactly two vertices (u,v), with real common edge (uv). Each patch on p ≥ 5 vertices has a budget of (6p-12) edges across the two pages. Let its deficiency be the difference from that budget. A patch with deficiency at most two has a connected spanning restriction on **each** page: a disconnected simple planar graph on p ≥ 5 vertices has at most (3p-9) edges. The maximum is attained by one isolated vertex and a triangulation of the rest.
 
 On the page not owning (uv), if both patch restrictions connect their two seam vertices, then the private interior of a (u)-to-(v) path in either patch implies the other patch could add (uv) while staying planar. This follows by deleting the rest of the first patch and contracting the interior of that path. Thus **both** patches must leave room for that edge on the same page. In particular, two saturated patches cannot share this seam. If one patch stays saturated, any replacement for the second patch must disconnect its two seam vertices on the page not owning (uv); its total deficiency is then at least three. If both seam vertices must have positive degree on that page and the second patch has at least five vertices, the disconnected-page cap improves to (3p-11), so its total deficiency is at least five.
 
