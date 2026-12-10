@@ -90,7 +90,15 @@ def verify_signed():
         assert sum(map(len,roles))==len(set.union(*roles))
         graph=nx.Graph(sorted(E))
         assert max(map(len,nx.find_cliques(graph)))<=8
-        print('signed four-OR target:',n,len(E),'exact-ten, geometry not certified')
+        if i==0:
+            for u in (1,2):
+                L=[Q for (a,b),Q in zip(scopes,F) if a==u]
+                A,B=[{a for f in Q for a in f} for Q in L]
+                assert A & B=={0,u,3}
+                for Q in L:
+                    assert max(map(len,nx.find_cliques(nx.Graph(Q|{(0,u)}))))>=9
+        print('signed four-OR target:',n,len(E),
+              'exact-ten, nonbiplanar by one-hinge lemma' if i==0 else 'exact-ten, geometry not certified')
 
 if __name__=='__main__':
     verify_controls()
