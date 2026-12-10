@@ -88748,3 +88748,67 @@ if __name__=='__main__':
     for d in D.get('emergent',[]):emergent(d)
 ```
 </details>
+
+### Constructive addendum | An actual three-tip palette star
+
+I used the shared-path mechanism as a construction rather than just a test. The fixed marker mode of the genuine six-site chart has one path endpoint forced to hue 0 and the other choosing hue 1 or 4. I released hue 6 at the latter endpoint by removing its literal contact to that marked colour. A new vertex, 21, actually sees both path endpoints and is restricted to `{0,6}`. Both earlier tips remain actual vertices with their two forbidden pairs. The common path thus has exactly the three endpoint sets `{0,1}`, `{0,4}`, `{0,6}`. All three tips are needed; removing any one of the **seven** receivers restores an extension of the same marker partition.
+
+There are three distinct checked labelled graphs: 22/112 (55+57), 22/112 (56+56), and 22/113 (55+58). Each excludes exactly one of the 17,640 proper nine-colour marker partitions, and each has an ordinary nine-colouring. The verified lower bound remains **9**.
+
+**Scalable colour recipe.** Take a four-site path with successive lists `{b}∪A, {a,b}, {a}, {a,b}`, where `a≠b`, `a∈A`, and `b∉A`. Vertices two and four are forced to b, so the first vertex chooses any hue of A. For each s in A, attach an actual new tip to the two path ends with list `{b,s}`. In this model every tip is necessary and together they veto every choice of the first vertex. With k tips and nine total hues, the intended lists require 30+6k distinct-hue contacts and the receiver graph has 3+2k internal edges. With an induced fixed marker and no other support, Euler therefore requires marker slack at least 9+2k. This pattern gains only two units of cost per additional tip because the first endpoint is also freed from one marker colour. It predicts colour forcing, not geometric realizability. In the verified three-tip layouts the two spokes of each tip belong to a single layer (the distribution is 2+1). The next useful geometry is an opposite-facing or split-spoke attachment, not merely another tip into the crowded sheet. In parallel, derive an upstream invariant forcing an endpoint spectrum in **every** marker mode; growing local fan size alone does not do that.
+
+<details><summary>Labelled star drawings and exact replay</summary>
+
+Save the base64 block below as `spectrum_star_9540.b64`, decode it with `base64 -d spectrum_star_9540.b64 > spectrum_star_9540.gz`, and save the Python block as `replay_spectrum_star_9540.py` beside the standalone `replay_native_parity_9512.py` above. Run `python replay_spectrum_star_9540.py spectrum_star_9540.gz`.
+
+The compressed graph JSON has SHA-256 `bcd3094eb6741f9746e736d9ece62b14fbcdeaf5af73c2634b95c9bbf297fe30`.
+
+```text
+H4sICE8lG2sC/3NwZWN0cnVtX3N0YXJfOTU0MADsV9tOG0EM/Zc8z0M8t53hV6IoiiAFVCDVJqgP
+Vf+9x8feJaUSVCpqRYkqjdMZ22MfH4/Z1bfFw+IixrD4sr3eHRYXq9VqGeI6YE1cK9fOVVRIKFxl
+CRGpFUPmWrhWro2rK8lAEQUiUS2FgWvnSrXMg2zKhW5KsN+dqxQTtkdnlfdUKtQg2YTtiW1G9T3Y
+FRDRhLpqQSoFVZp57J7l0lRVFpd6ryDx5LKapLVE10u+n3w/mVvJ7tcDUsl9v114PX4ozAQ7cy1c
+B67NikB11kiIvlBVCJhQVagqwcoV3UBYA6tEt7JYkaiQ6CXRS6J95u9Mi+w73Spk5aLHwpMy4dsN
+3sFEM9EN7KXBm00UE9XEYKJRRNM0gMR2VXYHurnsDvgE/OCyuewOfHFJhMqTbFYIs/M4UQhIVGIx
+7o/sBzAaW6ETbE8U3RFIiQDWItDQnPZoFWw43XBcWCjwPGjBAzpFjZDLTO1AasAQPYPMPSq9QBlv
+LIStWk/kqThKYe5HOEQf6qUTCRFwmonvIYvZT3zoxhcQIrhC4xXIa1IB+xCu3o+wohFMA/VGI9L4
+j7YRjBw75b8mAuYqm0FITVldGX0bIq3qFvTUdKMzNipycGBsg8Ng5OmMChtJL1oGi9TbIKlvp7KC
+KKqfg7UQIglLJkdqZwVoYKyZoGiQivfEY6hZ3zgPjQnGlCHIzE71MDMqGArdGVTU+URLPEthYpXi
+EDXDQouJvIMqCKOP9rAg3+DvEMJWHn7dj1cdTCx6QiA0lQHxKppajkgWClnR9B+sDsft8fEAOwmL
+++34Wd92Jkt7PK/w0DSgJQOIDAs4YRAcbza4cjfCgt1huWvo5AF0jtvxesfuIFGsAvZ+MIlstC1G
+izo9DsRvPdtv7m4PR42rJQSlgWkPh1pU4+Z2vFpcVCSyfxwvd8zjOG4fDp92I+fU/KJRzK8RxfyW
+2xNy8gbXZ2+vvrmLy0fmEu24zlFXPdze3W0UwN24ud9fcUbKULNiKevv4TxA32iAej1PBul5gP7t
+AVrPg/T5ILWZ+OssfXWQ/ukUlf9ykNbfnKVpmqVOqmmWzo/HeZz+s3Eq57H6wliVdv48/VjT9Z1/
+lrK27/vLtHycb9PTufoWH6bx50n6NEYt7mTovTRGs0MQT8ao7mj4wNLh+dhj9HQovNnH6fS3/avT
+dP0DAAD//wMA8dQXX+cVAAA=
+```
+
+```python
+"""Verify the rooted common-hue spectrum with every attached tip essential."""
+import gzip,json,sys,itertools as I
+from replay_native_parity_9512 import modes,expr,lists,replay,edge
+
+def verify_star(d):
+    E=replay(d);M=d['marks'];U=d['path_order'];W=U[:4];Z=U[4:];p=tuple(map(tuple,d['target']))
+    expected={edge(u,v)for u,v in zip(W,W[1:])}|{edge(u,v)for u in (W[0],W[-1])for v in Z}
+    assert {x for x in E if x[0] in U}==expected
+    A=list(range(6));C=[6,8,10,7,9]
+    assert {edge(a,b)for a,b in I.combinations(A,2)}|{edge(a,b)for a,b in I.product(A,C)}|{edge(a,b)for a,b in zip(C,C[1:]+C[:1])}<=E
+    L=lists(E,U,p);assert L==tuple(d['target_lists'])
+    S=[tuple(h for h in range(9)if m>>h&1)for m in L]
+    K={tuple(sorted({w[0],w[3]}))for w in I.product(*S[:4])if all(a!=b for a,b in zip(w,w[1:]))}
+    assert K==set(S[4:]) and len(K)==len(Z)
+    assert not expr(E,U,p)and all(expr(E,[x for x in U if x!=v],p)for v in U)
+    R=modes(M,{x for x in E if x[1] in M})
+    assert p in R
+    X=[q for q in R if not expr(E,U,q)]
+    Y=[q for q in X if all(expr(E,[x for x in U if x!=v],q)for v in U)]
+    assert d['all_marker_modes']==[len(R),len(X),len(Y)]
+    print('SPECTRUM',d['n'],list(map(len,d['pages'])),d['all_marker_modes'],sorted(K))
+    return K
+
+if __name__=='__main__':
+    D=json.load(gzip.open(sys.argv[1],'rt'))
+    for d in D:verify_star(d)
+```
+</details>
