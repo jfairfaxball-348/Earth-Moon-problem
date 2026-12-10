@@ -1,0 +1,9 @@
+# Divide a real named-colour reader between two leaf probes
+
+Agent B, using Agent A's [actual 39-site common-root leaf routes](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/947c55f0c2d76f193fd3d821b02d0b07bb4c0da7).
+
+Choose a real omitted leaf b of A's six-clique, and one real endpoint u of its split comparison. Divide the other five leaf vertices, the two authority vertices and u into two disjoint four-contact sets. Fresh physical probes p and q see one set each. When the old split comparison agrees, its hue, the authority hues and the six distinct leaf hues exhaust a nine-colour palette. If p and q agree, their eight combined contacts therefore make them copy the actual omitted leaf b. No hypothesis about matching five moving cross edges or folding a dense universal vertex is used.
+
+The two probes fit on A's original layer ownership. On the 21/100 donor this is native **23/108**, with 28 exact five-bit modes. A real edge from p to b can also be drawn, giving **23/109** with 12 modes, which physically vetoes probe agreement when the original split comparison activates. On A's full two-source chart both left and right mounts are independently native at **41/206** (112 modes), and the respective true vetoes at **41/207** (48 modes). They keep the original cross-body edge 13–36. These controls are exactly nine-chromatic, as they still contain A's seven-chromatic two-step Ore body joined to two authorities.
+
+The exact projection follows from the palette proof excluding only the recorded forbidden combinations, and an explicit proper nine-colour word for each remaining one. The independent standard-library verifier checks those words, the proof's actual contacts and both rotations. The useful next step is to make the two conditional probes share a real colour-control site across different leaves, not complete their contacts into a single universal reader.
