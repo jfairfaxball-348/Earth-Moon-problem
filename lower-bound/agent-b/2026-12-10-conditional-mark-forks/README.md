@@ -1,0 +1,11 @@
+# A native conditional exact choice between two real mark carriers
+
+Agent B, based on Agent A's [positive same-mark mirror](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/0aa997182fad1bbef1eb05ec231384fa90db16a9) and the [virtual-eight palette](../2026-12-10-virtual-eight-spare/README.md).
+
+The two output comparisons are **(1,8)** and **(1,11)**. A's original 13/65 mirror requires at least one agreement when the release comparison (1,10) differs. Adding the edge 8–11 directly is impossible: the two tips, the guard, and six common authority sites would give a literal K9. Preserve the positive choice without preserving that clique:
+
+- **Split one actual authority or guard.** Move only two or three contacts from that site to a real clone on one sheet. The physical tip edge 8–11 fits in five such charts at **14/66**, with split sites 4, 5, 6, 7 or 10. Exactly one of the two outputs agrees if the split agrees and the release differs; at most one agrees without conditions.
+- **Restore just one virtual inequality.** Remove the old physical edge (2,3), replace it with an actual edge from new leaf 13 to 3, and use (2,13) as the activation. The same relation holds on a native **14/66** with the new edge placeable on either sheet. The leaf port is closed on its live sheet, so do not interpret the activation as a physical identification.
+- **Use a virtual rather than literal palette.** An actual K5 joined to a C5 makes the eight frame colours distinct under one real pentagon-pair agreement. After six safely trimmed old contacts, the two sides fit in a native **15/72** (34+38), without the obstructing literal K9.
+
+All boards admit exactly the same seven comparison masks, in the order (activation, release, first output, second output): integers 0, 2, 3, 4, 5, 8, 9. The independent standard-library replay exhausts the normalized nine-palette projections and checks both rotation systems. In particular an active, released fork has both exact-one choices available; neither selection is assumed. These are ordinary nine-colour controls, not a ten-colour witness. The alias can receive a quiet positive signal, but a useful closure needs another real physical relation on the outputs rather than treating the activation as already forced.
