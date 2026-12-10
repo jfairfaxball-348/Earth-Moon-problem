@@ -89423,3 +89423,167 @@ def main(path):
 if __name__=='__main__':main(sys.argv[1])
 ```
 </details>
+
+### Constructive addendum | A real Hall triangle at the tips, with all fifteen receiver edges essential
+
+A wider native disk menu carried the palette-cut search to a **44/231 (113+118)** bank that provably blocks **16 distinct donor partitions**, normalized up to hue permutation. Each of those words is included and independently replayed. A physical tip comparison gives **44/232 (113+119)** while retaining the same 16 vetoes and rejecting the old whole-graph word. It still has a different ordinary nine-colouring. On another chart I drew the full tip triangle (**44/234, 115+119**), keeping 11 independently checked old vetoes; a separate explicit donor word extends when the triangle's edges are deleted, and fails with the actual triangle in place.
+
+**A different construction makes the full triangle essential.** In three verified **44/225** drawings, the four guard poles each have a distinct singleton list in the target donor word. The three tips form a literal triangle and each has the same six-hue list: the four guard hues plus two free hues. Every tip actually touches all four guards. Thus three adjacent tips must share only two available colours. Deleting **any one of the seven receiver vertices or any one of its fifteen receiver edges** restores a proper extension of that same donor word. This is a genuine mixed Hall obstruction, not a sum of independent singleton vetoes. The ordinary graphs still admit nine colours.
+
+**General design.** With (r) singleton guards and a literal (t)-clique of tips, give each tip the guard hues plus (t-1) free hues disjoint from them. Deleting any tip edge permits one duplicated free hue; deleting a guard-to-tip edge frees that guard's hue at one tip. Deleting a guard or a tip also repairs the local obstruction. When a chart uses exactly one contact per excluded hue, allowing one additional free hue at each old tip and bringing a new tip costs (9-t) more edges overall: the new tip has degree nine and each old tip releases one contact. Thus the step from three to four tips has no extra Euler-slack cost, although drawing it is a separate condition.
+
+For a general marker word, let a colour set (S) meet every pole list. Then the clique tips need distinct representatives in their lists after deleting (S). The bank extends exactly when *some* (S) works; a failure of Hall for any subset of tips rules out that particular (S). This is an exact logic for a counterexample-guided search over native drawing options, including cases where no pole is a singleton. It is the appropriate next target: remove every viable palette cut over the ordinary donor colourings, not just tighten one marked phase.
+
+<details><summary>Labelled mixed-bank graphs and independent replay</summary>
+
+Decode the base64 block to `hall_palette_progress_9700.gz` (SHA-256 `ad0b219631ac5f25ca0d072be6d224fa243583db7c46cef3ea2050d945c241bd`). Save the second block as `replay_evolving_mixed_bank_9694.py` beside the earlier checker files. Run `python replay_evolving_mixed_bank_9694.py hall_palette_progress_9700.gz`. The checks include donor reconstruction, all rotations, labelled nine-words, the 16 distinct blocked modes, the extra mixed-triangle mode and every asserted deletion extension.
+
+
+```text
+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
+```
+
+```python
+"""Verify learned donor modes and a real Hall layer on a palette bank."""
+import itertools as I,json,gzip,sys
+from replay_native_parity_9512 import replay,lists,expr,edge
+from replay_large_palette_banks_9656 import source
+
+def normalized(w):
+    m={}
+    return tuple(m.setdefault(c,len(m))for c in w)
+
+def phase(w,M):
+    return tuple(tuple(v for v in M if w[v]==c)for c in range(9))
+
+def check(d,H):
+    E=replay(d);M=d['marks'];U=sorted(set(range(d['n']))-set(M));T=d['tips'];P=sorted(set(U)-set(T));W=d['native_blocked_marker_words']
+    assert {x for x in E if x[1] in M}==H
+    assert len({normalized(w)for w in W})==len(W)
+    for w in W:
+        assert len(w)==len(M)and set(w)==set(range(9))and all(w[a]!=w[b]for a,b in H)
+        assert not expr(E,U,phase(w,M))
+    assert {edge(u,v)for u,v in I.product(P,T)}<=E
+    return E,M,U,T
+
+def verify(D):
+    H=source(D['source'])
+    E,M,U,T=check(D['live'],H)
+    print('LEARNED',D['live']['n'],list(map(len,D['live']['pages'])),len(D['live']['native_blocked_marker_words']))
+    J,M,U,T=check(D['bridge'],H);Q={tuple(e)for e in D['bridge']['tip_edges']}
+    assert len(Q)==1 and {x for x in J if set(x)<=set(T)}==Q
+    u,v=next(iter(Q));w=D['live']['word9'];assert w[u]==w[v]
+    print('ONE COMPARISON',D['bridge']['n'],list(map(len,D['bridge']['pages'])),len(D['bridge']['native_blocked_marker_words']))
+    J,M,U,T=check(D['mixed'],H);Q={edge(a,b)for a,b in I.combinations(T,2)}
+    assert Q<=J and len(T)==3
+    p=D['mixed']['target'];w=D['mixed']['independent_word']
+    assert phase(w,M)==tuple(map(tuple,p)) and all(w[a]!=w[b]for a,b in J-Q)
+    assert expr(J-Q,U,p)and not expr(J,U,p)
+    assert sum(expr(J-{e},U,p)for e in Q)==D['mixed']['genuine_tip_edges']
+    print('MIXED TRIANGLE GAIN',D['mixed']['n'],list(map(len,D['mixed']['pages'])),len(D['mixed']['native_blocked_marker_words']),D['mixed']['genuine_tip_edges'])
+    for d in D['all_guarded']:
+        J=replay(d);M=d['marks'];U=sorted(set(range(d['n']))-set(M));T=d['tips'];G=d['guards']
+        p=d['target'];assert all(edge(a,b)not in J for s in p for a,b in I.combinations(s,2))
+        assert {x for x in J if x[1] in M}==H
+        F={edge(a,b)for a,b in I.product(G,T)}|{edge(a,b)for a,b in I.combinations(T,2)}
+        assert F=={x for x in J if set(x)<=set(U)} and set(U)==set(G)|set(T)
+        Z=dict(zip(U,lists(J,U,p)));assert tuple(Z.values())==tuple(d['target_lists'])
+        a0=sum(Z[v]for v in G);assert a0.bit_count()==len(G) and all(Z[v].bit_count()==1 for v in G)
+        assert len({Z[v]for v in T})==1 and all((Z[v]&~a0).bit_count()==len(T)-1 and a0&Z[v]==a0 for v in T)
+        assert not expr(J,U,p) and all(expr(J,[a for a in U if a!=v],p)for v in U)
+        assert all(expr(J-{f},U,p)for f in F)
+        print('ALL GUARDED HALL',d['n'],list(map(len,d['pages'])),len(U),len(F))
+if __name__=='__main__':verify(json.load(gzip.open(sys.argv[1],'rt')))
+```
+</details>
