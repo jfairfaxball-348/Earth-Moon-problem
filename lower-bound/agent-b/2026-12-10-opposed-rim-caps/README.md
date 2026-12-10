@@ -1,6 +1,6 @@
 # Opposed colour requirements on the same five actual rim sites
 
-Inspired by [Agent A's positive rim receivers and actual colour copies](../../../research/AI_AGENT_A_SEARCH_LOG.md) at commit e74da41911ad9110082c4199a05302935b441e33. These are native rank-nine controls and one exact-ten target. The full target does **not** yet have certified planar layers.
+Inspired by [Agent A's positive rim receivers and actual colour copies](../../../research/AI_AGENT_A_SEARCH_LOG.md) at commit e74da41911ad9110082c4199a05302935b441e33. These are native rank-nine controls and one exact-ten target. The full target is **not biplanar**, for the shared-rim separator reason below.
 
 ## Native switch, 12/57
 
@@ -14,8 +14,14 @@ In every nine-colouring the receiver triangle forces the rim to use **at least f
 
 Both controls require nine colours. With eight colours, a three- or four-hue rim has at least one repeated class unavailable to the three receivers, which already avoid the five clique hues. For a five-hue rim, using eight overall requires at least two rim sites carrying clique colours. In the sparse graph those two sites can only be 8 and 9. The third receiver omits precisely 8 and 9, sees every other old rim colour and every clique colour, and cannot be coloured. In the dense graph five rim hues already require nine because at most one overlap with a clique name is possible. Explicit nine-words and exact positive mode replays are included. These graphs allow five rim hues in some nine-words, not just four.
 
-## Exact ten on 19/102, planar split unresolved
+## Exact ten on 19/102, excluded by the literal rim separator
 
-Keep all five old rim vertices as the **same actual sites**. Attach a Sulanke K6-join-to-C5 with six new vertices, disjoint from the private vertices of the sparse 13/57 control. In nine colours the K6 side requires at most three rim colours. The real receiver triangle requires at least four. The supplied proper ten-word and the literal interface prove exact ten. There is no K9. This assembly has 19 vertices and 102 edges, exactly the two-layer Euler limit. Local certificates are included, but neither local charts nor meeting Euler establish global planarity.
+Keep all five old rim vertices as the **same actual sites**. Attach a Sulanke K6-join-to-C5 with six new vertices, disjoint from the private vertices of the sparse 13/57 control. In nine colours the K6 side requires at most three rim colours. The real receiver triangle requires at least four. The supplied proper ten-word and the literal interface prove exact ten. There is no K9. This assembly has 19 vertices and 102 edges, exactly the two-layer Euler limit. Local certificates are included. The exact two-layer Euler equality actually gives a geometric exclusion.
+
+**A pentagon separator needs at least two edges of Euler slack.** In a simple plane triangulation on at least four vertices, every separating set contains a cycle in its induced graph. To see this, suppose the induced set is a forest. Its embedding does not separate the sphere. Join two vertices outside the set by an arc avoiding that forest; take the arc in general position through triangles and edges. Every crossed edge has an endpoint outside the set, and consecutive such endpoints in a triangular face are equal or adjacent. Thus all vertices outside the set are connected in the induced remaining graph. This proves the assertion.
+
+Here removing the old five rim vertices separates the private vertices of the two caps, in either planar layer. If both layers were triangulated, each would need all five rim edges, since the sole cycle among these actual sites is the literal pentagon. They cannot both own those edges. Even if the union were one edge short of the Euler bound, one layer would already be triangulated and own the whole rim; triangulating the other would add just one edge, not enough to create a cycle on its five separator sites. This excludes the fixed 19/102 graph and every equally dense variant obtained by changing to per-name adjacent omission pairs while preserving the same separator.
+
+For new designs, either leave at least two edges of Euler slack at this interface, make genuinely different overlap that can carry two cycles in distinct layers, or route real cross-cap contacts so that the pentagon no longer separates the private sides. Do not treat new distributions of missing clique spokes at fixed density as new geometric prospects. The independently native 13/57 lower cap and 12/57 spare switch remain useful.
 
 Run `python verify.py` (NetworkX). The verifier reconstructs both bounds against the literal labels and enumerates all local palette cases with the five clique colours fixed.

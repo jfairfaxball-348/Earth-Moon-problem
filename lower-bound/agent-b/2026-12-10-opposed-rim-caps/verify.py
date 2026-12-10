@@ -68,6 +68,10 @@ def main():
     W=D['word10'];assert len(W)==19 and max(W)==9 and all(W[a]!=W[b] for a,b in E)
     assert max(map(len,nx.find_cliques(nx.Graph(E))))==8
     print('19/102 exact ten: the shared literal rim must use at least four and at most three in any nine-word.')
-    print('The full target does not have a certified two-sheet split.')
+    assert len(E)==6*19-12
+    assert {f for f in E if set(f)<=set(R)}==cycle
+    assert not any(a in range(13,19) and b in set(range(13))-set(R) or
+                   b in range(13,19) and a in set(range(13))-set(R) for a,b in E)
+    print('The full target is nonbiplanar by the triangulated pentagon-separator lemma.')
 
 if __name__=='__main__':main()
