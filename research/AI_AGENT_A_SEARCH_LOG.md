@@ -81217,3 +81217,29 @@ a+lzrOVmjrXtcC0xt2Hte+2MWGGVqh2oa3Osi44yLSe0sd7mHOZYi945t86xTt2sUzfr1M06Ea0T0ToR
 EtE60VASDSURrRPROhGtE2EgEa0T0ToRrZOfm4jWycNNROtEtE5E60S0TkTrRLRO+6ZEtE5E60S0TkTrRLROROtE
 tE5E60S0TkTr30M360S0TkTrRLT+9yday1skWst/E6K1QlqJz7MuMQbeScrV4Ov4ncSvDq7+P8p8qZu+QAIA
 ```
+
+
+**15:08 UTC donor addendum.** The native **27/108** and **41/163** cyclic bodies are both vertex-critical: verified a proper seven-word after each of their 68 individual vertex deletions. A consequence for the next construction is that adding only one new vertex cannot force nine colours unless it sees the *entire* body. If it misses an old vertex, take that deletion's seven-word and colour the missed site and the new site with one shared eighth hue. This supports using a genuine multi-site receiver rather than spending the next batch on almost-cones.
+
+The following gzip JSON contains `[n, deletedVertex, sevenWord]` rows. Against the two matching labelled graphs in `native_sparse_rank8_necklace_8256.gz`, check that the word takes values 0 through 6 and every edge not incident to the deleted site has different endpoints. SHA-256 `00ef633d2afd09a49634b30ca1220cc18a42849b6010f56e4792884be4ea7a9a`.
+
+```base64
+H4sIAAAAAAACA6VYW5LjMAi8kD+EBCQ5Syr3v8Za0CDJdmaTmdqarUnG3SDUvPx81ttWtqdstOkm+6+01a1tvP/U
+/Zuy/9a/bfZX3r/rz/W/lq2+XluH0/bU/T85wcvWadngsn9mA8c3Aa8dXoxgwNUsCSy1tE3mz2y9OVzM3gxng9EB
+LgfnOZxv5rI7pwbqkE4Q8HIBl4D3Pzu8fQHXgNOv4LeAM+DyFfw+zv4b64+I/HxxYkA2aMmQyk7b7JA8ZGOy68HW
+Cc/2nNqncCTOSItuiK7skznrd+/2XYNn3VF95z+Zt/w/fHtn3xV4tH86P7+3z5/Ylx6/dhm/ChErdF9wmTyn7S6+
+ckp7xqX3GxgpqHiOZ/u367zHKXH+YpkoV/7fr/CTn8jckho44B+f2GfUoYu6Uz6zX1ESTnjTH5/wUfsIMXMlO69x
+Bf5Sf5p57NYoU7Ec0q+27/Ac9xF4/hbf0RNe/ojXq/jVvENvSXEHGX3Hc3/iWSzAmmXPW4w/3ixga+tpkAZBVl6e
+6iguoKaoTNVAktRel/wuKNWtKKHRHgtUcEVdPWldIsXow2tKqen0yc0pDK3U6MWg3vXAWc4Lam7FDTSAFdp2J+KU
+hFY/B6QrPqjZA0IZlEgSQpFpZkLgZbT5Ywo3hNPKJKh3FTXUoLjxCIhmNS9TNDUJ45LJyGtmeXitPtdUxJkXhbRM
+67jeZiRxtZSx9hOjNID61ql1oR4dOLzWkfMIhneBljdBoDYcqO+uEJqoQ7OUM9kQpS4KafmbTI0zqB/udQPFHGuC
+JN3rEZARYYbXFZ9kUUjv5r+/R5pS4XyPRDGgHvNRUtk5HXyZj1TfcSv4fp/rfUJ4x93QYRipVMH1MTe/5/5zTORn
+7vKXmOjP3PwXv28xEV3Fu6JuF+iRv4v3/Z3fMfPNa4M/8TH34zPu8Psb7jHlaBYzwTg/ct73p7UItlOb5Ningps+
+i3fsY/SN3z/k5ez33EA/5ra8jKrGmemUmAKbUXBHbYzGoNOSZE8HN/cuHFEsWaHmmIzaL9kg5dJvfy65rVcSFKZY
+zaM16FRjRxWNDh+3TPCNoYLk1u63Qh+SFYqmTivZROXHeGtMq8Ftm4JgSy45I693KVPPmPuF5Ihx1S3r3bcYwcQd
+J/eckVRHNE3N4cXP6fGIUQV9LbgfHpN5WBv7GS1vOCo6f9itqJLR/U7DmvXLAk9LTlwVA5JCK+MuOfuo2L/YdXOg
+Sr8bxSQYfgvmVs59BB32pJPoHHHCY59vyEtO7pq1gnKoWscTXqZMWaYAmnKnLf3S1dCyDrbcaiV7wzy3Sm5IVznf
++MjNOR0P7njd4bY1+5xkRSxX3JhhFbOM5v4ZmqaFp+J+BdVg7DzTm4PgVr9LzcWgTntVTPUxbwnenkSMjvV7zZ12
+81olyR2b66xvnXK+4tl2mr0ZPSW5753b2RQVKBTi7yvaNL3J4jWNwXWaCXbbwW2bf4VXkls+TW9ZJKPBqCTxQstf
+bEqe0jOrxKZjeRkbadSOuZKEhjVrVckFYX7bJTll0+v1+gfh7V57aRUAAA==
+```
