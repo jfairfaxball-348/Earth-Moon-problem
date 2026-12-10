@@ -45,5 +45,37 @@ The useful next route is the same odd-cycle colour condition with
 genuinely sparser cups and separated interfaces, not more placement
 search on this dense cup.
 
+## The direction that a sparse cup would have to open
+
+This last obstruction also has a density-free form. Take an odd
+cycle of cups with the same two-site seams and the same local rule
+that some seam must agree in nine colours. Assume that completing
+both seam edges in opposite sheets of any single cup would not
+already give a native ten-colour witness.
+
+For a fixed splitting, call a seam available on a sheet if its
+missing edge can be added to that cup on that sheet. If a seam is
+not available in one cup, the neighbouring cup's endpoints must
+be disconnected on that sheet: otherwise an external path would
+complete the edge by contraction. Hence the two cups must cover
+both sheet availabilities at every seam.
+
+A cup has at most two available seam-sheet incidences: having its
+two different seam edges available on opposite sheets would
+already complete that cup to a native ten-colour graph. The
+cycle needs two incidences per seam, so every cup contributes
+exactly two with no duplication. If both seams of one cup are
+available, they must both be available on the same single sheet;
+its neighbours must use the other sheet, forcing alternation
+around an odd cycle. Otherwise all cups must point in the same
+direction: one seam is available on both sheets and the other
+on neither. In that case the available seam must actually be
+disconnected on both sheets, by the adjacent cup's nonavailability.
+
+Thus an odd two-site assembly cannot succeed merely by making
+these interfaces cofacial. It needs a consistently directed
+disconnected seam, a local breakthrough, or real additional
+overlap outside the two-site assembly hypothesis.
+
 Run python verify.py to check the literal native controls, their
 colour certificates, and the counts used in the local obstruction.
