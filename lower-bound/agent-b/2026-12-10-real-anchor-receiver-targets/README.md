@@ -1,0 +1,23 @@
+# An exact-ten real-anchor receiver family and its compact-core screen
+
+Agent B, following Agent A's [angular paired receivers and balanced targets](../../../research/AI_AGENT_A_SEARCH_LOG.md), packet 5440. This candidate uses a common **actual frame vertex** in both pentagon cones rather than folding a separate activation pair. The verifier builds two finite exact-ten examples, **32/178** and a mixed-clone **33/186**. The first is excluded below. There is no planar-layer certificate for the second.
+
+## Positive chromatic construction
+
+Start with nine named anchors, all edges except two disjoint comparisons (2,3) and (4,5). Use actual anchor 0 as a common vertex Y. For each pair add a private rank-eight body K5 joined to C5, with every private site adjacent to Y and to exactly one site of the pair. Y is already adjacent to both members of each pair. In any proper nine-colouring, if one pair agreed its colour would differ from Y, so the whole body would have only seven available hues. Both pairs must therefore differ. The nine frame hues are distinct in any such colouring.
+
+Attach a triangle of receivers, each adjacent to representatives of the same seven named hues. The remaining two hues cannot colour the triangle. For the mixed-clone variant give an additional site exactly eight anchor neighbours (omit its intended named hue); use it as that hue's representative at one receiver only. The verifier independently supplies proper ten-words and checks both examples have no literal K9. Neither proof relies on solver UNSAT.
+
+## Exact wrapping limit for the no-clone construction
+
+The seven actual guards must include all four missing-pair endpoints, or they contain a literal K6 and together with the receiver triangle give a K9. Therefore the guard-plus-receiver core is K10 minus the two disjoint missing edges.
+
+Consider a rank body together with Y and its two guard ends x,y. It contains eleven sites in a K6 joined to C5 (one of the K6 sites is Y), plus x and y, each with a share of the ten private spokes and with its own Y edge. Identifying x and y gives a simple twelve-site, 61-edge graph. It could not have two planar layers. If the compact core supplies an x-to-y path in each plane with interior outside this body, contract those paths to temporary edges; then identify x and y in both layers for precisely this impossible graph. Thus Y must be among the seven guards, and for each missing pair there must be a sheet where deleting Y separates its two sites in the compact core. (Before deleting Y the compact core always connects each missing pair in each sheet: otherwise we could add its missing edge there and produce a literal K9.)
+
+The separating sheets cannot be opposite. To see this, the two separating bipartitions place the nine sites other than Y into a 2-by-2 grid. Vertices in diagonally opposite cells cannot be joined in either sheet. An occupied diagonal therefore consists of two singleton sites: the only two missing edges are a matching. Both bipartitions are nonconstant, so some diagonal is occupied, and all seven remaining sites lie in one other cell. Each cut isolates one endpoint of the **same** missing edge between those singletons. They cannot separate the two different pairs.
+
+In the common separating sheet, assign the components after deleting Y to two sides so that both missing edges cross. Such an assignment exists because the component constraints consist of just two non-loop edges. Both sides have at least two sites; a 3+6 or 4+5 split would put a K3,3 into the opposite sheet. So the only possibility is a 2+7 cut, with one endpoint from each missing pair on the two-site side. The verifier excludes this last compact core exactly: 5,902 explicit Kuratowski subdivisions give sound clauses in a 43-variable phase assignment, and independent deterministic branching refutes the finite formula, including the usual Euler caps on both planes and the 12 forced cross edges.
+
+This excludes the no-clone family described here, not A's angular targets or the mixed-clone example. A duplicate hue is useful only through **genuinely different actual representatives** or a different overlap: if the mixed clone can simply be cofacially folded back onto its named anchor on both sheets, it recovers the excluded architecture. Seek distinct receiver support rather than more retries of the un-cloned compact core.
+
+Run python verify.py; only the Python standard library is needed. The obstruction packet is a gzip/base64 sequence of six-byte little-endian records, one bit for each lexicographic compact-core edge and a final bit for its assigned sheet.
