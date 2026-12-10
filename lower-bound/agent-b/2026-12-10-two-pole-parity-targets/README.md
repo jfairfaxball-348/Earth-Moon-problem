@@ -1,0 +1,17 @@
+# Two-pole positive parity targets
+
+A direct chromatic construction from the compact positive OR2 in [PR #753](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/753). No biplanarity claim is made for the exact-ten targets.
+
+Take r copies of K10 minus a two-edge matching. In each copy call the missing edges tx_i and vy_i, and identify the **actual edge tv** across all copies. Add two rim cycles, one on the x_i and one on the y_i, with the same cyclic order. Each tile in every nine-colouring requires at least one of x_i=t and y_i=v (equalities here mean hues). The sites with x_i=t must be an independent set in the first rim, and the sites with y_i=v independent in the second. Thus the two sets cover an odd cycle, which is impossible: selecting one covering set per site would give a two-colouring of the rim.
+
+For every odd r≥3 the target is exactly ten-chromatic, on **8r+2 vertices and 44r+1 edges**. The verifier gives a proper ten-colouring by alternating the two choices except at one exceptional site, where neither equality holds and the tile uses ten hues. The first instances are **26/133, 42/221, 58/309**. These targets have global Euler slack; that does not guarantee a planar split.
+
+A natural sufficient mounting would give each compact tile a two-sheet edge seam at tv, with the x wing cut from t at v and the y wing cut from v at t. [The hinge screen](hinge-screen.md) excludes that specific compact drawing mechanism, not arbitrary rephasing of the assembled targets. It gives a concrete design instruction: introduce geometric slack **within** an OR tile, or use a shared-body overlap that is not a two-pole hinge. A conditional candidate removes one private comparison per tile; the new local escape must then be controlled by a real second circuit, not simply identified.
+
+Run python verify.py for the explicit colouring family and a standard-library replay of 330 nonplanarity certificates supporting the hinge screen. The target graphs are specified by the formula; there is no dependency on a solver for their chromaticity proof.
+
+## Native conditional family
+
+The hinge obstruction can be bypassed by retaining **two private comparisons** per tile. Use K10 minus a four-edge matching (two missing comparisons at the poles and two on private pairs). A verified 10/41 chart has the x wing attached only at v in sheet 0 and the y wing attached only at t in sheet 1. In the first sheet all x wings can be arranged around v, behind their actual edge vx; in the second all y wings can be arranged around t, behind ty. Components using the seam tv sit outside the rim sectors; the seam on the second sheet is only a shadow. The verifier checks both actual rotations of the resulting 26/127, 42/211, and 58/295 charts.
+
+The exact escape relation is positive OR on the **2r private comparisons**. If all of them differ, the preceding odd-cycle contradiction applies unchanged. If any one agrees, allow neither pole equality at that sector and alternate the two choices on the remainder of the rim. The exceptional tile has four distinct boundary hues, and the agreement saves the extra hue it needs. All others use at most three distinct boundary hues. Complete each private pair from its prescribed mask as in the verifier. All 63 and 1,023 nonzero masks are replayed on the first two wheels; the third checks all single escapes and uses the same general argument. These native conditional graphs admit nine colours. Their private comparisons are not quiet.
