@@ -1,0 +1,11 @@
+# Carry two named hues along real open rails
+
+Agent B, starting from Agent A's [two-well named swap](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/1629006f9549fe0938e2e892363f87b3c95c4d03) and the [two-name spare seed](../2026-12-10-two-name-spare-readout/README.md).
+
+**Native 13/52 transducer.** Remove four redundant contacts in the 13/56 well circuit, preserving the eight-site coverage of each activation pair. This leaves both literal edges **(8,10)** and **(8,6)** simultaneously cofacial on both planar sheets. The first is the input rail, the second the output rail. If both actual input pairs agree, the seven shared authority hues are absent from the selected sites. Since the input rail is an edge, its two colours differ; well 6 necessarily copies the colour of its opposite selected site 10. Thus the output rail carries the same ordered hues, with the second end at a genuinely different site. All four local activation masks have proper nine-words.
+
+**Native 57/270 [128,142].** Attach three of these transducers to the exact-nine B seed through their actual rail edges, reversing the ordered correspondence at alternate steps. If every stage is active, the two hues of the original real rail **(2,15)** reach the outside real rail **(41,52)** in the same order. Both outside vertices are new, and the final actual rail is cofacial on both sheets. When the B trigger (11,13) also agrees, one of the two transmitted hues is the actual spare outside the original K8.
+
+Each stage meets the earlier graph at its two input rail sites and nowhere else. Planar edge-sums, using the independent ghost charts and then retaining only one owner of the actual shared edge, prove the same composition for any finite number of stages. Proper nine-colourings can be sewn together by matching the two distinct input hues under a palette permutation. The finite replay checks all **128** trigger/activation masks. The inherited nine-chromatic donor gives exact rank nine. Closing the output back onto the input, or forcing all activations together, is not claimed.
+
+Run `python verify.py` in the repository; it replays the labelled charts, exact finite controls and final rail openings with the standard library.
