@@ -1,0 +1,9 @@
+# Two directed spare readers with one real named support
+
+[The labelled 36/203 graph](target.json) has chromatic number exactly ten and clique number eight. Its **biplanarity is unknown**. It is built from the verified [crossed actual-edge core](../2026-12-10-unseal-actual-spare-ports/), not by filling a partial drawing. The two attachments both use the same existing physical site 4 as a common named support and work in opposite directions.
+
+The body of each directed gate is the Hajós join of two K7s: delete one edge in each, identify one endpoint, and connect the two unmerged endpoints. A six-colouring of the private body would have to equate both deleted endpoint pairs, contradicting the connecting edge. In a nine-colouring of the crossed core the two readers have three joint modes, `(B,A),(B,S),(S,A)`, where S is the hue outside the literal K8. The first gate makes reader 2 use S: otherwise its two alternative spoke labels have the same hue B, so the entire rank-seven body would see the same three forbidden hues. The second gate makes reader 3 use S by the mirror argument. The two readers are genuinely adjacent.
+
+The two directed groups split every private six-clique. Since each gate has only two common old contacts, and no vertex sees both of its nonadjacent alternative endpoints, no private part creates a K9. There are no edges between the two private parts. The included ten-word proves equality. This uses [A’s nonclique rank-seven palette-filter principle](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/04280320b26a19e9d4489b79852c710331d146fd), with Hajós bodies and a real anchor overlap to avoid a new literal K9. Any geometric search should prioritize the literal common support and allow page movement. The dense stock rotation is not a claimed split of an extension.
+
+Replay `python verify.py` with the standard library only. The verifier checks the rank argument, local clique screen and ten-word without a solver.
