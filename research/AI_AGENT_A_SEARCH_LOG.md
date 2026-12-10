@@ -88509,3 +88509,242 @@ n69L2+4Pv7Tv1e67Kj95SBzdeIToUK5l3h+mxvriotlA3Y1LhELXx0TDzMPMk4VGEHvjCBtS/JpJ
 tNZlGNv2PF2hSUE1UWaPh5NMQ0Ff3t5+BwAA//8DAJBllbqQDgAA
 ```
 </details>
+
+## 10 December 2026, 22:10 UTC wake | Two odd-cycle vetoes on one real path, and a genuine six-way receiver
+
+**Lower bound still 9.** All the positive boards in this entry have two independently replayed planar layers and literal nine-colourings. The mechanism grew from [Agent B's actual rooted list paths](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/92379865fc803ae39afe9165487d0dc3c11e7b70) and [abstract orbit coverage and disjoint-mount limit](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/c92ba6784c2c836a399b712c8ac243b0e342994a). Instead of adding independent copies of a dense Hall triangle, I drew odd receiver circuits that share their whole colour-carrying path.
+
+**Five-way parity with a real open root.** Draw an induced receiver pentagon. At a chosen proper marker partition, give each receiver the same two available colours by contacting seven distinct marked hues; use different actual representatives where the layers demand it. The pentagon cannot extend that partition, every proper subset of its receivers can, and deleting a chosen actual cycle edge gives an alternating path whose endpoints use the same hue. This is not a count of unplaced edges: each reported drawing contains the closed cycle, and the before word is independently checked on its literal edge deletion. A prospective-word search yielded nine native layouts. The literal eleven-vertex nine-chromatic authority remains intact; marker edges outside that authority can move in order to create room. Nine further native tightenings preserve the same exact veto sets while reducing the marker's possible words. The strongest four-veto chart has 20 vertices and 107 edges (54+53); it retains all four vetoes while reducing the marker modes from 5,832 to 3,480. For this final graph the verifier enumerates *all* marker partitions, not just pair/singleton matchings inherited from the old dense marker.
+
+**Genuine overlap.** In a native 21/106 graph (56+50) two induced pentagons use the same actual path (16,17,19,18); their other vertices are 15 and 20. The second tip was inserted in paired disks, using only one old edge deletion, ((6,13)), and nine new real edges incident with 20. Of 15,680 proper nine-colour partitions of the marker, each pentagon excludes two, the sets are disjoint and the whole graph excludes exactly their union. Neither tip is a virtual copy of the other; both are in the checked drawing.
+
+**A different 21/105 graph (53+52) has an emergent six-site veto.** Keep the same receiver graph and retune its actual contacts. The path (16,17,19,18) has lists ({0,1,4},{0,1},{1},{0,1}) in a particular proper marker partition. Its endpoint-colour sets are therefore exactly ({0,1}) and ({0,4}). Tip 15 has list ({0,1}); tip 20 has ({0,4}); both are adjacent to both endpoints. Each tip can extend the path by itself, but together they forbid both choices. Every proper subset of the six receivers extends. An independent scan of all 15,680 marker partitions found exactly this one blocked mode. This is a local conditional incompatibility, not a claim of global non-nine-colourability.
+
+**Design rule for larger assemblies.** For a shared path, compute the feasible unordered endpoint-colour sets (S) rather than grading each attached cycle alone. A tip fails exactly when its available list is contained in (S). With distinct two-hue tip lists, all tips are essential to a joint veto exactly when the path's endpoint-set spectrum is precisely their lists. The 21/105 example proves that joint vetoes with a shared real path are geometrically attainable, even when testing any single cycle misses the obstruction. More generally, two clique blocks sharing a cut vertex transmit the union of their forced-used hues to that vertex. Test each hue by asking whether the other vertices of either block have a matching that avoids it; this avoids insisting on identical prescribed palettes. The next constructive target is to drive such an endpoint spectrum from a sparser authority or additional actual hue representatives, not make independent dense copies. For these particular fixed lists, exact retention of all four earlier local profiles and the emergent profile is inconsistent already abstractly: the old requirements at 16 include a hit in ({4,12}) and one in ({1,12}), while all three labels 1,4,12 have permitted colours at 16 in the emergent phase. This is a design constraint on those fixed lists, not a prohibition on shared paths.
+
+<details><summary>Replayable labelled graphs and standalone standard-library checker</summary>
+
+Save the first block as `native_parity_9512.b64`, decode with `base64 -d native_parity_9512.b64 > native_parity_9512.gz`, save the second block as `replay_native_parity_9512.py`, and run `python replay_native_parity_9512.py native_parity_9512.gz`. It checks both edge sets and spherical rotations component by component, checks ordinary nine-words, enumerates normalized marker partitions, and independently tests all available-list extensions. The compressed graph JSON has SHA-256 `e7079ce921e7a4d75134369ef8df3ca18c76d1b432bd30d2db4a0c48b63e256d`.
+
+
+```text
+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
+```
+
+```python
+"""Standard-library replay: marker modes, list circuits and labelled rotations."""
+import json,sys,gzip,itertools as I
+from functools import cache
+
+def edge(a,b):return tuple(sorted((a,b)))
+def replay(d):
+ n=d['n'];P=[set(map(tuple,p)) for p in d['pages']];E=set.union(*P)
+ assert len(d['pages'])==len(d['rot'])==2 and all(a<b for a,b in E)
+ assert len(E)==sum(map(len,P)) and all(len(p)==len(s) for p,s in zip(P,d['pages']))
+ R=[[]for _ in range(n)]
+ for a,b in E:R[a].append(b);R[b].append(a)
+ assert min(map(len,R))>=1
+ for F,M in zip(P,d['rot']):
+  assert len(M)==n
+  assert all(len(S)==len(set(S)) and all(0<=j<n and j!=i and i in M[j]for j in S)for i,S in enumerate(M))
+  full={(i,j)for i,S in enumerate(M)for j in S}
+  assert {edge(*d)for d in full}==F
+  rem=full.copy();fs=[]
+  while rem:
+   a=b=min(rem);f=[]
+   while b in rem:
+    rem.remove(b);i,j=b;f.append(i);L=M[j];b=j,L[(L.index(i)+1)%len(L)]
+   assert a==b;fs.append(f)
+  unseen=set(range(n))
+  while unseen:
+   a=min(unseen);Q={a};w=[a]
+   for h in w:
+    for j in M[h]:
+     if j not in Q:Q.add(j);w.append(j)
+   unseen-=Q
+   if len(Q)>1:assert len(Q)-sum(len(M[j])for j in Q)//2+sum(f[0]in Q for f in fs)==2
+ assert d['status9']==1 and len(d['word9'])==n
+ w=d['word9'];assert all(type(c) is int and 0<=c<9 for c in w)and all(w[a]!=w[b]for a,b in E)
+ return E
+
+def lists(E,U,P):
+ return tuple(sum(1<<i for i,t in enumerate(P)if all(edge(u,x)not in E for x in t)) for u in U)
+def expr(E,U,P):
+ nb=[sum(1<<j for j,b in enumerate(U)if a!=b and edge(a,b)in E)for a in U]
+ @cache
+ def ok(D,R):
+  if not R:return True
+  j=min((i for i in range(len(U))if R>>i&1),key=lambda i:(D[i].bit_count(),-(nb[i]&R).bit_count()))
+  if not D[j]:return False
+  R^=1<<j;Q=D[j]
+  while Q:
+   x=Q&-Q;Q^=x
+   Y=list(D);S=R&nb[j]
+   while S:
+    z=S&-S;S^=z;Y[z.bit_length()-1]&=~x
+   if ok(tuple(Y),R):return True
+  return False
+ return ok(lists(E,U,P),(1<<len(U))-1)
+def modes(M,E):
+    n=len(M)
+    free={}
+    for a in M: free[a]=sum(1<<b for b in M if a!=b and edge(a,b) not in E)
+    @cache
+    def indip(Q):
+        if not Q:return ((),)
+        z=Q&-Q;a=z.bit_length()-1;Q^=z
+        return indip(Q)+tuple((a,)+T for T in indip(Q&free[a]))
+    def go(Q,k):
+        if not Q:
+            if k==0:yield ()
+            return
+        if k<=0 or Q.bit_count()<k:return
+        z=Q&-Q;a=z.bit_length()-1;Q^=z
+        for T in indip(Q&free[a]):
+            if len(T)>Q.bit_count()-(k-1):continue
+            for P in go(Q^sum(1<<b for b in T),k-1):yield ((a,)+T,)+P
+    return list(go(sum(1<<a for a in M),9))
+
+def verify(d):
+    E=replay(d);M=d['marks'];t=d['tree_order'];U=sorted(t);A=list(range(6));C=[6,8,10,7,9]
+    assert {edge(a,b)for a,b in I.combinations(A,2)}|{edge(a,b)for a,b in I.product(A,C)}|{edge(a,b)for a,b in zip(C,C[1:]+C[:1])}<=E
+    assert {x for x in E if x[0] in U}=={edge(a,b)for a,b in zip(t,t[1:]+t[:1])}
+    G={x for x in E if x[1] in M};P=modes(M,G);p=tuple(tuple(z)for z in d['target'])
+    assert p in P and not expr(E,U,p)
+    assert lists(E,U,p)==tuple(d['target_lists']) and len(set(d['target_lists']))==1 and d['target_lists'][0].bit_count()==2
+    bad=[];pure=[];rest=set(U)
+    for z in P:
+        if expr(E,U,z):continue
+        bad.append(z)
+        if all(expr(E,sorted(rest-{u}),z)for u in U):pure.append(z)
+    assert p in pure and d['exact_modes']==[len(P),len(bad),len(pure)]
+    for z in pure:
+        l=lists(E,U,z)
+        assert l[0].bit_count()==2 and len(set(l))==1
+    r=edge(t[0],t[-1]);f=E-{r};w={}
+    for j,q in enumerate(p):
+        for v in q:w[v]=j
+    a,b=d['target_hues']
+    for j,v in enumerate(t):w[v]=[a,b][j%2]
+    assert w[r[0]]==w[r[1]] and all(w[x]!=w[y]for x,y in f)
+    assert [w[u] for u in range(d['n'])]==d['word_before'] and tuple(r)==tuple(d['reserve'])
+    print('NATIVE', d['n'], list(map(len,d['pages'])), 'marker',len(G), 'global nine',d['status9'], 'modes',d['exact_modes'],'root',r)
+    return frozenset(bad),frozenset(pure)
+
+def theta(d):
+    E=replay(d);M=d['marks'];A=d['first'];B=d['second'];U=sorted(set(A+B))
+    for C in (A,B):
+        assert {x for x in E if set(x)<=set(C)}=={edge(x,y)for x,y in zip(C,C[1:]+C[:1])}
+    S=set(A)&set(B);assert len(S)==4 and sum(set(x)<=S for x in E)==3
+    G={x for x in E if x[1] in M};R=modes(M,G)
+    B1={p for p in R if not expr(E,A,p)};B2={p for p in R if not expr(E,B,p)}
+    X={p for p in R if not expr(E,U,p)}
+    assert d['exact']==[len(R),len(B1),len(B2),len(X),len(B1-B2),len(B2-B1)]
+    t0,t1=(tuple(map(tuple,p))for p in d['two_targets'])
+    assert t0 in B1-B2 and t1 in B2-B1 and X==B1|B2
+    assert all(all(expr(E,[u for u in C if u!=v],p) for v in C)for C,B0 in [(A,B1),(B,B2)]for p in B0)
+    print('THETA',d['n'],list(map(len,d['pages'])), d['exact'])
+
+def emergent(d):
+    E=replay(d);M=d['marks'];P=d['path_order'];A=d['first'];B=d['second']
+    assert sorted(P)==sorted(set(A+B)) and d['missing']==0
+    assert {x for x in E if x[0] not in M}=={edge(P[a],P[b])for a,b in ((0,1),(1,2),(2,3),(0,4),(3,4),(0,5),(3,5))}
+    G={x for x in E if x[1] in M};R=modes(M,G)
+    p=tuple(map(tuple,d['target']))
+    assert p in R and lists(E,P,p)==tuple(d['target_lists'])
+    assert expr(E,A,p) and expr(E,B,p) and not expr(E,P,p)
+    assert all(expr(E,[x for x in P if x!=v],p)for v in P)
+    X=[q for q in R if not expr(E,P,q)]
+    Y=[q for q in X if all(expr(E,[x for x in P if x!=v],q)for v in P)]
+    assert d['exact_modes']==[len(R),len(X),len(Y)]
+    L=lists(E,P,p)
+    sets=[[h for h in range(9)if z>>h&1]for z in L]
+    K={tuple(sorted((w[0],w[3])))for w in I.product(*sets[:4])if all(a!=b for a,b in zip(w,w[1:]))}
+    assert K=={tuple(sets[4]),tuple(sets[5])} and len(K)==2
+    print('EMERGENT',d['n'],list(map(len,d['pages'])),d['exact_modes'], 'pairs',sorted(K))
+
+if __name__=='__main__':
+    with gzip.open(sys.argv[1],'rt')as f:D=json.load(f)
+    for d in D['pentagons']:verify(d)
+    for d in D['theta']:theta(d)
+    for d in D.get('emergent',[]):emergent(d)
+```
+</details>
