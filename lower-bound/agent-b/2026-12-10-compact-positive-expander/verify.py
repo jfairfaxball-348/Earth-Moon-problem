@@ -108,3 +108,51 @@ for D in Z['controls']:
                 assert word.setdefault(v,pr[w[u]])==pr[w[u]]
         assert proper(n,set.union(*X),[word[u]for u in range(n)]) and mask(ports,word)==target
     print('OR',a,n,list(map(len,X)),(1<<a)-1,'proper nine modes')
+
+for D in json.loads(Path(__file__).with_name('signed-controls.json').read_text()):
+    P1=cert(D); T=list(map(m0,D['maps'])); L=[list(p)for p in C['ports']]
+    E=[];K0=[p.copy()for p in R];seen=set(range(10))
+    for J in T:
+        assert set(J)==set(range(12)) and len(set(J.values()))==12
+        assert set(J.values())&seen==set(L[-1])
+        assert [J[u]for u in F['ports'][2]]==L[-1]
+        seen.update(J.values())
+        for h in (0,1):
+            K0[h]|={e(J[u],J[v])for u,v in B[h]}
+        L=L[:-1]+[[J[u]for u in p]for p in F['ports'][:2]]
+        if D['expand_x']:
+            L[-2:]=L[-2:][::-1]
+        E.append([J[u]for u in F['ports'][3]])
+    assert L==D['positive'] and E==D['negative'] and K0==P1 and seen==set(range(D['n']))
+    a,b=len(L),len(E)
+    assert len(set(sum([L[0],*E],[])))==2+2*b
+    for h in (0,1):
+        U={u for f in P1[h]for u in f}
+        assert all(len(U&set(f))==1 for f in [L[0],*E])
+    assert proper(D['n'],set.union(*P1),D['word'])
+    count=0
+    for z in range(1<<(a+b)):
+        target=z&((1<<a)-1);negative=z>>a
+        if not target and negative==(1<<b)-1:
+            continue
+        q=target;record=[]
+        for i in range(b,0,-1):
+            s=i+1;outs=q>>s;before=q&((1<<s)-1)
+            if D['expand_x']:
+                outs=((outs&1)<<1)|(outs>>1)
+            v=negative>>(i-1)&1
+            alpha=int(bool(outs)or not v)
+            record.append(outs|(alpha<<2)|(v<<3));q=before|(alpha<<s)
+        painted=dict(enumerate(Z['starter_words'][str(q)]))
+        for J,k in zip(T,record[::-1]):
+            w=F['words'][str(k)]
+            pr={w[u]:painted[v]for u,v in J.items()if v in painted}
+            assert len(pr)==len(set(pr.values()))
+            pr.update(zip(sorted(set(range(9))-pr.keys()),sorted(set(range(9))-set(pr.values()))))
+            for u,v in J.items():
+                assert painted.setdefault(v,pr[w[u]])==pr[w[u]]
+        assert proper(D['n'],set.union(*P1),[painted[u]for u in range(D['n'])])
+        assert mask(L+E,painted)==z
+        count+=1
+    assert count==D['count']==(1<<(a+b))-1
+    print('signed',D['n'],list(map(len,P1)),a,b,count,'exact masks')
