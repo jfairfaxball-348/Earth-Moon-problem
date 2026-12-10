@@ -90089,3 +90089,451 @@ def main(file):
 if __name__=='__main__':main(sys.argv[1])
 ```
 </details>
+
+## 2026-12-10 23:40 UTC activation | two actual shared guards for a joint Hall circuit
+
+**Outcome:** New native signed two-tail switches and a whole overlapping Hall circuit, with physical grafts into the sparse rank-nine authority line. No certified ten-colour biplanar graph; the lower bound is still **9**.
+
+### What physically composes
+
+Let `a,b` be nonadjacent outputs and `Q₀,Q₁` literal seven-cliques, each adjacent in full to both outputs. Each `Qᵢ ∪ {a,b}` is a `K₉−ab`. The graph can be biplanar with **exactly two actual shared guard vertices**. The new 14-vertex, 65-edge skeletons realize this minimum (e.g. seed 988200, pages 33+32). The two five-vertex private banks use precisely the same five hues whenever `a,b` differ: the colours of the two outputs and the two shared guards are then four distinct exclusions for each bank. A new native 16/79 board places a real reader adjacent to its bank's five private sites and both outputs, once on each bank. With different output hues the two readers are both restricted exactly to the two shared-guard hues as lists; no shared-guard equality, comparison between readers, or global forced output difference is claimed.
+
+**Sharp interface lemma.** The same two seven-cliques cannot share zero or one guard in a biplanar graph. In any two-layer split of `K₉−ab`, `a,b` are in the same component of *each* layer; otherwise adding `ab` in that layer contradicts [the non-biplanarity of K9](https://arxiv.org/abs/2008.05186). A monochromatic `a`-to-`b` path in one bank outside the other's guard set would likewise supply `ab` to the other, by deleting irrelevant edges and contracting the path without identifying its endpoints. This proves the case of disjoint guards. If the banks share only `r`, every output-to-output path in either bank, on either layer, must use `r`. Inside either bank, each private guard sends its two output spokes to opposite layers. Two private guards with opposite assignments would make a path avoiding `r` on the layer of their mutual edge. Thus each layer has one active output joined to all six private guards, with the active output different between layers. On each layer use the other bank's corresponding segment of an `a`-to-`b` path to supply the active output's edge to `r`; drop the inactive output during this contraction. Now the two pages each have one output universal to all seven guards. Restore the inactive output as an isolate on each respective page and add `ab` as a leaf edge on one page. This would split `K₉`. Hence use actual overlap of at least two guard sites, not separate copies joined just at output ports or a single guard.
+
+### Native colour logic on the minimum overlap
+
+The 22/93 assemblies keep the 14/65 skeleton. Eight genuine marker vertices are arranged in four two-site pools. Every guard has one real contact to each of its bank's two pools. If the two sites in each pool agree and the four pool hues are distinct, the two banks exclude disjoint pairs of hues. Each bank must use all seven other hues, so the two allowed lists for the shared tails are disjoint. Either bank's marked restriction alone does extend. This is a joint obstruction, not two unrelated veto sites. Ordinary nine-words are explicit. On a representative chart all **4,140** unlabelled partitions of the eight ports were checked independently: **1** obstructed, **78** force equal tails, **0** force different tails, and **4,061** allow both. Seating can be replayed by choosing the one or two tail hues and the two distinct shared-guard hues, then assigning the private cliques separately by a system of distinct representatives. All 72 labelled 22/93 assemblies were replayed. Each has exactly one blocked partition; the number of equal-only partitions ranges from 78 to 128.
+
+A separate signed 22-vertex chart uses a single literal seven-clique and two nonadjacent tails. From 133 exact marker partitions, **25** force agreement, **5** force disagreement, and **103** allow both. With controls ordered `4,7,11,12`, the partition pattern `0103` (only `4=11`) forces agreement, whereas `0110` forces disagreement. Another signed chart permits a true physical identification of the output tails in both layers. The corresponding 21-vertex quotient removes exactly two of the 135 marker partitions while retaining an ordinary nine-word. This closure is from actual rotations, not an assumed cofacial port.
+
+### Sparse donor grafts and next constructive use
+
+I independently replayed Agent B's [complete K6 and K7 receivers](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/e1addadfd1da60ffea7b2c14aa057307e5baf73d), including his literal receiver edge-deletion repairs. I also replayed all four of [Agent B’s quiet-root mounts](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/f4ae48cd02e5be9338df8f1031768659165f2d5e), including both simultaneous 77/363 receivers. The four-pool circuit above is a different construction: it shares two *guard* vertices and both outputs, so each bank is essential to the chosen joint veto. Partial grafts use real rank-nine donor vertices as input labels, preserving the donor edges, the two whole guards and both tails. They establish actual mountability of this interface, not universal forcing of the four pools. In the grafted target word each removed bank again releases the obstruction, and complete ordinary nine-colourings are supplied. In two 48/234 grafts, four actual inputs belong to the 30-vertex donor from #867. The compact 47/227 graft uses the 29-vertex donor from #867 and likewise identifies four actual marker sites. Another four-fold graft on a 37-vertex donor is 55/262. Two refinements are distinct experiments: a 48/244 board increases direct delivery from 5 to 15 of 28 guard–hue demands in its fixed donor word; a 48/243 board leaves 1,799 of 6,561 assignments of the four still-free inputs extendable at its fixed donor word (6,560 before adding marker comparisons). Neither refinement excludes the whole donor word.
+
+The next useful step is to make the remaining independent inputs read stable donor hues, or to force the two bank palettes to be disjoint without four monochromatic pools. In particular, use the native readers on different sides or mount guarded sparse transducers on the remaining single-page openings. Do not wire two unshared K7 banks directly across their output pair: the sharp interface lemma already rules that out. Optional GitHub Actions were not needed for this bounded work.
+
+### Reproducible receipts
+
+Save the next block as `shared_guard_receipts_9930.b64` and decode it with `base64 -d shared_guard_receipts_9930.b64 > shared_guard_receipts_9930.gz`. Save the three Python blocks by their captions beside the previously published `replay_native_parity_9512.py`. Run `python replay_shared_guard_receipts_9922.py shared_guard_receipts_9930.gz`. It checks actual layer rotations, whole nine-words, the signed spectrum and folds, the two-guard overlap, the two-reader chart, the overlap maps, and the relevant conditioned obstructions.
+
+```text
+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
+```
+
+`replay_shared_hall_9854.py`
+
+```python
+"""Standard-library exact check of native Hall pairs with a literal shared guard clique."""
+import json,itertools as I,gzip,sys,glob
+from functools import cache
+from replay_native_parity_9512 import replay,lists,edge,modes,expr
+
+@cache
+def seats(D,L):
+ if not D:return True
+ S=tuple(sorted((x&L for x in D),key=int.bit_count));X=S[0]
+ while X:
+  b=X&-X;X^=b
+  if seats(S[1:],L^b):return True
+ return False
+def profile(E,M,U):
+ P=modes(M,{x for x in E if x[1] in M});H=[0]*4;represent={}
+ k=len(U)-2
+ for p in P:
+  D=lists(E,U,p);A,B=D[-2:];F=0
+  for S in I.combinations(range(9),9-k):
+   L=sum(1<<u for u in S)
+   h,j=A&L,B&L
+   if not h or not j:continue
+   g=h&j
+   different=(h|j).bit_count()>=2
+   if not seats(D[:k],511^L):continue
+   F|=bool(g)+2*different
+   if F==3:break
+  assert (F>0)==expr(E,U,p)
+  H[F]+=1;represent.setdefault(str(F),p)
+ return H,represent
+def one(d):
+ E=replay(d);M=d['marks'];U=tuple(range(len(M),d['n']))
+ assert set(M)==set(range(len(M)))
+ assert {x for x in E if x[0] in U}=={edge(a,b)for a,b in I.combinations(U,2)}-{tuple(U[-2:])}
+ H,W=profile(E,M,U)
+ if 'spectra'in d:assert d['spectra']==H
+ d['spectra']=H;d['representatives']=W
+ q=tuple(tuple(t)for t in d['target'])
+ if 'original_target' not in d:assert not expr(E,U,q)
+ if d.get('joint'):
+  assert expr(E,U[:-1],q) and expr(E,U[:-2]+U[-1:],q)
+ print('SHARED RECEIVER',d['seed'],d['n'],len(E),H,flush=True)
+ return d
+if __name__=='__main__':
+ if len(sys.argv)>1:
+  with gzip.open(sys.argv[1],'rt')as f:D=json.load(f)
+  for d in D:one(d)
+ else:
+  files=sorted(glob.glob('compact_hall_k8_9842_*.json'))
+  D=[one(json.load(open(f)))for f in files]
+  with gzip.open('native_shared_hall_9854.gz','wt')as f:json.dump(D,f,separators=(',',':'))
+```
+
+`replay_two_guard_hall_9898.py`
+
+```python
+"""Independent rotation/object replay for a Hall circuit meeting in two actual guard vertices."""
+import gzip,itertools as I,json,sys
+from functools import cache
+from replay_native_parity_9512 import replay,edge,expr,lists
+from replay_shared_hall_9854 import seats
+
+def setparts(V):
+    if not V:yield ();return
+    a,*W=V
+    for T in setparts(W):
+        yield ((a,),)+T
+        for i,p in enumerate(T):
+            yield T[:i]+((a,)+p,)+T[i+1:]
+
+def guard_structure(d,E):
+    G,H=map(set,d['guards']);M=set(sum(d['inputs'],[]));assert not ((G|H)&M)
+    assert G&H=={2,3} and len(G)==len(H)==7 and d['tails']==[0,1]
+    U=tuple(sorted(G|H|{0,1}))
+    expected=set()
+    for i,K in enumerate((G,H)):
+        expected|={edge(*f) for f in I.combinations(sorted(K),2)}
+        expected|={edge(a,b)for a,b in I.product(K,d['tails'])}
+        for P in d['inputs'][2*i:2*i+2]:
+            assert all(sum(edge(a,b)in E for b in P)==1 for a in K)
+    assert {x for x in E if set(x)<=set(U)}==expected
+    return tuple(sorted(M)),U,tuple(sorted(G-H)),tuple(sorted(H-G))
+
+@cache
+def two_match(A,B,L):
+    return seats(A,L) and seats(B,L)
+@cache
+def extension(A,B,R,S,stop=1):
+    equal=False;different=False;H=511
+    for x in range(9):
+        a=1<<x
+        for y in range(x,9):
+            if y==x and equal or y!=x and different:continue
+            ab=a|1<<y
+            P=R&~ab
+            while P:
+                r=P&-P;P^=r;Q=S&~(ab|r)
+                while Q:
+                    q=Q&-Q;Q^=q
+                    if two_match(A,B,H^(ab|r|q)):
+                        if x==y:equal=True
+                        else:different=True
+                        break
+                if equal and x==y or different and x!=y:break
+            if stop and equal or equal and different:return 1+2*different
+    return equal+2*different
+
+def run(d,full=True):
+    E=replay(d);M,U,X,Y=guard_structure(d,E);P=tuple(map(tuple,d['inputs']))+((),)*5
+    assert not expr(E,U,P)
+    for j in (0,1):
+        P0=set(sum(d['inputs'][j*2:j*2+2],[]))
+        assert expr({x for x in E if x[1]not in P0},U,P)
+    if not full:return d
+    K={x for x in E if set(x)<=set(M)}
+    tally=[0]*4;reps={};blocks=[];n2=0;memo={}
+    for Q in setparts(M):
+        if len(Q)>9 or any(edge(a,b)in K for L in Q for a,b in I.combinations(L,2)):continue
+        Q=Q+((),)*(9-len(Q));D=lists(E,[*X,*Y,2,3],Q)
+        W=extension(tuple(sorted(D[:5])),tuple(sorted(D[5:10])),D[10],D[11],False)
+        tally[W]+=1;reps.setdefault(str(W),Q)
+        if not W:
+            if n2<40:
+                assert not expr(E,U,Q);n2+=1
+            b={u:i for i,P in enumerate(Q)for u in P}
+            blocks.append(tuple(b[u] for u in M))
+        elif tally[W]<=15:assert expr(E,U,Q)
+    assert tally[0]>0
+    if 'spectrum'in d:assert tally==d['spectrum']
+    d.update(spectrum=tally,goods=reps,blocked_count=len(blocks))
+    print('REPLAY TWO-GUARD HALL',d['seed'],d['n'],sum(map(len,d['pages'])),tally,flush=True)
+    return d
+if __name__=='__main__':
+    with gzip.open(sys.argv[1],'rt')as f:D=json.load(f)
+    O=[run(d) for d in D]
+    if len(sys.argv)>2:
+        with gzip.open(sys.argv[2],'wt')as f:json.dump(O,f,separators=(',',':'))
+```
+
+`replay_shared_guard_receipts_9922.py`
+
+```python
+"""Replay rooted guard overlap, signed two-tail circuits, and real donor grafts."""
+import gzip,itertools as I,json,sys
+from replay_native_parity_9512 import replay,edge,expr,lists,modes
+from replay_shared_hall_9854 import one
+from replay_two_guard_hall_9898 import run as double,extension
+
+def root(d):
+    E=replay(d);a,b=d['actual_tails'];assert (a,b) not in E
+    K=[set(V)-{a,b}for V in d['maps']];assert len(K)==2
+    assert all(len(k)==7 for k in K) and K[0]&K[1]==set(d['real_guard_overlap'])=={2,3}
+    for V in K:
+        assert {edge(x,y)for x,y in I.combinations(V|{a,b},2)}-{edge(a,b)}<=E
+    return E
+
+def semiecho(d):
+    E=root(d)
+    for v,i in zip(d['sites'],d['bank_indices']):
+        M=set(d['maps'][i])-{2,3}
+        assert len(M)==7 and {edge(v,u)for u in M}<=E
+    # If the two tails differ, the five private bank vertices and both
+    # tails use seven distinct colours. The other two are exactly 2 and 3.
+    assert edge(2,3)in E
+
+def signed(d):
+    one(d)
+    if F:=d.get('native_tail_fold'):
+        E=replay(F);M=F['marks'];U=list(range(len(M),F['n']))
+        Q=modes(M,{x for x in E if x[1]<len(M)})
+        assert [len(Q),sum(expr(E,U,q)for q in Q)]==F['orders']
+
+def graft(d):
+    E=replay(d);B=d['donor'];m=B['n'];R=d['receiver'];v=d['attachment'];w={int(a):b for a,b in v.items()}
+    assert len(set(w.values()))==len(w)
+    assert sum(b<m for b in w.values())==d['folds']
+    source={edge(*x)for A in B['pages']for x in A}
+    rr=replay(R);u=lambda a:a+m if a<14 else w[a]
+    assert source|{edge(u(a),u(b))for a,b in rr}<=E
+    target=tuple(tuple(z)for z in d['proved_veto']);U=list(range(m,m+14))
+    colors={u:i for i,p in enumerate(target)for u in p}
+    assert all(colors[u]==B['word9'][u]for u in range(m))
+    assert all(colors[a]!=colors[b]for a,b in E if a in colors and b in colors)
+    assert not expr(E,U,target)
+    for j in (0,1):
+        sites={w[v]for v in sum(R['inputs'][2*j:2*j+2],[])}
+        # Remove only receiver spokes of this marked bank, not donor edges.
+        bad=E&{edge(u(a),u(b)) for a,b in rr if a<14 and b in sum(R['inputs'][2*j:2*j+2],[])}
+        assert expr(E-bad,U,target)
+
+    if 'coverage' in d:
+        old=source|{edge(u(a),u(b))for a,b in rr}
+        C=d['receiver']
+        needed={(j+m,colors[w[p[0]]]) for h,Q in enumerate(C['guards'])
+          for p in C['inputs'][2*h:2*h+2] for j in Q}
+        def covered(A):
+            return sum(any(edge(a,z)in A and B['word9'][z]==i for z in range(m))for a,i in needed)
+        assert d['coverage']==[covered(old),covered(E),len(needed)]
+    if 'target_free_modes' in d:
+        free=list(range(m+14,d['n']))
+        J=[tuple(sorted(v+m for v in V if v not in (2,3)))for V in R['guards']]
+        M=list(range(m))+free;V=list(range(m,m+14));retained=0
+        marker={e for e in E if e[0]in M and e[1]in M}
+        for q in I.product(range(9),repeat=len(free)):
+            ww=dict(enumerate(B['word9']));ww.update(zip(free,q))
+            if any(ww[a]==ww[b]for a,b in marker):continue
+            Q=tuple(tuple(u for u in M if ww[u]==i)for i in range(9))
+            A=lists(E,[*J[0],*J[1],m+2,m+3],Q)
+            if extension(tuple(sorted(A[:5])),tuple(sorted(A[5:10])),A[10],A[11]):retained+=1
+        assert retained==d['target_free_modes'][-1]
+    print('DONOR GRAFT',d['seed'],d['n'],len(E),d['folds'],d.get('coverage'),d.get('target_free_modes'),flush=True)
+
+def main(f):
+    with gzip.open(f,'rt')as h:D=json.load(h)
+    for d in D['signed']:signed(d)
+    for d in D['root']:root(d)
+    for d in D['double']:double(d)
+    for d in D['semiecho']:semiecho(d)
+    for d in D['graft']:graft(d)
+    print('VERIFIED SHARED GUARD RECEIPTS', {k:len(v)for k,v in D.items()})
+if __name__=='__main__':main(sys.argv[1])
+```
