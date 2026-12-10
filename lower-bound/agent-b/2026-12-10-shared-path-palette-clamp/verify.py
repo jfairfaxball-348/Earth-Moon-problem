@@ -95,5 +95,19 @@ def main():
         w=q['word9'];word(14,E,w);assert w[p]!=w[r] and w[v]==w[b]
         if q['equal_guard_word9'] is not None:
             w=q['equal_guard_word9'];word(14,E,w);assert w[p]==w[r]
+    q=D['two_spare'];F=graph(q);C=set(q['clique']);U=set(q['inputs'])
+    L,P,R=clamp_path(F,C,q['path_roles'])
+    assert len(C)==7 and len(U)==4 and F==L|{e(x,y)for x,y in product(U,P)}
+    assert len(F)==52
+    w=q['word8'];word(14,F,w);assert len(set(w))==8
+    D0={u:i for i,u in enumerate(q['clique'])}
+    A={D0[u]for u in R}
+    for k,w in q['examples'].items():
+        z=list(map(int,k.split(',')));S=set(z)
+        expected=not {7,8}<=S and not(A<=S and bool(S&{7,8}))
+        assert expected==(w is not None)
+        if w is not None:
+            word(14,F,w);assert all(w[u]==i for u,i in D0.items())
+            assert [w[u]for u in q['inputs']]==z
     print('Verified shared-path clamps, six crossed bank loans and six resolved Moser copies.')
 if __name__=='__main__':main()

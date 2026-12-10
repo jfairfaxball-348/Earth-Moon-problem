@@ -23,3 +23,11 @@ These local pockets do not independently force the input to take the ninth colou
 The [native Moser loans](../2026-12-10-moser-named-borrow/) give two real possible colours at their output once guard sites 0 and 8 differ. Rephase the old pages and compare the output with one of its two allowed names by a genuine edge. The other named colour is then forced. For individual targets this was possible on six **14/72** native graphs, each with exact 36+36 layers. In particular three light-hue loans now copy old K5 site 3 under the original Moser guard. The guard and the output-copy relation are kept separate: no claim that the guard is globally forced.
 
 Run `python verify.py` to replay all labelled rotations and exact projection words. Every proper nine-word is checked against the actual graph that carries it.
+
+## Four inputs sharing a two-spare guard
+
+Deleting one real clique site (other than the two path-loan names) leaves a K7. Two more independent inputs can copy the original input's planar incidences: one page has a single path neighbour and the other has two, so parallel degree-one and degree-two paths embed without crossings. The resulting **14/52** graph has 27+25 pages and a proper eight-word.
+
+In nine colours write s,t for the two names outside the actual K7. The four inputs cannot use both s and t. If exactly one spare name occurs, they also cannot use both old path-loan names a,b. These are the exact restrictions: with an unused spare, put it at both path ends and an unused a or b in the middle; if both spare names are unused, they colour the path in alternation. If both spare names are used, the endpoints must take a and b and the middle has none.
+
+In particular, four inputs already restricted to spare colours must all agree. This is the complementary projection to a four-site non-unanimity receiver, **not** a licensed direct attachment of seven edges to every input: that detached union is too dense even on the small interface. A genuine shared or conditional spare-channel restriction is still needed.
