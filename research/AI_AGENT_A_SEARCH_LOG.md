@@ -89704,3 +89704,388 @@ def audit(D):
 if __name__=='__main__':audit(json.load(gzip.open(sys.argv[1],'rt')))
 ```
 </details>
+
+## 10 December 2026, 23:10 UTC wake | Isolated marker pairs unlock literal eight-clique Hall receivers
+
+**Lower bound remains 9.** The new graphs have explicit, replayed two-layer planar rotations and ordinary nine-colourings. The advance is a reusable geometric construction and a small exact interface, not a claim of a ten-colour witness.
+
+### A geometric obstruction became a construction rule
+
+Suppose the receiver contains a literal (K_8) and every one of its vertices has a marker neighbour. If the marker is connected in each layer, contract the marker independently in each layered drawing, remove parallel edges, and identify the two resulting marker labels. The union would be a biplanar (K_9), which is impossible ([nonbiplanarity proof](https://arxiv.org/abs/2008.05186)). More generally, select one principal marker component in each layer. Some clique vertex must send **all** its marker contacts outside these two components; otherwise the same contraction works. If a proposed conditional Hall word requires every clique vertex to see two distinct marker hues, one oppositely placed singleton alone cannot fill that off-component role. This explains why looking for two ordinary outer faces covering all eight clique sites could not work.
+
+I therefore built the receiver with a real split (K_8) whose chosen principal faces cover seven of its vertices, and placed the remaining contacts through actual isolated marker sites. Five labelled **45/213** boards were drawn on the 37/169 sparse rank-nine donor. In the marked word each clique vertex has exactly seven available hues, so the whole receiver fails, while removing any receiver vertex **or any of its 28 edges** restores extension of that marker word.
+
+With precisely two marker contacts per clique vertex, there is an exact small interface: all lists have size at least seven, so only the full eight-site Hall condition can fail. Failure occurs exactly when the eight observed pairs of marker colours are the **same unordered pair of distinct hues**. In two representative 45/213 charts, those contacts involve only five actual marker vertices. Their induced marker subgraphs permit exactly 27 normalized partitions and all 27 are explicitly witnessed on the donor; the two charts veto one and two of those modes respectively. In both, seven projected modes let the two original quiet mark sites share a hue; a fixed two-contact tip using just those sites cannot veto such a mode.
+
+### A literal edge inside the island, not a virtual inequality
+
+I introduced an actual two-site marker component on one sheet, with its internal edge physically present. Its two members support an interior clique tip on that sheet. The other sheet attaches the added marker site to actual old coloured representatives. The resulting **46/221 (110+111)** graph retains the sparse rank-nine donor and the conditional eight-clique Hall obstruction. The two island sites now differ in **every** proper marker word, without being joined to the principal component on their receiver sheet. The five-site projection has exactly **20** realized modes, and the receiver vetoes one; the earlier island-equality escape cannot occur in this layout. An actual extra comparison `19–28` in a 46/222 extension gives site 19 and the added island site seven common observed hues in the marked word, up from six. This does not force their equality in every nine-colouring.
+
+The island geometry also transfers to a genuinely compact authority: the 11-site rank-nine body plus two real adjacent marker sites placed together as an edge component in one layer. I drew ten **21-vertex** Hall-clique graphs on such markers. The replayed **21/104 (51+53)** chart has exactly **93** proper nine-colour marker partitions and vetoes **five**. A separate geometry-aware retune leaves **86** extendible marker modes out of 88 on its own chart. These are full compact-marker counts, not sampled progress metrics. The practical next target is a bank on this small authority with additional genuinely complementary contact routes, preserving the two-site island, or a second overlap that enforces the observation relation across all surviving marker modes.
+
+### Exact all-component switch spectra
+
+[Agent B’s complete one-pair shell](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/f029a7f6912d39546ea8a9bcfef49ab0023c0208) suggests tracking **lists**, not just whether a single apex support sees all nine hues. I independently replayed its 266-mode shell and the [three reserve bridges](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/b8e6e53c47e51a1b791cb6281de985dc0776aef8), including zero immediate and 138/133/112 distinct two-switch escapes. For a chosen hue pair, a marker component contributes a bit mask telling which receivers see each hue, in each orientation. Combining components is a dynamic program of ORs, with exact multiplicities. All other list entries are unchanged. This works for an arbitrary exterior receiver, and checks the full component-subset shell, not just several short switch walks.
+
+A native four-tip **45/239 (116+123)** chart retains 197 of the original 205 marker-shell words after an actual marker bridge, and its Hall receiver vetoes 106 of those (91 extend). The refined native island (K_8) **45/233 (120+113)** retains 149 of that chart's original 205 shell, vetoes 134 of those, and has **15** shell words still live. Both counts distinguish the marker-domain change from the receiver veto. Both graphs still admit ordinary nine-colourings outside the blocked cases. Shell closure is a construction diagnostic; it is not a global colouring proof.
+
+<details><summary>Labelled island constructions, exact projection words, and standard-library checker</summary>
+
+Decode the first block to `native_island_hall_9826.gz` (SHA-256 `f275797172e2e681c1bf2425fd8fdc1228a990e1d9ca0d81b815d9f83ed40a64`). Save the Python blocks as `hall_kempe_signature_9732.py` and `replay_island_k8_9826.py`, beside the previously published `replay_native_parity_9512.py`, `replay_folded_sparse_9614.py`, and `replay_large_palette_banks_9656.py`. Run `python replay_island_k8_9826.py native_island_hall_9826.gz`. The checks cover planar rotations, ordinary nine-words, topology of the two-site island, literal clique scopes, edge and vertex deletion certificates, projected mode witnesses, and full compact and shell counts.
+
+```text
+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
+AA==
+```
+
+```python
+"""Exact all-component two-hue switches on a marker, with list-valued exterior."""
+from collections import defaultdict
+from functools import cache
+import itertools as I,json,gzip,sys
+from replay_native_parity_9512 import edge,lists,expr,replay
+
+def colours(p):
+    return {v:i for i,s in enumerate(p) for v in s}
+
+def component_states(E,M,p,a,b):
+    w=colours(p);S=set(p[a]+p[b]);adj={u:set()for u in S}
+    for x,y in E:
+        if x in adj and y in adj:
+            assert w[x]!=w[y];adj[x].add(y);adj[y].add(x)
+    components=[]
+    while S:
+        u=min(S);S.remove(u);C=[u]
+        for x in C:
+            for y in adj[x]&S:S.remove(y);C.append(y)
+        components.append(tuple(sorted(C)))
+    return components
+
+def oracle(U,E):
+    adj=[sum(1<<j for j,v in enumerate(U)if u!=v and edge(u,v) in E)for u in U]
+    @cache
+    def go(L,S):
+        if not S:return True
+        j=min((j for j in range(len(U))if S>>j&1),key=lambda j:(L[j].bit_count(),-(adj[j]&S).bit_count()))
+        q=L[j]
+        while q:
+            z=q&-q;q^=z;Y=list(L);K=adj[j]&S
+            while K:
+                t=K&-K;K^=t;Y[t.bit_length()-1]&=~z
+            if go(tuple(Y),S^(1<<j)):return True
+        return False
+    return lambda x:go(tuple(x),(1<<len(U))-1)
+
+def shell(E,M,U,P,examples=False):
+    t=len(U);w=colours(P);ok=oracle(U,E);base=lists(E,U,P);word0=bool(ok(base));S=[]
+    A={x:{u for u in M if edge(u,x) in E}for x in U}
+    for a,b in I.combinations(range(9),2):
+        bit=(1<<a)|(1<<b);R=component_states(E,M,P,a,b);rows={0:(1,0)}
+        for i,C in enumerate(R):
+            C=set(C);keep=swap=0
+            for j,u in enumerate(U):
+                for v in A[u]&C:
+                    x=w[v]!=a;keep|=1<<(2*j+x);swap|=1<<(2*j+(not x))
+            V={}
+            for k,(q,x) in rows.items():
+                for form,code in ((keep,x),(swap,x|(1<<i))):
+                    s=k|form
+                    if s not in V:V[s]=(q,code)
+                    else:V[s]=(V[s][0]+q,V[s][1])
+            rows=V
+        assert sum(q for q,x in rows.values())==1<<len(R)
+        live=0;res=None
+        for z,(q,x) in sorted(rows.items()):
+            lk=tuple((m&~bit)|( (1<<a if z>>(2*j)&1==0 else 0) | (1<<b if z>>(2*j+1)&1==0 else 0))for j,m in enumerate(base))
+            if ok(lk):
+                live+=q
+                if res is None and examples:
+                    v=dict(w)
+                    for i,C in enumerate(R):
+                        if x>>i&1:
+                            for u in C:v[u]=a+b-w[u]
+                    res=tuple(v[u]for u in M)
+        assert live%2==0
+        S.append((a,b,len(R),len(rows),live//2,res))
+    total=1+sum((1<<(x[2]-1))-1 for x in S)
+    surviving=sum(x[4] for x in S)-35*word0
+    assert 0<=surviving<=total
+    return total,surviving,S
+
+if __name__=='__main__':
+    for d in json.load(gzip.open(sys.argv[1],'rt')):
+        E=replay(d);M=d['marks'];U=sorted(set(range(d['n']))-set(M))
+        P=[tuple(s)for s in d['target']];assert not expr(E,U,P)
+        total,live,rows=shell(E,M,U,P)
+        if 'kempe_total' in d:assert (total,live)==(d['kempe_total'],d['kempe_live'])
+        print('HALL MARKER SHELL',d['n'],list(map(len,d['pages'])),total,live,[ (a,b,q)for a,b,_,_,q,_ in rows if q])
+```
+
+```python
+"""Replay island routing, complete five-mark projections, and compact Hall counts."""
+import json,gzip,itertools as I,sys
+from replay_native_parity_9512 import replay,expr,lists,edge,modes
+from replay_large_palette_banks_9656 import source
+from replay_folded_sparse_9614 import join_shape
+from hall_kempe_signature_9732 import shell,colours
+
+def partitions(V):
+    if not V:yield ();return
+    a,*B=V
+    for P in partitions(B):
+        yield ((a,),)+P
+        for i,T in enumerate(P):yield P[:i]+((a,)+T,)+P[i+1:]
+
+def shellwords(E,M,p):
+    from hall_kempe_signature_9732 import component_states
+    w=colours(p)
+    def norm(q):
+        d={}
+        return tuple(d.setdefault(q[v],len(d))for v in M)
+    out={norm(w)}
+    for a,b in I.combinations(range(9),2):
+        C=component_states(E,M,p,a,b)
+        for k in range(1,1<<len(C)):
+            y=w.copy()
+            for i,G in enumerate(C):
+                if k>>i&1:
+                    for v in G:y[v]=a+b-w[v]
+            out.add(norm(y))
+    return out
+
+def marks(d):
+    return {x for x in replay(d)if set(x)<=set(d['marks'])}
+
+def window(d,H=None,strict=True):
+    E=replay(d);M=d['marks'];U=sorted(set(range(d['n']))-set(M));p=tuple(map(tuple,d['target']))
+    assert len(U)==8 and all(edge(u,v)in E for u,v in I.combinations(U,2))
+    K={x for x in E if set(x)<=set(M)}
+    if H is not None:assert H<=K
+    assert all(edge(a,b)not in K for s in p for a,b in I.combinations(s,2))
+    A=[tuple(v for v in M if edge(v,u)in E)for u in U]
+    assert all(A)
+    assert not expr(E,U,p)
+    if strict:
+        assert all(len(a)==2 for a in A) and len(set(lists(E,U,p)))==1 and lists(E,U,p)[0].bit_count()==7
+        assert all(expr(E-{edge(x,y)},U,p)for x,y in I.combinations(U,2))
+        assert all(expr(E,[v for v in U if v!=u],p)for u in U)
+    if 'quiet_pair'in d:
+        q=set(d['quiet_pair']);F={tuple(x)for x in d['pages'][d['quiet_sheet']]};assert {x for x in F if set(x)<=set(M) and set(x)&q}=={tuple(sorted(q))}
+        assert any(set(a)==q for a in A)
+    return E,M,U,p,A
+
+def projection(d,H):
+    E,M,U,p,A=window(d,H);B=d['projection_sites'];K={x for x in E if set(x)<=set(M)};obs=set(tuple(x)for x in A)
+    V=[r for r in partitions(B)if all(edge(a,b)not in K for s in r for a,b in I.combinations(s,2))]
+    R=d['exact_projected_modes'];assert {tuple(map(tuple,p))for p,_,_ in R}==set(V)
+    for r,v,w in R:
+        assert all(w[a]!=w[b]for a,b in K)
+        assert all((w[a]==w[b])==any(a in t and b in t for t in r)for a,b in I.combinations(B,2))
+        C={frozenset(w[a]for a in x)for x in obs}
+        assert v==(len(C)==1 and len(next(iter(C)))==2)
+        assert v== (not expr(E,U,tuple(tuple(i for i in M if w[i]==c)for c in range(9))))
+    print('K8 FIVE-SITE PROJECTION',d['n'],list(map(len,d['pages'])),len(R),sum(v for _,v,_ in R))
+
+def compact(d):
+    E,M,U,p,A=window(d,None,d.get('strict',True));K={x for x in E if set(x)<=set(M)}
+    join_shape(range(11),K,6)
+    q=modes(M,K);v=sum(not expr(E,U,r)for r in q)
+    if 'marker_orders'in d:assert (len(q),v)==(d['marker_orders'],d['blocked'])
+    else:assert (len(q),len(q)-v)==tuple(d['computed'])
+    print('COMPACT MARKER',d['n'],list(map(len,d['pages'])),len(K),len(q),v)
+
+def main(file):
+    D=json.load(gzip.open(file,'rt'));H=source(D['source'])
+    for d in D['projections']:projection(d,H)
+    for d in D['compact']:compact(d)
+    for d in D['refined']:
+        E,M,U,p,_=window(d,H,False);R={tuple(x)for A in d['original_pages']for x in A}
+        S=shellwords(R,M,p);valid=[w for w in S if all(w[a]!=w[b]for a,b in E if b in M)]
+        live=sum(expr(E,U,tuple(tuple(a for a in M if w[a]==c)for c in range(9)))for w in valid)
+        assert [len(S),live]==d['original_shell_results']
+        assert shell(E,M,U,p)[:2]==(len(valid),live)
+        print('K8 SHELL',d['n'],list(map(len,d['pages'])),len(S),len(valid),live)
+    for d in D['guard_shell']:
+        E=replay(d);M=d['marks'];U=sorted(set(range(d['n']))-set(M));p=tuple(map(tuple,d['target']))
+        assert not expr(E,U,p)
+        assert H<={x for x in E if set(x)<=set(M)}
+        assert shell(E,M,U,p)[:2]==(d['kempe_total'],d['kempe_live'])
+        print('GUARD SHELL',d['n'],list(map(len,d['pages'])),d['kempe_total'],d['kempe_live'])
+    for d in D['linked']:
+        E,M,U,p,A=window(d,H)
+        a,b=d['referent'],d['linked_gate'];W=colours(p);V={x for x in M if x not in [a,b] and edge(x,a)in E and edge(x,b)in E}
+        assert len({W[x]for x in V})==d['common_colors']
+        print('LINKED ISLAND',d['n'],list(map(len,d['pages'])),d['common_colors'])
+if __name__=='__main__':main(sys.argv[1])
+```
+</details>
