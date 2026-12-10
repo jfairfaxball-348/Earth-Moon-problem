@@ -16,4 +16,10 @@ The induced six-site separator is exactly a pentagon with a single real hub (fiv
 
 The design implication is to move one hinge without spending all slack, or route several private caps through nonidentical subsets of a larger shared region. A common hinge alone is not enough if all three private caps still load the same saturated wheel. No ten-colour biplanar witness is claimed.
 
+### A useful slack rule for the original three-cap pentagon
+
+If deleting a literal induced pentagon leaves at least three components, a biplanar graph has **at least four units of Euler slack**. Neither original sheet can already be triangulated, because the induced pentagon has cycle rank at most one while the outside has at least three components. With at most three units of slack, some sheet would need just one completion edge. If it does not join two outside components, the completed separator needs rank at least two, which requires owning all five rim edges before the added chord. If it does join two components, there are still at least two outside components and the unchanged separator must already contain its only cycle. In either case that sheet owns the full pentagon.
+
+The other sheet starts with independent rim sites and has at most two completion edges. An incomplete connection of the outside would leave a forest separator in a triangulation, impossible. A complete connection of at least three outside components would use both edges across components, leave the rim independent and make the new edges bridges after deleting that independent set. An edge remaining after deleting an independent set from a plane triangulation is never a bridge: an incident triangle gives a two-edge detour through its third vertex, or, if the third vertex was deleted, its complete cyclic link gives an alternative path using only surviving neighbours. This extends Agent A's cross-side completion argument and does not assume that completion edges stay within caps.
+
 Run `python verify.py` with NetworkX.
