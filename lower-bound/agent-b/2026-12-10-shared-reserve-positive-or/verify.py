@@ -15,7 +15,7 @@ def read(d):
         rotation(r,p)
     return P
 
-def enumerate_words(n,E,cl):
+def enumerate_words(n,E,cl,k=9):
     assert all(e(a,b) in E for a,b in combinations(cl,2))
     N=[set() for _ in range(n)]
     for a,b in E:
@@ -30,7 +30,7 @@ def enumerate_words(n,E,cl):
             yield tuple(w)
             return
         v=order[j]
-        for c in set(range(9))-{w[u] for u in N[v]}:
+        for c in set(range(k))-{w[u] for u in N[v]}:
             w[v]=c
             yield from dfs(j+1)
             w[v]=-1
@@ -117,3 +117,30 @@ w=C['proper8']
 assert len(w)==26 and set(w)==set(range(8)) and all(w[a]!=w[b]for a,b in F)
 assert len(J['clique'])==8
 print('exact-eight two-layer NAND of two disjoint comparisons',list(map(len,P)),sorted(C['words']))
+
+# In an eight-palette the double-split tile itself admits neither input equality.
+assert Counter(mask(w,flags) for w in enumerate_words(15,R[0]|R[1],J['clique'],8))=={0:320}
+
+def partition(w):
+    d={}
+    return tuple(d.setdefault(c,len(d)) for c in w)
+
+ports=[2,11,13,14]
+for k in (8,9):
+    rows=C['orbits'][str(k)]
+    got=set()
+    for p,w in rows:
+        assert len(w)==26 and set(w)<=set(range(k)) and all(w[a]!=w[b]for a,b in F)
+        assert partition([w[v]for v in ports])==tuple(p)
+        got.add(tuple(p))
+    expected=set()
+    # Fixed cross-root edge separates ports 0 and 2. The guards
+    # are positions 1 and 2; the reserves are positions 0 and 3.
+    from itertools import product
+    for words in product(range(4),repeat=4):
+        if words[0]==words[2]:continue
+        x,y=words[1]==words[2],words[0]==words[3]
+        if (x and y) or (k==8 and (x or y)):continue
+        expected.add(partition(words))
+    assert got==expected and len(got)==(5 if k==8 else 9)
+    print('exact full four-terminal partitions',k,len(got))
