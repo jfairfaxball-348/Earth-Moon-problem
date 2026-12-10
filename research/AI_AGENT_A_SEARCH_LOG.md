@@ -89587,3 +89587,120 @@ def verify(D):
 if __name__=='__main__':verify(json.load(gzip.open(sys.argv[1],'rt')))
 ```
 </details>
+
+### Follow-through | A four-tip Hall bank and Hall-aware feedback
+
+The four-tip growth is an **actual 45/232 (111+121)** biplanar graph on the same sparse rank-nine donor. Its fourth tip is adjacent to the four real guards and three older tips, and sees the two distinct marker hues outside its seven-hue target list. In the retained donor word the guards forbid four hues, so the four mutually adjacent tips have only three choices. The verifier checks that deleting **any of the eight receiver vertices or any of the 22 receiver edges** restores an extension. The full graph has a proper ordinary nine-colouring.
+
+In a separate native **44/239 (116+123)** graph, the Hall-aware search retains an actual tip triangle and independently verifies **21 distinct blocked donor partitions**. It learns the failure of every allowable hue split for a donor word, using possible Hall deficiencies of the tip clique, then asks the whole-graph solver for another ordinary nine-colouring. Such a colouring still exists. These counts measure certified exclusions on recorded words, not how near the lower bound is to changing. It remains **9**.
+
+<details><summary>Four-tip growth and Hall-aware palette replay</summary>
+
+Decode the first block to `guarded_hall_growth_9724.gz` (SHA-256 `b535c65c2ec74d5f24f3f57ed702a2e1bf5b38556983d0463e1d36d4e0b514d8`). Save the second block as `replay_hall_growth_9724.py` beside the earlier checkers, then run `python replay_hall_growth_9724.py guarded_hall_growth_9724.gz`.
+
+```text
+H4sICPotG2sC/2d1YXJkZWRfaGFsbF9ncm93dGhfOTcyNADsXGtv28YS/SsX+swP+ySp/JWgEBRb
+dYy6siHJbYEi//3unDmzJGVRVvxocm+NwFyRXA73MXNm5uwyfy/294+7q83i09+L7eJT7JrFl/V+
+s3pY32z2i0+fP392jf+lKceIY8Ix49ji2OHY47jE0btS+CbgmHCUSgG/A3/LAxFXIgRFXEk4ZgjK
+KqjDpU5Petzp9WQpRSnLK/VdGccWxx5H1Atoe8DtgNsBYoLejrgR0a6IGwlXEqomXM/4nflbZLf4
+3fL3Eke2d/lLadVif9g8yAj+vbi/u15trm/KGGtLF+urw+0fm9X+62ZzWHzyzeLu/mp9t7pZP5Qq
+6C+vHM+CDWocDe24013tuvU5Pen50+HvR920rg3DesnM2xC2dSCnQ9gfDaEMm4zRdvPn6nf0Wjqo
+PfRBpyZClk8Q4LMqRKvj3GGcVSF8L5K+7G51hINcaBYPX4sWj8b2fne92S0+LeWdfx1WtbqM67dm
+Mkde2/AxS6dnaak9VMMKHrJCgIAQ8WxIeDhkzFJodZr8ZJp8wI1XzdMSrTg/T2pwp+fpp8a0nwzN
+TuqA9jpot4O+KzoIjR4yYoCMGNHDmNDDiJ6V0W+nlusgylTCHalEMcupTmwf7+6+FaVYPKx3m+2B
+HiwlufDKiSYYOQWc8rjWS2ppKZ7UhWLw/RupRKdv7JrktYgn9aQBVkWWiWVm2bLsWPYsl1oGPhdY
+P/J+5H10tpipygt8vvTFscT9xPckvifx+cRRImZL2bGEHIJ4KbVex+tLhRQpA8vIMrHMLFuWHcul
+llBAKflcZP3I+mh30TUMbWA/Q9D3SJlYZpYwscjrkdcTr3eq/qXEewN1PfQ874dzPM/2SRlYQjkc
+S6/tlRLqEnk91nOMf0ysl3g9s+x1/EuJ/kkp74lLPU9U4uRl3NV9eNVqrzbi1Ui8WolO0hwUeZ28
+ZxCJqhNUp4M2MOijL0OrrKKy6mxWUWchDHiTTONpOappnprmqWEMPaS085Zlp2XgeeS5ajxjFSkz
+y5Zlx7KnpWSWPI+0BD3vec6ZFM2lRURahGqS0/ZLSY1WDXbUVEdNddRUR011nAD2OxAJAvsfiAhS
+mua31HhczzzPlNNyXltaVEuL6rTdUtp5YknL0Xq9Wq5YiGfJ69BwKVuWrJfMgjzLyDLTkjzLwDLS
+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
+```
+
+```python
+"""Replay a real four-tip Hall bank and learned mixed-bank colour cuts."""
+import gzip,json,sys,itertools as I
+from replay_native_parity_9512 import replay,lists,expr,edge
+from replay_evolving_mixed_bank_9694 import check
+from replay_large_palette_banks_9656 import source
+
+def audit(D):
+    H=source(D['source'])
+    p=D['parent'];E=replay(p)
+    for d in D['grow']:
+        F=replay(d);M=d['marks'];U=sorted(set(range(d['n']))-set(M));T=d['tips'];G=d['guards'];q=d['target'];r,t=len(G),len(T)
+        assert q==p['target'] and T[:-1]==p['tips'] and G==p['guards']
+        assert F==(E-{tuple(x)for x in d['cut']})|{tuple(x)for x in d['transfer']}
+        assert {x for x in F if x[1]in M}==H and all(edge(x,y)not in H for S in q for x,y in I.combinations(S,2))
+        J={edge(v,u)for v,u in I.product(G,T)}|{edge(a,b)for a,b in I.combinations(T,2)}
+        assert J=={x for x in F if x[0]in U}
+        L=lists(F,U,q);assert tuple(L)==tuple(d['target_lists'])
+        D0=dict(zip(U,L));S=sum(D0[v]for v in G)
+        assert S.bit_count()==r and all(D0[v].bit_count()==1 for v in G)
+        assert len({D0[v]for v in T})==1 and all((D0[v]&~S).bit_count()==t-1 for v in T)
+        assert not expr(F,U,q)
+        assert all(expr(F,[v for v in U if v!=u],q)for u in U)
+        assert all(expr(F-{e},U,q)for e in J)
+        print('GROWN HALL',d['n'],list(map(len,d['pages'])),len(U),len(J))
+    d=D['learned'];F,M,U,T=check(d,H)
+    assert all(edge(a,b)in F for a,b in I.combinations(T,2))
+    print('LEARNED MIXED HALL',d['n'],list(map(len,d['pages'])),len(d['native_blocked_marker_words']))
+if __name__=='__main__':audit(json.load(gzip.open(sys.argv[1],'rt')))
+```
+</details>
