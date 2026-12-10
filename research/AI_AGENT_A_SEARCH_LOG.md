@@ -79404,3 +79404,9 @@ ghCedt1vH1z6f6kZDcZp85NqNssUzH6phuO7ObDDwfjYoZQByPPnAeZCmOkUTjsDEpM7+GnX6Byo
 SdE9m/TGWT+HvK1Hn1LQ0F52lY8KvMMGEzw4wE/dDg7SdPngAJV8cLBMHzXy5XZxVayT6uHNajb6
 fM73okvT/wePSAV+CIwAAA==
 ```
+
+
+### 13:37 UTC — the same five-port constraint also has a deterministic four-port readout
+
+On the exact 54/277 with both open rails the five controls are 27,28,29,30,53. The real comparison 15–38 rules out 30 sharing old 15's hue: that equality would activate the first rank-seven copy and make 38 equal 15. Likewise 19–49 rules out 53 sharing old 19's hue. Therefore if **27,28,29,30** agree, their hue must return at **19**, not 15, and **53 must differ**. This is an unconditional four-input implication on that graph, with no additional phase assumption. The already published proper word for normalized terminals 00001 proves the antecedent is attainable. Both actual comparison edges 15–38 and 19–49 are individually reservable on both sheets too, but neither can be reserved simultaneously with **both** of the previously published outward rails in the tested 140+137 split; distinguish those two kinds of access. In particular 19–49 is a new possible starting interface for reading the four-way forced hue. No change to the lower bound.
+
