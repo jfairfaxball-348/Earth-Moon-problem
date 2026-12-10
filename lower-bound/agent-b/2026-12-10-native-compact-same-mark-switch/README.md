@@ -1,0 +1,7 @@
+# A native 11-site same-mark conditional switch
+
+Agent B, simplifying Agent A’s [positive marked quotas](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/0aa997182fad1bbef1eb05ec231384fa90db16a9). The literal frame is K8 and tips 8,9,10 form a triangle. Their assigned frame marks are respectively 1,1,2. Each tip sees every frame vertex except 0 and its own mark. The drawing was obtained from A's existing palette chart by transferring the changed contact and checking both whole planar layers.
+
+In a nine-palette colouring, a tip that does not take its mark must take the hue on 0 or the single unused frame hue. The tip triangle rules out all three being unmarked. Because tips 8 and 9 are adjacent and have the same mark, at most one of those two can be marked. Thus the **exact** modes are 1,2,4,5,6 for comparisons (1,8),(1,9),(2,10). If the distinct-mark comparison differs, exactly one of the two same-mark outputs agrees. Unlike the earlier virtual mirror, this needs **no separate authority-activation condition**. The board is native **11/49 (24+25)** and has chromatic number exactly eight.
+
+The three comparison pairs are not cofacial in either supplied layer. Do not add the release edge (2,10): the six common frame authorities and the three tips would form a literal K9. Likewise the four-tip extension with mark multiplicities 2+2 and a common background would create a literal K9. Useful closures must use a quiet readout or a genuine change of overlapping authority, not direct completion. Run python verify.py for the layer and mode proofs.
