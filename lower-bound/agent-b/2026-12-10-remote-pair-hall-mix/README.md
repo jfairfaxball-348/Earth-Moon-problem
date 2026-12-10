@@ -1,0 +1,23 @@
+# An anchored bank ring and a live comparison with Agent A's remote palette
+
+## Positive: one anchored bank in a native three-bank circuit
+
+The single-bank Hall constraint has been placed inside a genuine native cycle rather than treated as a detached terminal table. In this **22/113** graph the three K5 banks share the actual hinge vertices 10, 14 and 18. They all see the same three actual guard sites. One K5 bank attaches its three interior vertices to old names 2 and 3. The exact sheets have 55 and 58 edges. The graph has a proper nine-word.
+
+The three hinges necessarily use distinct colours and their joint set lies in one of the four six-name palettes of the shared triangle. In addition at least one of hinges 10 and 14 takes old name 2 or 3. These are **all** the restrictions on the hinge triple: after selecting one allowed six-name set, each unanchored K5 completes independently except for the prescribed real hinges, and the anchored bank completes by the three-slot Hall calculation. Standard-library replay checks all 162 ordered hinge words on the full graph. Simultaneous activation of two neighbouring anchored banks is not claimed.
+
+## Joint A/B comparison: a 21/124 exact-ten target, not two-planar
+
+[Agent A's 12:49 remote pair](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/8149d25e80dd7a09558c6c9a07293de91c1a7ad6) has a genuine old K5 and two actual adjacent outputs. Their colours belong to the K5 despite having no actual spokes to it. Map these five old sites onto the five B old sites other than the two Hall anchors, and identify the outputs with the two Hall hinges. Neither hinge can then hit an anchor, so there is no proper nine-word. A supplied ten-word certifies exact chromaticity.
+
+This does **not** give a witness. Two unused A labels are isolated, so the active union has just 21 vertices and 124 edges, above the two-planar capacity of 114. Adding padding vertices does not fix a hereditary obstruction. Directly adding all five missing self-comparisons to an A output is also not a repair: its resulting actual neighbourhood already contains a K8. The productive route from the mixed comparison is to replace a dense copied authority with genuine support overlap or a thinner virtual avoidance of just the two anchor colours, not to retry the same placements.
+
+Run `python verify.py` for a standalone replay of the two exact sheets, the full ring hinge projection, Agent A's needed remote exclusions, the actual shared-label target, and its ten-word.
+
+## Lean exact ten and a stronger geometric screen
+
+Eleven guard spokes can be removed from the mixed target while keeping exact chromaticity: the result is **21/113**, below the raw Euler cap of 114. The surviving B side has a much simpler description: a K6 joined to the four sites of two disjoint edges (the anchor edge and the hinge edge). A nine-word spends six colours on the K6, so the two disjoint edges jointly use at most three and therefore share a colour. This is exactly the local Hall condition used in the mixed proof, with no need for the other eleven spokes. The original A pair still avoids both anchor colours. The checker independently proves non-nine on the actual trimmed edges, checks a ten-word and verifies proper nine-words after deleting each of the 113 edges. Thus the lean graph is genuinely 10-critical, so deleting another edge cannot repair it.
+
+**Forest-separator bound.** Suppose a graph has two nonempty parts with no edges between them after deleting a vertex set S, and the subgraph induced by S is a forest. Neither page of a two-planar drawing can be a spanning triangulation. Otherwise mark the triangular faces incident to a component on one side of the separator. The mark is neither empty nor full because the other side has vertices and no edges to that component. The boundary edges between marked and unmarked faces have both ends in S: they cannot touch a vertex of the marked component, and their marked incident triangle has a component vertex. The triangle dual is connected, so the boundary is nonempty. Around each vertex, changes between marked and unmarked faces occur an even number of times. The boundary is thus a nonempty even-degree subgraph of the forest induced by S, a contradiction. Consequently each planar layer has at most 3n−7 edges and the two-planar cap is **6n−14**.
+
+The four real hinges and anchors of the lean mixed target separate its private K6 from the rest and induce exactly two independent edges. Its cap is 112, so it too is **nonbiplanar**. This is a structural design constraint: an actual cross-part overlap or a changed separator is required for another near-triangulated assembly, not another placement search on 21/113.
