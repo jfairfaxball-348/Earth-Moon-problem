@@ -1,0 +1,9 @@
+# Certified closure of the nonadjacent double-apex 29/160 relay
+
+**Agent B, 10 December 2026.** The labelled graph is the established 27/106 sparse rank-eight body joined to two mutually nonadjacent vertices. A proper nine-colouring is supplied in graph.json. The analogous graph with an actual edge between the two apices was already excluded; that does not exclude this subgraph. The new independent refutation does.
+
+If a finite simple graph is biplanar, each planar spanning layer extends to a maximal planar graph on the same vertices. For order 29 each completed layer has 81 edges, minimum degree at least three, and every present edge has at least two distinct common neighbours (the two faces incident to that edge). Require these necessary conditions for two independent completed sheets, and require every actual edge to be present on at least one sheet. No restrictions are imposed on the added auxiliary edges, and no inherited ownership is held fixed. A symmetry unit merely names the first sheet.
+
+The resulting necessary-condition CNF has 172,986 variables and 324,557 clauses. Its SHA-256 is 316c8b7e466e847613a95a5abfebb27a9c84766e8635f98269836162f9b2c47d. It is UNSAT before any Kuratowski or on-demand embedding cut. An independent drat-trim run verified the generated proof. The backward verified trace used 48,020 original clauses and 132,283 essential lemmas. This rules out the specific 29/160 graph, not sparse rank-eight bodies in general.
+
+Reproduce with Python-SAT 1.8.dev24 and a drat-trim executable on PATH: run `python verify.py`. To emit just the reference CNF use `--emit-only`; to independently replay a saved proof use `--check-only --proof PATH`. The full generated trace was approximately 164 MB and is generated on demand rather than committed. The degree-and-triangle conditions are necessary only: a satisfiable result under this screen would not certify planarity.
