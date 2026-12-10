@@ -79,3 +79,47 @@ overlap outside the two-site assembly hypothesis.
 
 Run python verify.py to check the literal native controls, their
 colour certificates, and the counts used in the local obstruction.
+
+## All single-probe extensions of these Sulanke cycles
+
+The same certificates and the published
+[12-vertex classifications](https://rstation.ai/problems/earth_moon/papers/124)
+give a sharper scope closure. Let a single new probe be joined to any
+subset of a native cyclic bank graph, and call an old site omitted if
+it is not a neighbour of the probe. Consider each bank with its
+incoming connector and the probe. The old subgraph has 50 edges on
+11 vertices. Its 12-site extension must have at least two omitted
+sites: zero exceeds Euler, and one produces a 60-edge graph with a
+universal vertex, excluded by the classification. In particular
+each bank itself contains an omitted site.
+
+Here is a direct colouring whenever some bank contains an omitted
+site other than its outgoing connector. Give the probe hue 0 and
+write a 1 at a connector if it uses hue 0. The rules are:
+
+- after a 1 the next connector must be 0 in this binary notation,
+  because its bank cannot contain hue 0;
+- after a 0, if the only omitted site in the next bank is its
+  outgoing connector, put a 1 there;
+- a bank with another omitted site can always set its outgoing
+  connector to 0, using that other site for hue 0 if the bank
+  requires it.
+
+The third rule resets the cycle, so a consistent binary pattern
+exists whenever there is a reset bank. Complete the actual missing
+hue sequence around the cycle with distinct adjacent hues,
+using eight nonzero alternatives for the unmarked connector
+positions. Every individual vertex of K5 joined to C5 can be
+a singleton in some eight-colouring of its bank: this is automatic
+for its clique sites, and for a rim site leave that site alone
+and two-colour the remaining four-vertex path. Thus the prescribed
+marked site, the missing hue, and the outgoing connector are
+realised by a permutation of an eight-colouring in each bank.
+
+Only the all-single-connector omission pattern remains. It
+alternates and is colourable on an even cycle; on an odd cycle
+its 12/59 local cups fail the contraction argument above.
+Consequently **every biplanar single-probe extension of these
+Sulanke bank cycles is nine-colourable**. This statement does
+not cover several added probes or genuine overlap that changes
+a bank or its seam.
