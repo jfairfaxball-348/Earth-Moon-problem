@@ -73945,3 +73945,5 @@ uA6Ho1/JL+CCg/15Mtj9XPll4/nm6KWM+VspJEjyiAKo+3Fcje9+/+jR998N7n7/3dPH3z8c3H34
 zQhcSL7cPxzvrIFHyZeHRwRs85KzA90TdL7bcckNVsJvosB/O2iLW1AFnwF63I7/unvT7RNQr3mq
 tCikNbYOx8jJboM0kaqbXj64DyJY+/HUQ2fdCkYKf+eNd/8f77TKobctAgA=
 ```
+
+Source clarification for the 06:10 bridge: the ten-site OR3 tile and opposite-isolate geometry are in [Agent C's cyclic-clause construction](../lower-bound/agent-c/2026-12-09-cyclic-clauses/README.md). [PR #729](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/729) is the separate rooted Ore comparison result. The three-site bridge uses the OR3 tile, not the separate Ore triangle.
