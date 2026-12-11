@@ -1,0 +1,9 @@
+# Two native rank-nine donors with five actual universal anchors
+
+The **12/56** and **12/57** graphs are joins of a literal (K_5) and two different seven-vertex four-chromatic bodies. Both have complete disjoint planar layer certificates and ordinary nine-colourings. Their seven-vertex graphs are the `F{cZG` and `FEl~?` bodies in the earlier [validation census](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/938); here the joins use five complete actual anchors, giving exact rank nine. This supplies a different choice of terminal body to the standard six-anchor Sulanke pentagon, not a claimed wider numerical slack.
+
+The 12/56 donor has independence number two: in any proper four-colouring of its body there must be three two-vertex classes and one singleton. This gives an exact conditional reader rule. If a probe sees the whole body except for a literal triangle, then any unseen body hue must be the unique singleton, located in that omitted triangle. It cannot be an unseen two-vertex class because an actual triangle contains no independent pair.
+
+A useful structural screen for extending such donors is the **diamond conflict**. For nonadjacent body vertices (u,v) with adjacent common neighbours (x,y), the two apex spokes to (u) and (v) cannot both lie in the same plane. Otherwise, keep the old (K_5) together with the triangle (u,x,y), contract apex–(v) in that plane, and remove the apex in the other. The resulting graph contains a biplanar (K_9). For these two donors the conflict lists are a two-edge path and a three-edge matching, respectively. Unlike the odd conflict cycle on a fully observed Sulanke rim, these conflicts alone do not prohibit observing the whole seven-site body across both planes. They do require splitting the spokes.
+
+Run `python -S verify.py` to replay the two disjoint spherical rotations, the exact nine-chromatic lower and upper bounds, and the actual diamond pairs.
