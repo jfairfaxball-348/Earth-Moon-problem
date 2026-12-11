@@ -102678,3 +102678,79 @@ f6aBvV5llwjzdiCoOaxgE0OtPCq7M6S0RYA2kgfzTNRlOPzdGNMjSJaMrSh9pXYQEyfsGrP1b0yI
 8Pj7Cd4Yq5uN6QHra4mrAx6bEAeFTSCyV2XOKjvJue0L1gz6c1pwQlrwFgkBjfbt8oFX+k939qI/
 txd1j/tRc/akz/KkbfXyhDTgrE5O4pU7a5T3ZJZE3Am3zE9MrvLvvwAAAP//AwD7Fa7xHU4AAA==
 ```
+
+#### Follow-on: simultaneous gap opening and bank design, exact 28/153
+
+Starting with the quiet 20/94 chart whose sleeve gaps have a path component, choose each actual bank vertex's contact cover **before** choosing new sleeve gaps. An old sleeve edge can be opened if its endpoints still hit every bank row and the g-to-sleeve cover, and if opening it leaves the sleeve complement triangle-free. This keeps the at-least-two proof: the sleeve still has no independent triple. It also keeps the at-most-one proof: every now-allowed match would carry the single spare outside the bank, while two sleeve matches cannot have the same hue and the real g-to-sleeve cover forbids the other double match. This is a simultaneous change to the allowed gaps and the real contacts, not a search for another map of B's saturated bank graft.
+
+Two different cover budgets give checked **28/153** exact-ten targets: open five physical sleeve edges while allowing one real cover an extra site. The package gives one of these and the earlier **28/154** and **28/155** tiers, each with a proper ten-word and no planar-split claim. The condition making the proof work is on actual row-to-gap incidences, not on little difference in edge count.
+
+**The unchanged separator still closes the 28/155 tier.** Let S be the four old t/g endpoints, inducing just the unique C4 and separating the near-clique private vertices from the rest. The page with 78 edges triangulates, so it must own the whole S cycle (deleting an induced forest from a triangulation cannot disconnect it). The 77-edge page therefore has no edges inside S. It is 2-connected: any cut vertex would limit its edges to at most (3n-8). Its only nontriangular face is a quadrilateral. If a completion chord does not join separated components of the page minus S, it would give a triangulation still separated by a forest. If the chord does join distinct components, the other two corners of the quadrilateral must be in S. Their alternative diagonal is drawable, since the 77-edge page has no S edges, and it again gives a triangulation separated by a forest. Thus one unit of slack is not enough for that separator. This proof does not close the 28/153 and 28/154 graphs. As a different constructive check, the current campaign routes one **actual bridge from a near-clique private site** to the cap/body, breaking the separating premise while keeping the exact-ten inequality.
+
+Save as `replay_codesigned_quiet_3003.py`, beside the preceding `replay_quiet_quota_2712.py`. Decode `codesigned_quiet_3003.json.gz` and run `python -S replay_codesigned_quiet_3003.py codesigned_quiet_3003.json.gz`. The certified Earth–Moon lower bound remains **9**.
+
+```python
+"""Reconstruct exact-ten capped targets and verify their literal covering certificates."""
+import gzip,json,itertools as I,sys
+from replay_quiet_quota_2712 import checked,K,e
+def go(base,d):
+ P,E=checked(base);R=set(range(10,20));g=tuple(base['output_flags'][0]);t=tuple(base['merge_pair'])
+ W=E-set(map(tuple,d['opened']));old=K(R)-{q for q in W if set(q)<=R}
+ assert all(not K(u)<=old for u in I.combinations(R,3))
+ end,cover=d['g_cross'];assert end in g and all(set(q)&set(cover)for q in old)
+ T=range(20,28);C=K(T)
+ for b,(L,z)in zip(T,zip(d['covers'],d['frame_ends'])):
+  assert z in g and set(L)<=R and all(set(q)&set(L)for q in old)
+  C|={e(b,v)for v in L+[z]}
+ F=W|C|{e(end,v)for v in cover};assert F==set(map(tuple,d['edges']))
+ w=d['word10'];assert len(w)==28 and len(set(w))==10 and all(w[a]!=w[b]for a,b in F)
+ # Quiet frame+sleeve, still >=2 matches after opening further gaps:
+ # t equals => only 8 hues on the old 10-site alpha-two body.
+ # t differs => g equals, and at least one sleeve pair agrees.
+ assert (len(E),base['n'])==(94,20)
+ assert {q for q in F if set(q)<=set(range(10))}==K(range(10))-{t,g}
+ U=set(t)|set(g);assert F&K(U)=={e(a,b)for a in t for b in g}
+ assert not any(a in set(range(10))-U and b>=10 for a,b in F)
+ # Every agreeing pair avoids all eight real bank colours. Two old
+ # pairs cannot use the same single spare (no independent triple),
+ # and the g-to-rim cover prevents g and any old match sharing it.
+ print('co-designed exact ten',28,len(F),len(d['opened']))
+for b,d in json.load(gzip.open(sys.argv[1],'rt')):go(b,d)
+```
+
+```base64
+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
+```
