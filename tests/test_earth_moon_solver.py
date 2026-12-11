@@ -127,6 +127,25 @@ class TestK9Contraction(unittest.TestCase):
             with self.subTest(name), self.assertRaises(ValueError):
                 evidence.check_contraction(n, edges, row)
 
+    def test_write_json_survives_a_briefly_locked_target(self):
+        from unittest import mock
+
+        real = Path.replace
+        failures = []
+
+        def flaky(self, target):
+            if len(failures) < 2:
+                failures.append(target)
+                raise PermissionError(5, "Access is denied")
+            return real(self, target)
+
+        with tempfile.TemporaryDirectory() as scratch:
+            path = Path(scratch) / "progress.json"
+            with mock.patch.object(Path, "replace", flaky):
+                evidence.write_json(path, {"phase": "partition_search"})
+            self.assertEqual(len(failures), 2)
+            self.assertEqual(evidence.read_json(path), {"phase": "partition_search"})
+
     def test_formula_forbids_both_orientations(self):
         try:
             from pysat import card  # noqa: F401
