@@ -98020,3 +98020,144 @@ edAWq/MrdDbGhU1MNVfYsDa4UTi0DVszGFhh0kGQS99ur/F7DUfttweeGn98/vKT1UTz2OnIop7+
 AwAuxWleX4YAAA==
 ```
 </details>
+
+### Follow-on in the same wake — Reuse an endpoint rather than a fourth detector
+
+**26/137 [69+68], four distinct residual palettes and exact minimum six terminal hues.** On a native 26/133 board let the third port be (C=(u,v)). Re-form it as (D=(u,d)) using an existing private vertex (d), while retaining (C). For (D
+e C), make the three actual sites (u,v,d) a triangle. To force (D
+e A), reuse the (A,C) detector: its (A)-reading group already sees the whole of (A); its (C)-reading group already sees (u), so only the new (d)-incidences are needed. If (D=A) in colour, the whole private K6 would avoid the two common anchor hues and both hues of (A), leaving five hues for six adjacent sites. The same comparison against (B) uses the (B,C) detector. The four actual added edges are (6,18), (7,18), (18,20), and (18,21); no new vertex or new K6. The old pairs' three inequalities and the new three yield four distinct 2-sets among nonanchor hues. A literal nine-word gives exactly four residual hues at the seven port sites, hence six with the actual anchors. This is not a six-clique assertion.
+
+**28/143 [71+72], five distinct residual palettes and again exact minimum six terminal hues, with only one common anchor.** The analogous 28/135 single-anchor triangle has a true three-leaf star of residual palettes around actual site 5 after reusing old vertices 16 and 17. Both reused sites already see both endpoints of the first old port. If all the terminals used just four residual hues, the three unequal star palettes would exhaust every way for that old port to contain the star's centre hue. That port also cannot contain either reused satellite hue. It would be left one hue for its two adjacent endpoints. Thus it needs a fifth residual hue somewhere on the terminals; a checked ordinary nine-word attains the five-plus-one minimum. This is a stricter chromatic mechanism than just counting five 2-sets. When trying a third satellite, retain both its independent comparison groups and the excluded-hue condition on the read port; the latter is what increases the guaranteed rank.
+
+`python -S replay_rook_exports_1539.py rook_exports_1539.json.gz` with the previous rotation helper replays both original boards, both new drawings, the exact comparison implications, the old incidence behind the five-residual argument, and exact rank words. Both whole graphs still admit nine colours.
+
+<details>
+<summary>replay_rook_exports_1539.py</summary>
+
+```python
+"""Independent replay of four and five distinct co-anchored palettes from actual old sites."""
+import gzip,itertools as I,json,sys
+from replay_crown_and_hexagon_1340 import audit,edge,clique
+
+def base(D):
+    P,F=audit(D);A=set(D['anchor']);h=len(A);K=8-h
+    V=list(map(set,D['ports']));assert len(V)==3 and all(len(v)==2 for v in V)
+    assert len(set.union(*V))==6 and not A&set.union(*V)
+    C0=clique(A)|set.union(*(clique(A|t)for t in V));J={};S=A|set.union(*V)
+    assert [tuple(a)for a in D['network']]==[(0,1),(0,2),(1,2)]
+    for l,(T,M0) in enumerate(zip(D['network'],D['tile_maps'])):
+        a,b=T;m={int(u):v for u,v in M0.items()};Q={m[u]for u in range(K)}
+        assert len(Q)==K and not Q&S;S|=Q
+        G={p:{m[u]for u in q} for p,q in zip(T,D['template']['groups'])}
+        assert set.union(*G.values())==Q and sum(map(len,G.values()))==K
+        J[a,b]=G
+        C0|=clique(Q)|{edge(x,y)for x,y in I.product(Q,A)}
+        C0|={edge(x,y)for p,Z in G.items()for x,y in I.product(Z,V[p])}
+    assert C0==F and len(S)==D['n']
+    return F,A,V,J
+
+def extend(Old,D):
+    F,A,V,J=base(Old);P,E=audit(D)
+    assert F<=E and set(D['anchor'])==A
+    n=D['n'];T=[set(q)for q in D['ports']];B=T[:3];assert B==V
+    star=set(D['star'])if 'star'in D else {D['new_vertex'],D['with_mate'],D['ports'][3][0]}
+    assert len(star)==len(T)-1 and clique(star|A)<=E
+    root=D['ports'][3][0];assert all(root in t for t in T[3:])
+    j=next(j for j,a in enumerate(V)if root in a)
+    assert star==set.union(V[j],*T[3:])
+    for S in T[3:]:
+        u=next(v for v in S if v!=root)
+        assert u<Old['n'] # every new role is a reused old vertex
+        for k in range(3):
+            if j==k:continue
+            G=J[edge(j,k)]
+            # If the re-formed port palette agreed with port k, the K(8-h)
+            # in this tile would avoid the h anchors and both of k's hues.
+            # Each site in G[k] directly sees k; each site on the other side
+            # directly sees the two actual representatives of the re-formed port.
+            assert u not in G[j]
+            assert {edge(x,y)for q,v in ((G[k],V[k]),(G[j],S))for x,y in I.product(q,v)}<=E
+    # Therefore every pair of old or re-formed two-hue palettes differs.
+    # For re-formed palettes sharing the same root, this is a literal clique.
+    h=len(A)
+    c=h+next(k for k in range(2,9)if k*(k-1)//2>=len(T))
+    if len(T)==5:
+        # With exactly four residual hues the literal star already uses all four.
+        # A different old palette cannot use its centre hue (all three pairs
+        # containing it are already used). One read port avoids both reused
+        # satellite hues by literal edges: only one remaining hue is available.
+        sat=star-V[j]
+        assert len(sat)==2
+        assert any({edge(a,b)for a,b in I.product(sat,t)}<=E for k,t in enumerate(V)if k!=j)
+        c=max(c,h+5)
+    assert c==D['claimed_rank']
+    w=D['minimum_rank_word9'];assert len(w)==n and set(w)==set(range(9))
+    assert all(w[u]!=w[v]for u,v in E)and len({w[u]for u in A|set.union(*T)})==c
+    print(n,len(E),list(map(len,P)), 'palettes',len(T),'minimum terminal hues',c)
+
+if __name__=='__main__':
+    D=json.load(gzip.open(sys.argv[1],'rt'))
+    for q in D:extend(q['base'],q['board'])
+```
+</details>
+
+<details>
+<summary>rook_exports_1539.json.gz (base64)</summary>
+
+```
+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
+```
+</details>
