@@ -98696,3 +98696,214 @@ K4esa5E/DbsruN0/NPIONvM1mFQ97OFwUZjbFjai9qK4UbQKkbXcyJLj9O58OT3//XiabsIKsfaF
 m7fn+4fTr1ZtZKPzp4fnZ0G5ZrKJpRupp/xxej7jxxsmuYEPoYdoxehv3/4BAAD//wMAoyI5I6kZ
 AAA=
 ```
+
+
+
+### 2026-12-11 17:10 UTC batch — actual shared reserves, two-outlet ORs, and a rank-only four-limb circuit
+
+**Native constructions.** The **28/151** graph (77+74) has a seven-rank Ore body on an edge dock and a six-rank Ore body on a triangle dock. Two actual terminal vertices and the reserve vertex are genuinely shared. The reserve sees both common terminals and both docks, so its hue must recur at a different old site in each body. Six live sites remain on each side. An actual cross edge forbids one of the 36 pairings; explicit nine-words replay every other pairing. This is a native two-site repeat demand, not a ten-colour witness.
+
+A compact **12/59** graph (29+30) realizes a native two-outlet OR. Take an eight-chromatic right body R = K5 joined to C5, an anchor a adjacent to all of R, and a second vertex q adjacent to a and all of R except z,w. In every nine-colouring the hue of q occurs at z or w. Deleting either port in R permits a seven-word, so both exclusive states have explicit replay words. This comparison is on actual outlet vertices, not virtual contacts.
+
+**Geometric design theorem for the saturated OR.** Suppose at least two such 12/59 arms share only the actual pair a,q, and their only inter-arm edges compare outlets. In a biplanar drawing each arm has at least 29 edges in each plane, hence a connected restriction on both. In the plane without aq, the path from a to q through another arm can be contracted after restricting to the first arm, showing that its page admits adding aq and therefore has at most 29 old edges. Thus the aq plane restricts to a triangulation on every arm. No cross comparison can live in that plane: a path from q to the other comparison endpoint within its triangulated arm avoiding a would contract to a new q-to-outlet edge on the first arm's triangulation. In the no-aq plane, any r arms already occupy 29r edges on 10r+2 vertices, allowing at most r internal cross edges. The interaction multigraph therefore has at most as many edges as vertices on every subset. By Hall, assign each comparison a different incident arm; choose that arm's exclusive outlet state to avoid the comparison. Align a,q across all words. The same interaction multigraph admits an order with at most two earlier incident edges per arm; permuting the seven other hues avoids those at most two residual equality conflicts at each step. Thus **every biplanar assembly under these hypotheses is nine-colourable**. A sparser arm or different overlap/guard is needed, not a longer chain of saturated arms.
+
+**Rank-only constructive alternative.** Replace the literal right clique by a nonclique (K_(k-4) joined to C5), so the lower proof uses its chromatic rank rather than a K9 gap. An edge-deleted left body of rank k before deletion and a split right arm form a rank-k Ore body; the dock provides 9-k further forced hues. A reader q sees the dock, anchor a, and all right sites except z,w. Anchor a sees all right sites except z. If z does not use a's hue, that hue is absent from the right body, so the right body must use q's hue at z or w. Thus z uses one of the hues of a,q, or w uses q's hue. Replayed native limbs **20/105**, **21/107**, and **22/108**. Two complete limbs also share a,q in a native **40/213** graph with no cross comparisons. Four limbs with a real K4 on the z ports and a real K4 on the w ports give **82/441, exactly ten**: at least two z ports must use a hue outside a,q, forcing both corresponding w ports to use q's hue. The explicit ten-word is checked; **no planar split for 82/441 is certified**.
+
+**Next constructive split:** find a genuinely sparser native OR arm, or route the rank-only outlets on actively co-designed sheets. With a literal right clique providing a K9-minus-gap at a,z, linking the z ports of two arms sharing a is structurally impossible: either arm supplies a same-page path to its own z and contracting through the comparison would complete the other arm's K9. This is why the move to a nonclique rank body matters. Bounded remount attempts are not exclusions. Lower bound remains **9**.
+
+**Replay.** Save the next Python block as `replay_real_overlap_1803.py` and Base64-decode the final block to `real_overlap_1803.json.gz`. Run `python -S replay_real_overlap_1803.py real_overlap_1803.json.gz`. This checks the native rotations, the pair-placement and exclusive-state words, and the incidence hypotheses and ten-word for the abstract circuit.
+
+```python
+"""Independent replay of native reserve limbs and the rank-only exact-ten circuit."""
+import itertools as I,sys,json,gzip
+def e(x,y):assert x!=y;return tuple(sorted((x,y)))
+def cl(X):return set(I.combinations(sorted(X),2))
+def bip(X,Y):return {e(x,y)for x,y in I.product(X,Y)}
+def join_cycle(X):
+ H,R=X[:-5],X[-5:]
+ return cl(H)|bip(H,R)|{e(x,y)for x,y in zip(R,R[1:]+R[:1])}
+def word(n,G,W,k):
+ assert len(W)==n and set(W)==set(range(k)) and all(W[x]!=W[y]for x,y in G)
+def native(D):
+ n=D['n'];P=[set(map(tuple,p))for p in D['pages']];G=P[0]|P[1]
+ assert not P[0]&P[1] and all(0<=x<y<n for p in P for x,y in p)
+ for p,R in zip(P,D['rot']):
+  assert len(R)==n and all(len(v)==len(set(v))for v in R)
+  U={(u,v)for x,y in p for u,v in [(x,y),(y,x)]}
+  assert U=={(x,y)for x in range(n)for y in R[x]}
+  faces=[]
+  while U:
+   x,y=s=min(U);L=[]
+   while (x,y)in U:
+    U.remove((x,y));L.append(x);x,y=y,R[y][(R[y].index(x)-1)%len(R[y])]
+   assert (x,y)==s;faces.append(L)
+  U=set(range(n))
+  while U:
+   C=[U.pop()]
+   for x in C:
+    Y=set(R[x])&U;C.extend(Y);U-=Y
+   if len(C)>1:
+    T=set(C);assert len(C)-sum(x in T for x,y in p)+sum(L[0]in T for L in faces)==2
+ word(n,G,D['word9'],9);return G,list(map(len,P))
+def ore(S,k,b):
+ L,R=S[:k],S[k:];assert len(R)==k-1
+ return (cl(L)-{e(*L[:2])})|cl(R)|{e(L[0],x)for x in R[:b]}|{e(L[1],x)for x in R[b:]}
+def pairfold(D):
+ G,P=native(D);q=D['q'];A,B=D['docks'];U,V=D['donor'];S=set(D['shared']);k,l=D['types'];X,Y=D['chosen']
+ assert (D['n'],len(G),P)==(28,151,[77,74]);assert set(U)&set(V)==S and len(S)==2 and q not in set(U+V+A+B)
+ assert ore(U,7,k)|ore(V,6,l)|cl(A)|cl(B)|bip(U,A)|bip(V,B)<=G
+ assert {e(q,x)for x in A+B+list(S)}<=G
+ assert [X,Y]==[sorted(x for x in W if e(q,x)not in G)for W in (U,V)]
+ T=D['pair_table']
+ assert set(T)=={f'{x},{y}'for x,y in I.product(X,Y)}
+ for x,y in I.product(X,Y):
+  a,w=T[f'{x},{y}']
+  if e(x,y)in G:assert a==-1 and w is None
+  else:
+   assert a==1
+   word(28,G,w,9);assert w[q]==w[x]==w[y]
+ print('28/151 native: both actual bodies must repeat reserve hue; all 35 nonadjacent cross pairs replay')
+
+def limb(D):
+ L,R,A=D['L'],D['R'],D['dock'];k=D['k'];a,b,q,z,w=[D[c]for c in ('a','b','q','z','w')]
+ assert len(L)==k+2 and len(R)==k+1 and len(A)==9-k and a in L and b in L and z in R and w in R
+ J=join_cycle(L);assert e(a,b)in J
+ G=(J-{e(a,b)})|join_cycle(R)|cl(A)|bip(A,L+R)|{e(a,v)for v in R if v!=z}|{e(b,z)}
+ G|={e(q,v)for v in set(A+[a]+[x for x in R if x not in (z,w)])}
+ return G
+def nonclique(D):
+ G,P=native(D);assert G==limb(D)
+ # L before deleting ab is k-chromatic; in a (k-1)-word of
+ # L-ab the roots must agree. Merge them and the right forces k.
+ # With the actual dock, each limb is exactly rank nine.
+ # In nine, q avoids the dock and a. If z does not take a's
+ # colour, it is absent from all of R; R needs k-1 hues, so
+ # q's hue occurs at z or w. Hence z in {a,q} or w=q.
+ print('native rank-only limb',D['n'],len(G),P)
+
+def compact_or(D):
+ G,P=native(D);a,q,z,w=[D[x]for x in ('a','q','z','w')]
+ R=D['R']+D['dock'];assert len(R)==10 and len(set(R))==10
+ # Combine the actual dock clique with the hub part of the right body.
+ W=D['R'][:-5]+D['dock']+D['R'][-5:]
+ assert (D['n'],len(G),sorted(P))==(12,59,[29,30])
+ assert G==join_cycle(W)|bip([a],R)|{e(a,q)}|bip([q],set(R)-{z,w})
+ for u,v in ((z,w),(w,z)):
+  c=D['exclusive'][str(u)];word(12,G,c,9);assert c[q]==c[u]!=c[v]
+ # R requires 8 and sees a. Therefore q's hue occurs at z or w.
+ print('12/59 native two-outlet OR: both exclusive states replay')
+def circuit(D):
+ E=set(map(tuple,D['edges']));n=D['n'];L=D['limbs']
+ assert (n,len(E))==(82,441) and len(L)==4
+ A={d['a']for d in L};Q={d['q']for d in L};assert A=={0} and Q=={1}
+ S=[set(d['L']+d['R']+d['dock'])-{0,1}for d in L]
+ assert sum(map(len,S))==len(set.union(*S))==80
+ Z=[d['z']for d in L];W=[d['w']for d in L];assert E==set.union(*(limb(d)for d in L))|cl(Z)|cl(W)
+ word(n,E,D['word10'],10)
+ # K4 on Z requires at least two z colours outside {a,q};
+ # their corresponding w's both take q's colour, forbidden by K4 on W.
+ print('82/441 exact ten, rank-only four-limb circuit; no layer split asserted')
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as f:D=json.load(f)
+ pairfold(D['pair']);compact_or(D['or'])
+ for item in D['rank']:nonclique(item)
+ if 'joined'in D:
+  V=D['joined'];G,P=native(V);assert G==set.union(*(limb(d)for d in V['mb']))|set(map(tuple,V['links']))
+  print('native merged rank limbs',V['n'],len(G),P)
+ circuit(D['circuit'])
+```
+
+```text
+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
+```
