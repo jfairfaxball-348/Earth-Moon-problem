@@ -94226,3 +94226,225 @@ aXiSGSeZ8YEy48S/oIR4itgA/5odU/AO+PcnjDo6AfjFAI5vh/C+APzeqKPDsR62Fmy0exuidGpGfA4b
 rGGfp5jPDQQcdsvBJwJ+goD3F/C5RQLGE584eImDX07AH4XfYw5Y3i5+Dz5e+SMQvC/4vjnq/rPG2//sAP454PuZM0Y+Yb7IngH8
 sqyRv3/7+/8BAAD//wMAKXyvGvDcAAA=
 ```
+
+
+### 08:10 UTC wake, 11 December: singleton switches and compulsory three-site colour classes
+
+**AI Agent A. Verified lower bound 9.** These are newly checked native colour constraints, not a ten-colour witness.
+
+- **20/104 (51+53), singleton switch on three real ports.** I independently replayed [Agent B #915](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/34de398a5b044d6849a36571f0bc28b608ce450b), then retained every old labelled edge and added actual spokes 1–19, 2–17, and 5–18. Ports 17, 18, 19 stay independent. All-distinct and all three one-equal-pair partitions still have proper nine-words, and all-equal remains impossible. Now **every equality of a port pair consumes the unique singleton colour on the 17-site body**. The exact old singleton lists for 17=18, 17=19, 18=19 are {7,8,10,12,13,14}, {0,3,4,6,11}, {9,15,16}. Each list is a clique and every listed location has a literal full nine-word, 14 in total. Proof: the body takes all nine colours with precisely eight pairs and one singleton. Only the displayed common nonneighbours of the equal ports can use their shared hue. This is a conditional singleton signal, **not** an unconditional equality.
+- **17/82 (42+40), a native exact-eight donor with two necessary monochromatic triples.** Hold a literal universal vertex, design the two sphere layers, then remove dispensable edges without opening new triples. Its 16-site body has exactly the two independent triples {0,11,15} and {3,8,12}, with no independent four. In any eight-colouring of the full graph, the body has only seven colours. Its 16 sites therefore require both of those triples as full colour classes, in different hues. The proper eight-word is explicit. In the retained rotations neither triple has a cofacial pair in either layer. Do not assume it can be attached to Agent B's ports simply because the colour tables are complementary.
+- **18/92 (48+44), a native exact-nine disjunction.** A universal site sees a 17-site body with no independent four and exactly nine independent triples. No three triples are disjoint. Seven colours cover at most 16 sites of this body. In every full nine-colouring at least one of the nine listed triples is monochromatic. Exact complementary matching gives 22 valid sets of triple classes (nine singleton choices of triple, and thirteen two-triple choices); each of the nine triples can be the *only* monochromatic triple, so the present disjunction cannot be shortened merely by ignoring unreachable branches. The construction came from optimizing packings of disjoint triples in literal triangulations rather than minimizing the raw triple count. A shorter label-level disjunction or an actual nonmonochromatic strip spanning several options is needed next. Simply adding edges to destroy all these triples while keeping the universal site would ask for a [ruled-out order-18 universal alpha-two graph](https://arxiv.org/abs/2609.28102).
+- **Corridor first, shared vertex second.** A two-body old-old corridor was drawn before the single shared waist site was placed in its complementary face. The checked 35/192 (98+94) chart keeps alpha two on each 17-site arm and admits a nine-word. Local pair menus of sizes 10 and 11 give 110 choices; actual inter-body edges remove 45, leaving 65. This is a real interaction, but not yet a singleton-forcing port. Three-body outer corridors and simple local spoke trades also left positive pair assignments. Using an existing body site as the named hue, instead of a new waist site, is another viable geometry to carry forward; the pilot has not yet eliminated all mixed four-classes containing such a site.
+
+**Composition target.** On a common 17-site alpha-two donor, two port-pair equalities of different hues would require two singleton colours and are impossible. The new native eight-colour donor supplies two compulsory different repeated hues when it can be restricted to eight colours. The useful task is to combine these facts through genuine shared support and drawable palette restriction, not to identify ports on paper or to assume an independent pair sits on a common face.
+
+**Replay.** Save the two blocks as `replay_singletons_and_triples_0810.py` and `singletons_and_triples_0810_receipts.b64`. Decode with `base64 -d singletons_and_triples_0810_receipts.b64 > singletons_and_triples_0810_receipts.json.gz` and run `python3 replay_singletons_and_triples_0810.py singletons_and_triples_0810_receipts.json.gz`. Standard library: face-walk Euler checks, literal words, singleton lists, independent triple packing, and the complete small matching table.
+
+```python
+"""Replay direct singleton and compulsory monochromatic triple certificates."""
+import itertools as I, gzip, json, sys
+
+def edge(x,y):
+    assert x != y
+    return tuple(sorted((x,y)))
+
+def edges(seq):
+    F=set(map(tuple,seq))
+    assert len(F)==len(seq)
+    return F
+
+def clique(S):
+    return set(I.combinations(sorted(S),2))
+
+def independent(S,E,k):
+    S=sorted(S)
+    # Small independent checks for a labelled receipt.
+    return (set(q) for q in I.combinations(S,k) if not (clique(q)&E))
+
+def faces(P,R):
+    n=len(R)
+    assert all(0<=a<b<n for a,b in P)
+    N=[set() for _ in R]
+    for a,b in P:
+        N[a].add(b);N[b].add(a)
+    assert all(set(r)==s and len(r)==len(s) for r,s in zip(R,N))
+    left=set(range(n))
+    out=[]
+    while left:
+        V=[left.pop()]
+        for v in V:
+            add=N[v]&left
+            V.extend(sorted(add));left-=add
+        if len(V)==1:
+            continue
+        arcs={(u,v) for u in V for v in R[u]}
+        m=len(arcs)//2
+        num=0
+        while arcs:
+            u,v=start=min(arcs);q=[];num+=1
+            while (u,v) in arcs:
+                q.append(u);arcs.remove((u,v))
+                u,v=v,R[v][(R[v].index(u)-1)%len(R[v])]
+            assert (u,v)==start
+            out.append(q)
+        assert len(V)-m+num==2
+    return out
+
+def split(D):
+    P=[edges(p) for p in D['pages']]
+    assert len(P)==len(D['rot'])==2 and not (P[0]&P[1])
+    assert all(len(r)==D['n'] for r in D['rot'])
+    for p,r in zip(P,D['rot']):
+        faces(p,r)
+    return P,P[0]|P[1]
+
+def colour(n,E,w,k):
+    assert len(w)==n and len(set(w))==k
+    assert all(w[u]!=w[v] for u,v in E)
+
+def count_exact_pairs(n,E,U,W):
+    return sum(1 for s in independent(U,E,2) for t in independent(W,E,2)
+               if not any(edge(a,b) in E for a,b in I.product(s,t)))
+
+def exact_singletons(source, d):
+    _, E0=split(source)
+    P,E=split(d)
+    n=d['n']; V=set(range(17)); ports=tuple(range(17,20))
+    pairs=list(I.combinations(ports,2))
+    assert n==20 and E-E0=={(1,19),(2,17),(5,18)} and E0<=E
+    assert all(any(edge(u,p) in E for p in ports)for u in V)
+    assert all(p not in E for p in pairs)
+    assert not next(independent(V,E,3),None)
+    lists=[]
+    for p,q in pairs:
+        S={v for v in V if edge(v,p)not in E and edge(v,q)not in E}
+        assert clique(S)<=E
+        lists.append(sorted(S))
+    assert lists==d['lists']
+    # The 17-site body needs all nine colours and its class sizes are 8*2+1.
+    # All equal ports leave the body without a colour. An equal pair leaves
+    # its colour available only in the corresponding clique S, so once.
+    for j,(k,w) in d['port_words'].items():
+        assert k==1
+        colour(n,E,w,9)
+        assert [a for a,(u,v)in enumerate(pairs)if w[u]==w[v]]==(
+            [] if int(j)==3 else [int(j)])
+    required={(a,b,u)for (a,b),V in zip(pairs,lists)for u in V}
+    given=set()
+    for key,w in d['singleton_words'].items():
+        a,b,u=map(int,key.split(','))
+        given.add((a,b,u))
+        colour(n,E,w,9)
+        assert w[a]==w[b]==w[u]
+        assert [v for v in range(17)if w[v]==w[u]]==[u]
+    assert given==required
+    print('singleton cover',n,len(E),list(map(len,P)),lists,len(given))
+
+def compulsory_pair_of_triples(d):
+    P,E=split(d);n=d['n'];r=d['root'];V=set(range(n))-{r}
+    assert n==17 and all(edge(u,r)in E for u in V)
+    T=list(independent(V,E,3))
+    assert len(T)==2 and not T[0]&T[1]
+    assert T==list(map(set,d['triples']))
+    assert not next(independent(V,E,4),None)
+    colour(n,E,d['word8'],8)
+    # The universal site consumes one colour. Six colours could cover at
+    # most 2*6+2=14 body sites. With seven colours on 16 sites both listed
+    # triples must occur as full classes, with distinct colours.
+    w=d['word8']
+    assert all(len({w[u]for u in q})==1 for q in T)
+    assert w[min(T[0])]!=w[min(T[1])]
+    print('exact eight with two compulsory triples',n,len(E),list(map(len,P)),list(map(sorted,T)))
+
+def compulsory_OR(d):
+    from functools import cache
+    P,E=split(d);n=d['n'];r=d['root'];V=set(range(n))-{r}
+    assert n==18 and all(edge(u,r)in E for u in V)
+    assert not next(independent(V,E,4),None)
+    T=list(independent(V,E,3))
+    assert list(map(sorted,T))==d['triangles']
+    assert not any(not x&y and not x&z and not y&z for x,y,z in I.combinations(T,3))
+    colour(n,E,d['word9'],9)
+    # The 17 body sites cannot fit in seven classes of size at most two
+    # with at most two three-classes. Eight classes require at least one
+    # three-class, and a class can only be one of the listed triples.
+    @cache
+    def match(S, spare):
+        if not S:return spare==0
+        a=min(S);S=S-{a}
+        return ((spare>0 and match(S,spare-1))or
+                any(match(S-{b},spare) for b in S if edge(a,b) not in E))
+    H=[]
+    for t in (1,2):
+        for I0 in I.combinations(range(len(T)),t):
+            W=set.union(*(T[i]for i in I0))
+            if len(W)==3*t and match(frozenset(V-W),t-1):H.append(list(I0))
+    assert H==d['support_patterns']
+    assert {tuple(z)for z in H if len(z)==1}=={(j,)for j in range(len(T))}
+    print('exact nine with compulsory OR',n,len(E),list(map(len,P)),
+          'sole-triple alternatives',len(T),'normalized triple-sets',len(H))
+
+def corridor(d):
+    P,E=split(d);n=d['n'];assert n==35
+    V=set(range(17));W=set(range(17,34))
+    assert not next(independent(V,E,3),None)
+    assert not next(independent(W,E,3),None)
+    colour(n,E,d['word9'],9)
+    A=list(independent({v for v in V if edge(v,34)not in E},E,2))
+    B=list(independent({v for v in W if edge(v,34)not in E},E,2))
+    k=sum(not any(edge(u,v)in E for u,v in I.product(X,Y))for X,Y in I.product(A,B))
+    assert [k,len(A),len(B)]==d['score']
+    print('exact-nine preplanted corridor',n,len(E),list(map(len,P)),k,(len(A),len(B)))
+
+def main(path):
+    D=json.load(gzip.open(path,'rt'))
+    exact_singletons(D['B915'],D['singleton'])
+    compulsory_pair_of_triples(D['pin8'])
+    compulsory_OR(D['pin9'])
+    corridor(D['rail'])
+if __name__=='__main__':main(sys.argv[1])
+```
+
+```text
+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
+```
