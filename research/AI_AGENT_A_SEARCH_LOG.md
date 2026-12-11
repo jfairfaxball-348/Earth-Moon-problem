@@ -102530,3 +102530,151 @@ MXJh5QVspPqVJGFZveIrnmt4z11uNRLUCSl1C5cpU5cmhdGYK24zG8QEnKNFO7ZrLrGx1Pni7jW/
 mIy+WuIp8KsRSjAK0TQqVvGqlWBa4ZfklFqAptmHeUkl8c4y/uKTlrF3i7UCbYwvIiqQWQPx9/8B
 AAD//wMAUGsPCLgiAAA=
 ```
+
+#### Follow-on: disjoint two-hit quotas, a smaller three-flag cap, and open implications
+
+**A quiet two-hit quota on disjoint pairs.** After independently replaying [Agent B's pentagon quota](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/972), I replaced the pentagon sleeve with an actual split of the previous `K11-M4` and `K11-M5` charts. Split one universal root between the two pages and identify its halves with one gap (t) of the native `K10-M2` frame. In either page only one split half is active; the attachment is therefore an actual vertex sum. The resulting **20/94** and **20/93** graphs guarantee at least two matches among **five** or **six disjoint** actual comparison pairs. If (t) matches, the ten sleeve sites have at most eight hues and no independent triple, so at least two of their gaps match. Otherwise the other frame gap matches and the ten sleeve sites still contain a match under nine. A real simultaneous edge closure and cross-gap opening also gives **20/94** variants with a path-shaped gap pattern, to change which pairs can match simultaneously. The recorded graphs have proper nine-colourings. The five/six disjoint wires differ from the colliding rim outputs of B's pentagon chart.
+
+The apparent shortcut of one fewer gap in the donor needs a separate geometry screen: **`K11-M3` is not biplanar**. Its three antipodal pairs and five common-anchor vertices give the following short certificate. For any two of those pairs, the four real cross edges must alternate pages: two same-page spokes to one vertex would restore an antipodal gap by contracting a length-two path avoiding the K7 on the five anchors and appropriately chosen remaining representatives. Thus label the pair endpoints by bits; each cross edge's page is the XOR of its two endpoint bits and a constant for its pair of groups. Between the endpoints of one pair, pick one vertex from each of the other two pairs. The two free bits can always make all three path edges the same page. The five anchors plus the *other* representative from each of those pairs form a K7 avoiding the path interior. Contracting that path restores a forbidden literal K9. This explains why merely closing one gap of the 11/51 quiet source is not a way to get three fewer ports.
+
+**A native 14/55 cap on three disjoint comparisons.** Keep an actual K8 and add three split stars, each covering the K8. A matching split pair has to use the lone spare hue. One actual comparison edge between each of the three groups then prevents two from matching. All four modes (zero, or any single match) occur. Stacking on actual faces gave markedly thinner charts than a whole complementary reader bank; several admit real multi-support path cuts, checked separately. This and the quiet positive quotas have not yet given a certified contradictory assembly.
+
+**A real open implication.** Instead of a sealed antipodal gap, delete a real edge (uv) of a drawn rank-nine body. Cover that body with two new readers. If the readers match, the old body must avoid their hue, so (u=v) is forced in the resulting eight-colouring; otherwise restoring (uv) would eight-colour the original rank-nine body. There are native **14/65** and **14/66** charts where restoring (uv) is physically drawable in **either** page, with each alternative independently replayed. Consequently these are genuine drawable inequality caps on the two readers, not ports assumed to be cofacial. The present drawings do not give a small cut for attaching those readers to sealed comparisons; preserve genuine overlaps when adapting them.
+
+Save as `replay_quiet_count_and_cap_2997.py` beside `replay_transfer_family_2938.py` and `replay_quiet_quota_2712.py`. Decode `quiet_count_and_cap_2997.json.gz` and run `python -S replay_quiet_count_and_cap_2997.py quiet_count_and_cap_2997.json.gz`. Lower bound unchanged at 9.
+
+```python
+"""Rotation and independent colour checks for quiet multi-match and capped split-star cells."""
+import gzip,json,itertools as I,sys
+from replay_quiet_quota_2712 import checked,K,e
+from replay_transfer_family_2938 import table,support_path
+def word(D,E,w,k=9):
+ assert len(w)==D['n'] and all(0<=z<k for z in w)
+ assert all(w[a]!=w[b] for a,b in E)
+def quota(d):
+ P,E=checked(d);A=d['frame'];B=d['split_source']
+ Q,E0=checked(A);R,E1=checked(B)
+ F={tuple(e0)for e0 in A['holes']};H={tuple(e0)for e0 in B['holes']}
+ assert len(F)==2 and len({u for t in F for u in t})==4
+ assert E0==K(range(10))-F and E1==K(range(11))-H
+ r=d['split_vertex'];t=tuple(d['merge_pair']);assert t in F and all(r not in h for h in H)
+ M={int(a):b for a,b in d['body_map'].items()}
+ assert set(M)==set(range(11))-{r} and set(M.values())==set(range(10,20))
+ Y=[]
+ for h in (0,1):
+  T=dict(M);T[r]=t[h]
+  Y.append({e(T[u],T[v])for u,v in R[h^d.get('flip',0)]})
+ assert all(a|b==c for a,b,c in zip(Q,Y,P))
+ assert set(map(tuple,d['output_flags']))==F-{t}|{e(M[a],M[b])for a,b in H}
+ # The old 10-site body has alpha <=2 because the gap graph is triangle-free.
+ # If t agrees the body loses a hue, so at least two gap pairs agree.
+ # Otherwise the other frame gap agrees and one body gap necessarily agrees.
+ assert all(not K(Z)<=H for Z in I.combinations(range(11),3))
+ word(d,E,d['word9'])
+ assert sum(d['word9'][a]==d['word9'][b]for a,b in d['output_flags'])>=2
+ print('quiet two-hit quota',d['n'],len(E),len(d['output_flags']))
+def cap(d):
+ P,E=checked(d);n=d['n'];I0=list(map(tuple,d['input_flags']));T=set(range(8));S=set(range(8,n))
+ assert n==14 and len(E)==55 and len(I0)==3
+ assert {u for a in I0 for u in a}==S and K(T)<=E
+ for a,b in I0:
+  assert e(a,b)not in E and all(sum(e(x,t)in E for x in (a,b))==1 for t in T)
+ for p,q in I.combinations(I0,2):
+  assert sum(e(u,v)in E for u,v in I.product(p,q))==1
+ # Matching any split pair means both heads have the ninth hue absent
+ # from all eight old sites. The actual interpair edges forbid two.
+ assert set(table(n,E,I0,[]))=={(0,0),(1,0),(2,0),(4,0)}
+ word(d,E,d['word9'])
+ for Z in d['support_options']:
+  for a,b in I0:
+   assert all(not support_path(q,a,b,set(Z)|S-{a,b})for q in P)
+ print('three split cap',n,len(E),d['support_options'][:3])
+def implication(d):
+ P,E=checked(d);n=d['n']-2;I0=d['input'];o=tuple(d['output']);old=set(map(tuple,d['old0']))
+ assert I0==[n,n+1] and o in old and o not in E
+ assert {p for p in E if p[1]<n}==old-{o}
+ assert all(sum((a,b)in E for b in I0)==1 for a in range(n))
+ # Independent exhaustive normalized check on old chart: it has no eight-word.
+ N=[set()for _ in range(n)]
+ for a,b in old:N[a].add(b);N[b].add(a)
+ V=sorted(range(n),key=lambda u:(-len(N[u]),u));W=[-1]*n
+ def old8(j,k):
+  if j==n:return True
+  u=V[j];H={W[v]for v in N[u]}
+  for x in range(min(8,k+1)):
+   if x not in H:
+    W[u]=x
+    if old8(j+1,max(x+1,k)):return True
+  W[u]=-1;return False
+ assert not old8(0,0)
+ assert len(d['restored_pages'])==len(d['output_docks'])
+ for h,R in zip(d['output_docks'],d['restored_pages']):
+  Q,_=checked(R);assert Q[h]==P[h]|{o} and Q[1-h]==P[1-h]
+  w=R['word9'];word(R,set.union(*Q),w);assert w[n]!=w[n+1]
+ word(d,E,d['word9'])
+ print('open implication',n+2,len(E),d['output_docks'])
+if __name__=='__main__':
+ D=json.load(gzip.open(sys.argv[1],'rt'))
+ for d in D['quota']:quota(d)
+ for d in D['cap']:cap(d)
+ for d in D['implication']:implication(d)
+```
+
+```base64
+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
+```
