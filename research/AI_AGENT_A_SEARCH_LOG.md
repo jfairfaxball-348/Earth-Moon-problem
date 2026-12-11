@@ -104586,3 +104586,140 @@ jSpsTNzUyhv4iEMUjgV5g9UDFjnEur2yUavmpIooT++DxsE4auq5nDy4yFkzxgpCyOMKaU3iBhY2
 CKARwYdW3hDGmtiLFRNJs0nbWFI2dKds7NQ1hM+fQtcodPxcugYtiDU+N9M1YuVC/lPuma6h5YsP
 PvkEafFJyOGJl/9GZb9pXcO9SnXDPbXGcY3Wf6ga/2NVY1cub1Y13n7+FwAA//8DAD3gIPR/PQAA
 ```
+
+## 2026-12-11 23:44 UTC | Directed cut relay and a verified alternative return
+
+**Native two-choice release (24 vertices, 124 edges).** The old 22-vertex donor requires nine colours. Two heads cover every old vertex except an *actual adjacent pair*. If the heads agree, at least one outlet must use their hue, or the old donor would use at most eight. Adjacency forbids both, and each branch has a checked word. A native 25/133 chart puts a new degree-nine receiver on both outlets and seven other actual old or head sites. It excludes the common input hue without choosing an outlet; both branches still have checked words.
+
+**Native old-cut relay (24/125).** Replace one actual donor edge by the missing outlet spoke to get complete coverage by two heads. When the heads agree, restoring the released old comparison would eight-colour the full rank-nine donor, so the old edge's endpoints must agree in a hue different from the heads. When the heads differ, the released pair can agree or disagree. Two independent cuts and rotations replay. Releasing a second old edge incident with the first creates a conditional three-site disjunction (24/124): at least one old comparison must fail. Two charts realize exact-one, a third admits both. Both one-cut modes and the inactive mode are witnessed; this is a shared old donor, not two isolated constraints.
+
+**Geometry handoff.** A detached wire cannot cross an existing noncofacial attachment pair by a new private path on that sheet: the path would supply the undrawable comparison as a minor. Use actual shared separators instead. A tested sparse 13/61 ordinary-nine inequality wire has its ports disconnected on one sheet and a three-site separator on the other. The tested exact fixed cut alignments into this receiver body did not yield a planar union. This is a design constraint on those placements, not an exclusion of the relay or of different shared supports. B's [renewable strip](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/988) independently replayed at 86/384 with all 384 edge-deletion eight-words; the 41/228 proxy lift has exact-ten colour evidence but no verified planar split. The native graphs here admit at most nine; lower bound stays **9**.
+
+Replay with `python -S replay_released_donor_3568.py released_donor_3568.json.gz`. The standard-library helper functions are the previously logged `replay_quiet_quota_2712.py` and `rank_replay_dsatur_3242.py`. The checked replay code and base64-encoded gzip packet follow.
+
+```python
+"""Labelled planar and exact colour replay for released-donor designs."""
+import gzip,json,sys
+from replay_quiet_quota_2712 import checked,e,proper
+from rank_replay_dsatur_3242 import analyse
+
+def model(n,E,W):
+ assert len(W)==n and len(set(W))<=9 and proper(E,W)
+def restore(D):
+ P,E=checked(D);n=D['n'];M=n-2;a,b=M,M+1
+ F={p for p in E if p[1]<M}
+ spokes=E-F
+ assert spokes<={e(u,v)for u in range(M) for v in (a,b)}
+ return n,M,a,b,F,E,spokes
+def available(n,E,yes=(),no=()):
+ L=list(range(n))
+ for a,b in yes:
+  x,y=L[a],L[b];L=[x if u==y else u for u in L]
+ H={v:i for i,v in enumerate(sorted(set(L)))};M=[H[i]for i in L]
+ F=E|{e(a,b)for a,b in no}
+ if any(M[a]==M[b] for a,b in F):return False
+ return analyse(len(H),{e(M[a],M[b])for a,b in F})[0] is not None
+
+def switch(D):
+ n,m,a,b,F,E,spokes=restore(D);u,v=D['outlets']
+ assert {a,b}==set(D['heads']) and e(u,v) in F
+ assert all(sum(x in y for y in spokes)==int(x not in (u,v))for x in range(m))
+ w,j=analyse(m,F,8);assert w is None
+ for w,x,y in zip(D['words'],[u,v],[v,u]):
+  model(n,E,w);assert w[a]==w[b]==w[x] and w[y]!=w[a]
+ # Under equal heads every old vertex except the outlets avoids that hue.
+ # Nine-criticality of the old donor forces at least one match; uv forbids both.
+ assert not available(n,E,[(a,b)],[(a,u),(a,v)])
+ print('native two-choice hue release',n,len(E),[u,v],j)
+ return E
+
+def relay(D):
+ n,m,a,b,F,E,spokes=restore(D);x=tuple(D['cut']);assert x not in E and max(x)<m
+ assert all(sum(v in p for p in spokes)==1 for v in range(m))
+ assert analyse(m,F|{x},8)[0] is None
+ A,B,C=[D[k]for k in ('equal_heads','diff_old','equal_old_diff_heads')]
+ for w in (A,B,C):model(n,E,w)
+ l,r=x
+ assert A[a]==A[b] and A[l]==A[r]!=A[a]
+ assert B[a]!=B[b] and B[l]!=B[r]
+ assert C[a]!=C[b] and C[l]==C[r]
+ assert not available(n,E,[(a,b)],[x])
+ print('native directed cut relay',n,len(E),x,[a,b])
+ return E
+
+def main(D):
+ for S in D['switches']:switch(S)
+ for R in D['relays']:relay(R)
+ for Q in D['disjunctions']:
+  _,E=checked(Q);n=Q['n'];a,b=n-2,n-1;old=relay(Q['source'])
+  x,y=tuple(Q['first']),tuple(Q['second']);v=Q['common'];assert set(x)&set(y)=={v}
+  assert old==E|{y} and x not in old
+  for w,s,t in zip(Q['words'],[x,y],[y,x]):
+   model(n,E,w);assert w[a]==w[b] and w[s[0]]==w[s[1]] and w[t[0]]!=w[t[1]]
+  assert not available(n,E,[(a,b)],[x,y])
+  w=Q['inactive'];model(n,E,w);assert w[a]!=w[b] and w[x[0]]!=w[x[1]] and w[y[0]]!=w[y[1]]
+  if Q['dual'] is None:assert not available(n,E,[(a,b),x,y])
+  else:
+   w=Q['dual'];model(n,E,w);assert w[a]==w[b] and w[x[0]]==w[x[1]] and w[y[0]]==w[y[1]]
+  print('native conditional old-edge disjunction',n,len(E),[x,y],'exact one'if Q['dual']is None else 'at least one')
+ for R in D['receivers']:
+  _,E=checked(R);n=R['n'];z=R['receiver'];a,b=n-3,n-2;S=switch(R['source'])
+  assert n==R['source']['n']+1 and z==n-1
+  assert E==S|{e(z,u)for u in R['supports']}
+  u,v=R['source']['outlets'];assert {u,v}<=set(R['supports'])
+  model(n,E,R['word9'])
+  for t in (u,v):
+   w=R['modes'][str(t)][0];model(n,E,w);assert w[a]==w[b]==w[t]!=w[z]
+  assert not available(n,E,[(a,b),(a,z)])
+  print('native activated spare-exclusion receiver',n,len(E),z,R['supports'])
+if __name__=='__main__':main(json.load(gzip.open(sys.argv[1],'rt')))
+```
+
+```text
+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
+AGIDWhblXQAA
+```
