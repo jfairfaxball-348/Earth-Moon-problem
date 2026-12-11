@@ -128,6 +128,10 @@ class TestK9Contraction(unittest.TestCase):
                 evidence.check_contraction(n, edges, row)
 
     def test_formula_forbids_both_orientations(self):
+        try:
+            from pysat import card  # noqa: F401
+        except ImportError:
+            self.skipTest("requires the offline solver dependencies")
         n, edges = b43()
         positions = {e: i for i, e in enumerate(edges, 1)}
         first, second = edges[3:6], edges[7:8]  # the formula encodes any recorded sides
