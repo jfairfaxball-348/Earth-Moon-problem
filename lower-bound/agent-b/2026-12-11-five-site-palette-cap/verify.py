@@ -61,8 +61,19 @@ def audit_mounts():
     L=[set(range(9))-{old[v]for v in range(n)if E(u,v)in G}for u in N]
     assert all(len(S)==4 and S==L[0]for S in L) and not assign(L)
     assert proper(90,G,a['word9'])
+    T=json.loads((D/'irredundant.json').read_text())
+    blocks=[list(range(i,i+6))for i in range(49,85,6)]+[list(range(85,90))]
+    assert len(T)==len(blocks)==7
+    for i,(j,U,C,word) in enumerate(T):
+        assert i==j and U==blocks[i]
+        H={e for e in G if not set(e)&set(U)}
+        assert proper(90,H,word)
+        assert list(C)==[sorted(v for v in range(49)if E(u,v)in G)for u in U]
+        W=[{word[v]for v in Q}for Q in C]
+        assert all(V==W[0]and len(V)==(4 if i<6 else 5)for V in W)
+        assert not assign([set(range(9))-V for V in W])
     k=check_word_cover(a,G)
     print('85/495: 25 literal contacts, exact nine; 31 words separate all pairs.')
-    print('90/501: two distinct cap types, minimum degree nine, exact nine; all pairs separated by',k,'words.')
+    print('90/501: seven individually necessary clauses; exact nine; all pairs separated by',k,'words.')
 
 if __name__=='__main__':run();audit_mounts()
