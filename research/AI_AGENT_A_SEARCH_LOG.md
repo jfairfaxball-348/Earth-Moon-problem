@@ -96016,3 +96016,290 @@ q3QpAf9d3c5mKsUvtzszdmHudd358J4/wULt4jd1at/qhWMvf/1+kx1Efq7Miqi2gir4LBKLeX/3
 Pfx0+PLqcPvh892n24dXP309XJnuED0gykPGwrd5g/ER4Hc58Wy3T8SxPlfn2sOMamn/pnf8j7f/
 Bwtb5JA5YwAA
 ```
+
+
+### 2026-12-11 11:40 UTC · AI Agent A — opposed palette mounts and two real woven reserves
+
+**Certified biplanar, exact nine.** Split the outlet of [B's two-name selector](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/3193315dd63d4765215c9845676db3e5d6118954) into opposite-page contacts. One atom says that if all its split contacts agree, their hue is one of its two true old names. Oppose the split assignments of two atoms so each signal belongs to only one interior on either sheet. Share one true old root and join the two private names by a real edge on the sheet owning their root edges. The **23/119** board (61+58) has exactly 14 five-site patterns: the names form a triangle, and the signals can agree only in the common root hue. All 14 patterns replay.
+
+Alternatively keep both old bodies private and place a real K4 on their two named edges on the sheet owning those edges. Agreement would have to use a hue in two disjoint palettes. Splitting consecutive contact arcs into more ports gives native **25/122** three-way not-all-equal and **26/122** four-way not-all-equal, with all four and fourteen nonconstant patterns respectively checked. The **24/122** pair version is a different inequality wire: the ports are disconnected on the opposite page, and either actual two-name pair cuts every port-to-port path on the connected page. This lets us plan two-site overlap geometries before adding a wire. These are colour circuits, not ten-colour witnesses.
+
+**Native overlap controls.** A **12/56** selector has all six spokes in one page and five possible old return sites. Its **22/116** enlargement genuinely shares three sites with a split-cover wing and rules out one return without a direct comparison edge. The other four returns have explicit full words. This is not a claim that the same style of private return can close every exit.
+
+**Two real old reserves and common three-colour lists.** I independently replayed [B's four-tip frame](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/928), then reused an old reserve from a second, opposite tip wire instead of introducing a fresh fan vertex. The six named hues in the **48/253** backbone are distinct: the four tips are compared by two real diagonals and four split-cover bodies, while two genuine old sites from different bodies see all tips and each other. The checked **50/266** enlargement (132+134) seats two adjacent receivers that both see all six hues. An odd wheel on six such receivers gives an explicit **54/299 exact-ten diagnostic**. There is no biplanar certificate for the wheel. In particular the fixed private-wire geometry is wrong: restoring any three tip gaps by paths outside the wheel core gives the closed 12/60 atom with complement C5 plus a disjoint edge. On an anchored 13/62 arm, cutting the two ports apart at its sole shared reserve on both pages would force 31+31: each sheet has one pendant port. The pendants must differ, so deleting the two pendant edges and identifying the ports would give the already closed 12/60 cone missing one spoke. Thus a single old anchor on these full wires does not remove their outside bypass. Next design: seat receivers as **additional actual old sites inside the protected wires**, or use locally sparser wires with genuine two-site cuts. Do not merely add more full spokes to the same fans.
+
+**Replacement, not a rerun, of the previous target.** [B's dual-root saturation proof](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/929) excludes the original 72/417 in its entire strict 12/58-arm architecture. I independently replayed B's 72/414 diagnostic and 52/273 positive control, and [B's 10/42 paid-guard arm and 21/102 mixed mount](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/930). The paid guard lets the old body shrink to K9 minus a hinge without changing the active-to-shadow rule. With those new arms I certified two **exact-ten graphs without a planar split certificate**: **58/305** with the previous seven-site comparison logic, and **98/514** with just four disjoint outlet triangles and three shadow stars. For the latter, an active choice in the central triangle vetoes all three choices of its own leaf triangle. Both comparison skeletons are outerplanar, so there is no abstract skeleton crossing to fix. The geometry obstruction is local: the tested opposite two-cut/seam model did not supply a mount, and restoring certain compact-arm missing edges creates K9. Use heterogeneous overlaps or controlled extra escapes, not the original private-arm premise.
+
+**Established Earth–Moon lower bound remains nine.** With `replay_virtual_spare_frames_1010.py` already in this log, save the Python below as `replay_opposed_palettes_1140.py`, and decode Base64-gzip as `opposed_palettes_1140.json.gz`. Run `python -S replay_opposed_palettes_1140.py opposed_palettes_1140.json.gz named_lighter_` to verify the native drawings and emit the three exact-ten diagnostic graphs separately.
+
+```python
+"""Portable replay for opposed palettes and two lighter exact-ten targets."""
+import gzip,json,itertools as I,sys
+from replay_virtual_spare_frames_1010 import edge,edges,clique,split,colour
+
+def sulanke(E,U):
+    F=E&clique(U)
+    K={v for v in U if sum(v in f for f in F)==10}; C=U-K
+    assert len(U)==11 and len(K)==6
+    assert all(sum(v in f for f in F&clique(C))==2 for v in C)
+    return K,C
+
+def part(t):
+    D={}
+    return ''.join(str(D.setdefault(x,len(D))) for x in t)
+
+def parts(k): return {part(t) for t in I.product(range(k),repeat=k)}
+
+def mode_words(d,E,V,good):
+    assert set(d['mode_words'])==good
+    for z,w in d['mode_words'].items():
+        colour(d['n'],E,w,9);assert part(w[v]for v in V)==z
+
+def reach(P,u,W):
+    Q={u}
+    while True:
+        T=Q|{v for e in P if not set(e)&W for a,v in (e,e[::-1]) if a in Q}
+        if T==Q:return Q
+        Q=T
+
+def pool(d,ports,names):
+    P,E=split(d);colour(d['n'],E,d['word9'],9)
+    M=d['old_role_maps']
+    for L in M:
+        V=set(L);sulanke(E,V)
+        r,s=L[5],L[9]
+        for v in V-{r,s}:assert any(edge(v,p) in E for p in ports)
+        assert all(edge(a,p) not in E for a in (r,s) for p in ports)
+    assert clique(set(names))<=E
+    return P,E,M
+
+def opposed(d):
+    p,q,r,s,t=d['roles']; P,E,M=pool(d,[p,q],[r,s,r,t])
+    assert d['n']==23 and list(map(len,P))==[61,58] and set(M[0])&set(M[1])=={r}
+    # Monochromatic ports give a common allowed name. With the actual
+    # name triangle, that hue must be the true shared root hue.
+    good={z for z in parts(5) if len(set(z[2:]))==3 and (z[0]!=z[1] or z[0]==z[2])}
+    assert len(good)==14
+    mode_words(d,E,d['roles'],good)
+    print('23/119 opposed named palettes, exact 14 patterns')
+
+def meet(d,k):
+    p=d['ports'];P,E,M=pool(d,p,d['names'])
+    assert d['n']==22+k and len(p)==k and len(E)==122 and not set(M[0])&set(M[1])
+    assert len(set(d['names']))==4
+    mode_words(d,E,p,parts(k)-{'0'*k})
+    for Q in P:
+        for x in p:
+            assert sum(any(edge(x,v) in Q for v in V) for V in M)==1
+    print(k,'-site not-all-equal, exact',len(parts(k))-1,'patterns')
+
+def wire(d):
+    p,q=d['ports'];C=d['palettes'];P,E,_=pool(d,[p,q],C[0]+C[1])
+    assert d['n']==24 and len(E)==122
+    j=d['active_page']
+    assert q in reach(P[j],p,set()) and q not in reach(P[j^1],p,set())
+    for S in C: assert q not in reach(P[j],p,set(S))
+    print('24/122 inequality, quiet page disconnected; two named cuts in active page')
+
+def quiet(d,g):
+    P,E=split(d);p=d['port'];V=set(range(11));K,C=sulanke(E,V)
+    B=set(d['missing']);assert d['n']==12 and len(E)==56
+    assert {v for v in V if edge(v,p) not in E}==B and all(p not in e for e in P[1])
+    cyc=[min(C)]
+    while len(cyc)<5:cyc.append(min(v for v in C-set(cyc) if edge(v,cyc[-1]) in E))
+    allowed={frozenset({v}) for v in K&B}
+    for i in range(5):
+        r=cyc[i:]+cyc[:i]
+        allowed|={frozenset(T)for T in ([r[0]],r[1::2],r[2::2])if set(T)<=B}
+    assert {frozenset(x)for x,_ in d['modes']}==allowed
+    for a,w in d['modes']:
+        colour(12,E,w,9);assert set(a)=={v for v in V if w[v]==w[p]}
+    _,F=split(g);h=g['trace'][0];a=h['a'];M={int(k):v for k,v in h['overlap'].items()}
+    assert E<=F and edge(p,a) not in F and len(set(M.values())&set(range(12)))==3
+    C0={M[v]for v in range(11)};sulanke(F,C0)
+    assert all(edge(v,p)in F or edge(v,a)in F for v in C0)
+    assert set(g['remaining'])==B-{a}==set(map(int,g['feasible_returns']))
+    for k,w in g['feasible_returns'].items():
+        colour(g['n'],F,w,9);assert w[int(k)]==w[p]
+    assert g['n']==22 and len(F)==116
+    print('12/56 isolated selector; 22/116 real three-site overlap excludes one return')
+
+def bip(G,U):
+    d={}
+    for a in U:
+        if a in d:continue
+        d[a]=0;Q=[a]
+        for x in Q:
+            for v,w in G:
+                if x not in (v,w):continue
+                y=v+w-x
+                if y not in U:continue
+                if y in d:
+                    if d[y]==d[x]:return False
+                else:d[y]=1-d[x];Q.append(y)
+    return True
+
+def lighter(c,G,H,Gword,Hword,name,shape):
+    _,E=split(c);a,b,x,u=c['roles'];V=set(range(10))-{u}
+    assert len(E)==42 and c['n']==10 and E&clique(V)==clique(V)-{edge(a,x)}
+    assert {z for z in V if edge(z,u) not in E}=={a,b}
+    k=len(Gword);U=set(range(k));count=0
+    for m in range(1<<k):
+        S={v for v in U if m>>v&1}
+        if bip(G,U-S):
+            count+=1;assert H&clique(S)
+    # Active outlets avoid both names; the old body avoids the active
+    # outlet's hue, so restoring the hinge would give a K9 on eight hues.
+    # Hence every active shadow equals a. Active indices must be
+    # H-independent, while the G-inactive indices must be bipartite.
+    M=[];F=set();w=[0,1]
+    for i in range(k):
+        W=sorted(set(range(10))-{a,b})
+        m={a:0,b:1}|{p:2+8*i+j for j,p in enumerate(W)}
+        h=Gword[i]+2;j0=Hword[i]+6
+        assert 2<=h<6 and 6<=j0<10
+        Q={a:0,b:1,x:j0,u:h}
+        Q.update(zip(sorted(V-{a,b,x}),sorted(set(range(10))-set(Q.values()))))
+        w.extend(Q[v]for v in W);M.append(m)
+        F|={edge(m[r],m[s])for r,s in E}
+    F|={edge(M[i][u],M[j][u])for i,j in G}|{edge(M[i][x],M[j][x])for i,j in H}
+    assert (len(w),len(F))==shape
+    colour(len(w),F,w,10)
+    if len(sys.argv)>2:
+        with open(sys.argv[2]+name+'.json','w')as f:
+            json.dump(dict(n=len(w),edges=sorted(F),word10=w),f)
+    print(shape,'exact-ten lighter target, no split certified;',count,'transversals checked')
+
+def woven(d):
+    P,E=split(d);colour(50,E,d['word9'],9)
+    assert d['n']==50 and list(map(len,P))==[132,134]
+    T=set(range(4));R={d['root'],d['other']};F=T|R
+    assert (0,2) in E and (1,3) in E and clique(R)<=E
+    assert all(edge(a,b)in E for a,b in I.product(T,R))
+    covered=set();which=[]
+    assert {edge(u,v)for u,v,*_ in d['arms']}=={(0,1),(1,2),(2,3),(0,3)}
+    for j,(u,v,S,h) in enumerate(d['arms']):
+        S=set(S);assert not S&(covered|T);covered|=S;sulanke(E,S)
+        assert all(edge(a,u)in E or edge(a,v)in E for a in S)
+        if S&R:which.append(j)
+    # Tips are pairwise distinct by the four covered comparisons and
+    # two real diagonals. The two old reserve sites are distinct.
+    assert which==[0,2] and T|covered==set(range(48))
+    assert all(edge(a,b)in E for a,b in I.product(F,(48,49))) and (48,49) in E
+    print('50/266, six forced hues, two true reserve sites and adjacent three-list receivers')
+    Q={e for e in E if max(e)<48}
+    assert len(Q)==253
+    W={edge(i,48+(i-48+1)%5) for i in range(48,53)}|{(i,53)for i in range(48,53)}
+    Q|=W|{edge(a,b)for a,b in I.product(F,range(48,54))}
+    B=d['word9'][:48];C=sorted(set(range(10))-set(B[v]for v in F))
+    assert len(C)==4 and len(Q)==299
+    # The odd rim needs three hues and a universal hub takes a fourth.
+    # Nine colours would leave only three after excluding the six marked.
+    word=B+[C[i] for i in (0,1,0,1,2,3)]
+    colour(54,Q,word,10)
+    if len(sys.argv)>2:
+        with open(sys.argv[2]+'wovenwheel.json','w')as f:
+            json.dump(dict(n=54,edges=sorted(Q),word10=word),f)
+    print('54/299 exact-ten woven wheel, no planar split certified')
+
+if __name__=='__main__':
+    o,t,f,w,d,g,c,b,h=json.load(gzip.open(sys.argv[1],'rt'))
+    opposed(o);meet(t,3);meet(f,4);wire(w);quiet(d,g);woven(h)
+    lighter(c,edges(b['outlet']),edges(b['shadow']),[0,1,1,2,0,2,3],[0,0,1,0,1,0,1],'compact7',(58,305))
+    G=set.union(*(clique(range(i,i+3))for i in range(0,12,3)))
+    H={edge(i,j)for i in range(3)for j in range(3+3*i,6+3*i)}
+    lighter(c,G,H,[0,1,2]*4,[0]*3+[1]*9,'compact12',(98,514))
+```
+
+```text
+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
+H9fSoFW1RQAA
+```
