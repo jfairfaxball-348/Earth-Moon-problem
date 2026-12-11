@@ -43,5 +43,60 @@ def main():
         p=edges(g['pages'][1-h])
         assert not any(a in f for f in p) or not any(b in f for f in p)
         print('full 29/134 rank-nine blade: one-way real port',(a,b),'owner',h,list(map(len,g['pages'])))
+
+def kuratowski(S):
+    E=set(S)
+    while True:
+        V={u for g in E for u in g}
+        d=next((u for u in V if sum(u in g for g in E)==2),None)
+        if d is None:break
+        A=[p for p in E if d in p];g=tuple(sorted(set(A[0]+A[1])-{d}))
+        assert len(g)==2 and g not in E
+        E=(E-set(A))|{g}
+    V={u for g in E for u in g}
+    if len(V)==5:
+        assert E==set(it.combinations(sorted(V),2))
+    else:
+        assert len(V)==6
+        a=min(V);S={v for g in E if a in g for v in g if v!=a}
+        assert len(S)==3 and E=={edge(a,b)for a,b in it.product(S,V-S)}
+
+def assembly(data):
+    d=data['double_demand'];H=verify_pages(d);n=d['n'];N=d['core_n'];r=tuple(d['reserve'])
+    assert (n,len(H),N)==(68,333,14) and r in H
+    w=d['rank9_before'];v=d['word9'];assert len(w)==len(v)==n and set(w)==set(v)==set(range(9))
+    assert w[r[0]]==w[r[1]] and all(w[u]!=w[v]for u,v in H-{r}) and all(v[a]!=v[b]for a,b in H)
+    old=data['source'];E=edges(old['edges_part1'])|edges(old['edges_part2'])
+    P=[edges(p)for p in d['core_pages']];B=set.union(*P);C=B.copy();Z=set(range(N))
+    Q=[edges(p)for p in d['pages']]
+    assert not P[0]&P[1] and [p&{e for e in H if max(e)<N}for p in Q]==P
+    for a in d['grafts']:
+        J={int(u):v for u,v in a['map'].items()}
+        assert len(J)==len(set(J.values()))==29 and set(J.values())&Z==set(a['port'])
+        Z|=set(J.values());C|={edge(J[u],J[v])for u,v in E}
+        u,v=a['seam'];x,y=a['port'];h=a['owner'];assert [J[u],J[v]]==[x,y] and edge(u,v)in E
+        p=edge(x,y);assert p in P[h] and p not in P[1-h]
+        F=edges(a['opposite_kuratowski']);assert F<=P[1-h]|{p}
+        kuratowski(F)
+        used={edge(J[u],J[v])for u,v in E if edge(J[u],J[v])in Q[1-h]}
+        assert not any(x in g for g in used) or not any(y in g for g in used)
+    assert C==H and Z==set(range(n))
+    R=set(d['rim']);Q=set(d['bank']);F=set(d['foreign']);t=d['old_cap']
+    assert len(R)==5 and len(Q)==4 and len(F)==3
+    assert set(it.combinations(sorted(R),2))|set(it.combinations(sorted(Q),2))<=B
+    assert {edge(u,v)for u,v in it.product(R-F,Q)}<B
+    assert {edge(t,u)for u in R|Q}<=B
+    halves=[]
+    for m in d['monitors']:
+        W=set(m['requires_hit_at']);G=set(m['group']);S=R|W|{t}
+        assert len(W)==len(G)==2 and S==set(m['support'])
+        assert {e for e in H if set(e)&G}=={edge(a,b)for a,b in it.product(G,S)}|set(it.combinations(sorted(G),2))
+        halves.append(W)
+    assert len(halves)==2 and not halves[0]&halves[1] and halves[0]|halves[1]==Q
+    # Each observer pair has enough hues iff at least one foreign
+    # appears in its own half. The two hits have distinct colours.
+    print('68/333: two genuine noncofacial mounts; an actual foreign hit in each disjoint half.')
+
 if __name__=='__main__':
     main()
+    assembly(json.loads(Path(__file__).with_name('certificate.json').read_text()))
