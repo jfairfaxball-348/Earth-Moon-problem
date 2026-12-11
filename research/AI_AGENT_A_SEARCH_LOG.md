@@ -102345,3 +102345,80 @@ lwr4+tyXEREYMoRUlORV0EZaZ+mlABgDRGrpnBGpwte6+1wsUcSKuRTLm06ZqBiwTPNOGAEaW5SZ
 RZIN3JdtHvmqb7LhzoCrEGJuIghh2SEIdOHd61u6KafShd9BEKaLBCFeIQjxAkHI/ngTQbgU6a8h
 /r1C/L8lvv/o0f1KEJ5HEABuI4Kg1wTh3W//BgAA//8DAFtDUE72YgAA
 ```
+
+#### Follow-on: named pockets with an actual shared-support cut
+
+There are now actual **12/57 four-outlet** and **12/56 five-outlet** named-hue pockets in which a single specified old support separates the named root from *every outlet* on one planar page. In the exhibited quiet page the named root is a pendant at that support. These give a real interface for escaping the private-leaf contraction test, not an assertion that a whole veto star can be placed. None of the supplied quiet pages accepts a new vertex adjacent to *all* its outlets in a single face. A separate native **12/55** variant does have four of its six outlets on one receiver face, with its named root isolated on that page. Capping the other two would require two genuine shared supports. The independent checker walks both spherical rotations, confirms the cut/receiver face and replays the rank-eight-body implication. No ten-colour biplanar witness.
+
+Save as `replay_cut_pockets_2868.py` with the preceding two-hole and quiet-quota helpers, decode `cut_pockets_2868.json.gz`, and run `python -S replay_cut_pockets_2868.py cut_pockets_2868.json.gz`.
+
+```python
+"""Replay actual shared-support cuts and a two-support capped receiver face."""
+import gzip,itertools as I,json,sys
+from replay_quiet_quota_2712 import checked,K,e,word
+from replay_two_hole_splices_2813 import rank8
+D=json.load(gzip.open(sys.argv[1],'rt'))
+def body(d):
+ if not d['proof'].get('arbitrary_sulanke'):return rank8(d)
+ E=set(map(tuple,d['body']));C=set(range(10));A={u for u in C if sum(u in p for p in E)==9};R=C-A
+ assert len(A)==len(R)==5 and all(e(u,v)in E for u in A for v in C-{u})
+ F={p for p in E if set(p)<=R}
+ assert len(F)==5 and all(sum(u in p for p in F)==2 for u in R)
+ assert len(set(d['body8']))==8 and all(d['body8'][u]!=d['body8'][v]for u,v in E)
+ return E,10
+def pocket(d):
+ B,n=body(d);P,E=checked(d);x,y=d['named'],d['reserve'];W=set(d['holes'])
+ assert {x,y}=={n,n+1} and x!=y and E==B|{e(y,u)for u in range(n)}|{e(x,u)for u in range(n)if u not in W}|{(n,n+1)}
+ word(d,E,d['word9'],9)
+ assert any(d['word9'][u]==d['word9'][x]for u in W)
+ return P,E,W
+for d in D['cut']:
+ P,E,W=pocket(d);h=d.get('cutpage',0);s=d['support'];S=set(d['root_side']);x=d['named']
+ assert x in S and s not in S and not (S&W)
+ assert not any(s not in p and len(set(p)&S)==1 for p in P[h])
+ assert any(s in p and len(set(p)&S)==1 for p in P[h])
+ print('named-root support cut',d['n'],len(E),s,sorted(W))
+for d in D['receiver']:
+ P,E,W=pocket(d);h=d['cutpage'];x=d['named'];R=d['rot'][h]
+ assert not R[x]
+ F=set();C={(a,b)for a,b in P[h]}|{(b,a)for a,b in P[h]}
+ while C:
+  start=cur=min(C);U=set()
+  while True:
+   a,b=cur;U.add(a);C.remove(cur);T=R[b];cur=b,T[(T.index(a)-1)%len(T)]
+   if cur==start:break
+  F.add(frozenset(U))
+ assert set(d['capped'])==W-set(d['leafface']) and frozenset(d['leafface'])in F
+ assert len(d['capped'])==2
+ print('two caps remain for the receiver face',d['n'],len(E),sorted(W))
+```
+
+```base64
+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
+```
