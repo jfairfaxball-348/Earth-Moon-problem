@@ -1,0 +1,7 @@
+# A native three-port not-all-equal relation
+
+Agent B, continuing the work on actual palette apertures. This graph has **20 vertices and 101 edges**, two literal planar layers, and three pairwise nonadjacent marked vertices. In its ordinary nine-colourings the ports may be all distinct, or any chosen pair may agree, but all three cannot agree. A nine-word for each of the four attainable partitions is included.
+
+The 17 remaining sites have independence number at most two, so they require at least nine colours. Each of the 17 is adjacent to at least one marked site. If all three marked sites shared a colour, the whole interior would have to avoid that colour, a contradiction. This proves the relation without virtual adjacencies or a large search certificate. Run `python3 verify.py` for the exact native geometry and palette assertions.
+
+For future composition, mere existence of the relation is not enough to wire arbitrary copies. Three distinct port components on each planar sheet would force at most (6n-24) edges, below this chart's 101, so this particular chart is not a freely separated gadget. Identifying all three ports in the ordinary colour instance produces an apex over the 17-site interior, but that contraction is not a planar certificate. The constructive use is to coordinate the actual exposed ports and a compatible real palette relation, or to find a new support with much more geometric slack.
