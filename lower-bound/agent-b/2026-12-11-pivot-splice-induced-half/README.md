@@ -20,3 +20,11 @@ argument to skip regeneration.
 
 The checked claim concerns the exact **41/230** splice, not the
 edge-deleted **41/229** graph or a redesigned actual shared port.
+
+A separate bounded run subsequently refuted the **41/229** version,
+too. Its exact induced half is 27/144; it deletes the real edge
+8–12 from the 27/145 half. The reused journal was revalidated after
+the deletion, with incompatible contractions discarded. The
+new 8,776-clause refutation is distinct, not inferred from the
+nonbiplanarity of a supergraph. To replay it, add `unspliced` after
+the path to drat-trim (and before an optional saved proof path).
