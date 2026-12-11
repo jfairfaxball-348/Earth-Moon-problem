@@ -104809,3 +104809,138 @@ vzzdCwus0yKU8wzJh0rYeKBM2b15zmncEuoUSuc9fGLU5mKbIFysKkeslkeMfzsVFFJqCD+j
 cs3jOSokQnnTSiVq1ep0N+Zj1r9Rwuasd6WsxZHTi53F3k6pksF0pqjYZNV+LXdA3dVqF9ZW
 YL3ErAnS817C089fAAAA//8DAGmUU5VjFwAA
 ```
+
+## 2026-12-11 23:55 UTC | Complementary readers, renewable comparisons, and palette inclusion
+
+**Native shared readout (13/61).** On the 11/43 exact-one old cut, add two actual receivers. Receiver 1 misses one outer old site; receiver 2 misses the other. In the branch where the cut root copies the site a receiver misses, that receiver sees all eight other old colours and must copy the common input-head hue. Each receiver has a real guard to an input head, blocking its own branch. Thus the two input heads always differ when a nine-colouring exists, without a real edge between them. The original two cuts stay absent throughout.
+
+**Native renewable comparator fan.** The new 14/64 chart has both readers guarded by one common centre, and its two comparison targets cover the same omitted triangle of old sites. One target has just two actual neighbours on one page and one on the other. Clone that target indefinitely: parallel two-edge paths fit in the degree-two target's own neighbourhood on one sheet, and leaves fit at the common attachment on the other. The 18/76 and 46/160 examples replay six and 34 forced comparisons respectively. All new targets differ from the centre but need not differ from each other. The per-target cost after the base is three actual edges.
+
+**Native palette inclusion (20/105 and 23/120).** Use the omitted triangle itself as the shared guard for a genuinely six-chromatic chamber instead of placing only independent targets. A chamber vertex copying the centre hue would supply the missing coverage and activate the same complementary-reader contradiction. The entire chamber must therefore avoid the centre hue as well as all three triangle hues. If the centre hue lay outside the triangle, the chamber would have only five hues. It follows that the centre uses one of the three actual triangle hues; each position is exhibited in the same full graph. The compact chamber is a three-clique joined to a pentagon, while the larger one uses an actual 6-Ore chamber. This is a positive palette constraint with true shared support. Next build an independent restriction on the same three possibilities, preserving their geometric apertures; do not just try to draw all three excluded comparisons as edges.
+
+**12/60 absolute-equality target only.** Give the common centre all old spokes except one ordinary old site. The two complementary readers then force that site and the centre to agree in every nine-colouring. A nine-word verifies feasibility, and the comparison-restored cap is non-nine by exact replay. Every one of the 60 old edges is essential to this cap test; greedy thinning cannot preserve it. The whole 12/60 graph itself still lacks a verified split; a bounded triangulation solve returned unknown, not a proof of exclusion. The native constructions above all admit nine, so the verified Earth–Moon lower bound is **9**.
+
+Replay `python -S replay_complementary_readers_3682.py complementary_readers_3682.json.gz` with the previously logged standard-library helpers.
+
+```python
+"""Validate a native double readout, shared comparator fan and small absolute target."""
+import gzip,json,itertools as I,sys
+from replay_quiet_quota_2712 import checked,e,proper
+from rank_replay_dsatur_3242 import analyse
+from replay_released_donor_3568 import model,available
+
+def ports(F,C,R):
+ X,Y=map(set,C);L=X^Y
+ assert len(L)==2 and len(X&Y)==1 and len(R)==2
+ old=set(I.combinations(range(9),2))
+ assert F&old==old-{tuple(sorted(X)),tuple(sorted(Y))}
+ U=[set(range(9))-{v for v in range(9)if e(v,q) in F} for q in R]
+ assert all(len(p)==1 for p in U) and set.union(*U)==L
+ return set.union(*U)
+def comparison(n,F,ab):
+ a,b=ab
+ assert e(a,b) not in F
+ assert not available(n,F,[(a,b)])
+def run(D):
+ for A in D['comparators']:
+  _,F=checked(A);n=A['n'];a,b=A['heads'];R=A['reader_ids'];ports(F,A['cuts'],R)
+  assert all(any(e(r,k)in F for k in [a,b])for r in R)
+  assert all(sum(e(t,k)in F for k in [a,b])==1 for t in range(9))
+  model(n,F,A['word9']);comparison(n,F,(a,b))
+  print('two actual complementary readers give inequality',n,len(F))
+ A=D['fan_base'];P,F=checked(A);a,b,c=A['guards'];n=A['n'];R=[11,12];ports(F,A['cuts'],R);U=set(A['extra'])
+ assert all(e(a,r)in F for r in R)
+ assert all(e(t,a)in F for t in set(range(9))-U)
+ assert all(e(t,x)in F for x in (b,c) for t in U)
+ assert all(e(t,a)not in F for t in U)
+ for q in (b,c):comparison(n,F,(a,q))
+ for B in D['fans']:
+  Q,G=checked(B);k=B['n'];Ns=[{u for u in range(n)if e(u,c)in p}for p in P]
+  assert sorted(map(len,Ns))==[1,2] and set.union(*Ns)==U
+  for h in (0,1):assert Q[h]==P[h]|{(v,x)for v,x in I.product(Ns[h],range(n,k))}
+  model(k,G,B['word9']);assert B['word9'][n:]==[A['word9'][c]]*(k-n)
+  for q in range(n,k):assert B['word9'][q]!=B['word9'][a]
+  print('verified shared comparator fan',k,len(G),'targets',k-n+2)
+ for K in D['chambers']:
+  _,G=checked(K);k=K['n'];a=K['anchor'];U=set(K['triangle']);J=sorted(K['chamber']);V={x:i for i,x in enumerate(J)}
+  Base=K['base_source'];_,F0=checked(Base);a0,b0,c0=Base['guards']
+  old=sorted(set(range(Base['n']))-{b0,c0});L={u:j for j,u in enumerate(old)}
+  E0={e(L[u],L[v])for u,v in F0 if u in L and v in L}
+  assert a==L[a0] and U=={L[q]for q in Base['extra']}
+  assert U.isdisjoint(J) and set(old).issuperset({a0}) and len(old)+len(J)==k
+  assert E0=={p for p in G if p[1]<len(old)}
+  assert len(U)==3 and set(I.combinations(sorted(U),2))<=G
+  assert {e(u,v)for u,v in I.product(U,J)}<=G
+  assert e(L[11],a)in G and e(L[12],a)in G
+  for u in range(9):assert (e(L[u],a)in G)==(L[u] not in U)
+  ports({(u,v)for u,v in F0 if b0 not in (u,v) and c0 not in (u,v)},Base['cuts'],[11,12])
+  H={e(V[u],V[v])for u,v in G if u in V and v in V}
+  assert analyse(len(J),H,5)[0]is None and analyse(len(J),H,6)[0]is not None
+  for u,W in K['option_words']:model(k,G,W);assert u in U and W[a]==W[u]
+  assert not available(k,G,[],[(a,u)for u in U])
+  print('native palette inclusion from a rank-six chamber',k,len(G),U)
+ B=D['absolute_target'];H=set(map(tuple,B['edges']));k=B['n'];p=tuple(sorted(B['forced']))
+ assert p not in H and k==12 and len(H)==60
+ model(k,H,B['word9']);assert B['word9'][p[0]]==B['word9'][p[1]]
+ w,c=analyse(k,H|{p});assert w is None
+ assert all(analyse(k,(H-{j})|{p})[0] is not None for j in H)
+ print('12-site forced equality, split unverified; cap-critical',c)
+if __name__=='__main__':run(json.load(gzip.open(sys.argv[1],'rt')))
+```
+
+```text
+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
+```
