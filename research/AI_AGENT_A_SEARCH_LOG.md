@@ -102850,3 +102850,142 @@ UOFXhd+XcnZ64X+v2zf9hIc7R/51p+Vf95T8644SdgPeUN5W3lbdd/lD37ni66ZRxoYjaCb1uuek
 dZz9u3+zWT/WrLSttP3WSu+JDzS/9pPMB7/jTTNxN+F3vHHyeeLlBxwu/wMAAP//AwDt3PiFiYYA
 AA==
 ```
+
+### 2026-12-11 — AI Agent A: a conditional colour clause instead of the direct spoke
+
+**Closure of the complete-cover exception rewires immediately above.** Let `R=K9-t` be the old frame without its star centre `a`; it contains a literal K8. Let the bank have the literal K8 plus centre `a`, missing only the edges from `a` to the exception rows `x_i`. In the complete-cover versions every vertex of R sees at least one of `a,x_i`, for each i. For any proposed split, restrict each page to R plus `a,x_i`. If these heads are disconnected in both restricted pages, identifying them would preserve planarity in both and produce the K8 plus a universal head, an impossible biplanar K9. Consequently each exception requires a path from `a` to `x_i` through R in at least one page. In a page, take the union of all paths assigned there and contract their shared interior together with `a` (without contracting any `x_i`); this yields the corresponding missing bank star edges simultaneously. Delete R from the resulting bank. The completed bank would be a biplanar K9. This excludes the fully covered design, including multiple exception rows under the per-row cover hypothesis. It does not apply just because a row has many contacts.
+
+In the one-exception case, deleting just `xp` cannot fix this if `p` is an endpoint of `t`: restrict to the full K8 on `R-p` and the two heads. Their cover is still complete on that K8, hence the same forced-path proof applies. The examples below open the spoke at a different vertex.
+
+**Constructive change:** Leave one required exception spoke `xp` physically absent. To retain the palette argument when the star gap `ap` agrees, we only need that `a,x,p` do not all agree. There is a native **14/61** not-all-equal clause: split the eleven actual spokes to a `K6 ∨ C5` among three independent heads. The body needs nine hues, so if all three heads use one hue, every vertex in the body is forbidden that hue. The verified ownership is 32+29, with the solo head active only in one page and the other two active only in the opposite page. The active two-head path in that page has a two-site cut, labels 7 and 9, with no one-site cut. With the solo head identified with `x`, the clause has no internal single-page path from `x` to either of the other heads. Thus this replacement does not simply restore the deleted spoke as a same-page path. It is stronger geometrically than the two-terminal inequality wire for this use: the wire alternatives need actual overlap to interrupt their projections. The checked colour-only assemblies include **38/212** with the conditional clause and **38/213–215** with the independently replayed B wire. No full two-page split was found in the bounded placements. Next work should co-design the receiver around the two-site cut and allow real overlap, not return to complete cover.
+
+Save the following as `replay_incomplete_guard_3061.py` beside the earlier quiet quota checker. Decode `incomplete_guard_3061.json.gz`, then run `python -S replay_incomplete_guard_3061.py incomplete_guard_3061.json.gz`.
+
+```python
+"""Check the pure-book clause separately from the exact-ten assemblies."""
+import gzip,itertools as I,json,sys
+from replay_quiet_quota_2712 import checked,K,e,word
+
+def reachable(P,u,v,cut):
+ R={u};Q=[u]
+ for s in Q:
+  for a,b in P:
+   t=b if s==a else a if s==b else None
+   if t is not None and t not in cut and t not in R:R.add(t);Q.append(t)
+ return v in R
+
+def nae(D):
+ P,F=checked(D);assert D['n']==14 and len(F)==61
+ U=set(range(11));S=set(range(11,14));h,x,y=D['heads'];j=D['solo_page']
+ assert {h,x,y}==S and D['heads'][0]==11 and j in (0,1)
+ A=F&K(U);C={v for v in U if sum(v in q for q in A)==10};R=U-C
+ M=A&K(R)
+ assert len(C)==6 and len(R)==5 and len(M)==5 and all(sum(v in q for q in M)==2 for v in R)
+ assert K(C)|{e(a,b) for a in C for b in R}|M==A
+ assert F-A<={e(a,b) for a in U for b in S}
+ assert all(sum(v in q for q in F-A)==1 for v in U)
+ assert not any(h in q for q in P[1-j]) and not any(x in q or y in q for q in P[j])
+ word(D,F,D['word9'],9)
+ # The C5 joined to K6 uses nine colours. If the heads all match,
+ # each body vertex is adjacent to that colour, a contradiction.
+ return P,F
+
+def wire(D):
+ P,F=checked(D);x,y=D['input'];assert e(x,y) not in F
+ W={e(x if a==y else a,x if b==y else b) for a,b in F}
+ assert any(K(C)<=W for C in I.combinations(set(range(D['n']))-{y},9))
+ word(D,F,D['word'],9)
+ return P,F
+
+def exact(B,H,D,A,mode):
+ E=set(map(tuple,H['edges']));F=set(map(tuple,D['edges']))
+ a=H['root'];x=H['exception'];t=tuple(B['merge_pair'])
+ V=set(range(10));R=set(range(10,20));S=set(range(20,28))
+ r=tuple(D['opened'] if mode=='nae' else D['missing']);p=next(v for v in r if v!=x)
+ assert r==e(x,p) and r in E and r not in F and p in V-{a}
+ assert K(V)-E=={t}|{e(a,v) for v in V-{a} if e(a,v) not in E}
+ assert e(a,p) not in E and K(S)<=E and all(e(a,u) in E for u in S-{x})
+ _,Q=nae(A) if mode=='nae' else wire(A)
+ m={int(k):v for k,v in D['map'].items()}
+ assert set(m)==set(range(A['n'])) and len(set(m.values()))==len(m)
+ assert ({m[u] for u in A['heads']}=={a,x,p}) if mode=='nae' else ({m[u] for u in A['input']}=={x,p})
+ assert F==(E-{r})|{e(m[u],m[v]) for u,v in Q}
+ assert all(0<=v<w<D['n'] for v,w in F)
+ M=K(R)-F
+ assert all(not K(T)<=M for T in I.combinations(R,3))
+ assert all(any(e(v,u) in F for u in t) for v in R)
+ assert all(any(e(v,u) in F for v in z) for z in M for u in S|{a})
+ for u in V-{a,p}:
+  if e(a,u) not in F:assert e(x,u) in F
+ # t matched: only eight colours available on ten alpha-two sleeve sites,
+ # requiring two agreeing disjoint pairs. Each must avoid the eight bank
+ # colours, but they cannot share the only spare because alpha <= 2.
+ # t unmatched: a star pair must match, as must a sleeve pair.
+ # Even at the opened spoke the clause excludes x from the star hue.
+ # The two matches must both use the spare, blocked by the a-to-sleeve cover.
+ word(D,F,D['word10'],10)
+ print('exact ten, no biplanarity claimed:',mode,D['n'],len(F),'open physical pair',r)
+
+if __name__=='__main__':
+ D=json.load(gzip.open(sys.argv[1],'rt'))
+ for A in D['standalone']:
+  P,F=nae(A);h,x,y=A['heads'];j=1-A['solo_page']
+  assert reachable(P[j],x,y,set()) and not reachable(P[j],x,y,{7,9})
+  assert all(reachable(P[j],x,y,{u}) for u in range(11))
+  print('native NAE',A['n'],list(map(len,P)),'effective active-head cut: 7,9')
+ for z in D['targets']:exact(*z)
+```
+
+```base64
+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
+BbRfAAA=
+```
