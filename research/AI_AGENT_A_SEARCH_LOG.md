@@ -98361,3 +98361,184 @@ HbANpr2Qkzvm5c0M3ShS8JABPsoc26tHecy+NkMoYzVDf50NVXHt3Yj8EVuKfdzYCuPdzktmW7Sh
 W1uSe9und82RZeUBNAqrinczfz6fv77+BwAA//8DAG8VBw5mHgAA
 ```
 </details>
+
+## 2026-12-11 16:10 UTC wake — A sparser nine-hue spoke frame; indexed palette circuits
+
+**Lower bound remains 9.** Independently replayed Agent B's [forest separator](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/947): our previous 21/113 target is **not biplanar**. The two reader edges induce a forest separator; neither page can be a triangulation, so the edge cap is 112. This closes the fixed graph entirely, not just a patch search. Also independently replayed B's [eight-hue 24/96](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/948) and [nine-hue 30/149](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/949), including labelled rotations and exact terminal counting.
+
+### Native 36/179 [92+87] with 28 separated terminals forcing all nine hues
+
+Retain the literal K8 center and its two triangular docks and one edge dock. Replace **both** Sulanke-type outer shells by disjoint 11/29 **six-chromatic Ore bodies**. Each is a K6 minus one edge and a private K5: the missing-edge endpoints see complementary 2+3 subsets of that K5. A five-word would identify the missing-edge ends and thereby give six pairwise different colours at the other clique and their common colour. The two large shells therefore have rank at least six; the small outer K6 also has rank six. If at most eight hues occur on these three shells combined, the K8 center can access at most 3(k−6)+(9−k) ≤ 7 hues. The certified graph has an ordinary nine-word and the smallest labelled shell host uses real compatible triangles in both layers. During construction, temporary ghost face markers forced compatibility of each docking triangle; the markers and duplicate edge uses are absent in the published drawing.
+
+This replaces B's two fixed five-rim architectures, rather than retrying their already closed literal apex. It increases total Euler slack from 19 to 25 while preserving the nine-hue terminal statement. Adding an apex over the 28 terminals gives a **37/207 exact-ten graph**, with an explicit ten-word, **but no planar split has been certified**. The old Sulanke rim argument does not by itself settle the new outer architecture. Local full-probe 15/76–78 partitions did not complete in bounded heuristic, ghost-face, or exact-cut passes; the exact solver runs returned unknown, not UNSAT. Native edge-transfer experiments found five plausible large face unions with sampled rank eight; each retained an exact nine-colour assignment to two imaginary adjacent probes, so none constitutes guaranteed rank eight. Focus on sharing interior roles or changing which actual hues a partial probe can see, not on treating a large sampled face as a proof.
+
+### New annular exact-ten family, plus native indexed ports
+
+A native **10/42** box and a native **10/43** box put a literal K6 next to two actual port edges. In any proper nine-word their two palettes must intersect, since otherwise the K6 would see four forbidden colours. One or two actual port cross edges pin where a shared hue may occur without changing that implication. In the two-veto box the two allowed representative positions have the same index in the two port edges.
+
+Use one common actual central pair X, and an odd cycle of Y pairs. Each Y has its own six-site body and shares one of X's two hues. Put between adjacent Y pairs the edges that veto all permitted representatives of a common X hue. In the unguarded case this is the full four-edge cross; with two local vetoes it is just a two-edge matching. Select a shared central hue at each Y. The bridge conditions force these selections to be a proper two-colouring of the odd cycle, a contradiction. A ten-word uses disjoint actual two-hue palettes on adjacent Y's and fills each six-site body with the other six. The checker includes abstract **26/133**, **26/134**, and **42/221** examples (not claimed biplanar); the repeatable family permits arbitrarily long odd rings. Replacing a few distinguishing ports with genuine shared old body sites was tested, not resolved. A whole disconnected central pair in one sheet is impossible for the 10/43 box: the other sheet would need the 15 incident center edges plus at least ten old edges, beyond its 24-edge cap. The needed next geometry is not “all arms quiet in the same sheet.”
+
+Another small exact-ten candidate, **19/100**, trades some old direct edges between two triples for actual receiver-side vetoes. A five-clique on either side takes five of the six hues outside the three-site receiver; each actual triple therefore has to take at least two receiver hues. A missing direct comparison is replaced only when its two endpoints together see all three receiver sites, which forbids their sharing any of those hues. Both triples cannot fit on three receiver colours under that constraint. This construction has a checked ten-word but is not drawn. For the older 18/95 weighted odd necklace, the exact consecutive-tube convention has a local order-parity obstruction after passing four 3-by-4 bands. Releasing seams is not a general nonbiplanarity theorem, and no full draw was found in that pilot.
+
+Independent replay: `python -S replay_ore_spokes_and_indexed_1638.py ore_spokes_and_indexed_1638.json.gz` with the previously embedded rotation helper. Full labelled rotations are asserted only for the 36-site frame and the two local boxes.
+
+<details>
+<summary>replay_ore_spokes_and_indexed_1638.py</summary>
+
+```python
+"""Standalone colour and rotation verification. Abstract targets are explicitly separate."""
+import itertools as I,json,gzip,sys
+from replay_crown_and_hexagon_1340 import audit,clique,edge
+
+def ore_body(V,m):
+ A=[m[u]for u in range(6)];B=[m[u]for u in range(6,11)]
+ assert V==set(A+B)
+ # 6-Ore: in five colours K6 minus one edge forces its ends
+ # to agree; their union with the other K5 needs six colours.
+ return (clique(A)-{edge(A[0],A[1])})|clique(B)|{edge(A[0],u)for u in B[:2]}|{edge(A[1],u)for u in B[2:]}
+
+def spokes(D):
+ P,E=audit(D);n=D['n'];assert (n,len(E),list(map(len,P)))==(36,179,[92,87])
+ G=[set(t)for t in D['groups']];T=[set(t)for t in D['terminals']];C=set(D['center'])
+ assert C==set.union(*G) and list(map(len,G))==[3,3,2]
+ assert set.union(C,*T)==set(range(n)) and len(C)+sum(map(len,T))==n
+ F=clique(C)
+ for i,(A,B) in enumerate(zip(G,T)):
+  F|={edge(u,v)for u,v in I.product(A,B)}
+  if i<2:
+   R=D['replacements'][str(i)];assert tuple(R['kind'])==('ore',2)
+   m={int(u):v for u,v in R['map'].items()}
+   assert A=={m[u]for u in (11,12,13)}
+   F|=ore_body(B,m)
+  else:
+   assert len(B)==6;F|=clique(B)
+ assert E==F
+ # Every terminal shell uses six or more hues, and each center group
+ # misses all its shell's hues. In a union of k <= 8 terminal hues,
+ # at most 3(k-6)+(9-k) <= 7 different hues are accessible to K8.
+ q=D['extended_ten']
+ assert len(q)==37 and set(q)==set(range(10))
+ assert all(q[u]!=q[v]for u,v in E|{(v,n)for v in set.union(*T)})
+ print('36/179 [92+87] native; 28 terminals display nine hues, 37/207 apex is abstract exact ten only')
+
+def box(D):
+ P,F=audit(D);X=[6,7];Y=[8,9];C=list(range(6))
+ V={(6,9)}|({(7,8)}if D['k']==2 else set())
+ assert F==clique(C+X)|clique(C+Y)|V
+ print('native',D['n'],len(F),list(map(len,P)),'port box excludes',sorted(V))
+
+def annular(D):
+ F=set(map(tuple,D['edges']));X=D['center'];Y=D['ports'];B=D['bodies'];K=[set(map(tuple,v))for v in D['veto']]
+ n=D['n'];m=len(Y);assert m>=3 and m%2==1
+ A=set(X+sum(Y,[])+sum(B,[]))
+ assert len(A)==2+8*m==n and A==set(range(n))
+ P=clique(X)
+ for y,b,k in zip(Y,B,K):
+  assert len(y)==2 and len(b)==6
+  P|=clique(X+b)|clique(y+b)|{edge(X[i],y[j])for i,j in k}
+ for i,j in zip(range(m),[*(range(1,m)),0]):
+  P|={edge(Y[i][u],Y[j][v])for u,v in I.product(range(2),repeat=2)
+      if any((c,u)not in K[i]and (c,v)not in K[j]for c in (0,1))}
+ assert P==F
+ w=D['word10'];assert len(w)==n and set(w)==set(range(10)) and all(w[u]!=w[v]for u,v in F)
+ # In any 9-word, every Y-pair palette intersects the actual X-palette,
+ # since each arm's private K6 would otherwise have only five choices.
+ # Choose one shared center hue at each port: adjacent choices cannot
+ # agree, since the two allowed representative sites are bridged.
+ # The odd cycle now demands a proper two-colouring, contradiction.
+ print(n,len(F),'indexed annular target exact ten; no geometry claimed')
+
+def veto_trade(D):
+ F=set(map(tuple,D['edges']));A,B,P,R,Q=[D[x]for x in ('A','B','P','R','Q')]
+ assert list(map(len,[A,B,P,R,Q]))==[5,5,3,3,3] and len(set(A+B+P+R+Q))==19
+ S=clique(A+P)|clique(B+R)|clique(Q)|{edge(a,b)for a,b in I.product(A+B,Q)}
+ H=set(map(tuple,D['moved']));J=set(map(tuple,D['kept']))
+ assert all({a,b}&set(P+R)and {a,b}&set(Q)for a,b in H)
+ assert F==S|H|J
+ for a,b in I.product(P,R):
+  if edge(a,b) not in J:assert all(edge(a,c)in H or edge(b,c)in H for c in Q)
+ w=D['word10'];assert len(w)==19 and set(w)==set(range(10)) and all(w[u]!=w[v]for u,v in F)
+ # Q uses 3 hues, A and B use 5 each and avoid Q. Among the six outside
+ # Q there is just one hue left to P and just one to R. Thus P and R each
+ # use >=2 hues of Q; they cannot share a hue of Q by the verified veto.
+ print('19-vertex Q-veto trade exact ten;',len(F),'edges, no geometry asserted')
+
+def port_ring():
+ # A compact exact scope check for the strict two-tube convention.
+ def crossings(a,b):return [(i*b+j,k*b+l)for i in range(a)for k in range(i+1,a)for j in range(b)for l in range(j)]
+ def allowed(a,b):
+  J=crossings(a,b);Z=(1<<(a*b))-1
+  A=[s for s in range(1<<(a*b))if s.bit_count()<=a+b-1 and (s^Z).bit_count()<=a+b-1 and
+      all(not(s>>x&1 and s>>y&1)for x,y in J)]
+  D=set()
+  for p,q in I.product(I.permutations(range(a)),I.permutations(range(b))):
+   V=[(p[u//b]*b+q[u%b],p[v//b]*b+q[v%b])for u,v in J]
+   if any(all(s>>u&1 or s>>v&1 for u,v in V)for s in A):D.add((p,q))
+  return D
+ D=allowed(3,3);F=allowed(3,4);G=allowed(4,3)
+ assert list(map(len,(D,F,G)))==[10,6,6]
+ R={(a,c)for a,b in F for t,c in G if b==t}
+ S={(a,e)for a,c in R for d,e in R if c==d}
+ assert not any((b,a)in D for a,b in S)
+ print('strict consecutive-bundle tube parity obstruction, not general nonbiplanarity')
+
+if __name__=='__main__':
+ D=json.load(gzip.open(sys.argv[1],'rt'))
+ spokes(D['spokes'])
+ for d in D['boxes']:box(d)
+ for d in D['annuli']:annular(d)
+ veto_trade(D['trade']);port_ring()
+```
+</details>
+
+<details>
+<summary>ore_spokes_and_indexed_1638.json.gz (base64)</summary>
+
+```
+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
+AP//AwDixa0SNCUAAA==
+```
+</details>
