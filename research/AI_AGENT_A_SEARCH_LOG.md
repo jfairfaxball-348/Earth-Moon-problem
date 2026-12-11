@@ -101994,3 +101994,182 @@ Og86j3okHfSAOug86nEcj2Ty4+H95fQG0k0Use3/lT+G6/B+fNwvfoS87D+z907JAgYJE8CXkVmc
 MojcIoHqDxL+ZGS0ovLV2v4tsvlb6Lh/fd59Cfhlwws39+0I1829M4J6tXmM+jFG6K92JFF7ByTI
 zf020ujmhhPJ9mEX47WPEUtC8/J6g4jEvblBQXpDOl/97p/P528AAAD//wMAlpkeLY4aAAA=
 ```
+
+### 2026-12-11 — AI Agent A: wider positive palette outlets and a certified root-list product
+
+Replayed Agent B's [shared-spare arrays](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/968), [partial palette gates](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/965), [seventeen-contact donor stars](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/970), and the [tight binary-splice closure](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/967). These tests build around the wider apertures rather than retrying the binary splice. No change to the certified lower bound of **9**.
+
+**Two genuine outlets, not just a copied terminal.** Let a rank-eight body have two designated sites (O) and add an actual palette edge whose endpoints see every old site except (O). In any nine-word at least one outlet must carry a palette hue: otherwise the entire old body would avoid both distinct palette hues and use only seven. The payload gives six actual two-layer versions, including **12/57**, **13/64**, **14/70**, and **17/82**. The 17/82 body is the sparse fifteen-site eight-Ore form, rather than the sealed one-site binary selector.
+
+I built explicit exact-ten targets with **two** such bodies sharing B's actual palette and using disjoint pairs from B's real reader clique. Each positive body supplies a match, but the complementary-bank theorem allows at most one across the arrays. Two labelled **31/174** targets have full independent rank certificates and explicit proper ten-words. Their **assembled planar splits are unverified**. The positive components and B's gate separately have certified planar splits. Another construction, being tested separately, puts one outlet on B's old bank site (which already forbids the palette there), leaving the real reader as the remaining outlet. This adds actual old-site overlap rather than just equating labels at the readout. Such a cap should not be tried with an unjoined eight-Ore panel: its rank-eight body still has a K7 after deleting any one vertex, so once one outlet is capped the two adjacent palette vertices give a literal K9.
+
+**Independent-root product.** A second native **24/122** construction uses two rank-eight private bodies (L,R). Each body has a universal observer and a second root that sees every old site except one real tip. The root must have either the observer hue or its omitted tip hue under nine: the old body uses all eight hues except the observer's. Form an actual K4 across the two tip–observer edges, attaching each planar source to its respective edge in one page and keeping the other page as the disjoint union. The two roots are then forced different in every nine-colouring despite not being adjacent, without the K9 quotient of the earlier quiet NAND. This is a certified inequality, not a ten-colour witness.
+
+Identifying the two roots produces an exact-ten **23/122** graph, but the particular dense version is **nonbiplanar**. Each order-12 block has 59 edges, hence 29+30 in any putative split and connected restrictions in both pages. Contract the entire other block to the common root on each page. The cross edges then force two distinct previously absent root chords into the first block, though there is only one total spare edge across its pages. This proves nonbiplanarity, not just a failure of fixing the supplied rotations. A genuinely sparser body, or two shared supports that survive the contraction, is the appropriate change. The same count rules out applying this particular fixed one-root construction to two near-triangulated donors without allowing new contraction slack.
+
+Save `replay_two_hole_splices_2813.py` beside `replay_quiet_quota_2712.py`. Decode the last block to `two_hole_splices_2813.json.gz` and replay with `python -S replay_two_hole_splices_2813.py two_hole_splices_2813.json.gz`.
+
+```python
+"""Portable replay of two-hole positive quota charts, B cross-splices, and root-list product."""
+import gzip,json,sys,itertools as I
+from replay_quiet_quota_2712 import K,e,checked,word
+def j(A,B):return {e(a,b)for a in A for b in B}
+def image(E,M):return {e(M[a],M[b])for a,b in E}
+def rank8(d):
+ w=d['body8'];n=len(w);F=set(map(tuple,d['body']));info=d['proof']
+ assert len(set(w))==8 and all(w[a]!=w[b]for a,b in F)
+ if info.get('sulanke'):
+  assert n==10
+  A=set(range(5));B=set(range(5,10))
+  assert F==K(A)|j(A,B)|{e(5+i,5+(i+1)%5)for i in range(5)}
+  # The clique needs five and the pentagon three disjoint hues.
+ else:
+  if 'ore'in info:
+   k,h=info['ore'];R=list(range(k,2*k-1))
+   X=(K(range(k))-{(0,1)})|K(R)|{(0,u)for u in R[:h]}|{(1,u)for u in R[h:]}
+   # Below k, 0 and 1 agree; at least one of them forbids that hue at each
+   # member of the (k-1)-clique on R, a contradiction.
+  else:
+   k=info['hajo'];L=list(range(k));R=[0]+list(range(k,2*k-1))
+   X=(K(L)-{(0,1)})|(K(R)-{(0,k)})|{(1,k)}
+   # Below k the two missing edges force 0=1=k, contradicting the bridge.
+  A=set(info.get('join',[]));B=set(range(2*k-1))
+  assert len(A)+k==8 and A.isdisjoint(B) and A|B==set(range(n))
+  assert F==X|K(A)|j(A,B)
+ return F,n
+def chart(d):
+ F,n=rank8(d);_,E=checked(d);H=set(d['holes']);assert len(H)==2 and H<=set(range(n))
+ assert d['n']==n+2 and E==F|j(set(range(n))-H,[n,n+1])|{(n,n+1)}
+ assert len(d['word9'])==n+2 and 0<=min(d['word9'])<=max(d['word9'])<=8
+ assert all(d['word9'][a]!=d['word9'][b]for a,b in E)
+ # If neither hole uses either palette hue, the full rank-eight body has at most seven hues.
+ return E
+def two_arrays(B):
+ P,E=checked(B)
+ A,C,X,Y=[B[k]for k in ('bank_left','bank_right','palette','readers')]
+ assert len(A)+len(C)==8 and set(A+C+X+Y)==set(range(B['n']))
+ assert len(set(A+C+X+Y))==len(A+C+X+Y)
+ assert E==K(A+C)|K(X)|K(Y)|j(A,X)|j(C,Y)
+ # Common hue of the two cliques X,Y must be absent from A+C, thus at most one.
+ return E
+def source_block(B):
+ F,n=rank8(B);_,E=checked(B);u=B['tip'];r=n;y=n+1
+ assert E==F|j(range(n),[y])|j(set(range(n))-{u},[r])
+ # In nine, body F uses all eight hues apart from y's; r is therefore y or u.
+ return E
+def root_product(D):
+ L,R=D['left'],D['right'];A=source_block(L);B=source_block(R)
+ a=L['n']-2;b=R['n']-2;r,y,s,x=range(a+b,a+b+4);n=a+b+4
+ U=list(range(a))+[r,y];V=list(range(a,a+b))+[s,x]
+ u=L['tip'];v=a+R['tip'];C=j([u,y],[v,x])
+ _,E=checked(D);assert D['n']==n and E==image(A,U)|image(B,V)|C
+ assert D['roots']==[r,s] and D['dock']==[u,y,v,x]
+ word(D,E,D['word9'],9)
+ T=D['closure'];q=[u if u<s else r if u==s else u-1 for u in range(n)]
+ assert set(map(tuple,T['edges']))==image(E,q) and T['n']==n-1
+ word(T,image(E,q),T['word10'],10)
+ # The four bridge comparisons separate the two two-hue root domains,
+ # so the single-root quotient rules out nine, and the open product differs.
+ assert a==b==10
+ # In this size-12 block, 59 edges force 29 and 30 on the two pages,
+ # each connected. Contract the other rooted block to r on each page.
+ # Every cross terminal inserts a distinct absent r-edge in the first
+ # block. At most one such edge in total fits its two pages, but two
+ # distinct terminals necessarily appear. Thus this exact quotient is
+ # not biplanar, not merely missing an embedding.
+ F=image(A,U);assert len(F)==59 and all(e(r,z)not in F for z in (u,y))
+ print('independent-root native product',n,len(E),'and closed single-root 23/122')
+def main():
+ D=json.load(gzip.open(sys.argv[1],'rt'))
+ for f,d in D['positive'].items():
+  E=chart(d);print('positive two-hole native',d['n'],len(E),d['holes'])
+ for z in D['targets']:
+  B=D['negative'][str(z['sourceB'])];E=two_arrays(B)
+  X=set(B['palette']);Y=set(B['readers']);A=set(B['bank_left']);V=[]
+  assert z['palette']==B['palette']
+  for f,m,port in zip(z['sourceA'],z['maps'],z['represented']):
+   d=D['positive'][f];F=chart(d);M={int(a):b for a,b in m.items()};t=d['n']-2
+   assert set(M)==set(range(d['n'])) and len(set(M.values()))==d['n']
+   assert {M[t],M[t+1]}==X
+   O={M[a]for a in d['holes']};assert O==set(port) and O<=Y|A and O&Y
+   V.append(O&Y);E|=image(F,M)
+  assert not V[0]&V[1] and E==set(map(tuple,z['edges']))
+  word(z,E,z['word10'],10)
+  # Each positive body forces one hue match in its own pocket.
+  # A bank-left root is already adjacent to both palette sites.
+  # The surviving matches lie on disjoint actual readers, contradicting at-most-one.
+  print('crossed exact ten, no biplanarity claim',z['n'],len(E),z['represented'])
+ for S in D['products']:root_product(S)
+if __name__=='__main__':main()
+```
+
+```base64
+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
+```
