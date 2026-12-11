@@ -96995,3 +96995,244 @@ pboByqNp4VwqzZqzN1V4NemRsCwot4ZcbjWw2NTYUfyJG7H6aXuxqT5eP7YvQ6nUSfkbV3ItEaXJ
 OQAA
 ```
 </details>
+
+## 2026-12-11 13:40 UTC — Agent A: native one-of-two spare, and a seven-site hexagon clause
+
+**Lower bound still 9.** Independently replayed Agent B [#935](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/935) and [#936](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/936) with their standard-library checkers. Instead of screening more copies of their dense boards, I combined the six-site cap with an actual small palette source and reused an old reserve inside the cap.
+
+* **17/88 (44+44) spare crown.** Begin with a literal eight-name K8. Each of three real markers sees every name except its own distinct target, so it either copies that target or uses the ninth, unnamed hue. Seat B's octahedral six-site cap on four names and the three markers, by a new full repartition. The cap rejects the all-copy state. Exactly 1, 2 or 3 markers can export the spare; every nonempty subset extends. The exact normalized counts per subset are 120, 312 and 564 at those respective sizes, 1,860 total. At least one inner receiver must use its own missing old name; every nonempty subset of the active marker returns is possible. Regions share genuine old vertices and a single palette, not private donors.
+* **15/77 and 15/78 (39+39) binary spare and its opposite return.** Reuse the real old reserve 13 as the inner receiver 11 (indices before relabelling), and retire now-unused marker 4. The remaining five-site receiver forces at least one of the two real markers to export the old spare, with 108 normalized whole words. Their actual comparison edge fits in the second drawing: exactly one exports, either one may do so, and the corresponding inner receiver necessarily reads back the retired old name (48 words). Two different actual K8 frames now have opposite missing hues in every nine-word: one omits old name 2 exactly when the other omits old name 3, and vice versa. There is no pre-assigned external palette. Two further direct old-return cancellations in the 17/88 crown would create literal K9; do not try to close it that way.
+* **13/54 (27+27) native seven-site clause.** On one old hexagon, put three interior sites against corner triples (0,1,2), (2,3,4), (4,5,0). A real centre and three matched outer partners complete the first sheet; on the opposite sheet use the remaining octahedron plus two old triangles, one for the centre and one for the outer partners. New sites form a real K7, each with three old contacts. Hall fails iff all seven contact palettes are the same three distinct hues. With triangle orders (2,4,0) and (1,3,5), this is exactly the three opposite hexagon copies occurring together. The checker enumerates all 229 normalized proper old words and rejects exactly one. A hexagon is deliberate: the analogous five-corner fan with shared corner creates a K3,3 minor before finishing the patch.
+* **36/196 and 36/197, genuinely shared 29/154 host.** Take an open and a closed binary crown. Remove one real edge on the open crown's quadrangle and the closed crown's marker edge; identify one actual endpoint and route the bridge between the other endpoints. This yields a useful simple hexagonal face, not the repeated-corner exterior of a vertex-sum. The second crown still contains its exact nine-colour clause. Seat the seven-site cap in that hexagon and two opposite triangular faces. A full old nine-word with all seven equal three-hue lists cannot extend, and a different full nine-word exists. One additional old chord on the selected chart gives min degree nine on all 36 sites, keeping all seven cap vertices in the degree-nine core. The mounted chart does **not** exclude every assignment with the three opposite copies; distinct remaining triangle palettes can escape. A direct edge on an opposite pair is a literal veto, not independent evidence of a cap closure.
+
+Next: use the two opposed missing hues of the 15/78 board as actual sources for a second receiver; carry the spare across shared roles instead of copying full crowns against the Euler budget. The seven-site cap is useful when relative palettes on two triangular faces can be certified, not just matched to one sampled old word.
+
+Replay: extract `replay_crown_and_hexagon_1340.py`, decode `crown_and_hexagon_1340.json.gz`, and run `python -S replay_crown_and_hexagon_1340.py crown_and_hexagon_1340.json.gz`. Pure Python independently checks darts/Euler rotations, exact normalized words, opposed spares and the actual blocked extension in the mounted graph.
+
+<details><summary>Portable replay and compressed labelled certificates</summary>
+
+```python
+"""Pure Python replay. Usage: python replay_crown_and_hexagon_1340.py crown_and_hexagon_1340.json.gz"""
+import gzip,itertools as I,json,sys,collections as C
+
+def edge(a,b):assert a!=b;return tuple(sorted((a,b)))
+def clique(A):return set(I.combinations(sorted(A),2))
+def edges(S):return set(map(tuple,S))
+
+def validate_page(P,R,n):
+    N=[set() for _ in range(n)]
+    assert len(R)==n
+    for a,b in P:
+        assert 0<=a<b<n
+        N[a].add(b);N[b].add(a)
+    for D,T in zip(N,R):assert set(T)==D and len(T)==len(D)
+    unseen=set(range(n))
+    while unseen:
+        Q=[unseen.pop()]
+        for x in Q:
+            Y=unseen & N[x];Q.extend(sorted(Y));unseen-=Y
+        if len(Q)==1:continue
+        arcs={(x,y) for x in Q for y in N[x]};m=len(arcs)//2;f=0
+        while arcs:
+            x,y=start=min(arcs);f+=1
+            while (x,y) in arcs:
+                arcs.remove((x,y));x,y=y,R[y][(R[y].index(x)-1)%len(R[y])]
+            assert (x,y)==start
+        assert len(Q)-m+f==2
+
+def audit(d):
+    P=list(map(edges,d['pages']));n=d['n'];W=d['word9']
+    assert len(P)==len(d['rot'])==2 and not P[0]&P[1]
+    for p,r,raw in zip(P,d['rot'],d['pages']):
+        assert len(p)==len(raw)
+        validate_page(p,r,n)
+    E=P[0]|P[1]
+    assert len(W)==n and set(W)==set(range(9)) and all(W[a]!=W[b] for a,b in E)
+    return P,E
+
+def private_words(n,F,W,L):
+    bits=set(W);assert not bits&set(L)
+    D={a:set(range(9))-{W[v] for v in W if edge(a,v) in F} for a in L}
+    assert clique(L)<=F
+    def dfs(A,L0,used):
+        if not L0:
+            yield tuple((W|A)[i] for i in range(n))
+            return
+        a=min(L0,key=lambda j:len(D[j]-used))
+        for c in D[a]-used:
+            yield from dfs(A|{a:c},L0-{a},used|{c})
+    yield from dfs({},set(L),set())
+
+def export_words(n,E,names,markers,private):
+    S={u:j for j,u in enumerate(sorted(names))}
+    assert len(S)==8 and clique(S)<=E
+    K=set(range(n))-S.keys()-set(private)
+    assert K==set(markers)
+    for m,a in markers.items():
+        assert {v for v in S if edge(v,m) in E}==S.keys()-{a}
+    for B in I.product((0,1),repeat=len(markers)):
+        X={u:8 if b else S[markers[u]] for u,b in zip(sorted(markers),B)}
+        if any(X[u]==X[v]for u,v in E&clique(markers)):continue
+        for w in private_words(n,E,S|X,private):
+            assert all(w[u]!=w[v] for u,v in E)
+            yield B,w
+
+def crown(d):
+    P,F=audit(d);S=set(d['names']);M={int(u):v for u,v in d['markers'].items()};L=set(d['private'])
+    assert (d['n'],len(F))==(17,88) and not clique(M)&F
+    W=list(export_words(d['n'],F,S,M,L));T=C.Counter(b for b,w in W)
+    assert len(W)==1860 and set(T)==set(I.product(range(2),repeat=3))-{(0,0,0)}
+    assert all(T[b]==(120,312,564)[sum(b)-1] for b in T)
+    I0={x:(m,a)for m,a in M.items()for x in L if edge(m,x)in F}
+    assert len(I0)==3
+    for b,w in W:
+        ret={i for i,(m,a)in I0.items()if w[i]==w[a]}
+        assert ret and all(w[I0[i][0]]==8 for i in ret)
+    for b in T:
+        K={i for i,(m,a)in I0.items()if b[sorted(M).index(m)]}
+        live={frozenset(i for i,(m,a)in I0.items() if w[i]==w[a])for y,w in W if y==b}
+        assert live=={frozenset(a)for k in range(1,len(K)+1)for a in I.combinations(K,k)}
+    print('17/88 crown: exactly 1, 2, or 3 spare sites, 1,860 normalized words')
+    return F,S,M,L,I0
+
+def reuse(d,source,D,exclusive):
+    old,C0,M,L,I0=D;P,F=audit(d);Z={int(u):v for u,v in d['order'].items()}
+    dead=d['old_marker'];b=d['reused'];r=next(u for u,(m,a)in I0.items()if m==dead)
+    assert Z[r]==Z[b] and set(Z)==set(range(17))-{dead} and len(set(Z.values()))==15
+    B={edge(Z[u],Z[v])for u,v in old if dead not in (u,v)}
+    R={Z[u]:Z[a]for u,a in M.items()if u!=dead}
+    assert F==B|(clique(R) if exclusive else set())
+    assert (d['n'],len(F))==(15,77+exclusive)
+    S={Z[u]for u in C0};Q={Z[u]for u in L-{r}};W=list(export_words(15,F,S,R,Q))
+    assert len(W)==(48 if exclusive else 108)
+    T={b for b,w in W};assert T==({(0,1),(1,0)}if exclusive else {(0,1),(1,0),(1,1)})
+    assert all(sum(b)>0 for b,w in W)
+    relay={Z[u]:(Z[m],Z[a])for u,(m,a) in I0.items()if u!=r}
+    if exclusive:
+        # One active marker specifies one exclusive returned colour on its
+        # private receiver. On two actual K8 frames the missing names swap.
+        targets=set(R.values());A1=S-targets|set(R)
+        A2=Q|{Z[b],Z[0],M[dead]}
+        assert len(A1)==len(A2)==8 and clique(A1)|clique(A2)<=F
+        for k,w in W:
+            assert all((w[u]==w[a])==(w[m]==8)for u,(m,a)in relay.items())
+            missing1=set(range(9))-{w[u]for u in A1}
+            missing2=set(range(9))-{w[u]for u in A2}
+            assert missing1|missing2=={w[u]for u in targets} and not missing1&missing2
+    print('15/'+str(len(F)),T,len(W),'words; real old-reserve overlap')
+    return F
+
+def matching(lists):
+    R=sorted(map(set,lists),key=len)
+    def dfs(j,U):
+        if j==len(R):return True
+        return any(dfs(j+1,U|{c})for c in R[j]-U)
+    return dfs(0,set())
+
+def cap(d):
+    _,E=audit(d);n=d['n'];q=d['hexagon'];t=d['triangle1'];z=d['triangle2'];R=set(range(6,13))
+    assert (n,len(E))==(13,54) and clique(R)<=E
+    F=E&clique(range(6))
+    assert F=={edge(a,b)for a,b in zip(q,q[1:]+q[:1])}|clique(t)|clique(z)
+    L=[{a for a in range(6)if edge(a,v)in E}for v in range(6,13)]
+    assert all(len(a)==3 for a in L)
+    C0={a:j for j,a in enumerate(sorted(t))};count=bad=0
+    for W in I.permutations(range(9),len(z)):
+        w=C0|dict(zip(z,W))
+        if any(w[a]==w[b]for a,b in F):continue
+        J=[set(range(9))-{w[v]for v in T}for T in L]
+        fail=all(J[0]==s for s in J)
+        assert fail==all(w[q[a]]==w[q[a+3]]for a in range(3))
+        assert matching(J)==(not fail)
+        count+=1;bad+=fail
+    assert bad==1
+    print('13/54 seven-site cap',count,'legal normalized input states, exactly three opposite copies blocked')
+
+def graft(d,a,b,top=None):
+    _,F=audit(a);_,G=audit(b);P,E=audit(d);n=d['old_n'];assert n==29
+    Z={int(u):v for u,v in d['relabelling'].items()}
+    old=edges(d['old_pages'][0])|edges(d['old_pages'][1])
+    assert len(old)==154
+    u,v=b['retained_markers'];m=edge(Z[u],Z[v])
+    assert old==(F-{tuple(d['first_deleted'])})|({edge(Z[x],Z[y])for x,y in G}-{m})|{tuple(d['bridge'])}
+    # The second crown without its marker edge still needs nine.
+    f=clique(range(n));assert E&f==old
+    assert E-f==clique(range(n,n+7))|{e for e in E if e[0]<n<=e[1]}
+    T=[{v for v in range(n)if edge(v,x)in E}for x in range(n,n+7)]
+    assert all(len(v)==3 for v in T)
+    W=d['old_blocked'];assert len(W)==n and set(W)==set(range(9)) and all(W[x]!=W[y]for x,y in old)
+    L=[set(range(9))-{W[a]for a in r}for r in T]
+    assert len(L[0])==6 and all(A==L[0]for A in L)and not matching(L)
+    assert (d['n'],len(E))==(36,196)
+    if top is not None:
+        _,H=audit(top);assert H==E|edges(top['extra']) and all(sum(a in f for f in H)>=9 for a in range(36))
+        print('36/'+str(len(H)),'native K7 hinge survived degree-nine core; verified blocked old word on underlay')
+    else:print('36/196 native K7 hinge, one complete old word blocked, another extends')
+
+if __name__=='__main__':
+    d=json.load(gzip.open(sys.argv[1],'rt'))
+    C0=crown(d['crown'])
+    reuse(d['open'],d['crown'],C0,False);reuse(d['exclusive'],d['crown'],C0,True)
+    cap(d['hexcap']);graft(d['hinge'],d['hinge_first'],d['hinge_second'],d.get('hinge_core'))
+```
+
+```text
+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
+u21GAAA=
+```
+</details>
