@@ -101812,3 +101812,86 @@ mujqI+fyiUklsy4pi1gLmV8So7YWpqZO3pWVDV19HFchSwXHimPTSVI8Ksn1NDgWjZdQViMfdNMM
 efq8Y5K1HayPjm0JP5zkhtMaOM6YGZXOdQZD+0waLb01stdGaEzyw2ukOZVNFn6XD81nngwiIobY
 3mXm9pxjW+VWCg9e4FbCqpJnTcGzd1/+DwAA//8DALMEYnzcYQAA
 ```
+
+#### Follow-on: three compulsory matches from two icosahedra, with a real split switch
+
+Two edge-disjoint icosahedral layers give an explicit **12/60** construction, `K12 - M6`. There are six disjoint antipodal nonedges and no other nonedges, so at least **three** antipodal pairs agree in every nine-colouring. The two pages exhaust the Euler budget, but splitting a pole opens two opposite-page isolated sites without sacrificing its separate incident fans.
+
+Split pole 0 into sites `0,12`, using its first-page neighbourhood at 0 and its second-page neighbourhood at 12. Join each split site to the old antipodal pole 11 **on that split site's previously empty page**. This gives **13/62 (31+31)**. The remaining 11 sites form `K11 - M5`, so at least two of its five pairs agree under nine. If exactly two agree, all nine colours occur on those 11 sites. Each unmatched pair contributes two hues, with one forbidden to each split reader; each matched pair's hue is forbidden to both. Both also see colour 11. Consequently the split readers cannot agree. If three or more pairs agree, both outputs may take the same spare colour. The independent checker replays all 26 eligible old matching masks and both variants with fewer pole comparisons. This makes a new **native conditional quota: output equality implies three antipodal matches**. The 13/62 graph itself requires seven, not ten colours: if all five pairs agree they and pole 11 use six hues, and either reader sees all six; a seventh hue at both readers suffices.
+
+**Where to overlap:** Two matching-quota bodies alone cannot give a new lower bound by plain vertex overlap. After taking the union, each original body still induces a complete multipartite graph with parts of size at most two. The only possible extra internal edges are in the overlap. Colour each body by its parts, grouping every surviving missing pair. On their common sites the colour partitions coincide: two sites match precisely when their pair is still a nonedge. Permuting labels to align these partitions gives a colouring of the union with the maximum of the bodies' induced clique numbers. This extends to a tree of bodies when the bodies containing each site form a connected subtree. Thus the positive direction is true cyclic overlap or coupling to the new split-switch relation, not more tree-like quota modules. The split switch has a spare-hue condition which is not present in the unsplit complete multipartite charts.
+
+Save as `replay_icosa_quota_2743.py`, with the preceding `replay_quiet_quota_2712.py` on the same path. Decode the last block to `icosahedral_split_quota_2743.json.gz`, decompress it, and run `python -S replay_icosa_quota_2743.py icosahedral_split_quota_2743.json`.
+
+```python
+"""Independent finite replay, using only standard-library helpers in previous block."""
+import itertools as I,json,sys
+from replay_quiet_quota_2712 import checked,K,e
+D=json.load(open(sys.argv[1])); c=D['icosahedron'];P,E=checked(c)
+H=list(map(tuple,c['holes']));assert c['n']==12 and len(H)==6
+assert {u for p in H for u in p}==set(range(12))
+assert E==K(range(12))-set(H) and [len(p)for p in P]==[30,30]
+s,t=H[0];R=set(range(12))-{s}
+assert all(sum(e(s,z)in W for z in uv)==1 for W in P for uv in H[1:])
+assert all(c['word'][a]!=c['word'][b]for a,b in E) and len(set(c['word']))==6
+for d in D['split']:
+ Q,F=checked(d);new=12;mode=d['mode']
+ f=lambda x:new if x==s else x
+ A=P[0]|({e(t,new)}if mode&2 else set())
+ B={e(f(a),f(b))for a,b in P[1]}|({e(t,s)}if mode&1 else set())
+ assert Q==[A,B] and d['read']==[s,new] and d['partner']==t
+ assert d['holes']==c['holes'][1:]
+ assert {z for z in F if set(z)<=R}==K(R)-set(H[1:])
+ expected={}
+ for mask in range(32):
+  k=mask.bit_count()
+  if k<2:continue
+  C=[-1]*13;j=0
+  for i,(u,v) in enumerate(H[1:]):
+   C[u]=j;j+=1
+   if mask>>i&1:C[v]=C[u]
+   else:C[v]=j;j+=1
+  C[t]=j
+  N=[{v if a==u else a for a,v in F if u in (a,v)}for u in (s,new)]
+  L=[set(range(9))-{C[v]for v in T}for T in N]
+  code=lambda a,b:int(a==b)+2*(a==C[t])+4*(b==C[t])
+  expected[str(mask)]={str(code(a,b)) for a,b in I.product(*L)}
+  if mode==3:assert expected[str(mask)]==({'0'}if k==2 else {'0','1'})
+ assert set(d['active_words'])==set(expected)
+ for mask,W in d['active_words'].items():
+  assert set(W)==expected[mask]
+  for p,w in W.items():
+   assert len(w)==13 and all(0<=x<9 for x in w) and all(w[u]!=w[v]for u,v in F)
+   assert int(mask)==sum((w[u]==w[v])<<i for i,(u,v) in enumerate(H[1:]))
+   assert int(p)==int(w[s]==w[new])+2*(w[s]==w[t])+4*(w[new]==w[t])
+ print('icosahedral split quota',mode,d['n'],len(F),len(expected))
+```
+
+```base64
+H4sICHheHGsAA2ljb3NhaGVkcmFsX3NwbGl0X3F1b3RhXzI3NDMuanNvbgDtWMuO2zoM/RevtbBe
+lj2/EgyKoBPcDtDbtJlp76KYf78USTl6Wc1CNZpBN4rlI8rUIamQ/Dk8fzy/HD+dni7nL8PDzwEG
+qcTw9fjP6WV4OBwOo5CPAkaFo8bR4GhhlPhe8vOEoxzhR+FSha+UcDBqFNP8PMNoUMzw8wKj5RG3
+mHDpFCbS6+FwsaPJjKtnmiy0bqGZHP0vPICeE2rrcJxxXHDE9RL1lKibxEUSYUn7KAQUKqpQWoXz
+Ia4R0fgNjYKaAIN7GVps6J3FZRa3sfRqwsmEko5HFJn9DxxguJxf0Q7AsTBCsx2AWFjAtINZhGOm
+wThiZo4BFwuzC8f1AvwFfCbbefpgM7KXZw+2IlNZXCRhO8MGgN2sYHrBOsIbwHMMp/BrHROwwJMJ
+NMD7WaynXbwawV38UYUKRM+wJZMHesIjESX9ifyXR1TJ0y/IpiAOqyZBdIGlYENaBNvATCF/n86f
+yZNH9gy2ItuKzEN2cX79t+/n1+PwoMXw3/nyBIJIlKcEDWB5Nj6+ieHl6+dnbx0KG/2ewuYPigs4
+g8rDw9G7eQ0WRYdQfAh1F7EjDsg1s4MOTIbEcDLBYRcQsIF3jDMZWPaRp1ZLKgw1HeIO5ouQzCDF
+mmXuKNaYOgxXRVIYd8yij8jFRwVQ+e/56TQ8jMDp6chRAavA4S+vX04X8H4ZhdqvYuz48fX5x+mD
+D7AX/6ej/eBAchYUbQZP7HAGTu+3G1QDh70HA7hryI8NfPLRbFMtdLRKVbQo8VSLuvzYwFGLyWsR
+vqKiVTL6imvg8Ve25E0Dn70WzmshI8Y1htDEM7d+ZdrALX9lC3fMpWvIuwbuvJZLbjEbMWoqFsvx
+3GI1+bGBo8XkmJvMRpSaislyPDdZTd40cDSZlLnNTMSZrtgsx3Ob5Xhus5q8a+BoM6lStkx0Gl1h
+q8RTturypoETWzplS0faqgpbJZ6yVeIpW3V518CJLePVDGqoaJmMtpHJdZDic6RmDY/V3NrfNXBS
+0wY2r/Fq0FFphjlJcgPnuMlu8ByfWM2psb9r4BSprrwwHP4bb18YKZ4bvSY/NnCLaszlhUHLZPQZ
+18Djz2zJmwZOIbCUF8aE0ZJfGHYDD0bbwssLo5R3DRx9S43lhRFOoytslXjKVl3eNHBkS8nywgja
+qgpbJZ6yVeLlhVHKuwZObKlwYdjk//0asKa4MFJ8jtSs4eWFUe7vGjipqcsLg8qr7QsjxXVxYaR4
+eWGU+7sGjheGMrnvTZFvWErvE9/L8dgptuRNAyffs7nv2cj2JvI9s4EHtrbw3Pdq8q6Bk1Gn4Hsm
+SVQmDm7aJva9HJ8jNWt47nu1/V0DJzVd7nsmsr2u+F6Oq6LcSPHc92r7uwZOvjcHNnWSyEwc/A7V
+kEOeKF3xwOaWfMpmfX/XwInNJWVTR6dRFTZLXBZlU4qnbNb3dw0c2dRjYDNNZEI/BxsO6zFquCvq
+phSP1dySdw2c1JT1RMrwzCZq1HBbTbSueFDTNvZ3DRwymLc38Q47Xmt/8G/ja6/GFxHuY3ahxAFZ
+ENQ0Zs7xxlmYYEFN49AwU1TtHbhbTCxQt1iq4A7cM2Yq6YJlDulPQRI72DIW1D6jZjZeCtfml/yN
+za8+zas+zad7aB6F5k+n5s1dNF/W5sldND92al7s1HxYmwediv+7KN7X4vsuiuedit+dite1+LyL
+4nGn4m+n4m2n4mun4mmn4men4uUdFh+YAvvE/W8RsmcRwurKO6xE9G+sRG6rNHpUEn0qhVAJdMn0
+O2XyN2bqnTLxTpl2p0x6zZS7ZMKdMt0bM9lOmWqnTLRTpnljJtkpU+yUCXbK9Dplcp0ytU6Z2M2Z
+1i8zqce3/wHdcAOLACwAAA==
+```
