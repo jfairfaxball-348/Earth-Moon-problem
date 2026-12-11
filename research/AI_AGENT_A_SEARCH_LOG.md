@@ -97236,3 +97236,98 @@ iwvCzULtRKh+TpLs7+72x91JpTWjcvk/LBDY3S/brB2Ya3P1dntzHPFnRYetvAM0ffXp038Bvaqm
 u21GAAA=
 ```
 </details>
+
+### Late replay: two genuinely independent native seven-site caps
+
+**57/316 (157+159), minimum degree 9.** Keep all seven sites and all incidences of the first receiver on the 36/197 board. Graft an actual third binary crown across an unused old rim edge, then seat the second K7 receiver in the resulting simple hexagon and its two opposite triangular faces. The two seven-site private sets are disjoint, do not have edges to one another, and reuse the three actual old contact sites 2, 18 and 19. Removing either receiver admits a checked ordinary nine-word of all other sites for which that removed receiver has seven identical six-colour lists. Thus neither constraint duplicates the other. A separate nine-word extends both; this is an exact-nine board, not a lower-bound witness. The incoming crown with its marker-comparison edge removed independently certifies the lower nine.
+
+Replay after the prior block: save the script and decode `double_hex_hinge_1340.json.gz`. Run `python -S replay_double_hex_hinge_1340.py crown_and_hexagon_1340.json.gz double_hex_hinge_1340.json.gz`. Leave-one-out proofs and the shared graph are checked without a solver.
+
+<details><summary>57-vertex double-hinge replay and certificate</summary>
+
+```python
+"""Run after extracting replay_crown_and_hexagon_1340.py and both gzip files."""
+import gzip,json,sys
+from replay_crown_and_hexagon_1340 import audit,crown,reuse,matching,clique,edge,edges
+
+P=json.load(gzip.open(sys.argv[1],'rt'))
+d=json.load(gzip.open(sys.argv[2],'rt'))
+base=P['hinge_core'];c=d['new_crown'];z=d['double']
+_,F=audit(base)
+Cc=crown(P['crown']);G=reuse(c,P['crown'],Cc,True);_,E=audit(z)
+R={int(u):v for u,v in z['marker_map'].items()}
+marker=edge(*c['retained_markers'])
+# Independently verify that the incoming crown still needs nine with its
+# splice edge removed. This uses exact local marker/return logic, not SAT.
+a,b=marker
+open_c=c|dict(pages=[[f for f in p if tuple(f)!=marker]for p in c['pages']],
+  rot=[[[v for v in N if not (u in (a,b) and v==a+b-u)]for u,N in enumerate(r)]for r in c['rot']],
+  exclusive=False)
+assert reuse(open_c,P['crown'],Cc,False)==G-{marker}
+H=(F-{tuple(z['removed'])})|{edge(R[x],R[y])for x,y in G-{marker}}|{tuple(z['bridge'])}
+assert H==E&clique(range(50))
+assert len(H)==274 and (z['n'],len(E))==(57,316)
+assert all(sum(v in f for f in E)>=9 for v in range(57))
+A=list(map(set,z['private']));assert A==[set(range(29,36)),set(range(50,57))]
+assert all(clique(S)<=E for S in A)
+assert not {edge(a,b)for a in A[0]for b in A[1]}&E
+contacts=[]
+for k,w in z['individual']:
+    S=A[k];F0={f for f in E if not set(f)&S}
+    assert len(w)==57 and set(w)==set(range(9)) and all(w[u]!=w[v]for u,v in F0)
+    L=[{v for v in range(57)if v not in S and edge(v,u)in E}for u in sorted(S)]
+    assert all(len(r)==3 for r in L)
+    contacts.append(set.union(*L))
+    B=[set(range(9))-{w[v]for v in q}for q in L]
+    assert len(B[0])==6 and all(l==B[0]for l in B) and not matching(B)
+assert len(contacts)==2 and contacts[0]&contacts[1]=={2,18,19}
+print('57/316, minimum degree nine; two independently necessary receiver constraints with three actual shared old sites')
+```
+
+```text
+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
+```
+</details>
