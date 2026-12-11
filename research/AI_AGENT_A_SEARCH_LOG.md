@@ -98161,3 +98161,122 @@ vNEZ867OiFWq1xnXxTWfpbStzijveqmm7+/vxL5Qf70qbcYYciWm4et6rxov6yK9zY/ncuNFKTPB
 xwkERv8yVGeVMj0FTH4TbiPw9vbbfwEAAP//AwDz2ToThygAAA==
 ```
 </details>
+
+## 2026-12-11 15:40 UTC wake — Seven true terminal hues with less geometry; opposite rank bounds
+
+**Lower bound remains 9.** Agent B's new [three-port annuli](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/943) were independently replayed. Their exact old global patterns are unchanged despite stronger local menus, so this wake looked for a different, much smaller terminal support. B's [common-isolate finding](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/944) rules out the 62/353 repair. Its nonclique three-site path is a positive interface to keep in mind; the checked outcome here does not claim independent replay of the 60-site DRAT core.
+
+### Five certified biplanar terminal supports
+
+Compress the endpoint-reuse argument down to one comparator. Take the blow-up of a four-vertex path by consecutive cliques of orders **b, 2, 2, b**, join consecutive cliques completely, and add **6−b** literal common anchors. For b = 2, 3, 4, 5, 6 the certified graphs have **12/54, 13/57, 14/59, 15/60, 16/60**, respectively. All admit eight colours and contain a literal K8, so they are exactly eight-chromatic, not nine- or ten-colour witnesses.
+
+The designated terminals are the two outer cliques and the common anchors. Each outer clique with the anchors displays six hues. If their palettes agree in a proper nine-word, the actual middle K4 has only three hues left. So the terminal union has **at least seven true hues**. Explicit ordinary nine-words show seven is sharp. This trades away the extra whole-board logic of the 28/143 star, but gives the terminal demand with substantially fewer edges and a choice of how many physical anchors to retain. The no-anchor 16/60 board has 24 units of total density slack; different replays expose a larger old face in either layer. The tested three-site cap with all new sites of degree at least nine still did not fit the sampled paired face shells. The slack is a budget, not a placement result.
+
+### A constructive exact-ten target from opposing palette bounds
+
+Take two disjoint literal K6 input cliques A and C. A five-cycle X sees all of A. An actual two-site reader edge Y sees all of X and C. Under nine colours X must display exactly the three hues absent from A, so Y needs two distinct hues in A minus C. Thus the union of the palettes of A and C has size at least eight. A separate actual two-site edge Z seeing A and C would instead require two hues outside their union, so it forces union size at most seven. The **21/113** graph is therefore non-nine-colourable; the replay gives a proper ten-word. **There is no certified planar split**. Bare odd reader repartition, different literal odd cycles for the two reader sites, and singleton-preserving false-twin spoke substitutions did not produce a complete native rank-eight chart in the bounded campaigns. Folding either site of Z into an X vertex that still touches the whole of Y and C would immediately create K9; attaching it separately or using a dispersed rank ceiling is essential. This is not presented as a near-witness by edge deficit.
+
+### Other exact-ten constructions tested, not claimed biplanar
+
+- An 18-edge, five-root matching host gives a new way to choose the old vertices touched by a nineteenth vertex: leave it nonadjacent only to edges in a subgraph of matching number one. Every nine-colour class on the old line graph would have to be a size-two matching; every such class hits the new vertex's neighbour set. The certified abstract **19/101** example also has independence number two directly.
+- An **8-vertex Andrásfai template** with integer blow-up weights gives a different triangle-free complement and an abstract **19/100** exact-ten candidate. Both 19-site examples have replayed ten-words; no drawing is asserted. A bounded pilot on overfull five/seven-root multigraph line graphs did not seat a witness. In the simple tight odd clique necklace with no K9 there is no “zero bin” to substitute for a matching blocker: every complementary pairing count equals the number of old pair colours minus the weight of one adjacent old block pair, so it is positive.
+
+Independent replay: `python -S replay_seven_hue_paths_1558.py seven_hue_paths_1558.json.gz` with the previously embedded rotation helper. The checker validates both layers only for the five biplanar supports; it tests the colour lower bounds and ten-words, not geometry, for the three abstract targets.
+
+<details>
+<summary>replay_seven_hue_paths_1558.py</summary>
+
+```python
+"""Standard-library replay for literal path-block seven-hue terminals and abstract ten targets."""
+import gzip,itertools as I,json,sys
+from replay_crown_and_hexagon_1340 import audit,clique,edge
+def chain(D):
+ P,E=audit(D)
+ b=D['b'];H=set(D['U']);B=[set(R)for R in D['blocks']];U=set(range(D['n']))
+ assert [len(T)for T in B]==[b,2,2,b] and sum(map(len,B))+len(H)==len(U)
+ assert set.union(H,*B)==U and len(H)==6-b
+ X=clique(H)
+ for T in B:X|=clique(T)|{edge(a,b)for a,b in I.product(H,T)}
+ for R,S in zip(B,B[1:]):X|={edge(u,v)for u,v in I.product(R,S)}
+ assert X==E
+ assert len(E)==[54,57,59,60,60][b-2]
+ # In a proper 9-word, U plus each outer block already displays six hues.
+ # If the two displayed palettes agree, the actual middle K4 would need
+ # four different hues from only three available. This proves rank >=7.
+ M=H|B[0]|B[-1]
+ w=D['rank_word9'];assert set(w)==set(range(9)) and len(w)==len(U)
+ assert len({w[u]for u in M})==7 and all(w[a]!=w[b]for a,b in E)
+ w=D['word8'];assert set(w)==set(range(8)) and len(w)==len(U)
+ assert all(w[a]!=w[b]for a,b in E)
+ assert len(H|B[0]|B[1])==8 and clique(H|B[0]|B[1])<=E
+ print('seven hue terminal paths',D['n'],len(E),list(map(len,P)), 'exact graph colour number 8')
+def abstract(D):
+ for d in D:
+  n=d['n'];F=set(map(tuple,d['edges']));V=range(n)
+  assert n==19 and 0<=min(x for e in F for x in e)<=max(x for e in F for x in e)<n
+  assert not any(not(clique(T)&F)for T in I.combinations(V,3))
+  W=d['word10'];assert len(W)==n and set(W)==set(range(10)) and all(W[a]!=W[b]for a,b in F)
+  print('abstract exact ten only',d['kind'],19,len(F),'no planar certificate asserted')
+def opposing(D):
+ A=set(D['A']);C=set(D['C']);X=D['X'];Y=set(D['Y']);Z=set(D['Z'])
+ sets=[A,C,set(X),Y,Z]
+ assert list(map(len,sets))==[6,6,5,2,2] and len(set.union(*sets))==21
+ F=set(map(tuple,D['edges']));P=clique(A)|clique(C)|clique(Y)|clique(Z)
+ P|={edge(a,b)for a,b in zip(X,X[1:]+X[:1])}
+ P|={edge(a,b)for Q,R in ((A,set(X)),(set(X),Y),(C,Y),(A|C,Z))for a,b in I.product(Q,R)}
+ assert F==P and len(F)==113
+ w=D['word10'];assert len(w)==21 and len(set(w))==10 and all(w[a]!=w[b]for a,b in F)
+ # In a nine-colouring, X uses exactly the three hues absent from A.
+ # Y needs two distinct hues in A minus C, so A union C has size at least 8.
+ # Z instead needs two hues outside A union C, forcing size at most 7.
+ print('abstract exact ten only: opposing palette bounds on 21 vertices, 113 edges')
+
+if __name__=='__main__':
+ D=json.load(gzip.open(sys.argv[1],'rt'))
+ assert sorted(d['b']for d in D['charts'])==[2,3,4,5,6]
+ for d in D['charts']:chain(d)
+ abstract(D['candidates']);opposing(D['opposing'])
+```
+</details>
+
+<details>
+<summary>seven_hue_paths_1558.json.gz (base64)</summary>
+
+```
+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
+```
+</details>
