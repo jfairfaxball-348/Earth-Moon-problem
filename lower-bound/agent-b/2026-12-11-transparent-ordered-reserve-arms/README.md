@@ -1,0 +1,9 @@
+# Ordered transparent arms around a drawn reserve
+
+The input is [the shared-guard physical reserve construction](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/873). First redraw the free tail with actual neighbours of the other tail across the two pages, retaining the literal reserved edge (xy). This permits a larger mixed fan than just restoring lost spokes in the starting layers. Several fans have eight true guard contacts and the reserve. No fan contacts an entire seven-vertex bank: doing so would create a literal (K_9).
+
+Then insert vertices in label order. Each added vertex is adjacent to precisely nine earlier vertices, including **both** reserve endpoints. For any proper nine-colouring before insertion, the new vertex extends unless its nine earlier neighbours see all nine hues. In particular, **every** equal-end pre-reserve colouring lifts through the complete chain, because the two endpoints agree and each added vertex has at most eight distinct previously seen hues. Later vertices may read an earlier added vertex; the induction does not assume the arms remain independent.
+
+The largest replayed examples grow a 47-vertex fan to **54/287** with seven arms, and a 48-vertex fan to **54/294** with six. The actual reserve remains drawn at each insertion. Examples in the certificate retain explicit ordinary nine-colourings, and each also supplies ordinary nine-words where the two guard banks omit the same hue and where they omit different hues. Neither omission case has been eliminated by these arms alone, and no new lower bound is claimed.
+
+Run `python verify.py` to check the two planar rotations, every literal insertion, a proper equal-end word before the reserve and ordinary nine with the reserve, and both types of guard-bank omission. The verifier uses only the Python standard library.
