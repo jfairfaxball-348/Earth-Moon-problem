@@ -104944,3 +104944,119 @@ NxbxuCwryM6BG1IBSRTq+ipb6bBoTBk10kAYQ/GEUmH4lxeN8Wi10FwESK9ZEe2Loc2o7m6t
 KfSEpbAZrg9MMJMWpHjIqQC1tAGHHyTf+mXklYVbWbiVhVtZuJWFW1m4lYVbWbiVhVtZuJWF
 W1m4f4eFG8gxO1/Mxc2JOMfILTzzLi832NbOE3auebt++wsAAP//AwBOeBmXL1QAAA==
 ```
+
+## 2026-12-11 23:58 UTC | The compact palette selector does not need the chamber
+
+**Correction and simplification.** The independently drawn 20/105 and 23/120 rank-six chambers are valid, and the new 21/108 and 25/126 rank-seven chambers are valid. But for the palette-inclusion claim the outer chamber is unnecessary. The induced **12/58 base itself forces its centre into a specified triangle's palette**, and the induced **12/59 base itself forces its centre into the palette of a specified edge**. If the centre differs from all the unspoked palette sites, all nine old sites avoid its hue, which activates the two complementary readers and is already impossible. Each allowed hue has a checked word. All edges of these compact bases are essential for their palette-inclusion claim: adding the omitted comparisons gives the same 61-edge non-nine cap, and removing any retained base edge makes that cap nine-colourable. Thus the priority is a lower-density readout or a fundamentally different overlap, not thinning the chamber.
+
+**Construction rule: why not paste three intact selectors.** Three valid two-choice clauses with the same centre and the three boundary edges of an actual triangle give a 58/324 ten-chromatic graph, with a checked ten-word and no literal K9. However, the detached arrangement has a 31/177 induced subgraph made solely of the three compact bases; its biplanar bound is 174. It is therefore excluded irrespective of the outside chambers or of page ownership. More generally, two 12/59 bases cannot coexist with an overlap of 3 through 10 labels without dropping edges: on an overlap of size s the two-base union has at least 118 minus s(s−1)/2 edges, exceeding 6(24−s)−12 for each of those s. Use a redesigned substantially shared readout (or a genuinely slacker constraint); do not pursue detached multi-support joins between unchanged dense bases. The positive native bases still admit nine, and the Earth–Moon lower bound stays **9**.
+
+Replay `python -S replay_compact_palette_base_3720.py compact_palette_base_3720.json.gz` with the previously logged standard-library helpers.
+
+```python
+"""Palette inclusion already lives in the induced base, without its outer chamber."""
+import gzip,json,sys,itertools as I
+from replay_quiet_quota_2712 import checked,proper,e
+from replay_released_donor_3568 import available,model
+from rank_replay_dsatur_3242 import analyse
+
+def run(D):
+ for S in D['selectors']:
+  P,E=checked(S);B=S['base'];Q,F=checked(B);a=B['anchor'];U=B['palette'];n=B['n']
+  assert n==12 and Q==[{p for p in q if p[1]<n}for q in P]
+  assert F=={p for p in E if p[1]<n} and len(F)==61-len(U)
+  for u,w in zip(U,B['option_words']):
+   model(n,F,w);assert w[a]==w[u]
+  assert not available(n,F,[],[(a,u)for u in U])
+  C=F|{e(a,u)for u in U};assert len(C)==61 and analyse(n,C)[0]is None
+  assert all(analyse(n,C-{p})[0]is not None for p in F)
+  print('native compact palette base',n,len(F),U,'all base edges essential')
+ T=D['colour_only'];a=T['anchor'];N=T['n'];G=set(map(tuple,T['edges']));B=T['suppliers'];L=[{int(u):v for u,v in m.items()}for m in T['maps']]
+ assert len(B)==len(L)==3
+ X={v for m in L for k,v in m.items()if k<12};E=set();U=[]
+ for C,M in zip(B,L):
+  n=C['n'];_,P=checked(C);assert M[C['anchor']]==a and n==len(M)
+  u,v=(M[x]for x in C['edge']);U.append({u,v})
+  E|={e(M[k],M[p])for k,p in P}
+ assert E==G and not set.intersection(*U)
+ assert set(I.combinations(sorted(set.union(*U)),2))<=G
+ assert len(set(T['word10']))==10 and len(T['word10'])==N and proper(G,T['word10'])
+ assert analyse(N,G)[0]is None
+ F={p for p in G if p[0] in X and p[1] in X}
+ assert (len(X),len(F))==(31,177) and len(F)>6*len(X)-12
+ print('detached three-selector architecture excluded by induced Euler density',N,len(G),len(X),len(F))
+if __name__=='__main__':run(json.load(gzip.open(sys.argv[1],'rt')))
+```
+
+```text
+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
+/wMApaQwX1ZJAAA=
+```
