@@ -25,10 +25,15 @@ def run():
         assert min(map(len,L))>=4
         bad=p==2 and q==1 and {r,s,t}=={0,1,2}
         assert assign(L)==(not bad)
+        H=set(range(5));J=(0,3,4)
+        for mask in range(8):
+            R={j for i,j in enumerate(J) if mask>>i&1}
+            filtered=[S&H if j in R else S-H for j,S in enumerate(L)]
+            assert assign(filtered)==(bool(R) and assign([L[j]&H for j in R]))
         valid+=1;excluded+=bad
     assert valid==19551 and excluded==6
     assert proper(15,F,d['word9'])
-    print('15/54: two single copies and one three-hue set test. Exactly 6 of 19,551 old words are blocked.')
+    print('15/54: exact blocked words and every possible positive export subset replay.')
 def base_load():
     z=json.loads((D/'underlay.json').read_text())
     return z,verify_pages(z),z['sulanke_original']
