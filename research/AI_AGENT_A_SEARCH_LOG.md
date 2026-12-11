@@ -100640,3 +100640,69 @@ RKQf8plfArjp5GTDjAlLyiYmGZ1PLHJ0T9VdELfcKnfqjsXO5u589ZcAMIz4uAxAmZs6srkeG2OB
 G5DgaVJYwkYcepnGuum6IJcj0ivJJBHmlF80nk13yX6B5HCnVDRJI/T3jML2YcOuvBfCX1Kgrzof
 VuPnjo4lF8vMP9/oNTgoONI4ms7/eMBRj0D3cdBWYNmn3eqkf3/+H+YCBdd27gMA
 ```
+
+#### Positive follow-on: native nine-bit collapse clause
+
+The compact obstruction was useful as a design constraint. Vent a matching of three nonedges in each six-site private palette, not just one local edge in one selector. The weakened palettes are actual K(2,2,2) bodies. Keep both physical output triangles and disjoint p/q and s/a guards. A native **26/124** chart (58+66) now exists with full rotations. It is **seven-chromatic**, so this is a verified constraint module, not a witness.
+
+Its nine-colour relation is exact: **one or more of the nine designated pairs must share a colour, and every nonempty subset occurs**. If none collapse, all three palette bodies consume six distinct hues each; the two literal triangles make the three choices impossible. For any nonzero mask choose a row with a collapse. With the anchors labelled 0 and 1, assign the three ordered port pairs (2,3), (0,4), (5,1), putting (2,3) in the collapsed row. The available body-list sizes are 5, 6 and 6, sufficient for the specified partitions independently. In six colours only four colours remain outside the anchors, and each body contains a triangle, restoring the original contradiction; the all-collapse mask has an explicit seven-word. These facts, all 511 nine-words, and both layers replay below. Other exact native layouts were also produced. No insertion of even one of the nine holes worked in the tested fixed page pairs; not a claim about all possible splits.
+
+Next design question: can the required collapse be read by an independently mountable receiver contacting multiple palettes (or propagated to an incompatible phase), without rebuilding literal complete palettes? No ten-colour biplanar witness yet. Save the next verifier and the gzip, and run `python -S replay_vent_or_2218.py vent_or_2218.json.gz` beside `replay_distributed_2169.py` above.
+
+**`replay_vent_or_2218.py`**
+
+```python
+"""Standard-library replay of a sharp native nine-bit disjunction."""
+import gzip,itertools as I,json,sys
+from replay_distributed_2169 import planes,proper,e,K
+D=json.load(gzip.open(sys.argv[1],'rt'));P=planes(D);E=set.union(*P)
+assert D['n']==26 and len(E)==124
+U=[list(range(2+8*j,8+8*j))for j in range(3)]
+p=[8+8*j for j in range(3)];s=[x+1 for x in p]
+H=[tuple(t[i:i+2])for t in U for i in (0,2,4)]
+T={(0,1)}|K(p)|K(s)
+for i,t in enumerate(U):
+ T|=(K(t)-set(H))|{e(v,w)for v in t for w in (0,1,p[i],s[i])}
+ T|={e(1,p[i]),e(p[i],s[i]),e(0,s[i])}
+assert T==E and proper(E,D['word9'])
+# To forbid the zero mask: rows with no collapse use exactly six body hues,
+# so p=0 OR s=1 in any 9-colouring with a=0,q=1. The two literal triangles
+# allow each anchor hue at most once on its rail. Three rows cannot fit.
+def word(mask,k):
+ b=next(i for i in range(3)if (mask>>(3*i))&7)
+ u=(b+1)%3;v=(b+2)%3; c=[None]*26;c[0:2]=[0,1]
+ for i,a,q in ((b,2,3),(u,0,4),(v,5,1)):
+  c[p[i]]=a;c[s[i]]=q
+  free=iter(sorted(set(range(k))-{0,1,a,q}))
+  for j in range(3):
+   l,r=H[3*i+j];c[l]=next(free);c[r]=c[l]if mask>>(3*i+j)&1 else next(free)
+ assert nmask(c)==mask and proper(E,c)
+ return c
+def nmask(c):return sum((c[l]==c[r])<<i for i,(l,r)in enumerate(H))
+for m in range(1,512):
+ word(m,9)
+# In a hypothetical 6-colouring there are only four non-anchor hues.
+# Every body contains a triangle, so at most one anonymous hue out of
+# those four is available in any row. Again each row forces p=0 OR s=1.
+c=word(511,7)
+assert len(set(c))==7
+print('26/124',list(map(len,P)),'chi=7; exactly 511 nonzero nine-colour hole masks')
+```
+
+**`vent_or_2218.json.gz` (base64 gzip)**
+
+```text
+H4sICAAAAAAC/3ZlbnRfb3JfMjIxOC5qc29uAF1Vy47cMAz7l5x1iORn9lcGPQzaogU67Sx2C/Sw
+6L9XoujMoAhg2Y7M2CTlfGy/thfrsr1ev319314ul8su+km8NbQFbUPb0Q60umfIXM00rRkyXWeG
+I+GImrAWCxTfUKAr0BXoKhMtvqEJrgmuCe4h0zUzAa4Jrid4LDDJtqMN9ILvFfQr5hv6MzFnrjtE
+B4Lhe34MY6yMmF+7W/syvi8c90TTQRxH3xmNEesPHuHIsZEow2G845Qlt0mmJouaWlhqkV+QPDzJ
+Sl5y76mEZrqBBQPTBtSCNQWMFMwXzFcyNdEe4CtZm2hjpqPf0R/oD/QnWqVBInbGQdaMsTJ2xkE2
+F6udcZDdxXJnxHzluHLcOG4cd8ZJtql1xEb2d0ZjrIyNqix1KmOjSkutyoh549g4LhwXjmtEl3d7
+u/9G7YWTBSYQWETiaOEtgfOkiftWjJXo5vJRixcwZGTHmjBVAMXxVqG40yVrd8hO7VNpX0mFVbLq
+zWMJXFbafx4WuFxWCTR5kpcyBuYpnfC28Pc7TlOA7PW2So24cL0skmNnp0yUI3CXBMCd+X4HaZo7
+dpXzAgkPRu24a4HdZDmoYh+GVXnHuY956xzO1GS1eTV5f9DjnrzqQtL97m/eL4dnVc/u4HYE957T
+JU5RuatlUw/QrD/s3yFfSKOrUOS0ccHoqSj6w9+GFxXg+6MMQI4BtMuqv/CbnmQ3gT8flq+wTVt7
+gHtO6yq89FQI9eHpZN8gwDytD7lQMliKmguv/7m/fTnc7dDSn2C4wp/h7hhN7zs82G94F3l7ML69
++sq5PLnFHytuanx0+36/5T/MIGmFFD1/KfxVBSeFHPFCxq1o9FqcIi7c7Xb/fL2dgEnJA9YTfl7f
+f/iv8+8/DZENWEIHAAA=
+```
