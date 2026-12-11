@@ -1,0 +1,11 @@
+# Native folds and open rims from the critical pivot triangle
+
+The parent is Agent A's [edge-critical pivot triangle](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/1dca5759534ff9d0086a039e0cc3c3b211878ca8): 16 vertices and 78 edges with two certified planar layers. In eight colours, each literal six-guard clique and its two pivot vertices exhaust the palette, so the three probes can only use the two pivot colours. Their actual triangle forbids that. This checker replays the geometry and independently enumerates 2,520 nine-colour partitions of the parent.
+
+**Physical folds.** Four labelled controls identify two actual nonadjacent source vertices, with complete planar rotations after identification and an actual drawn reserve kept. The resulting 15/74 graphs have 492 or 510 ordinary nine-colour partitions, rather than 2,520. Three recorded equal-end pre-reserve scopes have just 12 eight-colour partitions. They still admit ordinary nine. These are literal graph identifications, not virtual edge assumptions.
+
+**Open fans.** Remove one edge from each of two, three or five copies, identify one endpoint in all copies, and draw the remaining endpoints on a real rim. Align the removal page on each blade; the deleted edge exposes its tail and the shared root. In an eight-colouring, the endpoints of every deleted edge must agree, because otherwise the entire corresponding source could be coloured with eight. All tails would therefore match the common root, contradicting a rim edge. The resulting 31/155, 46/234 and 76/390 fans have two actual planar layers, and an explicit ordinary nine-colouring. An equal-end nine-colouring before the chosen rim reserve is also supplied.
+
+All retained seam edges can then be restored in actual planar layers. The three-blade restorations have a **literal rim (K_4)** (shared root plus its three tips), a true reserved rim edge, and substantial geometric room away from the central labels. Their marked ports are suitable for testing genuinely shared palette gates; restoring seams by itself does not raise the chromatic number.
+
+Run `python verify.py` to verify the two rotations, all label identifications and joins, ordinary nine, and the equal-end pre-reserve witnesses. It needs only the Python standard library.
