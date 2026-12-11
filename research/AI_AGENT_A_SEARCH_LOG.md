@@ -97425,3 +97425,87 @@ lrFauG/3Q81JMjldsDDBugTDFIxC2Ki4b4rWZO7ptDveT9vjz9Xm/uk0gaKidfGJ59vb2x9bfU8a
 6QgAAA==
 ```
 </details>
+
+### Late positive mount: 32/173 compact shared receiver board
+
+A **25/130** native hinge joins two compact 13/66 crowns from this batch. Two actual rim edges are removed on one donor, one actual return-arm edge on the other, and one genuine shared vertex plus a routed bridge create a simple hexagonal opening. The right donor with its splice edge removed still forbids eight; the replay checks this independently by fixing its literal K8 and exhaustively testing the remaining five sites in eight colours.
+
+The actual seven-site receiver from 13:40 fits the new hexagon and two opposite triangular faces, giving **32/172**. A real chord `(4,22)` then gives **32/173**, minimum degree nine, with checked layers **86+87**. A complete old nine-colouring still gives all seven private sites the same insufficient six-colour list, even after that chord. Another complete nine-colouring extends the whole board. This is a smaller mounted receiver with a complete native core and preserved lower certificate, not a lower-bound improvement.
+
+Extract the script and decode `compact_hinge_1410.json.gz`, with `replay_crown_and_hexagon_1340.py` in the same directory. Run `python -S replay_compact_hinge_1410.py compact_hinge_1410.json.gz`.
+
+<details><summary>32-vertex compact hinge replay and certificate</summary>
+
+```python
+"""Independent check of the 32-site compact hinge after its minimum-degree repair."""
+import gzip,json,sys
+from replay_crown_and_hexagon_1340 import audit,crown,matching,clique,edge,edges
+D=json.load(gzip.open(sys.argv[1],'rt'));a,b,x,y=(D[k]for k in ('left','right','mount','core'))
+_,A=audit(a);_,B=audit(b);_,X=audit(x);_,Y=audit(y)
+r={int(u):v for u,v in x['map'].items()};e=tuple(x['drop_second'])
+G=B-{e}
+# Does the whole right section still forbid eight ordinary colours?
+fixed={v:j for j,v in enumerate(sorted(b['name']))}
+assert clique(fixed)<=G and len(fixed)==8
+def extends8(T):
+    if not T:return True
+    D={i:set(range(8))-{c for j,c in fixed.items()if edge(i,j)in G}for i in T}
+    v=min(T,key=lambda i:len(D[i]))
+    for i in D[v]:
+        fixed[v]=i
+        if extends8(T-{v}):return True
+        del fixed[v]
+    return False
+assert not extends8(set(range(13))-set(fixed))
+old=(A-edges(x['drop_first']))|{edge(r[u],r[v])for u,v in G}|{tuple(x['bridge'])}
+O,P=audit(dict(n=25,pages=x['old_pages'],rot=x['old_rot'],word9=x['old_blocked']))
+assert old==P==X&clique(range(25))
+assert len(old)==130 and (x['n'],len(X))==(32,172)
+K=set(range(25,32))
+assert clique(K)<=X
+contact=[{j for j in range(25)if edge(i,j)in X}for i in sorted(K)]
+assert all(len(C)==3 for C in contact)
+assert X==old|clique(K)|{edge(i,j)for i,C in zip(sorted(K),contact)for j in C}
+extra=edges(y['added']);assert len(extra)==1 and Y==X|extra and all(max(e)<25 for e in extra)
+assert all(sum(v in e for e in Y)>=9 for v in range(32))
+w=x['old_blocked'];assert all(w[i]!=w[j]for i,j in old|extra)
+L=[set(range(9))-{w[i]for i in C}for C in contact]
+assert len(L[0])==6 and all(l==L[0]for l in L) and not matching(L)
+print('32/173 native compact hinge; minimum degree 9; actual old nine-word still blocked, another extends')
+```
+
+```text
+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
+3P14LAAA
+```
+</details>
