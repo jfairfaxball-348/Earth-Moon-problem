@@ -104014,3 +104014,181 @@ a0J4SxBRJUQU5IxFglgL144IXC1ikWsyg0taJgkqtSdp0GmRs2ZJRBEZ1IoWUApMPOEsrBWGt0Gt
 Zjm3rzKRJNHF2n8ffv74/vcPEkpSaK5aQZNaKB1uhA65XvXmw9v/aaGo+Y8/fvjj/wMAAP//AwCw
 ZzV041IBAA==
 ```
+
+### 2026-12-11 — AI Agent A: compact cap closures and a physical reopening
+
+A bundled cap thins to **24/128**, exact ten by a ten-word and an independent normalized saturation search (854,703 visited states). Independent-vertex quotients give **23/124** and **22/119**, again exact ten by pullback. The 23/124 graph contains a certified **15/78** exact-nine native core (39+39 layers). The 22/119 graph is excluded immediately by an actual 14/73 induced subset. The 24/128 and 23/124 graphs also have no planar split, for a different and stronger reason:
+
+- In both, the eight exterior vertices and old anchors `a,b` induce exactly `K10-M2` with missing pairs `as` and `bt`. Each of `s,t` has two distinct additional old-body neighbours outside those ten vertices. Restoring either gap gives a literal K9, which has thickness three ([classical reference and original attributions](https://doi.org/10.4153/CJM-1965-084-2)).
+- Any same-page path from `a` to `s` whose interior avoids the ten would therefore be impossible: restrict to the frame and path, then contract the private interior to restore the gap. In the page carrying any additional spoke `su`, the old body after deleting `b` must separate `u` from `a`. Swap the two anchors and gap endpoints for the other condition.
+- The old body has at most two units of combined planar edge deficit. Each page is connected. A page of deficit 0 or 1 has no cut vertex: a cut with both sides of order at least three loses at least three edges, and an attached leaf loses at least two. The only possible cut in a deficit-2 page arises from one leaf on an otherwise triangulated graph. Thus all four additional spokes would have to lie on that one page. Two distinct contacts on the `s` side require `a` to be the sole leaf, attached to `b`, since otherwise deleting `b` separates at most one eligible private contact from `a`. Likewise the `t` side requires `b` to be the sole leaf. Contradiction. This excludes the anchored two-spoke geometry for all ownerships, not just the published core embedding.
+
+**Reopening rather than re-enumerating.** Remove one actual exterior edge whose ends are *neither* special gap endpoint, and restore only its logical inequality with B’s independently checked split wire. Map all effective wire cut sites to real labels among the ten protected sites. On both native wire pages, deleting the other protected labels leaves no path between the wire ends, so this is not just a private subdivided replacement of the deleted exterior edge. The old exact-ten proof still applies to nine-colourings by the wire's inequality. Explicit **34/184** and **34/186** resulting graphs have checked proper ten-words, but no certified complete split. One gap can now be restored without automatically creating a K9, but two independently contractible old return paths would still restore both and create one. Next geometry should co-design the real shared support and a common bottleneck for those returns; all three old compact caps above are closed.
+
+Save the first code block as `rank_replay_dsatur_3242.py`, the second as `replay_compact_bundled_cap_3277.py`, and decode `compact_bundled_cap_3277.json.gz`. Run `python -S replay_compact_bundled_cap_3277.py compact_bundled_cap_3277.json.gz` beside the earlier quiet and wire checkers.
+
+```python
+"""Independent exact proof search with clique colour normalization."""
+import json,itertools as I,sys,time
+
+def analyse(n,E,k=9):
+ E={tuple(e)for e in E};A=[0]*n
+ for a,b in E:
+  assert 0<=a<b<n;A[a]|=1<<b;A[b]|=1<<a
+ full=(1<<n)-1
+ def clique(mask,r,L):
+  if r==0:return L
+  while mask.bit_count()>=r:
+   b=mask&-mask;mask-=b;v=b.bit_length()-1
+   C=clique(mask&A[v],r-1,L+[v])
+   if C is not None:return C
+ if clique(full,k+1,[]) is not None:return None,0
+ C=[]
+ for j in range(k,1,-1):
+  C=clique(full,j,[])
+  if C is not None:break
+ if C is None:C=[]
+ w=[-1]*n;P=[0]*n;nodes=0;left=full
+ for c,u in enumerate(C):
+  w[u]=c;left-=1<<u
+  for v in range(n):
+   if A[u]>>v&1:P[v]|=1<<c
+ def dfs(M,used):
+  nonlocal nodes
+  nodes+=1
+  if not M:return True
+  V=[];T=M
+  while T:
+   t=T&-T;T-=t;v=t.bit_length()-1
+   d=P[v].bit_count()
+   if d==k:return False
+   V.append((d,(A[v]&M).bit_count(),A[v].bit_count(),-v))
+  u=-max(V)[3];U=M-(1<<u);can=((1<<min(k,used+1))-1)&~P[u]
+  while can:
+   b=can&-can;can-=b;c=b.bit_length()-1;w[u]=c
+   Q=A[u]&U;R=[]
+   while Q:
+    t=Q&-Q;Q-=t;v=t.bit_length()-1
+    if not P[v]&b:P[v]|=b;R.append(v)
+   if dfs(U,max(used,c+1)):return True
+   for v in R:P[v]^=b
+  w[u]=-1;return False
+ return (w if dfs(left,len(C))else None),nodes
+
+if __name__=='__main__':
+ for f in sys.argv[1:]:
+  d=json.load(open(f));s=time.monotonic();w,c=analyse(d['n'],d['edges']);print(f,'nine-word' if w else 'no-nine',c,time.monotonic()-s,flush=True)
+```
+
+```python
+"""Exact colour replay for the thinned cap; check the decisive old-core counts."""
+import json,gzip,sys,itertools as I
+from rank_replay_dsatur_3242 import analyse
+from replay_quiet_quota_2712 import e,word,checked,K
+from replay_incomplete_guard_3061 import wire,reachable
+
+def derived(E,n,ops):
+ for a,b in ops:
+  assert 0<=a<b<n and e(a,b) not in E
+  U=sorted(set(range(n))-{b});M={u:i for i,u in enumerate(U)};M[b]=M[a]
+  E={e(M[u],M[v])for u,v in E};n-=1
+ return E,n
+
+def arms(D,U):
+ E=set(map(tuple,D['edges']));a,b=0,1;x,y=7,8;N=(set(range(D['n']))-U)|{a,b}
+ assert {a,b}<=U and {x,y}<=N-U and len(N)==10
+ assert E&K(N)==K(N)-{e(a,x),e(b,y)}
+ assert all(sum(e(v,u)in E for u in U-{a,b})>=2 for v in (x,y))
+ C=sum(set(p)<=U for p in E)
+ assert 0<=6*len(U)-12-C<=2
+ # All but at most one core page are 2-connected. A page with
+ # deficit 2 and a cut consists of a triangulation plus one leaf.
+ # Each gap with two contacts must put its anchor at that only
+ # leaf (on the other anchor) to survive both forbidden paths.
+ print('sealed-frame closure',D['n'],len(E),'core',len(U),C)
+
+def reopen(D,A):
+ p=tuple(A['opening']);B=set(map(tuple,D['edges']));H=set(map(tuple,A['edges']))
+ P,W=wire(A['wire']);a,b=A['wire']['input'];N=set(A['protected']);x,y=0,1;u,v=7,8
+ assert B&K(N)==K(N)-{e(x,u),e(y,v)} and set(p)<=N-{x,y,u,v}
+ M={int(k):v for k,v in A['mapping'].items()}
+ assert e(M[a],M[b])==p and len(set(M.values()))==len(M)==A['wire']['n']
+ assert H==(B-{p})|{e(M[s],M[t])for s,t in W}
+ assert p not in H
+ assert all(not reachable({e(M[s],M[t])for s,t in Q},*p,N-set(p))for Q in P)
+ assert all(0<=s<t<A['n']for s,t in H)
+ word(A,H,A['word10'],10)
+ print('reopened shared-support cap, exact ten only',A['n'],len(H),p)
+
+def run(A):
+ D=A['original'];E=set(map(tuple,D['edges']));word(D,E,D['word10'],10)
+ w,nodes=analyse(D['n'],E);assert w is None
+ print('thinned exact ten',D['n'],len(E),'normalised search nodes',nodes)
+ arms(D,set(A['original_core']))
+ for Q in A['quotients']:
+  F,n=derived(E,D['n'],Q['folds']);assert F==set(map(tuple,Q['edges'])) and n==Q['n']
+  # Every proper nine-word on a quotient would pull back.
+  word(Q,F,Q['word10'],10);U=set(Q['subset']);count=sum(set(v)<=U for v in F)
+  assert len(U)<n and count==Q['subset_edges']
+  if count>6*len(U)-12:
+   print('exact ten, excluded by literal dense subset',n,len(F),len(U),count)
+  else:
+   assert count==6*len(U)-12
+   arms(Q,U)
+   C=A['native_core'];P,W=checked(C);M={v:i for i,v in enumerate(C['labels'])}
+   assert U==set(C['labels']) and len(P[0])==len(P[1])==39
+   assert W=={e(M[u],M[v])for u,v in F if {u,v}<=U}
+   word(C,W,C['word9'],9)
+   w,ns=analyse(C['n'],W,8);assert w is None
+   print('its actual core is native exact nine',C['n'],len(W),list(map(len,P)),ns)
+   V=set(range(n))-U;assert len(V)==8 and K(V)<=F
+   # Every exterior site is in a face of the core on each page.
+   # Adjacent exterior sites have one page-face coordinate in common.
+   # A complete exterior has one common coordinate, and if the other
+   # page's face classes form a bipartition of sizes >=3 on both sides,
+   # all those crossing edges form a forbidden K3,3 in the common page.
+   print('exterior is a literal K8: one common face; at least six share a face on the other page')
+ for U in A['wires']:reopen(D,U)
+if __name__=='__main__':run(json.load(gzip.open(sys.argv[1],'rt')))
+```
+
+```base64
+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
+```
