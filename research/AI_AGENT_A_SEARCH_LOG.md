@@ -96792,3 +96792,206 @@ mIRdG/MOHN+/Fffbxz6Vh49D0NqX3e+gudOnUNZZs/bi2qsw4rqWLgw4btX7SY1ONp1TnNHPqWRr
 /INEJrvnf0ls0vv8BrFNkvP5/wGNIMsnYntBdP8T3H9DcMtrYhvxOR5/EOJzMD4Csz4CQ9ugDU0Q
 3Ahiq/xkPRHbTy+J7YLAdJ8viCyTyG7+AgA2jHhYDwAA
 ```
+
+## 2026-12-11 13:10 UTC — Agent A: Euler-neutral palette moves and a weak-seam target
+
+**No new lower bound.** The following are native positive constructions with an independently replayed proper nine-word. A trace fixes the old eight distinct marks to a canonical palette, leaving one unnamed spare.
+
+* **Triangle motion, 20/103.** Retire three names, retain five, and connect a real new triangle to all five. Its three different hues are an ordered choice from the three retired hues plus the spare; all 24 traces extend, with exactly 18 new edges for three vertices. **20/105 (53+52)** seats two genuine comparisons from retired site 13 to new sites 17 and 18. Exactly 12 traces extend. In the two traces omitting the spare, new site 19 must return the hue of 13. A branch-dependent return is an output, not a claim that the spare is unconditional.
+* **Four-site zipper, 33/181 (90+91).** Retain four distinct sites as two disjoint actual pole pairs. On each sheet add four new sites as a double fan over its pole edge, with a path on the four sites. Two complementary P4s partition their K4. Each path contributes one additional literal veto from its first endpoint to the old third vertex of the chosen pole face. That makes 24 edges for four sites, including both vetoes. The central pole edges of the two new P4s are disjoint; their triangular faces with one earlier pole permit the next move. Four successive moves checked: respectively 72,78,78,78 extensions per prior trace (34,167,744 total). The first two vetoes exclude the same retired hue at different positions; later moves use two different hues of the preceding support quartet. This control repeats without consuming global Euler slack.
+* **Mixed width, 22/115 then 26/139.** Retain three hues. A P5 in a two-pole fan and its outerplanar complement in a one-pole cone give an actual K5. The bare move pays 25 edges for five sites, leaving five edges' worth of Euler slack (not a promise that any placement fits). All five extra vetoes fit on one checked chart: 216 exact extensions, of which 24 omit the old spare. A subsequent four-site zipper retains four of that K5 (not the entire five), uses two actual earlier poles as vetoes, and yields 16,848 exact traces. These constructions deliberately change widths rather than stacking more degree-seven private pairs.
+
+**What crossing a seam would need.** Let seven quartets carry four distinct hues each, and every consecutive pair be disjoint in a putative nine-word except the seam 6–0. A repeated seam hue is not fatal to the argument: its only possible support on four quartets is exactly 6,0,2,4. Therefore it suffices that a hue shared by 6 and 0 cannot occur in *both* 2 and 4. Then every hue occupies at most three slots, contradicting 28 > 27. This needs a correctly routed clip on the escape colours, not necessarily 16 literal end comparisons. The actual full-edge C7[K4] is already excluded ([Bastian](https://doi.org/10.5281/zenodo.21852128)); do not repeat that search.
+
+**Why private two-terminal repairs don't beat a nonbiplanar blueprint.** Suppose disjoint internal subgraphs certify that prescribed terminal pairs always differ in nine colours, with each subgraph touching the marked blueprint only in its own pair. If either such pair has no connecting path on either page of its subgraph, identify it in that subgraph: each page can identify vertices of distinct components, and the resulting biplanar graph is not nine-colourable. Otherwise take one page path per pair. They are internally disjoint, so contract each path to an edge on its page without identifying marked endpoints; delete duplicates. This draws the materialized blueprint. A nonbiplanar blueprint therefore requires *genuinely shared* comparison supports, a conditional weak-seam clip, or a witness from an individual identification.
+
+**Control and screen.** A degree-six new site cannot be forced distinct from seven existing different hues: in any fixed nine-word of the rest it has at least three allowed hues. For the straightforward 4+4 shared-cover proposal (Sulanke 11/50, two A-ports, four B-ports, add an old anchor from a donor subset of size z and a new site common to the seven marks), the old body plus the two A-ports alone has 75−2z edges on 13 sites, requiring z≥5. The full 18-site graph has 88+2z edges, requiring z≤4. Retire this symmetric contact accounting, not the conditional seam strategy. No fully drawn ring, unconditional spare, or rank-nine palette is claimed.
+
+Replay: save the Python and decode the base64 as `hall_and_zippers_1310.json.gz`, then run `python -S replay_hall_and_zippers_1310.py hall_and_zippers_1310.json.gz`. The independent script checks rotations/darts and Euler characteristic, proper words, all relevant incidence, the old Sulanke-based distinct palette, and the exact boundary tables, without a solver.
+
+<details><summary>replay_hall_and_zippers_1310.py and hall_and_zippers_1310.json.gz</summary>
+
+```python
+"""Pure Python replay. Usage: python replay_hall_and_zippers_1310.py hall_and_zippers_1310.json.gz"""
+import gzip,itertools as I,json,sys,math
+
+def edge(a,b):assert a!=b;return tuple(sorted((a,b)))
+def clique(A):return set(I.combinations(sorted(A),2))
+def edges(S):return set(map(tuple,S))
+
+def validate_page(P,R,n):
+    N=[set() for _ in range(n)]
+    assert len(R)==n
+    for a,b in P:
+        assert 0<=a<b<n
+        N[a].add(b);N[b].add(a)
+    for D,T in zip(N,R):assert set(T)==D and len(T)==len(D)
+    unseen=set(range(n))
+    while unseen:
+        Q=[unseen.pop()]
+        for x in Q:
+            Y=unseen & N[x];Q.extend(sorted(Y));unseen-=Y
+        if len(Q)==1:continue
+        arcs={(x,y) for x in Q for y in N[x]};m=len(arcs)//2;f=0
+        while arcs:
+            x,y=start=min(arcs);f+=1
+            while (x,y) in arcs:
+                arcs.remove((x,y));x,y=y,R[y][(R[y].index(x)-1)%len(R[y])]
+            assert (x,y)==start
+        assert len(Q)-m+f==2
+
+def audit(d):
+    P=list(map(edges,d['pages']));n=d['n'];W=d['word9']
+    assert len(P)==len(d['rot'])==2 and not P[0]&P[1]
+    for p,r,raw in zip(P,d['rot'],d['pages']):
+        assert len(p)==len(raw)
+        validate_page(p,r,n)
+    E=P[0]|P[1]
+    assert len(W)==n and set(W)==set(range(9)) and all(W[a]!=W[b] for a,b in E)
+    return P,E
+
+def sulanke(E):
+    K=set(range(6));C=set(range(6,11))
+    assert clique(K)|{edge(a,b) for a,b in I.product(K,C)}<=E
+    C5={edge(6+i,6+(i+2)%5) for i in range(5)}
+    assert E&clique(C)==C5
+    # The clique and odd cycle use disjoint hues, at least 6+3 in all.
+    return K|C
+
+def rank8(E,S):
+    U=sulanke(E);p,q=11,12
+    assert len(S)==8 and {p,q}<=S and clique(S)-E=={(p,q)}
+    assert all(edge(p,x) in E or edge(q,x) in E for x in U)
+    # Equality of p,q would make the old nine-colour subgraph avoid their hue.
+
+def triangle(a,old,b):
+    _,E0=audit(old);S=set(b['prior_frame']);rank8(E0,S)
+    _,E=audit(a);P,F=audit(b)
+    R=set(b['retained']);D=sorted(set(b['dropped']));T=sorted(b['added'])
+    assert R==S-set(D) and len(R)==5 and len(D)==len(T)==3
+    N=clique(T)|{edge(x,v) for x,v in I.product(R,T)}
+    J=edges(b['veto']);h=b['veto_hue_site'];z=b['return_site']
+    assert len(E)==103 and len(F)==105 and list(map(len,P))==[53,52]
+    assert E==E0|N and F==E|J and J=={edge(h,x) for x in T if x!=z}
+    word={x:i for i,x in enumerate(sorted(S))}
+    L=set(range(9))-{word[x] for x in R}
+    W=list(I.permutations(L,len(T)));assert len(W)==24
+    new=[w for w in W if all(w[T.index(x)]!=word[h] for x in T if x!=z)]
+    assert len(new)==12
+    without=[w for w in new if 8 not in w]
+    assert len(without)==2 and all(w[T.index(z)]==word[h] for w in without)
+    # For a normalized old frame every row extends an old proper colouring by
+    # permuting its labels, because the complete cross-incidence is checked above.
+    print('20/103 triangle, 24 exact traces; 20/105 double veto, 12 traces, 2 omit prior spare')
+
+def zipper(d,base):
+    P,E=audit(d);P0,F0=audit(base);S=set(base['marked']);rank8(F0,S)
+    B=set(S);W=d['word9'];last=None;cards=[]
+    for h in d['history']:
+        n=h['prev_n'];X=set(h['new']);V=set(h['retained']);F={edge(a,b) for a,b in h['veto']}
+        assert X==set(range(n,n+4)) and V<=B and len(V)==4 and len(F)==2
+        nxt=clique(X)|{edge(x,v) for x,v in I.product(X,V)}|F
+        assert len(nxt)==24
+        assert nxt=={(x,y) for (x,y) in E if n<=y<n+4}
+        A=list(map(set,h['poles']));assert set.union(*A)==V and sum(map(len,A))==4
+        for layer,J,U in zip(P,A,h['path']):
+            assert set(U)==X and len(U)==4
+            assert {edge(a,b)for a,b in zip(U,U[1:])}|{edge(x,v)for x,v in I.product(X,J)}<=layer
+            assert len(F&layer)==1
+        C=[u for u,v in sorted(F)];Z=[v for u,v in sorted(F)]
+        assert len(set(Z))==2 and all(v in X for v in Z)
+        assert all(u not in V and u<n for u in C)
+        if last is None:assert set(C)<=S-V
+        else:
+            assert set(C)<=last and C[0]!=C[1] and last.isdisjoint(V)
+        # First pair of vetoes names one hue; later vetoes name distinct
+        # hues on the older quartet, absent from the current support quartet.
+        L=set(range(9))-{W[v] for v in V};assert all(W[u] in L for u in C)
+        N=sorted(X);p=sum(all(q[N.index(v)]!=W[u]for u,v in zip(C,Z))for q in I.permutations(L,4))
+        assert p==(72 if C[0]==C[1]else 78)==h['extensions']
+        last=V;B=X|V;cards.append(p)
+    assert E&clique(range(base['n']))==F0 and set(d['frame'])==B
+    assert (d['n'],len(E),cards)==(33,181,[72,78,78,78])
+    print('33/181 four Euler-neutral blocks, layers',list(map(len,P)), 'exact per-step extensions',cards,
+        'product',math.prod(cards))
+
+def five_to_four(d,base,z):
+    P,E=audit(d);_,E0=audit(base);S=set(d['old8'])
+    rank8(E0,S)
+    R=set(d['retained']);X=d['new'];A=set(d['two_poles']);b=d['single_pole'];assert b not in A
+    assert R==A|{b} and R<=S and len(R)==3
+    V=edges(d['veto']);F=clique(X)|{edge(x,r)for x,r in I.product(X,R)}
+    assert len(F)==25 and E==E0|F|V and (d['n'],len(E),len(V))==(22,115,5)
+    p=d['path_page'];J={edge(x,y)for x,y in zip(X,X[1:])}
+    assert J==P[p]&clique(X) and (clique(X)-J)==P[1-p]&clique(X)
+    assert {edge(x,r)for x,r in I.product(X,A)}<=P[p] and {edge(x,b)for x in X}<=P[1-p]
+    C={x:i for i,x in enumerate(sorted(S))}
+    L=set(range(9))-{C[x]for x in R}
+    W=[w for w in I.permutations(L,5)if all(w[X.index(y)]!=C[x]for x,y in V)]
+    assert len(W)==216 and sum(8 not in w for w in W)==24
+    _,G=audit(z);h=z['history'][0];N=set(h['new']);T=set(h['retained'])
+    M={edge(x,y)for x,y in h['veto']}
+    assert z['n']==26 and len(G)==139 and T<=set(X) and len(T)==4 and len(N)==4
+    assert {x for x,y in M}<=R and len({x for x,y in M})==len({y for x,y in M})==2
+    assert G==E|clique(N)|{edge(x,t)for x,t in I.product(N,T)}|M
+    # The next four-pole move has 78 extensions for each of the 216 earlier words.
+    w=z['word9'];U=set(range(9))-{w[x]for x in T}
+    assert all(w[x] in U for x,y in M)
+    count=sum(all(q[sorted(N).index(y)]!=w[x]for x,y in M)for q in I.permutations(U,4))
+    assert count==78
+    print('22/115 five-block 216 exact words (24 omit spare); mixed 26/139 has',216*78,'exact traces')
+    
+if __name__=='__main__':
+    ds=json.load(gzip.open(sys.argv[1],'rt'))
+    triangle(ds['triangle'],ds['triangle_base'],ds['double_veto'])
+    zipper(ds['zipper'],ds['zipper_base'])
+    five_to_four(ds['five'],ds['five_base'],ds['five_four'])
+```
+
+```text
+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
+OQAA
+```
+</details>
