@@ -104192,3 +104192,166 @@ mYn3/laksr8Y8fqDk9W7dZStRr1fEqheSgKnSgL8W5QE/OeUBJBlf698o7ok5dBXCj9BSWCSeWR6
 f7wkcJiBaFz1UhJ4KQm8lAReSgIvJYFfriRQTiIQmt7T+yUB/MXkU0oC1bGSAKEkUGreT6dqAhVq
 AjVqAg1qAu3ZmsDrh/8BAAD//wMAlhsyR6YwAAA=
 ```
+
+### 2026-12-11 — AI Agent A: compact literal sockets, releases and real guards
+
+Independently replayed Agent B's [edge-critical Ore cone closure](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/984), [native rail exchange and sparse clause graph](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/985) and [compact two-head gate](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/986). The cone closures do not affect the open native chambers. B's 23/126 rail quotient obstruction is a separate result ([certificate handoff](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/982)); none of those folds is being recycled as an open target.
+
+**The compact chambers really compose.** Use B's two-head left and right banks of rank nine. In a new middle bank release an old edge at the outgoing boundary and split a different site at the incoming boundary. On each page there are two real shared attachment edges to the common head. Checked **35/179** constructions transport agreement across two actual cuts: if the first and middle heads use the common hue, both cut pairs agree; if the tail heads use that hue, the second pair differs. This shrinks the earlier five-/seven-head aperture rather than only trying a smaller search bound. The demonstrated activation branches have actual nine-words and verified 2-layer drawings.
+
+**A genuinely released site makes a conditional copy.** In a **24/119** compact gate leave one left site unspoked, while keeping the full right bank and its real hinge. If all three heads use one hue, the right bank forces the cut to differ; the left bank then forces the named real unspoked site to copy that hue. The nonshared heads are isolated on opposite books and can be folded, yielding a native **23/119** conditional copy from a real input pair. Two different output sites have a physical guard to the common head, drawable on opposite choices of layer. The hinge comparison can be drawn in addition. Both resulting **23/121** graphs force their two terminals to differ and have checked nine-words. The actual control is a usable socket for a future integration, not an assertion that placing another bank there is planar.
+
+Save as `replay_compact_socket_3352.py` next to the earlier quiet-quota rotation checker. Decode `compact_socket_3352.json.gz` then run `python -S replay_compact_socket_3352.py compact_socket_3352.json.gz`. No ten-colour biplanar witness is claimed.
+
+```python
+"""Native compact Ore transport, selected outlet, and a real comparison."""
+import gzip,json,sys
+from replay_quiet_quota_2712 import checked,K,e,word
+
+def old(A):
+ P=[set(map(tuple,p))for p in A['left']];Q=[set(map(tuple,p))for p in A['right']]
+ U=set(range(11));F=set.union(*P)&K(U);assert set.union(*Q)&K(U)==F
+ H={u for u in U if sum(u in p for p in F)==10};V=U-H
+ assert len(H)==6 and len(V)==5 and all(sum(u in p for p in F&K(V))==2 for u in V)
+ assert F==K(H)|{e(u,v)for u in H for v in V}|(F&K(V))
+ x,l=A['flags'][0];a,b=A['flags'][2]
+ assert x==12 and l==11 and e(a,b)in F
+ J=[{int(k):v for k,v in p.items()}for p in A['map']]
+ z,=[v for v in J[0] if J[0][v]!=J[1][v]]
+ assert [J0[z]for J0 in J]==[a,b] and all(J0[12]==x for J0 in J)
+ assert len(set.union(*Q)-F)==11
+ assert all(sum(u in p for p in set.union(*Q)-F)==1 for u in U)
+ assert all(set(p)&{11,12} and len(set(p)&U)==1 for p in set.union(*Q)-F)
+ return F,P,Q,z,a,b
+
+def socket(B,F):
+ P=[set(map(tuple,p))for p in B['virtual_pages']];E=set.union(*P)
+ c,d=B['outgoing'];U=set(range(11));x,y=B['heads'];z=B['incoming']
+ assert (x,y)==(12,11)
+ assert E&K(U)==F-{e(c,d)}
+ if B['mode']=='middle':
+  assert z in U-{c,d} and P[0]&P[1]=={e(z,x)}
+  assert e(c,x)in P[0] and e(d,x)in P[1]
+  miss=set()
+ else:
+  assert z==-1 and not P[0]&P[1] and e(c,x)in P[0] and e(d,x)in P[1]
+  miss=set(B['outlet']);assert len(miss)==1
+ S=E-(E&K(U))
+ assert S<={e(u,v)for u in U for v in (x,y)}
+ assert all(sum(u in q for q in S)==(u not in miss)for u in U)
+ return P
+
+def mount(P,Q,z,cut,n):
+ M=dict(zip(sorted(set(range(11))-{z}),range(n,n+10)));M[12]=12;M[11]=n+10;n+=11
+ J=[M|{z:u}for u in cut];W=[{e(J[h][a],J[h][b])for a,b in q}for h,q in enumerate(Q)]
+ for h,q in enumerate(cut):assert P[h]&W[h]=={e(12,q)}
+ return [p|q for p,q in zip(P,W)],J[0],n
+
+def run(G,A):
+ F,L,R,z,a,b=old(G);D=A['target'];B=A['socket']
+ S=socket(B,F);cut=(a,b);R=[q|{e(z,12)}for q in R]
+ if B['mode']=='middle':
+  X,M,n=mount([p-{e(a,b)}for p in L],S,B['incoming'],cut,13)
+  c,d=(M[u]for u in B['outgoing']);assert [a,b]==D['cut0']and [c,d]==D['cut1']
+  P,J,n=mount(X,R,z,(c,d),n);g=[11,M[11],J[11]];zbad=str(7)
+ else:
+  assert B['outgoing']==[a,b]
+  P,J,n=mount(S,R,z,cut,13);g=[11,J[11]];zbad=None
+ Q,E=checked(D);assert Q==P and D['n']==n and D['groups']==g
+ for k,w in D['branch_words'].items():
+  if w is None:continue
+  word(D,E,w,9)
+  assert int(k)==sum((w[12]==w[v])<<i for i,v in enumerate(g))
+  if B['mode']=='middle':
+   if int(k)&1:assert w[a]==w[b]
+   if int(k)&2 and w[a]==w[b]:assert w[c]==w[d]
+   if int(k)&4:assert w[c]!=w[d]
+  elif k=='3':
+   assert w[a]!=w[b] and w[12]==w[D['outlet'][0]]
+ if zbad:
+  assert D['branch_words']['3'] and D['branch_words']['4'] and not D['branch_words'][zbad]
+  # K6 joined to C5 needs nine; with the common hue excluded a
+  # chamber can be completed in eight only if its released pair
+  # agrees. The tail split rules out that equality when active.
+  print('compact native two-cut transfer',D['n'],len(E),D['cut0'],D['cut1'])
+  return
+ # With both heads agreeing the right chamber requires distinct
+ # hinge labels. The left sole unspoked site must then use x's hue.
+ w=D['branch_words']['3'];word(D,E,w,9)
+ print('compact native release',D['n'],len(E),D['outlet'])
+ Z=A['fold'];l,r=g;assert not any(l in p for p in P[1])and not any(r in p for p in P[0])
+ U=[{e(l if a==r else a,l if b==r else b)for a,b in p}for p in P]
+ R,E0=checked(Z);assert U==R and Z['ports']==[12,l] and Z['outlet']==D['outlet'][0]
+ word(Z,E0,Z['word9'],9);w=Z['word_equal'];word(Z,E0,w,9);assert w[12]==w[l]==w[Z['outlet']]
+ P,W=checked(A['guard']);V=[p.copy()for p in R];added=[(h,tuple(q))for h,q in A['guard']['added']]
+ assert any(set(q)=={Z['outlet'],v}for _,q in added for v in Z['ports'])
+ for h,q in added:V[h].add(q)
+ assert V==P;word(A['guard'],W,A['guard']['word9'],9)
+ # Adding the real guard excludes equal input heads, since the sole
+ # uncovered outlet would be forced to copy the common hue.
+ print('fold with real guard',Z['n'],len(W),A['guard']['added'])
+
+if __name__=='__main__':
+ D=json.load(gzip.open(sys.argv[1],'rt'))
+ for Q in D['cases']:run(D['base'],Q)
+```
+
+```base64
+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
+```
