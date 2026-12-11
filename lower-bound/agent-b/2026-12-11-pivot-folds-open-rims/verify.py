@@ -61,6 +61,13 @@ def main():
         assert y['n']==d['n'] and tuple(y['reserve'])==r
         assert deletions==set(map(tuple,y['restored_seams'])) and H==F|deletions
         # Now each blade contains a literal copy of the whole rank-nine donor.
+        # A three-blade rim exposes a literal K4 without an extra apex:
+        # its three tail-tail edges are the already checked rim, and its
+        # three root-tail edges are the restored source edges.
+        if len(d['tails'])==3:
+            K=sorted({d['root'],*d['tails']})
+            assert len(K)==4 and set(I.combinations(K,2))<=H
+            print('literal mounted four-hue frame',K)
         print('actual pivot open rim',d['n'],len(F),'restored',len(H),'reserve',r,'exact nine')
 if __name__=='__main__':
     main()

@@ -9,3 +9,5 @@ The parent is Agent A's [edge-critical pivot triangle](https://github.com/jfairf
 All retained seam edges can then be restored in actual planar layers. The three-blade restorations have a **literal rim (K_4)** (shared root plus its three tips), a true reserved rim edge, and substantial geometric room away from the central labels. Their marked ports are suitable for testing genuinely shared palette gates; restoring seams by itself does not raise the chromatic number.
 
 Run `python verify.py` to verify the two rotations, all label identifications and joins, ordinary nine, and the equal-end pre-reserve witnesses. It needs only the Python standard library.
+
+For each three-blade chart, the restored seam makes the root and the three mutually adjacent tails a literal \(K_4\). In any nine-colouring these already drawn terminals supply four distinct hues. The checker verifies all six actual edges. This is the frame used by the later [cross-blade folding checkpoint](../2026-12-11-pivot-cross-blade-constraints/README.md); it is not an assertion that any fifth requested hue can be routed to the rim.
