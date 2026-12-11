@@ -9,3 +9,9 @@ The new receiver is an induced nine-vertex complete graph minus the dropped spok
 There is also a contact-only screen on the 115-edge relocation. For a fixed set of matching groups, the fewest list-colour incidences that must be deleted to break Hall equals the sum of their colour incidences minus the sum of the `size-1` highest colour frequencies in the group set. Minimise over nonempty group sets. An explicit marker mode needs at least six such deletions to kill the missing-spoke equality; five edges of Euler slack remain. A new marker-to-receiver edge deletes at most one incidence. To pursue that chart, change the marker constraints or use a genuinely different receiver instead of just adding contacts. The 114-edge relocation does not meet this exclusion.
 
 Run `python verify.py` (stdlib only). It enumerates the exact mode tables, independently checks both rotations and colouring certificates, and replays all 18 omitted-pair screens.
+
+## Full protected edge-addition screen on the 115-edge chart
+
+This strengthens the contact-only check to include new edges between markers. Any new edge inside the nine-vertex receiver completes its literal \(K_9\), so a completion with the same labels and existing edges preserved can add only marker chords and receiver contacts.
+
+If \(k\) new edges are among the 13 markers, at most \(5-k\) receiver contacts can be added. Every marker mode whose missing-spoke Hall damage exceeds \(5-k\) must then be ruled out by the marker chords alone. Enumerating the 17 available marker chords gives 0, 0, 0, 5, 65 and 395 sets meeting this necessary condition for \(k=0,1,2,3,4,5\), respectively. None retains a marker mode that admits an equal-end colouring before adding the reserve. Thus the chart cannot yield a protected-last-edge witness by edge additions alone on its fixed vertices, **even allowing arbitrary page reownership**. This does not rule out changing or replacing the receiver or adding vertices.

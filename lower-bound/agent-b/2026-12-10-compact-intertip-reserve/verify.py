@@ -26,7 +26,33 @@ def verify_variant(d,p):
     assert dict(C)==expected[d['i']]
     slack=6*n-12-len(E);damage=max(y for w,x,y,z in A)
     assert damage=={1:3,2:6}[d['i']]
+    if d['i']==2:monotone_scope(d,E,A)
     print('actual cap swap',n,len(E),'reserve',r,'channels',sorted(C.items()),'contact lower bound',damage,'slack',slack)
+
+def monotone_scope(d,E,A):
+    # Only the dropped spoke is absent inside the receiver; adding it makes K9.
+    # All new edges must therefore be marker chords or marker--receiver contacts.
+    n=d['n'];m=d['marker_n'];cap=6*n-12-len(E)
+    old={f for f in E if f[1]<m}
+    choices=[f for f in combinations(range(m),2)if f not in old]
+    masks=[sum(1<<i for i,(w,_,_,_) in enumerate(A)if w[a]==w[b])for a,b in choices]
+    before=sum(1<<i for i,(_,_,_,z)in enumerate(A)if z)
+    required_counts=[];passing=[]
+    for k in range(min(cap,6*m-12-len(old))+1):
+        required=sum(1<<i for i,(_,_,y,_)in enumerate(A)if y>cap-k)
+        count=0
+        for S in combinations(masks,k):
+            covered=0
+            for v in S:
+                covered|=v
+            if required&~covered:
+                continue
+            count+=1
+            assert not(before&~covered)
+        required_counts.append(required.bit_count())
+        passing.append(count)
+    assert required_counts==[28,47,56,63,63,69] and passing==[0,0,0,5,65,395]
+    print('all 22/115 protected monotone edge budgets excluded',required_counts,passing)
 
 def verify_screen(d,p):
     E=verify_pages(p);n=p['n'];m=d['marker_n'];w=d['word'];R=d['core'];T=d['tips']
