@@ -95,8 +95,28 @@ def tile(d):
            if i>=0:assert not linked({tuple(e)for e in d['pages'][i]},*X[:2],{p,q},n)
     print('native tile',d['tile'],n,len(F),d['capmode'])
 
+def end(d):
+    F=verify_pages(d);n=d['n'];u,v,p,q=d['portal']
+    W=sorted(set(range(n))-{u,v,p,q});M={w:i for i,w in enumerate(W)}
+    H={edge(M[a],M[b])for a,b in F if a in M and b in M}
+    assert n==13 and len(F)==63 and len(H)==31
+    assert next(words(9,H,6),None) is None
+    assert next(words(9,H,7),None) is not None
+    assert edge(p,q)in F
+    assert all(edge(a,b)in F for a in [p,q]for b in W+[u,v])
+    assert all((edge(w,u)in F)!=(edge(w,v)in F)for w in W)
+    assert edge(u,v)not in F
+    w=d['word9'];assert len(w)==n and all(0<=i<9 for i in w) and all(w[a]!=w[b]for a,b in F)
+    S=set(d['extra_shared_separator']);assert len(S)==2 and S<=set(W)
+    assert all(linked({tuple(e)for e in P},u,v,{p,q},n) for P in d['pages'])
+    assert all(not linked({tuple(e)for e in P},u,v,{p,q}|S,n) for P in d['pages'])
+    # The seven-chromatic core and the two poles force the port colours apart:
+    # if u,v agreed, every core site would miss that hue as well as the poles.
+    print('native terminal inequality',n,len(F),'two extra real sites separate both local returns')
+
 if __name__=='__main__':
     D=json.loads(Path(__file__).with_name('certificate.json').read_text())
     verified=set()
     for z in D['targets']:target(z,verified)
     for t in D['native_local_tiles']:tile(t)
+    for a in D['native_local_ends']:end(a)
