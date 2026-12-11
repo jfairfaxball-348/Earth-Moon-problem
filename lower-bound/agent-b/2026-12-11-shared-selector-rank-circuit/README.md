@@ -46,3 +46,11 @@ most one separator edge has deficit at least one. Thus the one-Ore
 replacement (deficit three) just meets this stronger necessary bound;
 the two- and three-Ore replacements have two and four edges of
 additional budget respectively.
+
+A distinct **54/305** version is also in the replay: it uses three
+copies of the same 7-Ore geometry, with the outlet at the one body
+position not ruled out by the initial bounded local checks. In the
+first mixed replacements, the tested (split 1, outlet type 0) and
+(split 3, outlet type 7) local configurations were refuted by checked
+planarity certificates. The all-same version avoids those exact
+induced components. Its planarity is not certified.
