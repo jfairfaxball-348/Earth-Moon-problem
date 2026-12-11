@@ -1,0 +1,19 @@
+# Released rim ports preserve usable activation
+
+These real planar layers start from Agent A's [12-site two-name selector arm](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/df2b476b8836b3be66b5db86547c89f21fa5a701). The [dense-rail saturation proof](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/929) applies to the original 58-edge arms with strictly private overlap. Here the geometry is loosened by dropping a genuine contact and replacing the original activation promise with a controlled disjunction.
+
+Let (a=5,b=9) be the roots, (x=0) the opened hinge, and (u=12) the outlet. The old six-clique joined to a pentagon was opened by deleting (ax). The outlet sees all old sites except (a,b) and a released rim site (t). In a proper nine-colouring call the outlet **active** when it avoids the colours of (a,b).
+
+If active and (x\ne a) in colour, then (ax) can be restored in that word. The old body then needs all nine hues. The outlet's colour has to appear, and its only permitted old site is (t). On the old pentagon the colour at (t) is therefore the singleton; the four other vertices form a path alternating the other two rim hues. So in the active branch either (x=a), or **all three** of the following happen: (u=t) in colour, and the two respective pairs of alternate path sites match. Four separate 12/57 charts verify the exact branch relations. They are eight-chromatic as ordinary graphs; this is an exact constraint on their nine-colour boundary, not a lower-bound improvement.
+
+This offers different physical guard positions for the same (now controlled) escape. With two **adjacent** released rim sites, the outlet can still hit at most one, and the two singleton cases share one forced equal rim pair: a real edge across that pair restores the original implication while paying for both dropped contacts with one edge. This is a design rule for native mounts, not an assumption that the guard or more receiver edges are drawable.
+
+Replay with `python -S verify.py`. Vertex 11 is an unused original label in the rotation data; all sizes here omit it.
+
+## A real paid guard and an asymmetric mount
+
+Release both 6 and 8, and add the real rim edge 9–10. The checked 12/57 chart now restores the active-to-hinge-equality rule with one edge saved. The two released vertices are not needed for that rule: omitting them leaves a real **10/42** chart. Its old nine-site body is (K_9-ax), and its outlet still avoids just the two roots in its neighbourhood. If the outlet uses neither root colour and the old hinge ends differ, restoring the hinge in the colouring exhibits a nine-clique avoiding the outlet hue, impossible.
+
+That compact form has an important geometry distinction. Adding the missing local hinge (ax) or the missing outlet edge (bu) would create a literal (K_9). A new exterior path that restores either edge on a single sheet is therefore forbidden, even though the raw edge count has slack. Do not treat the arm as another interchangeable full-fan copy. A counterpart can still work if it does not furnish the forbidden route.
+
+One such asymmetric attachment is literal: the 10/42 chart shares its old adjacent roots with one of Agent A's native split-cover wings. Joining the compact outlet to A's shadow gives a **21/102** graph with page sizes 48 and 54. When A's outlet copies its control, A's shadow must equal the first shared root; the real comparison therefore stops the compact outlet using that root colour. Exactly five of six joint flags survive, and all six extend when the comparison edge is removed. The checker also includes a different real shadow–shadow mount, 50+52, which preserves all six flags. Both graphs admit nine colours. The productive next step is to join asymmetric clauses through real ports, not to copy the dense dual-root arms or try to add back the missing local hinge.
