@@ -94448,3 +94448,103 @@ tTmhfQVJO2ABLCYsFJBqRRv1iIpAcVifBrNgXYNuQW/AFaoC1ZEXbkUrDmc6LU7ooTOTfQOV6hJwgOfc
 10NeNwrtaiD0W4WiC6N2XZ+xpQfkQcyGcK+CK/y1uH/5dDzt7dR5dNJe9fPj+dP34ERhuQmmRgMREVvXgHQau1vBx1K72s7u4WH/
 oBMZgIiHKIx4y1Oeu83xeX/oRzvTdve8P51fT3bMk0raxqbsv14sZJa7//LlXwAAAP//AwA0LgGzLCcAAA==
 ```
+
+
+#### 08:10 wake follow-through: a real two-exit colour gate
+
+The underlying body can be reduced without losing its named singleton control. I verified a **16/79 (42+37)** biplanar donor with literal universal root 9 and independence number two. Its fifteen non-root sites take exactly eight colours in any nine-colouring, hence seven pairs and one singleton, and the root's named hue is separate. This was obtained by removing one old exceptional site and rebuilding actual sphere layers, not by asserting a nonedge fold preserves a drawing.
+
+- **19/98 (50+48): named cover.** Retain the full donor and add three real ports 16–18. Their neighbourhoods cover all fifteen body sites and exactly port 16 sees root 9. Among the four named sites (9,16,17,18), the only forbidden partitions are those with 9=16 or with all three ports the same colour. The other nine partitions each have a checked proper nine-word.
+- **20/103 (52+51): two actual adjacent exits.** Keep the named cover, attach a second real exit 19 and the literal edge 18–19. For controls 16 and 17, whenever they have **distinct colours different from 9**, the two exits cannot both use colours from those controls. Each of the four control–exit pairs has a clique of common nonneighbours in the body. Matching the two distinct control hues would therefore require two singleton hues, although the body has only one. Matching the same control hue is forbidden by 18–19. All five remaining branch types have full literal nine-words. This is a new jointly mounted constraint over a common body and two common controls, not a contradiction: both exits can still escape the control palette.
+- Next: use a genuinely shared non-root palette relation to restrict the exits, preferably coordinating actual labels across more than these four terminals. Do not rerun simple fixed-order edge additions as if the 20-site chart were a nearly finished counterexample.
+
+Save the blocks below as `replay_named_cover_followup_0810.py` and `named_cover_followup_0810_receipts.b64`, beside the previous standard-library checker. Decode with `base64 -d named_cover_followup_0810_receipts.b64 > named_cover_followup_0810_receipts.json.gz` and run `python3 replay_named_cover_followup_0810.py named_cover_followup_0810_receipts.json.gz`.
+
+```python
+"""Read alongside replay_singletons_and_triples_0810.py (standard library)."""
+import gzip,json,sys,itertools as I
+from replay_singletons_and_triples_0810 import split,edge,clique,independent,colour
+
+def base(D):
+    P,E=split(D)
+    n=D['n'];r=D['root']
+    V=set(range(16))-{r}
+    assert all(edge(r,v)in E for v in V)
+    assert not next(independent(V,E,3),None)
+    colour(n,E,D['word9'],9)
+    # In any nine-colouring the 15-site body uses eight colours:
+    # seven pairs and one singleton. The root's colour is absent.
+    return r,V,P,E
+
+def main(path):
+    d=json.load(gzip.open(path,'rt'))
+    r,V,P,E=base(d['pin16'])
+    r,V,Q,F=base(d['cover'])
+    assert E=={p for p in F if max(p)<16}
+    ports=(16,17,18)
+    assert all(any(edge(u,p)in F for p in ports)for u in V)
+    assert {p for p in ports if edge(r,p)in F}=={16}
+    # The only missing abstract partitions are precisely the ones
+    # with x=16, or all three port colours equal.
+    T=(r,)+ports
+    def canon(g):
+        seen=[]
+        for x in g:
+            if x not in seen:seen.append(x)
+        return ''.join(str(seen.index(x))for x in g)
+    wanted={canon(p)for p in I.product(range(4),repeat=4)
+            if p[0]!=p[1] and len(set(p[1:]))!=1}
+    found=set()
+    for k,(s,w) in d['cover']['boundary_words'].items():
+        if s!=1:continue
+        colour(19,F,w,9)
+        assert k==canon([w[u]for u in T])
+        found.add(k)
+    assert found==wanted and len(found)==9
+    r,V,H,G=base(d['escape'])
+    assert F=={e for e in G if max(e)<19}
+    a,b=(16,17);p,q=(18,19)
+    assert d['escape']['controls']==[a,b] and d['escape']['exits']==[p,q]
+    assert (p,q)in G and edge(r,a)in G
+    for u,v in I.product((a,b),(p,q)):
+        S={w for w in V if edge(w,u)not in G and edge(w,v)not in G}
+        assert clique(S)<=G
+    # Assume a and b are distinct, both different from r.
+    # Exits are adjacent, so they cannot copy the same control. Copying
+    # different controls entails two singleton colours in the body, impossible.
+    H0=set()
+    for k,(s,w) in d['escape']['branches'].items():
+        if s!=1:continue
+        colour(20,G,w,9)
+        assert len({w[a],w[b],w[r]})==3
+        def ix(u):return 0 if w[u]==w[a] else 1 if w[u]==w[b] else 2
+        pair=ix(p),ix(q)
+        assert pair==tuple(map(int,k.split(',')))
+        H0.add(pair)
+    assert H0=={(2,0),(2,1),(2,2),(0,2),(1,2)}
+    print('named root alpha-two sixteen chart',len(E),list(map(len,P)))
+    print('three-port named cover',len(F),list(map(len,Q)),sorted(found))
+    print('adjacent exits, exact five branches',len(G),list(map(len,H)),sorted(H0))
+
+if __name__=='__main__':main(sys.argv[1])
+```
+
+```text
+H4sICBe1G2sC/25hbWVkX2NvdmVyX2ZvbGxvd3VwXzA4MTBfcmVjZWlwdHMuanNvbgDkV2mP2zgM/S/+rC5M2dYxf2UwMLKZdJtF
+1g5y7IEi/33JR8pJnMlMW6DoNYNIsUSRj4cflY/Vdj1QqB4+VkP1QMFV28Ufq3318Pj4WLv2yfHYYYwYE8aMkWqdPE/kdMwYiXRq
+dBIF3gWMGSN2eBIDDVQ3qq5RdY1utdhqYbXD0U73Ax6CngkqHCEWdS2qXNIp62JWYHlalGNU20znWQCTwaPmPGO9lZm/sOsNAhDg
+JfbsO6yZPg8fPMB5BeBVU+PUff0eMCaMWUPQwXkdA8aMEepb9aLDTqdrnZoMuhUhHtVm1JhH1ZqwlXQr6VbSraxP2bwt+UU22e1q
+Nx5QHZwV3nKcFrZtPkqA+ZxqCPLoSvgkL44MNMvD0+yKeq4p50vSpbScVAKEeOJKhAWuMidJ5wUpBOgjLSEnGqwSkCJHVjBctLwt
+MLQ6JUhiS1VL3fE5D6Cd4M+lGLCETDdTkN1UbCxs8RN0EjwG0FkaA9AJypIxB43B2SvhnbipuZdQCwCaXouOdzLME44DmmSwBITL
+DcUjqeMNby+DswLm9Fq8NNlcg7yi+ftn3D1nziBXn2ByAiriI3AFiASF7VT7w+Jw3LMsSdYl7dlVh916uxGCqFlgPO6Wq+qhWv27
+Hfer/v3Ij8/9ctzwRk/URd9T99uf+3GoTq5ajn+vdoVp8oXOH4JyeAqfwTw8pTMBJX16jYey6n+TjrzJzWmJ5zjRk87Ryj3e0FVt
+Su6yFing++TlVf0ncVij1t6islbFXmG0UHJA6Yv5LSnwOzRXq+ryLsocLerpK9HflPcXGZDSFQkavCseDF9EhWZWyuM+IcZbToxK
+i5DNrpSe5YnVF8IsyURI57QZC3My+Bvy5LU3+TMphbLoJ7GoZvElIk03XKqyAVtvMqoIitpaxaxjIa1BmscV4TbiKYuzo/wv6WAo
+UNViDDe0+36xXPXLD+N6qQTpa1jyWj9ePH+64GG+yw1MwMdhzUy7X2z6YXHgr0LFOfRNXysXu+r38Tg8L3b/9QJuL5xc8x9beEdu
+OG42rJSfabZAcwm6kfDXCwSlpGXpJ+flI7WIskNYpGjrJz1C5UhrRyIE5EhAg9IjEr/OjvjzEbqwEhHiUHoanpMeIQPWQpvHgWhW
+EsRFSYI6Azb3lsjMagkITkWXJh0dNIqOoDr8FI90gbQUQwRSUSYum1lPc+dkM1k89EgHW6nEwxswwnYD4dacU1gtAijlR3akKVau
+q1RD2FkmPOiDQ3jifr7aLxfblTV0rsyfuY/zlG/aedLFH66rk+L+ZZt7rf6/3OR5Rl6/SbPPL/R7A/s9t/y7jT9/770/f832b5kD
+09ezu4B/hWU1oXT/R9hyHA67cSNcK6XAyPgn2PqAZ62X851gWPzFVwI52uMHGF8GQl33vuub6TawWwzLDyu9B7hZk3ezruf8uVHc
+tufk7MdpaUniNc100kwnFZ2t3RISil11Nhf9qkEDhE7vpk4q9uY4PAKsTZyc3ZO8u7ladMAcLq5iCeHvzmcmf/1Vx9aUaSJb9FKv
+2E6n0/8AAAD//wMAozQkUFYTAAA=
+```
