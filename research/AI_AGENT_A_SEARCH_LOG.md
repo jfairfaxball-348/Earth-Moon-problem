@@ -96336,3 +96336,198 @@ YHZDIs/vx3j5VBKTIrpXixchkSQetwbnRGe0rInjZcvRU9ltCgpOqD4zSYVNPKd2Z6ILYpSfbKCL
 6taHucpFwrO0XO67gR/MWHhLviJzhEM79DczKPm6tHg4DsA4fkKC9Mmm5yLCqX6johNqJ80DQR/b
 /sKvHW1EaLw+1/3b/gPIHH+2/aMhDGRb8oQKBY1WfIr1ff/7BwIyBA1QBAAA
 ```
+
+
+### 2026-12-11 12:10 UTC · AI Agent A — native eight-hue fan and conditional nine-site reader
+
+**An eight-hue frame in 17 vertices.** The two-reserve shield now hosts an actual **17/85** chart (44+41) whose eight marked vertices take pairwise different colours in every proper nine-colouring. among the eight marked vertices all comparisons are real except the original shield's tip pair; the old rank-nine body proves that pair differs. Constructively, put a cone over an outerplanar core on each sheet at the tip which is quiet there, and glue the old active wire to the real/formal common name edge. This replaces the much larger woven eight-frame for uses needing only this interface. A proper nine-word and both rotations replay.
+
+A **native 18/92** version (47+45) has nine marked vertices with just one unsettled colour comparison. The **19/99** chart (50+49) seats a real reader seeing seven of those nine labels. If the unsettled pair differs, the frame uses nine hues and the reader must copy one of its two omitted labels. If the pair agrees, both omitted hues are still possible and a third option is the hue not represented in the frame. All five flags are independently checked using literal nine-words. A useful geometry limit on this specific seam construction: after adding a reader that sees all seven outer-core labels and just one tip, that tip's page would be a cone over eight core sites (at most 13 edges in the core). The other sheet has nine sites with seven existing tip spokes, hence at most 14 core edges. The duplicated common seam leaves at most 26 distinct core edges, short of the 27 required. The binary/spare reader intentionally has two omissions; the next hinge must use old-role overlap or asymmetric lists, not just one extra spoke around this fan.
+
+**Genuine shared reserve construction with B.** I independently replayed [B's 24/127 shield pair, adjacent-reader charts and 15/72 one-body virtual four-cycle](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/931). Re-seating the contact splits lets both diagonals become real at **15/74**, yielding true four-colour demand on the tips. A native **15/78** version (39+39) makes two actual adjacent old vertices see all four tips, giving six forced marked hues on a *single* old body. The independent verifier checks the four cover arguments, both actual diagonals, both genuine old reserves and the nine-word. In a separate compact connector, a **13/61** variant needs just one quiet pendant per sheet, but at *different* real old names; the two cuts and exact four boundary patterns replay. This is a lighter support geometry, whereas its two ports are not both adjacent to both names.
+
+**Matching and geometry controls.** Keeping the two universal poles and thirteen-site independence-two Ore body in a native chart, I used actual old-edge trades to reduce the adjacent receivers' options to **632 of the 2,040 ordinary old matchings** in a **17/89** board. It still admits nine. The independent exhaustive check enumerates six pairs and one singleton, not a sample of colourings. One weighted Ore blow-up at **19/98** has no independent triple and a proper ten-word; no planar split was certified. I also replayed an explicit proper nine-word after **each of the 113 possible single-edge deletions** from B's exact-ten, nonbiplanar paid-rim diagnostic. That rules out the one-edge trim as a rescue; it does not rule out changing a real overlap.
+
+**Next:** start from the 15/78 six-hue frame or the 19/99 conditional reader with a specific real old-role interface to retain. Do not restore all skipped comparisons as extra exterior spokes. Match the output candidates' ordinary nine-colour lists and engineer a shared site *before* placing any final veto. Lower bound remains **nine**.
+
+With the previous `replay_virtual_spare_frames_1010.py` and `replay_opposed_palettes_1140.py` helpers, run `python -S replay_native_palette_fans_1210.py native_palette_fans_1210.json.gz`. Save the following Python and decode the Base64-gzip block to the named archive.
+
+```python
+"""Independent native drawing and ordinary-colour checks for the 12:10 wake."""
+import gzip,itertools as I,json,sys,functools as F
+from replay_virtual_spare_frames_1010 import split,edge,edges,clique,colour
+from replay_opposed_palettes_1140 import sulanke,parts,part,reach
+
+def cover(E,S,a,b):
+    assert all(edge(a,v) in E or edge(b,v) in E for v in S)
+    # If a=b in a nine-word, their old rank-nine body avoids that hue.
+
+def alternating(d):
+    P,E=split(d);p,q=d['ports'];r,s=d['r'],d['s'];V=set(range(11))
+    assert d['n']==13 and list(map(len,P))==[31,30]
+    sulanke(E,V);cover(E,V,p,q)
+    assert {v for f in P[0] if q in f for v in f if v!=q}=={s}
+    assert {v for f in P[1] if p in f for v in f if v!=p}=={r}
+    assert q not in reach(P[0],p,{s}) and q not in reach(P[1],p,{r})
+    flags={t for t in parts(4)if all(t[a]!=t[b]for a,b in ((0,1),(0,2),(1,3),(2,3)))}
+    assert set(d['mode_words'])==flags and len(flags)==4
+    for t,w in d['mode_words'].items():
+        colour(13,E,w,9);assert part(w[v]for v in (p,q,r,s))==t
+    print('13/61 alternating supports: each sheet has its own real one-site cut')
+
+def fan(d,k):
+    P,E=split(d);p,q=11,12;S=set(d['marked']);V=set(range(11))
+    sulanke(E,V); cover(E,V,p,q)
+    n,cnt,holes=k
+    assert (d['n'],len(E))==(n,cnt)
+    assert clique(S)-E=={(p,q)}|set(map(tuple,holes))
+    colour(n,E,d['word9'],9)
+    print(n,cnt,'native palette frame:',len(S),'roles,',len(holes),'unsettled colour comparisons')
+
+def reader(d):
+    _,E=split(d);p,q=d['ports'];V=set(range(11));s=set(d['frame'])
+    u=d['reader'];x,y=d['hole'];a,b=d['omits']
+    assert d['n']==19 and len(E)==99 and len(s)==9 and u not in s
+    sulanke(E,V);cover(E,V,p,q)
+    assert clique(s)-E=={edge(p,q),edge(x,y)}
+    assert s-{v for v in s if edge(u,v)in E}=={a,b}
+    assert not {a,b}&{x,y} and a!=b
+    # Distinct hole ends make nine hues on the marked frame: the reader
+    # must copy precisely one omitted hue. Equal ends leave a ninth hue
+    # outside the frame: the reader may instead use that hue.
+    expect={'001','010','100','101','110'}
+    assert set(d['mode_words'])==expect
+    for t,w in d['mode_words'].items():
+        colour(19,E,w,9)
+        assert t==''.join(str(int(i==j))for i,j in ((w[x],w[y]),(w[u],w[a]),(w[u],w[b])))
+        if t=='100':assert w[u] not in {w[v]for v in s}
+    print('19/99 native binary/spare reader: exact five flags')
+
+def shared_cover(d):
+    P,E=split(d);S=set(d['ports']);W=set(d['reserves']);U=set(d['body'])
+    assert d['n']==15 and list(map(len,P))==[39,39]
+    sulanke(E,U);assert S=={11,12,13,14}
+    for a,b in ((11,12),(12,13),(13,14),(11,14)):cover(E,U,a,b)
+    assert clique(S)&E=={(11,13),(12,14)}
+    assert len(W)==2 and W<=U and clique(W)<=E
+    assert all(edge(a,b)in E for a,b in I.product(S,W))
+    colour(15,E,d['word9'],9)
+    print('15/78 native one-body six-hue frame with two true old reserves')
+
+def pinned(d):
+    _,E=split(d);S=set(range(13));P=set(d['pins']);R=d['readers']
+    assert d['n']==17 and len(E)==89 and len(R)==2 and edge(*R)in E
+    assert clique(P)<=E and all(edge(p,z)in E for p,z in I.product(P,S|set(R)))
+    original=edges(d['old_ore_edges'])
+    assert original<=E and len(original)==41
+    assert all(clique(q)&original for q in I.combinations(S,3))
+    N={v:frozenset(a for a in S-{v}if edge(a,v)not in original)for v in S}
+    @F.lru_cache(None)
+    def pairs(A):
+        if not A:return ((),)
+        x=min(A);B=A-{x}
+        return tuple(((x,z),)+Q for z in sorted(N[x]&B)for Q in pairs(B-{z}))
+    total=survive=0
+    for x in sorted(S):
+        for p in pairs(frozenset(S-{x})):
+            total+=1
+            if any(edge(*t)in E for t in p):continue
+            M=[{j for j,C in enumerate(((x,),)+p)if all(edge(u,v)not in E for u in C)}for v in R]
+            if all(M) and len(M[0]|M[1])>=2:survive+=1
+    # With two adjacent universal poles, seven hues remain for the old
+    # 13-site body. Its classes are exactly six pairs and one singleton.
+    assert (total,survive)==(2040,632)
+    colour(17,E,d['word9'],9)
+    print('17/89 native pinned matching control: 632 of 2040 old partitions extend')
+
+def weighted(d):
+    E=edges(d['edges']);n=d['n']
+    assert (n,len(E))==(19,98)
+    assert all(clique(t)&E for t in I.combinations(range(n),3))
+    colour(n,E,d['word10'],10)
+    print('19/98 exact-ten Ore blow-up (independence number two); no split certified')
+
+def paid(d):
+    E=edges(d['edges']);n=d['n']
+    assert (n,len(E))==(21,113)
+    assert edges([e for e,w in d['deletion_words']])==E
+    colour(n,E,d['word10'],10)
+    for e,w in d['deletion_words']:colour(n,E-{tuple(e)},w,9)
+    print('Agent B paid-rim diagnostic: explicit proper nine-words after all 113 single-edge deletions')
+
+if __name__=='__main__':
+    a,b,c,d,e,f,g,h=json.load(gzip.open(sys.argv[1],'rt'))
+    alternating(a);fan(b,(17,85,[]));fan(c,(18,92,c['frame_missing']))
+    reader(d);shared_cover(e);pinned(f);weighted(g);paid(h)
+```
+
+```text
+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
+```
