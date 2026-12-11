@@ -40,13 +40,23 @@ def main():
             assert set(K.values())&touched=={x,y}
             touched|=set(K.values());D|={edge(K[a],K[b])for a,b in B}
         assert D==E and touched==set(range(n))
-        if g['kind']=='clique':
+        if g['kind'] in ('clique','typed'):
             W=set(g['watch']);S=R|(Q-W)|{t};U=set(g['receiver_clique']);k=len(W)
             assert len(U)==k and k in (2,3) and S.isdisjoint(U)
             assert set(g['support'])==S and not (R|Q|{t})&U
             assert {p for p in E if set(p)&U}==set(it.combinations(sorted(U),2))|{edge(a,v)for a,v in it.product(S,U)}
             P={(f,q)for f,q in it.product(F,Q-W)if edge(f,q)not in M}
-            assert P=={tuple(a)for a in g['outside_pairs']}
+            if g['kind']=='typed':
+                assert P=={tuple(a)for a in g['exact_pairs']} and len(P)==2
+                assert len({a for a,b in P})==len({b for a,b in P})==2
+                found=set()
+                for a,b,witness in g['pair_witnesses']:
+                    word(n,E,witness)
+                    assert {(u,v)for u,v in P if witness[u]==witness[v]}=={(a,b)}
+                    found.add((a,b))
+                assert found==P
+            else:
+                assert P=={tuple(a)for a in g['outside_pairs']}
             # If j foreign hits lie outside W, the common observation set
             # uses exactly 10-k-j colours, including the old cap's hue.
             # K_k extends iff k-1+j >= k.
