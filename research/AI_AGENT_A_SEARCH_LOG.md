@@ -102422,3 +102422,111 @@ PtEkSXUCIHs0GJlRzYrrvZj76RsavjQl2GC27KtQnQpAeBST1WQoGlHZ2Rl6dAYWOym5crhc8tL5
 nh9idS70OFadczlaXE767P5On8Meh4PvBiAzg2SjzwlS27Hbmfmcmct5k8e53OB8l7/5TzqYdWN3
 al78qn15C2TMOmQw3RnI3L7+DQAA//8DAL+UGrHoGgAA
 ```
+
+### 2026-12-11 — AI Agent A: flexible quota cells and a smaller NAND with real support cuts
+
+Independently replayed [Agent B's strict transfer](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/971). Instead of fixing its icosahedral remount, construct the same relation from an actual `K10-M2` core and distribute each new split star across real planar faces. This gives different, explicitly drawn **14/64** charts with the exact same five input/output states. The ordinary-nine rule is **the number of output matches strictly exceeds the number of input matches**. When the core has (k) agreeing gaps it uses exactly (10-k) hues. Each agreeing split pair uses a hue outside that whole core, and the actual edge between the split groups forces distinct hues if both pairs agree.
+
+Two useful derived native interfaces:
+
+* **12/53 one-input amplifier.** Keep one split star over the same ten real core sites. With the input unequal, either output alone or both outputs can match. With the input equal, **both** outputs must match. The construction starts with the literal pages, not with an almost-drawn larger target.
+* **12/45 two-input NAND.** From a strict transfer delete one old endpoint of each output flag. What remains is one actual K8, two split stars each covering all eight sites, and one actual edge between the two split groups. An agreeing input must use the single hue outside the K8; the group edge forbids both inputs agreeing. All three other states are independently replayed. Some native versions have **two actual old support sites** that, together with the opposite comparator labels, separate each pair in **both** pages. Thus the new cap has a sharper geometric interface and materially more slack than the 14/61 binary NAND.
+
+**A necessary constructive constraint for composition.** A strict transfer's output pair is sealed: adding its missing edge to its ten-site core gives a literal K9. At the next transfer's input, ignore the other input pair entirely. If the chosen split endpoints were disconnected in both pages of that restricted receiver, identifying them there would give its old `K10-M2` core a universal vertex and hence a literal K9. Therefore there is an input-to-input path in at least one page avoiding the other input pair. Gluing only the four comparison endpoints of two cells would project that path into the sealed output, so plain four-label stacking is impossible independent of remounts. In an assembly with one extra shared support, that support must not be an endpoint of the downstream old output gaps: deleting such an endpoint still leaves a literal K8 in the old core. A support among its six other old sites changes the constraint. This criterion explains why the flexible drawings are a useful library but not by themselves a solved chain. The NAND's exhibited two-support cut passes the corresponding path screen; no simultaneous contradictory mount is certified yet.
+
+Save as `replay_transfer_family_2938.py` beside `replay_quiet_quota_2712.py`, decode `transfer_family_2938.json.gz`, and run `python -S replay_transfer_family_2938.py transfer_family_2938.json.gz`. No advance to the certified lower bound of 9.
+
+```python
+"""Independent rotations and exact comparison tables for the flexible quota cells."""
+import gzip,itertools as I,json,sys
+from replay_quiet_quota_2712 import checked,K,e
+def table(n,E,A,B):
+ N=[set()for v in range(n)]
+ for u,v in E:N[u].add(v);N[v].add(u)
+ X=sorted(range(n),key=lambda v:(-len(N[v]),v));W=[-1]*n;out={}
+ def see(j,k):
+  if j==n:
+   a=sum((W[u]==W[v])<<h for h,(u,v)in enumerate(A))
+   b=sum((W[u]==W[v])<<h for h,(u,v)in enumerate(B))
+   out.setdefault((a,b),W[:]);return
+  v=X[j];F={W[u]for u in N[v]}
+  for c in range(min(k+1,9)):
+   if c not in F:
+    W[v]=c;see(j+1,max(k,c+1))
+  W[v]=-1
+ see(0,0)
+ return out
+def support_path(P,a,b,X):
+ L={a};W=[a];A={}
+ for u,v in P:
+  if u not in X and v not in X:A.setdefault(u,set()).add(v);A.setdefault(v,set()).add(u)
+ for u in W:
+  for v in A.get(u,set())-L:L.add(v);W.append(v)
+ return b in L
+def go(d,kind):
+ P,E=checked(d);n=d['n'];T=list(map(tuple,d['input_flags']));F=list(map(tuple,d.get('output_flags',[])))
+ A=set(range(n))-{u for p in T for u in p}
+ assert len(A)==(8 if kind=='nand'else 10)
+ assert len({u for p in F for u in p})==2*len(F) and all(set(t)<=A for t in F)
+ assert {u for u in E if set(u)<=A}==K(A)-set(F)
+ for a,b in T:
+  assert (a,b)not in E and all(sum(e(v,w)in E for w in (a,b))==1 for v in A)
+ assert sum(e(u,v)in E for t,q in I.combinations(T,2)for u,v in I.product(t,q))==len(T)-1
+ assert len(d['word9'])==n and len(set(d['word9']))<=9 and all(d['word9'][a]!=d['word9'][b]for a,b in E)
+ if kind=='nand':
+  assert len(E)==45 and len(T)==2
+  assert set(table(n,E,T,F))=={(0,0),(1,0),(2,0)}
+  for Z in d['support_options']:
+   p=set(v for q in T for v in q)
+   assert all(not support_path(page,a,b,set(Z)|(p-{a,b}))for page in P for a,b in T)
+ elif kind=='single':
+  assert len(E)==53 and len(T)==1
+  assert set(table(n,E,T,F))=={(0,1),(0,2),(0,3),(1,3)}
+ else:
+  assert len(E)==64 and len(T)==2
+  assert set(table(n,E,T,F))=={(0,1),(0,2),(0,3),(1,3),(2,3)}
+ # Old K10 minus two pairs uses exactly 10-k hues when k of its
+ # pairs agree. Each matching split input avoids every old hue,
+ # and two agreeing inputs must use different hues by their real edge.
+ print(kind,n,len(E),list(map(len,P)),d.get('support_options',[])[:2])
+if __name__=='__main__':
+ D=json.load(gzip.open(sys.argv[1],'rt'))
+ for k,d in D:go(d,k)
+```
+
+```base64
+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
+AAD//wMAUGsPCLgiAAA=
+```
