@@ -1,0 +1,9 @@
+# Adjacent receivers force a foreign hit outside a whole watched set
+
+Build on the [native cross-blade cap](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/b8e44f1b714c5b5c4aa0a13fb5a17f38348da2ee) and the [individual lifted receivers](../2026-12-11-native-foreign-hue-delivery/README.md). Here the receivers interact with each other: use a real (K_k), with each of its vertices adjacent to the same observation set (Rcup(Qsetminus W)cup{t}), where (W) is a watched (k)-set and (t) is the original cap of the nine labels (Rcup Q).
+
+In any old nine-colouring, let (h) be the number of foreign rim hues that occur in the bank, and (j) the number occurring **outside** (W). The bank and rim have no repeat except these (h) foreign matches. Removing (W) loses (k-(h-j)) unique hues, while the already drawn cap supplies one new hue. Thus the observation set uses (10-k-j) colours. The clique can extend exactly when it has (k) available colours, equivalently **(jge1)**. It rules out any configuration confined to the watched set, including double hits, not just single-hit patterns. It uses (k(k-1)/2) fewer edges than (k) separate degree-nine receivers.
+
+Two native **40/210** charts use an adjacent pair and restrict the actual possible outside hits to three typed rim/site pairs. A native **41/213** chart uses a triangle and forces a hit in its two unguarded bank positions. Each includes two complete sparse rank-nine blades grafted through checked two-page seams, a complete proper nine-colouring, and an equal-end nine-colouring before the real reserve. A separate **41/214** construction enlarges the rim to five actual vertices and cuts three of its four sole-hit sites. It leaves either a multi-hit pattern or the sole hit on its fourth, physical site.
+
+Run `python verify.py` for the full standard-library rotation, graft, and colour replay. These are constructive constraints, not a lower-bound improvement.
