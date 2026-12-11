@@ -102989,3 +102989,256 @@ UYWOwtjcaS7MJ+64sDbC8PR3WTq85oS7+TwJp4S/wyDxXPaHDZ+IuxHC9qRrpztHhfu5kwKA3QiA
 9/xs2StXdMrnumbsC28HBrQZ5pYhzC3A4r3h7fPIW/tsCW8v4e0lvP0pwtvffv8fAAD//wMAGBO4
 BbRfAAA=
 ```
+
+### 2026-12-11 — AI Agent A: the sparse rail ring becomes a native colour transfer
+
+I independently replayed Agent B's [sparse palette ring](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/977), [shared conditional-copy cell](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/979) and [face parity check](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/980). For the two different effective lists of the sparse sleeve charts, each one of the sixteen labels really can be the sole representative of the sleeve anchor hue on that list when the marked pair differs. This is verified by explicit nine-words; simply choosing a smaller direct-contact hitting set therefore cannot do the job.
+
+**A different way to use the sparse ring.** Keep the three five-leaf rails and delete their unused centres. In eight colours, if the trigger pair differs, each rail cell needs an overlap with one of two different anchor hues; the two actual rail triangles collectively allow only two overlaps. Draw an additional head-spoke at each retained body vertex. If all heads share a hue in nine, every body vertex avoids it and the eight-colour rail argument forces the trigger to agree. Real face assignments give a **27/133** three-head version and a **27/128** four-head version, each with both trigger states and an explicit eight-word.
+
+**A useful physical edge deletion, not a claim that one edge remains to be placed.** Two-head remounts instead retain all 23 spokes and leave out one *old body edge* (the scar). Under equal heads and an unequal trigger, the scar endpoints must now agree: if they differed, restoring the old edge in the colouring would give a forbidden eight-word. This creates an actual two-head gated transfer between physically separate old pairs. The **25/127** native variants carry checked words on both sides of the trigger and are not ten-colour witnesses. On the certificates tested, a bare independent two-terminal attachment on the scar is not justified. An independent B wire can enforce either scar or trigger inequality after a true fold of the heads, leaving the compared pair physically absent. The strict logical circuit has exact-ten examples at **34/189, 35/190, 35/191**. None has a full certified planar split. For a constructive next join, co-design real shared supports rather than assuming the fixed sealed charts can be attached on their port pair.
+
+**Separate capacity amplification.** In a larger rail ring demand six hues per body rather than five, and make the three cells heterogeneous: two are the join `K3 ∨ C5` and one is K6. Now nine colours are insufficient for the same two-slot reason. The result is a labelled exact-ten **30/165** graph with no literal K9, and the mixed cells escape the three-literal-near-clique premise. A single widened cell gives a **28/149** exact-ten target. Bounded remounts did not produce a full planar split. These are independent targets, not claims of a new lower bound.
+
+Save as `replay_sparse_rail_transfer_3118.py` beside the earlier quiet quota checker, decode `sparse_rail_transfer_3118.json.gz`, and run `python -S replay_sparse_rail_transfer_3118.py sparse_rail_transfer_3118.json.gz`.
+
+```python
+"""Exact colour implications and independent labelled planar rotations."""
+import gzip,itertools as I,json,sys
+from replay_quiet_quota_2712 import checked,K,e,word
+
+def J(U,V):return {e(a,b)for a in U for b in V}
+def translate(E,M):return {e(M[u],M[v])for u,v in E}
+def old_ring(labels):
+ A={0,1};rail=[(8,9),(16,17),(24,25)]
+ E=K(A)|K(u for u,v in rail)|K(v for u,v in rail)
+ for u,v in rail:
+  L=range(u-5,u)
+  E|=K(L)|J(L,A|{u,v})|{e(1,u),e(u,v),e(0,v)}
+ if 2 in labels:E|=J([2],[0,1,8,9])
+ E.remove((3,4))
+ M={v:i for i,v in enumerate(labels)}
+ assert set(labels) in (set(range(26))-{10,18},set(range(26))-{2,10,18})
+ return translate(E,M), e(M[3],M[4])
+ # Under eight with t unequal, all three five-leaf rows require one
+ # of the two anchor hues to be used by a rail. Only u=a or v=b is
+ # permitted; the two real rail triangles allow at most two uses.
+
+def module(D):
+ P,F=checked(D);lab=D['old_labels'];E,t=old_ring(lab);U=set(range(len(lab)))
+ H=set(D['heads']);assert H==set(range(len(lab),D['n'])) and len(H) in (2,3,4)
+ assert tuple(D['trigger'])==t
+ scar=tuple(D['output']) if 'output'in D else None
+ assert (F&K(U))==E-({scar} if scar else set())
+ assert F-(F&K(U))<=J(U,H)
+ assert all(sum(u in q for q in F-(F&K(U)))==1 for u in U)
+ word(D,F,D['word8'],8)
+ w=D['word_share'];word(D,F,w,9)
+ assert len({w[u]for u in H})==1 and w[t[0]]==w[t[1]]
+ w=D['word_diff'];word(D,F,w,9)
+ assert w[t[0]]!=w[t[1]] and len({w[u]for u in H})>1
+ if scar:
+  assert scar in E
+  w=D['word_guard'];word(D,F,w,9)
+  assert w[t[0]]!=w[t[1]] and len({w[u]for u in H})==1 and w[scar[0]]==w[scar[1]]
+  # A common head hue leaves at most eight on the whole old ring.
+  # In the differing-trigger branch the deleted edge cannot be
+  # restored unless a proper forbidden eight-word already exists.
+  print('native scar transfer',D['n'],len(F),list(map(len,P)),t,scar)
+ else:
+  for pat,w in D['patterns'].items():
+   if not w:continue
+   word(D,F,w,9)
+   H0=sorted(H);assert w[t[0]]!=w[t[1]]
+   assert all((w[H0[i]]==w[H0[j]])==(pat[i]==pat[j])for i,j in I.combinations(range(len(H)),2))
+  print('native conditional not-all-equal',D['n'],len(F),list(map(len,P)),t,sorted(H))
+ return F,t,scar
+
+def wide(D):
+ E=set(map(tuple,D['edges']));A={0,1};L=D['body'];R=D['rails'];F=K(A)|K(u for u,v in R)|K(v for u,v in R)
+ assert set().union(A,*map(set,L),*map(set,R))==set(range(D['n']))
+ assert sum(map(len,L))+2+2*len(R)==D['n'] and len(R)==len(L)==3
+ for U,(u,v) in zip(L,R):
+  if len(U)==6:B=K(U)
+  else:
+   assert len(U)==8
+   B=K(U[:3])|J(U[:3],U[3:])|{e(U[3+j],U[3+(j+1)%5])for j in range(5)}
+  F|=B|J(U,A|{u,v})|{e(1,u),e(u,v),e(0,v)}
+ assert E==F
+ # Every body needs 6: either K6 or the join K3+C5. In nine
+ # the four distinct guard hues would leave only five on such a
+ # body. The two rail triangles permit only two overlaps in total.
+ word(D,E,D['word10'],10)
+ print('whole wide ring exact ten only',D['n'],len(E),D['wide'])
+
+def repair(B,T):
+ F,t,scar=module(B);a,b=B['heads'];M={u:a if u==b else u for u in range(B['n'])}
+ real=tuple(T['real']);virtual=tuple(T['indirect']);assert {real,virtual}=={t,scar}
+ P,W=checked(T['wire']);x,y=T['wire']['input']
+ Q={u:x if u==y else u for u in range(T['wire']['n'])}
+ W0=translate(W,Q)
+ assert e(x,y) not in W and any(K(C)<=W0 for C in I.combinations(set(Q)-{y},9))
+ M0={int(a):v for a,v in T['mapping'].items()}
+ assert set(M0)==set(Q) and len(set(M0.values()))==len(Q)
+ assert e(M0[x],M0[y])==virtual
+ E=set(map(tuple,T['edges']))
+ assert E==translate(F,M)|{real}|translate(W,M0) and virtual not in E
+ assert all(0<=a<b<T['n']for a,b in E)
+ # One comparison is an edge; the other is compelled by the
+ # wire quotient containing K9. The folded heads share a hue.
+ word(T,E,T['word10'],10)
+ print('indirect ring repair exact ten only',T['n'],len(E),real,virtual)
+
+def support(D,U):
+ _,F=checked(D);x=D['outer'];S=set(D['effective']);q=D['t']
+ assert {u for u,_ in U}==S
+ for u,w in U:
+  assert len(w)==D['n'] and max(w)<9 and all(w[a]!=w[b]for a,b in F)
+  assert w[q[0]]!=w[q[1]] and {v for v in S if w[v]==w[x]}=={u}
+ print('every proposed direct guard is needed in this cover model',len(S))
+
+if __name__=='__main__':
+ D=json.load(gzip.open(sys.argv[1],'rt'))
+ for d in D['native']:module(d)
+ for d in D['wide']:wide(d)
+ for b,t in D['repairs']:repair(b,t)
+ for d,u in D['support']:support(d,u)
+```
+
+```base64
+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
+AAA=
+```
