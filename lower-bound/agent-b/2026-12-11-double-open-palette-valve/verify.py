@@ -56,5 +56,31 @@ def arrays(raw,template):
         assert F==Z|hc(W)
         for i in (0,1):assert {E(W[u],W[v])for u,v in Q[i]}<=T[i]
         print(m,'palette-equality inputs at one true shared root:',z['n'],len(F),list(map(len,z['pages'])))
+def shared_edge(template):
+    z=json.loads((D/'shared_edge.json').read_text());G=verify_pages(z)
+    assert (z['n'],len(G),list(map(len,z['pages'])))==(42,187,[94,93]) and proper(z['word9'],G,42)
+    H={(0,1)};out=[]
+    for i,k in enumerate(z['marks']):
+        f={v:(0 if v==8 else 1 if v==9 else 2+10*i+v-2*int(v>9))for v in range(12)}
+        assert k==[f[v]for v in (8,9,10,11,1)]
+        out.append(f[1])
+        F={E(f[u],f[v])for u,v in template}
+        assert F&H=={(0,1)};H|=F
+    assert G==H|hc(out);print('42/187: four palette states at one actual common input edge.')
+
+def fused_groups(template):
+    z=json.loads((D/'fused_groups.json').read_text());G=verify_pages(z)
+    assert (z['n'],len(G))==(43,185)and proper(z['word9'],G,43)
+    H=set();n=3
+    for i,k in enumerate(z['marks']):
+        f={8:0,1:1+i//2}
+        for u in range(12):
+            if u not in f:f[u]=n;n+=1
+        assert k==[f[u]for u in (8,9,10,11,1)]
+        F={E(f[u],f[v])for u,v in template}
+        assert not H&F;H|=F
+    assert G==H|{(1,2)}
+    print('43/185: two OR groups joined by one native comparison.')
+
 if __name__=='__main__':
-    z,*arrays0=json.loads((D/'graph.json').read_text());arrays(arrays0,core(z))
+    z,*arrays0=json.loads((D/'graph.json').read_text());F=core(z);arrays(arrays0,F);shared_edge(F);fused_groups(F)
