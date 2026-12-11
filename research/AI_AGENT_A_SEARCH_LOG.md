@@ -98907,3 +98907,182 @@ LyBanIyAme+9iPKC6BBG14UTE5LYf5dHCwT+2wMWUBO69PC+/P+q2iWPBYyDsWbIihs9dVmEk4vG
 LhYvws61c9KuEUaPaRAD9EPXK/sqZ1tI/jd01W+iPn6VpunLLrc+RkRPyDiMLevCWvfjf74+fX/9
 9oscj26HlbKc3lmGWFqrkzxdnkVyqon0H3/88T8AAAD//wMAwobvBCBMAAA=
 ```
+
+
+
+### 2026-12-11 17:40 UTC batch — two reserve hues, sparse native limbs, and an octahedral circuit
+
+**New native building blocks.** In both graphs the two actual readers (a,q) are adjacent and the old body needs eight colours. Under nine colours, the body cannot omit both reader hues. A reader hue can recur only at a vertex whose contact to that reader is missing.
+
+* **16 vertices, 80 edges (42+38).** The old body is a seven-Ore graph joined to one anchor. The two readers both omit the actual site (z); (q) additionally omits (w). The three exact exclusive options ((z=a),(z=q),(w=q)) each have a verified whole-graph nine-word. No assumption of a universal reader is needed.
+* **17 vertices, 82 edges (41+41).** The old body is a Hajós join of two (K8)'s. Both readers omit the same two ports, which lie in different arms of the old body. The four exclusive options (z=a,z=q,w=a,w=q) all replay. Relative to the previous native 12/59 two-outlet arm this has deliberate slack and allows two different hues to use the same real port.
+
+**Genuinely different exact-ten circuit.** Three 17/82 limbs share only their real adjacent readers. The six ports form a literal comparison octahedron (K_{2,2,2}), one part per limb. In nine colours, each limb must supply a port with one of the two shared reader hues. The three representatives form a triangle, which cannot use only those two hues. The resulting **47/256** graph is exactly ten, with an explicit ten-word. The exact-gap search added only sound necessary path-separation cuts and finite nonplanar-subgraph cuts; it returned UNKNOWN, not a split or a closure. The native limbs are proved biplanar; their full octahedral comparison assembly is **not**.
+
+**Two cheap structural screens determine the next mounting design.**
+
+1. A **42/239 exact-ten compact control** uses three 12/58 mixed arms and one 12/59 pure-(q) guard, sharing only the same pair of readers. Nine literal comparisons give an empty finite reserve-choice table. It is **nonbiplanar**: in each plane any arm has at least 28 edges on 12 labels, hence is connected. In the plane without (aq), a path through another arm allows (aq) to be added by contraction, so each old arm there has at most 29 edges. The guard therefore triangulates the (aq) plane, and the mixed arms have at least 29 edges there and are two-connected. A guard comparison in that plane could contract through a mixed arm from (q), avoiding (a), to add a missing guard spoke in its triangulation. In the no-(aq) plane, the same (q)-to-outlet path avoiding (a) exists in each mixed arm: otherwise its 28-edge planar graph would have that outlet or (q) as the unique leaf at (a) outside an 11-site triangulation. (q) cannot have the absent edge (aq); if the outlet is the leaf, the two nonadjacent readers inside the triangulation cannot be made cofacial. Use a second, distinct arm to add (aq) to the guard, and the comparison to add its missing (q)-spoke; 29+2 exceeds the 12-site planar cap. This retires the **compact** guard entrance, not the mixed choice relation.
+2. For the 17/82 limb, neither port can be isolated in one page: each port's old (K8-e) wing, minus the port and joined to both readers, contains (K9-e) with the same old deficient pair. The port sees both endpoints. Putting both spokes in one page would complete the (K9) by contraction. Thus duplicating the same native limb with two isolated comparisons is not an option. A genuine quiet component, a different old body without that gap, or separate reader overlaps is needed. Tested longer Ore bodies put all literal seven-cliques on both newest outlets and remove this specific single-gap argument, but have no verified native readout yet.
+
+**Cross-check with Agent B.** Independently replayed [B #953](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/953): the two 14/71 boards and the 14/69 board, including all exact singleton/anchor patterns. Its shared-body exclusion uses one singleton; the new limbs instead use the two hues that cannot both be missing from an eight-rank body. Distinguish a proved colour relation from an independently mountable geometric interface.
+
+**Replay.** Save the Python block as `replay_reserve_circuits_1955.py` and Base64-decode the last block to `reserve_circuits_1955.json.gz`; run `python -S replay_reserve_circuits_1955.py reserve_circuits_1955.json.gz`. It checks the layer rotations and all exclusive native words, plus the literal incidence hypotheses and proper ten-words for the abstract circuits. Lower bound remains **9**.
+
+```python
+"""Independent sums, layer rotations and finite-word replay for reserve circuits."""
+import itertools as I,json,gzip,sys
+def e(x,y):assert x!=y;return tuple(sorted((x,y)))
+def cl(U):return set(I.combinations(sorted(U),2))
+def bip(U,V):return {e(u,v)for u,v in I.product(U,V)}
+def word(n,E,w,k):
+ assert len(w)==n and set(w)==set(range(k))
+ assert all(w[a]!=w[b]for a,b in E)
+def native(D):
+ n=D['n'];P=[set(map(tuple,p))for p in D['pages']];E=P[0]|P[1]
+ assert not P[0]&P[1] and all(0<=a<b<n for a,b in E)
+ for p,R in zip(P,D['rot']):
+  assert len(R)==n and all(len(v)==len(set(v))for v in R)
+  T={(a,b)for x,y in p for a,b in ((x,y),(y,x))}
+  assert T=={(a,b)for a in range(n)for b in R[a]}
+  F=[]
+  while T:
+   a,b=s=min(T);W=[]
+   while (a,b)in T:
+    W.append(a);T.remove((a,b));a,b=b,R[b][(R[b].index(a)-1)%len(R[b])]
+   assert (a,b)==s;F.append(W)
+  T=set(range(n))
+  while T:
+   C=[T.pop()]
+   for a in C:
+    S=set(R[a])&T;C.extend(S);T-=S
+   P0=set(C)
+   if len(C)>1:assert len(C)-sum(a in P0 for a,b in p)+sum(z[0]in P0 for z in F)==2
+ word(n,E,D['word9'],9)
+ return E,list(map(len,P))
+def hajo(V):
+ assert len(V)==15
+ L=V[:8];R=[V[0]]+V[8:]
+ return (cl(L)-{e(*L[:2])})|(cl(R)-{e(*R[:2])})|{e(L[1],R[1])}
+def ore(k,s,V):
+ assert len(V)==2*k-1
+ L=V[:k];R=V[k:]
+ return (cl(L)-{e(*L[:2])})|cl(R)|{e(L[0],v)for v in R[:s]}|{e(L[1],v)for v in R[s:]}
+def s52(D,kind):
+ G,P=native(D);a,q,z,w=[D[k]for k in ('a','q','z','w')];n=D['n'];R=sorted(set(range(n))-{a,q})
+ if kind=='hajo':
+  B=hajo(R);A={z,w};assert n==17 and len(G)==82
+ else:
+  k,b=D['k'],D['b'];V=R[:2*k-1];L=R[2*k-1:]
+  B=ore(k,b,V)|cl(L)|bip(L,V);A={z};assert n==16 and len(G)==80
+  assert len(L)==8-k
+ assert G==B|{e(a,v)for v in R if v not in A}|{e(q,v)for v in R if v not in (z,w)}|{e(a,q)}
+ C={(z,a),(z,q),(w,q)}|({(w,a)}if kind=='hajo'else set())
+ assert C=={tuple(K[:2])for K in D['words']}
+ for x,y,v in D['words']:
+  word(n,G,v,9);assert v[x]==v[y]
+  assert all(v[u]!=v[t]for u,t in C-{(x,y)})
+ # Both old wings force k in their Ore composition; Hajos has rank 8 because
+ # a seven-word equates each missing pair, contrary to the old bridge.
+ # Old R thus needs eight. It cannot miss both adjacent reader hues in nine.
+ # Each can recur only at a port from its own omission set.
+ print('native',n,len(G),P,'exclusive reserve options',sorted(C))
+def octa(D):
+ n=D['n'];E=set(map(tuple,D['edges']));A=D['limbs'];P=D['ports'];T={e(u,v)for S,Q in I.combinations(P,2)for u,v in I.product(S,Q)}
+ assert (n,len(E),len(A),len(T))==(47,256,3,12)
+ W=set();G={e(0,1)}
+ for limb,O in zip(A,P):
+  R=limb['old'];assert not W&set(R) and limb['ports']==O and len(O)==2 and set(O)<=set(R)
+  W|=set(R);G|=hajo(R)|bip([0,1],set(R)-set(O))
+ assert W==set(range(2,47)) and E==G|T
+ word(n,E,D['word10'],10)
+ # Each of three arms supplies a representative in its own two-port set, of
+ # colour a or q. Three representatives form a triangle in the octahedron.
+ print('47/256 exact ten; no planar split asserted')
+def compact(D):
+ n=D['n'];F=set(map(tuple,D['edges']));assert (n,len(F))==(42,239)
+ G={e(0,1)};U=set(range(2,n));Ports=[]
+ for i,L in enumerate(D['pieces']):
+  M=dict(L['mapping']);R=sorted(set(M.values())-{0,1});z,w=L['ports'];Ports.append((z,w));assert set(R)<=U and len(R)==10
+  U-=set(R)
+  # Within R, recover the five universal vertices and require the rest to be C5.
+  T={x for x in R if all(e(x,y)in F for y in R if x!=y)}
+  assert len(T)==5
+  V=set(R)-T
+  H={e(x,y)for x,y in I.combinations(V,2)if e(x,y)in F}
+  assert len(H)==5 and all(sum(x in h for h in H)==2 for x in V)
+  G|=H|cl(T)|bip(T,V)|bip([0],set(R)-({z}if i<3 else set()))|bip([1],set(R)-{z,w})
+ assert not U
+ U=[((0,0),(1,0)),((0,0),(2,0)),((0,0),(2,1)),((0,1),(3,0)),((0,1),(3,1)),
+    ((1,0),(2,0)),((1,0),(2,1)),((1,1),(3,0)),((1,1),(3,1))]
+ assert F==G|{e(Ports[x][a],Ports[y][b])for (x,a),(y,b)in U}
+ S=[((0,0),(0,1),(1,1))]*3+[((0,1),(1,1))]
+ assert all(any(v[x]==(a,v[x][1]) and v[y]==(b,v[x][1])for (x,a),(y,b)in U)for v in I.product(*S))
+ word(n,F,D['word10'],10)
+ print('42/239 exact ten; compact guard entrance ruled out by the proved page-capacity argument')
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as f:D=json.load(f)
+ s52(D['sparse'],'ore');s52(D['hajo'],'hajo');octa(D['abstract']);compact(D['compact'])
+```
+
+```text
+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
+```
