@@ -98552,3 +98552,147 @@ AP//AwDixa0SNCUAAA==
 - A single arm with g ≥ 1 guards has 15 vertices, 75+g edges and d = 4−g unguarded sites. Its two-page deficit is d−1 ≤ 2. In either planar page the probe is nonadjacent to all d unguarded sites. A facial boundary containing them and the probe would need at least d+3 boundary steps: the two boundary neighbours of the probe are not unguarded sites (a repeated boundary neighbour still uses two steps). This requires at least d deficit, not d−1.
 - A 15-vertex page with at least 37 edges is connected. If deleting the probe split it into two sets of components each containing at least two vertices, taking their planar graphs with the shared probe would cap the page at 36 edges. Thus all unguarded vertices lie in one component after removing the probe; an isolated leaf created by cutting the probe could only have been its neighbour. In a joint drawing the other arm's active component occupies a single face incident to the probe, so only the unguarded sites on that face can receive cross edges in that page.
 - In a proposed two-layer drawing, pick one left site absent from the occupied face in page 0 and one right site absent from the occupied face in page 1. Their required cross edge has no layer. This applies to separate arms sharing **only** the probe, with these counts, not to a shared-interior or slackened donor. A positive way forward must change that interface or open a larger real face; the complement of two independently drawn local menus is not a drawing.
+
+
+### 2026-12-11 16:40 UTC batch — heterogeneous terminal spokes and a nonclique eight-hue floor
+
+**Certified native constructions, not a lower-bound improvement.**
+
+* **29 vertices, 139 edges (76+63).** An actual five-site central clique separates into an edge dock and a triangle dock. Two disjoint outer Ore bodies of orders 13 and 11, requiring seven and six colours respectively, are joined completely to their own docks. Both stops force complementary palettes in every nine-colouring. The two dock palettes are disjoint; hence the union of the 24 actual outer terminals uses all nine colours. This is a smaller native all-nine terminal body than the previous 36/179 three-spoke substrate, not merely another rotation of it. Its full apex is **30/163, exactly ten, with no certified planar split**.
+* **26 vertices, 116 edges (59+57).** Replace a central clique by the join of an actual triangle and an actual five-cycle. The two edges and one four-site path partitioning the centre receive separate six-clique terminal shells. If the union of shell palettes has size (s\le7) in a nine-word, the centre can use at most (3(s-6)+(9-s)\le5) colours, against its required six. A proper eight-word attains the floor of eight. An adjacent pair reading all 18 terminals yields an **exact-ten 28/153** target but no verified drawing. The floor proof exploits the centre's chromatic number rather than requiring a literal six-clique.
+* **27/146 exact ten, not certified biplanar.** A different design removes a real apex contact on *each* of two outer bodies. Their omitted sites are adjacent. For each possible apex hue used at a dock, a real guard forbids it at the only possible omitted site on the other spoke; for a hue outside both dock palettes, both omissions would take it. This witnesses a route to avoid full terminal coverage. No positive split is claimed.
+
+**Independent cross-checks and design constraints.** Replayed B PR #951's native 12/56 and 12/57 donors and 13/64 conditional receiver. For B #952, independently checked the K9-contraction witnesses generating the 82 clauses on the 29/161 induced core and solved those clauses as UNSAT. This closes the old 37/207 full three-spoke apex, not the new two-spoke or omitted-contact architectures. An Ore composition of two nonbiplanar operands cannot be biplanar: if there is a root-to-root path in either inherited split-pole page, it contracts to restore the first operand's deleted edge; otherwise identify the two roots separately within each split-pole page (they are in different components), recovering the second operand. The analogous Hajós rule follows by checking connectivity to the bridge endpoint in the bridge's page: if connected, the other operand's edge is restored by contraction; if disconnected, the original deleted edge can be restored between components. Thus a construction by iterated compositions starting only from nonbiplanar cliques will not supply a native seed.
+
+**Constructive next test:** co-design the docking and omission vetoes to use real shared boundaries, rather than trying repeated full-apex layouts. A valid endpoint remains the same graph with both independent certificates. The lower bound remains **9**.
+
+**Portable certificate.** Save the next Python block as `replay_mixed_and_nonclique_1662.py`, Base64-decode the following block to `mixed_and_nonclique_1662.json.gz`, then run `python -S replay_mixed_and_nonclique_1662.py mixed_and_nonclique_1662.json.gz`. The checker audits both page partitions via component-wise facial rotations, explicit colouring words, and the incidence hypotheses for the displayed arguments.
+
+```python
+"""Portable independent colour and planar-rotation checks for the changed spoke architectures."""
+import itertools as I,json,gzip,sys
+
+def ed(a,b):
+ assert a!=b
+ return (a,b)if a<b else(b,a)
+def cl(P):return set(I.combinations(sorted(P),2))
+def bip(A,B):return {ed(u,v)for u,v in I.product(A,B)}
+def colors(n,E,w,k):
+ assert len(w)==n and set(w)==set(range(k)) and all(w[a]!=w[b]for a,b in E)
+def pages(D,w,k):
+ P=list(map(lambda p:set(map(tuple,p)),D['pages']));n=D['n'];assert not P[0]&P[1]
+ for p,R in zip(P,D['rot']):
+  assert len(R)==n and all(len(v)==len(set(v))for v in R)
+  T={(u,v)for a,b in p for u,v in ((a,b),(b,a))}
+  assert {(u,v)for u in range(n)for v in R[u]}==T
+  F=[]
+  while T:
+   u,v=s=min(T);W=[]
+   while (u,v) in T:
+    W.append(u);T.remove((u,v));u,v=v,R[v][(R[v].index(u)-1)%len(R[v])]
+   assert (u,v)==s;F.append(W)
+  U=set(range(n))
+  while U:
+   W=[U.pop()]
+   for u in W:
+    S=set(R[u])&U;W.extend(S);U-=S
+   if len(W)>1:
+    D0=set(W)
+    assert len(D0)-sum(u in D0 for u,v in p)+sum(a[0]in D0 for a in F)==2
+ E=P[0]|P[1];colors(n,E,w,k);return P,E
+def ore(H,k,b):
+ assert len(H)==2*k-1
+ A=H[:k];B=H[k:]
+ # Under k-1 colours the nonadjacent left endpoints agree;
+ # the right K_{k-1}, all avoiding that one hue, is then impossible.
+ return (cl(A)-{ed(A[0],A[1])})|cl(B)|{ed(A[0],u)for u in B[:b]}|{ed(A[1],u)for u in B[b:]}
+def cycle5(T):
+ assert len(T)==5
+ return {ed(u,v)for u,v in zip(T,T[1:]+T[:1])}
+
+def mixed(D):
+ P,E=pages(D,D['word9'],9);n=D['n'];assert (n,len(E),list(map(len,P)))==(29,139,[76,63])
+ A,B=D['groups'];H,J=D['terminals'];K1,b1,K2,b2=D['source']
+ assert [K1,K2]==[7,6] and (len(A),len(B),len(H),len(J))==(2,3,13,11)
+ assert len(set(A+B+H+J))==n
+ R=cl(A+B)|ore(H,7,b1)|ore(J,6,b2)|bip(A,H)|bip(B,J)
+ assert E==R
+ # The respective outer palettes are exactly the complements of
+ # two disjoint nonempty center palettes in every proper nine-word.
+ colors(n+1,E|{(v,n)for v in H+J},D['word9']+[9],10)
+ print('29/139 native, all nine hues spread over the 24 terminals; its 30/163 apex is abstract exact ten')
+
+def foil(D,T):
+ P,E=pages(D,D['word8'],8);assert (D['n'],len(E),list(map(len,P)))==(26,116,[59,57])
+ H=list(range(3));C=list(range(3,8));Q=cl(H)|cycle5(C)|bip(H,C)
+ assert D['groups']==[[0,1],[2,3],[4,5,6,7]]
+ assert len(set(sum(D['terminal'],[])))==18
+ F=Q
+ for a,b in zip(D['groups'],D['terminal']):
+  assert len(b)==6;F|=cl(b)|bip(a,b)
+ assert E==F
+ # The nonclique central K3 joined to C5 needs six hues. At union size k<=7
+ # the three center groups together have at most 3(k-6)+(9-k)<=5 choices.
+ E1=E|{(26,27)}|bip(sum(D['terminal'],[]),(26,27))
+ assert E1==set(map(tuple,T['edges'])) and len(E1)==153
+ colors(28,E1,T['word10'],10)
+ print('26/116 native eight-hue floor; 28/153 opposing ceiling abstract ten only')
+
+def guarded(D):
+ n=D['n'];A,B=D['center'];H,J=D['bodies'];x,y=D['omitted'];q=D['probe'];k=D['coretype']
+ E=set(map(tuple,D['edges']));assert len(set(A+B+H+J+[q]))==27==n and (len(A),len(B),len(H),len(J))==(2,3,13,8)
+ L=ore(H,7,k)|cl(J[:3])|bip(J[:3],J[3:])|cycle5(J[3:])
+ L|=cl(A)|cl(B)|bip(A,H)|bip(B,J)|bip(set(H+J)-{x,y},[q])|{ed(x,y)}
+ assert L<=E and x in H and y in J
+ for a in A:assert ed(q,a)in E or ed(a,y)in E
+ for b in B:assert ed(q,b)in E or ed(b,x)in E
+ for a,b in I.product(A,B):
+  assert ed(a,b)in E or ed(q,a)in E or ed(q,b)in E
+ # In nine colours each outer body fills its center's complement.
+ # If q uses an A-colour, its only possible occurrence in J is y;
+ # the corresponding real veto forbids it. Analogous for B.
+ # Any other q-colour must occur at both omitted x and y, which are adjacent.
+ colors(n,E,D['word10'],10)
+ print('27/',len(E),': exact ten with real omissions on both spokes (no geometry asserted)',sep='')
+
+if __name__=='__main__':
+ D=json.load(gzip.open(sys.argv[1],'rt'))
+ mixed(D['mixed']);foil(D['floor'],D['foil']);guarded(D['guarded'])
+```
+
+```text
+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
+AAA=
+```
