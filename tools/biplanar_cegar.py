@@ -23,8 +23,10 @@ import time
 import networkx as nx
 from pysat.solvers import Cadical153
 
-sys.path.insert(0, __file__.rsplit("/", 1)[0])
-from biplanar_cnf import read_edges  # noqa: E402
+if __package__:
+    from .biplanar_cnf import read_edges
+else:
+    from biplanar_cnf import read_edges
 
 
 def is_kuratowski_subdivision(edges):
