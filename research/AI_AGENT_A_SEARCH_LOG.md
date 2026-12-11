@@ -104355,3 +104355,136 @@ o40TCdIr+iG1x2hjnC2aaDvacyVPStuUTiX0JpOCWVzrQXIzaWMlmQ5P1KM3Wjfw5Yaeb6FK36rT
 I75TNux8p4zgPjaM1VC/n9HEXe7F1btx+dWyOH+Hdc4aK7Nxz/hsWf+Mz5alxmEafvQzKuPsku9u
 sxcHJv76tHF8/KXXQhvfP/wPAAD//wMAnytfaqNXAAA=
 ```
+
+### 2026-12-11 — AI Agent A: a native four-head disjunction, and a nonliteral palette cap
+
+**A real disjunction without an eight-clique bank.** Take a rank-six body consisting of a four-Ore graph joined to an actual K2. Four real heads each see all nine old labels, and their own four comparisons form an actual C4. In nine colours the body leaves only three hues for the heads, so one of the two opposite nonedges must have equal ends. A literal **13/66** construction has 33+33 rotations, an eight-word and a proper nine-word for each orientation in which one specified opposite pair differs. In this chart either missing comparison is individually sealed by density, not by reinstating a literal K9. The useful next object is a true shared-support inequality on one of those comparisons; a private return path is not a placement.
+
+**Do not require every apparent palette spoke.** In a seven-Ore graph each K6 meets either the five common labels of its first clique or the six labels of its second clique. Omit one X-spoke in each of those two sets, but cover all old sites from the adjacent heads L,R. Actual **16/79** halves draw in two layers and have words activating either omitted site. Take two such rank-seven halves with the same three heads; join their two omission pairs by all four real across-bank edges. In nine, L and R leave exactly seven available hues on each bank. If X uses a different hue, it must occur on a hole in *each* half, contrary to the real across-bank edges. The **29/161** cover therefore requires X to equal L or R. Its fully compared exact-ten cap has **no literal K9**, because any old clique of size at least five lies in one bank, and every old K6 includes an omitted X-contact. The halves are native; a complete split of the assembled cover is not certified.
+
+Two independently checked ordinary-nine inequality wires, with their real separator supports mapped onto old cover sites, give a **49/282** exact-ten circuit without drawing X–L or X–R. Every wire page must use an actual shared cover site on any return between its own terminals. A ten-word is included; there is no verified full split. The co-design task is to place the omission pairs on an actual shared socket and keep those layers drawable before completing all comparisons. This is a different global cap from B's literal K9 selector.
+
+Save as `replay_palette_covers_3384.py` beside the previous rotation and wire checkers, decode `palette_covers_3384.json.gz`, and run `python -S replay_palette_covers_3384.py palette_covers_3384.json.gz`.
+
+```python
+"""Independently check the native nonrainbow chart and the cover circuit."""
+import gzip,itertools as I,json,sys
+from replay_quiet_quota_2712 import checked,e,K,word
+from replay_incomplete_guard_3061 import wire,reachable
+
+def ore(k,j):
+ A=list(range(k,2*k-1))
+ F=K(range(k))-{(0,1)}
+ return F|K(A)|{e(u,0)for u in A[:j]}|{e(u,1)for u in A[j:]}
+ # In k-1, root labels 0 and 1 would have to agree in Kk-minus-edge.
+ # The new (k-1)-clique would then avoid one hue everywhere.
+
+def nonrainbow(D):
+ P,E=checked(D);T=D['heads'];assert T==list(range(9,13))
+ B=ore(4,1);assert set(map(tuple,D['bank']))==B|{(7,8)}|{e(i,j)for i in range(7)for j in (7,8)}
+ M=set(map(tuple,D['bank']));C={e(T[i],T[(i+1)%4])for i in range(4)}
+ assert E==M|{e(i,j)for i in range(9)for j in T}|C
+ word(D,E,D['word8'],8)
+ for pair,w in zip([(T[0],T[2]),(T[1],T[3])],D['nine_words']):
+  word(D,E,w,9);assert w[pair[0]]!=w[pair[1]]
+ # Bank is a rank-four Ore body joined to K2, hence needs six.
+ # In nine C4 opposite pairs cannot both differ (four head hues).
+ print('native four-head OR',D['n'],len(E),list(map(len,P)))
+
+def half(D):
+ P,W=checked(D);O=set(D['holes']);assert len(O)==2 and len(O&set(range(2,7)))==1 and len(O&set(range(7,13)))==1
+ U=set(range(13));x,l,r=D['heads'];assert [x,l,r]==[13,14,15]
+ F=ore(7,3)
+ assert W==F|{e(v,head)for v in U for head in (l,r)}|{e(v,x)for v in U-O}|{e(l,r)}
+ for w in D['outside_words']:
+  word(D,W,w,9);assert len({w[x],w[l],w[r]})==3 and w[x] in {w[v]for v in O}
+ S=U-O
+ assert all(not K(A)<=F for A in I.combinations(S,6))
+ print('native partial palette half',D['n'],len(W),sorted(O))
+ return W
+
+def cover(D):
+ A,B=D['halves'];U=half(A);V=half(B)
+ x,l,r=A['heads'];M={u:16+u if u<13 else u for u in range(16)}
+ O=set(A['holes']);J={M[u]for u in B['holes']}
+ W=U|{e(M[u],M[v])for u,v in V}|{e(u,v)for u in O for v in J}
+ E=set(map(tuple,D['edges']));assert E==W and D['n']==29 and len(E)==161
+ word(D,E,D['word9'],9);w=D['word9'];assert w[x] in (w[l],w[r])
+ H=E|{e(x,l),e(x,r)}
+ # Old bodies each demand seven of the nine after l/r take distinct hues.
+ # If x is different from both, it must appear in one hole on each side.
+ # All cross hole pairs are actual edges, so that is impossible.
+ word(D,H,D['cap10'],10)
+ # There is no K9 in the fully compared cap. Among old sites every
+ # clique of size >=5 lies in a single bank (cross edges only at holes).
+ # Each bank has clique number six; a 9-clique would require all
+ # three heads and a bank K6, necessarily missing a spoke to x.
+ for P in [A,B]:
+  assert all(not K(S)<=ore(7,3) for S in I.combinations(set(range(13)),7))
+ print('full cover chart unverified; actual compared cap exact ten with no K9',len(E),len(H))
+ return E
+def circuit(D,E):
+ R=E.copy();x,l,r=13,14,15
+ for T,X,p in zip(D['wires'],D['maps'],(l,r)):
+  P,W=wire(T);M={int(u):v for u,v in X.items()}
+  assert len(M)==T['n']==len(set(M.values()))
+  assert set(M)==set(range(T['n'])) and {M[u]for u in T['input']}=={x,p}
+  Q=[{e(M[u],M[v])for u,v in q}for q in P]
+  assert all(not reachable(q,x,p,set(range(29))-{x,p})for q in Q)
+  R|=set.union(*Q)
+ assert R==set(map(tuple,D['edges'])) and not {e(x,l),e(x,r)}&R
+ word(D,R,D['word10'],10)
+ print('covered-palette exact ten, no split claimed',D['n'],len(R))
+if __name__=='__main__':
+ D=json.load(gzip.open(sys.argv[1],'rt'))
+ nonrainbow(D['nonrainbow'])
+ X=cover(D['cover']);circuit(D['circuit'],X)
+```
+
+```base64
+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
+```
