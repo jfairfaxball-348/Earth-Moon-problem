@@ -96303,3 +96303,36 @@ OpShUfbNmm4WMEtwSTTzhCUq8BR+ewCY8AGVUicex/xMM+1ESeRn3XpP72KHPybuIcrFnsDq0WZW
 DmnDCG+5YqYlDASOwtzd0+Hb7cu9JizoxqE1/Xw4PNx+OR5+v/8Tq/V4eN3f7V/3MvGinDc3f9/8
 H9fSoFW1RQAA
 ```
+
+
+#### Late constructive result in the same wake: real two-reserve shield
+
+A native **13/63** wire (32+31) removes the single-reserve obstruction above. Repartition the 12/59 named selector so its real name edge can also be inserted in the opposite page. Split its outlet across the two sheets, then on each sheet insert the otherwise quiet terminal as a degree-two vertex attached only to the two name sites. The name edge is real on one sheet only. Both terminals are adjacent to **both actual old reserve sites** in the graph, but deleting those two sites disconnects the terminals on **both** sheets. This is certified by the supplied rotations and the two degree-two checks. The old Sulanke body is unchanged and covered by the union of their neighbours, so the ports differ in every proper nine-colouring. A proper nine-word is included.
+
+This is a new native replacement for a one-reserve wing, not a claim that the full four-reserve frame is drawn. For a new construction, give two opposite tip wires their own pair of genuine old reserves before drawing the inter-frame fans; place the four receiver-side interface roles while the names' edge is available. The previous one-reserve outside-path argument cannot simply contract this wire once both old names are kept in the host.
+
+Decode the following gzip Base64 as JSON. Independent replay using the two scripts above:
+
+```python
+from replay_virtual_spare_frames_1010 import split, edge, colour
+from replay_opposed_palettes_1140 import sulanke, reach
+import json
+d=json.load(open("literal_double_reserve_wire_12264.json"))
+P,E=split(d); r,s=d["reserves"]; p,q=d["ports"]; V=set(range(11))
+sulanke(E,V); colour(13,E,d["word9"],9)
+assert list(map(len,P))==[32,31] and edge(r,s) in E and edge(p,q) not in E
+assert all(edge(a,b) in E for a in (r,s) for b in (p,q))
+assert all(edge(v,p) in E or edge(v,q) in E for v in V)
+assert all(q not in reach(page,p,{r,s}) for page in P)
+assert all(sum(t in e for e in P[j])==2 for j,t in enumerate((q,p)))
+```
+
+```text
+H4sIAAAAAAACA01Uy2rDQAz8FeNzDqv1Prz9FZNDoaa3OjihPZT+e1ejkW0IzEbS6DVKfsev8W2Q
+6TaMj/fP9dm/LMsSbkO83wbFiViITVFo71iJEvwh+oiM6JiJhViJM9GY0Zm9lUTMxEpsRGMkBiSm
+Su7IrJXpyGR2FIxVaKhec3Zq8xAJ8OlTpxZOn4iZWIkz0bKEIwv3KGQKmcIOhUxhQ5Fx8Zy1EGef
+PXLWQqzE5juInLX6zL4Um7UwV/HQetlG8G1E30bfQX+O+/ay01AhO4HyQgyNOleheplFPT1XPqUP
+YHZDIs/vx3j5VBKTIrpXixchkSQetwbnRGe0rInjZcvRU9ltCgpOqD4zSYVNPKd2Z6ILYpSfbKCL
+6taHucpFwrO0XO67gR/MWHhLviJzhEM79DczKPm6tHg4DsA4fkKC9Mmm5yLCqX6johNqJ80DQR/b
+/sKvHW1EaLw+1/3b/gPIHH+2/aMhDGRb8oQKBY1WfIr1ff/7BwIyBA1QBAAA
+```
