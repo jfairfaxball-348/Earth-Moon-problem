@@ -1,0 +1,10 @@
+# A lean three-hit transmitter and two physical transport alternatives
+
+These are new native 66-vertex assemblies with two intact **29/134 one-way donors** from [the sparse mounting checkpoint](../2026-12-11-sparse-one-way-donor/README.md). All have an actual reserve at **10–11** and a proper equal-end nine-colouring before that edge is inserted.
+
+* **66/320 lean transmitter.** An actual reference triangle is adjacent to every member of a five-clique and a disjoint four-clique. Its three hues leave at most six for the two cliques, so their palettes intersect in **at least three distinct hues** in every ordinary nine-colouring. Consequently both disjoint pairs of bank sites must contain a hit. Eight actual cross contacts type the interface: rim 0 is excluded from the whole bank, and rim 1 from the first half. The two full donors mount after the core is built. This statement follows from the actual cliques, not a solver's list of sampled colourings.
+* **Two 66/319 spare-conflict cores.** The adjacent universal receivers both see the rim, the bank and the old cap. If the rim and bank use only two common hues and the old cap adds a fresh hue, those receivers each see eight hues and are forced to the same ninth colour. They cannot be adjacent in that case. The tightly drawn version with every old cap/bank contact has a literal K9; open one actual contact instead. The resulting exact implication is **three or more shared hues, or the endpoints of the opened contact have the same colour**. The first chart opens the cap–5 contact; the second opens the bank contact 5–8. In each chart, the supplied witness for the two-hit case actually transports a hue across that absent contact, while a separate ordinary nine-word uses three hits.
+
+The disjunction is the useful interface: a complementary module must veto the transport condition without physically restoring the contact that creates K9. Neither result changes the lower bound.
+
+Run `python verify.py` to check the spherical rotations, both full labelled donor grafts, the actual observer edges, and all before/after words with the standard library.
