@@ -102173,3 +102173,175 @@ SPladi1j58vMm6dGL+U2GcpthWxuitx2gvGwDOqWkblbBeiXTsn2fntk8ftGPOjquPAz4vtZ3FjF
 +66O+zfiya6OK8/kAVydD/iK1OiXpkTDTpzqLuQbFqnNMaW5TGW6jZRmnY8IFgsg2/b0/vF4vP9h
 YDWcPfjHzcP4pMp5rX8VWT+D6qNwsX/78vL25b8AAAD//wMAZKJz0B1GAAA=
 ```
+
+#### Follow-on: two required ports at saturation, and named-hue pockets
+
+**Two non-concentric cap charts now combine on the same actual body.** In the preceding 18/77, three matching ports had to include one specified port. Geometry-first edge trades yielded **18/89** where the only four possible three-match sets are those containing **both 0 and 5**. An independent **18/95** chart instead requires **both 1 and 3** at saturation. All four allowed triples for each graph and all sixteen exclusions are checked by the exact nine-clique reader-list replay. Also included are two thinner non-concentric single-pivot charts, **18/78** and **18/79**. These are native biplanar constraints; all these graphs still admit nine colours. The point of the two-pivot chart is that a useful receiver now need address only two fixed ports, not every possible combination.
+
+**One named hue, several real outlets.** A rank-eight private body completely avoids a universal observer's hue. Join a distinct named site to that observer and to the body outside a pocket (W). In every nine-word the body uses all eight remaining hues, so the named site's hue must be used in (W). The twelve native drawings include **12/59** with two outlets, **12/58** with three, and sparser **15/75** with four; the payload also includes two **12/58** two-hole charts with one real palette comparison added and all four surviving match modes replayed. This provides positive conditional interfaces without assuming that a virtual comparison can be drawn.
+
+**Sparse star composition and the support it needs.** To construct exact ten abstractly, use a central named pocket and one leaf pocket for each of its outlets (u_i); all blocks use the same named vertex (x) but may have different universal observers. Join (u_i) to all outlets of its assigned leaf. Each (u_i) must then avoid (x)'s hue, since its leaf uses that hue on one of those outlets. The central pocket requires the opposite. Ten colours suffice: use a new hue at (x), another at the observers, and eight on each private body. Permute the eight leaf hues so the central (u_i)'s hue avoids its leaf pocket.
+
+For **private leaves sharing only (x)**, there is an exact geometry test that explains why merely adding leaves will not help. In a proposed two-page drawing, ask for each leaf whether some cross edge to (u_i) has a leaf-side path to (x) in its own page. If every leaf does, contract those private paths simultaneously, completing all the missing (x u_i) edges in the central chart. Otherwise, every cross-contacted outlet of some leaf is outside the component of (x) in its assigned page. Restrict to that leaf plus (u_i), and identify (u_i) with (x) in each page by a one-vertex gluing of disconnected components. This completes that leaf's missing root comparisons instead. Thus the one-root star can only work if a constituent pocket can independently close. This does not apply to genuine shared support. For two-site overlap ({x,s}), a 12/59 leaf has both pages too dense for a cut vertex, so it still offers a leaf path to (x) avoiding (s) on each contacted page. The useful next interface is a slacker leaf whose **actual shared (s)** separates the pocket from (x) in the receiving page. A bounded first graft has not yet mounted such a support cut.
+
+Save as `replay_named_caps_2851.py` alongside the preceding `replay_two_hole_splices_2813.py` and `replay_quiet_quota_2712.py`. Decode the last block to `named_caps_2851.json.gz` and run `python -S replay_named_caps_2851.py named_caps_2851.json.gz`.
+
+```python
+"""Check the native two-centre saturation and one-hue pocket relations."""
+import gzip,itertools as I,json,sys
+from replay_quiet_quota_2712 import checked,K,e,word
+from replay_two_hole_splices_2813 import rank8,chart
+D=json.load(gzip.open(sys.argv[1],'rt'));B=D['icosa'];P,E=checked(B)
+H=list(map(tuple,B['holes']));assert E==K(range(12))-set(H)
+for d in D['saturation']:
+ Q,F=checked(d);k=d['orient'];n=d['n']
+ assert n==18
+ A=[h[k>>i&1]for i,h in enumerate(H)]
+ B0=[h[1-(k>>i&1)]for i,h in enumerate(H)]
+ M={a:12+i for i,a in enumerate(A)}
+ T=[(a,M[a])for a in A]
+ assert [list(p)for p in T]==d['flags'] and B0==d['partner']
+ R=P[0]|{e(M.get(a,a),M.get(b,b))for a,b in P[1]}|{e(x,y)for x,y in zip(A,B0)}|{e(M[x],y)for x,y in zip(A,B0)}
+ assert R<=F
+ # With four equal ports, the six unsplit poles and four merged
+ # virtual poles form a clique of ten colours (no physical K10 claim).
+ def list_solutions(S):
+  fixed={v:i for i,v in enumerate(B0)}
+  for i,j in enumerate(S,6):
+   a,b=T[j];fixed[a]=fixed[b]=i
+  if any(a in fixed and b in fixed and fixed[a]==fixed[b]for a,b in F):return 0,None
+  U=sorted(set(range(n))-set(fixed));K0=[{v}for v in B0]+[set(T[j])for j in S]
+  assert all(any(e(a,b)in F for a in x for b in y)for x,y in I.combinations(K0,2))
+  R0=[{k if a==u else a for a,k in F if u in (a,k)}for u in U]
+  Z=[set(range(9))-{fixed[v]for v in p if v in fixed}for p in R0]
+  A0=[(i,j)for i,j in I.combinations(range(len(U)),2)if e(U[i],U[j])in F]
+  out=0;w0=None
+  for W in I.product(*Z):
+   if any(W[a]==W[b]for a,b in A0):continue
+   out+=1
+   for u,v in zip(U,W):fixed[u]=v
+   w0=[fixed[x]for x in range(n)]
+   assert all(w0[a]!=w0[b]for a,b in F)
+   assert {i for i,(u,v)in enumerate(T)if w0[u]==w0[v]}==set(S)
+  return out,w0
+ W={S for S in I.combinations(range(6),3)if list_solutions(S)[0]}
+ assert W==set(map(tuple,d['saturated']))
+ assert len(W) in (4,10)
+ if len(W)==4:
+  C0=set.intersection(*map(set,W))
+  assert len(C0)==2 and W=={S for S in I.combinations(range(6),3)if C0<=set(S)}
+ word(d,F,d['word9'],9) if len(set(d['word9']))==9 else None
+ assert all(d['word9'][a]!=d['word9'][b]for a,b in F) and len(set(d['word9']))<=9
+ print('oriented saturation',n,len(F),sorted(set.intersection(*map(set,W))),len(W))
+for d in D['named']:
+ F,n=rank8(d);P,E=checked(d);x=d['named'];y=d['reserve'];H=set(d['holes'])
+ assert {x,y}=={n,n+1} and d['n']==n+2
+ assert E==F|{e(v,y)for v in range(n)}|{e(v,x)for v in range(n)if v not in H}|{e(x,y)}
+ word(d,E,d['word9'],9)
+ assert any(d['word9'][v]==d['word9'][x]for v in H)
+ # The private rank-eight body avoids y's hue and uses all eight others.
+ # The distinct hue of x must therefore be used inside H in any nine.
+ print('named hue pocket',d['n'],len(E),len(H))
+for v in D['capped']:
+ d=v['source_data'];E0=chart(d);P,E=checked(v)
+ A=d['n']-2;u,w=d['holes']
+ J=[(u,A),(u,A+1),(w,A),(w,A+1)]
+ assert v['flags']==[list(p)for p in J]
+ assert e(u,w)in E and E==E0|{J[1]} and v['added']==2
+ states={1,4,8,9}  # zero excluded by rank, and both ends of each actual edge differ
+ assert set(map(int,v['states']))==states
+ for s,c in v['states'].items():
+  assert len(c)==d['n'] and all(c[a]!=c[b]for a,b in E) and all(0<=z<9 for z in c)
+  assert sum((c[a]==c[b])<<i for i,(a,b)in enumerate(J))==int(s)
+ print('one real cap, four exact modes',v['n'],len(E))
+```
+
+```base64
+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
+```
