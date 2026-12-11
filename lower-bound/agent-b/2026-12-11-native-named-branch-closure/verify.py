@@ -42,6 +42,7 @@ def main():
         'seed_named3':('seed',3,(30,40)),
         'emitter_named6':('emitter',6,None),
         'pair_named7':('two_list_pair',7,None),
+        'seed_binary':('seed',(3,6,7),(30,43)),
         'seed_named57':('seed',(5,7),None),
     }
     for label,g in D['children'].items():
