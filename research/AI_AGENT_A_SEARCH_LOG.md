@@ -104488,3 +104488,101 @@ zd7ou2dvP0PaFv5K2hZ/hj1huk+L0+3Ai3O3vz1xGzficYMIT6dtAXd0tNgl1Clf07bXtO01bXtN
 pT4V1/X2D62+u6HedXUIedfVEVSH1PlU56dKKrtcSWUzVFKzQzlOpFypzCySNqpYgthoYhliM8QG
 4x1VLplcNrnsVSAHFcikApl1oWxyGXIZcrl8+eXLl/8BAAD//wMA38sSgFcwAAA=
 ```
+
+### 2026-12-11 — AI Agent A: two coupled comparisons and a native single outlet
+
+**Several comparisons can share the same real support.** Independently replayed selected smaller subgraphs of B's 17/83 wire. A **14/66** drawing retains two forced inequalities sharing their actual root. A **15/72** drawing retains two disjoint forced inequalities in one real two-page block. Each claim has a nine-word and a separate no-nine replay of the corresponding identified quotient. These are useful alternatives to allocating two private copies of a comparison gadget.
+
+**Actual edge exchanges let the rail donor carry a useful head pair.** Geometry-first exchanges within 22/104 native charts retained exact rank nine while opening more physical face contacts. Native **24/125** constructions now give two real heads whose spokes cover every old body site except a specified single output. Equal heads are possible; if they agree, the sole uncovered old output necessarily copies their hue, or the entire old body would avoid it and use only eight. The output can be at different old sites in the checked charts. Identifying the input labels gives exact-nine **23/125** graphs with a permanently forced equality, but those quotients do not yet have certified planar splits. Do not assume the identification is geometrically valid because the original two-head chart is planar on both pages. The next native test is to draw the outlet guard through an actual edge trade, or attach the two independently available head roles at genuine shared support.
+
+Save as `replay_exchanged_hue_copy_3465.py` beside `rank_replay_dsatur_3242.py` and the earlier quiet-quota checker, decode `exchanged_hue_copy_3465.json.gz` and run `python -S replay_exchanged_hue_copy_3465.py exchanged_hue_copy_3465.json.gz`. No ten-colour biplanar witness is claimed.
+
+```python
+"""Exact rank and planar checks for exchanged donors and coupled comparisons."""
+import gzip,json,sys
+from replay_quiet_quota_2712 import e,checked,word,K
+from rank_replay_dsatur_3242 import analyse
+
+def fold(E,n,a,b):
+ assert e(a,b)not in E
+ V=sorted(set(range(n))-{b});M={v:i for i,v in enumerate(V)};M[b]=M[a]
+ return {e(M[u],M[v])for u,v in E},M
+
+def run(D):
+ for W in D['coupled']:
+  A=W['chart'];P,E=checked(A);n=A['n'];word(A,E,A['word9'],9)
+  assert E==set(map(tuple,W['edges']))
+  counts=[]
+  for a,b in W['unequal']:
+   F,M=fold(E,n,a,b)
+   w,j=analyse(n-1,F);assert w is None;counts.append(j)
+  print('native coupled inequality',n,len(E),W['unequal'],counts)
+ for Z in D['outlets']:
+  B=Z['donor'];D=Z['target'];P,F=checked(B);Q,E=checked(D)
+  m=B['n'];a,b=D['heads'];u=D['outlet'];U=set(range(m))
+  assert {a,b}==set(range(m,D['n'])) and u in U and E&K(U)==F
+  T=E-F
+  assert T<={e(v,x)for v in U for x in (a,b)}
+  assert all(sum(v in q for q in T)==(v!=u)for v in U)
+  word(B,F,B['word9'],9);v,k=analyse(m,F,8);assert v is None
+  word(D,E,D['word9'],9);w=D['word_equal'];word(D,E,w,9);assert w[a]==w[b]==w[u]
+  # If a,b agree and u avoids that hue, then the whole old donor
+  # would have only eight available colours.
+  print('exchanged native donor and single outlet',m,len(F),D['n'],len(E),u,k)
+  if Z.get('quotient'):
+   C=Z['quotient'];H,M=fold(E,D['n'],*C['fold'])
+   assert H==set(map(tuple,C['edges'])) and e(M[a],M[u])==tuple(C['forced_equal'])
+   word(C,H,C['word9'],9)
+   print('forced equality upon actual label quotient, split unproved',C['n'],len(H),C['forced_equal'])
+if __name__=='__main__':run(json.load(gzip.open(sys.argv[1],'rt')))
+```
+
+```base64
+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
+```
