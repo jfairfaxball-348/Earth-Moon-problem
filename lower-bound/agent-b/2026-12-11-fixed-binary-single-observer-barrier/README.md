@@ -1,0 +1,9 @@
+# A single new vertex cannot close the named branch of the fixed binary reserve
+
+For the literal **48/232** binary board in the [native branch-closure checkpoint](../2026-12-11-native-named-branch-closure/README.md), normalize the actual frame 31–38 to colours 0–7. With the actual reserve 30–31 present, old vertex 30 can use named hue 5 or spare hue 8. Add one vertex with any subset of old neighbours, leaving every old edge unchanged. **If an equal-end proper nine-colouring still exists before inserting the reserve, a proper nine-colouring still exists after insertion with old vertex 30 using hue 5.** This does not assume planarity of the new contacts, and it does not cover a change in the old edges or several interacting new vertices.
+
+For an equal-end before-word (p), let (h) be the new vertex's hue. The new vertex's neighbours avoid (S=p^{-1}(h)). If a full old post-word (q) in mode 5 has a whole colour class (T=q^{-1}(c)subseteq S), then the new vertex can take (c) in (q). The certificate stores **56 explicit old post-words with marked classes**. For each of the nine (h), a finite SAT implication confirms that there is no normalized equal-end before-word avoiding containment of all 56 classes.
+
+Run `python verify.py` with `python-sat`: it replays the actual layers, checks each explicit post-word and its entire marked class, and solves all nine implications with MiniSat. For separate proof generation and replay, run `python verify.py --drat-trim /path/to/drat-trim`: Glucose generates the nine DRUP proofs and the independent checker validates reverse unit propagation. The large generated proofs are not required in the repository.
+
+Use this restricted barrier constructively: retain the drawn closing edge while changing old contacts, or build multi-terminal interactions. Do not assume it applies to the later 48/234 Kempe bridge.

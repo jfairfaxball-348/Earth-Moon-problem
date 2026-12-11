@@ -1,0 +1,18 @@
+DRUP 0 0744ab9a458081ec37f126802d4ba77b570b3319478e9118682753893e49bad0
+Covered protected hue 0 using 56 checked whole colour classes
+DRUP 1 e25b2c0e9fa2ac0f5b6893106b58b3cac568c435e7c377b238ac64396cfde010
+Covered protected hue 1 using 56 checked whole colour classes
+DRUP 2 c317e3d3656ee9c3a5e28cff5ed1d8bf33a4bf85dd0e27286887bd904a55b7d5
+Covered protected hue 2 using 56 checked whole colour classes
+DRUP 3 628cd06cbc855c3fadd5d194d14ac143087dffe6a5d90c774b04752e185373e7
+Covered protected hue 3 using 56 checked whole colour classes
+DRUP 4 7ca87c61189f2ded0aff929a3cc6b69fb267898d49c0a6c2ccb065bbe26ada68
+Covered protected hue 4 using 56 checked whole colour classes
+DRUP 5 5f05b6eb1d5a9b50f2a0d383dde5455f471ba3347a8f17b488dc38f33ae8bb87
+Covered protected hue 5 using 56 checked whole colour classes
+DRUP 6 921a95e4c394fa6851acbf1f65ed7dbaa4b4ef167f3291024a3e4820440910f8
+Covered protected hue 6 using 56 checked whole colour classes
+DRUP 7 8901b83f7f7630ea4b15960e0741e5f0f158653bb67fa87ab187fcaba9d08fa2
+Covered protected hue 7 using 56 checked whole colour classes
+DRUP 8 fee65d292f186ffddcdc8df50a4b10c6623764ebaf435dc7a6b0165f7ae29ead
+Covered protected hue 8 using 56 checked whole colour classes
