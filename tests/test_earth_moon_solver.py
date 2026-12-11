@@ -221,6 +221,22 @@ class TestSolverRuns(unittest.TestCase):
         self.assertEqual(report["verdict"], "NINE_COLOURABLE")
         self.assertIn("layer_edge_counts", report)
 
+    def test_a_satisfiable_colouring_search_exits_cleanly(self):
+        # A proof-logging solver that answers SAT used to fail the process at exit.
+        import subprocess
+        import sys
+
+        root = Path(__file__).resolve().parents[1]
+        edges = [(a, b) for a in range(3) for b in range(3, 6)]  # K3,3: core survives peeling
+        code = ("import sys; from pathlib import Path; sys.path.insert(0, sys.argv[1]); "
+                "import earth_moon_solver as s; "
+                "print(s.colour(Path(sys.argv[2]), 6, " + repr(edges) + ", 2))")
+        with tempfile.TemporaryDirectory() as scratch:
+            result = subprocess.run([sys.executable, "-c", code, str(root / "tools"), scratch],
+                                    capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(len(set(json.loads(result.stdout))), 2)
+
     def test_stop_kills_the_worker(self):
         import threading
         from tools import earth_moon_solver as solver

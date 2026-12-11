@@ -56,13 +56,20 @@ def colour(directory, n, edges, k):
     nv, clauses, choices, peeled = evidence.colour_formula(n, edges, k)
     chosen = {}
     if choices:
-        with Glucose4(bootstrap_with=clauses, with_proof=True) as solver:
-            if not solver.solve():
+        # On this Windows PySAT build, a proof-logging solver that answers SAT
+        # leaves a C stream that fails the process at exit (0xC0000409). Log a
+        # trace only on a second run, once the formula is known to be UNSAT.
+        with Glucose4(bootstrap_with=clauses) as solver:
+            model = solver.get_model() if solver.solve() else None
+        if model is None:
+            with Glucose4(bootstrap_with=clauses, with_proof=True) as solver:
+                if solver.solve():
+                    raise RuntimeError("the colouring CNF changed its answer between runs")
                 write_proof(directory, f"non{k}", nv, clauses, solver)
-                return None
-            model = {literal for literal in solver.get_model() if literal > 0}
-            chosen = {v: next(c for c, var in enumerate(row) if var in model)
-                      for v, row in choices.items()}
+            return None
+        model = {literal for literal in model if literal > 0}
+        chosen = {v: next(c for c, var in enumerate(row) if var in model)
+                  for v, row in choices.items()}
     neighbors = evidence.adjacency(n, edges)
     for v in reversed(peeled):
         blocked = {chosen[u] for u in neighbors[v] if u in chosen}
@@ -534,10 +541,18 @@ def run_worker(directory, args, stop=None):
             else:
                 search = "FINISHED" if code == 0 else "ERROR"
                 break
-    if search == "ERROR":
-        log.replace(directory / "worker-error.txt")
-    elif log.stat().st_size == 0:
-        log.unlink()
+    # A scanner may briefly hold the just-closed log; cleanup must never fail a search.
+    for delay in (0.2, 0.5, 1.0, 2.0, None):
+        try:
+            if search == "ERROR":
+                log.replace(directory / "worker-error.txt")
+            elif log.stat().st_size == 0:
+                log.unlink()
+            break
+        except PermissionError:
+            if delay is None:
+                break
+            time.sleep(delay)
     return search
 
 

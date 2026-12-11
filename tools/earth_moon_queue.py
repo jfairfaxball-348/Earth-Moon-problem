@@ -107,7 +107,7 @@ def status(directory, entries):
 
 
 LOWER_BOUND = {"EXACT_TEN_BIPLANAR", "BIPLANAR_AT_LEAST_TEN", "BIPLANAR_AT_LEAST_ELEVEN"}
-RETRYABLE = {"PENDING", "UNKNOWN"}
+RETRYABLE = {"PENDING", "UNKNOWN", "ERROR"}  # an ERROR is re-attempted once per round
 STOP_FILE = "STOP"
 
 
