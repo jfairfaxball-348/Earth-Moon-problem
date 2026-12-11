@@ -93653,3 +93653,60 @@ Ou9Wm383TzMXmB9WIqJx9fuvv31ZyS9/Hve7Dve6qT4v+sXM+Opn0HtlvbdvdhBweSu8dHBUf+PLYX7d
 AAA=
 ```
 
+## 11 December, 06:10 wake — intersecting five-class packing with an open seam
+
+**Constructive result:** seven explicit 38-vertex graphs have exactly ten colours: four with 212 edges and three with 211. Their planar splits are **unresolved**, so the Earth–Moon lower bound remains 9. These are not simply 37-vertex independence-four examples with an extra vertex.
+
+The constructive rule permits large colour classes. Require every independent set to have size at most five, and require the independent five-sets to be pairwise intersecting. Then among nine disjoint colour classes at most one can have five vertices and the others at most four; their total is at most 37. In all seven graphs the five-sets have **empty overall intersection**. Thus no single vertex explains the exceptional sets, and deleting any one vertex still leaves an independent five. A literal proper ten-word and independent exhaustive checks of these small sets are included below.
+
+The four first examples delete four edges from real seam incidences of a weighted eleven-column graph. A later trade deletes two further edges and inserts one edge that hits all newly possible independent sixes and all newly disjoint pairs of fives. This decreases the edge count while keeping the same elementary packing proof. For example, `packing_seam_trade_11292_TARG_0_0` has 506 five-sets; the trade deletes `(16,31)` and `(16,19)` and inserts `(0,16)`. The other two verified 211-edge examples have 421 and 459 five-sets. They passed the induced 19-vertex independence-two screen. The next useful experiment is to choose the seam deletions together with actual planar face placement and allow more non-clique seam overlap, rather than optimize how many edges of the fixed target happen to be drawn. A bounded reserved-face pilot on the 212-edge inputs did not produce a full split and proves no exclusion.
+
+`replay_exception_packing_0610.py` (base64; run with the decoded archive as its sole argument):
+
+```text
+IiIiUG9ydGFibGUgdmVyaWZpY2F0aW9uIG9mIGFuIEVhcnRoLS1Nb29uIGNhbmRpZGF0ZSdzIGNvbG91ciBzdGVwIG9ubHkuIiIi
+CmZyb20gaXRlcnRvb2xzIGltcG9ydCBjb21iaW5hdGlvbnMKaW1wb3J0IGd6aXAKaW1wb3J0IGpzb24KaW1wb3J0IHN5cwoKZGVm
+IHZlcmlmeShyZWNvcmQpOgogICAgbiA9IHJlY29yZFsibiJdCiAgICBhc3NlcnQgbiA9PSAzOAogICAgZWRnZXMgPSBzZXQobWFw
+KHR1cGxlLCByZWNvcmRbImVkZ2VzIl0pKQogICAgYXNzZXJ0IGxlbihlZGdlcykgPT0gbGVuKHJlY29yZFsiZWRnZXMiXSkKICAg
+IGFzc2VydCBhbGwoMCA8PSBhIDwgYiA8IG4gZm9yIGEsIGIgaW4gZWRnZXMpCiAgICB3b3JkID0gcmVjb3JkWyJ3b3JkMTAiXQog
+ICAgYXNzZXJ0IGxlbih3b3JkKSA9PSBuIGFuZCBsZW4oc2V0KHdvcmQpKSA9PSAxMAogICAgYXNzZXJ0IGFsbCh3b3JkW2FdICE9
+IHdvcmRbYl0gZm9yIGEsIGIgaW4gZWRnZXMpCiAgICBuZWlnaGJvcmhvb2RzID0gWzBdICogbgogICAgZm9yIGEsIGIgaW4gZWRn
+ZXM6CiAgICAgICAgbmVpZ2hib3Job29kc1thXSB8PSAxIDw8IGIKICAgICAgICBuZWlnaGJvcmhvb2RzW2JdIHw9IDEgPDwgYQog
+ICAgZXZlcnlfdmVydGV4ID0gKDEgPDwgbikgLSAxCiAgICBmaXZlcyA9IFtdCiAgICBmb3IgdmVydGljZXMgaW4gY29tYmluYXRp
+b25zKHJhbmdlKG4pLCA1KToKICAgICAgICBjaG9zZW4gPSAwCiAgICAgICAgdG91Y2hlZCA9IDAKICAgICAgICBmb3IgdmVydGV4
+IGluIHZlcnRpY2VzOgogICAgICAgICAgICBpZiB0b3VjaGVkICYgKDEgPDwgdmVydGV4KToKICAgICAgICAgICAgICAgIGJyZWFr
+CiAgICAgICAgICAgIGNob3NlbiB8PSAxIDw8IHZlcnRleAogICAgICAgICAgICB0b3VjaGVkIHw9IG5laWdoYm9yaG9vZHNbdmVy
+dGV4XQogICAgICAgIGVsc2U6CiAgICAgICAgICAgICMgRXZlcnkgaW5kZXBlbmRlbnQgc2V0IG9mIHNpemUgPj02IGV4dGVuZHMg
+c29tZSBpbmRlcGVuZGVudCBmaXZlLgogICAgICAgICAgICBhc3NlcnQgY2hvc2VuIHwgdG91Y2hlZCA9PSBldmVyeV92ZXJ0ZXgK
+ICAgICAgICAgICAgZml2ZXMuYXBwZW5kKGNob3NlbikKICAgIGFzc2VydCBsZW4oZml2ZXMpID09IHJlY29yZFsiaW5kZXBlbmRl
+bnQ1X2NvdW50Il0KICAgIGFzc2VydCBmaXZlcyBhbmQgYWxsKGEgJiBiIGZvciBhLCBiIGluIGNvbWJpbmF0aW9ucyhmaXZlcywg
+MikpCiAgICBjb21tb24gPSBldmVyeV92ZXJ0ZXgKICAgIGZvciBzIGluIGZpdmVzOgogICAgICAgIGNvbW1vbiAmPSBzCiAgICBh
+c3NlcnQgbm90IGNvbW1vbgogICAgIyBBdCBtb3N0IG9uZSBmaXZlLWNsYXNzLCBwbHVzIGVpZ2h0IGNsYXNzZXMgb2YgYXQgbW9z
+dCBmb3VyOgogICAgIyBhIG5pbmUtY29sb3VyaW5nIHdvdWxkIGNvdmVyIGF0IG1vc3QgMzcgb2YgdGhlIDM4IHZlcnRpY2VzLgog
+ICAgcHJpbnQocmVjb3JkWyJsYWJlbCJdLCBuLCBsZW4oZWRnZXMpLCBsZW4oZml2ZXMpLCAiZXhhY3RseSB0ZW47IHR3byBwbGFu
+YXIgcGFnZXMgbm90IGNlcnRpZmllZCIpCgppZiBfX25hbWVfXyA9PSAiX19tYWluX18iOgogICAgZm9yIGdyYXBoIGluIGpzb24u
+bG9hZChnemlwLm9wZW4oc3lzLmFyZ3ZbMV0sICJydCIpKToKICAgICAgICB2ZXJpZnkoZ3JhcGgpCg==
+```
+
+`exception_packing_0610_receipts.json.gz` (gzip JSON, base64):
+
+```text
+H4sICDqWG2sC/2V4Y2VwdGlvbl9wYWNraW5nXzA2MTBfcmVjZWlwdHMuanNvbgDsmsFuGzkMht9lznMYkpJmlNue9l7sLQgG3ni2
+MNZ1urHTArvou69E/mM7rm04qds6ri5iRf4iPKOBvlDs7X/VorqRrq6G6fthWd3c3jY13dVpZB1FR6ej1zHo2FrUwmJxMYGYQrKE
+NA1pGtI0pGlI01BtGrIJYdYlw7qEdQnrEtYlrEvYlrAtYVsiKhYVi4pFxWJiMbGY2KnMqcypzJnMmcyZzKvAq8DX5ok6UpNM0EDQ
+QNBAsECrrlZdrbk6nXTjhMgMmxEzzkz+bdGU0ZTRlNGU0ZTRlNSYJluGFVgHqzpCnBAnxGkTD7AtbH4MYugZeoYe20DYB8JGkEAn
+0GEHCFtA2ANyiOPVE9494eWTh9/D7+EPmIfNPJrlBpbMymj1uVvoW+hb6FvoW+hb6DvoOug66LpaMDddRDwinuzoF1gH62GDWUFc
+EBfEZYzr991Y3mwZVmAdrIcNZgVxQVwQlzGueQn5CPkI+Qj5CPkI+Qj5CPkI+Qj5GHkYeRh5GHmSHXUdbH6/LNAL9AK9QC/QC/QO
+Ogedg85B56DziHvEPeIe8QB/gD/A32Lerue634zvg/F9cIc4vodsCVbjEf4IfzS/NBsrsA7WwwZYPbIIeuyDYB8E+yDYB8E+CEPH
+0DF0DB1DJ4gL4oK4IO7gd/A7+D3mHvOQ7V1dfX54nFKTIJJYUUsd63Sy1uml1unsq9PDpHk6UJMvHUjJm45n9XfqZ9VSmudIl/7t
+kz+9t2o++XOYVzfVbLEaHpfD/Wq2eN//Nfs0LHsi7lz/x2/vfu/J901VJ9F0+DikYbHy/f3D02JV3bjO19U/Tw+r2ZCnu4zTc3Yk
+lV/Dx3hioBg5ELcO/a2D3s52PbHT771/mD99WPTL2b9K1MS99ECir2Q9Jtl0mA+rYZp/Tz6hGuz4eMKMJ5GmnEynWbl4ms+/1IXZ
+hdnXzOxmm90nMLt5IbPpdcw+N6vPxehfi834PhjfB+Nvux/BbHolu98Ss7tE4QwsTmTudpidjorkzVzOmhwNirZ01q85nmcvYHZ3
+mNnpy70UZjud7TK72/xVxtvVg36RhdnnZLY3WHpj4UGCB5MFk+3heWuCdkT4xdP9EMV/Pq2fU/rrCvsgpXcq7OOU3lNhH6D0uej8
+rVS+Thp7UNGDih60vCJKv7UKO70iZXGus0lr58YqZo1kaEWtvFlp3WhF7VRvJF+T/WRa85EKO7Q/ndbG6pHau7SO6/piPGnGeiLZ
+QutC66ui9fGa+vW03q2tX0vrUlOXmvqXovUz4mpdnensUEl7pTdrFW234NnXKNZyRZ5X2324nExrdxjWjVwMrPeX1nEN6fEA+26w
+plCYXW7FL+dW/Ctyl8516VyXzvWPvgV32pu2W27eIjejd51vvK3mFmW12+pct1ppb9+Cf5zc/50hvRwmH/rV42Q6ZFJHNlI3B0nt
+m3D5jesNoTdkBljTgz+mX96f3ur+5tq7KTgvOH8r/zHtjM3t0tQuBXhpau/ivAXO44GmNqHs3jS1WeHdKPDsAt3plfnpOKe33dPe
+9Pee4Tz79+H8eBe84LzcqF9p//vcfe/S7y797nKD/j363Vaz7+t3Hwc593wI5D5eeLv75SA/3iD/cvc/AAAA//8DAI9hPdorNgAA
+```
+
