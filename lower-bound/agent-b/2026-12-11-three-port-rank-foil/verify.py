@@ -20,3 +20,10 @@ F={tuple(e)for e in t['edges']};assert t['num_vertices']==26 and len(F)==133 and
 w=t['coloring'];assert len(w)==26 and set(w)==set(range(10)) and all(w[u]!=w[v]for u,v in F)
 print('24/96 drawing: all terminal palettes together use at least eight; 20/82 drawing: at most seven')
 print('26/133: explicit exact ten; no full geometry asserted')
+R=json.loads((D/'critical.json').read_text());Y=[tuple(z['deleted'])for z in R]
+assert Y==[(0,1),(0,2),(6,7),(0,6),(6,24),(24,25)]
+for q in R:
+ e=tuple(q['deleted']);u=q['word9']
+ assert e in F and u[e[0]]==u[e[1]] and set(u)==set(range(9)) and len(u)==26
+ assert all(u[a]!=u[b]for a,b in F-{e})
+print('All six deletion orbits admit nine; the exact-ten graph is edge-critical.')
