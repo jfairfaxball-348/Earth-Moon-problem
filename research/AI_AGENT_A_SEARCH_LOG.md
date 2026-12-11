@@ -92716,3 +92716,12 @@ awxVhU+4oDu+xgxkW3aJZ3HHz8+HcYVbtJ7cy271/ckuCvdifwnWS7AcwqsXt9muxv1osD09nQ6b
 iPf71B9NiAmQm3AfzxAY4g0vqiRUEio7ruRV8mq/ow/kWsVeTGivBm7VvKs5lj2Si4fd6VrhL13r
 0W29tabTq/gx/Sq896uCXiIwA8svZpy7Jb9zrfq7a9VHXKvZ4Xn5A6Agu+llCQAA
 ```
+
+
+## 2026-12-11 04:10 UTC | Correction: screen the actual nine-core
+
+The previous **18/94** graph has isolated vertex **3**, and the **18/95** graph has isolated vertex **2**. Removing those vertices preserves exact chromatic number ten, but leaves 17-site graphs with 94 and 95 edges, exceeding the two-layer Euler cap of **90**. The displayed independent triples both used the isolated vertex. These exact targets are nonbiplanar; do not spend further time searching for their planar splits.
+
+Rechecking the **72** disjoint rank-eight cover graphs after repeatedly peeling degree below nine also closes that specific batch: **48** exceed the two-layer edge cap of their surviving core, and the other **24** have independence number at most two on their surviving ten-colour core, so [Szeider's theorem](https://arxiv.org/abs/2609.28102) excludes them. The ten anchor-row 21/114 targets pass this particular core screen, but remain blocked by the previously noted necessary triangle/gap solver. This does not exclude the general shared palette-omission construction.
+
+Apply both screens to the **actual nine-core**, not the ambient labels, before a geometry run. Peeling is sound here: a vertex with fewer than nine neighbours in the remaining graph can be inserted last in a nine-colouring, so non-nine-colourability survives. The next constructions use genuinely active labels and separating interfaces rather than adding unused order to a tight core.
