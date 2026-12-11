@@ -101056,3 +101056,60 @@ yucqGb2jiuabMpEqyZg2cQ5IxrSRDP3rDiXDyM4YPB25SIdEydEt7BIr0rBKhuX+HMwkkBEjrEbQ
 hSMnxxpIxzjZkYOhLX3xvN2odpLIDeWCUsPQ12D1TxeJzL/O3F2R1iy55MuzpGTJ+PHX/wVwR3vd
 L6oAAA==
 ```
+
+#### Follow-on: two exact native three-colour selectors from an escape trade
+
+The nonliteral 13/66 positive clause need not be used sealed. Delete two actual cross incidences from one port to its palette. This yields a **13/64 [33,31]** native chart with four exact equality bits: the two old pairs and the two new escape pairs. One old comparator now lies in an actual available face on the second layer. Restore it, rather than either deleted incidence. The resulting **13/65 [33,32]** is native and exactly nine-chromatic. Its three remaining match pairs share one real pivot, and its three partners form a real clique. **Exactly one match occurs, and each choice has a checked nine-word.** There are two labelled versions, yielding different body and anchor destinations. The two modes are obtained by actual edge trades, not by identifying two independent page interfaces.
+
+This is a change from the compact two-pair comparator: the pivot has three genuinely different exports, obtained by preserving two conjunctive escape conditions of the original rank-only clause. In the archived post-trade splits none of the three remaining pairs is cofacial; the useful opening appears before the old comparator is restored, so do not assume that the final selector has three quiet ports. Use these as higher-order palette states for an overlapping receiver. The standard-library replay enumerates all normalized proper partitions of the 13 actual labelled sites (also independently rules out eight in the two 65-edge charts) and walks both rotations. Save the verifier as `replay_named_escape_2357.py` beside the prior rotation checker; decode the gzip and run `python -S replay_named_escape_2357.py named_escape_2357.json.gz`.
+
+```python
+import json,gzip,sys,itertools as I
+from replay_distributed_2169 import planes,proper,e
+def words(E,H,n=13,k=9):
+ A=[{j for j in range(n)if j!=i and e(i,j)in E}for i in range(n)];ans={};c=[-1]*n
+ W=sorted(range(n),key=lambda a:(-len(A[a]),a))
+ def visit(i,m):
+  if i==n:
+   t=sum((c[a]==c[b])<<j for j,(a,b)in enumerate(H))
+   if t not in ans:ans[t]=c[:]
+   return
+  x=W[i];Z={c[y]for y in A[x]}
+  for j in range(min(k,m+1)):
+   if j in Z:continue
+   c[x]=j;visit(i+1,max(m,j+1))
+  c[x]=-1
+ visit(0,0);return ans
+def replay(name):
+ data=json.load(gzip.open(name,'rt'))
+ for D in data:
+  P=planes(D);E=set.union(*P);assert len(E)==D['edges_n'];H=D['holes']
+  T=words(E,H)
+  assert all(proper(E,w)for w in T.values())
+  assert set(T)==set(D['masks'])
+  if D['edges_n']==65:
+   x,=set.intersection(*(set(z)for z in H));N=set(range(13))-{x}
+   O={min(set(z)-{x})for z in H}
+   assert all(e(x,v)in E for v in N-O)
+   assert all(e(a,b)in E for a,b in I.combinations(O,2))
+   assert set(T)=={1,2,4} and not words(E,H,k=8)
+  print(D['edges_n'],list(map(len,P)),H,sorted(T))
+if __name__=='__main__':replay(sys.argv[1])
+```
+
+**`named_escape_2357.json.gz` (base64 gzip)**
+
+```text
+H4sICAAAAAAC/25hbWVkX2VzY2FwZV8yMzU3Lmpzb24A7VbNbtswDH4XnXmw/qW+SlAUARZswNa1
+WHcYUPTdR36U7HhWkmHoDgV8CB3xo/hr0jy8mu/mznoyp0+fTy8PfEiBzPORD+bucDhMZO+JaQDN
+oIWppQSaQZVTQa3jhwPsADvADrBT2FMEzaAF1E76EHsBeAAegAfFg+JRT1FPCaqTqs4QzyqQlVcg
+UESanxyBQxwetIJCfFJ9k96ypBSQVcjpyenJIy0eKrxeCjgEPURkISKMCL+iAgmsBFZSlUlVZn0U
+ZRYVr8qsza/mpoWfHJH58fQTxeJykKaLi0SVJCXNUmVGnjPECugsh8yYKC8VoNCDruR6QQtJjRhi
+sz1WFuUisgy7RuqwE6taPNIyF74TkWw2wahDESST4p6nOqfWLmWg9r8SpELLcKu0RKIvHWQz9ey2
+LFpoTzDPOJeaQi+qFR8ksaTvQZZLEpMwtHhejEoKIzMkwV+evmk/1JYY2wtcoaGK0OPx5asIiSax
+ByssbU6/jo/PUPBq7MQSko+En9TLklr3kiPjh7ib8TTE84y7FV42eGFcb8pPQlzsc5aNHeJuxsMQ
+Lw1/e6PBRIn7RPlAE6W/3vtkedfJ0iM7Gy7WXpgvF+dK+GOcbLvRd5/EhUE3Cx5m3A3x0vBxN+/7
+wf/s5nqjmeumpfftYNPD9WILQySih1si5x7Wnt50caXzPj5v4Vu7QXu3pAzb7SAS3rpVN9fNt12t
+yg073A0WXL7t8Qqe2zRY7wZrfLsbzJsB7Lsr+Hg3WPCy7wYfZZrsQ+UdhwozV3Ol/sNk+YuRcnsx
+EI8giVFhr+DhQqt3XFr5/jdVck1nOhAAAA==
+```
