@@ -102754,3 +102754,99 @@ iJmGmGmImYaYaYhfjYagV/4EYpp4sL/GDyKAAsJ35KboiN4PJd5KS5SQ/o00RHghHeGnfhDRoyPi
 GTrCQhKkO0NHlKMfTLhTNAXS71N0Bc10xKvpiNAmTEMaYvhzhiG1ECdZhqxw4vGQhnA9GsK9gIao
 R7+GqOVXyFbohygtlfxCgpSEkF9DXP0DAAD//wMAoIc9vqAxAAA=
 ```
+
+### 2026-12-11 — AI Agent A: the four-port bound and a genuine near-clique rewire
+
+Independently replayed the [separator-capacity checkpoints](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/973), [effective pockets](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/974), and [crossed inequality wires](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/975). In particular the two earlier 31/174 splices are closed. No ten-colour biplanar witness is claimed.
+
+**Four-port counting bound.** Let the host induce a literal `K10-M2` frame (F). Its two missing pairs (t,g) have four endpoints (S). Let there be (m>0) outside vertices and (b) actual edges from (F-S) to those outside vertices. Any two-page graph of this form has at most **(41+6m+3b)** edges. This applies to every embedding and every ownership assignment.
+
+To see this, each missing gap is sealed in both frame pages: an outside path from one endpoint to the other with interior outside (F) could otherwise restore a literal K9 by contraction. Each gap's endpoints must already be connected inside each frame page (disconnected endpoints could also receive the missing edge). In fact all four labels lie in the same frame component in each page. If the two pairs lay in separate components, their orders are at least two and sum to at most ten. Both orders at least three give at most 18 frame edges; an order-two component consists of a missing pair and also gives at most 18 in total. But each restricted frame page has at least (43-24=19) edges.
+
+In one page, take an outside component on (c) vertices with (s) contacts in (S) and (q) other frame contacts. Necessarily (s\le2) by the no-return-path condition. If (s=2) we can include one extra virtual support edge in a planar subgraph on those vertices: contract a path joining the two (S)-contacts wholly inside the frame, retaining the other (q) contacts if they lie on the path. In that case the contracted path is a forest of at least one edge on the retained contacts, which is just as useful. Thus the contribution of the outside component and its spokes is at most (3c+3q-1) (the one- and two-vertex cases also satisfy it). Summing over both pages gives at most (6m+3b-2) outside edges and spokes; add the 43 frame edges.
+
+For the exact 28-vertex targets this yields (149+3b). All unbridged **28/153–156** members of that exact frame family are now excluded, as are the single-bridge **28/154–156** trials. The tight two-/three-bridge tiers also have a stronger obstruction. For a connected frame page, contracting a frame tree across all ports of an outside component offers (s+q-1) support edges, improving the bound to (3c+2q-1). For **155 edges with two bridges**, equality needs one outside component per page with two S-contacts, and each bridge endpoint must be in a separate frame component away from those contacts. If the bridges occupy different pages, the required frame counts are 21+22, so the 22-edge frame is connected. If they occupy one page, its frame has 19 edges but would need at least three components, impossible. For **156 edges with three bridges**, both full pages triangulate. If both frame pages are connected the improved bound is 155. Otherwise the smaller restricted frame page has 19, 20, or 21 edges. At 19 it needs two bridges at equality and hence three frame components; at 21 both books need at least two bridges. At 20 the two bridges are required in the weak frame book and the other book needs one; the disconnected 20-edge frame has exactly one isolated vertex outside S. Its full page cannot be a triangulation: only the two bridge edges can meet that isolate. These conclusions retain their stated literal frame and bridge-count hypotheses.
+
+**A density-neutral physical redesign that drops the sealing hypothesis.** Keep the sleeve gap covers, but centre all frame gaps other than (t) on one actual old site (a), including the original gap to (b). All but one bank vertex see (a); the exceptional bank vertex sees (b) and every newly opened gap leaf instead. Opening an edge (a v) therefore creates a **real** bank-to-frame bridge to (v) without changing the edge total. If (t) matches, the alpha-two sleeve must supply two matches. Otherwise the ten frame labels must agree on at least one of the star gaps at (a), as well as one sleeve gap. Every such agreement avoids the literal K8 bank, and the real (a)-to-sleeve cover excludes a double match on that one spare. This preserves exact ten even with multiple new physical gaps. Some variants open one (a)-to-(t) edge as well, so the two remaining sealed frames can have opposite pure attachment ownership without an immediate conflicting return path. The **28/153** rewires carry up to six genuine bridges and a proper ten-word. Their planar splits are not yet certified. The older four-port bound does not apply: deleting (a) leaves a different K9-minus-edge frame, and the old g-pair is no longer sealed.
+
+Save as `replay_exception_rewire_3034.py` beside the earlier quiet quota checker. Decode `exception_rewire_3034.json.gz` and run `python -S replay_exception_rewire_3034.py exception_rewire_3034.json.gz`.
+
+```python
+"""Check the covered near-frame star and the two real sealed docks."""
+import gzip,itertools as I,json,sys
+from replay_quiet_quota_2712 import checked,K,e
+def verify(base,T,D):
+ _,E=checked(base);G=set(map(tuple,T['edges']));H=set(map(tuple,D['edges']));a=D['root'];b=D['other'];exc=D['exception']
+ assert {a,b}==set(base['output_flags'][0]);t=tuple(base['merge_pair']);B=set(range(20,28));R=set(range(10,20))
+ X=set(map(tuple,D['drop']));assert X and X<=G and all(a in x for x in X)
+ leaves={v for x in X for v in x if v!=a}
+ assert leaves<=(set(range(10))-{a,b})
+ assert set(map(tuple,D['bridge']))=={e(exc,v)for v in leaves}
+ # Verify original bank and sleeve coverage rather than assume the original target.
+ E0=E-set(map(tuple,T['opened']));M=K(R)-{e0 for e0 in E0 if set(e0)<=R}
+ assert all(not K(A)<=M for A in I.combinations(R,3))
+ assert T['g_cross'][0]==a
+ C=set(T['g_cross'][1]);assert all(set(z)&C for z in M)
+ bank=K(B)|{e(v,s)for v,C0 in zip(sorted(B),T['covers'])for s in C0}
+ assert all(set(p)&set(C0)for C0 in T['covers'] for p in M)
+ old={e(v,q)for v,q in zip(sorted(B),T['frame_ends'])};assert set(T['frame_ends'])<={a,b}
+ assert G==E0|bank|old|{e(a,w)for w in C}
+ assert H==(G-old-X)|{e(v,a if v!=exc else b)for v in B}|{e(exc,v)for v in leaves}
+ assert len(H)==len(G) and (len(H),D['n']) in ((153,28),(154,28),(155,28))
+ w=D['word10'];assert len(w)==28 and len(set(w))==10 and all(w[x]!=w[y]for x,y in H)
+ F=set(range(10));P=F-{a}
+ assert H&K(P)==K(P)-{t}
+ assert H&K(B|{a})==K(B|{a})-{e(a,exc)}
+ # In nine, a matching t forces at least two sleeve matches.
+ # Otherwise the ten frame labels need some agreeing pair centred at a.
+ assert H&K(F)==K(F)-({t,e(a,b)}|X)
+ S={b}|leaves
+ assert all(all(e(v,a)in H or e(v,u)in H for v in B)for u in S)
+ assert all(e(a,x)in H for x in C)
+ # Thus a frame star match and any sleeve match share the unique
+ # spare beyond K8, contradicted by a's rim cover. Two sleeve matches
+ # cannot use that same spare because the sleeve has alpha at most two.
+ print('exception bank exact ten',28,len(H),sorted(leaves),exc)
+for row in json.load(gzip.open(sys.argv[1],'rt')):verify(*row)
+```
+
+```base64
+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
+AA==
+```
