@@ -95266,3 +95266,199 @@ GVawhf+KcT76Rhkg1L+aHcNzrgwfZ84w7b4ZwPCf41yaODi9h5PDj3B0eMbZ9IzDaeL05DkeaGq5
 KHRAfhqA+St0/lNZSdMGoAHP/y5BUntjAGV4LCwJdHZIfx329sB4KTQ6KqbTb/Ax3P9aVG3Xz/Fp
 0a1ehBUWntHqXoM67DlYbTwoq+1DKvd13Euke4vkx8PvW1hriL///P+RAdJulq4AAA==
 ```
+
+## 2026-12-11 10:10 UTC: native eight-hue frames and an adjacent spare switch
+
+Five new native exact-nine charts, no lower-bound increase. The old eleven induce the literal Sulanke graph. Removing the two actual pin vertices leaves a rank-seven (K_4) joined to a pentagon. In every ordinary nine-colouring the two pin hues are distinct and absent from that body. Each pair of independent split tips considered below jointly covers the body and sees both pins, so the tips cannot agree. This is an actual two-layer palette constraint, not a drawn virtual edge.
+
+- **16/82, 41+41:** one old body vertex (5) and three fresh vertices form a real K4 common to both tips and both pins. These eight roles are pairwise differently coloured, with just the tip comparison virtual. **16/80, 42+38:** a different chart gives seven distinct hues on the pins, three tips and two common reserve vertices. Two comparisons are virtual: the two short tips are adjacent, and each separately covers the old body with the long tip. Neither frame claims a ninth forced named hue.
+- **18/92, 47+45:** a real reader sees seven sites of a virtual eight-hue frame. Its hue is either the omitted long-tip hue or the unique hue outside the frame. Both branches are checked, with all three old singleton carriers 1, 4, 7 witnessed in the copy case. **17/86, 44+42:** reusing the full old body (not adding a private donor), one direct contact restricts the long tip to exactly the two named hues of the actual old edge 1–7. Both names occur. This is the native named-selector mechanism from [B #922](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/3193315dd63d4765215c9845676db3e5d6118954), integrated into the same eight-hue frame.
+- **19/100, 49+51:** two adjacent readers omit different neighbours, 14 and 13, of the virtual eight-hue frame, respectively. The two omitted anchors form an actual edge. Mark a reader 1 when it uses the one hue outside the frame and 0 when it copies its omitted anchor. The exact modes are **00, 01, 10** with literal whole-board words. Mode 11 is ruled out by the actual reader edge. This gives a real two-edge interface: the input and output edge palettes agree exactly in 00. [B #923](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/b289b096dea8c850c621e404772d087867c3c057) could logically force exactly one spared reader, but the simple interface welds tried did not give two planar pages. Both marked edges in the displayed 19/100 are on the same page and lack opposite-page sockets. Do not interpret the abstract palette combination as a drawing. Direct additions to the native switch also have not blocked 00.
+
+**Density screen for that virtual-nine route.** Suppose a seven-critical body H of order h is joined to two pins and covered by two independent tips, each joined to both pins. A proposed reserve K5 is complete to both tips and pins. If t of its five sites lie in H, then the induced set of h+9−t sites has at least `e(H)+3h+35−3t−binom(t,2)` edges. Euler and the [Kostochka–Yancey critical-density bound](https://arxiv.org/abs/1209.1050) give h at most **28, 19, 13, 10, 10, 13**, for t=0,1,2,3,4,5 respectively. This is a necessary screen only. In particular, simply growing the fully overlapped body past 13 cannot help in this full-cover K5 architecture. Use the new conditional readout instead of trying to fill a larger terminal clique.
+
+Independently replayed B’s [forest-lift wire](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/040597567580793a1c3906ce16be9e2eb7726f3b), [two-hue selector](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/3193315dd63d4765215c9845676db3e5d6118954), [thin two-socket mismatch](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/b289b096dea8c850c621e404772d087867c3c057), and [three-local-pin extension](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/615e6b51036ad811c1ac2de84b2833bf415bbec6). The six-class Hall relay remains a separate constructive direction: if one class in each outside panel conflicts with the same five residual classes in a middle panel, a real comparison between those two outside classes blocks that combined matching branch. The short native search did not yet draw that relay.
+
+Save the Python block as `replay_virtual_spare_frames_1010.py`, and decode the base64 block to `virtual_spare_frames_1010.json.gz`. Run `python replay_virtual_spare_frames_1010.py virtual_spare_frames_1010.json.gz`.
+
+```python
+"""Check sparse, shared-support ordinary nine-colour spare frames."""
+import itertools as I, gzip, json, sys
+
+def edge(x,y):
+    assert x != y
+    return tuple(sorted((x,y)))
+
+def edges(seq):
+    F=set(map(tuple,seq))
+    assert len(F)==len(seq)
+    return F
+
+def clique(S):
+    return set(I.combinations(sorted(S),2))
+
+def independent(S,E,k):
+    S=sorted(S)
+    # Small independent checks for a labelled receipt.
+    return (set(q) for q in I.combinations(S,k) if not (clique(q)&E))
+
+def faces(P,R):
+    n=len(R)
+    assert all(0<=a<b<n for a,b in P)
+    N=[set() for _ in R]
+    for a,b in P:
+        N[a].add(b);N[b].add(a)
+    assert all(set(r)==s and len(r)==len(s) for r,s in zip(R,N))
+    left=set(range(n))
+    out=[]
+    while left:
+        V=[left.pop()]
+        for v in V:
+            add=N[v]&left
+            V.extend(sorted(add));left-=add
+        if len(V)==1:
+            continue
+        arcs={(u,v) for u in V for v in R[u]}
+        m=len(arcs)//2
+        num=0
+        while arcs:
+            u,v=start=min(arcs);q=[];num+=1
+            while (u,v) in arcs:
+                q.append(u);arcs.remove((u,v))
+                u,v=v,R[v][(R[v].index(u)-1)%len(R[v])]
+            assert (u,v)==start
+            out.append(q)
+        assert len(V)-m+num==2
+    return out
+
+def split(D):
+    P=[edges(p) for p in D['pages']]
+    assert len(P)==len(D['rot'])==2 and not (P[0]&P[1])
+    assert all(len(r)==D['n'] for r in D['rot'])
+    for p,r in zip(P,D['rot']):
+        faces(p,r)
+    return P,P[0]|P[1]
+
+def colour(n,E,w,k):
+    assert len(w)==n and len(set(w))==k
+    assert all(w[u]!=w[v] for u,v in E)
+
+def board(d, n, sizes):
+    P,E=split(d)
+    assert d['n']==n and list(map(len,P))==sizes
+    colour(n,E,d['word9'],9)
+    old=set(range(9)); pins=set(d['pins']); tips=d['tips']; res=set(d['reserve'])
+    assert pins=={11,12} and not set(tips)&(old|pins|res)
+    assert not res&pins
+    K={0,1,2,3}|pins
+    cycle=(4,6,8,5,7)
+    assert E & clique(K|set(cycle)) == (clique(K)|
+        {edge(x,y) for x,y in I.product(K,cycle)}|
+        {edge(x,y) for x,y in zip(cycle,cycle[1:]+cycle[:1])})
+    # The two pins use distinct hues, and the old body uses all seven
+    # others (literal K4 join C5). A nonadjacent tip pair with complete
+    # joint old coverage cannot agree in any proper nine-colouring.
+    F=pins|set(tips)|res
+    for x,y in clique(F)-E:
+        assert x in tips and y in tips
+        assert all(edge(u,x) in E or edge(u,y) in E for u in old)
+    return E,F
+
+def check_frame(d, frame, w):
+    assert len({w[u] for u in frame})==len(frame)
+
+def main(data):
+    mixed,double,one,selected,two=data
+    E,F=board(mixed,16,[41,41])
+    assert F&set(range(9))=={5} and len(F)==8
+    assert clique(F)-E=={(9,10)}
+    print('eight forced hues with real old overlap:',sorted(F))
+
+    E,F=board(double,16,[42,38])
+    assert len(F)==7 and clique(F)-E=={(9,10),(10,13)}
+    print('seven forced hues, two virtual comparisons:',sorted(F))
+
+    E,F=board(one,18,[47,45])
+    assert len(F)==8
+    v=one['reader']; b=one['tested_long_tip']
+    assert {u for u in F if edge(u,v) not in E}=={b}
+    T={u for u in range(9) if edge(u,b) not in E}
+    assert clique(T)<=E and T=={1,4,7}
+    # In an old-body colouring the long-tip hue occurs exactly once
+    # on the old clique T, and its extra reader uses either that hue
+    # or the one hue not represented by the eight-site frame.
+    for status_key,equal in [('mode_same',True),('mode_spare',False)]:
+        s,w=one[status_key];assert s==1
+        colour(18,E,w,9)
+        check_frame(one,F,w)
+        assert (w[v]==w[b])==equal
+        assert (w[v] not in {w[u] for u in F})== (not equal)
+    assert set(one['same_sites'])==set(map(str,T))
+    for q,(s,w) in one['same_sites'].items():
+        assert s==1
+        colour(18,E,w,9)
+        assert w[int(q)]==w[b]==w[v]
+    print('single spare reader, both choices and all three carrier sites')
+
+    E,F=board(selected,17,[44,42])
+    b=selected['selector_tip']
+    T={u for u in range(9) if edge(u,b) not in E}
+    assert T=={1,7} and tuple(sorted(T)) in E
+    assert set(selected['relay_modes'])==set(map(str,T))
+    for k,(s,w) in selected['relay_modes'].items():
+        assert s==1
+        colour(17,E,w,9)
+        assert w[int(k)]==w[b]
+    print('two named hues in a virtual eight-colour frame')
+
+    E,F=board(two,19,[49,51])
+    A=two['omitted']; X=two['readers']
+    assert len(F)==8 and len(set(A+X))==4 and set(A)<=F and not (set(X)&F)
+    assert clique(A)<=E and clique(X)<=E
+    for a,x in zip(A,X):
+        assert {u for u in F if edge(u,x) not in E}=={a}
+    # The readers can each copy their corresponding anchor or use
+    # the ninth hue. Their actual edge forbids two ninth-hue readers.
+    assert set(two['switch_words'])=={'00','01','10'}
+    for flags,(s,w) in two['switch_words'].items():
+        assert s==1
+        colour(19,E,w,9)
+        check_frame(two,F,w)
+        assert flags==''.join(str(int(w[x]!=w[a])) for a,x in zip(A,X))
+    print('adjacent spare flags: exact 00, 01, 10')
+
+if __name__=='__main__':
+    with gzip.open(sys.argv[1],'rt') as f:
+        main(json.load(f))
+```
+
+```base64
+H4sIAAAAAAACA92Y227bOBCG38XXvOCZUl8lCIygMboBkjhwvFssir77zvwzPCiWE/ui2CAwIFoS
+SZFz+OaXbn5tnjffXDabl7sfu9fNt5ubG2vcraGjxzHhmHGccHRWGu7l0MuZiCP38vjvMc6bgiO6
+UsN9A+4H9A1yJ+IkyknCmGRmHPGsVO9gAmqCNFEaflKWLqU13HOS4ZNcnGXALANc3YCV6biN2uJ+
+0PPI5/SHdhyw74hjERvI7jEBduxww8FSDntw1VDo69HXq6UmMYuFKRKOBcdJjCM3MDDiTsSUsRpi
+ws7liM5Z7hR0m+RkbtvXs7pdrN31NmgbtcV+vF73et1385BZbs3msD8iasj79CDDNjdJY4diATt1
+hq/RWPYPDMjOViPQn8Bj5ansOhrHXjDsMeO6HXgaGc4RYTSg6Hm2BUgavEaX2fVGAybTY6LhNXBY
+0S0LS0mkYtEtPgyiot6gyWYjMcDOMFGdVHiBbD+aK8He7AWNEtoHzTjxIqupPfUveCqbSeKAfST7
+44ewJTTg+Xo2Ei7FRHSDCZy6mbpWf2LFHsaSFWeeF+cO9wLNHY0sjS7Nprmxuh8bIyPCo7vX3eGf
+HXkVQyUDCBAPz8wHHbI5Przw6YzVb37uD/cznUb4kq3KeyO70P8gbuNV3f427wAnXACclnNjti1S
+K7XUqqhJA3DWMiuPmeXGBCstzRQ+Pc8Gzpxk2MiZlQRbTazQ2/SGO/4Ndyp0wxv0rmMnDFDOI5Tt
+CpvLSGUhTqXtQOLGnA6bTt5wQt7pBD1uRNBb8roRNUvEIEg1zTTrLGKsArGlFUcNdUTiqP+Nhr4C
+iXMTYS/b5KCoIOHH6CgaLSkrmYT5otJEIsHW3GRgqeejJisHPvNGIlFzVI0oOTc3dwtMAnzOlBKP
+RcneIGyVrKBrJgs4+LKExOAAw2ysi1Y/cEI67AjEYBr4wQ88X1tWMUJTr2ABReET4BKbAFuNcBXM
+dwL9KFgc/YxQu32XIIiMATyVORUrAaUkAWyFfhkkt2BsGLAyfT4ds6JgLhMrYcGSLE25RLpY6T4i
+J68hJvTrpSFH2qxt+VrSJ52RPgvJ49Qc56SPV/N47Zf0POl5htn+pDS6UA/BwUbcyH1UD6lgUC8v
+ZFEWuXUqjhBDnNil6gEEpSb+GEE1KKOApiJIkDh/AhWV1lVUwt7OqqiC3aYqpGpoLONIhFXuceF7
+SHgRYx+AcEnBUOtFXrBwgphKIKFHKyzMYCRSaHPcvR5399vH/fOPLc1PbLQ89d397kD/i9k87e93
+29e7JzzIKGFlVhFuoc2a6A75gFcuo17uDm3Yx4uhYfyc7evDkcn8a+PqWKtQzxg9wbQcx1lGkhdp
+bJTeXKG5r8XypAhI7zj2Lsveshm73vt3LRtlWTZGvZVG5K3p0FF+lbfoq8yL6+TTitKgNxaRhfR8
+p4YM4uukhKxWktQLyojCcAaFq5UDISmVYZTuvbouJWoaCoPWgkVZ9WfEelmpBVoF7Bm1vl4TaoX1
+vRpcU0X9JeUg9KrZq+hYBhRiBgASfeckT8SLFpkE5k89PtRsGWlV1L0qOtUIgD/+WtW4tT7gTVZN
+4KosFc5rKEEHTlU8GxWCuVI9dtpaVcJze7GUXc+92EiR0ABxSnupYSK5VIgmjQuUvSS+k5oA7Nqu
+VH0rIB5vkiooJ2GwlbOgVVUoa2yPCSluWvNyK10OGlqCIYBYENetLGrhik0di2dzrR+1oKkL9O05
+fqxzL8K7MKoyLjeidrhXjj///fhIcN097r4f94eR8493/26Z1Vfx9hp+DvScv6zoTgvtPV1DDdu1
++vSBFq/icWriUVqcF26/lAYv12hwp2a4VIt77T+84px7tZlOtPsn0uxT+5S5kO2Ci0nk6PXiXcPa
+tjjX+Ke2i/UegLYZSbR+AeD+dwFf1gV8qfiWyRYa3uFqHApbGT+Jqvbvn3mE9JNGisj/0AuBfm6t
+gTZ+WIrDh9Q/JvPDUAv2Tw9HUvr60SS06oAngx5UIX4+HL//teWpURCsXap3j2ek4RlVJZP0551Y
+d6ncj1JGnL34/YDyhmrJ7X8ExwB/ihoAAA==
+```
