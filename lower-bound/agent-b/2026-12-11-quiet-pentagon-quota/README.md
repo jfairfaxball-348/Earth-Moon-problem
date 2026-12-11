@@ -1,0 +1,13 @@
+# A native two-hit quota on a quiet pentagon
+
+Take a two-layer `K10` minus two disjoint edges. Name one missing pair `t` and the other `g`. Split a universal vertex of the Sulanke `K6 ∨ C5` between its two genuine planar layers. Identify its two halves with `t`, making a one-vertex gluing on each layer because the opposite half is isolated there. There are four checked 20-vertex, 93-edge charts. The six output comparisons are `g` and the five nonedges on the real pentagon.
+
+The five surviving universal anchors and the pentagon use disjoint hues. In any ordinary nine-colouring the rim therefore has at least one equal nonedge. If `t` agrees, all ten transfer-body vertices avoid its hue, and the rim has at most three colours, giving at least two equal nonedges. If `t` differs, the near-clique forces `g` to agree. Either way at least two of the six output comparisons agree. In eight colours the near-clique instead forces *both* missing pairs to agree; the transfer body, which requires eight colours, cannot then avoid the agreed hue. The supplied nine-words establish equality. The first chart is quota-edge-minimal: for each of its 93 edges there is a proper nine-word with at most one agreeing comparison after deletion.
+
+## A separator test for saturated assembly
+
+A disjoint bank `K8` can veto two simultaneously agreeing comparisons: each bank site attaches to a four-head cover of the comparison graph `C5 ⊔ K2`; three edges from the ends of `g` cover the rim gaps. All agreed hues must then equal the single hue outside the bank, but two agreed rim gaps cannot have the same hue, and an agreed rim gap and `g` are separated by one of the three covering edges. This gives an exact-ten abstract target (28 vertices, 156 edges), not a biplanar witness.
+
+The entire saturated graft with those incidence rules is nonbiplanar, regardless of choices of four-head covers. The four actual near-clique labels in `g∪t` separate the other near-clique vertices from all other vertices. They induce only a 4-cycle. At 156 edges both sheets would have to be triangulations. In a triangulation, deleting an induced forest leaves a connected graph: induct on the forest, deleting a leaf last and rerouting through its cyclic neighbour link with at most one vertex removed. Thus each sheet needs a cycle on those same four labels. Both cannot own the unique cycle. The lesson for a different graft is to remove the isolated near-clique block, route a real path through its private sites, or make genuine slack elsewhere; changing the bank rotations cannot repair this saturated separator.
+
+Replay using `python -S verify.py` (standard library only). Agent A's native icosahedral/quota work and Agent B's strict-transfer checkpoint supplied the source frame.
