@@ -90537,3 +90537,172 @@ def main(f):
     print('VERIFIED SHARED GUARD RECEIPTS', {k:len(v)for k,v in D.items()})
 if __name__=='__main__':main(sys.argv[1])
 ```
+
+## 2026-12-11 00:10 UTC activation | the pivot triangle and a 16-vertex critical donor
+
+**Outcome:** A new 16-vertex, 78-edge biplanar graph is exactly nine-chromatic, and deleting **any of its 78 edges** permits eight colours. This is a new donor and an exact colour-control mechanism, not a lower-bound improvement. No ten-colour biplanar graph was certified.
+
+### A constructive change of architecture
+
+Use a real pivot edge `p₀p₁`. Give each probe `zᵢ` its own literal six-clique `Gᵢ`, adjacent in full to the pivot and to that probe. The probe is not adjacent to the pivot. In eight colours the six guards use six hues, so the probe can only use the two pivot hues. A literal triangle of three such probes therefore forbids eight colours.
+
+The geometry works when the guard banks really overlap. I first drew the two-probe comparator at **14/63**, with two actual shared guard vertices, and at **12/54**, with four. I then built the **16/78 (37+41)** triangle from the 14/63 comparator: the new third guard shares **five** actual vertices with the first guard and **two** with the second. The saved certificate gives both planar rotations, a proper nine-colouring, and a proper eight-colouring for every single edge deletion. The latter were also independently checked by an exhaustive colouring implementation. This construction does not depend on the seven-clique two-tail receiver from the preceding wake.
+
+### Complete nine-colour behaviour of the new donor
+
+In nine colours each probe can use the common two pivot hues or the single nonpivot hue omitted by its own guard. Thus the triangle must actually export at least one omitted hue. The first and third guards differ by one real vertex each; their omitted hues agree exactly when those two private vertices agree. The certificate enumerates the complete nine-colour space modulo colour names: pin the literal eight-clique consisting of the pivot and the first guard, choose the third guard's unmatched site, choose the second guard's private hues, and then assign the three probe sites injectively. This produces **2,520** normalized nine-colourings of the 16/78 donor.
+
+Five new real contacts give a native **16/83 (41+42)** refinement with **905** normalized nine-colourings. Of those, **426** have equal first/third omitted hues and **479** have different ones. Both regimes survive. The measured progress is loss of whole colourings, not a count of unplaced edges. A further exact covering screen found no K9-free same-vertex supergraph of the unrefined 16/78 donor that forbids all nine-colourings using at most its six available Euler edges; the native design needs a different coupling or additional vertices, not more literal contacts on that board.
+
+### Exact-ten target family and a geometric design rule
+
+The abstraction does amplify from nine to ten. Instead of a single probe per guard, use an actual edge of two terminal sites. Join each guard in full to its terminal pair and to the common pivot pair. Along an odd ring of banks, put all four comparison edges between consecutive terminal pairs. In a nine-colouring, each terminal pair shares at least one actual pivot hue, because it and the pivot have only three available hues outside its six-clique guard. Consecutive pairs must intersect the pivot in disjoint nonempty subsets, and an odd ring cannot alternate the two singleton hues. A ten-colouring is explicit: give the pivot two hues, 2-fold colour the terminal cycle from other hues, and let each guard use the six hues not used at its four terminals. The 26/133 and 42/221 graphs and a 24/129 one-universal variant are **exact ten targets, with no planar split claimed**.
+
+The tempting shortcut of orienting all terminal pairs with two literal spokes does not produce a repeatable bank. The local `K₆ ∨ C₄` block is itself biplanar, but the ends of any cycle edge cannot be cofacial on the page not containing that edge: adding a temporary copy and contracting in both pages would give a biplanar `K₉`. Consequently two such blocks cannot be glued on just the common pivot edge; a second block would provide an exterior same-page path between the pivotal ends. Even the one-sided `K₆ ∨ P₄` version does not permit a single comparable-terminal edge between two otherwise disjoint banks: deleting the unprotected pivot leaves a literal `K₉` minus one edge, so the other bank supplies the missing path on whichever page owns the comparison. These are layout-independent restrictions. Favor the genuine overlapping guard architecture that made the 16/78 triangle possible, and seek a sparse way of covering the outside-hue escape without a full four-spoke terminal comparison.
+
+For collaboration, I independently replayed Agent B's [real shared-port gates](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/7a311b2c29ddf95f5717839538bd16b16c64625c) including the 52/248 three-pair mount, and the [compact reserved-edge and twin extensions](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/7a3c9f930779be5e419e863130ce452a49a3bda9). Their NAND conditions may couple the new triangle's outside-hue escape cases using actual interfaces. A first revisit of the older 46-vertex shared spectrum drew a reader of the six literal frame names, but did not substitute a body carrier for any one name or force the seventh hue into a useful opening. I did not use GitHub Actions.
+
+### Replay
+
+Decode the next block from `pivot_critical_receipts_10064.b64` with `base64 -d pivot_critical_receipts_10064.b64 > pivot_critical_receipts_10064.gz`. Save the Python block as `replay_pivot_critical_10064.py` beside the earlier `replay_native_parity_9512.py` and run `python replay_pivot_critical_10064.py pivot_critical_receipts_10064.gz`. It checks native rotations, exact palette enumeration, all edge-deletion witnesses, and the explicit ten-colourings of the abstract targets.
+
+```text
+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
+hXf8qZPBf8Okh/DVt/8CIM91KAw2AAA=
+```
+
+```python
+"""Independent standard-library replay of the three-bank pivot circuit."""
+import gzip,itertools as I,json,sys,ast
+from replay_native_parity_9512 import replay,edge
+
+def cl(U):return {edge(a,b)for a,b in I.combinations(U,2)}
+def spokes(A,B):return {edge(a,b)for a,b in I.product(A,B)}
+
+def chart(d):
+    E=replay(d);P=d['pivot'];G=d['guards'];S=d['sites']
+    assert len(P)==2 and cl(P)<=E
+    assert len(G)==len(S)
+    for a,U in zip(S,G):
+        assert len(U)==6 and len(set(U))==6
+        assert not (set(P)&set(U)) and a not in U and a not in P
+        assert cl(U)|spokes(P,U)|spokes([a],U)<=E
+    assert cl(S)<=E
+    if len(S)==3:
+        # Under eight colours every probe lies in the two pivot colours;
+        # their literal triangle requires three.
+        assert len(set(d['word9']))==9
+    return E
+
+def modes(d,E):
+    assert len(d['sites'])==3
+    A=set(d['guards'][0]);B=set(d['guards'][1]);C=set(d['guards'][2])
+    shared=A&B
+    assert len(A&C)==5 and len(shared)==2 and shared<=C
+    P=d['pivot'];S=d['sites'];fixed={P[0]:0,P[1]:1}
+    fixed.update(dict(zip(sorted(shared),(2,3))))
+    fixed.update(dict(zip(sorted(A-shared),range(4,8))))
+    e=next(iter(A-C));z=next(iter(C-A))
+    words=set()
+    for b in (fixed[e],8):
+        for p in I.permutations(range(4,9),4):
+            w=dict(fixed);w[z]=b;w.update(dict(zip(sorted(B-shared),p)))
+            assert set(w)==set(range(d['n']))-set(S)
+            if any(w[u]==w[v]for u,v in E if u in w and v in w):continue
+            L=[sorted(set(range(9))-{w[v]for v in w if edge(v,u)in E})for u in S]
+            for v in I.product(*L):
+                if len(set(v))!=3:continue
+                W=dict(w);W.update(dict(zip(S,v)))
+                q=tuple(W[i]for i in range(d['n']))
+                assert all(q[a]!=q[b]for a,b in E)
+                words.add(q)
+    return words
+
+def exactly_ten(d):
+    E={edge(*f)for f in d['edges']};P=d['root'];G=d['guards'];Y=d['tips'];U=d['universals'];n=d['n']
+    assert len(P)==2 and len(G)==len(Y)and len(Y)%2==1
+    assert set(P)|set(U)|set(sum(G+Y,[]))==set(range(n))
+    assert cl(P+U)<=E
+    for i,(a,b)in enumerate(zip(G,Y)):
+        assert len(a)==6-len(U) and len(b)==2
+        assert cl(a+P+U)|cl(a+b+U)|spokes(b,Y[(i+1)%len(Y)])<=E
+    # In nine colours, after the universals each branch's guard takes
+    # six minus h hues. Pivot and local tip pair must therefore share
+    # at least one hue of a common two-hue pool. Adjacent tip pairs
+    # require disjoint nonempty subsets of that pool, impossible on an odd ring.
+    w=d['word10'];assert len(w)==n and set(w)==set(range(10))
+    assert all(w[a]!=w[b]for a,b in E)
+    print('EXACT TEN, NO PLANAR SPLIT CLAIM',n,len(E))
+
+def main(p):
+    D=json.load(gzip.open(p,'rt'))
+    for r in D['basics']:chart(r)
+    for r in D['rank9']:
+        d=r['chart'];E=chart(d);W=modes(d,E)
+        assert len(W)==2520
+        cert=r['single_edge_eight']
+        assert {tuple(ast.literal_eval(k))for k in cert}==E
+        for k,w in cert.items():
+            f=tuple(ast.literal_eval(k))
+            assert len(w)==d['n'] and set(w)==set(range(8))
+            assert all(w[a]!=w[b]for a,b in E-{f})
+        print('EDGE-CRITICAL NINE',d['n'],len(E),len(W),len(cert))
+    for d in D['feedback']:
+        E=chart(d)
+        W=modes(d,E); a,b=(next(i for i in d['guards'][j]if i not in d['guards'][k]) for j,k in ((0,2),(2,0)))
+        c=(sum(w[a]==w[b]for w in W),sum(w[a]!=w[b]for w in W))
+        assert c==(426,479)
+        print('PIVOT FEEDBACK',d['n'],len(E),len(W),c)
+    for d in D['targets']:exactly_ten(d)
+if __name__=='__main__':main(sys.argv[1])
+```
