@@ -95462,3 +95462,120 @@ tjjX+Ke2i/UegLYZSbR+AeD+dwFf1gV8qfiWyRYa3uFqHApbGT+Jqvbvn3mE9JNGisj/0AuBfm6t
 gTZ+WIrDh9Q/JvPDUAv2Tw9HUvr60SS06oAngx5UIX4+HL//teWpURCsXap3j2ek4RlVJZP0551Y
 d6ncj1JGnL34/YDyhmrJ7X8ExwB/ihoAAA==
 ```
+
+### 10:10 continuation: move the frame instead of thickening it
+
+Four more native exact-nine boards give two alternatives to the fixed eight-colour switch above. **19/99 (50+49)** uses a virtual seven-colour frame and a real triangle of three readers. Each reader sees exactly six frame sites and can copy its own omitted anchor or use either of the two colours outside the frame. The omitted anchors are distinct; exactly seven flag patterns are possible, with only all-three-spare excluded. **20/105 (51+54)** has a four-reader path with the same mechanism. All 16 spare/copy patterns extend; when all four are spare, the two endpoints must differ by two-colour path parity. These claims replay constructively by assigning literal colours, not by trusting a search timeout. No five-reader odd rim was found in the bounded mounting run.
+
+**21/112 (56+56)** and **22/118 (60+58)** use *successive actual frames* rather than a fixed frame. Each fresh site sees the six retained roles of a seven-colour frame, and inherits the seventh role without breaking the seven distinct hues. The smaller board has five replacements and four additional comparison edges. The first replacement excludes the outgoing hue of site 13; each of the following three replacements has a real edge to retired site 13. In those steps that hue stays outside the moving frame, leaving only the other spare hue as a non-copy choice. The larger board carries seven actual replacements. The next construction target is a real return to earlier labels with comparisons forcing incompatible colour transport, not a larger fixed reserve clique.
+
+Separately verified a literal nine-word allowing both non-copy flags after deleting each of the 100 edges of the earlier 19/100 switch. Thus edge deletion alone cannot free its sockets while keeping that rule. The new seven-hue mechanisms are redesigned rather than thinned copies. None of these boards changes the bound.
+
+Save the following block as `replay_moving_seven_1010.py` next to the earlier `replay_virtual_spare_frames_1010.py`. Decode the data as `moving_seven_1010.json.gz` and run `python replay_moving_seven_1010.py moving_seven_1010.json.gz`.
+
+```python
+import collections as C,gzip,itertools as I,json,sys
+from replay_virtual_spare_frames_1010 import board,edge,clique,colour
+
+def reader_route(d,n,pages,cycle):
+    E,F=board(d,n,pages)
+    assert len(F)==7
+    U=d['readers']; omit=d['roles']
+    assert len(U)==len(omit) and all(q in F for q in omit)
+    assert all({q for q in F if edge(q,u) not in E}=={a} for u,a in zip(U,omit))
+    actual={edge(u,v) for u,v in zip(U,U[1:])}
+    if cycle:
+        actual.add(edge(U[0],U[-1]))
+    assert E&clique(U)==actual
+    # All neighbours of a reader are the designated six frame sites
+    # and the literal path/cycle neighbours; there are no hidden contacts.
+    assert all({q for q in range(n) if q!=u and edge(q,u) in E} == (F-{a})|{v for v in U if v!=u and edge(u,v) in actual} for u,a in zip(U,omit))
+    w=d['word9']; old={w[q] for q in F}
+    outside=sorted(set(w)-old)
+    assert len(outside)==2
+    count=0
+    for active in I.product(range(2),repeat=len(U)):
+        W=list(w)
+        found=False
+        for paint in I.product(outside,repeat=sum(active)):
+            K=iter(paint)
+            for u,a,b in zip(U,omit,active):
+                W[u]=next(K)if b else w[a]
+            if any(W[x]==W[y]for x,y in E):
+                continue
+            colour(n,E,W,9);found=True;count+=1
+            if not cycle and all(active):
+                assert (W[U[0]]==W[U[-1]])==(len(U)%2==1)
+            break
+        assert found==(not cycle or not all(active))
+    print('route',n,len(E),len(U),count,'cycle' if cycle else 'path')
+
+def dynamic(d,n,pages):
+    E,F=board(d,n,pages)
+    L=list(d['initial_frame']); steps=d['steps']; n0=n-len(steps)
+    assert set(L)==F and len(L)==7
+    w=d['word9']
+    for t,(i,old,extra) in enumerate(steps):
+        u=n0+t
+        assert L[i]==old and (extra is None or extra<u)
+        need=(set(L)-{old})|({extra}if extra is not None else set())
+        assert all(edge(v,u) in E for v in need)
+        assert {v for v in range(u)if edge(u,v)in E}==need
+        L[i]=u
+        assert len({w[v]for v in L})==7
+    assert L==d['frame']
+    if n==21:
+        assert steps[0][1]==steps[0][2]==13
+        assert [g[2] for g in steps[1:4]]==[13]*3
+        # First step evicts hue of 13; all following guarded entrants
+        # have a real edge to 13, preserving its absence by induction.
+        assert all(w[v]!=w[13]for v in d['initial_frame'] if v!=13)
+        assert all(w[v]!=w[13]for v in range(n0,n0+4))
+    print('moving palette',n,len(E),len(steps),'with',sum(e is not None for _,_,e in steps),'comparisons')
+
+def main(D):
+    a,b,c,d=D
+    reader_route(a,19,[50,49],True)
+    reader_route(b,20,[51,54],False)
+    dynamic(c,21,[56,56])
+    dynamic(d,22,[60,58])
+
+if __name__=='__main__':
+    with gzip.open(sys.argv[1],'rt') as f:
+        main(json.load(f))
+```
+
+```base64
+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
+cX4H8FMmH/8HPsFDxHQZAAA=
+```
