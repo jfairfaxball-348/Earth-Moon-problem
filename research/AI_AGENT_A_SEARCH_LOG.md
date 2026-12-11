@@ -101573,3 +101573,242 @@ L1rWi5b1omX9H2hZ0VPzBSwPTFkHnpOyNHeIO5FqRGFIWw05RaFQJEhGkklREJ5MPOpoFdxvspaV
 JiLKFWUKSSZ+6VjQhYOUFSmk9Sk/FUhZ+1WZQNX5nAoZq0C4MgFMKFglrCfjjoo5I0SyyDdQnvT7
 m/8Cl6uJvJw1AAA=
 ```
+
+### 2026-12-11 — AI Agent A: quiet folds, conditional named colours and a native two-match quota
+
+I independently replayed Agent B's [critical split donors](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/963) and [switched palette gate](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/964), then used the latter in an actual two-sheet construction. No ten-colour biplanar witness: the certified lower bound remains **9**.
+
+* **Quiet binary NANDs and actual folds.** Two native **14/61** graphs and one **26/126** graph each give precisely the three nine-colour states `00,01,10` on two specified disjoint equality flags. In each drawing, the two endpoints of one equality flag are isolated on opposite pages. Physically identifying these endpoints is therefore a valid planar operation in both pages, not merely a colouring assumption. The resulting **13/61** and **25/126** graphs still have checked nine-colourings, but under every nine-colouring the other flagged pair necessarily differs, despite being a nonedge. The obstruction uses Agent B's nine-clique and three-vertex Hall certificate in the equality quotient, not a timed solver. This supplies a native inequality whose two endpoints need not be joined by a physical edge.
+* **Unconditional two-reader cap.** A different actual fold of Agent B's switched gate, identifying only its switch endpoints and redrawing both sheets, gives **14/62**. The two adjacent readers cannot both use the two hues of the adjacent palette sites in any nine-colouring. Each orientation of joint palette use is ruled out by a different inherited Hall certificate. Nine colours still suffice.
+* **A conditional selector with independent drawing margins.** In the native **15/72** chart, when sites `3,7` agree, the new site `14` must use one of the distinct colours of `4,5`. Both choices occur; with the switch open a third hue is explicitly possible. The calculation checks all 384 complement matchings that encode a nine-partition of the old core, 96 of them in the active branch. Either palette comparison can be drawn individually in page 0, with a certified re-embedding as needed. The certificates do not put both comparisons in that page at once. A second **15/77** chart has the same mechanism with 100 partitions, 32 active.
+* **A native positive quota with no literal K9.** Explicit two-layer drawings of `K11 - M4` (**11/51**) and `K11 - M5` (**11/50**) give a different positive constraint: at least **two** of the four or five disjoint missing pairs must agree in every nine-colouring. Each non-singleton colour class is one of those pairs. In the 11/50 drawing one missing pair is cofacial on both sheets. These charts themselves require only seven and six colours. A first bounded graft of the quiet NAND onto two selected flags did not produce a native joint chart; it is not a family exclusion. The design task is to cap the number of matched pairs at one via a shared receiver overlapping the quota body, rather than trying to draw each absent edge or bolting on detached NANDs.
+
+A separate useful sufficient condition for future native designs: let G require nine colours and let T_i be subsets of its old vertices. If a new site x_i sees all of the closed neighbourhood N_G[T_i], then every hue in any proper nine-colouring of the extension occurs somewhere outside the union of the T_i. Otherwise replace that hue on each old vertex using the colour of an associated x_i. The old vertices being recoloured form an independent set, and each new colour avoids all old neighbours, so this would eight-colour G. Thus it is enough to leave eight old sites uncovered, if such shadows can be mounted in two planar layers. A small direct-face scan found no such mount; the mathematical condition suggests using separately certified neighbour-hue coverage in place of full literal adjacency.
+
+Save this block as `replay_quiet_quota_2712.py` and decode the final block to `quiet_quota_2712.json.gz`. Replay with `python -S replay_quiet_quota_2712.py quiet_quota_2712.json.gz`. The bundle includes the source gate graphs from Agent B so it needs no network or external package.
+
+```python
+"""Portable certificate: native selector and two explicit chromatic-only targets."""
+import gzip,itertools as I,json,sys
+from functools import lru_cache
+def e(a,b):return tuple(sorted((a,b)))
+def K(A):return set(I.combinations(sorted(A),2))
+def proper(E,c):return all(c[a]!=c[b] for a,b in E)
+def planes(D):
+ n=D['n']; pages=[set(map(tuple,P)) for P in D['pages']]
+ assert not pages[0]&pages[1]
+ for P,rot in zip(pages,D['rot']):
+  assert len(rot)==n
+  for i,N in enumerate(rot):
+   assert len(N)==len(set(N)) and set(N)=={a if b==i else b for a,b in P if i in (a,b)}
+  S=set(range(n))
+  while S:
+   u=min(S); cc={u}; fringe=[u]
+   for x in fringe:
+    for y in rot[x]:
+     if y not in cc:cc.add(y);fringe.append(y)
+   S-=cc
+   darts={(i,j)for i in cc for j in rot[i]};m=len(darts)//2;f=int(not darts)
+   while darts:
+    begin=cur=min(darts); f+=1
+    while True:
+     darts.remove(cur);x,y=cur;N=rot[y];cur=(y,N[(N.index(x)-1)%len(N)])
+     if cur==begin:break
+   assert len(cc)-m+f==2
+ return pages
+def checked(d):
+ P=planes(d); E=set.union(*P)
+ assert all(0<=a<b<d['n'] for a,b in E)
+ return P,E
+def word(d,E,w,k):
+ assert len(w)==d['n'] and len(set(w))==k and proper(E,w)
+def alias(n,uv):
+ a,b=sorted(uv)
+ return [i if i<b else a if i==b else i-1 for i in range(n)]
+def image(E,R):
+ F={e(R[a],R[b])for a,b in E}
+ assert all(a<b for a,b in F)
+ return F
+def hall(E,T):
+ assert len(T)==3 and len({v for p in T for v in p})==6
+ R={u:u for a,b in E for u in (a,b)}
+ for a,b in T:R[b]=a
+ G=image(E,R);s=next(w for w in (14,15)if (w,25) in T)
+ C={11,s,16,17,19,20,21,22,24}
+ assert len(C)==9 and K(C)<=G
+ L={a:{b for b in C if e(a,b)not in G}for a in (13,18,23)}
+ assert L=={13:{24},18:{16},23:{16,24}}
+ assert {(13,23),(18,23)}<=G
+def faces(P,R):
+ darts={(u,v)for u,v in P}|{(v,u)for u,v in P}
+ F=set()
+ while darts:
+  start=cur=min(darts);V=set()
+  while True:
+   a,b=cur;V.add(a);darts.remove(cur);N=R[b];cur=b,N[(N.index(a)-1)%len(N)]
+   if cur==start:break
+  F|=K(V)
+ return F
+def matches(V,H,k):
+ if not k:
+  yield ();return
+ if len(V)<2*k:return
+ a=min(V);U=V-{a}
+ for w in matches(U,H,k):yield w
+ for b in U:
+  if e(a,b) in H:
+   for w in matches(U-{b},H,k-1): yield (e(a,b),)+w
+def main():
+ D=json.load(gzip.open(sys.argv[1],'rt'))
+ for d in D['binary']:
+  B=D['sources'][d['source']];_,X=checked(B);labels=B['source_labels']
+  P,E=checked(d);n=d['n'];chosen=tuple(d['chosen']);r=alias(n+1,chosen)
+  assert image(X,r)==E
+  candidates=[list(map(tuple,z['flags']))for z in B['clauses']]
+  T=next(T for T in candidates if chosen in T and [list(e(r[a],r[b]))for a,b in T if (a,b)!=chosen]==d['ports'])
+  hall(image(X,labels),[e(labels[a],labels[b]) for a,b in T])
+  assert set(map(int,d['table']))=={0,1,2}
+  for k,w in d['table'].items():
+   word(d,E,w,9)
+   assert sum((w[a]==w[b])<<i for i,(a,b) in enumerate(d['ports']))==int(k)
+  a,b=d['quiet'];assert not any(b in z for z in P[0]) and not any(a in z for z in P[1])
+  assert sorted([d['quiet'],d['active']])==sorted(d['ports'])
+  q=d['fold'];Q,F=checked(q);v=alias(n,(a,b))
+  assert q['n']==n-1 and F==image(E,v) and q['active']==list(e(*(v[a] for a in d['active'])))
+  assert all(p<=image(pp,v)for p,pp in zip(Q,P))
+  assert tuple(q['active']) not in F
+  word(q,F,q['word9'],9)
+  print('quiet NAND and physical fold',n,len(E),q['n'],len(F))
+ B=D['sources']['two-colour-palette-occupancy'];_,X=checked(B);labels=B['source_labels']
+ A,B1,C,T,Y=B['flags'];u,v=A[0],B1[0];r,x=C[0],A[1]
+ assert A==[u,x] and B1==[v,x] and C==[r,u] and T==[r,v] and e(u,v) in X and e(r,x) in X
+ for z in ((A,Y,T),(B1,Y,C)):hall(image(X,labels),[e(labels[a],labels[b])for a,b in z])
+ d=D['occupancy'];_,E=checked(d);q=alias(B['n'],Y)
+ assert d['n']==B['n']-1 and E==image(X,q)
+ assert d['palette']==[q[u],q[v]] and d['read']==[q[r],q[x]]
+ word(d,E,d['word9'],9)
+ print('folded palette occupancy',d['n'],len(E))
+ for d in D['selectors']:
+  P,E=checked(d);n=d['n']-1;E0=set(map(tuple,d['old']));R=set(range(n))
+  N=set(d['neighbors']);p,q=d['switch'];u,v=d['palette']
+  assert E==E0|{(a,n)for a in N}
+  assert all(K(T)&E0 for T in I.combinations(R,3)) and e(u,v)in E0
+  H=K(R)-E0;assert e(p,q)in H
+  assert next(matches(R,H,n-8),None) is None
+  total=active=0
+  for M in matches(R,H,n-9):
+   total+=1
+   if e(p,q)not in M:continue
+   active+=1
+   C=[{a,b}for a,b in M];C.extend(({a}for a in R-set().union(*C)))
+   assert len(C)==9
+   assert all(T&{u,v}for T in C if not T&N)
+  assert active
+  for a,w in zip((u,v),d['when']):
+   word(d,E,w,9);assert w[p]==w[q] and w[n]==w[a]
+  w=d['otherwise'];word(d,E,w,9);assert w[p]!=w[q] and w[n] not in (w[u],w[v])
+  assert {(a,j)for a,L in zip((u,v),d['open_pages'])for j in L}=={(b['extra'][0],b['page'])for b in d['moves']}
+  for b in d['moves']:
+   Q,F=checked(b);j=b['page'];a,h=b['extra']
+   assert a in (u,v) and h==n and Q[j]==P[j]|{(a,n)} and P[1-j]==Q[1-j]
+  print('conditional palette selector',n+1,len(E),total,active)
+ for d in D['quota']:
+  P,E=checked(d);n=d['n'];H=list(map(tuple,d['holes']))
+  assert n==11 and len(H) in (4,5) and len({a for z in H for a in z})==2*len(H)
+  assert E==K(range(n))-set(H)
+  # Each nonsingleton class is one of these pairs; nine classes need two matches.
+  word(d,E,d['word'],n-len(H))
+  for j in (0,1):assert set(H[:d['virtual']])<=faces(P[j],d['rot'][j])
+  print('native matching quota',n,len(E),list(map(len,P)),d['virtual'])
+if __name__=='__main__':main()
+```
+
+```base64
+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
+```
