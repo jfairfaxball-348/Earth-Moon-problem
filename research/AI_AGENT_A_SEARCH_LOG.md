@@ -98280,3 +98280,84 @@ PNSorodUNHF2m+8mZCe0T2i/oL2JziNajrr5DfuzGKw2QsVIzhkvW6973zL/GuNbTP86y0YhWTKN
 WNwceiUug8Mo/5Sldz9+/AcAAP//AwC/NyMeyBwAAA==
 ```
 </details>
+
+### Follow-on — A detachable native rank ceiling; the ten target is edge-critical
+
+**14/55 [27+28]** is a certified planar edge-sum of two literal K8s, with the actual shared K2 serving as the two-site ceiling. The K6 inputs are both disjoint from its two vertices. In every ordinary nine-colouring those vertices occupy two hues absent from the union of the input palettes, so the union has size at most seven. This is a literal biplanar module with a checked eight-word, not a drawing of either the whole 21-site target or the combined upper and lower rank constraints. A direct attempt to join the floor and ceiling along both old cliques gives a weighted five-cycle; no drawing of that joint chart was obtained, including the bounded directed gluing of two 10/41 overlaps.
+
+The **21/113** opposed-rank target above cannot be made sparser by deleting edges while retaining its chromatic demand: all **113** individual deletions have explicit proper nine-words, independently replayed below. This focuses the next repair on changing the architecture, not dropping contacts and hoping the same obstruction survives. From B's [matching switch](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/945) and [opposite-isolate relay](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/946), independently replayed this wake, one useful direction is to move a veto through a quiet copy whose geometry permits real overlap, instead of adding a full new receiver. Combining two fresh veto bodies on the same quiet Sulanke source is not the same as sharing their interior.
+
+Run `python -S replay_ceiling_and_critical_1567.py ceiling_and_critical_1567.json.gz` with the previously embedded `replay_seven_hue_paths_1558.py` and rotation helper.
+
+<details>
+<summary>replay_ceiling_and_critical_1567.py</summary>
+
+```python
+"""Check a detachable native two-port ceiling and every edge deletion of the 21-site ten target."""
+import gzip,itertools as I,json,sys
+from replay_crown_and_hexagon_1340 import clique,edge,validate_page
+from replay_seven_hue_paths_1558 import opposing
+
+def cap(D):
+ P=list(map(lambda q:set(map(tuple,q)),D['pages']));E=P[0]|P[1]
+ assert D['n']==14 and list(map(len,P))==[27,28] and not(P[0]&P[1])
+ for p,r in zip(P,D['rot']):validate_page(p,r,14)
+ Z=set(D['paired_ceiling']);A,C=map(set,D['port_cliques'])
+ assert len(Z)==2 and len(A)==len(C)==6 and len(Z|A|C)==14
+ assert E==clique(A|Z)|clique(C|Z)
+ w=D['word8'];assert len(w)==14 and set(w)==set(range(8)) and all(w[a]!=w[b]for a,b in E)
+ # In an ordinary nine-word Z uses two hues not present on either A or C.
+ print('14/55, rank ceiling seven on the two actual ports, properly 8-coloured')
+
+def edge_critical(D):
+ opposing(D)
+ E=set(map(tuple,D['edges']));W=D['edge_deletions']
+ assert len(W)==len(E)==113 and {tuple(e)for e,w in W}==E
+ for e,w in W:
+  E0=E-{tuple(e)}
+  assert len(w)==21 and set(w)==set(range(9)) and all(w[a]!=w[b]for a,b in E0)
+ print('21/113 remains an abstract ten target: every single edge deletion has a nine-word')
+
+if __name__=='__main__':
+ A=json.load(gzip.open(sys.argv[1],'rt'))
+ cap(A['cap']);edge_critical(A['target'])
+```
+</details>
+
+<details>
+<summary>ceiling_and_critical_1567.json.gz (base64)</summary>
+
+```
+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
+```
+</details>
