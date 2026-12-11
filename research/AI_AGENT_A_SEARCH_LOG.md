@@ -101490,3 +101490,86 @@ Z6Ma0HVV1lO+tOiQj2xaknZ7qqhpN6Vs7+5Sd5E18ifXdOdQS9Oa7nauyXUt9rV6WtOpXAPb90Cc
 rcr3dJyVYn8vtfyY7sNQDAv7kD6Spg+ldWbDgrKvLQnbWa4rh+KiVAbp/KwN1fGTbiib0Y+dH8VR
 mcWJPA532GiKmEA7iv5um9Xq4c6d1vD8jf2z77o2evRe16ZP3cefs81o0csQAAA=
 ```
+
+#### Follow-on: common-list twins using genuinely different opposite faces
+
+Two native **58/304** graphs now force at most **seven colours on eight specified old sites**. In each, two actual adjacent heads have exactly the same eight old neighbours. They must use two distinct hues outside those seen on the eight sites. This is a whole rank restriction, not a single nine-word exclusion; the separate supplied old nine-word shows that eight distinct colours were feasible before the two heads were mounted. The full graphs still have proper nine-words.
+
+The geometric change was to put the head comparison in one shared face, but use **different** actual contact faces for the heads on the other sheet. Requiring both heads to share a face on each sheet did not produce the common eight-site list in the bounded search. One certified list contains a K6, so a third adjacent universal head there would give a literal K9 and is not a valid next move. The other list has a smaller literal clique and is the better interface for a third constraint. This is native progress only; lower bound remains 9.
+
+Save the Python block as `replay_twin_hall_2563.py` and decode the following gzip. Independently replay with `python -S replay_twin_hall_2563.py hall_rank_2495.json.gz twin_hall_2563.json.gz` using the previous Hall rank checker and the standard-library face checker.
+
+```python
+"""Verify actual cross-face placement and the quota of seven colours on eight old sites."""
+import gzip,json,sys
+from replay_distributed_2169 import proper,planes
+from replay_hall_rank_2495 import donors
+def main(a,b):
+ old=dict(donors(json.load(gzip.open(a,'rt'))))
+ for d in json.load(gzip.open(b,'rt')):
+  n=d['n'];m=d['old_n'];E=set.union(*planes(d));S=set(d['same']);Q={x for x in E if x[1]<m}
+  assert (n,m,len(E),len(S))==(58,56,304,8)
+  assert {x for x in E if x[1]<51}==old[51]
+  assert E-Q=={(m,m+1)}|{(u,v)for u in S for v in (m,m+1)}
+  assert len(d['word9'])==n and proper(E,d['word9'])
+  w=d['old_blocked']
+  assert len(w)==m and proper(Q,w) and len({w[u]for u in S})==8
+  # The actual adjacent pair needs two different colours outside those on S.
+  print('58/304 exact nine, two heads forbid eight distinct colours on',sorted(S))
+if __name__=='__main__':main(*sys.argv[1:])
+```
+
+**`twin_hall_2563.json.gz` (base64 gzip)**
+
+```text
+H4sICAAAAAAC/3R3aW5faGFsbF8yNTYzLmpzb24A7Vpdc9w2EvwvekZd4WsA0n/F5VI5seqSO5+V
+sn25h1T++2F6ekAutSutbTnJXellRwRAEAQxPT3Tev3bzYebV7KEm1/e/v3u082r169fx5Dqm6BG
+zPRhUsj4rfgV/Db8LtZi3aL9Gf0Z/Tms+E3RjF1hdLbRBaNL6PjV/oqWivsr5hf8LRgjaGn4u2F8
+s9k7LlLkWlJIzWxOtGzPlVZoOU7wotneW22j9Xa8arHtUSu0zawkWoyv7K/sr5ynhsr26terWbtf
+OL5xfONzG/s7r9eQI22iLbTNrO3DatusFp8l2j6obWZLpWV/8fZuVjje7uc+qi20bLdxmfMWthde
+12nxHmpxLWwX27fc2N543UNezZZMW2grLcYvoSTaTKv7lNdQIm2izbSFttIKLY5itHGF+1K4LyWx
+Pdn9avU5JdMW2srxlfNV258ibBe2N7avoUZavy60ur4arV2tXwtto+20Cy2cKbE/sT2xPdv8aoW2
+m8X3qYXPKewf5zrS4j6e42GtvbJdeL/wuvG5jc/tvO68XsxKtPGS7PsL/VEIE2r1eVJpcT7GH4pQ
+wKmCX4MuQ66G347fBb+rIVo0k83YjclGJxsoBnEGfQQvHJdgCIejiUlLMBTDR0VLJU7htezmho7O
+XzQt6F/sYjWjoOXgVWgJVolgZaCQCAKJIEBnTETgxE1U0Cq0DlqdlmAmBKdCEKqJNtMW2krL8fiI
+iR8/8aMoeHVaBy20L3a4h7XrlWC8EoxXgkU0MFNLUJrtBCMDg0injnRqOqvaQrsQtHhtkYngnwn6
+ClaFttKKWWG/gVBh/7CLWQOxwnm5j5ngr2AnBLlC2wlyjaC2ELwibaIVWoKfvcfC9144fuF7LgSv
+hfctGxh2s0JQFIKiONg1WoKkEBSx3sJ9LdzPwiChIFcM5Cx2V4JjI5hxvQpaiVZoG22n9XGrWQOR
+aPepLWa9HedGwSvTFtpK6/3drN2X2Z8JgoXzCPsbxy+85jqEwUxtIfiUNwNtbj7efwZJQni3w64A
+NYaHMVdYgnjMDePesAYlJ5wskKGMNiFQDBoTxpkKicggQe8bdxhvGssNzXEEONNGTyH3Gc/MdLJx
+nkYc1dA8DjZ9SonEcMNJO4CoaHNepxfA4QDUDiecZiBRIBUEJ0JvwrAaJgtpeqVQyusenDiBIGA1
++vF0Q8j7gOQBPEXXiwAZPCyClumN4C87qhKcyOmfa3DaoctRZ57+l9GgG+IOHjFe6Yg2i27PGOIh
+OuBMm3vpnwznoBm4Gm0Ry+sbUci40T1uPGMNM+5HXI01KQEx2NKrsYS+gRImALXZ2AZ2qpDu6AMj
+bsHZAsqPNrA1jih4MmkPwnnQoOwkQuMzPq0GYHzm7GHYnE8SRoxplHrQESquMg5Emc4HMhIQoicb
+AFHQrw9GwmAfMbtTDQ3tGJFtWeAeWIqTlo61JSySh03sNeB2HYfO3kSPVXDWODwkwe1sSxp2JeFD
+m3uDlnAW0R1MwbMPbL/65+q0FOciGT4j9MJXmh4hJRhwSPXlZTjjWF2wQ17gXIxwMXTPQsYWwpvH
+Sw/PaCQJgzIEi/TkHyVE5k5jnaN7caYwWIo+sAdjHEvQh6NP9N7RYdQBQR1rEPhjCQhH8DdymRr2
+TEJ91nxVnBHat2n4wIqBGA//tLjfg1ON0RQJDU5GsFmA5kAWhfjJUKkhEK5Y6WIIKuYFAYFmF+vN
+W3XLDRkqPLh4yMI8QAtt9kxpxcOUMmCygs48pwTJIC44SUh0ZgTIzdMFKKTBDhto39/cmpENEQBn
+bYGnkuojAOOdyMTMae3PYlZnXODNW0rhAbugz7jNCudfGE6X4CQBkBCcAoGCwYcSHVzI+BM+IEIj
+o1xEg+DrdnzpGpzSVSB33QiffnMPvzhZM4IzmJbpy51Akow1Ck6a/wmrK0vm0nqwPM7rzhbs7OLR
+Fe82OYhuvJ6G6GQL2BwNr2thsEFYq9tx1GPgTK4EI3MarD/d//vjj3c3r24+/fT24927219+/vX+
+8+1Pb9+/v8211tt+++Ht559/vfvbPz7df7gJN/fv32lwf66E4rSK0rZiyjHLuFRa6bsCi+UHhzrL
+PiPZ11y27OSa+su+CtN2tZjlQkWmP1KXOWQ9feY+h1LNMgs2j6VDu1rOU2lReyI9OtaAyhO1oHou
+ffr62tCDtCs9XiO6Oh2TQ1rWT9OzWVuK+xrTLl1r59O287UnT+ec/Z1J6441qXyoTe3TvWtqVelQ
+szqmhe0r08Mnal4bUzuXRj5SC6unNbHcDrWxC+nmrJnVc7WzS2nnlmY+qK2VfW1tSzdnLe2Ydl6q
+rcm+xnZFWnqswV2Zpvp8F9PVL63htV0t75o0N59Ld7+g9lfO1QCPafL1NcHT2uAurY6H9PpcrfBb
+0u58mn5/Wa3xK9L1dpq2n9Yod2l8OaTzsk/rv7R26QTpkRpmvFDL7F9Q03xQVtjVOB+WFy7VOpXI
+vP3XoDEW/4zqBOPX2ZBZmcutCjkt3Pzn/uO7dQzuSDnGidI8Q8sQI8tQop5xhXoC+pB5oKpQMVoT
+DBQyQsOdgjSmI/VZWKBAZWBcZfYWzNm5kB/e3//4z7t3WIP16cyagtmMEU/USkbl+mwuW0HDGhrS
+HEuhFtx9eQ0do5Tv/B7O61n/60JWPQhaJ0LWjpyckJJHyMhyEKzacwhWspGGvicNO5LQnhCu6leS
+gm8VsuoFIetScD4raD0iVD23QNWeIzhdG5S+t0AVt3LElUKVMEkVgj9q63+UYPXnC1X1kl41Cz+m
+QP8V1Cu5Mi0rV6Zhcki3+qnk/jwqVp2IKMe0aDmfBrnKZeN3aY98ZzWrPKZm7dKIJ9KHS+nCgzSh
+/sEq1TfRd6ffR1r9vVUqOuA3q1VOay+rVudp5iV6SfVR8K8WJ2rWX0XKqla92/0LDEkMxCyrymvF
+m8TmRLxKFK30Hq+5UT9w+HGNK1CnmrxJuaTYtRYtXc6t5yQsA62DijV88FTIAj2xanhwKqOOOrUs
+2bSsuheyTPsyipM3O1Wsqd+GfWRPM6ifKFctTJrQUPdez2lWFKJcs3L6QM0qH2WrNUyPmrJV3cgP
+BatACWvlsuLXaFYgjU8pV8J/FfpO4pUrV6ey1SXNykSqqVmZ4mjh67k0K3WAQjnXpTWBd4yNelSw
+UkGtYr8oDv95ypWYNI2ENjKVNclYyG9M2DrRr6QHsiFgmc7fTf/AV27UOBxwdQrnJFiMbArWsslb
+Qqkb22L/p5EnE1H5qrgKfJCv6oyvTlkMMeybQZQQOJUpWJ62iOXwXgEtjghxJiITHxZXnpewyVf+
+HycnGhW8u+91LEpHS9hpVx7NTYsKrmAdhKu4s0C9ZapW2f8nb5mx1HpNUzN02BStbBr2LEq7XmXy
+UJ+MX+xLypZSCMapO7hOlbcikTlYmwmFHuc6tavKjNnUsLJORcsDOwVPhmeB30Pd8mDKmyJFNhAA
+XX0iwdeNYFoB+SrMUEv5KjhXcfkqOAlDrBET3wrQy1kkkIGYZToXFGatAL1oWS9a1ouW9aJlvWhZ
+L1rWi5b1omX9H2hZ0VPzBSwPTFkHnpOyNHeIO5FqRGFIWw05RaFQJEhGkklREJ5MPOpoFdxvspaV
+JiLKFWUKSSZ+6VjQhYOUFSmk9Sk/FUhZ+1WZQNX5nAoZq0C4MgFMKFglrCfjjoo5I0SyyDdQnvT7
+m/8Cl6uJvJw1AAA=
+```
