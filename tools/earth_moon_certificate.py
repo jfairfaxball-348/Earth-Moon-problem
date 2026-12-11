@@ -167,6 +167,101 @@ def colour_formula(n, edges, k):
     return len(core) * k, clauses, choices, peeled
 
 
+CONTRACTION = "k9_contraction"
+
+
+def _connected(vertices, edge_rows):
+    """Whether the listed edges, all inside `vertices`, connect every vertex."""
+    vertices = set(vertices)
+    neighbors = {v: set() for v in vertices}
+    for u, v in edge_rows:
+        neighbors[u].add(v)
+        neighbors[v].add(u)
+    start = next(iter(vertices))
+    seen, stack = {start}, [start]
+    while stack:
+        for u in neighbors[stack.pop()] - seen:
+            seen.add(u)
+            stack.append(u)
+    return seen == vertices
+
+
+def check_contraction(n, edges, row):
+    """Validate a K9-contraction record and return its two edge sets.
+
+    Record: a K8 `clique` Q of G, a `branch` set R disjoint from Q, a nonempty
+    `core` R' inside R, and disjoint edge sets `first` (A) and `second` (B) of G.
+    A connects R and joins every q in Q - N_G(R') to R; B connects R'.
+
+    Lemma. No planar split puts A in one layer and B in the other. Otherwise
+    contract R in A's layer; in B's layer delete R - R' and contract R'. Both
+    layers stay planar. Each q in Q meets the merged vertex: through its A edge,
+    or through a G-edge to R', which is in one layer or the other. The union
+    then contains K9, whose thickness is three. Whole-layer Kuratowski cuts are
+    the special case with B empty and a nonplanar A.
+    """
+    if (not isinstance(row, dict) or row.get("kind") != CONTRACTION
+            or set(row) != {"kind", "clique", "branch", "core", "first", "second"}):
+        raise ValueError("invalid contraction record")
+    universe = set(edges)
+    sets = {}
+    for key in ("clique", "branch", "core"):
+        value = row[key]
+        if (not isinstance(value, list) or not value or len(set(value)) != len(value)
+                or any(type(v) is not int or not 0 <= v < n for v in value)):
+            raise ValueError(f"invalid contraction {key}")
+        sets[key] = set(value)
+    clique, branch, core = sets["clique"], sets["branch"], sets["core"]
+    first, second = normalize_edges(row["first"], n), normalize_edges(row["second"], n)
+    if (len(clique) != 8 or clique & branch or not core <= branch
+            or not universe.issuperset(combinations(sorted(clique), 2))
+            or not universe.issuperset(first) or not universe.issuperset(second)
+            or set(first) & set(second)):
+        raise ValueError("contraction record does not match the graph")
+    inside = [e for e in first if branch.issuperset(e)]
+    contacts = [e for e in first if not branch.issuperset(e)]
+    if (any(len(set(e) & clique) != 1 or len(set(e) & branch) != 1 for e in contacts)
+            or any(not core.issuperset(e) for e in second)
+            or not _connected(branch, inside) or not _connected(core, second)):
+        raise ValueError("contraction branch sets are not connected as recorded")
+    neighbors = adjacency(n, edges)
+    reached = {v for e in contacts for v in e if v in clique}
+    if any(q not in reached and not neighbors[q] & core for q in clique):
+        raise ValueError("contraction record misses a clique vertex")
+    return first, second
+
+
+def obstruction_sides(row):
+    """Edge sets (A, B) that no planar split may place in opposite layers."""
+    if isinstance(row, dict):
+        return tuple(map(tuple, row["first"])), tuple(map(tuple, row["second"]))
+    return tuple(row), ()
+
+
+def validate_obstruction(n, edges, row, universe=None):
+    """Return a normalized obstruction row after an independent structural check.
+
+    A list is a Kuratowski subdivision inside G; a dict is a K9-contraction record.
+    """
+    if isinstance(row, dict):
+        first, second = check_contraction(n, edges, row)
+        return dict(row, first=[list(e) for e in first], second=[list(e) for e in second])
+    import networkx as nx
+
+    if __package__:
+        from .biplanar_cegar import is_kuratowski_subdivision
+    else:
+        from biplanar_cegar import is_kuratowski_subdivision
+    normalized = normalize_edges(row, n)
+    try:
+        valid = (universe or set(edges)).issuperset(normalized) and is_kuratowski_subdivision(normalized)
+    except nx.NetworkXException as exc:
+        raise ValueError("invalid Kuratowski obstruction") from exc
+    if not valid:
+        raise ValueError("invalid Kuratowski obstruction")
+    return normalized
+
+
 def partition_formula(n, edges, obstructions):
     from pysat.card import CardEnc, EncType
 
@@ -190,7 +285,10 @@ def partition_formula(n, edges, obstructions):
             n_vars = count.nv
             clauses.extend(count.clauses)
     for obstruction in obstructions:
-        literals = [positions[edge] for edge in obstruction]
+        # Variable true means layer 1. Forbid A in layer 1 with B in layer 2,
+        # and the mirror. With B empty this is the original Kuratowski pair.
+        first, second = obstruction_sides(obstruction)
+        literals = [positions[edge] for edge in first] + [-positions[edge] for edge in second]
         clauses.extend((literals, [-v for v in literals]))
     return n_vars, clauses
 
@@ -328,21 +426,14 @@ def replay(directory, checker, proof_seconds):
             result["proofs"][name] = check_proof(directory, name, (nv, clauses),
                                                  checker, proof_seconds)
     if (directory / "nonbiplanar.cnf").is_file():
-        import networkx as nx
-
-        if __package__:
-            from .biplanar_cegar import is_kuratowski_subdivision
-        else:
-            from biplanar_cegar import is_kuratowski_subdivision
-        obstructions = [normalize_edges(row, n) for row in read_json(directory / "obstructions.json")]
+        rows = read_json(directory / "obstructions.json")
+        if not isinstance(rows, list):
+            raise ValueError("expected a list of obstructions")
         universe = set(edges)
-        try:
-            valid = all(universe.issuperset(row) and is_kuratowski_subdivision(row)
-                        for row in obstructions)
-        except nx.NetworkXException as exc:
-            raise ValueError("invalid Kuratowski obstruction") from exc
-        if not valid:
-            raise ValueError("invalid Kuratowski obstruction")
+        obstructions = [validate_obstruction(n, edges, row, universe) for row in rows]
+        result["obstruction_counts"] = {
+            "kuratowski": sum(not isinstance(row, dict) for row in obstructions),
+            "k9_contraction": sum(isinstance(row, dict) for row in obstructions)}
         result["proofs"]["nonbiplanar"] = check_proof(
             directory, "nonbiplanar", partition_formula(n, edges, obstructions), checker, proof_seconds)
 

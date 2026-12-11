@@ -1,6 +1,7 @@
 import base64
 import gzip
 import itertools
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -93,6 +94,147 @@ class TestEarthMoonEvidence(unittest.TestCase):
         edges = tuple(itertools.combinations(range(11), 2))
         obstruction = evidence.density_obstruction(14, edges)
         self.assertEqual((obstruction["edges"], obstruction["two_layer_limit"]), (55, 54))
+
+
+def b43():
+    data = frontier.load_candidate("B-43-236")
+    return data["num_vertices"], evidence.normalize_edges(data["edges"], data["num_vertices"])
+
+
+class TestK9Contraction(unittest.TestCase):
+    # In B-43-236, Q1 misses only 39 from N(0), and 39-1 is an edge.
+    Q1 = [33, 34, 35, 36, 37, 38, 39, 40]
+
+    def record(self, **change):
+        row = {"kind": evidence.CONTRACTION, "clique": self.Q1, "branch": [0, 1], "core": [0],
+               "first": [[0, 1], [1, 39]], "second": []}
+        row.update(change)
+        return row
+
+    def test_edge_contraction_record_is_checked_against_the_graph(self):
+        n, edges = b43()
+        first, second = evidence.check_contraction(n, edges, self.record())
+        self.assertEqual((first, second), (((0, 1), (1, 39)), ()))
+        bad = {"missing contact": self.record(first=[[0, 1]]),
+               "not a clique": self.record(clique=[0, 34, 35, 36, 37, 38, 39, 40], branch=[1, 2],
+                                           core=[1], first=[[1, 2]]),
+               "branch meets clique": self.record(branch=[0, 1, 39]),
+               "core outside branch": self.record(core=[2]),
+               "disconnected branch": self.record(branch=[0, 1, 2]),
+               "edge outside graph": self.record(first=[[0, 1], [1, 39], [0, 39]]),
+               "extra key": dict(self.record(), note="x")}
+        for name, row in bad.items():
+            with self.subTest(name), self.assertRaises(ValueError):
+                evidence.check_contraction(n, edges, row)
+
+    def test_formula_forbids_both_orientations(self):
+        n, edges = b43()
+        positions = {e: i for i, e in enumerate(edges, 1)}
+        first, second = edges[3:6], edges[7:8]  # the formula encodes any recorded sides
+        row = self.record(first=[list(e) for e in first], second=[list(e) for e in second])
+        _, clauses = evidence.partition_formula(n, edges, [row])
+        a = [positions[e] for e in first]
+        b = positions[second[0]]
+        self.assertIn([*a, -b], clauses)
+        self.assertIn([*(-x for x in a), b], clauses)
+
+    def test_separated_cuts_are_valid_and_violated_by_the_split(self):
+        try:
+            from tools import earth_moon_solver as solver
+            import networkx as nx
+        except ImportError:
+            self.skipTest("requires the offline solver dependencies")
+        import random
+
+        n, edges = b43()
+        neighbors = evidence.adjacency(n, edges)
+        _, cliques = solver.clique_scan(nx, n, edges)
+        rng = random.Random(5)
+        found = 0
+        for _ in range(20):
+            parts = ([], [])
+            for e in edges:
+                parts[rng.getrandbits(1)].append(e)
+            layer = [set(p) for p in parts]
+            for row in solver.contraction_cuts(n, neighbors, cliques, parts, set(), 50):
+                first, second = evidence.check_contraction(n, edges, row)
+                self.assertTrue(any(layer[a].issuperset(first) and layer[1 - a].issuperset(second)
+                                    for a in (0, 1)))
+                found += 1
+        self.assertGreater(found, 0)
+        for row in solver.edge_contraction_rows(edges, neighbors, cliques):
+            evidence.check_contraction(n, edges, row)
+
+    def test_cut_log_drops_a_partly_written_final_line(self):
+        try:
+            from tools import earth_moon_solver as solver
+        except ImportError:
+            self.skipTest("requires the offline solver dependencies")
+        n, edges = b43()
+        with tempfile.TemporaryDirectory() as scratch:
+            path = Path(scratch) / solver.CUT_LOG
+            line = json.dumps(self.record())
+            path.write_text(line + "\n" + line[:20], encoding="utf-8")
+            rows = solver.read_cut_log(path, n, edges)
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(path.read_text(encoding="utf-8"), line + "\n")
+            path.write_text(json.dumps(self.record(first=[[0, 1]])) + "\n", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                solver.read_cut_log(path, n, edges)
+
+
+class TestSolverRuns(unittest.TestCase):
+    def setUp(self):
+        try:
+            import networkx  # noqa: F401
+            import pysat  # noqa: F401
+        except ImportError:
+            self.skipTest("requires the offline solver dependencies")
+        self.checker = evidence.find_checker(None)
+        if self.checker is None:
+            self.skipTest("requires the local DRAT checker")
+
+    def check(self, data, seconds=120):
+        from types import SimpleNamespace
+        from tools import earth_moon_solver as solver
+
+        scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        source = Path(scratch.name) / "graph.json"
+        evidence.write_json(source, data)
+        directory = Path(scratch.name) / "run"
+        directory.mkdir()
+        options = SimpleNamespace(seconds=seconds, proof_seconds=120, split_first=True)
+        return solver.check_one(source, directory, options, self.checker), directory
+
+    def test_b43_is_refuted_by_replayed_contraction_cuts(self):
+        n, edges = b43()
+        report, _ = self.check({"num_vertices": n, "edges": edges})
+        self.assertEqual(report["verdict"], "NOT_BIPLANAR")
+        self.assertEqual(report["proofs"]["nonbiplanar"]["status"], "VERIFIED")
+        self.assertGreater(report["obstruction_counts"]["k9_contraction"], 0)
+
+    def test_unlayered_sulanke_graph_gets_a_split_not_a_refutation(self):
+        data = evidence.read_json(Path(__file__).resolve().parents[1] / "validation/sulanke.json")
+        edges = sorted(map(tuple, data["edges_part1"] + data["edges_part2"]))
+        report, _ = self.check({"num_vertices": data["num_vertices"], "edges": edges})
+        self.assertEqual(report["verdict"], "NINE_COLOURABLE")
+        self.assertIn("layer_edge_counts", report)
+
+    def test_stop_kills_the_worker(self):
+        import threading
+        from tools import earth_moon_solver as solver
+        from types import SimpleNamespace
+
+        data = frontier.load_candidate("B-56-303")
+        stop = threading.Event()
+        threading.Timer(3.0, stop.set).start()
+        with tempfile.TemporaryDirectory() as scratch:
+            directory = Path(scratch)
+            evidence.write_json(directory / "graph.json",
+                                {"num_vertices": data["num_vertices"], "edges": data["edges"]})
+            options = SimpleNamespace(seconds=600, split_first=True)
+            self.assertEqual(solver.run_worker(directory, options, stop), "STOPPED")
 
 
 if __name__ == "__main__":

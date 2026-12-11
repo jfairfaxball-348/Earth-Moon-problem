@@ -103,74 +103,299 @@ def greedy_split(nx, n, edges, seed):
     return tuple(evidence.normalize_edges(list(layer.edges)) for layer in layers)
 
 
-def search_split(nx, directory, n, edges, hint, seed):
-    from pysat.solvers import Cadical153, Glucose4
-    if __package__:
-        from .biplanar_cegar import is_kuratowski_subdivision
-    else:
-        from biplanar_cegar import is_kuratowski_subdivision
+ENGINE = "k9-contraction-v1"
+CUT_LOG = "partition-cuts.jsonl"
+ANNEAL_MAX_VERTICES = 400
+ANNEAL_MAX_SECONDS = 900
 
-    core = nx.k_core(load_graph(nx, n, edges), k=8)
-    for clique in islice(nx.find_cliques(core), 2048):
+
+def edge(u, v):
+    return (u, v) if u < v else (v, u)
+
+
+def clique_scan(nx, n, edges):
+    """Return a literal K9 if one is found, and the K8 subgraphs of the graph."""
+    core = nx.k_core(load_graph(nx, n, edges), k=7)
+    cliques = []
+    for clique in islice(nx.find_cliques(core), 200000):
         if len(clique) >= 9:
-            evidence.write_json(directory / "clique9.json", sorted(clique[:9]))
-            return "K9_SUBGRAPH"
+            return sorted(clique[:9]), []
+        if len(clique) == 8:
+            # Without a K9 every K8 is a maximal clique, so this list is complete.
+            cliques.append(tuple(sorted(clique)))
+    return None, sorted(cliques)
+
+
+def row_key(row):
+    if isinstance(row, dict):
+        return (frozenset(map(tuple, row["first"])), frozenset(map(tuple, row["second"])))
+    return (frozenset(row), frozenset())
+
+
+def contraction_row(clique, branch, core, first, second):
+    return {"kind": evidence.CONTRACTION, "clique": sorted(clique), "branch": sorted(branch),
+            "core": sorted(core), "first": sorted(map(list, first)),
+            "second": sorted(map(list, second))}
+
+
+def edge_contraction_rows(edges, neighbors, cliques):
+    """Static K9 cuts that contract one edge ry onto r (see check_contraction)."""
+    rows, keys = [], set()
+    for clique in cliques:
+        members = set(clique)
+        for u, v in edges:
+            if u in members or v in members:
+                continue
+            for r, y in ((u, v), (v, u)):
+                need = [q for q in clique if q not in neighbors[r]]
+                if not need or any(q not in neighbors[y] for q in need):
+                    continue
+                first = [edge(r, y)] + [edge(q, y) for q in need]
+                row = contraction_row(clique, (r, y), (r,), first, ())
+                if row_key(row) not in keys:
+                    keys.add(row_key(row))
+                    rows.append(row)
+    return rows
+
+
+def _prune_core(component, far, missing, neighbors):
+    """Shrink a far-layer-connected set while it still meets every missing vertex."""
+    root = min(component)
+    tree = {v: set() for v in component}
+    seen, stack = {root}, [root]
+    while stack:
+        x = stack.pop()
+        for u in sorted(far[x] & component - seen):
+            seen.add(u)
+            tree[x].add(u)
+            tree[u].add(x)
+            stack.append(u)
+    core = set(component)
+    changed = True
+    while changed:
+        changed = False
+        for v in sorted(core):
+            rest = core - {v}
+            if rest and len(tree[v] & core) <= 1 and all(neighbors[q] & rest for q in missing):
+                core, changed = rest, True
+    return sorted(core)
+
+
+def _contraction_in(clique, members, component, near, far, neighbors):
+    """A violated K9 cut whose branch set lies in one near-layer component, if any."""
+    missing = [q for q in clique if not near[q] & component]
+    best = None
+    for r in sorted(component):
+        if all(q in neighbors[r] for q in missing):
+            score = len(neighbors[r] & members)
+            if best is None or score > best[0]:
+                best = (score, r)
+    if best is not None:
+        core = [best[1]]
+    else:
+        core, seen = None, set()
+        for start in sorted(component):
+            if start in seen:
+                continue
+            piece, stack = {start}, [start]
+            seen.add(start)
+            while stack:
+                for u in far[stack.pop()] & component - seen:
+                    seen.add(u)
+                    piece.add(u)
+                    stack.append(u)
+            if len(piece) > 1 and all(neighbors[q] & piece for q in missing):
+                core = _prune_core(piece, far, missing, neighbors)
+                break
+        if core is None:
+            return None
+    core_set = set(core)
+    root = core[0]
+    parent, depth, order = {root: None}, {root: 0}, [root]
+    for x in order:
+        for u in sorted(near[x] & component):
+            if u not in parent:
+                parent[u], depth[u] = x, depth[x] + 1
+                order.append(u)
+    targets, contacts = set(core), []
+    for q in clique:
+        if not neighbors[q] & core_set:
+            y = min(near[q] & component, key=lambda w: (depth[w], w))
+            contacts.append(edge(q, y))
+            targets.add(y)
+    branch, tree_edges = set(), set()
+    for x in targets:
+        while x not in branch:
+            branch.add(x)
+            if parent[x] is None:
+                break
+            tree_edges.add(edge(x, parent[x]))
+            x = parent[x]
+    second, seen, stack = [], {root}, [root]
+    while stack:
+        x = stack.pop()
+        for u in sorted(far[x] & core_set - seen):
+            seen.add(u)
+            second.append(edge(x, u))
+            stack.append(u)
+    return contraction_row(clique, branch, core, tree_edges | set(contacts), second)
+
+
+def contraction_cuts(n, neighbors, cliques, parts, keys, limit):
+    """K9-contraction cuts violated by a proposed split. Complete for this lemma."""
+    layers = [evidence.adjacency(n, part) for part in parts]
+    rows = []
+    for clique in cliques:
+        members = set(clique)
+        for near, far in ((layers[0], layers[1]), (layers[1], layers[0])):
+            seen = set(members)
+            for start in range(n):
+                if start in seen:
+                    continue
+                component, stack = {start}, [start]
+                seen.add(start)
+                while stack:
+                    for u in near[stack.pop()] - seen:
+                        seen.add(u)
+                        component.add(u)
+                        stack.append(u)
+                if len(component) < 2:
+                    continue
+                row = _contraction_in(clique, members, component, near, far, neighbors)
+                if row is not None and row_key(row) not in keys:
+                    keys.add(row_key(row))
+                    rows.append(row)
+                    if len(rows) >= limit:
+                        return rows
+    return rows
+
+
+def read_cut_log(path, n, edges):
+    """Resume validated cuts. A partly written final line is discarded."""
+    if not path.is_file():
+        return []
+    raw = path.read_bytes()
+    complete = raw[:raw.rfind(b"\n") + 1]
+    if len(complete) != len(raw):
+        with path.open("r+b") as handle:
+            handle.truncate(len(complete))
+    universe = set(edges)
+    rows = []
+    for line in complete.decode("utf-8").splitlines():
+        if line.strip():
+            rows.append(evidence.validate_obstruction(n, edges, json.loads(line), universe))
+    return rows
+
+
+def anneal_split(nx, directory, n, edges, start, seconds):
+    """Flip-annealing of two sphere triangulations (S025). Positive evidence only."""
+    if __package__:
+        from .earth_moon_anneal import anneal_cover
+    else:
+        from earth_moon_anneal import anneal_cover
+
+    seed = int.from_bytes(os.urandom(4), "little")
+    result = anneal_cover(n, list(edges), start, seconds, seed, restart=max(30.0, seconds / 4))
+    split = result.pop("split")
+    if split is not None:
+        result["split_saved"] = try_layers(nx, directory, n, split)
+    return result
+
+
+def search_split(nx, directory, n, edges, hint, seed, budget=None):
+    from pysat.solvers import Cadical153, Glucose4
+
+    started = time.monotonic()
+    clique9, cliques = clique_scan(nx, n, edges)
+    if clique9:
+        evidence.write_json(directory / "clique9.json", clique9)
+        return "K9_SUBGRAPH"
     if seed and not all(nx.check_planarity(load_graph(nx, n, part))[0] for part in seed):
         raise ValueError("a supplied partial layer is nonplanar")
+    neighbors = evidence.adjacency(n, edges)
+    positions = {edge: i for i, edge in enumerate(edges, 1)}
+    static = edge_contraction_rows(edges, neighbors, cliques)
+    log = directory / CUT_LOG
+    learned = read_cut_log(log, n, edges)
+    keys = {row_key(row) for row in static + learned}
+    counts = {"kuratowski_cuts": sum(not isinstance(row, dict) for row in learned),
+              "contraction_cuts": sum(isinstance(row, dict) for row in learned),
+              "static_contraction_cuts": len(static), "k8_subgraphs": len(cliques),
+              "resumed_cuts": len(learned), "iterations": 0}
+    report = {"phase": "partition_search", "engine": ENGINE, **counts}
+    evidence.write_json(directory / "progress.json", report)
     greedy = greedy_split(nx, n, edges, seed)
     if sum(map(len, greedy)) == len(edges) and try_layers(nx, directory, n, greedy):
         return "GREEDY_SPLIT"
-    positions = {edge: i for i, edge in enumerate(edges, 1)}
     # A rejected hint may put almost every edge in one layer. Use the more
     # balanced split as a phase suggestion and leave all edges movable.
     preferred = max((greedy, hint), key=lambda parts: min(map(len, parts)) if parts else -1)
     # Keep the phase suggestion consistent with the first-edge symmetry unit.
     first = set(preferred[1] if edges[0] in preferred[0] else preferred[0])
-    checkpoint = directory / "partition-checkpoint.json"
-    obstructions = []
-    if checkpoint.is_file():
-        saved = evidence.read_json(checkpoint)
-        for raw in saved.get("obstructions", []):
-            row = evidence.normalize_edges(raw, n)
-            if not positions.keys() >= set(row) or not is_kuratowski_subdivision(row):
-                raise ValueError("partition checkpoint contains an invalid obstruction")
-            obstructions.append(row)
-    evidence.write_json(directory / "progress.json",
-                        {"phase": "partition_search", "kuratowski_cuts": len(obstructions),
-                         "resumed_cuts": len(obstructions)})
-    next_checkpoint = len(obstructions) + 32
-    _, initial_clauses = evidence.partition_formula(n, edges, obstructions)
+    _, initial_clauses = evidence.partition_formula(n, edges, static + learned)
+    last_report = time.monotonic()
     # CaDiCaL ignores phase suggestions for variables it has not seen.
-    with Cadical153(bootstrap_with=[*initial_clauses, [len(edges), -len(edges)]]) as solver:
+    with Cadical153(bootstrap_with=[*initial_clauses, [len(edges), -len(edges)]]) as solver, \
+            log.open("a", encoding="utf-8", newline="\n") as journal:
         solver.set_phases([i if e in first else -i for e, i in positions.items()])
+        annealed = False
         while solver.solve():
+            counts["iterations"] += 1
+            if not annealed:
+                # The static cuts did not refute the graph. Spend a slice of
+                # the budget looking for a split before the exact search.
+                annealed = True
+                spent = time.monotonic() - started
+                share = ANNEAL_MAX_SECONDS if budget is None else min(
+                    ANNEAL_MAX_SECONDS, 0.2 * budget, max(0.0, budget - spent - 5))
+                if n <= ANNEAL_MAX_VERTICES and share >= 10:
+                    evidence.write_json(directory / "progress.json",
+                                        dict(report, phase="split_annealing", anneal_seconds=share))
+                    report["anneal"] = anneal_split(nx, directory, n, edges, greedy, share)
+                    if report["anneal"].get("split_saved"):
+                        evidence.write_json(directory / "progress.json", report)
+                        return "ANNEALED_SPLIT"
             model = {literal for literal in solver.get_model() if literal > 0}
             parts = ([], [])
-            for edge, index in positions.items():
-                parts[0 if index in model else 1].append(edge)
+            for e, index in positions.items():
+                parts[0 if index in model else 1].append(e)
             checked = [nx.check_planarity(load_graph(nx, n, layer), counterexample=True)
                        for layer in parts]
             if all(planar for planar, _ in checked):
                 save_layers(directory, n, parts, [embedding for _, embedding in checked])
                 return "EXACT_SPLIT"
-            previous = len(obstructions)
+            new = []
             for planar, obstruction in checked:
                 if not planar:
                     row = evidence.normalize_edges(list(obstruction.edges), n)
-                    obstructions.append(row)
-                    literals = [positions[e] for e in row]
-                    solver.add_clause(literals)
-                    solver.add_clause([-literal for literal in literals])
-            if len(obstructions) >= next_checkpoint:
-                evidence.write_json(checkpoint, {"obstructions": obstructions})
-                next_checkpoint = len(obstructions) + min(512, max(32, len(obstructions) // 8))
-            if len(obstructions) // 50 != previous // 50:
-                evidence.write_json(directory / "progress.json",
-                                    {"phase": "partition_search", "kuratowski_cuts": len(obstructions)})
-    evidence.write_json(checkpoint, {"obstructions": obstructions})
-    evidence.write_json(directory / "obstructions.json", obstructions)
-    evidence.write_json(directory / "progress.json",
-                        {"phase": "partition_proof_generation", "kuratowski_cuts": len(obstructions)})
+                    if row_key(row) not in keys:
+                        keys.add(row_key(row))
+                        new.append(row)
+            contractions = contraction_cuts(n, neighbors, cliques, parts, keys, 32)
+            counts["kuratowski_cuts"] += len(new)
+            counts["contraction_cuts"] += len(contractions)
+            for row in new + contractions:
+                if isinstance(row, dict):
+                    evidence.check_contraction(n, edges, row)  # never learn an unsound cut
+                learned.append(row)
+                first_side, second_side = evidence.obstruction_sides(row)
+                literals = ([positions[e] for e in first_side]
+                            + [-positions[e] for e in second_side])
+                solver.add_clause(literals)
+                solver.add_clause([-literal for literal in literals])
+                journal.write(json.dumps(row if isinstance(row, dict) else [list(e) for e in row],
+                                         separators=(",", ":")) + "\n")
+            journal.flush()
+            if time.monotonic() - last_report > 15:
+                last_report = time.monotonic()
+                report.update(counts)
+                evidence.write_json(directory / "progress.json", report)
+    obstructions = static + learned
+    evidence.write_json(directory / "obstructions.json",
+                        [row if isinstance(row, dict) else [list(e) for e in row]
+                         for row in obstructions])
+    report.update(counts, phase="partition_proof_generation")
+    evidence.write_json(directory / "progress.json", report)
     nv, clauses = evidence.partition_formula(n, edges, obstructions)
     # Produce a fresh trace of the final static formula. Search-time SAT calls
     # and learned clauses are deliberately absent from the evidence.
@@ -181,7 +406,7 @@ def search_split(nx, directory, n, edges, hint, seed):
     return "PARTITION_PROOF_EXPORTED"
 
 
-def worker(directory, split_first):
+def worker(directory, split_first, budget=None):
     import networkx as nx
 
     n, edges, _ = evidence.read_graph(directory / "graph.json")
@@ -205,12 +430,15 @@ def worker(directory, split_first):
         evidence.write_json(directory / "coloring.json", word)
     if split_first and split_method == "DEFERRED":
         evidence.write_json(progress_path, {"phase": "partition_search"})
-        split_method = search_split(nx, directory, n, edges, hint, seed)
+        split_method = search_split(nx, directory, n, edges, hint, seed, budget)
         if split_method in {"K9_SUBGRAPH", "PARTITION_PROOF_EXPORTED"}:
-            evidence.write_json(progress_path, {"phase": "done", "split_search": split_method})
+            last = evidence.read_json(progress_path) if progress_path.is_file() else {}
+            evidence.write_json(progress_path, dict(last, phase="done", split_search=split_method))
             return
 
-    evidence.write_json(progress_path, {"phase": "nine_colour_search", "split_search": split_method})
+    last = evidence.read_json(progress_path) if progress_path.is_file() else {}
+    evidence.write_json(progress_path, dict(last, phase="nine_colour_search",
+                                            split_search=split_method))
     greedy = nx.coloring.greedy_color(load_graph(nx, n, edges), strategy="DSATUR")
     colouring = [greedy[v] for v in range(n)]
     if word is not None and len(set(word)) < len(set(colouring)):
@@ -233,8 +461,9 @@ def worker(directory, split_first):
         evidence.write_json(directory / "coloring.json", ten)
     if split_method == "DEFERRED":
         evidence.write_json(progress_path, {"phase": "partition_search"})
-        split_method = search_split(nx, directory, n, edges, hint, seed)
-    evidence.write_json(progress_path, {"phase": "done", "split_search": split_method})
+        split_method = search_split(nx, directory, n, edges, hint, seed, budget)
+    last = evidence.read_json(progress_path) if progress_path.is_file() else {}
+    evidence.write_json(progress_path, dict(last, phase="done", split_search=split_method))
 
 
 def prepare_input(source, directory):
@@ -266,27 +495,64 @@ def prepare_input(source, directory):
             evidence.write_json(directory / "input-coloring.json", normalized)
 
 
-def check_one(source, directory, args, checker):
+# A detached runner has no console; keep its workers from opening windows.
+NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+
+
+def kill_tree(process):
+    """Stop a worker and anything it started (venv launchers spawn a child)."""
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/F", "/T", "/PID", str(process.pid)],
+                       capture_output=True, check=False, creationflags=NO_WINDOW)
+    process.kill()
+    process.wait()
+
+
+def run_worker(directory, args, stop=None):
+    """Run the search in a child process until it ends, times out or is stopped."""
+    budget = getattr(args, "seconds", None)
+    command = [sys.executable, str(Path(__file__).resolve()), "_solve",
+               str(directory.resolve()), str(int(args.split_first)),
+               "none" if budget is None else repr(float(budget))]
+    deadline = None if budget is None else time.monotonic() + budget
+    log = directory / "worker-stderr.txt"
+    with log.open("w", encoding="utf-8") as stderr:
+        process = subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=stderr,
+                                   creationflags=NO_WINDOW)
+        while True:
+            try:
+                code = process.wait(timeout=1.0)
+            except subprocess.TimeoutExpired:
+                if stop is not None and stop.is_set():
+                    kill_tree(process)
+                    search = "STOPPED"
+                    break
+                if deadline is not None and time.monotonic() > deadline:
+                    kill_tree(process)
+                    search = "TIMEOUT"
+                    break
+            else:
+                search = "FINISHED" if code == 0 else "ERROR"
+                break
+    if search == "ERROR":
+        log.replace(directory / "worker-error.txt")
+    elif log.stat().st_size == 0:
+        log.unlink()
+    return search
+
+
+def check_one(source, directory, args, checker, stop=None):
     prepare_input(source, directory)
     start = time.monotonic()
-    command = [sys.executable, str(Path(__file__).resolve()), "_solve",
-               str(directory.resolve()), str(int(args.split_first))]
-    try:
-        process = subprocess.run(command, capture_output=True, text=True, errors="replace",
-                                 timeout=args.seconds)
-    except subprocess.TimeoutExpired:
-        search = "TIMEOUT"
-    else:
-        search = "FINISHED" if process.returncode == 0 else "ERROR"
-        if search == "ERROR":
-            (directory / "worker-error.txt").write_text(process.stderr, encoding="utf-8")
+    search = run_worker(directory, args, stop)
     search_seconds = round(time.monotonic() - start, 3)
     progress = directory / "progress.json"
     if any(directory.glob("*.drat")):
         last = evidence.read_json(progress) if progress.is_file() else {}
         evidence.write_json(progress, dict(last, phase="certificate_replay"))
     report = evidence.replay(directory, checker, args.proof_seconds)
-    report.update(source=str(source.resolve()), search=search, search_seconds=search_seconds)
+    report.update(source=str(source.resolve()), search=search, search_seconds=search_seconds,
+                  budget_seconds=getattr(args, "seconds", None), engine=ENGINE)
     if progress.is_file():
         report["progress"] = evidence.read_json(progress)
     if (directory / "input-layers.json").is_file():
@@ -397,7 +663,8 @@ def main():
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 4 and sys.argv[1] == "_solve":
-        worker(Path(sys.argv[2]), sys.argv[3] == "1")
+    if len(sys.argv) in (4, 5) and sys.argv[1] == "_solve":
+        limit = sys.argv[4] if len(sys.argv) == 5 else "none"
+        worker(Path(sys.argv[2]), sys.argv[3] == "1", None if limit == "none" else float(limit))
     else:
         sys.exit(main())
