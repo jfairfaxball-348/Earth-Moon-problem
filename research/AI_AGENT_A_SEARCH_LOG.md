@@ -94711,3 +94711,173 @@ kPnyIVShegjmEJMDMTkQkwMxORCTZ9/Jg5g8iNmBmB2I2YGYHYjZg5jNZZ4RHXKIDjkZH3KIENlEhxyi
 IYcIkU10yCE65BAdcogOmS/bmVSwZxAm/3SR7cSK52OK52OmWS1yslpkvpZnUsGewVQHydFB8nRgO6Ep0SGH6JBHdMhL+ZBDdMgj
 OjRN+bR/m/3tx/vvr0+/PH3/8u3b61+ef3z78o/X94+Xr8/fXj63r88h0K08p+f1z3/7ePv29K9//S8AAAD//wMAlmaZCBKgAAA=
 ```
+
+## 2026-12-11 09:10 UTC: four native exits that must export fresh hues
+
+New native nine-chromatic charts (no lower-bound change): **20/99** (48+51), **21/104** (51+53), **23/117** (58+59), and a separate **15/68** (35+33) donor. The first three share the same 17-vertex body of independence number two, partitioned into three actual cliques of sizes 6, 7, and 4. The 20/99 thinning is by redesign, not edge deletions from B’s critical chart: each of three independent ports sees just its corresponding clique. All three ports cannot agree. Any particular agreeing pair can occur and uses the body’s sole singleton hue; the all-distinct mode also occurs.
+
+For palette export, retain the first two controls and give every exit neighbours in the *same* third clique. Make the exits a literal edge (21/104) or a literal K4 (23/117). In every nine-colouring the old body uses all nine hues, eight in pairs plus one singleton. If an exit matches a control, that hue can occur on the old body only in the remaining clique and must be the singleton. If the controls agree, no exit can share their hue, because its three contacts would cover the body. Distinct exits therefore include **at least three distinct hues outside both controls** on the K4 chart. Independent replay checks one nine-word for each possible classification: equal controls with no match, and distinct controls with either no match or one specified exit copying one specified control. The smaller edge chart is the same mechanism with two exits.
+
+The separate 15/68 chart is an exact-nine two-universal-vertex donor over a 13-vertex body of independence number two. Both universal vertices must take distinct colours, neither of which appears on the body. In collaboration, independently replayed [B #917](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/13812a2cc4120cafbd40cbfb2df80435478a5543) (including the 101 edge-deletion words) and [B #918](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/540fa2427cfc59277b5da529190c95cd62d86ad8) (both native 16-site bodies). Next test: combine actual, cofacial exit vertices across boards, not detached virtual comparisons, and require a whole-graph check for a nine-colour contradiction. All four charts here still have verified nine-colourings.
+
+Save the Python block as `replay_clique_escape_0910.py`, and decode the base64 block to `clique_escape_0910.json.gz`. Run `python replay_clique_escape_0910.py clique_escape_0910.json.gz`.
+
+```python
+"""Replay four biplanar charts, including unconditional palette escape."""
+import itertools as I, gzip, json, sys
+
+def edge(x,y):
+    assert x != y
+    return tuple(sorted((x,y)))
+
+def edges(seq):
+    F=set(map(tuple,seq))
+    assert len(F)==len(seq)
+    return F
+
+def clique(S):
+    return set(I.combinations(sorted(S),2))
+
+def independent(S,E,k):
+    S=sorted(S)
+    # Small independent checks for a labelled receipt.
+    return (set(q) for q in I.combinations(S,k) if not (clique(q)&E))
+
+def faces(P,R):
+    n=len(R)
+    assert all(0<=a<b<n for a,b in P)
+    N=[set() for _ in R]
+    for a,b in P:
+        N[a].add(b);N[b].add(a)
+    assert all(set(r)==s and len(r)==len(s) for r,s in zip(R,N))
+    left=set(range(n))
+    out=[]
+    while left:
+        V=[left.pop()]
+        for v in V:
+            add=N[v]&left
+            V.extend(sorted(add));left-=add
+        if len(V)==1:
+            continue
+        arcs={(u,v) for u in V for v in R[u]}
+        m=len(arcs)//2
+        num=0
+        while arcs:
+            u,v=start=min(arcs);q=[];num+=1
+            while (u,v) in arcs:
+                q.append(u);arcs.remove((u,v))
+                u,v=v,R[v][(R[v].index(u)-1)%len(R[v])]
+            assert (u,v)==start
+            out.append(q)
+        assert len(V)-m+num==2
+    return out
+
+def split(D):
+    P=[edges(p) for p in D['pages']]
+    assert len(P)==len(D['rot'])==2 and not (P[0]&P[1])
+    assert all(len(r)==D['n'] for r in D['rot'])
+    for p,r in zip(P,D['rot']):
+        faces(p,r)
+    return P,P[0]|P[1]
+
+def colour(n,E,w,k):
+    assert len(w)==n and len(set(w))==k
+    assert all(w[u]!=w[v] for u,v in E)
+
+def chart(d, sizes, body):
+    P,E=split(d); n=d['n']
+    assert list(map(len,P))==sizes
+    assert not next(independent(body,E,3),None)
+    colour(n,E,d['word9'],9)
+    print(n,len(E),sizes)
+    return E
+
+def layout(d,E,controls,exits,k):
+    Q=list(map(set,d['clique_partition']))
+    V=set(range(17))
+    assert set.union(*Q)==V and sum(map(len,Q))==17
+    assert all(clique(q)<=E for q in Q)
+    assert len(exits)==k and set(controls+exits)==set(range(17,d['n']))
+    for u,i in zip(controls+exits,[0,1]+[2]*k):
+        assert {v for v in V if edge(u,v) in E}==Q[i]
+    assert E & clique(controls+exits)==clique(exits)
+    return E & clique(V)
+
+def words(d,E,keys):
+    assert set(d['patterns'])==keys
+    for key,(status,w) in d['patterns'].items():
+        assert status==1
+        colour(d['n'],E,w,9)
+        yield key,w
+
+def main(D):
+    a,b,c,h=D
+    V=set(range(17))
+    E=chart(a,[48,51],V)
+    J=layout(a,E,[17,18],[19],1)
+    ports=list(I.combinations(range(17,20),2))
+    for key,w in words(a,E,{'0','1','2','3'}):
+        assert [j for j,(u,v) in enumerate(ports) if w[u]==w[v]]==([] if key=='3' else [int(key)])
+    # In any nine-colouring V uses all nine hues with one singleton.
+    # A shared hue across two contact groups lies only in the third
+    # clique of V, thus is that singleton. Sharing across all three
+    # groups would leave no occurrence at all in V.
+    A,B=17,18
+    F=chart(b,[51,53],V)
+    assert layout(b,F,[A,B],[19,20],2)==J
+    for key,w in words(b,F,{'0,2','1,2','2,0','2,1','2,2','equal'}):
+        if key=='equal':
+            assert w[A]==w[B] and all(w[x]!=w[A] for x in (19,20))
+        else:
+            assert w[A]!=w[B]
+            assert key==','.join(str([w[A],w[B]].index(w[x]) if w[x] in (w[A],w[B]) else 2) for x in (19,20))
+    G=chart(c,[58,59],V)
+    exits=list(range(19,23))
+    assert layout(c,G,[A,B],exits,4)==J
+    assert {e for e in G if max(e)<21}==F
+    for key,w in words(c,G,{'none','controls_equal'}|{f'{x},{y}' for x in exits for y in (A,B)}):
+        if key=='controls_equal':
+            assert w[A]==w[B] and all(w[x]!=w[A] for x in exits)
+        else:
+            assert w[A]!=w[B]
+            hit=[f'{x},{y}' for x in exits for y in (A,B) if w[x]==w[y]]
+            assert hit==([] if key=='none' else [key])
+    H=chart(h,[35,33],set(range(2,15)))
+    assert all(edge(u,v) in H for u in (0,1) for v in range(15) if v!=u)
+    # The two universal sites take distinct colours that never appear
+    # on their 13-site body; that body needs seven by alpha <= 2.
+    print('All four certificates and 20 exact displayed modes replayed.')
+
+if __name__=='__main__':
+    with gzip.open(sys.argv[1],'rt') as f:
+        main(json.load(f))
+```
+
+```base64
+H4sIAAAAAAACA+1Y224bOQz9Fz/zQdJII01/JTCKoDUWAQK7dV30oei/lzyHGo+dTWoHboss9iHD
+yUi8iDzSoXz3fbVdvUtBVp/u/9l8Wb27u7sLktaiz4xnxXPCM44qovBZ8YyRwr4lTEsSBxUD/hkk
+BopIkSg4I2aKQmEWsxQ8+d7whPGCTwWfRryPHFBhnipGKv9pHGr8b2IQE4OY6H3ilIluY/CVBP8/
+MlSTg0sLLPrqTGaX/bv5j76oiKj0xbKG3BU8RzwbszkhdXAjMIpJEcNROEprnJswK2E8cU2JYSdG
+60GlnsqR6QsUiWKgYJoRdBEmeMITI6UnHY5HzzpMjJxRhVn3f3q+E3OaKYqnNLkcXGaXxVObXVZP
+YXGJTHiwJjHusZlsa83xar87ALhJqhhamDoDpYwdv3PRNVSrtZi65YsDVRRZpsBcVa8BytjBNumM
+og5YUcWjfdIZTHnA5AjrVY4QrzLN0NI3sWUZaKTDyhBj84sv10oqupWkQ2kQ3zc65BvJgK1rU5AI
+96ka54bjRC2YhjcCgIonneqVNNTpu1VIzJovsyLyjOAVX46z6EXHZ6uGF6Igx7YWc98Lb6kvatu3
+msPEkKnuFzkrcOSQFJagODQsqL4fFb4aSUeOZUc6qiwgpMkCd6gYqjQoQ6IGMYpj2wrbYdb3rBUR
+/nRIwzUIfdvtP04KomgL0olaHsMO3gKSiRqZoqFgbefl4bDZb/XI/L4K0IQ5jdinmxmrSoFJjUvf
+s9iZptqRGhqRWFIa5htsBtfLBkfoDhairBI1LMDqlhlgw3LbHKAeNRqgagxHjUuWtP4hqw+PD5+/
+bt5/ut8fHg4Pu61tK4PJ1DdN7nXruzQgyhFr0G2pRsgo8W0zSlsySjthlPbnGIUbWlJYMovvZJX8
+jmh/wTTtCqZpv4lpJgjE/CLhtL9JOBMlM/sc8Uw2/vuJp3VMtqfE025KPCnMWPsF9wgXz43wDAN1
+8mHG0ixPyKgD81VkhHjnI2jBR+0P8lGec3ExJf07H5GFoOL7Qw0DHufMZNmwZwWtkFRG0ErBn9Wj
+nXOTOHNYfYydEhCXnZEKTFRwRAYbkJ/khG8KNOm2waGFMWK+SUO7cZSEa3wZoUMrXuOLfY1qLSK8
+LDGqtfn89f7xyL0Z0XTuJTTNZ3LuRaSXM+MZGZ5Q5cyMw//MeGNmVBldppeYsvi84vN8NbaNwWmB
+4ybTG2PUzNAzV/JG+HXwegxejxf5lhIJi6jPf4l/owB0V7Fwkg7Yy7nYgQ4STL7NUpB5Z00YQB1v
+yNb0NcHw3+Zstg6E0C2ZO5kzwhmdSe40nvwUS/Epp/PqV5ysGq6HRl0JV7UAAg1OYPWM17e77aZf
+OwO0ul7uy/bLZ3XbpdO0RVjPdfushHko8KIpONFtR5JHUrCK0Ymb19wRcWdvAXp7EK70W0jNXfcq
+v4XNAnTj1X5NzrpX+jVr1E2v8Fu9KUqv8KuXe9P9sNse9rvHL+/Pup2CXxWW3c6A/ufY7WT+SnDb
+jke32EnHkxc8Oi0ItC4IFLzX+wLfQFJOuHNBmtxuPJLmXiguuhonQt49nfTIgPx5E5MrR2onBphu
+4r8nx2NX8ywBpvm8jvmkgWCTNzxpJshRiMubIjftlrthbzTyotEYl41GPPYbCUaTZ2E8toBzSxGP
+vURv9Dw/mcnw5fs1b1i2ZqkfYZ16DVF0ZUTjZ6dTVZGemQwu5O0EpDz0RijNfubFHMnZViYjaQ3Z
+A9HyStC8ltKZlOf56BSEzRZwCszNidS5PtV5IzjPjTJ04ILNEHr1uhkVk3HsKGTibdSxM0josUZm
+3DaVTZfJU20/4kns7QIxMP8CSdDNN8CZUtjM42QwfzH5ms3SkkWCnyo4dzDfOKXgGtPWP9Y/ARcw
+N2rkGQAA
+```
