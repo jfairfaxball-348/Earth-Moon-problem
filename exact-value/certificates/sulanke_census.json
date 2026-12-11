@@ -1,0 +1,65 @@
+{
+  "alignments": 39916800,
+  "layer_automorphism_orders": [
+    1,
+    1
+  ],
+  "layer_partition_counts": [
+    5832,
+    8453
+  ],
+  "single_pair_second_moment": "14891/55",
+  "edge_disjoint_alignments": 1,
+  "k": {
+    "8": {
+      "identity_F": 0,
+      "min_F": 0,
+      "max_F": 5512,
+      "missed": 1,
+      "sum_F": 14151834432,
+      "sum_F_squared": 6559361618212,
+      "edge_disjoint_missed": 1,
+      "moment_upper_bound_on_missed": 9384191
+    },
+    "9": {
+      "identity_F": 5,
+      "min_F": 5,
+      "max_F": 5802,
+      "missed": 0,
+      "sum_F": 17596775232,
+      "sum_F_squared": 9626628508668,
+      "edge_disjoint_missed": 0,
+      "moment_upper_bound_on_missed": 7751177
+    },
+    "10": {
+      "identity_F": 10,
+      "min_F": 10,
+      "max_F": 5831,
+      "missed": 0,
+      "sum_F": 18249233472,
+      "sum_F_squared": 10241742943900,
+      "edge_disjoint_missed": 0,
+      "moment_upper_bound_on_missed": 7399432
+    },
+    "11": {
+      "identity_F": 11,
+      "min_F": 11,
+      "max_F": 5832,
+      "missed": 0,
+      "sum_F": 18289150272,
+      "sum_F_squared": 10278281327644,
+      "edge_disjoint_missed": 0,
+      "moment_upper_bound_on_missed": 7373127
+    },
+    "12": {
+      "identity_F": 11,
+      "min_F": 11,
+      "max_F": 5832,
+      "missed": 0,
+      "sum_F": 18289150272,
+      "sum_F_squared": 10278281327644,
+      "edge_disjoint_missed": 0,
+      "moment_upper_bound_on_missed": 7373127
+    }
+  }
+}
