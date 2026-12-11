@@ -34,6 +34,25 @@ def run():
     assert valid==19551 and excluded==6
     assert proper(15,F,d['word9'])
     print('15/54: exact blocked words and every possible positive export subset replay.')
+def feedback():
+    z=json.loads((D/'five.json').read_text());D0=verify_pages(z)
+    d=json.loads((D/'feedback.json').read_text());F=verify_pages(d)
+    assert F==D0|{E(a,b)for a,b in I.product((10,13),(7,8,9))}|{(7,9),(8,9)}
+    assert list(map(len,d['pages']))==[28,34] and proper(15,F,d['word9'])
+    O={e for e in F if max(e)<10}
+    N=[{v for v in range(10) if E(u,v) in F}for u in range(10,15)]
+    ext=forced=0
+    for p,q,r,s,t in I.product(range(9),repeat=5):
+        w=[0,1,2,3,4,p,q,r,s,t]
+        if not proper(10,O,w):continue
+        L=[set(range(9))-{w[v]for v in A}for A in N]
+        if {r,s,t}=={0,1,2}:assert not assign(L)
+        if assign(L):
+            ext+=1
+            if {1,2}<={r,s,t} and 0 not in {r,s,t}:
+                L[-1]-={0};assert not assign(L);forced+=1
+    assert ext>0 and forced>0
+    print('15/62: feedback forces a missing rim hue;',forced,'old states force literal export of the first rim hue.')
 def base_load():
     z=json.loads((D/'underlay.json').read_text())
     return z,verify_pages(z),z['sulanke_original']
@@ -81,4 +100,4 @@ def audit_mounts():
     print('85/495: 25 literal contacts, exact nine; 31 words separate all pairs.')
     print('90/501: seven individually necessary clauses; exact nine; all pairs separated by',k,'words.')
 
-if __name__=='__main__':run();audit_mounts()
+if __name__=='__main__':run();feedback();audit_mounts()
