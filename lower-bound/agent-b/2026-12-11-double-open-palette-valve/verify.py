@@ -82,5 +82,42 @@ def fused_groups(template):
     assert G==H|{(1,2)}
     print('43/185: two OR groups joined by one native comparison.')
 
+def exact_ten_target(template):
+    z=json.loads((D/'exact_target.json').read_text())
+    d=z['sources'];F=verify_pages(d);S=[0,1,2,3,11,12,13,14]
+    assert hc(S)<=F and d['n']==15
+    D0={i:{v if u==i else u for u,v in F if i in (u,v)}for i in range(15)}
+    P=(4,10);Q=[[2,v]for v in (5,6,7,8,9,12,13,14)]
+    assert P in F and all(tuple(q) in F for q in Q)
+    assert Q==z['comparison_pairs']
+    def one(A):
+        if len(A)==15:
+            assert any({A[u]for u in q}=={A[u]for u in P}for q in Q);return 1
+        L=[(set(range(9))-{A[t]for t in D0[i]if t in A},i)for i in range(15)if i not in A]
+        C,i=min(L,key=lambda x:(len(x[0]),x[1]))
+        return sum(one({**A,i:j})for j in C)
+    assert one(dict(zip(S,range(8))))==48
+    maps=[{int(u):v for u,v in M.items()}for M in z['old_maps']]
+    assert len(maps)==2 and set(maps[0].values())&set(maps[1].values())=={0}
+    assert all(M[P[0]]==0 for M in maps)
+    A={(1,2)}
+    for m in maps:A|={E(m[a],m[b])for a,b in F}
+    U=set.union(*[set(m.values())for m in maps])|{1,2}
+    assert len(z['receiver_maps'])==16
+    for i,(j,L) in enumerate(z['receiver_maps']):
+        assert j==i//8;L={int(u):v for u,v in L.items()}
+        r,s=Q[i%8];m=maps[j]
+        assert [L[u]for u in (8,9,10,11,1)]==[0,m[P[1]],m[r],m[s],1+j]
+        V={L[u]for u in range(8)if u!=1}
+        assert len(V)==7 and not V&U;U|=V
+        A|={E(L[u],L[v])for u,v in template-{(8,11)}}
+    assert len(A)==831 and A==set(map(tuple,z['edges'])) and len(U)==z['n']==143
+    # Every nine-word of the whole graph would restrict to both crowns.
+    # Each has an active valve, forcing its output to be the shared root hue,
+    # in direct conflict with (1,2). The ten-word gives the other direction.
+    assert len(z['coloring'])==143 and all(0<=c<10 for c in z['coloring'])
+    assert all(z['coloring'][a]!=z['coloring'][b]for a,b in A)
+    print('143/831 A/B target: exact ten proved; no two-page split supplied.')
+
 if __name__=='__main__':
-    z,*arrays0=json.loads((D/'graph.json').read_text());F=core(z);arrays(arrays0,F);shared_edge(F);fused_groups(F)
+    z,*arrays0=json.loads((D/'graph.json').read_text());F=core(z);arrays(arrays0,F);shared_edge(F);fused_groups(F);exact_ten_target(F)
