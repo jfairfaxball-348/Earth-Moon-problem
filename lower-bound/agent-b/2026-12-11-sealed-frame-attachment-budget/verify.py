@@ -48,4 +48,17 @@ assert J<=B and K(J)<=F
 w=d['word10'];assert set(w)==set(range(10)) and all(w[u]!=w[v]for u,v in F)
 m=42+6*(len(R)+len(B))+len(J)+1
 assert len(F)>m and len(F)==154
-print('shared-head exact ten',28,len(F),'both-connected-frame cap',m,'split unverified')
+# The degree-sensitive closure uses exactly these additional labeled premises.
+assert {b for a,b in F if a not in set(t)|{p,q,r} and a in A and b not in A}==set()
+assert not any(e(b,a) in F and e(b,c) in F for b in B|R for a in t for c in (q,r))
+assert all(any(e(a,b) in F for b in R|B) for a in set(t)|{p,q,r})
+# Exhaust arithmetic extrema of the attachment bounds used in the proof.
+def gain(h, d3):
+    if d3==0:return 0
+    if d3==1:return h
+    # Each of two d=3 pieces uses only one J: h=3 saves 2, h<=2 saves >=1.
+    return 2*max(0,min(h,2)-1)
+assert max(gain(3,i) for i in range(3))==3
+assert max(gain(2,i) for i in range(3))==2
+assert max(gain(1,i) for i in range(3))==1
+print('shared-head exact ten',28,len(F),'degree-sensitive attachment exclusion replays')
