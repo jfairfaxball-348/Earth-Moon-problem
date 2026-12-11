@@ -95579,3 +95579,179 @@ FmaSedPvFVPvu/yUSZnMuMHVt1vSPGPfyDjFbz5W6lw/Z6RbymWb6NtUsZkxzNOw8nJOdldtZZNC
 pvVT7aoHRfflcbtaa9Q7sVtBhBoI2CzRRb/wgu1aC5u7ar2vhdu0dlJYTeJM7bprItvgFj4jbJi2
 cX4H8FMmH/8HPsFDxHQZAAA=
 ```
+
+## 2026-12-11 10:40 UTC: an open AND comparison and a woven eight-hue frame
+
+Built and independently replayed six new native exact-nine charts. No lower-bound change.
+
+**An open AND on ordinary colours.** A moving seven-hue frame keeps one named hue outside it: each subsequent entrant sees that retired site or a stationary sentinel directly. The entrant may copy its outgoing role or use the one remaining spare. After two replacements, the second new colour equals the first outgoing colour if and only if both replacements took the spare. Native **19/99 (49+50)** realizes all four input flags: first change (15,17), second (14,18), and output equality (15,18). The output edge is absent and can actually be inserted in the second page; this is checked by an augmented rotation. A reverse insertion with a stationary sentinel yields another open **19/99 (50+49)**. A separate native **19/100 (50+50)** realizes the NAND directly: its real output edge rules out 11, and 00, 01, 10 have literal whole-graph nine-words. No unconditional rank-nine equality follows unless both input conditions are forced.
+
+**Physical overlap with the carriers, not a separate palette plug.** Three copies of [B's split-cover inequality wire](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/040597567580793a1c3906ce16be9e2eb7726f3b) force host tips 0,1,2 to be rainbow even though all three host edges are absent. Use actual old sites within the wires as reserves, not a private new reserve clique. In a **39/209 (104+105)** chart, actual old sites 6 and 17 both see all three tips and each other; the resulting virtual five-colour frame supports the actual receiver triangle 36,37,38. Its eight marked hues have three virtual comparisons on an **independent triple**, rather than a single missing edge or several missing edges sharing one end. At **40/216 (106+110)**, one new reader omitting reserve hue 6 can copy it or take the unique ninth hue, both checked. At **41/223 (110+113)**, two actual replacements of the eight-hue frame give another AND: changes (17,39) and (36,40) give equality (17,40) exactly in 11, with all four modes checked. There is one spare without a sentinel. This is a larger, physically different platform for colour transport.
+
+The full three-comparison closure of the 41-site AND is an abstract non-nine target. It does not have a certified split. Bounded resplits with the three internal wire pages fixed did not close it; do not extrapolate to arbitrary changes inside the wires. For larger virtual-clique sketches, a necessary geometric check is to delete each wire's real shared reserve from the outer backbone and disallow an outside path between its terminals on the wire's blocked page. The smaller circuits above avoid treating a missing comparison as if it were a drawable edge.
+
+Save the Python block as `replay_woven_moving_and_1040.py` next to the earlier `replay_virtual_spare_frames_1010.py`. Decode the data as `woven_moving_and_1040.json.gz` and run `python replay_woven_moving_and_1040.py woven_moving_and_1040.json.gz`.
+
+```python
+"""Replay moving-frame AND/NAND and virtual colour frames with private overlap."""
+import gzip,itertools as I,json,sys
+from replay_virtual_spare_frames_1010 import board,split,edge,clique,faces,colour
+
+def require(E,u,S):
+    assert all(edge(u,v) in E for v in S)
+
+def small(d,sizes):
+    n=d['n'];E,F=board(d,n,sizes);P=[set(map(tuple,p)) for p in d['pages']]
+    assert n==19 and len(F)==7 and F==set(d['initial_frame'])
+    r,x,y=d['new']
+    require(E,r,F)
+    if 'sentinel' in d:
+        a,b=d['departed'];frozen=r;L=F
+    else:
+        frozen,a,b=d['departed'];L=F-{frozen}|{r}
+    assert a in L and b in L and a!=b and frozen not in L
+    require(E,x,(L-{a})|{frozen})
+    L1=L-{a}|{x}
+    require(E,y,(L1-{b})|{frozen})
+    assert edge(a,x) not in E and edge(b,y) not in E
+    actual=edge(a,y) in E
+    assert actual == (d['mode']==1)
+    expected={'00','01','10'} if actual else {'00','01','10','11'}
+    seen=set()
+    for key,(status,w) in d['flags'].items():
+        if status!=1:continue
+        colour(n,E,w,9)
+        assert key==f'{int(w[a]!=w[x])}{int(w[b]!=w[y])}'
+        assert (w[a]==w[y])==(key=='11')
+        seen.add(key)
+    assert seen==expected
+    if not actual:
+        g=tuple(d['ghost']);i=d['ghost_owner']
+        assert g==edge(a,y) and g not in E
+        faces(P[i]|{g},d['ghost_rot'])
+    # Each seven-role frame is rainbow. Frozen hue stays absent by
+    # the guard edges. Non-copy therefore swaps the one mobile spare
+    # with the outgoing shade. Output y equals old a iff both swap.
+    print('native open AND' if not actual else 'native closed NAND',len(E),sizes,sorted(seen))
+
+def old_wires(d,E):
+    V=set(range(d['n']));tips={0,1,2};bodies=set()
+    for a,b,U,r in d['groups']:
+        U=set(U)
+        assert a!=b and {a,b}<=tips and len(U)==11 and U<=V-tips and r in U
+        assert not bodies&U
+        bodies|=U
+        K={u for u in U if all(edge(u,v) in E for v in U-{u})}
+        C=U-K
+        assert len(K)==6 and len(C)==5 and clique(K)<=E
+        assert all(sum(edge(v,u) in E for u in C-{v})==2 for v in C)
+        require(E,a,{r});require(E,b,{r})
+        assert all(edge(a,u) in E or edge(b,u) in E for u in U)
+    assert sorted(tuple(sorted((a,b))) for a,b,_,_ in d['groups'])==sorted(clique(tips))
+    assert not clique(tips)&E
+
+def rich(d,n,sizes):
+    P,E=split(d);assert d['n']==n and list(map(len,P))==sizes
+    colour(n,E,d['word9'],9)
+    old_wires(d,E)
+    T=set(d['attached']);R=set(d['receivers'])
+    assert T=={0,1,2,6,17} and R=={36,37,38}
+    assert clique(T)-E=={(0,1),(0,2),(1,2)}
+    assert clique(R)<=E
+    for u in R:require(E,u,T)
+    F=T|R
+    assert len(F)==8 and {e for e in clique(F) if e not in E}=={(0,1),(0,2),(1,2)}
+    assert len({d['word9'][u] for u in F})==8
+    return E,F
+
+def main(D):
+    a,b,c,p,q,z=D
+    small(a,[49,50]);small(b,[50,50]);small(c,[50,49])
+    E,F=rich(p,39,[104,105])
+    for i,(s,w) in enumerate(p['equality_modes']):
+        assert s==1
+        colour(39,E,w,9)
+        u,v=p['missing'][0]
+        assert (w[u]==w[v])==(i==0)
+    print('woven eight-hue frame',len(E),sorted(F))
+    E,F=rich(q,40,[106,110])
+    [a]=q['omitted'];[x]=q['readers']
+    require(E,x,F-{a});assert edge(a,x) not in E
+    for key,(s,w) in q['flags'].items():
+        assert s==1
+        colour(40,E,w,9)
+        assert key==str(int(w[x]!=w[a]))
+    assert set(q['flags'])=={'0','1'}
+    print('woven spare selector',len(E))
+    E,F=rich(z,41,[110,113])
+    a,x=z['change_pair_1'];b,y=z['change_pair_2']
+    require(E,x,F-{a})
+    require(E,y,(F-{a,b})|{x})
+    assert z['decided']==[a,y] and edge(a,y) not in E
+    assert set(z['and_modes'])=={'00','01','10','11'}
+    for key,(s,w) in z['and_modes'].items():
+        assert s==1
+        colour(41,E,w,9)
+        assert key==f'{int(w[x]!=w[a])}{int(w[y]!=w[b])}'
+        assert (w[y]==w[a])==(key=='11')
+    print('woven moving AND',len(E),'all four flags')
+
+if __name__=='__main__':
+    with gzip.open(sys.argv[1],'rt') as f:
+        main(json.load(f))
+```
+
+```base64
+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
+AA==
+```
