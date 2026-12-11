@@ -104723,3 +104723,89 @@ uvr2yFFu3IJe69Ftjd7xKLcKT2r4QcuN4lBdgG8wBIb+IVtBpa0uU/lB4pJjVIdAk+C73d/f
 IaBBr2o9KjZtkefxs1G9ouLChnFrf6lLB5VKV5CWhjyUDirtRBqf/ssPX79++PofAAAA//8D
 AGIDWhblXQAA
 ```
+
+## 2026-12-11 23:50 UTC | Eleven-site native relays by virtual rank completion
+
+The old donor need not itself admit the restored comparison geometrically. A **native 11/44 relay** uses the actual old graph (K_9) minus one edge and gives every old vertex precisely one spoke to a pair of new heads. In any ordinary nine-colouring, if the heads agree, the old sites have at most eight available hues. The two ends of the missing comparison must therefore agree, in a hue different from the heads. With different heads, both old-end modes are realized. The intact chart admits eight, and never contains the virtual (K_9).
+
+Deleting one more old edge incident with the first gives **native 11/43 conditional exact-one clauses**. Both missing comparisons cannot be unequal with equal heads because that would restore (K_9) in eight colours. Their outer ends are actually adjacent, so the missing comparisons cannot both be equal either. Both alternatives and the inactive mode have checked words. In one chart both response pairs are disconnected in the *same labelled sheet*. This is useful placement flexibility, not a promise that a connected independent wire can be attached in both sheets. For comparison, the bare 10/43 two-disjoint-gap OR also has a replayed split and both modes.
+
+Fixed separator-aligned joins of two independent compact relays, and of a compact clause to a separate single-comparison wire, did not yield a native union in the sampled/layout-specific classes. Use the genuinely released common support in the 11/43 chart rather than treating old gaps as endpoints of free virtual edges. The old single-anchor coned strip variants were not certified and are not substituted for these drawings. **The Earth–Moon lower bound remains 9.**
+
+Replay `python -S replay_virtual_compact_3634.py virtual_compact_3634.json.gz`, with the previously logged `replay_quiet_quota_2712.py`, `rank_replay_dsatur_3242.py` and `replay_released_donor_3568.py`.
+
+```python
+"""Independent rotations and exact colour replay for compact virtual completion."""
+import gzip,itertools as I,json,sys
+from replay_quiet_quota_2712 import checked,e,proper
+from rank_replay_dsatur_3242 import analyse
+from replay_released_donor_3568 import available,model
+
+def relay(D):
+ P,E=checked(D);n=D['n'];a,b=D['heads'];x=tuple(D['cut'])
+ assert n==11 and [a,b]==[9,10] and x==(0,1)
+ old=set(I.combinations(range(9),2))
+ assert E&old==old-{x}
+ S=E-old
+ assert len(S)==9 and all(sum(u in p for p in S)==1 for u in range(9))
+ assert S<={e(u,t)for u in range(9)for t in (a,b)}
+ H,A,B=D['words'];l,r=x
+ for w in (H,A,B):model(n,E,w)
+ assert H[a]==H[b] and H[l]==H[r]!=H[a]
+ assert A[a]!=A[b] and A[l]!=A[r]
+ assert B[a]!=B[b] and B[l]==B[r]
+ assert not available(n,E,[(a,b)],[x])
+ w,k=analyse(n,E,8);assert w is not None and proper(E,w)
+ print('native virtual-completion relay',n,len(E),k)
+ return E
+
+def run(P):
+ for D in P['relays']:relay(D)
+ for D in P['xor']:
+  O=relay(D['cap']);S,E=checked(D);n=D['n'];a,b=D['cap']['heads'];x,y=map(tuple,D['cuts'])
+  assert x==(0,1) and O==E|{y} and x not in E and y not in E and len(set(x)&set(y))==1
+  z,w=(set(x)^set(y));assert e(z,w) in E
+  for W,c,d in zip(D['outputs'],[x,y],[y,x]):
+   model(n,E,W);assert W[a]==W[b] and W[c[0]]==W[c[1]] and W[d[0]]!=W[d[1]]
+  W=D['diff'];model(n,E,W);assert W[a]!=W[b] and W[x[0]]!=W[x[1]] and W[y[0]]!=W[y[1]]
+  assert not available(n,E,[(a,b)],[x,y])
+  for k,s in enumerate([e(a,b),x,y]):
+   for h,p in enumerate(S):
+    U={s[0]};last=-1
+    while len(U)!=last:
+     last=len(U);U|={v for q in p if U&set(q) for v in q}
+    assert (s[1] in U)==D['signature'][k][h][0]
+  print('native compact exact-one clause',n,len(E),[x,y],D['signature'])
+ for D in P['bare_or']:
+  _,E=checked(D);n=D['n'];x,y=map(tuple,D['cuts'])
+  assert n==10 and len(set(x+y))==4 and E==set(I.combinations(range(10),2))-{x,y}
+  for w,c,d in zip(D['words'],[x,y],[y,x]):
+   model(n,E,w);assert w[c[0]]==w[c[1]] and w[d[0]]!=w[d[1]]
+  assert not available(n,E,[],[x,y])
+  print('bare disjoint-gap non-unanimity',n,len(E))
+if __name__=='__main__':run(json.load(gzip.open(sys.argv[1],'rt')))
+```
+
+```text
+H4sICFyMHGsC/3ZpcnR1YWxfY29tcGFjdF8zNjM0Lmpzb24A7FjbTtwwEP2XPPshsR1f+BW0
+qrawUKSqoAXUVlX/vTNnxsFZ72aXFtRW8DJxHF/mcs54nB/ddvN5/f2+Ozv/0X3pzobBdHfr
+6w13nJ/3xq4MSQ85QgbICJkgM8nBOJJW5QgZIBMkj3Hod+jx+OrRP6I9Ys2Anogx0Qz9ip60
+hcMWFtJDjpABMkImSJrC+3nIiP08ZICUnoy9R8gImaCBSCwRVB3uSjSBFOm2tw9wC5ljyABD
+KuO7E2cYMtCIAWQ2tQes0KvxkVoBNozUItO1negNW0ZawJoe+pDnoXGEAxz6BgoBjSbN1BNR
+A0NG6L5O9jViejLsDwwiX7KCUI3cZsQrgdqjkSjIV1aaTf16u70EBnrWjtajCbCOLNaw7/YO
+UL0d73lJ033arLFihrHdxSP7ksaufpoF5LkJefvCn6tYjw3afIW5OCHPibNL+EMVfoFhnqKf
+ngDoD2Afaw2Kz100FjqECoyhAh0mC+4Fe0GlwuGJBDPwObU1c+zEP9QmzyizomGApaLbiHAn
+uI/253gw9oxurkBw+GrNpJX4m1HBHgD6SD0oG4FCp+uJvUEDFmW+DGRdhyeAe6gl+FSSDSAR
+t5Ur7JvfBGAPwrXj7TEA0tu32+1yCmzzTa4i7Ju0Fyc4zlNPahJQqLHQZsJcpcATcVhTZD8h
+Tkp7UZNfA8BR1FMFItDFuBL7SWUTdE3yRgFzD3CJK7LmHWF0Rt4TnlrNVQIvL9lPE5wi2iEL
+si1ZwV8sTsixTjOfm2ikOZWVVBtBAjYZHSUnJ9h5sb7rzv57JNi3hocy+VUw8YLZyB09DvlF
+Nxs0ljTi9vHhbuo/rETbT3Mvb66uZPl9Snb3N9df1g+P2w3i+bB93Jir9ef7DS2Jp+EuuH72
+rXppvtXzDp3wbsLuoXJuTqRcUSjtgLbG6byGLKyxTQ17hC8tq2smt8VFy+Td4nbGrIZHrpjA
+B7hUIkVRKQW1wrVa53EshXN6+Ju+ZBCc+FHZx33wgQVjzKju5ApUUwmYUdbPwEfUfTL2CcUu
+HOVQUapFr2WELdUjY9NirAN6+bzvj+TVvwEE/w6HCQ5qz3MA0b8IJF4wrfrnplWGwOlplXv7
+P0qrVUZcTp37vtXTlpPqP3Fhf8NX9cKyQi5xQdE9633JotRISssEwmkxw0yOejdiTjotrrxq
+Ob+nHytW3//cvP+5ecU/N01Odc/Kqf0zSlUouVSqnlqOLpeqtMfH9Xbzofof0O+rVnxDI7tY
+vzzdCwus0yKU8wzJh0rYeKBM2b15zmncEuoUSuc9fGLU5mKbIFysKkeslkeMfzsVFFJqCD+j
+cs3jOSokQnnTSiVq1ep0N+Zj1r9Rwuasd6WsxZHTi53F3k6pksF0pqjYZNV+LXdA3dVqF9ZW
+YL3ErAnS817C089fAAAA//8DAGmUU5VjFwAA
+```
