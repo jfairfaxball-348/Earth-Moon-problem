@@ -78,3 +78,24 @@ The two light endpoints must therefore be adjacent in that old graph.
 
 These are early filters for a **mixed** split, not impossibility
 proofs for the nine 30/164 graphs. No full planar split is claimed.
+
+## Local outcomes and a native right spoke
+
+All nine **30/164** variants above contain one of three refuted left
+16/81 induced spokes. This is an unrestricted two-sheet obstruction,
+not the pure-apex budget alone. The three independently replayed
+cores have 540, 22, and 516 necessary clauses. By contrast the
+right spoke obtained by omitting its old first deficient endpoint
+has a complete **15/75** split (37+38) and an explicit ordinary
+nine-colouring. The exact rank follows from its old rank-six body
+joined to the three-vertex dock.
+
+The next variants avoid those left obstructions altogether: remove
+the direct dock guard (three exact **30/167** examples) or relocate
+it to the right dock (three exact **30/165** examples). The guardless
+examples retain the new native right spoke as an induced subgraph.
+Their exact-ten proofs still use two actual omitted spokes; none of
+the six full graphs is claimed biplanar. The colour and native local
+claims replay with `python -S verify_local.py`. Add the tools
+directory and the path to drat-trim as two arguments, with PySAT
+available, to check the three separate left refutations.
