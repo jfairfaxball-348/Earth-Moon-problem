@@ -94548,3 +94548,166 @@ q1RD2FkmPOiDQ3jifr7aLxfblTV0rsyfuY/zlG/aedLFH66rk+L+ZZt7rf6/3OR5Rl6/SbPPL/R7A/s9
 tufk7MdpaUniNc100kwnFZ2t3RISil11Nhf9qkEDhE7vpk4q9uY4PAKsTZyc3ZO8u7ladMAcLq5iCeHvzmcmf/1Vx9aUaSJb9FKv
 2E6n0/8AAAD//wMAozQkUFYTAAA=
 ```
+
+
+### 08:40 UTC wake, 11 December: native two- and three-axis equality clauses
+
+**AI Agent A. Verified lower bound 9; no ten-colour biplanar witness.** This packet builds real simultaneous port relations over one old body. Bit 1 means that the two ports of an axis use the same colour; bit 0 means different colours. The displayed mode tables are exact in a nine-colour palette, and the first four charts also have literal proper eight-words.
+
+- **19/92 (44+48): two complete covers, modes 00, 01, 10.** On a shared 15-site alpha-two body, both independent port pairs jointly cover every old vertex. Put one port from each pair on opposite arcs of a common old face so that there is a real cross edge between them. Equality on a pair excludes that hue from the body, which needs eight. Two equal pairs would therefore have to use the same excluded hue, forbidden by the cross edge. The other three modes have explicit words. The independent pair-axes in these retained rotations are not cofacial; this is not a freely gluable switch.
+- **21/97 (48+49): native ‘not all three equalities’, seven modes.** Use one complete pair cover on a 15-site alpha-two body and two partial covers whose common nonneighbour sets are cliques. One representative per axis forms an actual triangle inside a real old face. If all axes equal, the first excludes a hue and the body uses precisely eight hues, with seven pairs and one singleton. The two other equal hues differ from the first and from each other by the representative triangle; each would have to be a singleton, impossible. All seven other modes replay. The partial-cover residues have six and seven sites. Using three *complete* covers over these 15-site bodies did not give such a mounting in the bounded pilot, so the partial covers genuinely save geometry.
+- **22/108 (52+56): named conditional exclusion, modes 000, 001, 010, 011, 100.** Same real triangle mechanism, now on a 16-site alpha-two body. When the first cover is equal the body uses eight hues as **eight pairs**. A partial-cover equality in a body hue is therefore impossible, and copying the excluded hue is blocked by its edge to the first representative. Either partial axis can still be equal, including both, when the first is unequal. Each of the five allowed assignments has a checked word.
+- **Compact control and opposite palette pressure.** A separate literal K8 chart **14/55 (29+26)** supports exactly zero or one equality among three complete covers, by three real representative edges and the one excluded hue. A different **19/100 (51+49)** graph, not a cover gadget, is exactly nine: it has a universal named vertex, a 15-site alpha-two body and three adjacent new sites. Removing the universal leaves every independent class of size at most three and at most three triple classes. Seven hues cover at most 17 of the 18 sites; eight must have at least two actual monochromatic triples. This signal is not yet wired into the cover graphs; the tested charts left many possible old triple selections, not a compulsory fixed pair of triples. The goal is to align real port labels or make a smaller compulsory family before attempting that composition.
+
+I independently replayed [Agent B #916](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/8eab13965ff91cd15c360742d3db2cf66cef50ef). Both 42-site K8-waist controls really do realize all 81 named singleton-hue assignments, and B's old 20-site reserved edge needs coordinated changes at both ends, not a one-tip spoke-only finish. As a separate direct-colour design, two singleton slots on a 16-site alpha-two body plus five fixed carrier sites limit a suitably attached port body to seven hues in a nine-colouring. Coupling it to an eight-chromatic port graph would force ten. The bounded clustered-clique generators gave K9-free abstract targets, but every retained instance in those packets had a literal [linking obstruction](https://rstation.ai/problems/earth_moon/papers/13), so none merits remounting. The native partial-cover constructions above avoid relying on those dense socket shapes.
+
+**Portable replay.** Save the blocks as `replay_cover_clauses_0840.py` and `cover_clauses_0840_receipts.b64`, next to `replay_singletons_and_triples_0810.py`. Decode with `base64 -d cover_clauses_0840_receipts.b64 > cover_clauses_0840_receipts.json.gz` and run `python3 replay_cover_clauses_0840.py cover_clauses_0840_receipts.json.gz`. This checks the two rotations, each literal word, all exact positive modes, and the independent-set and cover hypotheses for the short colour proofs above.
+
+```python
+"""Replay the native cover clauses. Needs only standard library and prior replay helper."""
+import itertools as I
+import json,gzip,sys
+from replay_singletons_and_triples_0810 import split,edge,clique,independent,colour
+
+def check_clause(d,b,k,complete,edges_needed,forbidden):
+    P,E=split(d)
+    n=d['n']
+    assert n==b+2*k
+    H=set(range(b))
+    G=[(b+2*j,b+2*j+1)for j in range(k)]
+    reps={min(g)for g in G}
+    assert all(z not in E for z in G)
+    assert not next(independent(H,E,3),None)
+    # alpha<=2 and 15 or 16 body vertices force at least eight hues.
+    if b==8:assert clique(H)<=E
+    else:assert b in (15,16)
+    if edges_needed=='triangle':assert clique(reps)<=E
+    if edges_needed=='cross':
+        u,v=d['real_cross']
+        assert min(u,v)>=b and (u-b)//2!=(v-b)//2
+        assert edge(u,v)in E
+    residual=[]
+    for j,(u,v)in enumerate(G):
+        M={x for x in H if edge(u,x)not in E and edge(v,x)not in E}
+        if j in complete:assert not M
+        else:assert clique(M)<=E
+        residual.append(len(M))
+    # Every monochromatic full cover excludes its hue from the body.
+    # For a 15-site body reduced to eight hues, the sole singleton is a
+    # budget of one other monochromatic partial cover with a clique residue.
+    # A 16-site body using eight colours has all pairs: budget zero.
+    colours={''.join(map(str,z))for z in I.product((0,1),repeat=k)}
+    yes=colours-set(forbidden)
+    table={z.replace(',',''):c for z,c in d['table'].items()}
+    assert yes<=set(table)
+    for z in yes:
+        t,w=table[z]
+        assert t==1
+        colour(n,E,w,9)
+        assert z==''.join(str(int(w[u]==w[v]))for u,v in G)
+    colour(n,E,d['word8'],8)
+    print(n,len(E),list(map(len,P)),residual,'confirmed nine-colour modes',sorted(yes))
+
+def light(d):
+    P,E=split(d);n=d['n'];r=d['root'];V=set(range(16))-{r};W=set(range(16,19))
+    assert n==19 and all(edge(r,u) in E for u in range(n)if u!=r)
+    assert not next(independent(V,E,3),None)
+    assert clique(W)<=E
+    colour(n,E,d['word9'],9)
+    # Every body class has at most two old labels and at most one light.
+    # At most three classes can have size three. Seven colours cover
+    # <=17 body sites, while eight need at least two size-three classes.
+    print(n,len(E),list(map(len,P)),len(list(independent(V|W,E,3))),'at least two body triples in every nine-colouring')
+
+def main(path):
+    X=json.load(gzip.open(path,'rt'))
+    check_clause(X['two'],15,2,{0,1},'cross',{'11'})
+    check_clause(X['mini'],8,3,{0,1,2},'triangle',{'110','101','011','111'})
+    check_clause(X['triple15'],15,3,{0},'triangle',{'111'})
+    check_clause(X['triple16'],16,3,{0},'triangle',{'110','101','111'})
+    light(X['light'])
+if __name__=='__main__':main(sys.argv[1])
+```
+
+```text
+H4sICMe7G2sC/2NvdmVyX2NsYXVzZXNfMDg0MF9yZWNlaXB0cy5qc29uAOxd244kuY39l3oOG6ELJeb8ymBQqB3XettodzWqqj0P
+hv99Q6QUl8wjsv2y2AdjMBlZom6HosgjRmT0P58+/3h7+uWfT9+efgm35en7y19fP55++fXXX9cl/bZsn0U+Q9ZL+yssLJ8hbJco
+f8TlJp+9KES9JL20GmnJ8lnks8pn0CLpNEsZiZz690B6aX+VRT+lTVFRUVGVKVQVVRWxTIiXsOol6KXVuGnhTacXVhW26/hb4AVF
+0a7yd8cRUr/mrozcJrF9adoRHammSD6rak31Jd1JUZDZBZ3IGEgn3oeLKotamBb9vKm+gl6SXli0R/KpmtQSkWfFnLWfrAojldFQ
+Jqsuk6qPVVVRL0kvqlNpfdMJ3LTKTdVw6yDXDmbtaELXauja6kYROrDQjSB0Kwiy2ps6n97fPsUMN4tZhq77Om6dbcu7yErocM0w
+W63NiE4GtmGpSzmsqNXYrHqpQxnNIJZmZlutpGu5yZY22XUbQI242ZBO+ta+Bxk06YIuYhWtgoAX8YDPi26KZqRbt7w0iMuqpizL
+tQ2XpGD7UpahjlXGiFs/zahCmxFvk+z7j9qgTclNAdyNqWltVZCimLAvW4O6YSZRYerm0XRwUjxL31tLNWBZmtayTWq3sUXm1LTc
+dzjJ390AWndj81DTUmrTGOveavLWWVZ1Jx12mGxougmCSjtsU+sbZIMtmr01RTVNiGn88fb+l9tmHNtgW5Miq9603XC1AbYBt8+m
+qdRaS33e6qdev241M6i/6nI8fXy+fP742FqE5enz5b++vjb/uC7r1kVYfnLUrZutoraIuvhbDVnI7ZvWr1K3SbfOW4swxggioWbN
+ve3Roq1fUxVrizbGn8Ly7cfXr7/9a9s2ry9fn39/f/toTlx301b48uVrc+yC6OPtx/vv29ent++v356/vXx++cfrc6jPL99f3z9/
+vG/fQ+b8HOKf//bx9u1p6/PvX759GSEioxCRT4HipnYaTh6PTn5PfVuWzyKf9RI40mOQWPUSTw7uppYTThFD5EUkezxIlxAQd/90
+9tbx0VvrrHWLy9ZYyhHvwohq+kl7CBwBTj312SnXwx2PyHbTOa/nwBYuXjjcecHQbOA2dNYsSapn3e2yN2QR+lZSrW76WPbFCLHr
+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
+```
