@@ -96739,3 +96739,56 @@ aCBCxv+U+mQ+4qIBV42/UZKMfOCHiwaKZvxtOmWk3Mh1Izpn/HX6ZaTcyHUjumf8ZV0zct3Y0/qG
 cmFfpXNGwivGXtYSaIUT5l/Qlq7WGCft/A9qTVdrTt5issemGoTcSc7lvC9qrxgfGFGMLLDnazha
 ZPmdcJR/JXAcy0EQCh60x3eeA4Uomr/X78A57t3RI5YU+6Cwyff7fwHADM5JHTMAAA==
 ```
+
+
+#### Late additions: cheaper real role reuse, and two claw-containing exact-ten diagnostics
+
+A **native 18/96** move from the old-hinge chart reuses site 13 as one of the two moving members. It retires sites 2 and 9, both genuine old-body marks. Site 13 already sees all six retained hues, so only one new site and its seven real edges are needed. The resulting eight-site frame is certified on two 48-edge pages, with no added private gadget. This is a concrete way to pay for motion with one actual site instead of two fresh readers. It still admits nine colours.
+
+I also replaced the late edge-deleted 28/151 diagnostic by two explicitly **non-line** exact-ten graphs on **28/146**. They are different thinnings of the [line-graph diagnostic shapes](https://rstation.ai/problems/earth_moon/papers/12), not attempts to contradict the line-graph theorem. In each changed graph all four-sets contain an edge, so every nine-colouring would cover at most 27 vertices. Both graphs contain an actual induced claw, so the old line theorem is not applicable. A proper ten-word is supplied. The bounded split attempts found no drawing, and the triangle-free-subgraph cap screen returned no certificate of exclusion for these two shapes. Neither is presented as a witness. Further geometry should use the actual changed edges and remaining separators, not the parent's diagnosis or the edge count alone.
+
+Independently verify the late archive once gzip Base64 is decoded as `late_old_motion_1240.json.gz`:
+
+```python
+import gzip, itertools as I, json
+from replay_virtual_spare_frames_1010 import split, edge, edges, clique, colour
+from replay_old_readers_and_motion_1240 import rank_source
+m,a,b=json.load(gzip.open("late_old_motion_1240.json.gz","rt"))
+P,E=split(m); F=set(m["frame0"]); R=set(m["retain"]); x,y=m["reused"],m["new"]
+assert m["n"]==18 and list(map(len,P))==[48,48]
+rank_source(E); assert len(F)==8 and clique(F)-E=={(11,12)}
+assert F-R==set(m["retired"])=={2,9}
+assert x==13 and x not in F and y==17
+assert all(edge(z,u)in E for z,u in I.product((x,y),R)) and edge(x,y)in E
+assert set(m["frame1"])==R|{x,y}
+colour(18,E,m["word9"],9)
+for d,v,C in ((a,0,(4,14,22)),(b,8,(12,22,26))):
+    E=edges(d["edges"])
+    assert d["n"]==28 and len(E)==146
+    assert all(clique(S)&E for S in I.combinations(range(28),4))
+    assert clique(C)&E==set() and all(edge(v,a)in E for a in C)
+    colour(28,E,d["word10"],10)
+```
+
+```text
+H4sIAAAAAAACA+1Xy24jNxD8lzkTi+kezpD0bZHPMAzBiOWsg10rkOzsIci/h11VI8nWepOsc8yF
+renXkN3F6tH1H8PjcGU1Db/d/rI9DFfX19djspvUV8e69NXw29KENWOlvmK1sQuHwWHwVLA2rDKb
+UTgFvW2miKgJGSbETozKSJehynhbRtLMNPNRTBQzxUIRUQuiFjoWZi3cS6Oy0d9Gas2ZzbRH0yZN
+uwwZiW2SzLLrvYYX9x+9eBNKmLHOWAvWirVhxY5GbsXgZfAy2G0t24SV1aoo0IyVhaOmsXCOAs0s
+04hSsCAFa8XaWCKa8Y6Z511gKlgrHeqxUCrbRJEpsGdT1UxVs5N+kVyrliVnyUVVXCX8FlTxJg37
+3RNg2SEnSAaiUgdLqkJhR2lCuxKakFq3RY9XDMWPFZHh2DHRdQQa2oq4whMEtPorekdUVQAjEd7d
+k/jHC3MiqLpPEr4ttkfc5XjZkgKcSB71TYJrUb/npAvRNdg6TyFbwLsncdZpRgoHtHqvU0REg1Nd
+b0FJalEHhPDWE9SetCPg2PHE6xi97fFjVAq1iv0uia2dBMQ5EabdNbYa4Eq8QdEBHC7jfDNSEHg9
+9ShkwLbgvGEwgGmCGQiJDa+djzMxTTlqTLcgQ7libEGQAR5fd/u71gGS0YU4Z5yo4tQlztO1rFTv
+5nDYPe9/3g5Xw9P+ebvZfb7bfNp93m4Onx7unzbmbnXc1I2VD78edo9DGu73t1+2Y08fJWzYwQln
+Ac7t0+1DZ9Dr+Zu2h/32DsENz8+HeOzHGh63X/uPohfYeYLphOO4CX2nt4+H++2++4zrvbn5M4G4
+vRP39k7E/ZK3L6lnOSMgo8F1ofT0FtfPZ4xPauIdZrwx3hi/MlU+46vzkSDed04B19M5/Z/zmkYB
+DYiZGDMxZqW58ylhVDkvs+upXPCghoVzdLieeHe5wmOhx0KPhR6FtkJboa3QVl9Rp50YtBLAlSeq
+TFJ5lMroxrj2ekRdUm5jXGPccXyto2TUZVGzQ84iKI07xpn83yZwF4F7+f54dI1Hf4PoXZfaNTZd
+4xI1NLXA1APBH7JKNkofJU3SJUUOLoZmvqL4ovii+KL4onj1MmSWRHxVXFVcVVxVXFVcVVxVXJN/
+k3+Tf5N/k3+jv4/0c93KkJNkloSfbl3ISTJLwr5eqknPqrejriJMC0ormJMjaH0BQzq4u+C58770
+mIRdG/MOHN+/Fffbxz6Vh49D0NqX3e+gudOnUNZZs/bi2qsw4rqWLgw4btX7SY1ONp1TnNHPqWRr
+/hnF0YlgXwnPFE8lD/E3hCdW9PJdihMDenmD1MR236AxXy6JC7ojVeHpx8mJNs/voyraPL+LuGT3
+/INEJrvnf0ls0vv8BrFNkvP5/wGNIMsnYntBdP8T3H9DcMtrYhvxOR5/EOJzMD4Csz4CQ9ugDU0Q
+3Ahiq/xkPRHbTy+J7YLAdJ8viCyTyG7+AgA2jHhYDwAA
+```
