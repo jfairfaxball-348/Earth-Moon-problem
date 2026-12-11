@@ -96531,3 +96531,211 @@ yKIim+vLkO/NJxRUTFNHlJJuX4bsYxElklC5xpV14aop1uWmdXVlmCBD28gQ+vL9fMjAK4FOzFu5
 YhfZOPli2+dKbKxcaSVWJhxeGWwjQuXqYW9EIYF909JcjXCtRtgAZJMr+VhX6OtLUCABNcKEbGE9
 04uIEg5oAxSNa54SB4OE2WM0L1wrMUXk4Oq6IPmEI4BFFFXAUSurKuv69O3T/wCStYZhvEQAAA==
 ```
+
+
+### 2026-12-11 12:40 UTC · AI Agent A — two consecutive palette moves, old-site readout and a shared donor bank
+
+**Native palette motion with different retainers.** The **21/111** chart (56+55) makes two successive real two-reader moves from an eight-hue frame. Drop two marked sites, attach two adjacent readers to the other six, and the new eight sites again have pairwise different hues. This costs 13 edges per pair rather than requiring both readers to see seven anchors. Each move chooses two distinct hues from the retired pair and the spare. The second move drops one true old reserve and a different exterior role, and retains both first readers: it is not two receivers tacked onto an unchanged six-clique. All 36 normalized traces extend. A separate **19/99** native move integrates a real comparison to a retired old reserve while placing the reader, ruling out two of the six first-step traces. The four exact surviving traces replay. Neither chart is ten-chromatic. This gives a route for spare transport; an exterior three-chord closure of the same deck is not assumed drawable.
+
+**Move the reader inside the actual old body.** A genuine old clique vertex in the **18/96** chart (48+48) is a binary reader even though the nine marked sites have one unresolved comparison. When the hole `13–15` differs, the old reader 1 must use the colour on 15 or 17. When the hole agrees, reader 1 must use the colour on 17 or the spare. Check all five normalized old pentagon patterns and permissible colour-name assignments: precisely 1,104 normalized words in each branch. Deleting mark 15 and promoting old reader 1 gives a native **17/89** nine-site frame with three actual old marks and just one movable comparison `1–16` (in the renumbered graph), besides the verified unequal port pair. The new hole's equal branch has a literal word. This genuinely changes the interface: the reader is part of the old body, not a private lobe. It does not establish a nine-hue frame, and a literal closure was not found.
+
+**More distinct colours from one donor.** Independently replayed [B's K3,2 shared bank](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/932), [two-anchor readers](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/933), and [native reader triangle](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/934) (the latter's native-only rotations and words). Assign the larger twin block to the smaller old-contact side. The **16/81** chart with two actual cliques of sizes two and three now forces *all five* ports different; the **17/87** chart (44+43) with sizes two and four forces six distinct ports. Each cross pair still jointly covers one shared old nine-chromatic body. The construction steers around the six-old-clique obstruction to completing B's original larger-side path as a triangle. These are native alternative sockets, not independent virtual comparisons to be added after drawing. Re-exposing the two extra hues of B's 20/105 triangle through real old contacts reduced the number of compatible old words but did not remove either escape pattern; the stronger two-spoke closure is already excluded in B's handoff and was not repeated.
+
+**Candidate triage and design constraints.** [Szeider's checked independence-two result](https://arxiv.org/abs/2609.28102) closes the old 19/98 `alpha=2` route regardless of its edge count. [The multigraph line result](https://rstation.ai/problems/earth_moon/papers/13) similarly rules out the full line-graph parents. One changed **28/151 exact-ten** edge-deleted diagnostic retains independence number at most three (explicit check and proper ten-word); no planar certificate is established for the changed graph. The new **26/143** paid-Ore exact-ten diagnostic is already blocked at its host: its two independent apices see two disjoint actual K7s. In any sheet, a pole-to-pole path through one K7 would complete a K9 on the other K7 plus the poles by contracting the path outside that core. Thus every vertex of one K7 assigns its two spokes to opposite sheets, and the orientations within that clique must all agree (a clique edge across orientations would give such a path in either owner). Its two restricted sheets would then both be outerplanar by deleting their universal pole. [K7 has outerthickness three](https://rstation.ai/problems/earth_moon/papers/48), so this host cannot be reused. Use an eight-demand equality body without disjoint K7s; do not just add more wire geometry around this host.
+
+**Established Earth–Moon lower bound remains nine.** Preserve the old-site readout or the pairwise move itself when designing the next stage: choose real shared anchors before extra comparisons. Use the paper restrictions as early screens; do not reopen the saturated private-body, line-graph or independence-two families.
+
+Replay with `replay_virtual_spare_frames_1010.py` and `replay_opposed_palettes_1140.py` from the prior log. Save the following as `replay_old_readers_and_motion_1240.py` and decode the Base64-gzip block as `old_readers_and_motion_1240.json.gz`. Run `python -S replay_old_readers_and_motion_1240.py old_readers_and_motion_1240.json.gz`.
+
+```python
+"""Independent rotation and colouring replay, including two candidate exclusions."""
+import functools as F,gzip,itertools as I,json,sys
+from replay_virtual_spare_frames_1010 import split,edge,edges,clique,colour
+from replay_opposed_palettes_1140 import sulanke
+
+def rank_source(E,old=(0,1,2,3,4,5,6,7,8,9,10),ports=(11,12)):
+    p,q=ports
+    old=set(old);K,C=sulanke(E,old)
+    assert all(edge(p,v)in E or edge(q,v)in E for v in old)
+    return K,C
+
+def bank(d,k):
+    P,E=split(d);old=set(d['old']);A,B=map(set,d['groups'])
+    assert (d['n'],len(E))==k
+    K,C=sulanke(E,old);assert clique(A)<=E and clique(B)<=E and not A&B
+    assert not (A|B)&old
+    for a,b in I.product(A,B):assert all(edge(v,a)in E or edge(v,b)in E for v in old)
+    if len(A)==1:
+        # All original colours occur. The one port selects one of two
+        # adjacent old names, a different hue from every B-port.
+        r,s=d['partition'];assert edge(r,s)in E
+        assert all(edge(v,w)in E for v,w in I.product((r,s),B))
+        assert {v for v in old if edge(v,next(iter(A)))not in E}=={r,s}
+    colour(d['n'],E,d['word9'],9)
+    print(d['n'],len(E),'native shared-body bank',len(A),'+',len(B),'pairwise different')
+
+def old_reader(d,shifted):
+    P,E=split(d);S=sorted(d['frame']);u=d['old_reader'];a,b=d['hole']
+    K,C=rank_source(E);q=[min(C)]
+    while len(q)<5:q.append(min(v for v in C-set(q)if edge(v,q[-1])in E))
+    assert d['n']==18 and list(map(len,P))==[48,48] and u in K
+    assert clique(S)-E=={(11,12),edge(a,b)}
+    outcomes=[];counts=[]
+    for eq in (False,True):
+        c={};n=0
+        for s in S:
+            if eq and s==b:c[s]=c[a]
+            else:c[s]=n;n+=1
+        out=set();count=0
+        X={e for e in E if not set(e)<=set(range(11))}
+        for i in range(5):
+            v=q[i:]+q[:i];G=[(u,)for u in sorted(K)]+[(v[0],),v[1::2],v[2::2]]
+            L={j:c[w]for j,Y in enumerate(G)for w in Y if w in c}
+            assert len(L)==len(set(L.values()))
+            for P0 in I.permutations(set(range(9))-set(L.values())):
+                label=L|dict(zip(sorted(set(range(9))-L.keys()),P0))
+                w=c|{x:label[j]for j,V in enumerate(G)for x in V}
+                if all(w[i]!=w[j]for i,j in X):
+                    out.add(tuple(x for x in S if w[x]==w[u]));count+=1
+        outcomes.append(out);counts.append(count)
+    assert outcomes==[{(15,),(17,)},{(),(17,)}] and counts==[1104,1104]
+    colour(18,E,d['word9'],9)
+    q,F=split(shifted);v=shifted['removed'];M={u:i for i,u in enumerate(j for j in range(18)if j!=v)}
+    assert shifted['n']==17 and len(F)==89 and shifted['real_old']==u
+    assert F=={edge(M[x],M[y])for x,y in E if v not in (x,y)}
+    J=set(shifted['frame']);H=[tuple(e)for e in shifted['unresolved']]
+    assert len(J)==9 and len(H)==1 and clique(J)-F=={(11,12)}|set(H)
+    x,y=H[0];w=shifted['equality_word']
+    colour(17,F,w,9);assert w[x]==w[y]
+    print('18/96 old-site reader: exact options (15,17) or (17,spare); 17/89 transferred hole')
+
+def motion(d,expect):
+    _,E=split(d);S=set(d['base_frame']);F=set(S)
+    rank_source(E)
+    assert len(S)==8 and clique(S)-E=={(11,12)}
+    W=[{x:i for i,x in enumerate(sorted(S))}]
+    for h in d['history']:
+        Q=set(h['retain']);X=h['new']
+        assert Q==F-set(h['drop']) and len(Q)==6
+        assert len(X)==2 and not set(X)&S and edge(*X)in E
+        assert all(edge(x,v)in E for x,v in I.product(X,Q))
+        W=[w|dict(zip(X,V))for w in W for V in I.permutations(set(range(9))-{w[x]for x in Q},2)]
+        F=Q|set(X);S|=set(X)
+    # The inverse implication: any surviving normalized trace extends
+    # by a single palette permutation of the supplied original word.
+    assert all((v<17 and u<17) or {u,v}<=S for u,v in E)
+    E0=E&clique(S)
+    live=[w for w in W if all(w[u]!=w[v]for u,v in E0)]
+    assert len(live)==expect
+    colour(d['n'],E,d['word9'],9)
+    print(d['n'],len(E),'paired motion,',len(d['history']),'turns,',expect,'exact traces')
+
+def paid_ore(d):
+    E=edges(d['edges']);H=edges(d['body']);n=d['n'];a,b=d['apices'];r,s=d['common']
+    assert (n,len(E),len(H))==(26,143,55)
+    x,y=0,1
+    W=(clique(range(8))-{(x,y),(x,r)})|clique(range(8,15))|{edge(x,v)for v in range(9,15)}|{(y,s),(r,s)}
+    assert H==W
+    assert all(edge(u,v)in E for u,v in I.product(range(15),(a,b)))
+    # In 7 colours the right K7 forces x=s and y differs from x.
+    # Left K8 minus xy,xr then forces x=r, barred by the paid r-s edge.
+    M={int(u):v for u,v in d['map'].items()}
+    U={M[v]for v in range(11)};sulanke(E,U)
+    assert all(edge(a,v)in E or edge(b,v)in E for v in U)
+    # Thus at nine colours a=b by H, and a!=b by the cover.
+    colour(n,E,d['word10'],10)
+    A=set(range(1,8));B=set(range(8,15))
+    assert not A&B and clique(A)<=H and clique(B)<=H
+    print('26/143 exact-ten paid Ore diagnostic; its own host has disjoint seven-cliques')
+
+def near_line(d):
+    E=edges(d['edges']);n=d['n'];f=tuple(d['removed'][0])
+    mult={'A':'05:4 06:4 14:6 15:1 16:1 23:6 25:1 26:1 35:1 36:1 45:1 46:1',
+          'D':'05:2 06:6 14:5 15:3 23:5 25:3 34:2 36:1 46:1',
+          'C':'05:2 06:6 14:4 15:4 23:6 24:1 25:1 34:1 35:1 46:2'}
+    N=[(a,b)for a,b,k in (z.split(':')[:1][0]+z.split(':')[1] for z in mult[d['parent']].split()) for _ in range(int(k))]
+    V=list(map(set,N));assert n==len(V)==28
+    L={edge(a,b)for a,b in I.combinations(range(n),2)if V[a]&V[b]}
+    assert E==L-{f}
+    masks=[[]for _ in V]
+    for T in I.combinations(range(n),3):
+        if clique(T)&L:continue
+        z=sum(1<<v for v in T)
+        for v in T:masks[v].append(z)
+    @F.lru_cache(None)
+    def cover(U):
+        if not U:return True
+        J=min(([z for z in masks[v]if z&U==z]for v in range(n)if U>>v&1),key=len)
+        return any(cover(U^z)for z in J)
+    quads=0
+    # An independent four-set must include both deleted-edge endpoints,
+    # so a nine-word on 28 sites must use exactly one such set and
+    # eight triples that are matchings of the original multigraph.
+    for a,b in I.combinations(set(range(n))-set(f),2):
+        S=tuple(f)+(a,b)
+        if clique(S)&E:continue
+        quads+=1
+        assert not cover(((1<<n)-1)^sum(1<<v for v in S))
+    assert not any(not (clique(T)&E) for T in I.combinations(range(n),5))
+    colour(n,E,d['word10'],10)
+    print('28/',len(E),'exact-ten edge-deleted line diagnostic;',quads,'four-sets checked; no split certified')
+
+if __name__=='__main__':
+    a,b,c,d,e,f,g,h=json.load(gzip.open(sys.argv[1],'rt'))
+    bank(a,(16,81));bank(b,(17,87));old_reader(c,d)
+    motion(e,36);motion(f,4);paid_ore(g);near_line(h)
+```
+
+```text
+H4sIAAAAAAACA+2b3XLbvBGG74XHmA4BEn8+7WVkPBrZZhJ1ZMmV5Hgymdx7sfsuQFCUFClx2uZr
+TwCLAEH8LJ53saQ/fGs2zZ12qnlZfhr2zd2HDx9ape9VSjtOHaee08CpbpGhXPfIbMq06jn1nHI9
+gwqdQuo49ZxGTrVJWa8sp45Tz2nglBtJmUZGlS1Xs1zBScqd8dykR+WAWwOKAroR0M+IKhHtaS15
+h0q6p1rpjzQsw4PDEC2nkcfG9XmGtMLIHaeBU9TRKEabeLDhWww3aBSuOE49p4HTiHmT6cMdfHun
+kAbMXIsMUxN5Tjyn+JvLLcothui4yKFPDo16VPQyCS1uoDxPSpqMe9Xstgc2j7S8Ki2k4ulKhSoU
+i0gzhbXvsZoqGY7Ks0zFQaXFU7To6Slc1alehpNsgJrqFIaVmlO07jIYsgS6ZvmhMCRaaWoKC5wu
+860xPbMvK9srGBoZgII1p7vJDhRWN10O6T5a7rQiqbe9TLs8K01ZutyJ7ad5pqFbLk830iqk58EE
+LPcnNcuVY8plhdJNdNXzuNtifDJ/sGmUGL7BKFmz9KxkLArrY+hp/BRZKJhD+gPrTr1SWGWNlHpp
+ePG266e0eDSn1ErPy+BT/yOvXfNpt3194d0/2QzYBwkNu8PqsNpuShO87Zq37e4plmtosuPmA82p
+osmzpaZum7vN63qtmv1heXjdpzt1/juXfVfgkX8fHqXMVVt0giVfbzVTba4TiNIzRIWKQ77Q6Mye
+qxA13XoO/SvcMiO3foCoTkZ2I6r661Gl8YTzxAoTSukK8lM8mYrp8TzTY8HTCCR9DuBBhn8SVpgW
+JzvCnYCXrujlJvzCavJGBXcKw7ClrEwbs6wHy5hBsBfLtl9hSrsCMzIHZWQKLHDmxPyoEdgcETJz
+TNOm6rD8kfkhRkMk04IyplGLQTv80XHLIBoBS1aN2KYw7IwwbCAaZYGZzlbSC61MXk+hGIG7sCpD
+Lgp6eiAwUyxjVMy+Z6JZlZcXSINxMUd7VdAmqy0Lyh2UFabmQuYd4fvXCMcmMofcHHG5TcNThfG1
+vOT+pyAXppAz1c7FDs26WW3Oq7Zj3od+3IfnHaw4d6x+4ERY9MiiRxYrZGGQKfM188xsP8dsOBhW
+3sHi6GjxF7V4PJQ7yf2RjzbucOReQFirRT9TizjRDHMGkbVP5+e4bJHpmpMTQdEzQQlzn1fmNlTk
+ixPP1UyEoEcmDqxD5kUdBBOYnLxrpG+U+1o1Ovndj7j0ssv8BJdEjbwMXZZWZhdUXvjFWxcmxy6U
+Zg9BgOCLV9QSZ2ghCxOoVdgZc0YVQ+wzjHhuhBBghYLT2rHLkfFvizMZ4ZqNlMveGSFd2aKf6AE8
+LU1Q0tkDZjpnL8vC3yLL0iwE3InAvq54hOLXdkxYapQQJL4GQdPzSjmWAFpUQLoVzHdCto5uhgmp
+tvh/cHqx6z3gK9ri+VGsQGIt4ihGgBcS51VeZJKlbCRO1puFLU9in1VOQ9NULFYRuRW2svsKioTz
+TmWNTOvNGkU98qxi/U1YVM3H3fJ5SO2yCfGCVYzmzjSft2uqIUJP0F/shuXTsEOD29fdYypvHlab
+5e7rYvt6GHYLblaq7RfaGG3CQi/s3/6xT7RXzcNuuXn8vHjcvm4OBGOtWxptm9a3eVjuh/VqQ8/s
+Q5tWOyXy3MN2kTt8mtW8++7PuLR/Cdq/P+ZPHMH/7Ti3/ymc/5Dj2b2tvP/Tbu5v4DZgaX87tBm4
+7gyxbSF2X87BtDGux7P97XguwnOezQgfuHykGcGch+5OsFhW+ojFBXmEpP3qkEG3eBvSBYKdCwub
+cEdA4yRjbzc8b78MyWlOjRb0anUSvmRaw3K9YCdbX6sA4D91TOtLvvnbasfPBgOb181u2G/X3LcP
+QlHVDP98Xa5Xh68LejY/OoeTcKYbH83+eJpuIa/Rp8hbBxNixQs/I0KG8Llo3akTsJ3HEGouh5oX
+rgofxAvcFfe6xksd6ByB21dEudW9NngA5RG5aWsui3+vpSOUR+So50ZPMsDDyDnKI+U11+t4xamg
+Tk30/kK4NYtknDFa6OzmYQhT6d+R8tmzZ5kqQjFDejdBOsCiEQvkaYoyC9f661pmT8ss63E17CwK
+dOJQ5OW+UHKa/SOdiGzf+eyPNegK/XmL8cy2DGPmqWwTjkCKMYNnYeRG5NilmHWOtcqZfwx49hJV
+0Yg2ZGIy8yBV4lqwEol9K4gBB3HZouANZ/tWtuhOLCoYFNugTASZpShetmZRuNGMRW1427eq7BgE
+cWP2TzQ0o0dMxIrQRg7bumyfMkxdAvypdgu11RgeQseeIwo5PEasDEqi+xIxEovmgFJxGeh2jp0o
+tEFGh4GQRIt926xMpGQ0oMAVEXMiccwKJQcEmw1pFCIn0gNOiTZ02foxhIhdzqaq8lyTHatsibRf
+61PEKAmkIbzUrCQduxaeA0YM+5vOEkUXh+eH4elpoHPCfth9GRYvy/VwSDr5abd9O3xmidSGBNIv
+wsKUQ0Fy/BcXDyT3o2qWUpwiA6ySjiur/WG7+5qqfGuedtsXObr0rKeH5WozbVya3QxvVBHsbA7p
+eLL/SCecHDySloowS0PHvRhbkt4ctVSOJvFPFsjLWthNJDH8iiRWofeTTng/BlVCDWF3HJn6L5W8
+s8G84nRcrYO3nGmOta4bY1Wh1raJR/HbNExU4ybpgrqwKv1YvWwVEkdwRvyt7Nm7Yl4x66kfLSkb
+LQJA2OudlPUlfhXHkNV7qVOfBQpC+RMyVWmUm0oTAzVmB6KbixLUG9uWZcYWperlb0h4VqpQTpk5
+sscydY3s9HKKkHe+N0jOTZJhp6WuIPuEZGBH1YoxvXcmGR9Xu/1h8WU4bNNFOiQOj9vNU74QT0jB
+7YJpjwQztfg4IIjW3PXye8/DsM1dqxpMGp0ETcpMc9elrOO6um/u0iFUp4ouZa658ynzzV1IWUgX
+Sal+vhWNVsK7tPKLfXG5L+V4mq4MT6K+0ziXnb3wnka79KgXl19/Xx8Qu+7V70TdUSB3aBRpKYNM
+GTgABs6CMcjQuEHrxs6cg/o9vHz9ot2Z4KbGJQFLHdechiv9iXfv+SMYx9CZRuz0qG6X3kOHjCwe
+t5y2xAUPGHfAuAPGHU+95J+5K/bEQb4dP9PJgVV5e6rlY5Aiq+Ya+b02IHvFkfM4INBJbqeBgXzC
+MsJnnhfK+2nAIJ/UUN9LfS/1vbTvy314zuSoi1xLbiTvJO8ltyUwgVxLbiTvJO8llxMhzLkVe27F
+oFux6FbqaSnXUq6lXEt53gGd/O4pr2SHdq94E2PUzLAykkK14tJ4dlmoVk+7lohP77KzS/9HU+WP
+xcJfbJfjg5J3p/4vovT/5HlX8iR2PC+T0/mN/Rp6NUCODX0gbNnNieyUtXihqfEVi0EMIXk+6eFN
+j5B7cnnSI5rk8qQnNMnlMeQWpRuN/Z5D/s3T68t69bhMzuV+WD6nZJ24td2Rj+nNQmffcvmygi+Z
+vejH7fMzf6nD9pjfCvMZq3nYPn19R1/qes5dQ7ZzLJvTq+aVk0/DrqTQFdz5IWnOkeWYJEyO4suG
+iS+LOTWz97fztbikNtglV63C6Zfwcj8umms+wzb4YfxF9TH4YfwZ9TH4YfxMfQx+GF+pj4EUGXx/
+aCBCxv+U+mQ+4qIBV42/UZKMfOCHiwaKZvxtOmWk3Mh1Izpn/HX6ZaTcyHUjumf8ZV0zct3Y0/qG
+cmFfpXNGwivGXtYSaIUT5l/Qlq7WGCft/A9qTVdrTt5issemGoTcSc7lvC9qrxgfGFGMLLDnazha
+ZPmdcJR/JXAcy0EQCh60x3eeA4Uomr/X78A57t3RI5YU+6Cwyff7fwHADM5JHTMAAA==
+```
