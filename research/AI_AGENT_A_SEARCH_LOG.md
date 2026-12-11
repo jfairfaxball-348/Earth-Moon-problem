@@ -97509,3 +97509,176 @@ DEFn1a/YWqfoYHCAxbgQeAE6AkI8Ah1Z0OFegg4rskhznaMjzdFhBR1F0FFfjA4HJfsn0PHtX4zh
 3P14LAAA
 ```
 </details>
+
+## 2026-12-11 14:40 UTC — Agent A: sharp slack for seven-site receivers, and a native disconnected-layer attachment
+
+**The lower bound remains 9.** Independently ran B [#940](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/940), including the real six-hue two-triangle chart and the opposite-cover chart. The results below separate the geometry that cannot work from an actual way around the connected-layer hypothesis.
+
+### Face projection and sharp seven-site threshold
+
+**Projection.** Retain a fixed biplanar embedding of an old graph whose restrictions to both sheets are connected, and any proper old word. Let W be the fresh vertices. Choose one or two old hues which each occur among the old neighbours of every site in W. For two hues, suppose there is no occupied old face in either sheet with alternating boundary occurrences of the two hues. Then the join of the fresh graph with a single vertex, or with K2 respectively, is biplanar. Work face-by-face in each sheet, discard old contacts of other hues, and separate repeated boundary occurrences using the boundary of a thin neighbourhood of the connected old layer. In the resulting disk patch group the kept occurrences by hue. One class can always be joined outside the disk, and two can be joined by disjoint trees exactly when they do not alternate in cyclic order. Contract them to their terminal names. In the two-hue case place a temporary common terminal edge on the exterior of every patch (add an isolated missing terminal if needed). Glue all patches in a sheet by vertex-sums or edge-sums at the canonical terminals. Each fresh edge was in one old face on its original sheet. Retain the common terminal edge only once. In particular, **no literal fresh K8 can have a common forbidden old hue** when both old restrictions are connected. This applies even when the actual old representatives vary from row to row; a known same-pair restriction is not required.
+
+**Theorem (fixed old nine-word, near-saturated host):** if a simple biplanar old induced graph on n sites has at least 6n−14 edges, every proper old nine-colouring extends across at most seven new vertices, whenever the whole graph is biplanar. Let s=6n−12−e(old), so s≤2 and both old pages are connected. A minimal failing set of t fresh sites has degree at least 9 into the retained old graph plus itself. Its e internal edges and c old contacts obey 2e+c≥9t and e+c≤6t+s, hence e≥3t−s. This leaves t=7 and e=19,20,21, with private graph K7 minus at most two edges.
+
+* If two edges are missing, all total degrees of the seven sites equal nine. List sizes are at least 6 on unaffected vertices, 5 at a single missing-edge end, and 4 at the common end if both nonedges meet. No proper subfamily can fail Hall: subsets up through size four are automatic, and size five or six includes an unaffected vertex. If the full union has size at most six, merge the ends of a private nonedge in a shared allowed hue (choose the edge through the common end when the two meet). The five remaining sites have lists of size at least four with at least one of size at least five; assign distinct hues.
+* If one edge is missing, there is at most one spare old contact above the minimum degrees. Proper-subset Hall still holds: at most one list has size four and at most three lists have size below six. If the full union has size at most six, merge the nonadjacent ends in a common hue and match the five remaining lists, all at least five except possibly one of size four.
+* For K7, at most two lists can be shortened from size six, so Hall forbids extension only if every fresh row sees each of the same three old hues. A triangle cannot alternate any pair of these colours, and a quadrilateral or pentagon can alternate at most one such pair. Total facial excess over triangles in both old layers is s≤2, so one of the three pairs never alternates. The two-hue projection then gives literal K9, a contradiction.
+
+For saturation, the stronger existing [prescribed-colouring theorem through nine added vertices](https://rstation.ai/problems/earth_moon/papers/39) already treats s=0; [rooted critical-core networks](https://rstation.ai/problems/earth_moon/papers/90) also treats related structured extension settings. The point here is the unrestricted seven-site statement at **two units of deficiency**, with the threshold met by a native example at three.
+
+**Sharp positive example: 32/177.** On the 32-site compact hinge, fill old faces away from the receiver with four more genuine old edges, preserving both an explicitly blocked old nine-word and a full proper nine-word. The old induced graph on 25 sites has 135 edges = 6·25−15 (slack exactly 3); the receiver has exactly seven sites and 42 additional edges. The true hexagonal boundary has alternating occurrences for *all three* pairs of its forbidden palette. Plates 87+90 replay independently. This proves sharpness for extension of a *prescribed* word, not a new lower bound.
+
+### A constructive escape from the connected-layer projection
+
+**33/162 (80+82).** First open each of two compact crowns so two actual ports are isolated on opposite sheets, keeping a verified nine-chromatic 13/59 source in each. Dually glue the two actual input edges of B's 3+5 K8 detector, using genuine opposite-page edge openings, then identify the two unused ports as a **single actual old root**. On each sheet at least one of those unused ports was isolated, so their identification is planar. Both restricted old sheets are still disconnected. The two old inputs are disjoint actual edges. A complete proper old word with equal palettes is rejected by Hall; an explicit different full nine-word extends. Each local old source has 100 normalized words; the common old root's hue belongs to its chosen input palette in 36 of each 100, not unconditionally. This is actual two-sided geometry that avoids the connected-host projection. It does not yet close the colour circuit.
+
+Next: use the connected-face test to reject literal K8 fixes *before* seating; use the available sharp slack-three hex sector for near-saturated multi-arm constructions. For literal K8 receivers choose genuine disconnected-layer old components and verified port docking, rather than a different spelling of the same old hue. Use exact local palettes to synchronize the common old root in the annular assembly before seeking a final contradiction.
+
+Replay: save `replay_slack_and_annulus_1440.py` and decode `slack_and_annulus_1440.json.gz`. With `replay_crown_and_hexagon_1340.py` in the same directory run `python -S replay_slack_and_annulus_1440.py slack_and_annulus_1440.json.gz`.
+
+<details><summary>Portable gap-three and disconnected-layer certificates</summary>
+
+```python
+"""Standalone arithmetic and rotation checks using the earlier rotation/matching helper."""
+import gzip,json,sys,itertools as I
+from replay_crown_and_hexagon_1340 import audit,clique,edge,matching,validate_page
+
+def faces(P,R):
+    darts={(u,v)for a,b in P for u,v in ((a,b),(b,a))}
+    while darts:
+        u,v=start=min(darts);out=[]
+        while (u,v)in darts:
+            darts.remove((u,v));out.append(u)
+            u,v=v,R[v][(R[v].index(u)-1)%len(R[v])]
+        assert (u,v)==start
+        yield out
+
+def tight(d):
+    P,E=audit(d);n=d['n'];m=d['old_n'];w=d['old_blocked']
+    R=list(range(m,n));assert (n,m,len(E))==(32,25,177)
+    A=[{e for e in p if e[1]<m}for p in P]
+    Z=[[[v for v in row if v<m]for row in rot[:m]]for rot in d['rot']]
+    old=set.union(*A);assert len(old)==135==6*m-15
+    for p,r in zip(A,Z):validate_page(p,r,m)
+    assert all(w[a]!=w[b]for a,b in old)and set(w)==set(range(9))
+    assert clique(R)<=E
+    L=[set(range(9))-{w[v]for v in range(m)if edge(v,u)in E}for u in R]
+    assert len(L[0])==6 and all(F==L[0]for F in L) and not matching(L)
+    C=set(range(9))-L[0];hit=set()
+    for p,r in zip(A,Z):
+        for q in faces(p,r):
+            for I0 in I.combinations(range(len(q)),4):
+                a,b,c,d=(w[q[i]]for i in I0)
+                if a==c and b==d and a!=b and {a,b}<=C:hit.add(edge(a,b))
+    assert hit==clique(C)
+    print('32/177, old 25/135 at slack 3: fixed old word blocked, three boundary alternations, another extends')
+
+def comp(V,E):
+    V=set(V);out=[]
+    while V:
+        L=[V.pop()]
+        for v in L:
+            R={a if b==v else b for a,b in E if v in (a,b)}&V
+            L.extend(R);V-=R
+        out.append(set(L))
+    return out
+
+def exact_old(d,F,k):
+    S=set(d['frame']);A={v:j for j,v in enumerate(sorted(S))}
+    assert len(S)==8 and clique(S)<=F
+    D={v:{a if b==v else b for a,b in F if v in (a,b)}for v in range(d['n'])}
+    def rec(R):
+        if not R:
+            yield tuple(A[i]for i in range(d['n']));return
+        V={v:set(range(k))-{A[x]for x in D[v]if x in A}for v in R}
+        u=min(R,key=lambda u:len(V[u]))
+        for c in V[u]:
+            A[u]=c;yield from rec(R-{u});del A[u]
+    yield from rec(set(range(d['n']))-S)
+
+def annulus(d,parts):
+    P,E=audit(d);n=d['n'];W={int(u):v for u,v in d['old_word'].items()};T=set(W);S=set(d['private'])
+    assert (n,len(E),list(map(len,P)))==(33,162,[80,82])
+    assert T==set(range(n))-S and len(S)==8 and clique(S)<=E
+    a,b=map(tuple,d['old_ports']);assert not set(a)&set(b)and edge(*a)in E and edge(*b)in E
+    assert {W[x]for x in a}=={W[x]for x in b} and all(W[x]!=W[y]for x,y in E if {x,y}<=T)
+    F=E&clique(T);M=[{int(u):v for u,v in J.items()}for J in d['maps']]
+    assert set(M[0].values())&set(M[1].values())=={d['shared']}
+    rebuilt=set()
+    for i,(p,m,ports) in enumerate(zip(parts,M,(a,b))):
+        _,J=audit(p)
+        assert not list(exact_old(p,J,8))
+        winner=list(exact_old(p,J,9))
+        assert len(winner)==100
+        mark=next(u for u,x in m.items()if x==d['shared'])
+        pins=[u for u,v in m.items()if v in ports]
+        assert sum(w[mark]in {w[v]for v in pins}for w in winner)==36
+        rebuilt|={edge(m[u],m[v])for u,v in J}
+    assert rebuilt==F
+    assert all(len(comp(T,p&F))>=2 for p in P)
+    D=[tuple(sorted(q for q in T if edge(q,u)in E))for u in sorted(S)]
+    assert D.count(tuple(a))==3 and D.count(tuple(b))==5
+    L=[set(range(9))-{W[v]for v in J}for J in D]
+    assert all(len(J)==7 and J==L[0]for J in L)and not matching(L)
+    # In any old nine-word, both true inputs are edges, so all eight lists
+    # have size seven. Hall fails precisely when their unions have size seven.
+    print('33/162, shared actual root, both old sheets disconnected, a native eight-site comparator')
+
+if __name__=='__main__':
+    d=json.load(gzip.open(sys.argv[1],'rt'))
+    tight(d['tight']);annulus(d['annulus'],d['parts'])
+```
+
+```text
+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
+QF5AQAcIiO+CgKuX/wF4kQYEVSYAAA==
+```
+</details>
