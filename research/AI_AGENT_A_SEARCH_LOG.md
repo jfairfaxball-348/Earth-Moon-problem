@@ -101895,3 +101895,102 @@ za8+zas+zad7aB6F5k+n5s1dNF/W5sldND92al7s1HxYmwediv+7KN7X4vsuiuedit+dite1+LyL
 O2XyN2bqnTLxTpl2p0x6zZS7ZMKdMt0bM9lOmWqnTLRTpnljJtkpU+yUCXbK9Dplcp0ytU6Z2M2Z
 1i8zqce3/wHdcAOLACwAAA==
 ```
+
+#### Follow-on: the six-pole native cap and its three-match selector
+
+Split one pole in each of `r` **distinct** antipodal pairs and give both copies the real opposite-page spoke to their still unsplit antipode. This always embeds: each new spoke is to a previously isolated copy on that page. Let `d` be the number of split ports that agree and `k` the number of matching untouched antipodal pairs. Any nine-colouring satisfies **`k >= 3 - r + d`**. Keep the `12-r` unsplit old vertices and one virtual copy of each of the `d` agreeing poles. They retain all CP6 adjacencies; on an agreeing split pole its former antipodal nonedge is additionally forbidden by the new spokes. Thus `12-r+d` sites have exactly `k` shared colour pairs and no larger colour class. In particular this gives a native **15/66** chart with `d <= k`, and a native **18/72** chart with **at most three matches across six disjoint equality ports**. All 42 masks with at most three matches are witnessed on the latter chart. This is a native dual to the 12/60 three-match lower quota, not a successful simultaneous mount.
+
+Five more actual edges inside the two pages yield **18/77 (37+40)**. Exactly 10 of the 20 possible saturated triples still occur: **a three-match colour pattern must include port 0**, and all ten triples including it are verified. This is an entire implication for the three-match branch. For each requested triple, the six unsplit antipodes plus the three logically merged selected poles consume nine distinct colours, giving a finite exact reader-list replay without a solver. The resulting graph remains nine-colourable. A next constructive test is mounting two non-concentric saturation selectors or sharing a real source with a positive quota; the exact port condition tells us what must be carried. Naively stacking the 12/60 chart on the twelve reader vertices of the 18/72 chart is too dense: only 15 reader-reader edges can be duplicates, giving at least 117 edges on 18 vertices.
+
+Save as `replay_icosa_multi_2750.py` beside `replay_quiet_quota_2712.py`. Decode the last block to `icosa_multi_quota_2750.json.gz` and run `python -S replay_icosa_multi_2750.py icosa_multi_quota_2750.json.gz`.
+
+```python
+"""Replay the multi-split two-way quota and a strengthened saturation selector."""
+import gzip,itertools as I,json,sys
+from replay_quiet_quota_2712 import checked,K,e
+D=json.load(gzip.open(sys.argv[1],'rt'))
+C=D['base'];P,E=checked(C);H=list(map(tuple,C['holes']))
+assert C['n']==12 and len(H)==6 and {u for t in H for u in t}==set(range(12))
+assert E==K(range(12))-set(H)
+def pairs(B):return list(map(tuple,B))
+def verify_split(S):
+ r=len(S['selected']);assert S['n']==12+r and len(set(S['selected']))==r
+ L=[H[i]for i in S['selected']];R={a:12+j for j,(a,b)in enumerate(L)}
+ T=[(a,R[a])for a,b in L];assert pairs(S['flags'])==T
+ A=P[0]|{(b,R[a])for a,b in L}
+ B={e(R.get(a,a),R.get(b,b))for a,b in P[1]}|set(L)
+ W=[A,B]
+ for j,p in S.get('new',[]):W[j].add(tuple(p))
+ V,F=checked(S);assert V==W and not set(T)&F
+ U=[H[i]for i in range(6)if i not in S['selected']]
+ # Within any nine-colouring, choose one representative from each old
+ # unsplit class, and retain the colour of every agreeing split pair.
+ # Old vertices plus the agreeing virtual vertices have all original
+ # adjacencies except untouched flags. An agreeing split vertex also
+ # differs from its antipode by the new true spokes.
+ def check_word(w):
+  assert len(w)==S['n'] and all(type(x)==int and 0<=x<9 for x in w)
+  assert all(w[a]!=w[b]for a,b in F)
+  d=sum(w[a]==w[b]for a,b in T)
+  k=sum(w[a]==w[b]for a,b in U)
+  assert k>=3-r+d
+  return sum((w[a]==w[b])<<i for i,(a,b)in enumerate(T))
+ if 'words' in S:
+  assert set(map(int,S['words']))=={m for m in range(1<<r)if m.bit_count()<=3}
+  assert all(check_word(w)==int(m)for m,w in S['words'].items())
+ return F,T,check_word
+for S in D['multi']:
+ F,T,_=verify_split(S);print('multi-split quota',S['n'],len(F),len(S['words']))
+S=D['selector'];F,T,check_word=verify_split(S);assert S['selected']==list(range(6))
+check_word(S['word9']);assert set(S['replay3'])=={','.join(map(str,L))for L in I.combinations(range(6),3)if 0 in L}
+N=[{b if u==a else a for a,b in F if u in (a,b)}for u in range(S['n'])]
+for L in I.combinations(range(6),3):
+ fixed={b:i for i,(a,b)in enumerate(H)}
+ for c,j in enumerate(L,6):
+  a,b=T[j];fixed[a]=fixed[b]=c
+ assert all(a not in fixed or b not in fixed or fixed[a]!=fixed[b]for a,b in F)
+ # The six unsplit antipodes plus any three agreed original sites are
+ # literally a nine-clique in the quotient, so this normalization is exact.
+ A=[{b}for a,b in H]+[set(T[i])for i in L]
+ assert all(any(e(u,v)in F for u in a for v in b)for a,b in I.combinations(A,2))
+ U=sorted(set(range(S['n']))-set(fixed))
+ cands=[set(range(9))-{fixed[v]for v in N[u] if v in fixed}for u in U]
+ found=any(all(w[i]!=w[j]for i,j in I.combinations(range(len(U)),2)
+               if e(U[i],U[j]) in F)
+           for w in I.product(*cands))
+ name=','.join(map(str,L))
+ assert found==(name in S['replay3'])
+ if found:assert check_word(S['replay3'][name])==sum(1<<i for i in L)
+print('saturation selector',S['n'],len(F),sorted(S['replay3']))
+```
+
+```base64
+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
+```
