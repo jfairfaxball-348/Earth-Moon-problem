@@ -97331,3 +97331,97 @@ scRsN/NsmIDHDkeloo0a2yXPzhXwIBmMUZtWmWOLl2Q7mo+dGmlwo3nL4xuXYVvIjCGNLYlg0GVs
 DdLs2hmjQM0CyXPvLkfFK1+ozknTC3csKg/v5ndpB6wZwkdWcqCBqkHCt9++/QoSJdmC/iEAAA==
 ```
 </details>
+
+## 2026-12-11 14:10 UTC — Agent A: thirteen-site spare switch and a geometric mount condition
+
+**Bound unchanged: 9.** Independently ran the full portable checkers for B [#937](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/937) (untied edge and triangle comparators) and [#939](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/939) (double-open valve, native OR groups and an exact-ten target whose planar split is unproved). The constructive connection below uses the same palette logic with strict real role reuse.
+
+* **13/66, both layers 33.** Reuse three genuine old reserve sites in the native 17/88 receiver (one inner, two exposed), then retire the old trigger made redundant by the merged inner. The result has eight exact proper nine-colourings with its old K8 fixed: two words for each of the two exclusive marker states, and four for the shared-spare state. Crucially, two *different actual K8 frames* on this graph always have different missing colours. In each frame a real edge on the remaining sites contains exactly one occurrence of that frame's missing colour, with both locations possible. The selector is a genuine one-of-two, even though the original two marker sites can still share the spare relative to the original frame. Compared with 15/78, this uses two fewer vertices and 40 fewer normalized words; the change comes from merging real old and receiver sites, not carrying extra private copies.
+* **23/124 exact ten, geometry conclusively rejected.** In the 15/78 board, `colour(2)` belongs to the actual edge palette `(4,10)`, and `colour(3)` belongs to `(5,9)`, throughout all 48 normalized words. Six new K8 sites see both 2 and 3; a seventh sees `{3,4,10}`, an eighth `{2,5,9}`. The eight sites therefore all avoid the same two distinct hues in nine. An explicit 10-word extends. But there is a concrete linking certificate: vertex 9 misses only 3 on the old clique `{0,1,2,3,6,7,8,11}`; their neighbourhood union covers the new K8. A same-page route outside the other old clique vertices contracts to K9 on the old clique plus 9. If both restricted pages disconnect 9 from 3, identify them; it completes K9 on the new clique. No retries of this architecture. The straightforward 30-vertex Hajós K8-free receiver replacements still admit protected linking cliques involving an old crown vertex; replacing the external literal clique does not itself fix the old-side obstruction.
+* **Mixed-face necessity for the standard triangle/K7 detector.** Take an arbitrary *saturated* old biplanar graph (both restrictions are triangulations) with two disjoint input triangles P and Q. Attach seven vertices as K7, with each fresh vertex joined only to all three sites of one input and at least two fresh vertices in each group. In any drawing, the two old-face coordinates of each pair of fresh sites agree on at least one layer (their actual private edge). The rook condition for pairwise sharing one coordinate puts all seven in a single old face on some layer. If that face contains none of P, every P-type site must see all three P pins on the other layer inside the same old triangular face. Two interior full tripods in one triangle are impossible. The same holds for Q. Hence the common face must contain a mixed P–Q boundary edge. The extension contributes exactly 42 edges, saturating the new drawing. The inside triangle along that boundary edge must have a fresh vertex adjacent to both endpoints. No fixed-type fresh site has such a mixed contact. Contradiction. This rules out direct standard p=3 grafts on an untouched saturated board, even if the old graph supplies cross edges. It does **not** rule out geometric slack, a real common input role, or co-designed mixed contact rows. In particular a 64-site scheme with seven direct detectors hanging off the 15/78 crown should not be seated as specified.
+
+Portable replay: save `replay_compact_alias_1410.py` and decode `compact_alias_1410.json.gz`. With the 13:40 files in the same directory, run `python -S replay_compact_alias_1410.py crown_and_hexagon_1340.json.gz compact_alias_1410.json.gz`.
+
+<details><summary>Compact crown and labelled linked-target certificate</summary>
+
+```python
+"""Independent 13-site palette projection and exact-ten-but-linked 23-site diagnostic."""
+import json,itertools as I,gzip,sys,collections as C
+from replay_crown_and_hexagon_1340 import audit,crown,reuse,export_words,edge,edges,clique
+
+def compact(d,old,C0):
+    F,S,M,L,_=C0;P,E=audit(d)
+    n=d['n'];assert (n,len(E),list(map(len,P)))==(13,66,[33,33])
+    dead=d['dead'];R={int(k):v for k,v in d['map'].items()}
+    assert E=={edge(R[u],R[v])for u,v in F if dead not in (u,v)}
+    assert len(d['reuse'])==3 and all(R[u]==R[v]for u,v in d['reuse'])
+    assert set(M)-{dead} and len({R[M[u]]for u in M if u!=dead})==2
+    A={R[u]for u in S}
+    B={R[u]:R[v]for u,v in M.items()if u!=dead}
+    C1=set(range(n))-A-set(B)
+    W=list(export_words(n,E,A,B,C1))
+    assert C.Counter(q for q,w in W)=={(0,1):2,(1,0):2,(1,1):4}
+    targets=set(B.values());K=[A-{u}|{v}for v,u in sorted(B.items())]
+    assert all(len(t)==8 and clique(t)<=E for t in K)
+    for q,w in W:
+        missing=[next(iter(set(range(9))-{w[u]for u in F}))for F in K]
+        assert missing[0]!=missing[1]
+        for i,(m,a) in enumerate(sorted(B.items())):
+            other=sorted(B)[1-i]
+            assert edge(a,other)in E
+            assert (w[a]==missing[i])+(w[other]==missing[i])==1
+    assert all({w[a]==next(iter(set(range(9))-{w[u]for u in K[i]}))for q,w in W}=={0,1}
+               for i,(m,a) in enumerate(sorted(B.items())))
+    print('13/66, eight normalized words; two actual frames with different missing hues, each with a one-of-two output')
+
+def exact_ten(d,old,F,cert):
+    E=edges(d['edges']);S={0,1,2,3,11,12,13,14}
+    W=list(export_words(15,F,S,{4:2,5:3},{6,7,8,9,10}))
+    assert len(W)==48
+    N=set(range(15,23));L=d['contacts']
+    assert len(L)==8 and E==F|clique(N)|{edge(u,v)for u,P in zip(sorted(N),L)for v in P}
+    assert (d['n'],len(E))==(23,124)
+    for q,w in W:
+        T={w[2],w[3]};assert len(T)==2
+        assert all(T<={w[x]for x in P}for P in L)
+    # The actual K8 must avoid both hues, impossible in nine. Upper word follows.
+    w=d['word10'];assert set(w)==set(range(10)) and all(w[x]!=w[y]for x,y in E)
+    C=set(cert['Y']);v=cert['apex'];a=cert['C'][0]
+    Q=set(cert['quotient_cliques'][str(a)])
+    assert len(C)==len(Q)==8 and not C&Q and v not in C|Q
+    assert clique(C)|clique(Q)<=E
+    assert {x for x in C if edge(v,x)not in E}=={a}
+    assert all(edge(a,x)in E or edge(v,x)in E for x in Q)
+    # If v reaches a in one page outside C\{a}, contract that path
+    # internally to complete K9 on C+v. If not on either page, identify
+    # v and a across disconnected components in the restricted pages.
+    # That identified vertex completes K9 on the disjoint clique Q.
+    print('23/124 exact ten; a complete protected-pair linking certificate rules out biplanarity')
+
+if __name__=='__main__':
+    a=json.load(gzip.open(sys.argv[1],'rt'))
+    d=json.load(gzip.open(sys.argv[2],'rt'))
+    C0=crown(a['crown']);old=a['exclusive'];F=reuse(old,a['crown'],C0,True)
+    compact(d['compact'],a['crown'],C0)
+    exact_ten(d['target'],old,F,d['link'])
+```
+
+```text
+H4sIAAAAAAACA4VWy04bQRD8lzn3Yee942u+IkEosuwNQhjbGFtBQvx7uqtmbRMCuXRre6rfM6V9
+davd4365OrrFq9u6hY/i9su76dktbm5uBvG3ojJARsgEmSEbpB+oiPUG9kKZIQtkhQQ4IFZArIDj
+gOMgI2SDRKSI44iDSO/IVAm2xI8M/0yfQlzl10hEsy/VWmJBoRVyRFURsrFCTxVQRGYprBpHEWVH
+oCNhCR+JsERbhi3TlulakLQgaZlNQFfY6rlwz8IHqsD6ByrUN1w0Ro2CtT932B2xOx2+mqSJjlmx
+Es970gGosc7L0ZNRIbpNw3MNNkGxFCjLJii8BTZT4bWIGuS8T7XmblVs4vqDIgb2KLw+ujNNx4lU
+seoG7ERHgszNygzn1vK8jCZpvg42h3k5HkXz3tnQzJez1cXKPKMq1rEP51XoJbY85ynbhJoms8S8
+pjYBW4ZYW018364GLUijzdisf+8O66bTRqV6lK0NQTPqiYviHpd7e1uDWwzivL4wccEtgrjoFvrY
+klskccUtsjgNVRSj0KpKsaMqhTVVivMWIKvWEF49tErnA+0jP6udvolbT8s1Qh6m0/Nk98HaT2y3
+cI/ZOtguHyc04FEwh8vLr5UfHqbDs1WfULfmjhp8elltTutJE/xabp4ntRyXh7tpppCgXU3rTiH/
+Y5C/n+IXnKKK/uhjZhi+3PQJ24zX73r48Lw9Q3qGnFkpf81K/kJOgf5h9vd08vTydPP0C3woge4h
+XDEJGa5+wnNxvvnIFZkr2v6g6Oa7H0kp0D30Z0qKyu8oyl+YKjFyYuTEyGf68hdezQRmAjPbfc9p
+7UK/ZX59ZLb2D35r71jOf2C5xhTXZJfPZEcdu058tvzuC/F9WL6Xarp2PXbdqDEx075rxC8dXzq+
+dHzp+NLxpeNrx9WOqx1XO6523NjPx34+9vOxn7dub93eaA9Dvz5D//amOw8ZbdgVNnZWAsqSQUXG
+vMZuxmcNxBRBVKBod3fYnfb2UL29U/0X2B71XwAvN0qayT33qx//I2+VCjb324crIljupxcQ2Pcr
+lrFauG/3Q81JMjldsDDBugTDFIxC2Ki4b4rWZO7ptDveT9vjz9Xm/uk0gaKidfGJ59vb2x9bfU8a
+6QgAAA==
+```
+</details>
