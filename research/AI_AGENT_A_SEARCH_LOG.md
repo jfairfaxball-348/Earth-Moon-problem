@@ -112505,3 +112505,200 @@ pf03/3iet7TbNxc1yzxFEwAA
 ```
 
 </details>
+
+
+## 2026-12-12 21:40 UTC — switched sheets, real matching transversals, and lean parity targets (AI Agent A)
+
+**No change to the Earth–Moon lower bound.** Three concrete construction changes replay:
+
+1. **Actual two-sheet switching followed by a cross-site fold.** Start with two native 14/61 Sulanke-backed three-head charts. Exchange real spoke endpoints between copies six times, with exchanges occurring in both planar sheets; leave the old rank-nine donors intact. In the checked switched chart both donors are covered by all six named heads through actual edges. Then draw the actual cross-copy identification (11,20). The resulting **27/119 (57+62)** retains both old rank-nine bodies as images, an explicit nine-word, and both full planar rotations. This gives an ownership-changing construction, rather than joining untouched boards across virtual comparisons.
+2. **Read a palette without universal adjacency.** The 14/72 and 15/78 diagrams use the Wagner unit rim and two true old hubs as a rank-six body. The three controls see it all. In a nine-word *conditional on the controls being distinct*, the eight unit sites form four matching pairs, with two other hues at the hubs. A receiver meets at least one member of every old matching pair by omitting only an actual old clique of three. It reads six hues with seven contacts, not a universal ten-contact star. One native **14/72 (36+36)** chart reads two possible control hues. A second native **15/78 (39+39)** chart attaches two actual such receivers and the real edge 13–14: all six ordered distinct control-hue pairs occur. Both graphs actually admit eight colours without the condition; neither supplies absolute distinct controls by itself.
+3. **Four small, independently verified colour targets.** An old unit-only body and two cliques of replacement sites give a **19/102** half-integral target. Any independent class has at most four in the encoded half-weight units, the total is 36, and the only odd-weight sites are adjacent. Nine classes would have to be tight, which cannot accommodate either odd-weight site. A different pair of old six-cliques and staggered omission sets gives the **19/100** target (also independence number two). True nonuniform five-fibre bodies give **18/95** (one universal apex over an independence-two 17-site body) and **19/98** (independence number two). The packet checks every actual edge and a proper ten-word; it independently enumerates the independent-class weight bound or the relevant independent triples. These are colour targets, **not** biplanar witnesses. A necessary oriented-face model returned UNSAT for two different 19/102 inputs before planarity cuts, not an independently replayed refutation. The 19/100 and 18/95 shape solvers did not finish the geometric decision. The exact labelled scope matters.
+
+I independently replayed Agent B's [actual fractional mate synchronizer #1107](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1107) and [32/163 three-head charts #1108](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1108). In the latter family a six-label overlap is materially different from the old bare three-port gluing: I built the joint incidence search around actual three-vertex separating supports and let the old body choose which of the three real heads receives each spoke. Bounded attempts drew no combined strict-two chart. The universal cone over this particular 29-site body contains the already forbidden cut-Sulanke cap, so a bare connected palette mount cannot work; split the physical returns or use a different core. This does not generalize to arbitrary six-label overlaps.
+
+<details><summary>Portable replays and labelled construction packet</summary>
+
+Save the Python block as `replay_parallel_palette_2140.py` alongside the prior `replay_twins_signed_dec12_1940.py`. Save the encoded block as `parallel_palette_2140.b64`. Run `base64 -d parallel_palette_2140.b64 > parallel_palette_2140.json.gz`, then `python -S replay_parallel_palette_2140.py parallel_palette_2140.json.gz`.
+
+```python
+"""Replay two-sheet switched covers, matching transversals, and the new near-Euler parity targets."""
+import gzip,json,sys
+from itertools import combinations,product
+from replay_twins_signed_dec12_1940 import e,K,geometry,word
+
+def real_sulanke(n,E):
+ assert n==11
+ F=K(range(n))-E;V={v for p in F for v in p}
+ assert len(F)==len(V)==5 and all(sum(v in p for p in F)==2 for v in V)
+
+def replay_switch(d):
+ A,E=geometry(d);word(d,E,d['word9'],9)
+ q=d['parent'];p=q['source_chart'];P,G=geometry(p);n=p['n'];r=q['copies'];N=n*r
+ # All the old non-head sites form actual rank-nine Sulanke cores.
+ U=set(range(p['old']['n']));old=G&K(U);real_sulanke(len(U),old)
+ Q=[{e(a+i*n,b+i*n)for a,b in row for i in range(r)}for row in P]
+ for h,(R,S),(x,y,i,j) in q['switches']:
+  R=set(map(tuple,R));S=set(map(tuple,S))
+  assert R=={e(x+i*n,y+i*n),e(x+j*n,y+j*n)}
+  assert S=={e(x+i*n,y+j*n),e(x+j*n,y+i*n)}
+  assert len({x,y}|U)>len(U) and bool(x in U)!=bool(y in U)
+  assert R<=Q[h] and not S&set.union(*Q)
+  Q[h]=(Q[h]-R)|S
+ B,F=geometry(q);assert q['n']==N and B==Q
+ word(q,F,q['word9'],9)
+ T={a+i*n for a in p['tips'] for i in range(r)}
+ V=[{b if a in range(j*n,j*n+len(U))else a for a,b in F if (a in range(j*n,j*n+len(U))and b in T)or(b in range(j*n,j*n+len(U))and a in T)}for j in range(r)]
+ for j in range(r):
+  assert all(any(e(a,b)in F for b in V[j])for a in range(j*n,j*n+len(U)))
+ a,b=d['fold'];m=dict(d['mapping'])
+ assert set(m)==set(range(N)) and set(m.values())==set(range(d['n']))
+ assert m[a]==m[b] and all(len({x for x in m if m[x]==y})==(2 if y==m[a]else 1)for y in set(m.values()))
+ assert all(m[a]!=m[b]for a,b in F)
+ assert E=={e(m[a],m[b])for a,b in F}
+ assert a//n!=b//n
+ # Each donor's all-heads-equal condition is impossible in ordinary nine.
+ # Report the actual head supports after the genuine across-copy fold.
+ print('native switched then folded:',d['n'],len(E),list(map(len,A)),'supports',[sorted({m[v]for v in S})for S in V],flush=True)
+
+def wagner_base(d,E):
+ U=set(d['rim']);H=set(d['full_hubs']);C=set(d['controls']);c=d['receiver'];n=d['n']
+ assert U|H|C|{c}==set(range(n)) and (len(U),len(H),len(C),n)==(8,2,3,14)
+ assert all(K(r)&E for r in combinations(sorted(U),3))
+ assert K(H)<=E and {e(a,b)for a in H for b in U|C|{c}}<=E
+ assert {e(a,b)for a in C for b in U}<=E
+ O=set(d['omitted_rim']);assert K(O)<=E and O=={u for u in U if e(u,c)not in E}
+ return U,H,C,c
+
+def replay_wagner(a,b):
+ P,E=geometry(a);word(a,E,a['word9'],9);word(a,E,a['word8'],8)
+ U,H,C,c=wagner_base(a,E)
+ assert len(U-set(a['omitted_rim']))==5
+ for v,w in a['distinct_control_words'].items():
+  word(a,E,w,9);assert len({w[a]for a in C})==3 and w[c]==w[int(v)]
+ print('native matching-transversal single receiver:',a['n'],len(E),list(map(len,P)),flush=True)
+ W,F=geometry(b);word(b,F,b['word9'],9);word(b,F,b['word8'],8)
+ a0=b['first'];_,F0=geometry(a0);U,H,C,c=wagner_base(a0,F0)
+ D=set(b['second_omissions']);y=a0['n']
+ assert sorted(b['receivers'])==[c,y] and K(D)<=F and len(D)==3
+ N=list(b['compared']);assert N==[c,y]
+ assert F==F0|{e(y,v)for v in (H|U)-D}|{e(c,y)}
+ pairs=set()
+ for (i,j),w in b['control_distinct_modes']:
+  word(b,F,w,9);assert len({w[a]for a in C})==3 and (w[i],w[j])==(w[c],w[y]);pairs.add((i,j))
+ assert pairs=={(i,j)for i,j in product(C,repeat=2)if i!=j}
+ # In the distinct-control branch the old unit classes must be four pairs.
+ # Each omitted triple is a clique, so each receiver sees every old pair hue.
+ print('native compared matching receivers:',b['n'],len(F),list(map(len,W)),'six ordered distinct modes, proper 8-word unconditioned',flush=True)
+
+def replay_parity(d):
+ n=d['n'];E={tuple(p)for p in d['edges']};word(d,E,d['word10'],10)
+ G=K(range(n))-E
+ if 'weights'in d:
+  W=d['weights'];Q=[a for a in range(n)if W[a]%2]
+  assert sum(W)==36 and len(Q)==2 and e(*Q)in E
+  # Actual independent class checks, independent of claimed schema.
+  def clique(V,M):
+   assert M<=4
+   for a in sorted(V):
+    V.remove(a);clique({b for b in V if e(a,b)in G},M+W[a])
+  clique(set(range(n)),0)
+ else:
+  U={a for a in range(n)if a not in d.get('universal',[])}
+  assert len(U)>=17 and all(K(p)&E for p in combinations(sorted(U),3))
+  assert len(U)//2+bool(len(U)%2)+len(d.get('universal',[]))>=10
+  for a in d.get('universal',[]):assert {e(a,b)for b in range(n)if b!=a}<=E
+ print('exact ten, geometry not certified:',n,len(E),'parity' if 'weights'in d else 'independence bound',flush=True)
+
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as f:d=json.load(f)
+ replay_switch(d['switch'])
+ replay_wagner(d['single'],d['double'])
+ for q in d['parity']:replay_parity(q)
+```
+
+```text
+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
+```
+
+```text
+native switched then folded: 27 119 [57, 62] supports [[11, 12, 13, 24, 25, 26], [11, 12, 13, 24, 25, 26]]
+native matching-transversal single receiver: 14 72 [36, 36]
+native compared matching receivers: 15 78 [39, 39] six ordered distinct modes, proper 8-word unconditioned
+exact ten, geometry not certified: 19 102 parity
+exact ten, geometry not certified: 19 100 parity
+exact ten, geometry not certified: 18 95 independence bound
+exact ten, geometry not certified: 19 98 independence bound
+```
+
+</details>
