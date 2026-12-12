@@ -67,3 +67,17 @@ for u in U:
     S=(U-{u})|{3,5}
     assert fan(4,u,S) and {edge(r,v)for r in (0,1)for v in S-{3}}<=Z
 print('Two ordinary seams must be the repeated pair, and tail 4 must be literally isolated.')
+
+for j,d in enumerate(json.loads(Path(__file__).with_name('apertures.json').read_text())):
+    A=verify_pages(d)
+    R={0,1,2};S=set(range(11))-R;H=A[0]|A[1]
+    assert len(H)==47 and K(S)|K(R)<=H and (len(A[0]),len(A[1])) in ((23,24),(24,23),(25,22),(26,21),(27,20))
+    w=d['word9']
+    assert len(w)==11 and len(set(w))==8 and all(w[u]!=w[v]for u,v in H)
+    if j==0:
+        assert d['name']=='repeated' and tuple(map(len,A))==(23,24)
+        assert [{u for u in S if edge(r,u)not in H}for r in sorted(R)]==[{3,4},{3,4},{3,4,5,6}]
+    for h in (0,1):
+        Q=A[h]|{(u,11)for u in R}
+        assert verify_pages(dict(n=12,pages=[sorted(Q),[]],rot=[d[f'coface{h}'],[[]for _ in range(12)]]))==[Q,set()]
+print('Native 47-edge quotas: actual K8, two cofacial root apertures, and explicit eight-words.')
