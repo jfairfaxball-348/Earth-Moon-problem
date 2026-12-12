@@ -14,15 +14,15 @@ def shape(adjacent):
     if adjacent: E.add((7,13))
     return E
 
-def words(E,k):
-    N=[{b if a==u else a for a,b in E if u in (a,b)} for u in range(14)]
+def words(E,k,n=14):
+    N=[{b if a==u else a for a,b in E if u in (a,b)} for u in range(n)]
     w={u:u-1 for u in range(1,7)}
     def rec():
-        if len(w)==14:
-            yield tuple(w[i] for i in range(14))
+        if len(w)==n:
+            yield tuple(w[i] for i in range(n))
             return
         rows=[(set(range(k))-{w[v] for v in N[u] if v in w},u)
-              for u in range(14) if u not in w]
+              for u in range(n) if u not in w]
         L,u=min(rows,key=lambda row:(len(row[0]),-len(N[row[1]]),row[1]))
         for c in sorted(L):
             w[u]=c
@@ -44,3 +44,18 @@ for d,p in zip(json.loads(Path(__file__).with_name('graphs.json').read_text()),
     assert all9 and all(w[12] not in (w[7],w[13]) for w in all9)
     assert any(w[7]==w[13] for w in all9)==(not d['adjacent'])
     print(f'14/{len(E)} with sheets {p}: exact nine, two pivot vetoes in every nine-word, {len(all9)} hub-normalised words')
+
+d,=json.loads(Path(__file__).with_name('asymmetric.json').read_text())
+E=shape(True)|{(2,7),(3,7),(0,14),(1,14),(9,14),(10,14),(12,14)}
+assert d['n']==15 and len(E)==74 and len(d['edges'])==74
+assert E=={edge(*x) for x in d['edges']}
+P=verify_pages(d)
+assert P[0]|P[1]==E
+assert d['held']==[12,14] and (12,14) in E
+a,b=d['word9'],d['word9_fourth_unequal']
+assert a[13]==a[14] and b[13]!=b[14]
+assert all(len(w)==15 and set(w)==set(range(9)) and all(w[u]!=w[v] for u,v in E) for w in (a,b))
+all9=list(words(E,9,n=15))
+assert all9 and all(w[u]!=w[v] for w in all9 for u,v in [(7,12),(7,14),(13,12)])
+assert any(w[13]==w[14] for w in all9) and any(w[13]!=w[14] for w in all9)
+print(f'15/74: spherical {tuple(map(len,P))}, held outlet edge, exact three vetoes, {len(all9)} hub-normalised words')
