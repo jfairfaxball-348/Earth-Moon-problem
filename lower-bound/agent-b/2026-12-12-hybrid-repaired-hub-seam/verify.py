@@ -83,3 +83,99 @@ Ref=K(Hubs)-{(0,1)}|{e(u,v)for u,v in product(Hubs,Rim)}|{e(u,v)for u,v in zip(R
 assert len(B)==59 and B==Ref-{(0,7)} and B==es(T0['edges'])
 p=T0['word9'];assert len(p)==12 and len(set(p))==9 and all(p[u]!=p[v]for u,v in B)
 print('Literal saturated right wing excludes the abstract 60/340 lift. Hub-spoke repair yields a native 12/59 cone.')
+
+# New mixed chain: prepare the literal rail source rank before two real joins.
+D2=json.loads(Path(__file__).with_name('mixed-repair.json').read_text())
+def rail_rank(D2):
+    base=D2['rail_base'];P=layers(base);E=P[0]|P[1]
+    ribs=[(8,9),(16,17),(24,25)];anchors={0,1}
+    W=K(anchors)|K(a for a,b in ribs)|K(b for a,b in ribs)
+    for a,b in ribs:
+        guard=range(a-5,a);W|=K(guard)|{e(u,v) for u,v in product(guard,anchors|{a,b})}|{e(1,a),e(a,b),e(0,b)}
+    Z=base['old_labels'];a,b=base['fold']
+    assert set(Z)==set(range(26))-{2,10,18}and(a,b)==(9,20)
+    M={v:i if i<b else a if i==b else i-1 for i,v in enumerate(Z)}
+    assert E=={e(M[u],M[v])for u,v in W}and len(E)==104
+    # Each attached five-clique needs one anchor/rail hue coincidence in eight.
+    # Each rail triangle permits only one coincidence of its type, not three.
+    cut=(8,15);assert cut in E
+    tile=D2['rail_tile'];A=layers(tile);L=A[0]|A[1];u,v=tile['terminals']
+    U=set(range(8));G={q for q in U if e(u,q)in L};H={q for q in U if e(v,q)in L}
+    assert G|H==U and not G&H and L==K(U)|{e(u,q)for q in G}|{e(v,q)for q in H}
+    N={q:22+q for q in U}|{u:cut[0],v:cut[1]}
+    r=D2['rail_seed'];Q=layers(r);R=Q[0]|Q[1]
+    assert R==E-{cut}|{e(N[a],N[b])for a,b in L} and (r['n'],len(R))==(30,139)
+    # Old eight-colours would put both cut ends in one hue; the new K8 could not contain that hue.
+    w=r['word9'];assert len(set(w))==9 and all(w[a]!=w[b]for a,b in R)
+    return Q
+def seam_join(A,B,d):
+    M={int(k):v for k,v in d['seam']['fresh_map'].items()}
+    x,y=d['seam']['old_edge'];a,b=d['seam']['fresh_edge'];p=d['seam']['sheet']
+    O=layers(d);n=d['n'];nr=len(M);nl=n-nr+1
+    assert e(x,y)in A[p] and M[a]==x and set(M)==set(range(nr))
+    assert len(set(M.values()))==nr and set(M.values())&set(range(nl))=={x}
+    C=B if e(a,b)in B[p] else B[::-1]
+    assert e(a,b)in C[p]
+    bridge=e(y,M[b])
+    assert O==[(A[i]-{e(x,y)})|{e(M[u],M[v])for u,v in C[i]-{e(a,b)}}|({bridge}if i==p else set())for i in (0,1)]
+    E=O[0]|O[1];w=d['word9'];assert len(w)==n and len(set(w))==9 and all(w[u]!=w[v]for u,v in E)
+    return O
+Qrail=rail_rank(D2);first,last=D2['joins']
+P1=seam_join(layers(D['seed_native']),Qrail,first)
+P2=seam_join(P1,Qrail,last)
+G2=P2[0]|P2[1];assert (last['n'],len(G2))==(87,410)
+
+# The two formerly saturated cones are now literally copies of the checked
+# native spoke-cut wing, not merely subdivisions or unplaced abstract edges.
+k=last['n']+2;T=D2['target'];Lift=es(T['edges']);local=es(T0['edges'])
+for H0,gap,rm in zip((set(range(11)),{12,*range(19,29)}),((0,2),(12,21)),T['local_cuts']):
+    r1,r2=rm
+    h=next(u for u in rm if u in gap);v,=set(rm)-{h};x,=set(gap)-{h}
+    original=(G2&K(H0))|{tuple(rm),gap}
+    compact(H0,original)
+    K0={u for u in H0 if sum(u in e0 for e0 in original)==10}
+    C=H0-K0;assert v in C and {h,x}<=K0
+    N={0:h,1:x,6:k}|dict(zip(range(2,6),sorted(K0-set(gap))))
+    R0=[v]
+    for i in range(4):
+        a=min(q for q in C-set(R0)if e(q,R0[-1])in original);R0.append(a)
+    assert e(R0[-1],v)in original
+    N.update(dict(zip(range(7,12),R0)))
+    assert {e(N[a],N[b])for a,b in local}==Lift&K(H0|{k})
+S=tuple(T['shadows']);assert S in G2
+m=T['n'];X={v:87+i for i,v in enumerate(S)}
+J=set(G2)|{(u,k)for u in set(range(87))-set(S)}|{(x,k)for x in X.values()}
+for a,b in G2:
+    if a in X:J.add(e(b,X[a]))
+    if b in X:J.add(e(a,X[b]))
+assert Lift==J and (m,len(J))==(90,513)
+w=T['word10'];q=T['word9_without_held'];assert len(w)==len(q)==m and len(set(w))==10 and len(set(q))==9
+assert all(w[a]!=w[b]for a,b in J)and all(q[a]!=q[b]for a,b in J-{S})and q[S[0]]==q[S[1]]
+# Concrete two-root separator for the 90-site diagnostic.
+m0={int(v):i for v,i in first['seam']['fresh_map'].items()}
+x0,y0=first['seam']['old_edge'];q0,q1=first['seam']['fresh_edge']
+right=set(m0.values())|{k};left=(set(range(m))-set(m0.values()))|{x0,k}
+assert left&right=={x0,k}
+bridge=e(y0,m0[q1]);assert {f for f in Lift if any(v in left-right for v in f)and any(v in right-left for v in f)}=={bridge}
+assert not set(S)&right
+restore_right=(Lift&K(right))|{e(m0[q0],m0[q1])}
+assert K({k}|{m0[i]for i in range(22,30)})<=restore_right
+left_cone=(Lift&K(set(range(11))|{k}))|{e(x0,y0)}
+assert left_cone==(E&K(range(11)))|{(u,k)for u in range(11)} and len(left_cone)==60
+print('Verified native 87/410 mixed-seam parent and exact-ten 90/513 target. Both repaired compact cones are genuinely biplanar; the two-root obstruction is separate.')
+
+S1=json.loads(Path(__file__).with_name('shadowed-tails.json').read_text())
+H=es(S1['edges']);S=tuple(S1['shadowed']);p=tuple(S1['held_edge'])
+tails={max(q['seam']['bridge']) for q in (first,last)}
+assert tails==set(S1['actual_tails'])<=set(S) and len(tails)==2
+assert len(S)==3 and K(S)&G2=={p}
+A={v:87+i for i,v in enumerate(S)};r=90
+C=set(G2)|{(u,r)for u in set(range(87))-set(S)}|{(x,r)for x in A.values()}
+for u,v in G2:
+    if u in A:C.add(e(v,A[u]))
+    if v in A:C.add(e(u,A[v]))
+assert C==H and (S1['n'],len(H))==(91,521)
+w=S1['word10'];q=S1['word9_without_held']
+assert len(w)==len(q)==91 and len(set(w))==10 and len(set(q))==9
+assert all(w[a]!=w[b]for a,b in H)and all(q[a]!=q[b]for a,b in H-{p})and q[p[0]]==q[p[1]]
+print('Verified exact-ten 91/521 revised target with both rail tails shadowed and a real essential reserve. Full geometry unverified.')
