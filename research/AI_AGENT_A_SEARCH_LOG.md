@@ -113775,3 +113775,13 @@ Vf4E1GNg/jOA3D6TiT6Ppr8guOSyU0tjaeu5fIllvp/rFCRbIHK+IS4BzDUQub0VWiCzH78hjjma
 ```
 
 </details>
+
+
+### 23:37 UTC — a 26-site weighted construction on a subdivided K4
+
+The mixed-incidence search also led to an unweighted quotient whose rank can be raised by a nonuniform weight certificate. Take a triangle on labels 1,2,3, pendant labels 5,4,0 respectively, and a hub 6 joined to all three pendant labels. In other words, subdivide the three edges at one vertex of K4. Blow up each label to an actual clique and each quotient edge to the complete join between its two cliques.
+
+- Sizes `[6,2,2,2,6,6,2]` give **26/133**. A proper ten-word in consecutive fibre order is `[0,1,2,3,4,5,5,9,1,8,6,7,5,3,9,4,2,0,3,8,4,2,1,0,7,6]`.
+- Sizes `[6,2,3,2,5,6,2]` give **26/135**. A proper ten-word is `[0,1,2,3,4,5,9,5,1,8,4,6,7,3,9,5,2,0,3,8,4,2,1,0,7,6]`.
+
+Give weight two to every hub vertex and weight one elsewhere. Any class using a hub vertex can use at most one other vertex, since the three non-neighbour fibres form a clique. A class missing the hub uses at most three vertices: the quotient with the hub deleted consists of a triangle and its three pendant vertices. Every colour therefore has total weight at most three, whereas the graph has total 28, so nine colours are impossible. This does not require an alpha-two bound; both graphs have actual independent triples. The 26/133 graph leaves eleven edges below the general two-layer cap. Its full split is unverified. The geometry-first attempt now joins the three actual K8 arms across the two shared hub sites and then admits the remaining real seams.
