@@ -112472,3 +112472,36 @@ native split/deletion implication: 22 113 NOT_COLOURABLE 22 113 8 19
 ```
 
 </details>
+
+
+### Design filter from rank-preserving edge trades
+
+Four different lean exact-ten variants of the cyclic construction survived the complete induced Euler screen; a small face-port argument, not edge-placement timeouts, nevertheless rules them out. This rules out keeping the same tightly attached outer region merely by dropping a few more candidate edges, unless the trade actually changes its port incidence. It does not rule out the saturated 17-vertex core on its own.
+
+In each labelled graph below the core is (J=\{0,\ldots,15,26\}), induced (17/90), and the 11 exterior vertices have 50 internal edges. There are either 14 or 15 spokes. In any split both core sheets are triangulated. A connected exterior piece with (b) vertices contributes at most (3b) edges including its spokes, losing at least one slot if it touches two core sites and at least two if it touches at most one. Only the exterior component containing 27 can touch three core sites: the others can touch at most \(\{0,3,15\}\) and 0–3 is absent. The total slot deficit is two (14 spokes) or one (15 spokes). Port 0 must be touched on **both** layers: placing all eight of its spokes in one gives at most 22 exterior internal edges there and at most 27 in the other, less than 50.
+
+- **14 spokes, ports 0,2,3,7,15.** Every core triangle of ports contains 15, whose only spoke is to 25. Every two-contact component away from 27 must also use 15. Such a component would therefore eliminate all three-contact components, requiring at least three units of deficit. A one-contact component away from 27 would spend both units, requiring two triangles at the two main components, which the single spoke at 15 forbids. With only the two main components there are at most five contact incidences, not enough to touch five distinct ports with port 0 repeated.
+- **14 spokes, ports 0,2,3,5,15.** Every triple must use at least two of 2,5,15, each of which has a single spoke. Thus two triples are impossible. A two-contact component away from 27 uses 15; then a main component would need a triple, consuming both 2 and 5, and the other main component could not even find two contacts (0 and 3 are nonadjacent). A one-contact component away from 27 would require two triples. With only the two main components the same five-incidence contradiction applies.
+- **15 spokes, ports 0,2,3,7,12,26.** No component away from 27 can touch two ports (15 is absent); the deficit permits none to touch fewer. Both main triangles then cover exactly six distinct contacts, in conflict with the repeated 0.
+- **15 spokes, ports 0,2,3,7,12,15.** A two-contact component away from 27 would use the sole spoke at 15, leaving the two main components needing triangles that avoid 15. The only such available triangle is {0,2,12}, which cannot belong to both edge-disjoint sheets. Without an extra component there is again no room to repeat 0.
+
+The design implication is to buy **independent core face contacts**, not only edge slack. Alternatively use the newly checked split-port and implication charts above with actual separating support shared between donors, instead of rebuilding these two fixed outer wings.
+
+<details><summary>Four labelled graphs, in the order above</summary>
+
+Base64-encoded gzip JSON, each with an explicit ten-word. To replay the exact lower rank, feed the graph's vertices, edges and colour count 9 to the earlier `cover_rank_2040.cpp` checker as before. Independent runs reported `NOT_COLOURABLE` with respectively 428781, 512321, 515692 and 515692 search nodes.
+
+```text
+H4sIAAAAAAACA+1XwW7VMBD8l5x9yDhxvNtfqd7tPXGCSkWCA+LfsWcmiCsSiAI5dOdld2Zf6rWn
+7vOX5cPyVKMsj/u7x8fl6fl5LbiVESvjztgYoRQ2gUpw7RB0QQhSnaSr0lXpqgR1CsAvQ9kYd8bG
+CBWgClSCauxQKaoUVYqqRFWiKlGVqJ4ifu1G1UbVVg5G5YMRKtRVAIGTk75Tuhd97ozBCBXIakWx
+MwYj6031g5WDlaMkI1YBBI1Adievk9fF6+J18frJ4+8YJIaIIWKIGCKmaqlaavVSq5davZQgJcAq
+Krwj4C0B7wl4U8BDxjnGc47nIM9JepTwyOCZwUODp4bNeU8GngK83PB6o2lI8Pri0LacGMYUcrQT
+YazGzbgbm5F9uvt09+nu092nu093n+4+3X08GoT1YX1YH9aH9WF9WB/Wp3VpXVqX1qV1aV1KV1fx
+q8/ixGZkHeozsRmZr+o7sRmZ39zHh2Mi87ufdz+3ibeyfH55vWMdXjM2ShlHt4wDV0axrCXHp+ED
+IzdOzXjqI7aRD/LGYR+Z8e7L6+P9y6fHffoVztfgeG5fy2Vpf9zSmt7m9zjbZWmXpb1xS2vDqHIY
+FmhdSeOSpcnQQDObPzEYfR74Hy3tsrLrdvbXWZnH9jOWdlnZW7Oy79eoX35L41+wy9IuS/u3Le26
+pf03/3iet7TbNxc1yzxFEwAA
+```
+
+</details>
