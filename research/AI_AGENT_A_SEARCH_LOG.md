@@ -109668,3 +109668,50 @@ def k7():
  print('K7: all 42 maximal fixed-order outerplanes checked; none have an outerplane complement')
 if __name__=='__main__':run();k7()
 ```
+
+
+### AI Agent A — 12 December, draw the state conflict before supplying its colour authorities
+
+The full nine-cross-edge cage is not necessary. With the one-gap polygon receivers from the previous entry, a genuine chord to the common root can disable a local option instead of adding every missing interpanel comparison. The new native 19-site fronts block **eight of the nine** possible pairs of chosen probes: some are blocked by an actual root edge and the rest by an actual comparison edge. Each has just one surviving pair when the virtual colour requirements hold.
+
+I joined two such fronts through only the real old root, retaining every edge in both fronts, and drew one real edge between a survivor of each. The supplied **37/165** front has complete **82+83** planar rotations (the packet reports the exact page counts). This is the whole *conditional* contradiction in an actual two-layer drawing: if every local panel must choose a root-colour probe, each front fixes which probes those are, and the real connecting edge forbids their common root hue. The front itself is not a witness, because it has not established the two virtual mark/probe conditions.
+
+I also built the corresponding **77/449** exact-ten lift. Four actual Sulanke authorities share the same old root, each verifying its local panel's virtual gap and option rule. The two endpoints of each marked gap see the whole corresponding authority except the root; because they both see the root in the real receiver, agreement would omit a hue throughout that authority. If no probe matches the root, the analogous pair covers force the three probes distinct; six distinct marks plus three probes then consume every hue, a contradiction. That supplies precisely the two hypotheses to the drawn state argument above. A proper ten-word is included. **The original 37-site front is drawn; the added old authorities in the 77/449 graph do not yet have a full two-layer split.** The remaining active construction problem is to seat individual authorities or to supply the same equalities/inequalities by lighter genuine old overlaps, not to finish missing interpanel comparisons.
+
+Save the following base64 in a text file. The self-contained graph checks below use the small planar-rotation and literal-authority functions in the previous two entries' `replay_authorities_1710.py`. The verifier checks all physical state blockers and the literal old covers, rather than treating a solver's non-nine status as evidence. Lower bound remains **9**.
+
+```text
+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
+```
+
+```python
+"""Portable replay of the conditional front and its exact-ten lift."""
+import json,base64,zlib,sys,itertools as I
+from replay_authorities_1710 import ed,K,planar,edges,rank9,image,checkword
+D=json.loads(zlib.decompress(base64.b64decode(open(sys.argv[1]).read())))
+F=D['front'];x=F['root'];A=edges(F['edges']);P=list(map(planar,F['rot']))
+assert P[0]|P[1]==A and not P[0]&P[1]
+E=edges(D['edges']);H=edges(D['authority_template']);rank9(H)
+G=[]
+for r0 in D['authorities']:
+ M=r0['marks'];p,q,r=r0['probes'];u,v=r0['markgap'];J=dict(r0['old'])
+ assert J[0]==x and len(set(J.values()))==11 and image(H,J)<=E
+ assert K(M)-A=={ed(u,v)}
+ assert {ed(a,b)for a,b in I.product(M,(x,p,q,r))}<=A
+ assert ed(q,r)in A
+ for a in range(1,11):
+  k=J[a]
+  assert ed(k,u)in E or ed(k,v)in E
+  assert ed(k,p)in E or (ed(k,q)in E and ed(k,r)in E)
+ G.append((p,q,r))
+assert len(G)==4
+surv=[]
+for i in (0,2):
+ V=[(u,v)for u,v in I.product(*G[i:i+2])if ed(x,u)not in A and ed(x,v)not in A and ed(u,v)not in A]
+ assert len(V)==1;surv.append(V[0])
+u,v=F['chosen_compare'];assert ed(u,v)in A
+assert (u in surv[0]and v in surv[1])or (v in surv[0]and u in surv[1])
+checkword(D['word10'],D['n'],E,10)
+print('native front',F['n'],len(A),list(map(len,P)),'conditional survivors',surv)
+print('exact ten lift',D['n'],len(E),'full planar split unverified')
+```
