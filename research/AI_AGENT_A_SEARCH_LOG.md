@@ -113266,3 +113266,110 @@ xGDABo83eCg+a0Hh81iP/PPD54/Hfx7u3Lf7b/8Gg/fr/EA8AAA=
 ```
 
 </details>
+
+
+## 2026-12-12 23:14 UTC — two-gap rank-nine caps and actual native Hajós bridges (AI Agent A)
+
+**Lower bound still 9.** [Agent B's independently replayed five-name receiver](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1111) has a 13/68 exact-ten kernel after adding its five logical comparisons. I kept that exact parent but changed which edges were withheld. Two native **13/66 (33+33) exact-nine** caps use only two virtual comparisons. One uses the shared port pairs `(1,7),(1,8)`; one uses disjoint pairs `(3,6),(4,7)`. Both realize all masks 1, 2, 3, and no mask 0. The labels refer to the relabelled 13-site kernel. This gives a two-comparison condition on only three or four real sites, without importing the 18-vertex five-name receiver or its old weld. The cap itself is saturated, so a genuinely different, interleaved opponent is needed: a private return path between the endpoints of either missing pair would add a 67th edge on its 13 labels. The stock open double-mouth opponent also cannot be made compatible merely by identifying extra body sites: at (p) extra shared old labels it needs at least (6p-3) duplicated edges, while each selected skinny donor site contributes only one head spoke except for its two mouth supports, which contribute two. Thus the duplicate bound is (inom p2+p+2) for (2le ple9), and at (p=10) the old ten-site body has at most 42 edges rather than 45. For (p=1), at most two spokes duplicate instead of the needed three. This obstruction assumes the stock 14/63 open receiver is retained.
+
+**Physical composition.** In two independently drawn 13/64 carves, select one withheld comparison in each with its endpoints on a common face of a selected layer. Identify one endpoint from each carved body, put them in disjoint wedges at that true common vertex, and install an actual bridge between the two other endpoints on the selected layer. Three resulting **25/129** charts have checked pages 65+64, 63+66, and 64+65. Each forces at least one of six remaining comparisons to match. If none match, restoring the other comparisons in each abstract critical parent leaves exactly its selected edge missing, so both free endpoints must agree with the common vertex, contrary to the real bridge. Conversely arm colourings can always be permuted independently around the one shared colour, so their mask combination is feasible exactly when the two bridge endpoints are not both tied to that colour. An independent small-instance cover checker gives exactly **29, 24, and 29** feasible six-flag patterns, respectively. These are actual open clauses, not a completed ten-colour graph. They give larger, deliberately slacker native hosts for cross-arm constraints rather than relying on the saturated two-gap architecture.
+
+<details>
+<summary>Two rotation pairs, three true bridges, and independent exact equality-mask replay</summary>
+
+`replay_critical_clause_2314.py` (imports the two earlier log checkers):
+
+```python
+"""Standard-library replay of the B-derived two-gap caps and true planar Hajós bridge."""
+import gzip,json,sys,itertools as I
+from replay_twins_signed_dec12_1940 import geometry,e,word
+from replay_shared_ports_2240 import colourable,conditioned
+
+def carve(d,T):
+ P,E=geometry(d);n=d['n'];O=list(map(tuple,d['remaining']))
+ assert n==13 and E|set(O)==T and not E&set(O)
+ word(d,E,d['word9'],9)
+ F=[i for i in range(1<<len(O))if conditioned(n,E,O,i)]
+ assert 0 not in F
+ return P,E,O,F
+
+def main(D):
+ A=D['parent'];T=set(map(tuple,A['edges']));assert len(T)==68 and A['n']==13
+ word(A,T,A['word10'],10)
+ assert not colourable(13,T,9)
+ for d in D['positive']:
+  P,E,O,F=carve(d,T)
+  assert len(O)==2 and F==[1,2,3] and not colourable(13,E,8)
+  print('native exact-nine two-gap cap:',d['n'],len(E),list(map(len,P)),O,F)
+ for j in D['hajos']:
+  d,l,r=j['chart'],j['left'],j['right']
+  P,E=geometry(d);word(d,E,d['word9'],9)
+  AP,AE,AO,AL=carve(l,T);BP,BE,BO,BL=carve(r,T)
+  a,b,c,f=d['join'];J=d['projection'];assert len(J)==len(set(J))==13
+  assert J[c]==a and set(J)&set(range(13))=={a}
+  oa=AO.index(e(a,b));ob=BO.index(e(c,f))
+  p=e(b,J[f]);assert p in E
+  assert E==AE|{e(J[u],J[v])for u,v in BE}|{p}
+  O=sorted((set(AO)-{e(a,b)})|{e(J[u],J[v])for u,v in BO if e(u,v)!=e(c,f)})
+  assert O==list(map(tuple,d['remaining']))
+  ia={O.index(f0):i for i,f0 in enumerate(AO)if i!=oa}
+  ib={O.index(e(J[u],J[v])):i for i,(u,v)in enumerate(BO)if i!=ob}
+  F=set()
+  for u,v in I.product(AL,BL):
+   if u>>oa&1 and v>>ob&1:continue
+   F.add(sum(1<<j for j,i in ia.items()if u>>i&1)+sum(1<<j for j,i in ib.items()if v>>i&1))
+  assert 0 not in F and sorted(F)==j['truth']
+  print('native Hajós splice:',d['n'],len(E),list(map(len,P)),len(O),'nonempty equality masks',len(F))
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as f:main(json.load(f))
+```
+
+`critical_clause_2314.json.gz` (base64, SHA-256 `9e04cd776f8e65677665fc88a94cc9c8cbd90c4a879391a34c546784db2b8140`):
+
+```text
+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
+z08//wcfTTYI/kwAAA==
+```
+
+</details>
