@@ -112702,3 +112702,74 @@ exact ten, geometry not certified: 19 98 independence bound
 ```
 
 </details>
+
+
+### A larger parity family with actual independent triples
+
+Three new **20/107 exact-ten graphs**, with old clique sizes **3+7, 4+7, 5+7**, are colour-certified. Unlike the smaller independence-two targets, each has 19 actual independent triples. This is a different capacity mechanism, not another fixed-core deletion or a claim about a partial split.
+
+Give an old site weight one and put four new halfweight sites at the center and leaves of a *star of nonedges*: the three leaves are an actual clique. The first omission clan contains those half sites and enough weight-one sites to complete its local weighted capacity one (the weight-one sites form a clique and each sees all four half sites). The other omission clan is an actual triangle of weight-one sites. Within a clan every omitted old set is a clique. Between clans, the unions of all omitted old sets are disjoint. Consequently an independent class touching both clans has no old site and weight at most two; one touching a single clan can take at most one old site and also has weight at most two. The two disjoint old cliques give the same capacity for an old-only class.
+
+The total weight is eighteen. In nine colours all classes must therefore be tight. A tight class contains an even number of halfweight sites. Each of the three mutually adjacent leaves would need the *same* center as its only available halfweight mate, which is impossible. Explicit proper ten-words give the other direction. All three passed the exact induced Euler screen and the literal clique/cut-Sulanke filters; their full maximum cuts are 67, 67 and 68 (two-page bipartite capacity 72). Native planarity is **not** certified; two candidate constructions are seating the actual two-clique spines and building full rotations with the true-twin classes fixed only up to their automorphisms.
+
+This parity layout is useful because independent triples are allowed, and the pressure comes from a matching obstruction on real fractional sites. A search over larger outputs need not force global independence number two or keep the saturated 17-site reader core.
+
+<details><summary>Three explicit 20/107 graphs and independent parity replay</summary>
+
+Save the Python block as `replay_asymmetric_parity_2140.py` alongside the preceding portable helpers, decode the second block from `asymmetric_parity_2140.b64` into `asymmetric_parity_2140.json.gz`, and run `python -S replay_asymmetric_parity_2140.py asymmetric_parity_2140.json.gz`.
+
+```python
+"""Independent finite check of the four-odd-site parity construction."""
+import gzip,json,sys
+from itertools import combinations
+from replay_twins_signed_dec12_1940 import e,K,word
+
+def check(d):
+ n=d['n'];F={tuple(p)for p in d['edges']};W=d['weights']
+ assert n==20 and len(F)==107 and len(d['edges'])==107 and sum(W)==36
+ assert set(W)=={1,2}
+ odd=d['odd'];assert set(odd)=={a for a,w in enumerate(W)if w==1}
+ assert len(odd)==4 and K(odd)&F==K(odd[1:])
+ seen=[0,0]
+ def go(V,w,R):
+  assert w<=4
+  seen[0]+=1
+  if len(R)==3:seen[1]+=1
+  for u in sorted(V):
+   V.remove(u);go({v for v in V if e(u,v)not in F},w+W[u],R+[u])
+ go(set(range(n)),0,[])
+ assert seen[1]>0
+ word(d,F,d['word10'],10)
+ # A tight class has an even number of the odd sites. Each of the three
+ # pairwise adjacent leaves needs the same center for a same-colour
+ # odd partner. This is impossible. The 10-word gives the upper side.
+ print('exact ten, actual independent triples, geometry unresolved:',list(map(len,d['old_sides'])),n,len(F),seen[1],flush=True)
+
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as f:
+  for d in json.load(f):check(d)
+```
+
+```text
+H4sICDLFHWsC/2FzeW1tZXRyaWNfcGFyaXR5XzIxNDAuanNvbgDMlm+L2zAMxr9LXvtF5P/uVyll
+jKXcFe6usN7Y4Oh3n6xHTtukcE04xghYjqJHiSX3V28/urduY3vT7Yen/anbbLe9oZ3h0cpIPQx8
+pE4H42ECTIRJMBmmsCHJRchFSEJIQkhCSEJIQkhCSEJIYiG3kFvILeQWcgu5hdxCbiF3xssYZIwy
+JhmzjIiRZTroHfQOei9KL0ovSi9Kb/BUlB5KD6WHMogmiCaIJhj4RROgCdAEaKJER4mOBh6JjoiO
+iI6IThKXDOYSlxCXEJcQlw1GKWRGYEY9M+qZUc+MembUs0BQICgQFAgKBAWCov3TrUG6N0g3B7Xe
+t+a37rf2t/5rd0nbS9pf0gaTU79Tv1O/13uv90GtloG0DpSr3Znu9/7w9Pxed70184v0uvKx5jgM
+HF+XVFcjH9odX4Zvp8Mw/n5kv/OOM9x7w90x8rbj6+F0OhzfOOqjo55jxxB+SlTTyivITp+5qcNP
+HWHqiFNHYofsgI7yZVp0euZqHH8O8lmyAv5uzyPvPtPzCrjE5npFwdSFv37/8+PXe7eJ6Ww+I4n7
+OpAoOWgdRxQctA4jDREOBlQhYIXianz0MHYFRXoYuwgmPYx9kCk9jH0ULcqUBJNhylqYkFqr1n0C
+mf8QJndwcoGJkkQ+5A5MZMdewaSWcMaTio8xpkFExQDIzVM/dYSpI04dFSBoHwjS5qXN5wzhf1rO
+UPlR6VF4bkeGFCM/hBUM8V+GEH9zIFlIEH9zHFl4DiG7kB8NDR4GOKG4nhd6+HBrsKFHEbeMHnow
+cQvPJ+5hlihEEkyGKSsh8uhJ5Z9CZIaRC0SUIPLCuxCRnXcNkVqTGUcqNi7HFkXHqAc4bp6HqSNO
+HakdmBo5xpsy3txjh+er5y9NQo8s9GiJY/1DvbAjn3d/AQAA//8DACzlx9DLDAAA
+```
+
+```text
+exact ten, actual independent triples, geometry unresolved: [3, 7] 20 107 19
+exact ten, actual independent triples, geometry unresolved: [4, 7] 20 107 19
+exact ten, actual independent triples, geometry unresolved: [5, 7] 20 107 19
+```
+
+</details>
