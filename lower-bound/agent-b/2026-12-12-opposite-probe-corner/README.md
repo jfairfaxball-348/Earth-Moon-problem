@@ -17,3 +17,13 @@ For fixed old-body planar drawings with opposite active stars, a matching pair o
 The outerplanar obstruction is classical (Guy and Nowakowski); the independent standard-library replay here normalises the 11-edge outerplanar sheet of K7 to a polygon triangulation (42 choices), then checks all 360 cyclic orders of its complement. The one-edge relaxation is literal and sharp: the supplied **9-vertex, 34-edge** control has true opposite isolated poles, each adjacent to all seven marks on its active sheet. Their common graph is K7 minus one mark-edge. This does not force the two corresponding mark colours to differ.
 
 Run `python verify.py` for the combinatorial replay and both complete planar rotations of the control.
+
+## More genuine overlap: one shared root is always recoverable, and sometimes only one
+
+Let a nonempty set R of actual marks be common to the authority and frame instead of just r. Keep the same opposite-sheet cover of V−R. In each frame sheet delete R; take the component of its active probe and note the vertices of R adjacent to that component. Let J be the union of those two boundary sets. Then the old body admits one new apex adjacent to **all of V−R and all of J**, with a complete two-layer split. To see this, for each desired spoke keep an incident edge from its root into the corresponding active component, plus any private connecting tree inside that component. Contract the tree onto the probe without identifying any old root. Keep only one owner for a duplicated spoke.
+
+In fact J is nonempty. If J were empty, restrict the literal frame to p, q, the private marks, and one root r. Neither active component can reach r. The same disconnection argument in the proof then puts every spoke from p to those marks on sheet 1 and every spoke from q on sheet 0. Doing this for every root gives forbidden opposite isolation on the entire frame. This proves at least one recovered root but not all of them. With exactly two real shared roots this reduces the construction to a native cone missing at most one spoke.
+
+The lower bound |J| ≥ 1 is sharp already with two shared roots. The supplied **9/35** literal frame has both rotations and reaches exactly one of its two root labels under this prescribed opposite orientation, after both roots have been removed from the interiors. The other root is a genuine design opportunity, not another freely drawable spoke.
+
+For a nine-colour lower-bound search, the missed root is harmless if deleting it leaves a nine-chromatic old body: the apex would still see every colour. Thus with two shared roots, if deleting either root leaves rank nine, the recovered near-cone would itself be a witness.
