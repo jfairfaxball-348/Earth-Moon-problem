@@ -111880,3 +111880,257 @@ native Hajós chart and actual cross-shore fold: 53 269 -> 52 268
 ```
 
 </details>
+
+
+### Subsequent exact closure of the distinct 28/155 (same batch)
+
+The 28-site target above **does require ten colours but cannot be split into two planar layers**. This argument does not require resolving the biplanarity of its 17/90 core. Here the core is (J={0,\ldots,15,26}) and (S) is the 11-site exterior. The induced edge counts are 90 on (J), 50 on (S), and 15 crossing. Use the explicit graph below.
+
+* In any proposed split, both induced (J) sheets are triangulations (45 edges each). Each connected exterior component in a sheet lies in one of these triangular faces and can touch only its at most three boundary vertices. For a component of (b) exterior vertices, count its internal edges plus its spokes to the core. With three touched vertices the capacity is (3b), with two it is (3b-1), and with at most one the deficit from (3b) is at least two (also for (b=1,2)). These bounds follow from Euler on the component and its touched face vertices, retaining the edges between touched vertices. The two sheets together have capacity (6|S|=66), and 65 of those slots are used. Thus there is at most one two-contact component, and all other components touch exactly three.
+* All exterior vertices except (w=27) contact the core only at \({0,3,15}\), with (03) absent. Hence any component not containing (w) is the exceptional two-contact component. If there is no exception, the two main components together have six port incidences. There are six distinct active ports, so 0 would have all its eight spokes on a single sheet. In that sheet the graph on (S\cup{0}) has at most 30 edges, leaving at most 22 on (S); the other has at most 27 on (S). That allows at most 49, not 50.
+* If an exception exists, its two ports must be 15 and one of 0,3. The only spoke at 15 goes to 25 and belongs to this exception, so neither main component can use 15. Each main component has three ports selected from \({0,2,3,5,26}\) and cannot use both 0 and 3. Therefore the two main components together need at least four incidences among \({2,5,26}\). Each of these has just one exterior spoke, all to (w), so there are only three. Contradiction.
+
+The crucial issue is competing access to *different actual core faces*, not the number of unplaced edges. To reuse this exterior architecture, the board needs additional real ports or room for a boundary component to use fewer than three. A rearrangement that keeps the same saturated core, six-port incidence and 65-edge exterior budget cannot help.
+
+Independent ranking: the direct nine-colour solver and the separate maximal independent class cover below both reject nine. The latter visited 512,312 nodes. A proper ten-word is `0 1 2 5 3 9 4 1 0 8 9 2 3 4 5 6 7 6 5 1 4 2 4 2 8 0 7 3` in label order. Exhaustive necessary cap-pattern replay also yielded `NECESSARY CAP PATTERNS 0 0`.
+
+<details><summary>Labelled graph and independent rank replay</summary>
+
+Save as `cyclic_28155.txt` (first row is vertices, edges, colours tested):
+
+```text
+28 155 9
+0 1
+0 2
+0 4
+0 5
+0 12
+0 13
+0 14
+0 15
+0 16
+0 17
+0 18
+0 19
+0 22
+0 23
+0 24
+0 26
+0 27
+1 2
+1 3
+1 4
+1 5
+1 12
+1 13
+1 14
+1 15
+1 26
+2 3
+2 4
+2 5
+2 12
+2 13
+2 14
+2 15
+2 26
+2 27
+3 4
+3 5
+3 6
+3 7
+3 8
+3 15
+3 20
+3 21
+3 25
+3 26
+4 5
+4 6
+4 7
+4 8
+4 15
+4 26
+5 6
+5 7
+5 8
+5 15
+5 26
+5 27
+6 7
+6 8
+6 9
+6 10
+6 11
+6 15
+6 26
+7 8
+7 9
+7 10
+7 11
+7 15
+7 26
+8 9
+8 10
+8 11
+8 15
+8 26
+9 10
+9 11
+9 12
+9 13
+9 14
+9 15
+9 26
+10 11
+10 12
+10 13
+10 14
+10 15
+10 26
+11 12
+11 13
+11 14
+11 15
+11 26
+12 13
+12 14
+12 15
+12 26
+13 14
+13 15
+13 26
+14 15
+14 26
+15 25
+15 26
+16 17
+16 18
+16 19
+16 20
+16 21
+16 22
+16 23
+16 24
+16 25
+16 27
+17 18
+17 19
+17 20
+17 21
+17 22
+17 23
+17 24
+17 25
+17 27
+18 19
+18 20
+18 21
+18 22
+18 23
+18 24
+18 25
+18 27
+19 20
+19 21
+19 22
+19 23
+19 24
+19 25
+19 27
+20 21
+20 24
+20 25
+20 27
+21 22
+21 25
+21 27
+22 23
+22 25
+22 27
+23 24
+23 25
+23 27
+24 25
+24 27
+25 27
+26 27
+```
+
+Save as `cover_rank_2040.cpp`, compile with `g++ -std=c++17 -O3 cover_rank_2040.cpp -o cover_rank_2040`, and run `./cover_rank_2040 < cyclic_28155.txt`.
+
+```cpp
+// Portable exact colouring by maximal independent class cover, n<=63.
+#include <algorithm>
+#include <cassert>
+#include <cstdint>
+#include <iostream>
+#include <unordered_map>
+#include <vector>
+using namespace std;
+using T=uint64_t;
+T adj[63], co[63], unit=0, nodes=0;
+vector<T> I[63],cl;
+unordered_map<T,int> failed;
+int pc(T z){return __builtin_popcountll(z);}
+int first(T z){return __builtin_ctzll(z);}
+T bit(int a){return T(1)<<a;}
+void born(T R,T P,T X,T *adj,bool ind){
+ if(!(P|X)){
+  if(!ind)cl.push_back(R);
+  else for(T z=R;z;z&=z-1)I[first(z)].push_back(R);
+  return;
+ }
+ int piv=first(P|X);
+ for(T z=P|X;z;z&=z-1){int x=first(z);if(pc(adj[x]&P)>pc(adj[piv]&P))piv=x;}
+ for(T z=P&~adj[piv];z;z&=z-1){
+  int a=first(z);
+  born(R|bit(a),P&adj[a],X&adj[a],adj,ind);
+  P^=bit(a); X|=bit(a);
+ }
+}
+bool cover(T S,int k){
+ ++nodes;
+ if(!S || k>=pc(S))return true;
+ if(!k)return false;
+ auto it=failed.find(S);if(it!=failed.end() && it->second>=k)return false;
+ for(T Q:cl)if(pc(Q&S)>k){failed[S]=k;return false;}
+ vector<T> best;T frac=0;int best_size=64;
+ for(T z=S;z;z&=z-1){
+  int a=first(z);vector<T> V;int m=1;
+  for(T q:I[a]){
+   T w=q&S;
+   if(!w)continue;
+   m=max(m,pc(w));V.push_back(w);
+  }
+  frac+=unit/m;
+  if(frac>(T)k*unit){failed[S]=k;return false;}
+  if(V.size()>size_t(best_size*3))continue;
+  sort(V.begin(),V.end(),[](T a,T b){return pc(a)!=pc(b)?pc(a)>pc(b):a<b;});
+  vector<T> maximal;
+  for(T w:V){
+   bool dominated=false;
+   for(T q:maximal)if((q&w)==w){dominated=true;break;}
+   if(!dominated)maximal.push_back(w);
+  }
+  if((int)maximal.size()<best_size){best_size=(int)maximal.size();best=move(maximal);}
+ }
+ for(T q:best)if(cover(S^q,k-1))return true;
+ failed[S]=k;return false;
+}
+int main(){
+ int n,m,k,a,b;cin>>n>>m>>k;assert(n>0&&n<=63&&k>=1);
+ T U=bit(n)-1;
+ for(int j=0;j<m;j++){cin>>a>>b;assert(0<=a&&a<b&&b<n&&!(adj[a]&bit(b)));adj[a]|=bit(b);adj[b]|=bit(a);}
+ for(int i=0;i<n;i++)co[i]=U^adj[i]^bit(i);
+ born(0,U,0,co,true);born(0,U,0,adj,false);
+ int largest=1;
+ for(int i=0;i<n;i++)for(T q:I[i])largest=max(largest,pc(q));
+ // The replay inputs have small independent classes. Integer fractions exact.
+ assert(largest<=16);unit=720720;
+ bool yes=cover(U,k);
+ cout<<(yes?"COLOURABLE":"NOT_COLOURABLE")<<" "<<n<<" "<<m<<" "<<k<<" "<<nodes<<"\n";
+}
+```
+
+</details>
