@@ -61,3 +61,22 @@ for d in D['charts']:
     assert G&k(range(109))==F-cut
     assert all(sum(u in e for e in G)==9 for u in range(107,t['n']))
     print(t['n'],len(G),t['variant'],'verified: full nine-core, old word blocked with the same real reserve, still exactly nine')
+for d in D['parallel']:
+    parent=D['charts'][d['index']]['extended'];J,r=inspect(parent);F,r0=inspect(d)
+    assert r==r0 and parent['held_page']==d['held_page']
+    assert d['n']==112 and len(F)==631 and F&k(range(110))==J and parent['variant']=='triangle'
+    x,y=tuple(d['local_closing']);assert (x,y)==(110,111) and (x,y)in {tuple(e)for e in d['pages'][d['local_owner']]}
+    R0=[{u for u in range(107)if edge(u,v)in F}for v in (x,y)]
+    assert all(len(Q)==8 for Q in R0) and R0==[set(Q)for Q in d['rosters']]
+    assert {e for e in F-J if e!=(x,y)}=={edge(u,v)for v,Q in zip((x,y),R0,strict=True)for u in Q}
+    before_other=d['new_before'];fine(before_other,F-{(x,y)},112)
+    L=lists(F,(x,y),before_other)
+    assert L[x]==L[y] and len(L[x])==1
+    # This old word already extends the entire first triangle, with its
+    # actual bridge present; the pair is a genuinely different filter.
+    fine(before_other[:110],J,110)
+    B=parent['before'];xp=lists(F,(x,y),B)
+    assert xp[x] and xp[y] and len(xp[x]|xp[y])>=2
+    # Conversely this branch would pass the pair regardless of the first
+    # triangle; the first triangle directly rejects it by the above replay.
+    print('112/631: two genuinely different local filters, both native simultaneously, min degree nine')
