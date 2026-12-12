@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+import json
+from itertools import combinations
+from pathlib import Path
+from rotation_replay import edge, verify_pages
+
+def E(d):
+    ret={edge(*q) for q in d['edges']}
+    assert len(ret)==len(d['edges'])
+    return ret
+
+def clique(S):
+    return {edge(a,b) for a,b in combinations(S,2)}
+
+def planar_word(d):
+    Q=verify_pages(d)
+    A=E(d)
+    assert Q[0]|Q[1]==A
+    w=d['word9']
+    assert set(w)==set(range(9)) and len(w)==d['n'] and all(w[a]!=w[b] for a,b in A)
+    return Q,A
+
+def source(d):
+    Q,A=planar_word(d)
+    n=d['n']
+    H=clique(range(2,9))
+    for i,(x,y,z,s) in enumerate(d['splices']):
+        assert x<z and y<z and z==9+6*i
+        fresh=list(range(z,z+6))
+        H.remove(edge(x,y))
+        if s:
+            assert 1<=s<=5
+            H|=clique(fresh)|{edge(x,v) for v in fresh[:s]}|{edge(y,v) for v in fresh[s:]}
+        else:
+            H|=clique([x,*fresh])-{edge(x,z)}
+            H.add(edge(y,z))
+    assert A==H|{(0,1)}|{(u,v) for u in (0,1) for v in range(2,n)}
+    missing=next(P for P in Q if (0,1) not in P)
+    verify_pages(dict(n=n,pages=[sorted(missing|{(0,1)}),[]],
+                      rot=[d['augmented_missing_anchor_rotation'],[[] for _ in range(n)]]))
+    return A
+
+d=json.loads(Path(__file__).with_name('graphs.json').read_text())
+D={g['n']:source(g) for g in d['donors']}
+for a in d['arms']:
+    P,F=planar_word(a)
+    H={(0,1)}
+    U={0,1}
+    for order,I in zip(a['source_orders'],a['groups'],strict=True):
+        assert len(I)==order-2 and not U&set(I)
+        U|=set(I)
+        M=[0,1,*I]
+        H|={edge(M[x],M[y]) for x,y in D[order]}
+    assert U==set(range(a['n'])) and F==H
+    print(f'{a["n"]}/{len(F)} actual shared-anchor assembly; edges {tuple(map(len,P))}')
+
+a=d['arms'][-1]
+assert a['n']==53 and a['source_orders']==[15,21,21]
+previous=E(a)
+for b,counts in zip((d['first'],d['second']),([2,5,0],[1,2,4]),strict=True):
+    P,F=planar_word(b)
+    v=b['n']-1
+    X=set(b['reader_contacts'])
+    assert {0,1}<=X and max(X)<53 and len(X)==9
+    assert F==previous|{(u,v) for u in X}
+    assert [len(set(g)&X) for g in a['groups']]==counts
+    f=tuple(b['held'])
+    w=b['word9_blank']
+    assert len(w)==b['n'] and set(w)==set(range(9))
+    assert f in F-previous and w[f[0]]==w[f[1]]
+    assert all(w[u]!=w[v] for u,v in F-{f})
+    assert {w[u]for u in X}==set(range(9))
+    previous=F
+    print(f'{b["n"]}/{len(F)} actual cross-arm held spoke, distributed contacts {counts}, still nine')
