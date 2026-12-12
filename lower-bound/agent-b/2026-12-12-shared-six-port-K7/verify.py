@@ -63,3 +63,13 @@ for v in private:
 w=b['before'];assert [w[v]for v in H]==list(p)
 assert [w[v]for v in P]==[0,1,0,1,2]
 print('114/626 full nine-core; every old word matching ABCABC on the six actual aperture labels is excluded')
+G={q for q in F if set(q)<=set(H)}
+H0={w for w in partitions(6)if all(w[H.index(u)]!=w[H.index(v)]for u,v in G)}
+assert len(H0)==16
+K={tuple(map(int,w)):x for w,x in D['exact_mount_words'].items()}
+assert set(K)==H0-{p}
+for w,x in K.items():
+    assert len(x)==114 and min(x)>=0 and max(x)<9
+    assert all(x[u]!=x[v]for u,v in F)
+    assert tuple(x[u]for u in H)==w
+print('114/626 exact projection: 15 after-words and one before-only word prove 16 -> 15')
