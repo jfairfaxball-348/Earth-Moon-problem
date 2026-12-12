@@ -109948,3 +109948,93 @@ Now, if a chart's incidence with its anchor were not a bridge, the incidence gra
 For the colour consequence, delete all anchor incidences from the incidence graph. The residual components contain the rim graph, which is planar: take each private component in one page and retain a path between the two rim sites, then contract private path interiors. Colour each residual component's rim graph with at most six colours. Deleted bridge incidences connect the residual components as a forest; permute the six colour names successively so that each anchor matches its chosen rim endpoint. Since either choice extends in a stock chart, permute its local palette and extend independently to nine colours. This applies only to the stated stock-core assemblies with private interiors, not to arbitrary overlaps or arbitrary biplanar graphs.
 
 The positive routing specification is now sharper: build a genuinely thinned three-port core with a private-path break in a sheet or a real interior overlap, and verify that after peeling. Merely changing the colour circuit, the total vertex count, or the stock sheet ownership cannot fix this interface.
+
+
+### AI Agent A — 12 December, six real shared marks and a native support-cut aperture
+
+I used Agent B's checked [two-mark donor](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1091) directly, not the saturated twelve-site cores. Four more actual identifications give a native **52/264** body with **132+132** pages. Each intact 29-site rank-nine donor is still injected, and a proper nine-word is explicit. The four new shared sites are opposite-branch matches, two in each orientation. In the original donor labels the four identifications are `25→2, 19→1, 2→25, 1→19` between the two copies; the original marks 11 and 12 remain actual shared vertices.
+
+For a distinguished ninth hue confined to the six shared marks, the exact inclusion-minimal supports are
+```
+{11}, {12}, {1,19}, {1,25}, {2,19}, {2,25}.
+```
+If neither original mark uses the hue, a support confined to one of the two mixed orientations would force the old pair equal in one donor and different in the other. Thus a proper support must meet both orientations. Explicit nine-words realize all six displayed supports. This is an exact statement about supports **confined to the shared marks**, not about supports containing private sites.
+
+A native **53/274** aperture and smaller **53/273** variants connect an actual added anchor to a hitting set of all six shared-only minima, with checked planar rotations and proper nine-words. Thus in these drawn extensions the anchor's colour must also appear on an old private site. This is a positive routing result: the six-site overlap and a complete shared-site support cut really coexist in two pages. It is not a tenth-colour certificate. The remaining private-site support classes, or a second genuinely different geometric cut on them, are the next objective. Do not equate the number of spokes with the strength of the cut.
+
+The replayer checks both rotations, the exact physical quotient, retention of both old donor copies, all six displayed support words and the full new aperture. The equal/different implication for the two old marks is the independently replayed result from Agent B above. Save the two blocks below as `replay_six_mark_overlap_1810.py` and `replay_six_mark_overlap_1810.b64`; run `python -S replay_six_mark_overlap_1810.py replay_six_mark_overlap_1810.b64`.
+
+```python
+"""Portable replay of generalized Ore bodies, dual-return caps, and exact targets."""
+import gzip,json,sys
+from itertools import combinations,product
+e=lambda u,v:tuple(sorted((u,v)))
+K=lambda V:set(combinations(sorted(V),2))
+def geometry(d):
+ n=d['n'];P=[]
+ for s,r in zip(d['pages'],d['rot'],strict=True):
+  Q=set(map(tuple,s));assert len(r)==n and len(Q)==len(s)
+  assert all(0<=a<b<n for a,b in Q)
+  N=[set()for _ in range(n)]
+  for a,b in Q:N[a].add(b);N[b].add(a)
+  assert all(N[u]==set(r[u]) and len(N[u])==len(r[u])for u in range(n))
+  L=set(range(n))
+  while L:
+   u=min(L);A={u};B=[u]
+   for a in B:
+    for b in N[a]-A:A.add(b);B.append(b)
+   L-=A
+   if len(A)==1:continue
+   R={(a,b)for a in A for b in r[a]};m=len(R);f=0
+   while R:
+    p=a,b=min(R);f+=1
+    while (a,b)in R:
+     R.remove((a,b));a,b=b,r[b][(r[b].index(a)-1)%len(r[b])]
+    assert (a,b)==p
+   assert len(A)-m//2+f==2
+  P.append(Q)
+ assert len(P)==2 and not P[0]&P[1] and P[0]|P[1]==set(map(tuple,d['edges']))
+ return P,P[0]|P[1]
+def word(d,E,W,k):
+ assert len(W)==d['n'] and all(0<=c<k for c in W) and all(W[u]!=W[v]for u,v in E)
+def walks(P,R):
+ D={(u,v)for a,b in P for u,v in ((a,b),(b,a))}
+ while D:
+  p=a,b=min(D);Z=[]
+  while (a,b)in D:
+   D.remove((a,b));Z.append(a);a,b=b,R[b][(R[b].index(a)-1)%len(R[b])]
+  assert (a,b)==p;yield Z
+if __name__=='__main__':
+ import base64,zlib
+ U=json.loads(zlib.decompress(base64.b64decode(open(sys.argv[1]).read())))
+ O=U['old'];D=U['drawn'];C=U['common'];E0=geometry(O)[1];E=geometry(D)[1]
+ phi=D['old_map'];M=O['image'];assert set(phi)==set(range(52)) and len(phi)==56
+ assert all(phi[a]!=phi[b]for a,b in E0)
+ assert E=={e(phi[a],phi[b])for a,b in E0}
+ assert len(set(phi[:29]))==len({phi[a]for a in M})==29
+ word(D,E,D['word9'],9);word(O,E0,O['word9'],9)
+ R={phi[s]for s in O['interface']}
+ A=[set(O['local_eq_only']),set(O['local_neq_only'])]
+ B=[{phi[z]for z in X}for X in A];F=[{phi[M[z]]for z in X}for X in A]
+ S0=B[0]&F[1];S1=B[1]&F[0]
+ assert set(phi[:29])&{phi[a]for a in M}==R|S0|S1
+ assert len(R)==len(S0)==len(S1)==2 and not (R&S0 or R&S1 or S0&S1)
+ needed={(x,)for x in R}|{e(s,t)for s,t in product(S0,S1)}
+ assert set(tuple(a)for a,w in C['minimal'])==needed
+ for A,w in C['minimal']:
+  word(D,E,w,9);assert {u for u in range(52)if w[u]==0}==set(A)
+ # The source's checked branch rule excludes every non-root shared-only
+ # support that does not meet both S0 and S1. Thus these words are exact
+ # minimal supports among supports living entirely on the six shared marks.
+ print('native 52/264, sheets',[len(x)for x in D['pages']],'; six true overlapping sites')
+ print('exact minimum shared-only supports',sorted(needed))
+ for J in U.get('apertures',[]):
+  T=geometry(J)[1];word(J,T,J['word9'],9)
+  assert T==E|{(u,52)for u in J['neighbors']}
+  H=set(J['neighbors']);assert all(set(z)&H for z in needed)
+  print('native 53-vertex aperture, edges',len(T),'; all shared-only supports hit')
+```
+
+```text
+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
+```
