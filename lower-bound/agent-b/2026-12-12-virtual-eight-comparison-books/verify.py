@@ -76,3 +76,19 @@ for h in (0,1):
     assert G[h]=={edge(L[u],L[v])for L in C for u,v in Q[h]}|({f}if h==1 else set())
 assert k['n']==18 and len(G[0]|G[1])==80
 print('Receiver-only geometry: one physical comparison on a true two-root 18/80 mount.')
+
+# Every edge-deleted word covers its whole orbit under the displayed tile
+# permutations; the common root edge is fixed and the two tracks stay separate.
+RR={edge(*f):w for f,w in B['critical']}
+fixed=edge(M[0][a],M[0][b])
+rep={fixed}|{edge(M[0][u],M[0][v])for u,v in H}
+for u in tips:
+    track={edge(M[i][u],M[j][u])for i,j in combinations(range(5),2)}
+    k,=set(RR)&track
+    rep.add(k)
+assert set(RR)==rep and len(rep)==100
+for f,w in RR.items():
+    assert f in A and w[f[0]]==w[f[1]]
+    word(A-{f},w,87,9)
+assert all(sum(u in f for f in A)>=9 for u in range(87))
+print('87/506 is edge-critical: 100 explicit nine-words, covering all 506 edges by label symmetry.')
