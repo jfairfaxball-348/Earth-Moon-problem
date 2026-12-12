@@ -1,0 +1,21 @@
+# Sparse eight-chromatic donors with one real hinge
+
+This develops a donor for the [alternating-rim Hall interface](alternating-linkage.md). A dense binary host cannot accept a **disjoint** guest of this type except by already yielding the guest joined to K₂. The goal here is a guest where one real old site can be shared geometrically, without introducing an untouched K₇ elsewhere in the guest.
+
+**Native certificates:** 31/121, 38/148 and 45/175 are exactly eight-chromatic, and every literal K₇ contains the same marked site. In each saved chart the two ends of the last split are separated on at least one individual sheet after deleting that hinge. Orders are vertices/edges. No Hall mount or ten-colour witness is claimed.
+
+## Construction and proof
+
+Start with a drawn K₅ joined to C₅. Mark a hub h for which every K₇ has an h-spoke on both sheets. For each step split h into x and y, placing its old page-0 spokes at x and page-1 spokes at y, and place a fresh K₈ minus xy on the two split sites. The K₈-minus-edge block is drawn on both sheets. On each sheet it meets the old part in only one nonisolated site, so the union is planar by a vertex sum.
+
+In a seven-colouring of K₈ minus xy its two gap ends agree. Identifying the split ends would seven-colour the old rank-eight graph, so the new graph needs eight colours. An old eight-word extends by giving the ends the old hub colour and giving the other six vertices different colours, avoiding that hue.
+
+Splitting h destroys every old K₇: neither split site retains all six spokes of one. No clique uses interior vertices from both summands. In the new block the only two K₇s share all six vertices other than x,y; mark a new one whose spokes to the other five include both pages. The same block can be reused indefinitely. Each step adds seven sites and 27 edges. With s stages the graph has order 10+7s and 40+27s edges. Identifying the final h with an old hub of the binary selector saves its two mandatory rim-bank contacts; the added edge count minus six times the added vertex count is just 4−s. Thus three stages fit even with only one unit of overall planar slack in the host. That count is a necessary check, not a planarity assertion.
+
+As a separate terminal option, replace the very last K₈-minus-edge block by K₅ joined to C₅ with one hub–hub edge xy deleted. It is a cut of a rank-eight graph so its ends agree in any seven-word; the same split proof and explicit eight-word construction apply. That deleted edge belonged to every K₇ of the final block, so now the whole graph is **K₇-free**, with unbounded order and asymptotic edge/vertex ratio 27/7. Certificates include 47/187 and 54/214. These pass the global double-apex count, but the terminal subgraph rules out adding two adjacent universal vertices to these particular capped donors. Indeed, the terminal block plus the two new apices would be (K₇ minus one hub–hub edge) joined to C₅. Remove one endpoint of the missing hub edge and the other eleven sites contain K₆ joined to C₅. The removed hub sees the entire rim. Its spokes to any two nonadjacent rim sites must lie on opposite sheets: otherwise their shared-sheet contraction adds the rim chord on the remaining sites, creating K₉ with the intermediate rim site and six other hubs. The nonadjacency pairs of the rim themselves form an odd cycle, making that assignment impossible. Thus the qualification is hereditary, not just a global count.
+
+## Geometry screen for the shared hinge
+
+After folding the two opposite old rim pairs to two apices (the dense-layer linkage lemma), delete the shared h from the guest side of the quotient. If the last split ends can still be joined on *both* sheets within their new block after h is removed, contracting those paths recovers the preceding rank-eight donor under the two apices. That donor has a literal K₇, yielding a forbidden K₉. So merely having every K₇ meet h is not sufficient: the last block has to keep at least one split-end gap quiet off h. The receipts choose that geometry before attempting mounting.
+
+Run `python -S verify.py` and `python -S check_linkage.py`. They use only the standard library, reconstruct the operations, check the required adjacencies and eight-words, and replay every recorded final rotation.
