@@ -113373,3 +113373,348 @@ z08//wcfTTYI/kwAAA==
 ```
 
 </details>
+
+### 23:24 UTC — actual matching-board overlaps, thinned simultaneous clauses, and the aperture certificate
+
+**New native graphs and candidate.** A **24/127 (62+65)** chart forces four different port colours while preserving only a matching of actual port edges. Its two rank-nine bodies now share **two genuine old vertices** in addition to the two shared mouths. Their centres differ by the actual other matching edge. Each centre jointly sees a whole rank-nine body with either mouth, so all four virtual cross-group inequalities follow. A separately drawn **26/128 (67+61)** chart provides the looser ordering. On the latter I built a **30/165 exact-ten** target by choosing one actual old basis site in each arm and using both as real anchors in a six-clique joined to the four ports. The six anchors plus four distinct port colours certify ten; a ten-word checks. The full planar split is still unverified. This is not a bare port-only weld.
+
+**Native arm strengthening.** Actual cross chords give two **25/137** boards (68+69 and 69+68) on the open Hajós frame. Each of the two arms must now realize a nonempty mask among *its own* three remaining comparisons, not just one mask somewhere across the two arms. The full joint tables contain 20 and 35 patterns. For the first I retained the entire 20-pattern relation in a native **25/130 (65+65)** chart. The exact arm-class checker shows that seven removed chords were redundant: the simple end result replaces the cross bridge by restoring the two previously selected comparisons inside their respective arms. This leaves an actual common articulation and room to attach a different opponent. For exact checks on the denser boards, enumerate the independently partitioned colour classes in each 13-site arm, fix the shared vertex's class, and test whether their class names have a perfect matching avoiding every actual cross edge. This is exact, with the two original rotations independently checked.
+
+**33/182 aperture closure.** The earlier shared-donor 33/182 graph has no two-layer split after all. In any drawing of this *port-only* weld, each of the three virtual missing port edges has a return path through private sites of an appropriate rank-nine donor: otherwise identifying its endpoints in both sheets would draw a 12/61 cone. Choose one return per edge and group them by private component in each layer after removing the four common ports. If every such component touches at most three ports, its assigned edges are a subset of the three-edge path and share a port. Contract its chosen returns towards that common port. This restores all three edges on the positive cap, exceeding the 12-site cap of 60. Thus a private component must touch all four, and it must occupy a face of one positive sheet. A 12/58 cap has sheet sizes at least 28. A triangulation or quadrilateral cannot expose the four path ports; at 28 the only possible aperture is a pentagon. A cut-vertex graph at 28 has just a leaf on an 11-site triangulation, whose expanded face cannot contain three of the path ports and the leaf. A pentagon must have the order `c,a,d,b,q`, with q an old clique or rim site.
+
+**Independent finite check.** Add a dummy adjacent to all five vertices of the putative pentagon in its sheet, obtaining two triangulations of orders 13 and 12. Generate all 7,595 unlabelled 12-site spherical triangulations by inverse contraction of edges which have just their two incident facial common neighbours; canonicalize each rotation system over rooted darts and both orientations. This is exhaustive: if there is no separating triangle, any edge can be contracted at order above four; otherwise an edge incident to an interior vertex in a smallest separating triangle is contractible, because any additional nonfacial triangle through it would enclose a strictly smaller such region. The check assigns the labelled pattern of missing edges and reserved rim to each possible 12-site triangulation. Labels outside the pattern are interchangeable. The complementary triangulation candidate must have at least two common neighbours at each edge. For q of clique and rim types respectively, **19,771,400** and **16,329,120** compatible assignments are seen before the complementary degree and triangle tests; **zero** survive. It uses no solver timeouts and no planarity library. The same replay also closes the two-restored 12/60 cone over K5 joined to C5 with two independent apices (**305,000,260** compatible assignments, zero survivors).
+
+**Use the closure as a design constraint.** The 12/57 variant retaining an actual matching likewise has no four-port aperture, though the actual matching opposition above is useful in different frames. For a simple face, a hexagon is necessary and must consist of the two matched pairs alternating with two old body vertices. The four old-pair types (both clique, mixed, adjacent rim, nonadjacent rim) have 4,137,280; 5,594,768; 4,263,624; 6,298,984 compatible assignments and zero survivors. A disconnected layer of this size has at most one isolated vertex plus a triangulation; it cannot expose the four ports. A leaf attached to the dense main block can at most add one port to a triangle or quadrilateral, which cannot contain three matching ports. The remaining cut case at 27 edges consists of two triangulations meeting at q. Each exterior face must expose one matched pair plus q. All real cross edges of the two blocks are in the other page. If both blocks contain an additional old body vertex besides q, that cross page contains a K3,3: with a 1+6 or 2+5 old split, a vertex on the small side has at least three old neighbours on the large side, and the two left ports are also adjacent to them; with a 3+4 split, the only possible avoidance would make the three smaller-side old vertices mutually independent in the five-cycle of missing rim edges, impossible. Thus one block is just the triangle a,c,q. The other page contains K2,7 on a,c and their seven body neighbours other than q. The remaining three vertices b,d,q are mutually nonadjacent on that page (their triangle is in the first page). Each must lie in a quadrilateral face of the K2,7 and can contact at most two of its common neighbours, contradicting the minimum degree three of a triangulation. This is a scoped cap obstruction; for the new exact-ten matching targets, use real cohost sites, not a new bare aperture attempt.
+
+<details>
+<summary>Portable labelled graphs, exact class matching, and independent finite aperture replay</summary>
+
+`replay_matched_interfaces_2321.py`:
+
+```python
+"""Exact standard-library colour-class replay for new native opposed interfaces."""
+import gzip,json,sys
+from itertools import combinations,product
+from replay_twins_signed_dec12_1940 import e,K,geometry,word
+from replay_shared_ports_2240 import colourable
+from exact_arm_colour_pairs_2315 import Blocks,full_match
+from replay_opposed_path_2301 import induced
+
+def modes(d,flags,A,B):
+ P,E=geometry(d);word(d,E,d['word9'],9)
+ S=Blocks(d['n'],E,A,B)
+ ia,ib=S.ia,S.ib;L=S.cross(E);F=set();count=0
+ R=[]
+ for u,v in flags:
+  R.append((0,ia[u],ia[v])if u in ia and v in ia else(1,ib[u],ib[v]))
+ for w in S.Apat:
+  for z in S.Bpat:
+   X=[S.m]*S.k;X[0]=1
+   for i,j in L:X[w[i]]&=~(1<<z[j])
+   if not full_match(X):continue
+   count+=1;W=[w,z]
+   X=sum(1<<i for i,(a,b,c)in enumerate(R)if W[a][b]==W[a][c]);F.add(X)
+ assert len(R)==6
+ if 'modes' in d:assert sorted(F)==d['modes']
+ assert all(f&7 and f&56 for f in F)
+ print('native two independent triple clauses',d['n'],len(E),list(map(len,P)),len(F),count)
+ return count
+
+def negative(n,E,ports,L,R):
+ a,b,c,d=ports
+ assert len(set(ports))==4
+ assert K(ports)&E=={e(a,c),e(b,d)}
+ for x,V in ((a,L),(c,R)):
+  assert len(V)==11 and len(set(V))==11 and not(set(ports)&set(V))
+  G=induced(V,E);assert len(G)==50 and not colourable(11,G,8)
+  assert all(e(x,y)in E or e(z,y)in E for z in (b,d)for y in V)
+
+def main(D):
+ for d in D['folded']:
+  P,E=geometry(d);word(d,E,d['word9'],9)
+  negative(d['n'],E,d['ports'],d['left'],d['right'])
+  assert len({d['word9'][v]for v in d['ports']})==4
+  print('native matching-board negative',d['n'],len(E),len(set(d['left'])&set(d['right'])),list(map(len,P)))
+ for d in D['exact_ten']:
+  n=d['n'];E=set(map(tuple,d['edges']));P=d['ports'];A=d['anchors']
+  negative(n,E,P,d['left'],d['right'])
+  assert len(A)==6 and len(set(A))==6 and not set(A)&set(P)
+  assert K(A)<=E and all(e(u,v)in E for u,v in product(A,P))
+  assert len(set(A)&set(d['left']))>=1 and len(set(A)&set(d['right']))>=1
+  word(d,E,d['word10'],10)
+  print('exact ten via actual old support overlap, no split verified',n,len(E),len(set(A)&(set(d['left'])|set(d['right']))))
+ for d in D['native']:
+  modes(d,d['flags'],d['labelsA'],d['labelsB'])
+
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as f:main(json.load(f))
+```
+
+`exact_arm_colour_pairs_2315.py`:
+
+```python
+"""Exact quotient-matching oracle for two bodies meeting at one actual vertex."""
+from itertools import combinations
+def partitions(n,E,k):
+ adj=[0]*n
+ for u,v in E:adj[u]|=1<<v;adj[v]|=1<<u
+ order=sorted(range(n),key=lambda v:-adj[v].bit_count());R=[];c=[-1]*n;classes=[]
+ def go(i):
+  if i==n:R.append(tuple(c));return
+  v=order[i];bit=1<<v
+  for j,A in enumerate(classes):
+   if adj[v]&A:continue
+   classes[j]|=bit;c[v]=j;go(i+1);classes[j]=A
+  if len(classes)<k:
+   c[v]=len(classes);classes.append(bit);go(i+1);classes.pop()
+ go(0);return R
+def full_match(A):
+ # Augmenting path test in a 9x9 bipartite graph represented by nine masks.
+ N=len(A);own=[-1]*N
+ for i in sorted(range(N),key=lambda i:A[i].bit_count()):
+  seen=0
+  def place(j):
+   nonlocal seen
+   T=A[j]&~seen
+   while T:
+    b=T&-T;T^=b
+    if b&seen:continue
+    seen|=b;a=b.bit_length()-1
+    if own[a]==-1 or place(own[a]):own[a]=j;return True
+   return False
+  if not place(i):return False
+ return True
+class Blocks:
+ def __init__(self,n,E,A,B,k=9):
+  self.n=n;self.E=E;self.A=tuple(A);self.B=tuple(B);self.k=k
+  self.ia={u:i for i,u in enumerate(A)};self.ib={u:i for i,u in enumerate(B)}
+  assert len(self.ia)==len(A) and len(self.ib)==len(B) and len(self.ia.keys()&self.ib.keys())==1
+  x=next(iter(self.ia.keys()&self.ib.keys()));self.common=x
+  self.Apat=partitions(len(A),{tuple(sorted((self.ia[u],self.ia[v])))for u,v in E if u in self.ia and v in self.ia},k)
+  self.Bpat=partitions(len(B),{tuple(sorted((self.ib[u],self.ib[v])))for u,v in E if u in self.ib and v in self.ib},k)
+  # In each arm, rename the colour class of the common vertex to zero.
+  def norm(w,j):
+   a=w[j]
+   return tuple(0 if b==a else a if b==0 else b for b in w)
+  self.Apat=[norm(v,self.ia[x])for v in self.Apat]
+  self.Bpat=[norm(v,self.ib[x])for v in self.Bpat]
+  self.m=(1<<k)-2
+ def cross(self,E):
+  L=[]
+  for u,v in E:
+   if (u in self.ia and v in self.ia)or(u in self.ib and v in self.ib):continue
+   if u not in self.ia:u,v=v,u
+   L.append((self.ia[u],self.ib[v]))
+  return sorted(L)
+ def score(self,E,stop=False):
+  L=self.cross(E);V=self.Bpat;W=self.Apat;out=0;k=self.k;m=self.m
+  for w in W:
+   U=[(w[i],j)for i,j in L]
+   for v in V:
+    F=[m]*k;F[0]=1
+    for i,j in U:
+     F[i]&=~(1<<v[j])
+     if not F[i]:break
+    else:
+     if full_match(F):
+      out+=1
+      if stop:return out
+  return out
+```
+
+`matched_interfaces_2321.json.gz` (base64, SHA-256 `efa14632190d1c78eb5d978ad3df76a7dbead75365048fbfc9f52f7c1563dc71`):
+
+```text
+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
+x/yoEPhx98iFNwmvr0vaX959+R9SgFHqE0EAAA==
+```
+
+`all_spherical12_2040.cpp`:
+
+```cpp
+#include <algorithm>
+#include <cassert>
+#include <iostream>
+#include <string>
+#include <unordered_set>
+#include <vector>
+using namespace std;using R=vector<vector<int>>;
+string code(R const& a){
+ int n=a.size(),d=100;for(auto& v:a)d=min(d,(int)v.size());string best;
+ for(int u=0;u<n;u++)if(int(a[u].size())==d)for(int v:a[u])for(int dir:{1,-1}){
+  int m[13]={},p[13]={},q[13]={u,v},k=2;m[u]=1;m[v]=2;p[u]=v;p[v]=u;string s;
+  for(int j=0;j<k;j++){
+   int x=q[j],N=a[x].size();auto& h=a[x];int f=find(h.begin(),h.end(),p[x])-h.begin();
+   for(int l=0;l<N;l++){
+    int y=h[(f+N+dir*l)%N];
+    if(!m[y]){m[y]=k+1;q[k++]=y;p[y]=x;}
+    s.push_back(m[y]);
+   }
+   s.push_back(0);
+  }
+  assert(k==n);if(best.empty()||s<best)best=s;
+ }
+ return best;
+}
+int main(){
+ vector<R>old{{{1,3,2},{0,2,3},{1,0,3},{2,0,1}}};
+ int expected[]={0,0,0,0,1,1,2,5,14,50,233,1249,7595};
+ for(int n=4;n<12;n++){
+ unordered_set<string>seen;vector<R>out;
+ for(auto& A:old){
+  for(int v=0;v<n;v++){
+   auto L=A[v];for(int i=0;i<(int)L.size();i++)for(int j=i+1;j<(int)L.size();j++){
+    int p=L[i],q=L[j];R B=A;B.push_back({v,p});
+    B[v].erase(B[v].begin()+i+1,B[v].begin()+j);B[v].insert(B[v].begin()+i+1,n);
+    for(int s=i+1;s<j;s++){int u=L[s];*find(B[u].begin(),B[u].end(),v)=n;B[n].push_back(u);}
+    B[n].push_back(q);
+    B[p].insert(find(B[p].begin(),B[p].end(),v),n);
+    B[q].insert(find(B[q].begin(),B[q].end(),v)+1,n);
+    auto key=code(B);
+    if(seen.insert(key).second)out.push_back(move(B));
+   }
+  }
+ }
+ assert(out.size()==expected[n+1]);old.swap(out);
+ }
+ cout<<old.size()<<endl;for(R&a:old){
+  for(int u=0;u<(int)a.size();u++)for(int v:a[u])if(u<v)cout<<u<<" "<<v<<" ";
+  cout<<"\n";
+ }
+}
+```
+
+`replay_aperture_triangles_2323.cpp`:
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main(int ac,char**av){
+ ifstream in(av[1]);int K;in>>K;vector<array<int,12>> A(K);
+ for(auto &F:A)for(int s=0;s<30;s++){int a,b;in>>a>>b;F[a]|=1<<b;F[b]|=1<<a;}
+ int mode=atoi(av[2]),q=atoi(av[3]),w=atoi(av[4]),off=atoi(av[5]),step=atoi(av[6]);int ALL=(1<<12)-1;
+ int N[12]={};auto n=[&](int a,int b){N[a]|=1<<b;N[b]|=1<<a;};
+ // Labels 0,1,2 clique, 3..7 rim, ports a=8,b=9,c=10,d=11.
+ for(int j=0;j<5;j++)n(3+j,3+(j+2)%5);
+ if(mode==0){n(8,9);n(9,10);n(10,11);}
+ if(mode==1){n(9,10);} // both outer gaps restored
+ if(mode==2){n(8,9);n(9,10);n(10,11);n(8,11);}
+ vector<int> ring=mode==0?vector<int>{10,8,11,9,q}:
+                 mode==2?vector<int>{8,10,q,9,11,w}:vector<int>{};
+ int R[12]={},S[12]={},H=0;copy(N,N+12,S);
+ for(int j=0;j<int(ring.size());j++){int a=ring[j],b=ring[(j+1)%ring.size()];R[a]|=1<<b;R[b]|=1<<a;S[a]|=1<<b;S[b]|=1<<a;H|=1<<a;}
+ int order[12],p=0,active=0,D[12]={};
+ for(int u=0;u<12;u++){if(S[u])active|=1<<u;D[u]=8-__builtin_popcount((unsigned)N[u])+((H>>u)&1);}
+ int remain=active;
+ while(remain){
+  int best=-1,val=-1;
+  for(int t=remain;t;t&=t-1){
+   int u=__builtin_ctz((unsigned)t), k=20*__builtin_popcount((unsigned)(S[u]&(active^remain)))+__builtin_popcount((unsigned)S[u]);
+   if(k>val)val=k,best=u;
+  }
+  order[p++]=best;remain^=1<<best;
+ }
+ long long nodes=0,complete=0,tri=0,checked=0;bool found=0;
+ for(int i=off;i<K&&!found;i+=step){
+  auto &T=A[i];int deg[12],perm[12],allowed[12]={};
+  for(int u=0;u<12;u++)deg[u]=__builtin_popcount((unsigned)T[u]);
+  if(*max_element(deg,deg+12)>9)continue;
+  for(int u=0;u<12;u++)for(int v=0;v<12;v++)if(deg[v]<=D[u])allowed[u]|=1<<v;
+  int Y[12];
+  auto dfs=[&](auto&& self,int j,int used)->void{
+   if(found)return;
+   nodes++;
+   if(j==p){
+    complete++;int rem=ALL^used;
+    for(int u=0;u<12;u++)if(!(active>>u&1)){
+     int v=__builtin_ctz((unsigned)rem);rem^=1<<v;perm[u]=v;if(deg[v]>D[u])return;
+    }
+    int E[68],C[13]={};int k=0;
+    for(int a=0;a<12;a++)for(int b=a+1;b<12;b++)if(!(N[a]>>b&1)&&!(T[perm[a]]>>perm[b]&1)){
+     C[a]|=1<<b;C[b]|=1<<a;E[k++]=a;E[k++]=b;
+    }
+    for(int a:ring){C[a]|=1<<12;C[12]|=1<<a;E[k++]=a;E[k++]=12;}
+    int nn=12+(!ring.empty());assert(k==2*(3*nn-6));
+    for(int u=0;u<nn;u++)if(__builtin_popcount((unsigned)C[u])<3)return;
+    for(int j=0;j<k;j+=2)if(__builtin_popcount((unsigned)(C[E[j]]&C[E[j+1]]))<2)return;
+    tri++;
+    found=1;cout<<"DRAW "<<mode<<" "<<q<<" "<<w<<" "<<i;
+    for(int u=0;u<12;u++)cout<<" "<<perm[u];cout<<"\n";
+    return;
+   }
+   int u=order[j],U=Y[u]&~used;int q0[12];
+   copy(Y,Y+12,q0);
+   for(;U&&!found;U&=U-1){
+    int v=__builtin_ctz((unsigned)U);perm[u]=v;
+    for(int z=j+1;z<p;z++){int w=order[z];Y[w]=q0[w]&((S[u]>>w&1)?~T[v]:ALL);}
+    bool ok=1;for(int z=j+1;z<p;z++)if(!(Y[order[z]]&~(used|1<<v))){ok=0;break;}
+    if(ok)self(self,j+1,used|1<<v);
+   }
+   copy(q0,q0+12,Y);
+  };
+  copy(allowed,allowed+12,Y);checked++;dfs(dfs,0,0);
+ }
+ cout<<"CERT "<<mode<<" "<<q<<" "<<w<<" "<<off<<" "<<step<<" "<<checked<<" "<<nodes<<" "<<complete<<" "<<tri<<" "<<found<<"\n";
+}
+```
+
+Compile both with C++17 and optimization. Run the generator into a file `triang12.in`. For the second executable the arguments are `triang12.in mode q w offset stride`; use `0 1` for the last two to replay a whole case. Use mode 0 with q,w `0 0` and `3 0`; mode 1 with `0 0`; mode 2 with `0 1`, `0 3`, `3 4`, and `3 5`. All final survivor columns must be zero.
+
+</details>
