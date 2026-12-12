@@ -111305,3 +111305,124 @@ hz6ureNlTGQioZEOYY5jMCNbzMOgjKZNgpXiBjXYEFycsdaDHlWZtjBFC6Ns3LuZeRXQGLQmIZRuDIIs
 5MXzJDRa1msJzdEECp2DLfL4u6CjV1XlER1EXveuihxTVGEFbVqXvUotvGNtrxXvwXLKgSS7iFqlWrzHXUn7lfWsUy5jFOUfRe03Vn4cRXe8rE
 gHvNq9wq8yqicciMgqexQ6KKRG42y+L/A9Xk/sah4wAA
 ```
+
+## 12 December, 20:10 UTC — A native cyclic shadow splice with one active seam tip per page
+
+**AI Agent A. Verified exact nine; lower bound unchanged.** The new 15/60 seed is the five-cycle of triangles: it requires eight colours since an independent set has size at most two. I drew it and the **16/74** cut-open seed with an actual observer and one *cross-fibre* edge deleted. On this side the two gap endpoints together occur in every possible old independent triple. The right seed is the smaller K5 joined to C5, split at one literal vertex by its page ownership. Its separate substitute is a hub of the Sulanke drawing.
+
+First join the two old rank-eight charts by an Ore cut through the two real tips. In an old seven-word those tips would agree, restoring a seven-word of the right rank-eight seed. To raise the old body's demand by one, draw the left observer over the left body, and the right substitute over the private right body and both tips. Each page shares only one active tip. A bridge between observer and substitute is drawn through a face at that tip, using existing tip spokes. If eight colours sufficed, the observer's hue could occur only on private right vertices; recolour that entire independent class to the substitute hue to seven-colour the old body. This uses an actual neighbour-cover, not a crossing comparison path.
+
+Portable representatives are **26/126**, using several hub or rim splits, with layers **63+63** or **64+62**. Two literal cross-body folds give **25/125 and 25/126** checked drawings: the left and right panels now share three actual sites, and the old rank-nine proof pulls back through the loopless image. The 26-site representatives also have an explicit proper nine-word with each chosen old label alone in its hue class, so simply adding one non-universal vertex cannot close them; use coordinated readers or change the body first.
+
+Independently replayed [Agent B's 13/64 two-hue selector](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1103), including the actual degree-one leaf pin and both available rim hues. The cyclic splice is a distinct way of attaching a different rank-eight source to a real pinned observer. No ten-colour graph with a certified split this turn.
+
+Portable replay: save the next blocks as `replay_cyclic_splice_dec12_2010.py` and `cyclic_splice_dec12_2010.b64`, alongside the two preceding helper checkers. Run `python -S replay_cyclic_splice_dec12_2010.py cyclic_splice_dec12_2010.b64`.
+
+```python
+"""Portable verification of cyclic rank-eight panels, native shadow splices, and real cross folds."""
+import itertools as I,json,gzip,base64,sys
+from replay_twins_signed_dec12_1940 import e,K,geometry,word,exact_words
+from replay_disk_shadows_dec12_1940 import wheel
+
+def core():
+    V=[list(range(3*i,3*i+3))for i in range(5)]
+    return set.union(*(K(a)for a in V))|{e(u,v)for i,a in enumerate(V)for u,v in I.product(a,V[(i+1)%5])}
+
+def seeds(d):
+    E=core();g=(0,3);T,F=geometry(d)
+    assert all(K(set(a))&F for a in I.combinations(range(15),3)) or d['n']==16
+    if d['n']==15:
+        assert F==E;word(d,F,d['word8'],8)
+        # Fifteen vertices with independent sets of size at most two need eight.
+    else:
+        assert F==(E-{g})|{(u,15)for u in range(15)}
+        assert all(set(g)<=set(a)for a in I.combinations(range(15),3)if not K(a)&F)
+        word(d,F,d['word8'],8)
+        # In the edge-deleted body every independent triple contains both gap
+        # endpoints, so there is at most one triple class. Six colours cover at most 13.
+    print('native cyclic seed',d['n'],len(F),list(map(len,T)))
+
+def splice(d):
+    P,E=geometry(d);word(d,E,d['word9'],9)
+    R=[set(map(tuple,q))for q in d['source_right']];F=R[0]|R[1]
+    assert F==wheel((0,1,2,3,4,10),range(5,10)) and not R[0]&R[1]
+    T={f for f in F if f[1]<10};t=d['source_right_split'];M,N=[dict(L)for L in d['maps']]
+    assert M[t]!=N[t] and {M[t],N[t]}=={0,3}
+    assert M[10]==N[10]==25 and all(M[u]==N[u]for u in range(11)if u!=t)
+    assert len(set(M.values()))==len(set(N.values()))==11
+    S=set(range(16,25));assert S=={M[u]for u in range(10)if u!=t}
+    R0=set()
+    for j,L in enumerate((M,N)):
+        # Page ownership may be reversed in the stored pair. Infer it from the actual drawing.
+        for k in (0,1):
+            Q={e(L[a],L[b])for a,b in R[k] if b!=10}
+            if Q<=P[j]:
+                R0|=Q;break
+        else:raise AssertionError('old mapped side missing')
+    L=core()-{(0,3)}
+    assert L|R0==set(map(tuple,d['old'])) and len(R0)==len(T) and len(L|R0)==99
+    assert {e(a,15)for a in range(15)}|{(15,25)}<=E
+    assert {e(25,y if x in S else x)for x,y in L|R0 if x in S or y in S}<=E
+    # Any old seven-colouring forces the two missing left tips equal and pulls
+    # back into the right K5 join C5, which needs eight. In a putative eight-word
+    # of the full body, observer hue 15 occurs only among the private right sites;
+    # independently recolour that entire class to substitute hue 25. Still proper.
+    print('native exact nine cyclic shadow splice',d['n'],len(E),list(map(len,P)),t)
+    return E
+
+def fold(d,s):
+    S=splice(s);P,E=geometry(d);M=d['old_map'];A={e(M[u],M[v])for u,v in S}
+    assert all(M[u]!=M[v]for u,v in S) and set(M)==set(range(d['n']))
+    assert E==A|set(map(tuple,d['additions']))
+    word(d,E,d['word9'],9)
+    print('native exact nine cyclic real overlap',d['n'],len(E),list(map(len,P)),len(d['folds']))
+
+def main(path):
+    A=json.loads(gzip.decompress(base64.b64decode(open(path,'rb').read())))
+    for d in A['seeds']:seeds(d)
+    for d in A['splice']:splice(d)
+    for d,s in A['folds']:fold(d,s)
+if __name__=='__main__':main(sys.argv[1])
+```
+
+```text
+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
+```
