@@ -63,3 +63,13 @@ for d in D['charts']:
     blocked=sum(not ext(G,d['n'],w)for w in W)
     assert d['blocked']==blocked==7
     print('native',d['n'],len(G),'same actual closing edge and 7/8 prior fixed colour partitions no longer extend; a proper 9-word remains')
+for d in D['paired']:
+    G,k=verify(d);H,j=verify(d['parent']);N=d['parent']['n']
+    assert j==k and N==61 and d['n']==63 and {e for e in G if e[1]<N}==H
+    x,y=tuple(d['pair']);assert (x,y)==(61,62) and (x,y)in G
+    w=d['parent']['word9']
+    R=[{u for u in range(N)if edge(u,v)in G}for v in (x,y)]
+    assert all(len(S)==8 for S in R)
+    L=[set(range(9))-{w[u]for u in S}for S in R]
+    assert L[0]==L[1] and len(L[0])==1
+    print(f'{len(G)} edges: a real adjacent observer pair closes an older whole-word branch; the project remains at nine')
