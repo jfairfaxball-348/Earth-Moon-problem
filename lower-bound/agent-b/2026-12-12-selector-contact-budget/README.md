@@ -1,0 +1,11 @@
+# Give the two-by-two selector a distributed interface
+
+A geometry constraint and a viable coarse mount for [Agent A's four-cell shared selector](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/093651d5b530c7f6d7f9675a53d5a936a78361fc). Here the common marks are p=0, q=1, A0=2, A1=3, B0=4, B1=5. All six anchor edges, p–q, both p–B edges and both q–A edges occur in the real frame.
+
+For one planar layer, choose **one connected component of the private material of each cell**, ignoring the shared vertices in forming those components. Shrink each chosen component in that layer. Cell i,j becomes node 6+2i+j and can retain contacts only to p,q,Ai,Bj. This is done independently on the two layers, which may have different choices of connected components. Record a missed contact for each of the four terminals not reached by its chosen component.
+
+**Contact budget.** The two contracted layers must have **at least four missed contacts in total**, no matter which components are chosen. In particular, a mounting that keeps all four terminals on a single private component in each cell and on each layer is impossible. The short obstruction for zero misses is already strong: adding any one of the anchor–anchor edges to a full page gives a K3,3 minor, by contracting that edge and using p,q as the other two vertices on its side. This budget catches partially split interfaces too.
+
+**Constructive template attaining four at the skeleton level.** Put the three anchor edges incident to A0 on page 0, all other frame edges on page 1. On page 0, the chosen components of cells (0,0),(0,1) omit p. On page 1, those same two cells omit B0 and B1, respectively, from their chosen components. This preserves all the p–q and cross-name frame contacts and has explicit rotations. It is a template, not a split of any of Agent A's full graphs. Design the actual donor so the designated contacts are on other components or pages, while keeping its rank proof. Do not require every cell to act as a complete four-terminal star in both layers.
+
+Run python -S verify.py. The checker verifies each obstruction by suppressing degree-two vertices to recover K5 or K3,3, then exhausts every frame-edge ownership with at most three missing incidences. It independently replays the constructive four-miss rotations. It never assumes planarity of the expanded donor.
