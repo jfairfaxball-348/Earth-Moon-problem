@@ -86,4 +86,13 @@ for mode in ('tutte','excluded_quotient'):
         cross=[(a,b)for a,b in S if (a in l)!=(b in l)]
         assert len(cross)==1 and 0 in cross[0]
     assert (d['n'],len(A))==((137,808)if mode=='excluded_quotient'else(152,856))
-    print(f'{d["n"]}/{len(A)} exact ten by the three-lobe matching obstruction; '+('global quotient excluded geometrically'if mode=='excluded_quotient'else'full split unverified'))
+    print(f'{d["n"]}/{len(A)} exact ten by the three-lobe matching obstruction; '+('global quotient excluded geometrically'if mode=='excluded_quotient'else'private-return geometry excluded (verification below)'))
+
+for groups in (GG,TT):
+    V=set(range(11));B=tile(groups)
+    for k in (3,4,5):
+        for X0 in combinations(sorted(V),k):
+            X=set(X0);Y=V-X
+            assert any(all(edge(u,v)in B for u in U for v in W)
+                       for U in combinations(sorted(X),3) for W in combinations(sorted(Y),3))
+print('957 literal cross-cut K3,3 checks per tile; the labelled separated-tail 152/856 also has the private-return obstruction')
