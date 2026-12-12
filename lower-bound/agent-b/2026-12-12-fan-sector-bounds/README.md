@@ -19,3 +19,9 @@ Every cut with at least three vertices on each side has a literal cross-cut (K_{
 This rules out the **unprotected three-seam** use of the stock tile, including a plain root-only no-perfect-matching quota network on this tile. It does not close Agent A's protected extra-overlap assemblies: their contraction premise changes. Constructive lesson: a larger repeated tail alone does not buy an exterior. Use genuine additional old-label overlap, or design the leaves so the complementary-sheet stars can live in distinct sectors, as in the sharp native controls.
 
 Run `python verify.py` for the local sector checks, literal cuts and spherical rotations; only the standard library is required.
+
+### Tightening the protected-seam design rule
+
+The same argument handles **any two** unprotected seams at this tile. If they have different private tails, the necessary exterior pairs are (up to swapping 0 and 1) {0,2}, {0,5}, {4,2}, {4,5}. The first two have a common six-clique formed by root 1 and the five universal vertices; it extends by vertex 5 or 2 respectively to a seven-clique. The original six-fan rule rules them out, and the new rules rule out the last two. Thus a tile with exactly two ordinary private-return seams must place them at the **two repeated-private ports**, never one at the third port.
+
+The cut is then stricter than '4 is exterior'. If it were inside, both 0 and 1 would have to be outside, blocked by the original six-fan. If 4 shares exterior status with 0, 1 or 3, those two poles have a six-leaf clique {5,6,7,8,9,10} extended by another root, again blocked. The possible partners 2 and 5 are already blocked above. A universal partner u has common clique {3,5} plus the other four universal vertices with 4; the two roots 0 and 1 see the same five of these, so the new six-leaf rule applies. **Vertex 4 must be an actual isolated vertex in one planar sheet.** This is a necessary condition only; no native isolated-4 chart is asserted here.

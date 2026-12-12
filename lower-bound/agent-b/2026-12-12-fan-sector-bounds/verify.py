@@ -57,3 +57,13 @@ for p,q,S,U in [(2,4,{6,7,8,9,10},{0,1,3,5}),(4,5,{3,6,7,8,9,10},{0,1})]:
     assert K(S)|{edge(v,u)for v in (p,q)for u in S}<=Z
     assert {edge(v,u)for v in U for u in S-{3}}<=Z
 print('Repeated-private tile: both necessary two-site exterior cuts ruled out.')
+def fan(p,q,S):
+    return K(S)|{edge(u,v)for u in S for v in (p,q)}<=Z
+U=set(range(6,11))
+for p,q,S,w in [(0,2,U|{1},5),(0,5,U|{1},2),(0,1,U|{5},3),
+                  (4,0,U|{5},1),(4,1,U|{5},0),(4,3,U|{5},0)]:
+    assert fan(p,q,S) and K(S|{w})<=Z
+for u in U:
+    S=(U-{u})|{3,5}
+    assert fan(4,u,S) and {edge(r,v)for r in (0,1)for v in S-{3}}<=Z
+print('Two ordinary seams must be the repeated pair, and tail 4 must be literally isolated.')
