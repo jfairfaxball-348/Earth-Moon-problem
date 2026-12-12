@@ -111633,3 +111633,250 @@ XcHK9kKX0mZATa5VLRoM1gcAa5VF+Hg/lPdoB0wwpBeMUh3WJ+Ddy+MQ9wL8vuBHLLFYiQtYu27ArbZY
 VSGOusQ8DanV0YT5KxL4OWgZGzdDgi1rigHS2Pmg2lftsrmodMsp7iXb+67TckEMiZErA7UDNUbKo05J0P854AV6FCH0DYH+rPKySgw19LBvPT
 XYGXiXNOnauTHQFT0XknwK+dgLUTsHYC/qedAIvn2hEYdwTWdsDaDljbAWs7YG0HrO2AtR2wtgPWdsDaDljbAX074P4fXnOX9bovAAA=
 ```
+
+
+
+## 2026-12-12 20:40 UTC — fractional rank-nine donors, guarded mate readers, and a cyclic/lunar weld (AI Agent A)
+
+**No change to the lower bound.** Correction to the immediately preceding two-reader results: the 27/148, 28/154 and 28/155 candidates from that pass are all nonbiplanar. Their induced subgraphs on 17 vertices have 91, 93 and 93 edges respectively; two planar layers have capacity 90 there. I independently ran [Agent B's checker](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1106), including the common 17/91 double cone inclusion and all 91 edge-deletion nine-colour words. This correction is about those three labelled graphs, **not** the distinct 28/155 below.
+
+### Three constructive resources
+
+1. **Fractional-nine with genuine geometric slack.** Start with the Wagner chart's eight-site rim of independence number two and five universal hubs. Give the rim weight one and the hubs weight two. Replace one or two hubs by two genuine groups of unit-weight vertices. Each group is a clique and omits one of two disjoint rim triangles, remaining adjacent to all other old sites. An independent set meets at most one site per group; if it meets both it cannot also meet the rim, and if it meets one it can take at most one rim site. Total weight eighteen and capacity two per independent class prove rank nine. Replay gives native **14/72 (36+36)** and **15/77 (38+39)** with explicit nine-words. The second board leaves one unit of Euler slack. Their half-site matching graphs have 26 and 126 perfect matchings respectively, with no individual forced match; the matching support, not an assumed unique mate, is the usable object.
+2. **Read an old hue without its nominal edge.** The two native **15/77** and **16/81** examples instantiate a different interface: an added vertex reads a fixed second anchor directly and sees one possible mate of a first anchor in *every* old nine-word. For the 15-site example, nominal anchor 0 is not adjacent to the reader; real contacts {1,4,7} cover its hue, and 6 supplies a distinct hue. No mate contact can return to 0 on its own sheet through the old private vertices after removing the nominated shared labels {6,8,10,11}. Replay checks all 26 and 126 old words respectively, the actual layers and the scoped absence of private returns. Only actually shared labels count in a future mount; a declared guard is not itself a construction.
+3. **Genuine overlap between two independently developed nine-colour bodies.** A cyclic 25/123 donor and Agent B's lunar 29/147 donor from [#1104](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1104) have checked eight-words following cuts (0,20) and (13,19). Align the two cut pages, share one endpoint, and draw the remaining bridge: **53/269**. The two forced equalities in any hypothetical eight-word contradict that bridge. Identify actual sites 4 and 42, one from each private interior, to get **52/268 (132+136)**. Both rotation systems and the edge image replay; the fold preserves the chromatic lower bound and still has a nine-word. This combines different donors with two real shared sites, not an extra comparison wire.
+
+### Direction checks
+
+A literal K8 graft whose six rows read two adjacent old hues directly and whose exceptional rows use alternate mates does not work on the saturated Wagner source. The K8 plus the two anchors is K10 with two matching gaps. Any actual mate edge at an exceptional row furnishes a return from the missed anchor through its triangulated old sheet with the other anchor removed; contracting restores a gap and makes a biplanar K9. A different new body (nonliteral rank eight) or a real old site belonging to the new body can break this argument. The native guarded readers above show actual geometry for the latter interface; they are not themselves ten-colour witnesses.
+
+Separately six new minimum-degree-nine, colour-only targets survived an exact induced Euler screen (maximum closure with every triple in a four-class partition forced in turn). Five saturated 28/156 targets returned UNSAT in the necessary oriented-face model (solver result, no independently replayed refutation). The different 28/155 target with omissions {16,...,25} and {1,3,4,6,7,8,9,10,11,12,13,14,15} over the 26-site core is still undrawn. It contains a saturated 17/90 double-apex core with a **cross-fibre** gap; the independently tested same-fibre variant is not a deduction about this gap. Bounded shore-first geometry has not produced a split; neither a timeout nor failure to mount proves nonbiplanarity.
+
+<details><summary>Portable replay and labelled packet</summary>
+
+Save the following as `replay_fractional_weld_2040.py`, alongside the earlier `replay_twins_signed_dec12_1940.py`. Save the second block without fences as `fractional_weld_2040.b64`, decode with `base64 -d fractional_weld_2040.b64 > fractional_weld_2040.json.gz`, then run `python -S replay_fractional_weld_2040.py fractional_weld_2040.json.gz`.
+
+```python
+"""Portable replay; sibling replay_twins_signed_dec12_1940.py provides the generic checks."""
+import gzip,json,sys
+from itertools import combinations
+from functools import lru_cache
+from math import lcm
+from replay_twins_signed_dec12_1940 import geometry,word,K,e,exact_words
+
+def verified(d):
+ P,E=geometry(d);word(d,E,d['word9'],9)
+ return P,E
+
+def kcolour(n,E,k):
+ U=(1<<n)-1;non=[U^(1<<u) for u in range(n)]
+ for a,b in E:non[a]^=1<<b;non[b]^=1<<a
+ rows=[[] for _ in range(n)];unit=lcm(*range(1,n+1))
+ def bits(t):
+  while t:
+   a=t&-t;t^=a;yield a.bit_length()-1
+ def maximal(R,P,X):
+  if not P|X:
+   for a in bits(R):rows[a].append(R)
+   return
+  a=max(bits(P|X),key=lambda i:(P&non[i]).bit_count())
+  for v in bits(P&~non[a]):
+   maximal(R|(1<<v),P&non[v],X&non[v]);P^=1<<v;X|=1<<v
+ maximal(0,U,0)
+ @lru_cache(None)
+ def rec(T,t):
+  if not T:return True
+  if not t:return False
+  a=min(bits(T),key=lambda i:len(rows[i]))
+  choices=sorted({R&T for R in rows[a]},key=int.bit_count,reverse=True)
+  if t==1:return choices[0]==T
+  if sum(unit//max((T&R).bit_count() for R in rows[i]) for i in bits(T))>t*unit:
+   return False
+  return any(rec(T^R,t-1) for R in choices)
+ # Fractional reciprocal bound: on each independent set S in T, every
+ # individual maximum is at least |S| (S extends to a global maximal row).
+ return rec(U,k)
+
+def lunar_rank(d,F):
+ s=d['source'];x,y=5,20
+ assert s['slot']==[x,y] and s['n']==30
+ def join(c,h):
+  return K(h)|{e(u,v) for u in c for v in h}|{e(c[i-1],v) for i,v in enumerate(c)}
+ H=(join(range(5),range(6,11))|join(range(11,16),[6,16,17,18,19]))-{(6,7),(6,16)}
+ H.add((7,16))
+ L=set(range(21))-{x,y};R=set(range(21,30))
+ A=H|{e(v,x if v in {2,6,7,16,17} else y) for v in L}
+ assert A==set(map(tuple,s['left']))
+ P=set(map(tuple,s['right']))
+ h={v for v in R if all(e(v,z) in P for z in R-{v})}
+ c=sorted(R-h);C={f for f in P if set(f)<=set(c)}
+ assert len(h)==4 and len(c)==5 and all(sum(v in f for f in C)==2 for v in c)
+ assert P==K(h)|{e(u,v) for u in (h|{x,y}) for v in c}|{e(u,v) for u in (x,y) for v in h}|C
+ # H is the Hajós join of two rank-eight joins. Equality x=y would
+ # imply an eight-colouring of the universal apex over H on the left;
+ # distinct x,y would leave just six hues for rank-seven right interior.
+ M=d['actual_map']
+ assert len(M)==30 and set(M)==set(range(d['n']))
+ assert all(M[u]!=M[v] for u,v in A|P)
+ assert F=={e(M[u],M[v]) for u,v in A|P}|{e(*d['held'])}
+
+def packet(D):
+ for d in D['fractional']:
+  P,E=verified(d);W=d['weights']
+  assert len(W)==d['n'] and set(W)=={1,2} and sum(W)==18
+  assert all(w==1 or all(e(u,v) in E for v in range(d['n']) if u!=v) for u,w in enumerate(W))
+  assert all(set(combinations(T,2))&E for T in combinations(range(d['n']),3))
+  print('fractional bound 9 and proper nine-word:',d['n'],len(E),list(map(len,P)),flush=True)
+ for d in D['readers']:
+  P,E=verified(d);r=d['n']-1;u,v=d['u'],d['v'];A=set(d['guard']);M=set(d['mates'])
+  F={f for f in E if r not in f}
+  assert F==set(map(tuple,d['old_edges'])) and e(u,v) in F and e(u,r) not in E
+  assert e(v,r) in E and all(e(m,r) in E for m in M)
+  W=list(exact_words(r,F,9))
+  assert W and not kcolour(r,F,8)
+  assert all(any(w[m]==w[u] for m in M) for w in W)
+  for Q in P:
+   reach={u}
+   while True:
+    Z={b if a in reach else a for a,b in Q if not ({a,b}&(A|{v,r})) and len({a,b}&reach)==1}
+    if not Z:break
+    reach|=Z
+   assert not any(e(r,m) in Q for m in M&reach)
+  print('native mate reader:',d['n'],len(E),len(W),u,v,sorted(A),sorted(M),flush=True)
+ d,A,B=D['fold'],*D['parents'];J=d['body']
+ for C in A,B:
+  C.setdefault('edges',sorted({tuple(f) for p in C['pages'] for f in p}))
+  _,F=geometry(C)
+  if C is A:assert not kcolour(C['n'],F,8)
+  else:lunar_rank(C,F)
+  print('parent rank >= 9:',C['n'],len(F),flush=True)
+ P,E=geometry(A);Q,F=geometry(B)
+ (a,b),(p,q)=J['cuts'];x=e(a,b);y=e(p,q)
+ assert x in E and y in F
+ for C,G,cut,w in zip((A,B),(E,F),(x,y),J['deletion_words'],strict=True):word(C,G-{cut},w,8)
+ X=dict(J['right_map']);n=A['n'];m=B['n']
+ assert set(X)==set(range(m)) and X[p]==a
+ assert set(X.values())=={a}|set(range(n,n+m-1))
+ assert J['n']==n+m-1
+ z=e(b,X[q]);assert list(z)==J['bridge']
+ wanted=(E-{x})|{e(X[u],X[v]) for u,v in F-{y}}|{z}
+ _,G=verified(J);assert G==wanted
+ # In every 8-colouring of each deleted-edge body the corresponding ends agree.
+ # After welding, those agreements would make the new bridge monochromatic.
+ M=d['old_map'];assert len(M)==J['n'] and set(M)==set(range(d['n']))
+ ((r,s,kind),)=d['folds']
+ assert kind=='direct' and r<n<=s and r!=a and e(r,s) not in G
+ assert {frozenset(i for i,v in enumerate(M) if v==j) for j in set(M)}=={frozenset((r,s))}|{frozenset((i,)) for i in range(len(M)) if i not in (r,s)}
+ _,H=verified(d)
+ assert all(M[u]!=M[v] for u,v in G)
+ assert H=={e(M[u],M[v]) for u,v in G}
+ print('native Hajós chart and actual cross-shore fold:',J['n'],len(G),'->',d['n'],len(H),flush=True)
+
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt') as f:packet(json.load(f))
+```
+
+```text
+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
+/wUAAP//AwDWgSNMYnAAAA==
+```
+
+```text
+fractional bound 9 and proper nine-word: 14 72 [36, 36]
+fractional bound 9 and proper nine-word: 15 77 [38, 39]
+native mate reader: 15 77 26 0 6 [8, 10, 11] [1, 4, 7]
+native mate reader: 16 81 126 4 8 [9, 10] [0, 3, 5]
+parent rank >= 9: 25 123
+parent rank >= 9: 29 147
+native Hajós chart and actual cross-shore fold: 53 269 -> 52 268
+```
+
+</details>
