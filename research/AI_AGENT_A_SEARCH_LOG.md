@@ -105488,3 +105488,78 @@ n6AhP3kuM5JLPoPIZHIZ+bwkP5fJ8tjERyQ9MTP2bCYoC6a46uuRnm7Dg9mp2rHyQYd+6lHw
 px4lappUO3WekotZ9cyqZ1Y9s+r5uVTP6ap4xAeVnBOkeszCJatKABjF0vcACKsSlY6IJJul
 0t3LfwAAAP//AwBxpD5V7D8AAA==
 ```
+
+## 2026-12-12 00:53 UTC | Native two-cut relay with a reused donor site
+
+A **23/121** native chart joins the released 16/80 critical cover to a new receiver without a private-only seam: actual old site 7 belongs to both bodies. The first released endpoints are 8 and 10. The receiver has eight sites and all comparisons except 16–17. Every receiver site sees the same actual head 14 and at least one of 8 or 10. Both old endpoints already see head 14. If 8 and 10 match, the receiver therefore has to avoid two different hues. Seven remaining hues force 16 and 17 to match. They match in a hue different from the first released colour and from head 14. Agreement of the original two heads still implies agreement at the first cut by nine-criticality.
+
+The complete ordinary-nine equality table in order (two heads, first cut, second cut) is **000, 001, 011, 111**. Each branch has a word, each omitted branch is rechecked, and both labelled rotations replay. In particular the second implication holds even when the original heads differ. The reused donor site is actual shared support, not a private replacement path. Fixed recorded pages do not give a new direct comparison on either cut. The chart admits nine; the verified lower bound remains **9**.
+
+Replay `python -S replay_shared_b_cut_chain_4346.py shared_b_cut_chain_4346.json.gz` with the previously logged standard-library helpers.
+
+```python
+"""Replay old-hue transport through an actual shared two-cut join."""
+import itertools as I,json,gzip,sys
+from replay_quiet_quota_2712 import checked,e
+from replay_released_donor_3568 import model,available
+from rank_replay_dsatur_3242 import analyse
+
+def run(D):
+ old=D['donor'];_,E=checked(old);assert old['n']==14 and analyse(14,E,8)[0] is None
+ Q=D['chart'];P,G=checked(Q);n=Q['n'];A=Q['old'];_,F=checked(A)
+ h,k=Q['heads'];u,v=Q['cut1'];x,y=Q['cut2'];S=set(Q['tail'])
+ assert set(S)&set(range(A['n']))==set(Q['reused']) and len(S)==8
+ assert F<=G and F&set(I.combinations(range(14),2))==E-{e(u,v)}
+ assert e(x,y) not in G and set(I.combinations(sorted(S),2))-{e(x,y)}<=G
+ assert all(any(e(t,q)in F for q in (h,k))for t in range(14))
+ assert all(any(e(t,q)in G for q in (h,k))and any(e(t,q)in G for q in (u,v))for t in S)
+ for w in [Q['word9'],Q['active_word'],Q['inactive_tail_word']]:model(n,G,w)
+ w=Q['active_word'];assert w[h]==w[k] and w[u]==w[v]!=w[h] and w[x]==w[y]
+ w=Q['inactive_tail_word'];assert w[x]!=w[y] and w[h]!=w[k]
+ assert not available(n,G,[(h,k)],[(u,v)])
+ assert not available(n,G,[(h,k)],[(x,y)])
+ assert all(e(t,h) in G for t in S) and all(e(t,h) in G for t in (u,v))
+ assert not available(n,G,[(u,v)],[(x,y)])
+ L=[(h,k),(u,v),(x,y)]
+ Table={tuple(a):w for a,w in D['modes']}
+ assert set(Table)==set(I.product((0,1),repeat=3))
+ for a,w in Table.items():
+  yes=[p for bit,p in zip(a,L)if bit];no=[p for bit,p in zip(a,L)if not bit]
+  if w is None:assert not available(n,G,yes,no)
+  else:
+   model(n,G,w);assert all(w[u]==w[v]for u,v in yes)and all(w[u]!=w[v]for u,v in no)
+ print('native two-cut colour relay with reused old support',n,len(G),Q['reused'],Q['cut1'],Q['cut2'])
+if __name__=='__main__':run(json.load(gzip.open(sys.argv[1],'rt')))
+```
+
+```text
+H4sICBybHGsC/3NoYXJlZF9iX2N1dF9jaGFpbl80MzQ2Lmpzb24A7Fjbbts4EP0XP/NBQ1ES
+lV8pisCNhSZYN87aTvah6L8vz5lD2XKcNMVun3ZhgDTFmdFwLmdG/L7a7B53+9XN99Xj6sZS
+WD2tv06H1c2nT5+aYJ9DGYcyWmg59hz9yVjGyOeRT2KwxifwtSFx7DkOHDPHkaOILPoEMSl0
+HEHckbHj/14jGAcKGfxVg/NlX2WXmf2hRczlTzlB5DlajoljxzFzJLORyLht3La6QRUjdyJ3
+InWLZI8yg4j46pZUrfMnkiVfdKTu6oJMvavdz6uWJ/PDcmvwrdFX47ziMaUf5nLcz2G13x3p
+vkHuK3YL7gArZzX9TwF+CsVYUDoU4kLmvupE0MvPQ3nSSvE+FBkB/gJrsawbDLaCjJZG7kHg
+vgpuluzh49u5UNLxcA5EF94k0qJNEYkn8hAW0BF2KRp2fgzfzlAG+ngMQZuR55HneMLCVu1T
+feVBYIhBKF2cWp1fttx5sC7eGRV6EFqcF+QR6oMMgMH/2u03YzE5jgJt+iKnSCy0PQ5e5iSq
+vHuaHt+gHGbK/XSY9i9TofPAXh2ev3zdr5/ub7frL9MWyclDFwawgzXj4I18aS7k2+5l2tzu
+tpvbaaOUbujh4lmofbd9+PO5Pj+JG+Z8gCkofazR3dalBaXXjyLnfr0/CkBi+xaANFRrxpF0
+FU3MiSqopDNoya+RpXuFL+8gy3uY0vtrr0HLULes92nwSZSepNEZosd8jK+wKPte9j04qqZj
+vkjhbkYunzsFKude9L2/uMwUi5n80sSy9vO8Jl1sNBvofxkZr2HiORqOixJwBoc6RoV/UniU
+zoh/BpHJd64hZeeCPgyY2UVld56sIqNcBdNRhq7BanJEcgmYB81Z8+izGzrJIUkO6fVcAWOK
+GFOsmILFamCMoh+1P/pzOC4usJ24lZRWQvikJCCqD8qwgume021wOJyzKngqAnY8KwCvSMC5
+PECrwGALRrBngBXViPPEBgNiKuwr2JorXYsAWAfKzISUOapVRmrIt4Sx6uCgtqMNNTvwWrgw
+DHMWRRH1fGmjGqTQV8rS9tgfVHlAh4iYXcQqZcwHVIJEzK5hXPLBX69Kc6pE1qkGGcuVwpT+
+yEFJ0rCi4MAVQ2WjU0H3fwgkakaTtlUaasOpTCltiNJwpKOOV6plkVKSlL+yFKt1T+/F4B6B
+PUcGw1jrH4vwHIA8WJ6hpQZ1RFFmpIc5flHnGKzKm4Exk+T9xJONyJ3zcrksOvK5HICTZD7R
+fuFb3x0fXqZbsF9wNyxLiTENCbn8Oj4XTeF+eBT/cf2wrUKYGQEJ1LKzgWeiRBg9d1Zii5D7
+ab1BaYNlOpTQ56OdynRZRWz2RIlVqby1re4/WBV/Ug8XlbD5hwWx+xfK4kXH/W79+q2d+Phr
+Ree3lpuPVpbrXfs1ZHdfwgNBFq/Ari5ePbzg3D3bqn+/APaogHbkPnXy8i1LxKKF18kghhp3
+tcune1lq2iVmm1cbIWrFU/mL3bbNzhc0qtd2p59Dqp0gtWKZN/IOjs3c2cfZzkqKtEBSFryK
+vd0JSQGYOntF9gqegNYuVHPwlXZCU/c0ovA9TBuIaaY2v70OIYQF+gC9/u55fzf9B4Cj+R8/
+fgd+sFDba/wQdiy//hff/oqC+vXfzt//QI7FFcAldpxuAWK9B3jjFgAwoosAP1C9C3jV+Kmd
+pNszcY6w0V65I0jX+rLzTgxf/BVUTL493RSEd+4KhBJvtWNIbEeZj1waeEOmT/C5yfTuix/k
+0+NxP52Dw+XNwlCBpLylZ8OTvf8mpTWrm8fn7bZKugV03G6mr/vJESQp3WHV1dP9+lBwxoYf
+i9bqAOiZBdnPOy1cAWx2d3/4PULjkceLgf30fJjQZqEbQtuFv2xxB7Xy/jWBHnJ1OK6P0NL6
+wvltt5kxr7bWv9KpOVZUvHy/zWwUy95mOqfhnbBAXRpVSKFegfg1mAnZ8fEDlS5VMFe+CjLX
+6LS05a690vdaY9uEM4oSNz/+BgAA//8DAKNNn1/DFQAA
+```
