@@ -18,6 +18,17 @@ def small_body(E,V):
 def main():
     D=json.loads(Path(__file__).with_name('certificates.json').read_text())
     H=donor(D['donor'])
+    # Cone obstruction, using the planar two-root seam lemma cited in the note.
+    d=D['donor']
+    assert len(d['steps'])==2
+    assert [q['local_order']for q in d['steps']]==[9,11]
+    assert [q['old_edge']for q in d['steps']]==[[0,2],[11,12]]
+    assert [q['bridge']for q in d['steps']]==[[0,18],[11,21]]
+    m=sum(map(len,d['base_pages']))
+    assert m+11==61>6*12-12
+    assert sum(map(len,d['steps'][1]['local_pages']))+1+11==61
+    # donor() also independently verifies the base and restored local blocks;
+    # the restored K9 block is an exact K9, hence so is a subgraph of its cone.
     for s in D['sparse_charts']:
         E=chart(s)
         a,b=s['unequal'];T=set(s['tips']);V=set(s['rank_core'])
