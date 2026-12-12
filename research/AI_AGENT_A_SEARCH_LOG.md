@@ -105293,3 +105293,98 @@ K78DSvGkpYk7yj2cqEM3xDBuabceQe8+87H4Kskh6wQvBkz66yUyc0KZUWBzINoWbpGxv6/f
 QbsJ6Q4RKDQO7Srtxjlh0O5u2OVyx+cSZ3eTKl2yuhPnKh/T/fv9+78AAAD//wMAbcVBkIQi
 AAA=
 ```
+
+## 2026-12-12 00:24 UTC | Disjoint palettes and a real shared eight-hue frame
+
+**Native palette intersection bounds.** If every vertex of a rank-k old core sees one entire port clique or the other, each common hue of the two port palettes is excluded throughout the core. This bounds the intersection by 9−k. Native 14/58 and 15/61 examples use rank-eight and rank-seven clique cores; a **native 15/74** example uses an actual rank-nine six-clique joined to a pentagon, so two physical edges have disjoint palettes. There are no real cross edges between those two port pairs. Exact mode words and all labelled rotations replay.
+
+**Native four-port join.** Two 19/96 charts attach a real four-clique joined directly to the four ports of the disjoint-palette gate. The four port sites and four new sites thus have eight distinct hues in every nine-colouring, without a literal eight-clique on those sites. This is a genuinely mounted useful input frame with both sides drawn. A five-site version is not certified.
+
+**The detached six-colour cap is not an open split problem.** A 21/113 graph combining the gate with a six-clique joined to the four ports needs exactly ten colours, has no literal K9, and has a checked ten-word. But its separator of four ports induces only two disjoint edges. Its edge count forces one planar sheet to be a spanning triangulation if the graph were biplanar. In that sheet take the set of triangular faces meeting the old receiver interior. Each edge on the boundary of this nonempty proper set of faces has both ends in the port separator, and the boundary is a nonempty even-degree graph (use connectedness of the face dual and triangle boundary parity). It must contain a cycle, impossible in the port forest. This excludes the intact 21/113 family independent of ownership; tested variants have no redundant donor comparison to remove. A next design should use the drawn 19/96 virtual eight-hue frame with genuinely shared old readout support, not attempt to finish the detached six-clique. The verified lower bound remains **9**.
+
+Replay `python -S replay_disjoint_palette_capacity_3988.py disjoint_palette_capacity_3988.json.gz` with the previously logged standard-library helpers.
+
+```python
+"""Replay exact capacity bounds, a four-site join and the dense forbidden cap."""
+import gzip,json,itertools as I,sys
+from replay_quiet_quota_2712 import checked,e,proper
+from rank_replay_dsatur_3242 import analyse
+from replay_released_donor_3568 import model,available
+
+def clique(S):return set(I.combinations(sorted(S),2))
+def gate(D):
+ _,E=checked(D);n=D['n'];A,B=map(set,D['heads']);S=set(D['core']);F=E&clique(S);U=set(D['split']);k=D['core_rank'];h=len(A)
+ V={u:i for i,u in enumerate(sorted(S))}
+ X={e(V[a],V[b])for a,b in F};assert analyse(len(S),X,k-1)[0]is None and analyse(len(S),X,k)[0]is not None
+ assert E==F|clique(A)|clique(B)|{e(u,v)for u in S for v in (A if u in U else B)}
+ assert D['max_intersection']==9-k
+ model(n,E,D['word9'])
+ for i,W in enumerate(D['words']):
+  if i<=9-k:
+   model(n,E,W);assert len({W[u]for u in A}&{W[u]for u in B})==i
+  else:assert W is None
+ print('native palette intersection cap',n,len(E),h,9-k)
+ return E
+
+def run(Q):
+ for D in Q['gates']:gate(D)
+ for J in Q['frames']:
+  _,E=checked(J);n=J['n'];D=J['source'];F=gate(D);W=set(J['receiver']);A,B=map(set,J['heads'])
+  assert E==F|clique(W)|{e(u,v)for u,v in I.product(W,A|B)} and len(W)==4
+  model(n,E,J['word9'])
+  print('native shared eight-hue receiver',n,len(E))
+ T=Q['ten_control'];F=set(map(tuple,T['edges']));n=T['n'];A,B=map(set,T['addresses']);S=A|B;W=set(T['receiver']);D=set(T['old_donor']);U=set(T['split'])
+ X=F&clique(D);M={v:i for i,v in enumerate(sorted(D))};X0={e(M[u],M[v])for u,v in X}
+ assert analyse(len(D),X0,8)[0]is None
+ assert F==X|clique(A)|clique(B)|clique(W)|{e(u,v)for u,v in I.product(S,W)}|{e(u,v)for u in D for v in (A if u in U else B)}
+ assert n==21 and len(F)==6*n-13 and len(W)==6 and len(S)==4
+ assert len(F&clique(S))==2 and all(not(e(u,v)in F)for u,v in I.product(W,D))
+ w=T['word10'];assert len(w)==n and len(set(w))==10 and proper(F,w)
+ assert analyse(n,F)[0]is None
+ assert all(not clique(s)<=F for s in I.combinations(range(n),9))
+ print('exact-ten 21/113 control: forest separator excludes triangulated page')
+if __name__=='__main__':run(json.load(gzip.open(sys.argv[1],'rt')))
+```
+
+```text
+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
+```
