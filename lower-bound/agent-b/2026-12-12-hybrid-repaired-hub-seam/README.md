@@ -1,6 +1,6 @@
 # Cut the dense old pockets before applying a partial shadow lift
 
-This is a refinement of the [one-way Ore chain and adjacent proxy lift](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/987), not a new claim for the older geometrically excluded 60/340 target. Here the **57/267 parent is natively biplanar** and the **60/340 lift is exactly ten-chromatic**, but its two-layer split is **unverified**.
+This is a refinement of the [one-way Ore chain and adjacent proxy lift](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/987), not a new claim for the older geometrically excluded 60/340 target. Here the **57/267 parent is natively biplanar** and the **60/340 lift is exactly ten-chromatic**, and the other compact wing below rules out its two-layer split.
 
 ## Real seams chosen to change the two dense footprints
 
@@ -16,4 +16,12 @@ There is an equivalent geometry-first description. Remove the two originals \(x,
 
 There is also no blanket freedom to thin the added contacts. If \(G\) is edge-critical, every new reader spoke and every new clone-to-old edge is critical for the lifted chromatic number. For a reader-spoke deletion, take an eight-word of \(G-v\), give \(v\) the fresh ninth hue, and give each clone the original hue of its own site. Match the reader to \(v\); its one omitted spoke is either to \(v\) or to the clone of \(v\), as appropriate. For a clone-to-old deletion \(x'y\), start with an eight-word of \(G-xy\) where the original ends agree, replace original \(x\)'s hue by the new reader hue, and retain the pre-replacement hues at the clones. The missing clone edge removes the sole remaining conflict. This explains why a geometry repair must change the underlying seat or colour mechanism, not simply remove a reader edge.
 
-The native parent, an independently replayed rank-nine construction of the 29-site seed, the exact chromatic obstruction, and the equal-end reserve word are in `graphs.json`. Run `python -S verify.py`. Nothing here certifies both required properties on the same 60-site graph.
+The native parent, an independently replayed rank-nine construction of the 29-site seed, the exact chromatic obstruction, and the equal-end reserve word are in `graphs.json`. Run `python -S verify.py`. The second compact wing below settles the geometry of this specimen negatively.
+
+## The other wing still obstructs this specimen; cut a spoke instead
+
+The 60/340 graph as recorded above is in fact **nonbiplanar**. The last Hajós piece of each original 29-site donor has a **second**, disjoint 11-site compact wing. The displayed hub-edge cuts change the first wing but leave the second intact. The included labelled restriction on sites \(12,19,\ldots,28\) and the reader is the old saturated \((K_7-e)\vee C_5\). Its nonbiplanarity needs no bounded solver result: six hubs form a clique, and the seventh sends five spokes to the rim. At least three of those spokes lie on one sheet. Among their three rim ends choose two nonadjacent ends and their common rim neighbour. Contract a spoke on its sheet and keep just the other one to restore the missing edge of that three-site rim. Restricting to those three sites plus the six-clique would yield a biplanar K9, impossible. The verifier checks the literal right-hand footprint and that no chosen shadow site lies in it.
+
+This is also a useful design correction: each intact compact wing must be opened, not just the initially recorded left wing. A compact wing whose **hub-to-rim spoke** is removed rather than a second hub edge actually has a native cone. The included **12/59** chart removes hub spoke \(0\text{–}7\) from \((K_7-01)\vee C_5\) and has checked **30+29** layers. It requires nine colours: the seven hubs need at least six, and if they use exactly six then 0 and 1 share, so every rim site still sees all six hub colours. The rim then needs three others. If all seven hub colours are used instead, the four rim sites seeing all seven already need two extra. An explicit nine-word verifies equality.
+
+Next use true seams through hub-to-rim spokes in **both** compact wings of an interior donor, with different end donors that do not inherit these same two pockets. The 12/59 chart provides a real replacement layout, not a claim that the whole 60-site target can be repaired.

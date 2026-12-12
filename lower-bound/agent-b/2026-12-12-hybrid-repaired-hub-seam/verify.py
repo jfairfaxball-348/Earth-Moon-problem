@@ -64,4 +64,22 @@ assert T==F and (m,len(F))==(60,340)
 w=d['word10'];q=d['word9_without_held']
 assert len(w)==len(q)==m and len(set(w))==10 and len(set(q))==9
 assert all(w[u]!=w[v]for u,v in F)and all(q[u]!=q[v]for u,v in F-{S})and q[S[0]]==q[S[1]]
-print('Verified native 57/267 repaired-seam parent and exact-ten 60/340 hybrid; geometry of the lift not certified.')
+print('Verified native 57/267 repaired-seam parent and exact-ten 60/340 hybrid; see the labelled right-wing obstruction below.')
+
+R={12,*range(19,29)};Fright=G&K(R)
+assert len(R)==11 and len(Fright)==49 and not R&set(S)
+gap=e(12,21)
+assert gap not in Fright
+compact(R,Fright|{gap})
+V=R|{r};H=F&K(V)
+assert H==Fright|{e(v,r)for v in R} and len(H)==60
+# The omitted pair consists of two hubs, not two rim labels.
+K0={v for v in R if sum(v in p for p in Fright|{gap})==10}
+assert len(K0)==6 and set(gap)<=K0
+T0=json.loads(Path(__file__).with_name('native-spoke-cut-wing.json').read_text())
+Q0=layers(T0);B=Q0[0]|Q0[1];assert list(map(len,Q0))==[30,29]
+Hubs=set(range(7));Rim=list(range(7,12))
+Ref=K(Hubs)-{(0,1)}|{e(u,v)for u,v in product(Hubs,Rim)}|{e(u,v)for u,v in zip(Rim,Rim[1:]+Rim[:1])}
+assert len(B)==59 and B==Ref-{(0,7)} and B==es(T0['edges'])
+p=T0['word9'];assert len(p)==12 and len(set(p))==9 and all(p[u]!=p[v]for u,v in B)
+print('Literal saturated right wing excludes the abstract 60/340 lift. Hub-spoke repair yields a native 12/59 cone.')
