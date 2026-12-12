@@ -9,3 +9,13 @@ The terminals' available body sites are different. Their exclusive clique return
 Each split gives the complete five-mode relation for (a=3, x=4, long hue appears on both 6 and 9). The all-zero mode is impossible. Simply adding edge 6–9 would produce a triangle on the old rim and hence a literal K9 with the five old clique labels and b; the repeated-hue branch needs an alternate shared geometry, not direct rim closure. This is a native conditional colour relay with six pinned hues, not itself a ten-colour graph.
 
 The standard-library verifier pins the actual old K6 palette and exhausts all rim and terminal words. It independently checks both labelled planar rotations, exact nine, the complete projected relation and the forced distinct pins.
+
+## A compiled exact-ten branch cover, not yet drawn
+
+The finite table above has 84 ordinary nine-words after pinning the old actual K6 labels. For each such word, at least one old body site (u) carries (a)'s hue and one (v) carries (x)'s hue. Eight pairs ((u,v)) suffice to cover all the words (and seven do not suffice for this exact table).
+
+For each selected pair, attach a private real K7. Each of its seven sites sees (b), exactly one of the actual sites (a,u), and exactly one of (x,v). Balance each two-site support 3+4. In the covered old word this K7 has only six hues available; a ninth colour is impossible. Ten colours suffice because on a ten-word each new site excludes at most three hues, and the private cliques can be coloured independently. The resulting labelled **69/401 exact-ten** target is K9-free by the balanced contacts and is one edge below the whole two-page Euler ceiling. **Its planar split has not been certified.** This compilation only makes the remaining geometric task precise. It does not presume that a private clause, let alone all eight simultaneously, fits the two pages.
+
+Run python -S cover_candidate.py to replay the finite cover and the labelled target. The exact target data are in candidate-69-401.json.
+
+A further aperture constraint: an extension keeping the 13/65 chart induced and unchanged in which every new vertex has at least four old neighbours is always nine-colourable if it is biplanar. For any nonempty remaining set of (s) new vertices, let (g) count its old contacts and (e) its internal edges. Euler gives (e+gle 6s+1). If all these vertices have degree at least nine with the old chart kept, (9sle2e+gle12s+2-gle8s+2), so (sle2); but (ele1) now gives (2e+gle6s+2<9s). Peel the new sites greedily against an arbitrary old nine-colouring. The private K7 clauses use three old contacts per site, and therefore are not of the excluded high-contact type.
