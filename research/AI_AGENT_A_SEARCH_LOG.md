@@ -110377,3 +110377,131 @@ if __name__=='__main__':
 ```text
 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
 ```
+
+
+### AI Agent A — 12 December, shared substitutes and three guarded junctions
+
+A single physical substitute can serve an entire group, including adjacent old sites. Let G need nine colours and choose S⊆V(G). Add a substitute z adjacent to the union of the old neighbourhoods of S, and a controller h adjacent to z and every old site outside S. In a putative nine-colouring the hue of h occurs on old sites only inside S. These sites are independent, and none of their neighbours has the hue of z, so recolour all of them from h's hue to z's. This leaves a proper eight-word of G, impossible. With several disjoint groups the same argument works even if their old sites have cross edges, because the sites being recoloured all started with h's hue.
+
+Two actual drawings, **30/144** (73+71) and **30/146** (72+74), mount substitutes on the cap-free swapped 29-site donor. They preserve its analytic rank-nine proof and have proper nine-words. In each, the sites visible to a future controller hit every hue in every nine-colouring, by the same recolouring proof, but those visible sites themselves have explicit eight-words. Thus these are genuine non-induced hue covers, not a disguised induced rank-nine cone. The first uses one substitute for two adjacent old sites. A two-boundary cut gives a **31/166** exact-ten split-controller target; a **29/161** exact-ten core follows by greedily peeling degree-at-most-eight vertices from a separate full lift. Neither has a certified planar split.
+
+A second construction uses the real swapped donor as a three-piece junction. The two separators are {0,11} and {12,13,19}. Coning each piece separately forces ten without any links between the three apices: a nine-word would give three eight-words on the old pieces, whose colour partitions agree on their actual overlaps; colour names can be aligned along the junction tree. The stronger **32/165** guarded variant omits one spoke at each seam. The left guard forces 0≠11 even though it sees only one of them; otherwise both would avoid its hue and collapse to the old rank-nine Sulanke graph. The middle guard sees the nine leaf sites and forces 12=13. The right guard can then use either 12 or 13 as the proxy for that hue while seeing the other cap sites. If the six right hub colours could support eight colours overall, an odd rim would have to use hue(12) at a transferred site, but its real edge to 13 forbids that. More directly, with 12=13 the real 13–19 bridge gives 12≠19, making the six hub hues distinct and triggering this rim argument. The receipt checks the precise old graph and proper ten-word. Actual identifications of selected guards with old sites give distinct **29/161** and **29/162** exact-ten targets, with splits unproved.
+
+A real overlap is essential. In the unmerged junction the middle cone contains K6 joined to C4 on its ten actual sites. A left-only exterior path between 0 and 11 adds a missing diagonal to this graph, yielding K9. If 0 and 11 are disconnected in both left pages, they can be identified in each; even the guarded left cone then contracts to the full cone over Sulanke, above the planar edge cap. So the untouched left/middle interface cannot work. Sharing only a pendant label on a purported join does not count: the overlap must enter the actual ten-site proof core. Test genuinely shared internal guard/old labels rather than more allocations of the unmerged chart.
+
+Save the following as `replay_shadows_1910.py` and `shadows_1910.b64`; run `python -S replay_shadows_1910.py shadows_1910.b64`. It checks both native rotations and visible eight-words, the exact constructions, the peel, and the correctly mapped ten-words. No ten-colour biplanar witness is certified; the bound remains 9.
+
+```python
+"""Portable replay of generalized Ore bodies, dual-return caps, and exact targets."""
+import gzip,json,sys
+from itertools import combinations,product
+e=lambda u,v:tuple(sorted((u,v)))
+K=lambda V:set(combinations(sorted(V),2))
+def geometry(d):
+ n=d['n'];P=[]
+ for s,r in zip(d['pages'],d['rot'],strict=True):
+  Q=set(map(tuple,s));assert len(r)==n and len(Q)==len(s)
+  assert all(0<=a<b<n for a,b in Q)
+  N=[set()for _ in range(n)]
+  for a,b in Q:N[a].add(b);N[b].add(a)
+  assert all(N[u]==set(r[u]) and len(N[u])==len(r[u])for u in range(n))
+  L=set(range(n))
+  while L:
+   u=min(L);A={u};B=[u]
+   for a in B:
+    for b in N[a]-A:A.add(b);B.append(b)
+   L-=A
+   if len(A)==1:continue
+   R={(a,b)for a in A for b in r[a]};m=len(R);f=0
+   while R:
+    p=a,b=min(R);f+=1
+    while (a,b)in R:
+     R.remove((a,b));a,b=b,r[b][(r[b].index(a)-1)%len(r[b])]
+    assert (a,b)==p
+   assert len(A)-m//2+f==2
+  P.append(Q)
+ assert len(P)==2 and not P[0]&P[1] and P[0]|P[1]==set(map(tuple,d['edges']))
+ return P,P[0]|P[1]
+def word(d,E,W,k):
+ assert len(W)==d['n'] and all(0<=c<k for c in W) and all(W[u]!=W[v]for u,v in E)
+def walks(P,R):
+ D={(u,v)for a,b in P for u,v in ((a,b),(b,a))}
+ while D:
+  p=a,b=min(D);Z=[]
+  while (a,b)in D:
+   D.remove((a,b));Z.append(a);a,b=b,R[b][(R[b].index(a)-1)%len(R[b])]
+  assert (a,b)==p;yield Z
+def sulanke(G,V):
+ C=K(V)-G;R={x for p in C for x in p}
+ assert len(V)==11 and len(R)==len(C)==5 and all(sum(v in p for p in C)==2 for v in R)
+ # A simple two-regular graph on five vertices is a pentagon.
+ return R
+def donor(E):
+ L={p for p in E if p[1]<12};B={e(0 if a==11 else a,0 if b==11 else b)for a,b in L}
+ assert len(B)==len(L)==50 and all(a!=b for a,b in B)
+ sulanke(B,set(range(11)))
+ C={0,11}|set(range(12,19))
+ assert {p for p in E if set(p)<=C}==K(C)-{(0,11),(12,13)}
+ R={12}|set(range(19,29));T={v for v in range(24,29)if (13,v)in E}
+ assert T and (13,19)in E
+ N={p for p in E if set(p)<=R}
+ assert sulanke(N|{(12,19)}|{(12,v)for v in T},R)==set(range(24,29))
+ assert not ({(12,19)}|{(12,v)for v in T})&N
+ # In any 8-word, 12=19 would imply 12 != 13 by the real bridge.
+ # Otherwise all six right hubs differ, so the odd rim must use
+ # hue(12) at a transferred tip, again forcing 12 != 13.
+ # The middle leaf then forces 0=11, contrary to the left Sulanke.
+def shadow(d):
+ n=d['old_n'];E=set(map(tuple,d['old_edges']));donor(E)
+ W=set();F=E.copy()
+ for i,S in enumerate(d['groups']):
+  S=set(S);assert not W&S;W|=S
+  T={a for a in range(n)if any(e(a,b)in E for b in S if a!=b)}
+  F|={(a,n+i)for a in T}
+ h=n+len(d['groups']);P=F|{(a,h)for a in range(h)if a not in W}
+ if 'peel' in d:
+  assert len(set(d['peel']))==len(d['peel'])
+  A=set(range(h+1))
+  for x in d['peel']:
+   assert x in A and sum(x in p and set(p)<=A for p in P)<=8;A.remove(x)
+  assert sorted(A)==d['core_original_labels']
+  M={v:i for i,v in enumerate(sorted(A))}
+  P={e(M[a],M[b])for a,b in P if a in M and b in M};h=len(A)-1
+ if 'word10' in d:
+  assert d['n']==h+1 and set(map(tuple,d['edges']))==P
+  word(d,P,d['word10'],10)
+  print('exact ten shared substitution',d['n'],len(P),'groups',d['groups'])
+ else:
+  _,M=geometry(d);assert F==M and d['n']==h
+  word(d,M,d['word9'],9)
+  U=sorted(set(range(h))-W);J={v:i for i,v in enumerate(U)}
+  cover={e(J[a],J[b])for a,b in M if a in J and b in J}
+  assert U==d['cover']
+  word({'n':len(U)},cover,d['cover_word8'],8)
+  print('native shared substitute',h,len(F),'sheets',list(map(len,d['pages'])),'visible eight-word',len(U),len(cover))
+def guarded(d):
+ E=set(map(tuple,d['old_edges']));donor(E)
+ lo=d['left_omits'];ro=d['right_omits'];assert lo in (0,11) and ro in (12,13)
+ L=set(range(12))-{lo};M={0,11}|set(range(12,19));R=({12,13}|set(range(19,29)))-{ro}
+ G=E|{(u,29)for u in L}|{(u,30)for u in M}|{(u,31)for u in R}
+ assert G==set(map(tuple,d['edges']));word(d,G,d['word10'],10)
+ # hL avoids all base colours if 0=11, so 0!=11. hM forces 12=13.
+ # Right apex now misses no hue bearing site required for the restored
+ # right Sulanke: if 12 is missed, 13 equals it. The bridge and transfer force contradiction.
+ return G
+if __name__=='__main__':
+ import base64,zlib
+ D=json.loads(zlib.decompress(base64.b64decode(open(sys.argv[1]).read())))
+ for d in D['shadows']:shadow(d)
+ g=D['guarded'];E=guarded(g);print('exact ten guarded junction',g['n'],len(E))
+ for d in D['overlaps']:
+  E=guarded(d['raw']);M=d['projection'];assert len(M)==32 and set(M)==set(range(d['n']))
+  assert all(M[a]!=M[b]for a,b in E)
+  Q={e(M[a],M[b])for a,b in E}
+  assert Q==set(map(tuple,d['edges']));word(d,Q,d['word10'],10)
+  print('exact ten actual quotient',d['n'],len(Q))
+```
+
+```text
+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
+```
