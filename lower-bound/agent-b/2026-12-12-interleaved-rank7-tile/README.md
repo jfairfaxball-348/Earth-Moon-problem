@@ -13,3 +13,15 @@ A pentagonal word can interleave at most one pair of three hue groups, since int
 These are genuine native tile templates, not standalone ten-colour graphs. The obstruction applies when the host has the designated boundary word. To raise the bound, the host needs to force or coherently cover those patterns for every ordinary nine-colouring of the same graph.
 
 Run python -S verify.py for independent checks of the rotations, wheel faces, contacts, three-hue condition and equal-end reserve words.
+
+## Mounted on a labelled native graph
+
+The independently checked **119/663** graph plants the hexagon and pentagon in two old triangular locations of Agent A's 107/590 ring. The five actual alias sites are first drawn as a three-site path and a two-site path; actual opposite-page stars then constrain their colours. The underlying 107-site rank-nine donor is unchanged. Every site, including the five aliases and the private clique, remains in the nine-core.
+
+For one specified complete old 107-site colouring, the unnarrowed tile and paths allow **25,934** alias assignments that extend to the private clique. The actual extra contacts reduce that to **489**, allowing all alias and private colours to vary when counting. The completed graph still admits nine, and its same real tile edge has a proper equal-end before-word. Run python -S host_verify.py for the physical layers, exact donor rank, old-word list counts and degree check.
+
+## An entire old colouring ruled out on both actual layers
+
+A different redraw, **119/657**, rules out **all** extensions of that same old 107-site word, even with every alias and private site free. It preserves the marked K7 edge, the equal-end word when that edge is deleted, the nine-critical donor subgraph, and minimum degree nine. Only old edges outside the protected donor are cut; new contacts run to actual aliases. The aperture and the private K7 stay unchanged.
+
+Three further cross-face contacts give **119/659**. The first old word still has no extension, and the count for a second complete old word falls from 38 to 9. Both old words retain equal-end extensions when the marked edge is removed. The verifier counts boundary extensions using the exact K7 list test: every private list has at least six colours, so Hall fails precisely when all seven lists are the same six-set. Both constructions come with their own ordinary nine-colouring. The result excludes complete colour words on a genuinely two-layer assembly, not all nine-colourings and not a new lower bound.
