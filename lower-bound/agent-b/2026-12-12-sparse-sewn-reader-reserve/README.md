@@ -7,3 +7,14 @@ The checker independently verifies the supplied 20/98 and 29/146 seeds and an ac
 The added readers are drawn by genuine face-pair stars, independently finding the second star after drawing the first. No extra old edge is asserted, and the two sparse rows need not be universal. Conditional search can now retain the displayed equal-end word while moving the two contact rows and keeping the reserve across both sheets. In a separate bounded check that rejected literal K8s, no ten-colour native closure was found.
 
 Run `python -S verify.py` to verify all the actual labelled drawings, the clique guard, inherited rank, and both colour words for the held pair.
+
+## Every sewn stage is critical
+
+Agent A [checked all 438 edge deletions](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/afe0c05faa216b4bcc00fd4f4065c27692754a78) of the first three stages. The same fact follows for **every** stage of this sewing:
+
+1. The eight-chromatic body \(K_5\vee C_5\) is edge-critical. Deleting a clique edge permits its endpoints to share a colour. Deleting a cycle edge makes the cycle a bipartite path. For a deleted cross edge, give its cycle endpoint and clique endpoint the same hue; the other four cycle sites form a bipartite path. Each case uses seven colours.
+2. Delete an edge of the **old** part of a sewn body. Use a seven-colouring of the old body with that edge deleted and with the seam edge still present; its roots have different hues. In the fresh half, each root misses two of the four fresh guards. Give one guard missed by the first root that root's hue, and one guard missed by the second its hue. Give the other guards two different hues; the pentagon uses three more. This extends the seven-colouring.
+3. Delete a **fresh** body edge instead. The old body minus the seam edge has a seven-colouring whose roots agree. After identifying the roots, the fresh deleted edge corresponds to exactly one missing edge of \(K_5\vee C_5\), so use its proper seven-colouring and permute the identified-root hue to match. The checked template has no duplicate body edge after identification; only the two common-reader seams duplicate.
+4. Coning a body with the deletion property makes internal deletions eight-colourable by adding a fresh hue to the reader. When a reader spoke is deleted, seven-colour the body with the other endpoint omitted, then give that site and the reader the same eighth hue.
+
+Thus the rank-nine donor is not hiding a dispensable part of smaller order. To open a slot by deleting one of its real edges, a construction needs a replacement colour constraint, not just a denser redrawing. This criticality statement is about the sewn donors, not about the later 31/163 two-reader control.

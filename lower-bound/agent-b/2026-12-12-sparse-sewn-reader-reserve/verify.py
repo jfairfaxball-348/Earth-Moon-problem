@@ -31,7 +31,17 @@ for S0 in d['source']:
  R={r,x,y}|F
  Right={e for e in E if set(e)<=R}
  K=lambda a:x if a==y else a
- assert r in cone(R-{y},{atom(K(u),K(v))for u,v in Right})
+
+ K0=cone(R-{y},{atom(K(u),K(v))for u,v in Right})
+ assert {r,x}<=K0 and len(Right)==51
+ # The double occurrence is exactly the two reader seams. Every other
+ # edge projects injectively, which is essential to deletion transfer.
+ raw_body={f for f in Right if r not in f}
+ assert len(raw_body)==len({atom(K(u),K(v))for u,v in raw_body})==40
+ guards=K0-{r,x}
+ assert len(guards)==4
+ s={u for u in guards if atom(x,u)in Right};t={u for u in guards if atom(y,u)in Right}
+ assert len(s)==len(t)==2 and not(s&t) and s|t==guards
  assert not any((a in F)!=(b in F)and not ({a,b}&{r,x,y})for a,b in E)
  for i,z in enumerate((x,y)):
   new=[(a,b)for a,b in P[i]if {a,b}&F]
