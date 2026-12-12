@@ -105201,3 +105201,95 @@ bGj9YnOYTi3gvj8aeunQDPlDZ4do8dOSbFVNz/v5JyeWPuG+oe9kM0220WACdiiHH8gp/470
 A5XjrzQDCHr86Ks8BtvdTUd5RtC6/EPT8W9fnOaB36SejjBj4EjK7unw41xLk85yPD78nZ6k
 /Ych/+gPjuon/abjPLp7u3t7+xcAAP//AwDfS8YvSkMAAA==
 ```
+
+## 2026-12-12 00:20 UTC | Sparse multi-activation and unordered palette comparison
+
+**Several channels without several dense readers.** Generalize Agent B's [two-channel NAND](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/990): for r pairs, use a real (10−r)-clique, one actual old spoke from each pair per old vertex, and a real r-clique on the designated first terminals. If all r pair equalities activate, the old clique must avoid r distinct hues, leaving only 9−r for 10−r vertices. Native 13/45, 14/45 and 15/45 charts realize r=3,4,5. Every other equality mask has a checked nine-word. This keeps the edge count at 45 and gives less dense multi-mode interfaces.
+
+**Permutation-independent comparison.** Split a real (10−r)-clique into two nonempty subsets. Each old vertex in one subset sees the entire first r-port group; each in the other sees the entire second group. The second group is an actual clique. The first may be unguarded, or also an actual clique. If the two sets of hues agree, the common r hues are excluded throughout the core, regardless of permutation. When both groups use r distinct hues and their intersection has size j<r, each subset has 9−r available hues and their union has 9−j, so the two uniform lists satisfy Hall; the supplied drawings replay a proper nine-word for each j. Examples at r=2,3,4, with both variants, are included. The unguarded first group in a 14/45 r=4 chart gives one disconnected sheet and an individually addable comparison in both sheets for each cross-group port pair in its recorded split. These are placement options, not a claim all comparisons can be mounted simultaneously.
+
+The co-designed host tests now target *unordered* joint modes, not just one prescribed correspondence. Existing fixed-page joins are not certified; next keep the smaller rank core and negotiate truly shared supports before allocating edges. All native examples above admit nine. **Lower bound: 9.**
+
+Replay `python -S replay_sparse_palette_gates_3924.py sparse_palette_gates_3924.json.gz` using the previously logged `replay_quiet_quota_2712.py`, `replay_released_donor_3568.py` and exact-colouring helper.
+
+```python
+"""Check rank-core gates, exact multi-channel modes and unordered-palette modes."""
+import gzip,json,itertools as I,sys
+from replay_quiet_quota_2712 import checked,e
+from replay_released_donor_3568 import model,available
+
+def complete(A):return set(I.combinations(sorted(A),2))
+def run(Q):
+ for D in Q['nand']:
+  _,E=checked(D);n=D['n'];A=D['ports'];S=set(D['core']);T={e(x,y)for x,y in D['guard_clique']}
+  assert n==len(S)+2*len(A) and len(S)+len(A)==10
+  assert T==complete([q[0]for q in A])
+  U=E-complete(S)-T
+  for a,b in A:
+   assert all(sum(e(x,t)in U for t in (a,b))==1 for x in S)
+  assert len(U)==len(S)*len(A) and (complete(S)|T)<=E
+  for m,w in D['modes'].items():
+   m=int(m);eq=[q for j,q in enumerate(A)if m>>j&1];ne=[q for j,q in enumerate(A)if not (m>>j&1)]
+   if m==(1<<len(A))-1:
+    assert w is None and not available(n,E,eq,ne);continue
+   model(n,E,w);assert all(w[a]==w[b]for a,b in eq)and all(w[a]!=w[b]for a,b in ne)
+  print('native multi-channel equality gate',n,len(E),len(A))
+ for D in Q['palette']:
+  P,E=checked(D);n=D['n'];A,B=D['heads'];h=len(A);S=set(D['core']);L=set(D['split'])
+  assert len(B)==h and len(S)+h==10 and L and L<S
+  assert E==complete(S)|complete(B)|(complete(A)if D['guard_first']else set())|{e(u,v)for u in S for v in (A if u in L else B)}
+  for j,w in enumerate(D['words']):
+   if j==h:assert w is None;continue
+   model(n,E,w);assert len({w[u]for u in A})==len({w[u]for u in B})==h
+   assert len({w[u]for u in A}&{w[u]for u in B})==j
+  for q in I.permutations(B):
+   assert not available(n,E,list(zip(A,q)))
+  print('native unordered palette disagreement',n,len(E),h,D['score'])
+if __name__=='__main__':run(json.load(gzip.open(sys.argv[1],'rt')))
+```
+
+```text
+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
+AAA=
+```
