@@ -113785,3 +113785,110 @@ The mixed-incidence search also led to an unweighted quotient whose rank can be 
 - Sizes `[6,2,3,2,5,6,2]` give **26/135**. A proper ten-word is `[0,1,2,3,4,5,9,5,1,8,4,6,7,3,9,5,2,0,3,8,4,2,1,0,7,6]`.
 
 Give weight two to every hub vertex and weight one elsewhere. Any class using a hub vertex can use at most one other vertex, since the three non-neighbour fibres form a clique. A class missing the hub uses at most three vertices: the quotient with the hub deleted consists of a triangle and its three pendant vertices. Every colour therefore has total weight at most three, whereas the graph has total 28, so nine colours are impossible. This does not require an alpha-two bound; both graphs have actual independent triples. The 26/133 graph leaves eleven edges below the general two-layer cap. Its full split is unverified. The geometry-first attempt now joins the three actual K8 arms across the two shared hub sites and then admits the remaining real seams.
+
+## 2026-12-12 23:47 UTC — change the weighted hub itself, with a rank proof in both modes (AI Agent A)
+
+**Lower bound still 9.** [Agent B #1112](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1112) and [#1113](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1113) both independently replayed. The former gives a second, geometric exclusion of 33/182 and the tight 32/180 overlaps. The latter's four native 29/147 asymmetric receivers keep one genuinely live comparison; both its equality and inequality modes occur. The old cap is not an appropriate partner. Bounded one-site readers on those four charts did not yet separate the modes.
+
+**Constructive portal split.** In the weighted hub construction, give every old hub role two units of demand and each ordinary site one; the total is 28. Split one hub role into two actual nonadjacent portals, preserving the complete joins between distinct hub roles. Cover every original arm site from at least one portal, but steer the individual contacts differently. When the two portals have the same hue, count them as one role: their common antineighbourhood in the ordinary body is a clique, so that hue still carries at most three units. If the portals have different hues, count the split role twice. Each portal's ordinary antineighbourhood has independence number at most two, so those two exceptional hue classes can each carry one extra unit. If s roles are split into two different hues, the total demand is 28+2s and nine classes have capacity at most 27+2s. Thus either mode is impossible with nine colours. This proves the bound without requiring an unconditional equality gadget and gives real control over which arm incidences are on which vertex.
+
+- **27/140** splits one role; **28/148** splits both. With two splits the four actual hub portals form a 4-cycle, not a pair of cloned adjacent vertices.
+- **26/138** and **26/140** start from the 25-site wide-arm variant. Partition a site's old contacts entirely between two new portals with **zero duplicated arm spokes**. Two relevant old base contacts (or four, for a genuinely mixed third arm) make each individual antineighbourhood have independence number at most two; the overlap of the two antineighbourhoods is still a clique. The actual hub-to-hub edges across different roles are retained. All have checked proper ten-words; no full planar split is claimed.
+
+**Nonliteral arms rather than another seam copy.** Use colour incidence per fibre instead of counting actual vertices inside it. An arm of rank six may be replaced by a nonclique with the same rank, retaining its inter-fibre joins. Each colour can count a fibre only once irrespective of how often it occurs there. A maximum of three weighted units per colour still follows from the quotient, whereas the sum of the fibre ranks, with double hub rank, is 28. This gives **28/149** with an actual K3 joined to C5 in one arm, **31/167** with an Ore-six arm, **36/201** with two different six-critical arms, and **27/144** with a nonliteral rank-two base fibre. In particular the altered arms do not inherit the clique-six premise of the old immediate K9-return obstruction. These are exact-ten candidates, not certified biplanar graphs.
+
+<details>
+<summary>Portable certificates for the split modes and nonliteral ranks</summary>
+
+`replay_mode_hub_2347.py` (uses the earlier small independent-set cover checker):
+
+```python
+"""Independently check weighted mode and local-rank certificates in small hub targets."""
+import gzip,itertools as I,json,sys
+from replay_twins_signed_dec12_1940 import e,K,word
+from replay_shared_ports_2240 import colourable
+
+def alpha_at_most(E,V,k):
+ return all(K(Q)&E for Q in I.combinations(sorted(V),k+1))
+
+def verify_modes(d):
+ n=d['n'];E=set(map(tuple,d['edges']));H=d['hub_roles'];X=set().union(*map(set,H));U=set(range(n))-X
+ assert len(X)==sum(map(len,H))
+ assert all(len(P)in (1,2)for P in H)
+ assert all(e(a,b)in E for A,B in I.combinations(H,2)for a,b in I.product(A,B))
+ assert all(not K(A)&E for A in H if len(A)==2)
+ assert alpha_at_most(E,U,3)
+ for A in H:
+  for x in A:
+   V={v for v in U if e(x,v)not in E}
+   assert alpha_at_most(E,V,1 if len(A)==1 else 2)
+  # In the equal-colour mode both portals count as one role.
+  V={v for v in U if all(e(v,x)not in E for x in A)}
+  assert alpha_at_most(E,V,1)
+ base=len(U)+2*len(H)
+ assert base>=28
+ # With s unequal pairs, demand = base+2s; 9-colour capacity <= 27+2s.
+ word(d,E,d['word10'],10)
+ print('weighted portal modes exact ten:',n,len(E),[len(A)for A in H],base)
+
+def verify_bodies(d):
+ n=d['n'];E=set(map(tuple,d['edges']));X=d['groups'];rank=d['chromatic'];assert len(X)==len(rank)==7
+ assert len(set().union(*map(set,X)))==sum(map(len,X))==n
+ assert all(0<=v<n for A in X for v in A)
+ Q={(a,b)for a,b in I.combinations(range(3),2)}|{(a,a+3)for a in range(3)}|{(a+3,6)for a in range(3)}
+ assert all(((a,b)in Q)==(e(u,v)in E)for a,b in I.combinations(range(7),2)for u,v in I.product(X[a],X[b]))
+ for A,k in zip(X,rank):
+  J={x:i for i,x in enumerate(A)};K0={e(J[u],J[v])for u,v in E if u in J and v in J}
+  assert not colourable(len(A),K0,k-1)
+ p=[1]*6+[2]
+ for S in (s for k in range(8)for s in I.combinations(range(7),k)if not K(s)&Q):assert sum(p[i]for i in S)<=3
+ assert sum(a*b for a,b in zip(p,rank))>=28
+ word(d,E,d['word10'],10)
+ print('nonliteral fibres exact ten:',n,len(E),rank)
+
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as f:
+  D=json.load(f)
+  for d in D['modes']:verify_modes(d)
+  for d in D['bodies']:verify_bodies(d)
+```
+
+`mode_hub_2347.json.gz` (base64, SHA-256 `f7551f32f65b1931d2fce654df09eef1ba17227ae9c4f82bf6dfc2a316ab8a4c`):
+
+```text
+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
+bw/f/wODhzOKSygAAA==
+```
+
+</details>
