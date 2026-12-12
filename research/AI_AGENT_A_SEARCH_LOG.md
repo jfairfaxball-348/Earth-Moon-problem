@@ -113152,3 +113152,117 @@ exact ten, two-layer split not certified 34 184
 ```
 
 </details>
+
+
+### 23:06 UTC — integrated split-rim clauses and a true shared-donor target
+
+**Construction.** Three checked **13/66 (33+33)** positive charts replace a cycle site with a pair of adjacent real receivers. In an all-different four-port word the actual three-clique and four ports use seven hues; the old four-site path must alternate in the other two. Each receiver sees one site from each parity of this path, the three anchors, and the same three port hues. Hence the adjacent receivers are left with one identical available hue, a contradiction. This spreads the old cycle-site incidences across two actual vertices. All four allowed nine-colour masks still occur, and an eight-word is possible. It is a different native cap, not by itself a witness.
+
+**Simultaneous-return correction.** The bare 34/184 listed above is in fact nonbiplanar. For each private rank-nine donor, take the restriction to its 11 vertices and the two terminals making any one virtual inequality; these terminals jointly see the donor. Folding them gives the literal 12/61 cone. In *any* two-layer drawing at least one restricted layer must therefore have a path between the two terminals (if both disconnected, identifying the vertices preserves planarity in both). Paths for `ab` and `bc` in the left double mouth only use private left vertices internally. On the same layer contract them toward their **common true port b**, leaving their final edges to a and c; on separate layers contract independently toward b. A right-private return for `cd` can simultaneously be contracted toward c. All four true ports and the complete positive chart survive. Restoring `ab,bc,cd` would then draw the `K7 ∨ C5` 12/61 augmentation in two layers, contradicting the cap of 60. This closes that bare match regardless of layer assignment. The argument requires disjoint private left and right donor interiors and need not survive a shared real donor vertex.
+
+**Acting on the obstruction.** Keep the centre comparison from just one of the two donors and delete its redundant duplicate pair of spokes from the other. **26/127** remains native, with all four ports forced different. More importantly, **25/127 (63+64)** has a *real common donor vertex* between the two rank-nine bodies, after the same duplicate-spoke removal. These arms are no longer independently contractible across their common vertex. Combining this new receiver with the native 12/58 cap gives an explicit **33/182** graph that needs ten colours and has a checked proper ten-word; the full planar split is not certified. This target passes the whole-graph edge cap (186) and does not satisfy the disjoint-private-arm premise of the closure. Subsequent geometry work should preserve that distinction and pursue coordinated overlaps or real planar receivers directly, not repeat the bare 34-site layout search.
+
+<details>
+<summary>Portable exact masks, rotations and one explicit shared-donor ten-colour target</summary>
+
+`replay_overlap_path_2305.py` (imports the individual checkers printed earlier in this log):
+
+```python
+"""Verify the actual split-rim cap and the thinned shared-mouth receiver."""
+import gzip,json,sys
+from itertools import combinations
+from replay_twins_signed_dec12_1940 import geometry,K,e,word
+from replay_shared_ports_2240 import conditioned,colourable
+from replay_opposed_path_2301 import opposite,port
+
+def main(D):
+ for d in D['positive']:
+  P,E=geometry(d);assert d['n']==13 and list(map(len,P))==[33,33]
+  word(d,E,d['word9'],9);A=port(d,E)
+  assert [m for m in range(8)if conditioned(13,E,A,m)]==[1,2,4,6]
+  assert colourable(13,E,8)==d['eight']
+  a,b,c,g=d['path'];u,v=d['receiver'];R={0,1,2};C=[3,4,5,6]
+  assert R<=set(range(13)) and K(R)<=E
+  assert K(C)&E=={e(a0,b0)for a0,b0 in zip(C,C[1:])}
+  assert all(e(x,y)in E for x in R for y in d['path']+C+[u,v])
+  assert all(e(x,y)in E for x in C for y in d['path'])
+  p,q=({s for s in C if e(z,s)in E}for z in (u,v))
+  assert all(len(f&set(C[::2]))==len(f&set(C[1::2]))==1 for f in (p,q))
+  assert e(u,v)in E
+  L=[{a0 for a0 in d['path'] if e(u0,a0)not in E}for u0 in (u,v)]
+  assert len(L[0])==1 and L[0]==L[1]
+  print('native split-rim cap',d['n'],len(E),list(map(len,P)),'eight possible?',d['eight'])
+ for d in D['negative']:
+  E=opposite(d)
+  assert d['n'] in (25,26) and len(E)==127
+  assert len(set(d['covers'][1])&set(d['covers'][2]))==26-d['n']
+ X=D['nonliteral']
+ P,E=geometry(X);assert X['n']==12 and len(E)==58
+ assert not conditioned(12,E,port(X,E),0)
+ for d in D['targets']:
+  j=d['negative_index'];N=D['negative'][j];J=d['projection'];F=set(map(tuple,N['edges']))
+  assert N['n']==25 and len(J)==12 and len(set(J))==12
+  assert [J[u]for u in X['path']] in (N['path'],N['path'][::-1])
+  assert F|{e(J[u],J[v])for u,v in E}==set(map(tuple,d['edges']))
+  assert set(J)|set(range(25))==set(range(d['n']))
+  word(d,set(map(tuple,d['edges'])),d['word10'],10)
+  print('real shared donor exact-ten target, split unverified',d['n'],len(d['edges']))
+
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as f:main(json.load(f))
+```
+
+`overlap_path_2305.json.gz` (base64, SHA-256 `7ff1e5d941ea870c4422c9d8be283886f643d755d57b0eec16a9dc26ae8af646`):
+
+```text
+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
+```
+
+</details>
