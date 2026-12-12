@@ -2,7 +2,7 @@
 from itertools import combinations
 from collections import Counter
 from pathlib import Path
-import json
+import base64,json,zlib
 from rotation_replay import edge,verify_pages
 
 def E(d):
@@ -33,7 +33,8 @@ def core(A,n):
         V=Q
     return 0
 
-data=json.loads(Path(__file__).with_name('graphs.json').read_text())
+raw=json.loads(Path(__file__).with_name('graphs.json').read_text())
+data=json.loads(zlib.decompress(base64.b64decode(raw['zlib_base64'])))
 D=data['activated'];X=data['trim']
 A0,_=planar(D)
 assert D['n']==59 and len(A0)==332 and core(A0,59)==0
@@ -61,3 +62,29 @@ for d in data['finished']:
     mandatory=body|{(0,1)}|{(u,v)for u in (0,1)for v in range(2,15)}
     assert mandatory<=F and len(mandatory)==68
     print(f'53/296 with full 53-vertex nine-core and exact nine colours; trade {f} to held {g}')
+
+S=data['controlled_trades']
+G,P=planar(S)
+assert S['n']==53 and len(G)==296 and core(G,53)==53
+E={edge(*a)for a in S['old_edges']}
+assert any(E=={edge(*q)for q in d['edges']}for d in data['finished'])
+seen=set()
+for row in S['steps']:
+    f=edge(*row['removed'])
+    g=edge(*row['added'])
+    assert f in E and g not in E and f[1]>=15
+    N=(E-{f})|{g}
+    A=verify_pages(dict(n=53,pages=row['pages'],rot=row['rot']))
+    assert A[0]|A[1]==N and core(N,53)==53
+    new={tuple(w)for w in row['sample_words']}
+    assert new and not seen&new
+    for w in new:
+        word(w,E,53)
+        assert w[g[0]]==w[g[1]]
+    assert tuple(row['word9_blank']) in new
+    seen|=new
+    assert all(any(w[a]==w[b]for a,b in N)for w in seen)
+    E=N
+assert E==G and len(seen)==35 and len(S['steps'])==6
+assert seen=={tuple(x)for x in S['protected_words']}
+print('six successive native full-core exchanges retain all 35 earlier vetoed words; final graph still exactly nine')
