@@ -1,0 +1,11 @@
+# Open input face and an exact test for the folded relay
+
+A new sender preserves the [far-end reserve relay](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1017) and has an open face at its absent input pair p,b on page 0. Two actual **23/121** drawings use the same physical opposite edge sums; page 0 remains planar even with the input chord p–b added. The chord is only an aperture certificate, not a structural assumption. Each drawing has six interchangeable reserved last edges, with verified equal-end nine-colourings when the selected reserve is omitted. The full relay still admits nine.
+
+**The clique-free-of-order-nine fold is not the finish.** Identify the absent input pair p,b in either full drawing, retaining every resulting edge. A nine-colouring would lift to the original relay with p=b, impossible. The supplied proper ten-word colours the merged site with the tenth hue. Both labelled folds have **22 vertices, 120 edges**, and no K9. Both are nevertheless nonbiplanar for a different, scoped reason.
+
+**Incomplete three-separator rule.** If a simple graph has a separating triple S that is not a triangle, any planar spanning subgraph has at most 3n−7 edges. Otherwise Euler equality gives a plane triangulation. An inclusion-minimal separator T contained in S has the property that each t in T touches every component left by T. The cyclic neighbours of t in a plane triangulation form a cycle. In going from a neighbour in one such component to a neighbour in another, both arcs of this cycle must pass through a vertex of T−t. Hence T has at least three vertices. Now T=S and the same argument shows both other vertices of S are adjacent to every t, a contradiction. Thus the two-page total is at most 6n−14.
+
+Here S={a,b,x} (b is the merged site), with nonedge a–x. It separates the two private rank-eight bodies. This is an all-embedding exclusion of the two folds, not an unsuccessful placement run. A continuation needs either actual cross-body adjacencies, an enlarged genuinely shared interface, or at least two units of *structurally usable* slack at this separator. Retain the open original relay as a portable colour-control part.
+
+Run `python -S verify.py` for the rotations (including the open chord), both relay proofs, all six pre-reserve words per chart, and the fold data.
