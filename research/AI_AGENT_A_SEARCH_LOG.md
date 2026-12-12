@@ -112773,3 +112773,6 @@ exact ten, actual independent triples, geometry unresolved: [5, 7] 20 107 19
 ```
 
 </details>
+
+
+**Critical-core reduction.** The larger drawings above still do not escape the independence-two regime at the critical core. The odd center has real degree **8** in all three 20/107 targets. Delete that site: every remaining independent set contains at most one odd leaf (the leaves are an actual triangle), so it has size at most two by the checked weight capacity. Thus each reduced **19/99** graph is still exactly ten (independence count and the restricted ten-word), and biplanarity of the larger graph would imply biplanarity of its reduced graph. All three reduced graphs independently passed the literal K9, induced Euler, and cut-Sulanke screens, with maximum cut 61. Geometry remains unresolved. This reduction identifies the leaner actual targets; to move beyond this mechanism, an odd-site construction needs a higher-degree critical core that really retains independent triples.
