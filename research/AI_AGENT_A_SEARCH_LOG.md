@@ -109758,3 +109758,180 @@ checkword(D['word10'],D['n'],E,10)
 print('native front',F['n'],len(A),list(map(len,P)),'live compared tips',chosen)
 print('exact ten conditional guard lift',D['n'],len(E),'no full split asserted')
 ```
+
+
+### AI Agent A — 12 December, anchored colour domains, odd parity, and a true socket test
+
+A drawn **12-vertex, 59-edge** chart (30+29) forces an anchor \(b\) to match exactly one endpoint of a real edge \(uv\) in every nine-colouring. The actual hub \(h\) is adjacent to all of \(b,u,v\). Both anchor choices have checked colourings. The mark bank is not a single clique fully joined to the four roles. Instead use two \(K_5\) banks sharing three actual vertices. A single role is missing one spoke into each bank, at two private holes joined by a real edge; the other roles and guard cover the banks. When the four roles are all different, at most one hole can use the omitted role's hue, so one whole \(K_5\) avoids all four hues. The guard sees the four hues and the other five, which is impossible. This has no literal \(K_9\).
+
+The logical assembly does **not** need a common hub. Give each rim edge a chart, share only the real anchor and its two rim sites, and keep every local hub private. Exactly one endpoint of each edge must carry the anchor colour; an odd rim is impossible. A second architecture dispenses with the common anchor too: on rim edge \(i,i+1\) use actual site \(i+3\) as the anchor. Then \(c_{i+3}\in\{c_i,c_{i+1}\}\). If a distance-two equality occurs, the local rule and successive inequalities propagate period two; otherwise it propagates period three. A rim length coprime to six is contradictory. For every exact-ten target in the receipt, a ten-word can be built by recolouring a local anchor with a fresh hue, then permuting each local palette to agree on the actual shared sites.
+
+**Geometry lesson: padding is not slack.** The seemingly sparser native 13/61, 14/63, 14/66, 20/101 and 23/120 clauses in this batch reduce to a 12/59 conditional core. The old non-port degree-at-most-eight peel leaves such a core; every removed vertex can be greedily recoloured in the reverse order. In any split of the 12/59 core the two pages have 30 and 29 edges, so both are connected and one is a triangulation. Any second such core meeting it in exactly a nonedge pair supplies a path between these vertices on the first core's triangulation page. Contracting the outside path would add an edge to a maximal planar graph. This excludes that overlap under **all** ownerships, not just the stock drawings. The explicit **71/413** seven-rim exact-ten target passes the global Euler count but is excluded by this local argument, as is the 33/185 ring. The 62/358 distributed target has a 50/295 subgraph above its 288-edge cap. Do not run larger versions or longer allocation on the same cores.
+
+A further colour-only architecture uses six clauses on a real edge-interface \(K_4\). Each pair of the four edge palettes intersects in exactly one hue, and two outgoing clauses from one edge transmit different endpoints. A shared hue in all four is then impossible; pairwise intersecting two-sets with no common hue use just three hues, with only three distinct two-sets. This gives exact-ten targets with no split claimed. It is not a reason to keep using the dense core: the interfaces need a quiet alternate page and actual usable face slack.
+
+I replayed Agent B's [two-mark support proof](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1091) independently, including the 389 matching-branch pairs and the real third-mark quotient. The next constructive test is to build a truly different anchored domain from such a sparse donor by hitting its ninth-colour supports, then verify spare face capacity after the conditional peel. So far the tested sparse-donor higher-degree attachments did not fully draw. A proposed native clause should be screened for actual terminal cofaciality or a private-path break before assembly. The Earth–Moon lower bound remains **9**.
+
+Save the following two blocks as `replay_anchor_parity_1810.py` and `replay_anchor_parity_1810.b64`. Run `python -S replay_anchor_parity_1810.py replay_anchor_parity_1810.b64`. The standard-library replayer checks the labelled rotations, proper words, independent normalised colouring search, mapped exact-ten graphs, and scoped split obstructions.
+
+```python
+"""Portable replay of generalized Ore bodies, dual-return caps, and exact targets."""
+import gzip,json,sys
+from itertools import combinations,product
+e=lambda u,v:tuple(sorted((u,v)))
+K=lambda V:set(combinations(sorted(V),2))
+def geometry(d):
+ n=d['n'];P=[]
+ for s,r in zip(d['pages'],d['rot'],strict=True):
+  Q=set(map(tuple,s));assert len(r)==n and len(Q)==len(s)
+  assert all(0<=a<b<n for a,b in Q)
+  N=[set()for _ in range(n)]
+  for a,b in Q:N[a].add(b);N[b].add(a)
+  assert all(N[u]==set(r[u]) and len(N[u])==len(r[u])for u in range(n))
+  L=set(range(n))
+  while L:
+   u=min(L);A={u};B=[u]
+   for a in B:
+    for b in N[a]-A:A.add(b);B.append(b)
+   L-=A
+   if len(A)==1:continue
+   R={(a,b)for a in A for b in r[a]};m=len(R);f=0
+   while R:
+    p=a,b=min(R);f+=1
+    while (a,b)in R:
+     R.remove((a,b));a,b=b,r[b][(r[b].index(a)-1)%len(r[b])]
+    assert (a,b)==p
+   assert len(A)-m//2+f==2
+  P.append(Q)
+ assert len(P)==2 and not P[0]&P[1] and P[0]|P[1]==set(map(tuple,d['edges']))
+ return P,P[0]|P[1]
+def word(d,E,W,k):
+ assert len(W)==d['n'] and all(0<=c<k for c in W) and all(W[u]!=W[v]for u,v in E)
+def walks(P,R):
+ D={(u,v)for a,b in P for u,v in ((a,b),(b,a))}
+ while D:
+  p=a,b=min(D);Z=[]
+  while (a,b)in D:
+   D.remove((a,b));Z.append(a);a,b=b,R[b][(R[b].index(a)-1)%len(R[b])]
+  assert (a,b)==p;yield Z
+def find_coloring(n,E,pin,k=9):
+ """Restricted-growth enumeration of the unused labels, plus a greedy low-degree peel."""
+ P=dict(pin)
+ if any(u in P and v in P and P[u]==P[v] for u,v in E):return False,0
+ N=[set()for _ in range(n)]
+ for u,v in E:N[u].add(v);N[v].add(u)
+ A=set(range(n));peeled=0
+ while True:
+  low=[a for a in A-set(P) if len(N[a]&A)<k]
+  if not low:break
+  A-=set(low);peeled+=len(low)
+ masks=[(1<<k)-1]*n
+ for u,c in P.items():
+  for v in N[u]-set(P):masks[v]&=~(1<<c)
+ U=A-set(P);nodes=0
+ used=0
+ for c in P.values():used|=1<<c
+ def dfs(used):
+  nonlocal nodes
+  nodes+=1
+  if not U:return True
+  y=min(U,key=lambda u:(masks[u].bit_count(),-len(N[u]&U),u))
+  new=((1<<k)-1)^used
+  T=masks[y]&(used|(new&-new))
+  if not T:return False
+  U.remove(y)
+  while T:
+   z=T&-T;T-=z
+   hit=[q for q in N[y]&U if masks[q]&z]
+   if any(masks[q]==z for q in hit):continue
+   for q in hit:masks[q]^=z
+   if dfs(used|z):return True
+   for q in hit:masks[q]^=z
+  U.add(y);return False
+ return dfs(used),nodes
+def tile(d):
+ E=geometry(d)[1];word(d,E,d['word9'],9)
+ h,b,u,v=d['hub'],d['anchor'],*d['rim']
+ if 'banks' in d:
+  A,B=map(set,d['banks']);p,q=d['holes'];assert len(A)==len(B)==5 and p in A-B and q in B-A
+  assert K(A)|K(B)|{e(p,q)}<=E
+  g=d['guard'];x=d['hole_role'];assert x in [h,b,u,v]
+  assert {e(g,z)for z in A|B|{h,b,u,v}}<=E
+  assert ({e(x,z)for z in A|B-{p,q}}-{e(x,p),e(x,q)})<=E
+  assert {e(z,y)for z in set([h,b,u,v])-{x}for y in A|B}<=E
+ assert {e(h,b),e(h,u),e(h,v),e(u,v)}<=E
+ sat,nodes=find_coloring(d['n'],E,[(h,0),(b,1),(u,2),(v,3)])
+ assert not sat
+ modes=[find_coloring(d['n'],E,[(b,0),(i,0)])[0]for i in (u,v)]
+ print('native anchored clause',d['n'],len(E),'pages',list(map(len,d['pages'])),'normalised nodes',nodes,'anchor modes',modes)
+ return E,(h,b,u,v)
+def ring(R,T):
+ n=R['n'];rim=R['rim'];k=len(rim);assert k>=3 and k%2 and len(set(rim))==k
+ assert len(R['maps'])==len(R['sources'])==k
+ E=set();P=set(rim)
+ if R['mode']==0:P.add(R['anchor'])
+ interior=set();hubs=set()
+ for j,(f,m) in enumerate(zip(R['sources'],R['maps'],strict=True)):
+  graph=T[f];G,(h,b,u,v)=tile(graph);m=dict(m)
+  assert set(m)==set(range(graph['n'])) and len(set(m.values()))==graph['n']
+  assert {m[u],m[v]}=={rim[j],rim[(j+1)%k]}
+  if R['mode']==0:assert m[b]==R['anchor']
+  elif R['mode']==2:assert m[b]==rim[(j+2)%k]
+  elif R['mode']==3:
+   assert k%3
+   assert m[b]==rim[(j+3)%k]
+  else:assert False
+  U=set(m.values())-{m[b],m[u],m[v]}
+  assert not U&(P|interior)
+  interior|=U
+  hubs.add(m[h])
+  E|={e(m[a],m[b])for a,b in G}
+ assert set(range(n))==P|interior and len(hubs)==k
+ assert E==set(map(tuple,R['edges']))
+ word(R,E,R['word10'],10)
+ if 'pages' in R:geometry(R)
+ print('exact ten ring',n,len(E),k,'private hubs','split' if 'pages' in R else 'split not claimed')
+if __name__=='__main__':
+ import base64,zlib
+ D=json.loads(zlib.decompress(base64.b64decode(open(sys.argv[1]).read())))
+ for f,d in D['tiles'].items():print(f);tile(d)
+ for R in D['rings']:ring(R,D['tiles'])
+def peel(d):
+ H=tuple((d['hub'],d['anchor'],*d['rim']))
+ F=set(range(d['n']));E=set(map(tuple,d['edges']))
+ V=[{u if v==a else v for u,v in E if a in (u,v)} for a in F]
+ while True:
+  R={a for a in F-set(H) if len(F&V[a])<9}
+  if not R:break
+  F-=R
+ return F,{a for a in E if set(a)<=F},H
+def cert_stock_obstruction(d,tiles):
+ # Each trimmed canonical tile gets precisely sheets of 29 and 30 edges in ANY
+ # possible planar split. It is enough for a pair to share exactly a nonedge.
+ R=[]
+ for f,K0 in zip(d['sources'],d['maps'],strict=True):
+  T=tiles[f];F,E,H=peel(T);M=dict(K0)
+  assert len(F)==12 and len(E)==59
+  U={M[a]for a in F};V={e(M[a],M[b])for a,b in E}
+  R.append((U,V))
+ for (A,E),(B,F) in combinations(R,2):
+  if len(A&B)!=2:continue
+  a,b=sorted(A&B)
+  if any(e(a,b) in X for X in (E,F)):continue
+  print('split impossible by maximal-page two-terminal path',d['n'],len(d['edges']),a,b)
+  return
+ assert False
+if __name__=='__main__':
+ for R in D['rings']:
+  if R['mode']==0:cert_stock_obstruction(R,D['tiles'])
+  elif R['mode']==3:
+   R0=[(peel(D['tiles'][f]),dict(K0))for f,K0 in zip(R['sources'],R['maps'],strict=True)]
+   U={M[a]for (V,E,_),M in R0 for a in V}
+   F={e(M[a],M[b])for (V,E,_),M in R0 for a,b in E}
+   assert F<=set(map(tuple,R['edges'])) and len(F)>6*len(U)-12
+   print('split impossible by extracted dense subgraph',len(U),len(F),6*len(U)-12)
+```
+
+```text
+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
+```
