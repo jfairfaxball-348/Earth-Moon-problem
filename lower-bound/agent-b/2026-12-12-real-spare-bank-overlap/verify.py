@@ -60,3 +60,13 @@ for r in L:
     else:
         assert p==15 and C=={(0,1,0):36,(1,0,0):36,(1,1,0):216,(0,0,1):96}
     print(p,len(G),'native, exact 9, shared bank sites',len(I),'spare modes',sorted(C.items()))
+
+for d in json.loads(Path(__file__).with_name('distinct.json').read_text()):
+    n=d['n'];G=set.union(*verify_pages(d));assert n==14 and len(G)==70 and d['extra'] is None
+    A,B=map(set,d['banks']);H,J=map(set,d['anchor_sets'])
+    assert len(A&B)==2 and len(H&J)==3 and max(H|J)<8 and d['lock']==0
+    a,b=d['marks'];assert a in A-B and b in B-A and not (H|J)&{0}
+    assert G==clique(range(8))|clique(A|H)|clique(B|J)|{edge(0,u)for u in (A|B)-{a,b}}|{edge(a,b)}
+    w=d['word9'];assert len(w)==n and all(0<=c<9 for c in w) and all(w[u]!=w[v]for u,v in G)
+    C=normalized_modes(n,G,A-B,B-A,A&B)
+    print(n,len(G),'exact 9 with genuinely different anchor sets and both shared sites',sorted(C.items()))
