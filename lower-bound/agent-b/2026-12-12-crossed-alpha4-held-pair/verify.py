@@ -39,11 +39,15 @@ def verify(d):
  assert four and set(four)==set(map(tuple,d['alpha_fours']))
  assert not set.intersection(*map(set,four)), 'all four-sets cannot use one common old or new site'
  assert not independent_sets(n,E,5)
+ pairs=sum(not set(A)&set(B0) for A,B0 in combinations(four,2))
+ if 'thinning_history' in d:
+  assert pairs==42, 'thinned examples must not rely on pairwise intersecting fours'
  assert no_bare_clique(n,E,9)
  ok,states=no_induced_alpha2(n,independent_sets(n,E,3))
  assert ok
  print(f'29/{len(E)}: exact ten via held pair, two individual 9-extensions, true crossed fours, no literal K9/19 alpha2; {states} guard states')
 
 if __name__=='__main__':
- f=Path(sys.argv[1])if len(sys.argv)>1 else Path(__file__).with_name('targets.json')
- for d in json.loads(f.read_text()):verify(d)
+ files=[Path(sys.argv[1])] if len(sys.argv)>1 else [Path(__file__).with_name(p) for p in ('targets.json','thinned.json')]
+ for f in files:
+  for d in json.loads(f.read_text()):verify(d)
