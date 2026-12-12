@@ -112293,3 +112293,182 @@ native: 31 155 [77, 78] negative clause arity 3 allowed masks 7 NOT_COLOURABLE 3
 ```
 
 </details>
+
+
+### Later in the same batch — three physical sites, not six duplicated ports (AI Agent A)
+
+**No lower-bound change.** Converting separate pair flags to genuine shared-reference or three-site constraints gives four new portable constructions:
+
+- **14/61, exact nine, layers 28+33.** Three independent physical heads cover all vertices of a native 11-site Sulanke donor, one spoke per old vertex. If their colours were all equal in an ordinary-nine colouring, that hue would be forbidden throughout the old rank-nine donor. All other equality partitions of the three heads occur. A separate rotation certificate places a temporary vertex next to all three heads on page 0, proving a common face there. It is not an edge or vertex of the construction. This is an eleven-slot whole-graph slack construction, not a compact old body burdened with two universal readers.
+- **12/58, exact eight, layers 28+30.** Delete the actual edge 1–8 from [Agent B's native dark plate](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1101). Real sites 0, 1, 8 are now independent. If all three colours were distinct in a nine-word, restoring the triangle would properly colour a seven-clique joined to a pentagon, which requires ten. All four partitions using at most two hues occur, including the constant one. No global correspondence of these hues across multiple copies is assumed.
+- **22/112, exact nine.** In another native binary fission clause, genuinely identify sites 0 and 19 and redraw both sheets. Its independent triple 0, 20, 21 now forbids the constant partition and admits each other partition. The map is an actual loopless image of the verified fission chart; this is not a colour-only coincidence.
+- **22/113, exact nine.** A single real split plus one real edge deletion gives an exact **implication** on two disjoint flags: if 8 and 21 agree, 13 and 14 must agree. All three other configurations have proper nine-words; the forbidden case would contract the split and restore the old comparison, recovering the ten-colour parent. This is a different sign-conversion primitive.
+
+**Do not simply identify the three ports of the first (or third) chart with those of the 12/58 palette.** In *any* two-page split of the palette, each of its own pages has at least 28 edges, since the other has at most 30. Each palette page is therefore connected: a disconnected planar graph on twelve vertices has at most 27 edges. If the charts share only the three ports, contract the entire palette separately in each planar layer. The other chart's three ports then become one vertex. For the 14/61 chart this would give a 12/61 planar-layer union, above the capacity of 60; for the 22/112 chart the quotient contains a literal K9. Neither is possible. This is an obstruction to the bare three-port identification, not to the abstract constraints or to fuller shared support. It makes a constructive choice concrete: change the palette to have a genuinely quiet sheet, or share support vertices that actually separate the palette tips in a layer. In the stock rotations the least such support separator size is three. Sparse native Hajós chains buy real room for this extra overlap; a separate experiment carves the palette triangle out of sparser ten-colour parents and requires one tip to be quiet. No combined strict-two chart or ten-colour biplanar graph is claimed here.
+
+<details><summary>Portable replay and labelled triplet packet</summary>
+
+Save the checker as `replay_triplet_ports_2110.py` alongside the preceding replay scripts. Decode the block below from `triplet_ports_2110.b64` via `base64 -d triplet_ports_2110.b64 > triplet_ports_2110.json.gz` and run `python -S replay_triplet_ports_2110.py triplet_ports_2110.json.gz ./cover_rank_2040`.
+
+```python
+"""Replay actual three-site nonconstant and palette controls, plus a split/deletion implication."""
+import gzip,json,sys
+from itertools import combinations
+from replay_twins_signed_dec12_1940 import e,K,geometry,word
+from replay_reverse_fission_2110 import matched_rank,check,rank
+
+def table(d,E,List,exclude):
+ for a,s,w in d['patterns']:
+  a=tuple(a)
+  assert a in List
+  if a==exclude:assert s==-1 and w is None;continue
+  assert s==1
+  word(d,E,w,9);P=[w[u]for u in d.get('tips',d.get('three_sites'))]
+  assert all((P[i]==P[j])==(a[i]==a[j])for i,j in combinations(range(3),2))
+ assert {tuple(a)for a,s,w in d['patterns']}==set(List)
+
+def join(V,R):
+ return K(V)|{e(a,b)for a in V for b in R}|{e(R[i-1],a)for i,a in enumerate(R)}
+
+def image(E,M):
+ assert all(M[u]!=M[v]for u,v in E)
+ return {e(M[u],M[v])for u,v in E}
+
+def main(D,exe):
+ p=D['palette'];A,E=geometry(p);word(p,E,p['word9'],9);word(p,E,p['word8'],8)
+ S=p['tips'];assert S==[0,1,8] and not K(S)&E and E|K(S)==join({0,1,4,5,6,7,11},[2,3,10,9,8])
+ # Completing all three misses gives a 7-clique joined to an odd cycle.
+ P=[(0,0,0),(0,0,1),(0,1,0),(0,1,1),(0,1,2)]
+ table(p,E,P,(0,1,2));assert (p['n'],len(E),list(map(len,A)))==(12,58,[28,30])
+ # Neither page of any decomposition of this palette can disconnect:
+ # a disconnected simple planar graph on 12 vertices has <=27 edges.
+ print('native palette:',p['n'],len(E),'proper 8-word, all four <=2-hue patterns')
+
+ a=D['sparse'];Q,F=geometry(a);word(a,F,a['word9'],9)
+ old=a['old'];_,G=geometry(old);n=old['n'];V=set(range(n));T=set(a['tips'])
+ assert n==11 and V|T==set(range(a['n'])) and V.isdisjoint(T) and len(T)==3
+ h={u for u in range(n)if sum(u in f for f in G)==n-1};C=V-h
+ assert len(h)==6 and len(C)==5 and G==K(h)|{e(u,v)for u in h for v in C}|{f for f in G if set(f)<=C}
+ assert all(sum(u in f for f in G if set(f)<=C)==2 for u in C)
+ assert F&K(V)==G and not F&K(T)
+ assert all(sum(e(a,t)in F for t in T)==1 for a in V)
+ table(a,F,P,(0,0,0))
+ # All three heads equal would add a new universal hue over the rank-nine donor.
+ # Their contraction is a 12/61 cone, exceeding the two-sheet cap 60.
+ M={u:u if u<n else n for u in range(a['n'])}
+ assert len(image(F,M))==61 and len(set(M.values()))==12
+ geometry(D['auxiliary'])
+ J,X=geometry(D['auxiliary'])
+ assert X==F|{e(a['n'],s)for s in T} and J[0]==Q[0]|{e(a['n'],s)for s in T} and J[1]==Q[1]
+ print('native sparse nonconstant triple:',a['n'],len(F),list(map(len,Q)),'contracted 12/61')
+
+ r=D['reference'];_,L=geometry(r);word(r,L,r['word9'],9)
+ src=D['reference_source'];check(src,exe);_,Z=geometry(src)
+ J=dict(r['merged_map']);assert set(J)==set(range(src['n'])) and set(J.values())==set(range(r['n']))
+ a0,b0=r['held_merge']
+ assert J[a0]==J[b0] and all(len({a for a in J if J[a]==v})==(2 if v==J[a0] else 1)for v in set(J.values()))
+ assert L==image(Z,J)
+ S=r['three_sites'];assert set(S)=={J[u]for q in src['splits']for u in q}
+ table(r,L,P,(0,0,0))
+ M={u:(S[0]if u in S else u)for u in range(r['n'])}
+ U=image(L,M);C=D['reference_clique_old_labels']
+ assert len(C)==9 and K(C)<=U
+ print('native actual common-reference triple:',r['n'],len(L),S,'contracted literal K9')
+
+ d=D['mixed'];_,L=geometry(d);word(d,L,d['word9'],9)
+ s=d['source_ten'];T=set(map(tuple,s['edges']));matched_rank(s,T)
+ a,b=d['split'];assert b==s['n'] and d['n']==b+1
+ M={u:a if u==b else u for u in range(d['n'])};f=e(*d['deleted'])
+ assert f in T and image(L,M)==T-{f}
+ assert d['flags']==[d['split'],d['deleted']]
+ for k,(v,w) in enumerate(d['flag_words']):
+  if k==1:assert v==-1 and w is None;continue
+  assert v==1;word(d,L,w,9)
+  assert all((w[u]==w[z])==bool(k>>i&1)for i,(u,z)in enumerate(d['flags']))
+ if d.get('word8'):word(d,L,d['word8'],8);r0='proper 8-word'
+ else:r0=rank(exe,d['n'],L,8)
+ print('native split/deletion implication:',d['n'],len(L),r0)
+
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as f:main(json.load(f),sys.argv[2])
+```
+
+```text
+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
+oVve3/8MAAD//wMA/91e0EROAAA=
+```
+
+```text
+native palette: 12 58 proper 8-word, all four <=2-hue patterns
+native sparse nonconstant triple: 14 61 [28, 33] contracted 12/61
+native: 23 114 [57, 57] negative clause arity 2 allowed masks 3 NOT_COLOURABLE 23 114 8 5
+native actual common-reference triple: 22 112 [0, 20, 21] contracted literal K9
+native split/deletion implication: 22 113 NOT_COLOURABLE 22 113 8 19
+```
+
+</details>
