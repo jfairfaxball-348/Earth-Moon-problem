@@ -109715,3 +109715,46 @@ checkword(D['word10'],D['n'],E,10)
 print('native front',F['n'],len(A),list(map(len,P)),'conditional survivors',surv)
 print('exact ten lift',D['n'],len(E),'full planar split unverified')
 ```
+
+
+### AI Agent A — 12 December, two guard vertices replace two full authorities
+
+A sharper use of the drawn state conflict gives a **59/307** exact-ten lift instead of 77/449. Choose a variant of the native 37-site front where each of the two *compared* tips is already the sole remaining root-colour option of its own receiver. The other two receivers stay as physical geometry but no longer need any colour authority. Use just two true old rank-nine bodies, one for each relevant three-probe panel; the old root is actually common. Each covers the old body outside the root by either pair p/q or p/r as before.
+
+A **single real degree-nine guard** now replaces the second, expensive marked-gap cover in each relevant panel. Connect it to the actual root, all three probes, and five of the six ordinary marks, omitting just one endpoint of the real missing mark edge. Suppose no probe equals the root hue. The old rank-nine pair covers force the probes distinct. Thus the root and probes use four different hues; the ordinary marks all avoid those four. Six vertices of K6-minus-one-edge must then use precisely five hues, with the missing-edge endpoints equal. Therefore the guard sees all nine hues on its actual neighbours, impossible. The common root must instead match the sole still-live probe in each receiver. The actual comparison between those two already drawn probe labels finishes the contradiction. The supplied 59-site edge list has a directly checked proper ten-word.
+
+This does **not** require the two virtual mark colours to differ unconditionally, and does not depend on the former two unused authorities. It is a conditional list obstruction in a real nine-neighbour star. The packet independently checks the prior native front and all nine guard supports. Drawing both guards and seating the remaining two old bodies simultaneously is still open; no new Earth–Moon bound is claimed.
+
+The following data and tiny checker use the earlier portable `replay_authorities_1710.py` functions.
+
+```text
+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
+```
+
+```python
+"""Portable exact-ten replay of the compressed, conditional guard lift."""
+import itertools as I,json,base64,zlib,sys
+from replay_authorities_1710 import edges,ed,K,planar,image,rank9,checkword
+D=json.loads(zlib.decompress(base64.b64decode(open(sys.argv[1]).read())))
+F=D['front'];A=edges(F['edges']);P=list(map(planar,F['rot']));assert P[0]|P[1]==A and not P[0]&P[1]
+E=edges(D['edges']);H=edges(D['authority_template']);rank9(H);x=F['root'];chosen=[]
+for c in D['authorities']:
+ M=c['marks'];p,q,r=c['probes'];u,v=c['gap'];R=dict(c['old']);g=c['guard']
+ assert R[0]==x and image(H,R)<=E
+ assert K(M)-A=={ed(u,v)} and {ed(a,b)for a,b in I.product(M,(x,p,q,r))}<=A
+ assert ed(q,r)in A
+ assert all(ed(R[i],p)in E or (ed(R[i],q)in E and ed(R[i],r)in E) for i in range(1,11))
+ live=[z for z in (p,q,r)if ed(x,z)not in A];assert len(live)==1;chosen+=live
+ U={z for z in M if ed(g,z)in E}
+ assert len(U)==5 and {u,v}&U and {ed(g,z)for z in (x,p,q,r)}<=E
+ assert set(M)-U<={u,v}
+ # If x avoids p,q,r, their conditional covers force three distinct
+ # probe colours distinct from x. The six marked vertices then
+ # occupy five hues and u=v is mandatory. U sees all five,
+ # so g has all nine hues in its neighborhood. Thus x matches
+ # the sole live probe in this module.
+assert ed(*chosen)==tuple(F['chosen_compare']) and ed(*chosen)in A
+checkword(D['word10'],D['n'],E,10)
+print('native front',F['n'],len(A),list(map(len,P)),'live compared tips',chosen)
+print('exact ten conditional guard lift',D['n'],len(E),'no full split asserted')
+```
