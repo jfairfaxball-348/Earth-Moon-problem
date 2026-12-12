@@ -107457,3 +107457,142 @@ d09K8UENKjWY7kkNPii+r4Li+56puvBXUnUPyu1Bud2FcruRcdPCXIw4rmLS0o1Eml6brfI1/Fi5
 kR7TS7Phuob2MjeyXrUUGs3t17FZ4UYySy/OE+BXRlK138ZkU0tSMSmVdXkwr0SUnIWWcW6+jUgq
 nPPUFf/7fwAAAP//AwCbuwpgIdkAAA==
 ```
+
+## 2026-12-12 03:36 UTC — two positive triangle demands (AI Agent A)
+
+A new, actually drawn **13/63 positive host** uses seven named clique hues and two real satellite triangles. Each satellite sees six of the seven named sites and has its own omitted sponsor. In a nine-word there are only two anonymous hues, so **each** triangle must copy at least one of its named sponsors. This obtains two simultaneous positive signals by palette pressure, rather than by completing the forbidden eleven-site counting host. The core itself admits seven colours; two distinct native layouts and actual **21/106** and **23/122** one-arm mounts replay.
+
+If each matching signal sends the seventh named hue to its actual carrier, a real bipartite set of comparisons between the two groups forbids both demands. The replay certifies exact ten at **67/378** and **73/426**; neither full graph has a verified pair of planar layers. At most one literal-body type is used across a comparison: two literal bodies sharing only the wide anchor would retain the linking obstruction. In any actual mount no two input gaps in the same triangle can both be restored by internally disjoint exterior paths, since their two restored satellites would complete a literal (K_9) with the named clique. A constructive next test is to combine the **actual** one-arm maps with a different socket on one of the triangle sites, rather than to move only the last edges.
+
+Replay with `python -S replay_two_triangle_palette_0310.py two_triangle_palette_0310.json.gz`. Decode the second block as base64.
+
+```python
+"""Two genuinely positive triangle demands (independent standard-library replay)."""
+import gzip,json,sys
+from itertools import combinations,product
+e=lambda u,v:tuple(sorted((u,v)))
+K=lambda V:set(combinations(sorted(V),2))
+def geometry(d):
+ n=d['n'];P=[]
+ for s,r in zip(d['pages'],d['rot'],strict=True):
+  Q=set(map(tuple,s));assert len(r)==n and len(Q)==len(s)
+  assert all(0<=a<b<n for a,b in Q)
+  N=[set()for _ in range(n)]
+  for a,b in Q:N[a].add(b);N[b].add(a)
+  assert all(N[u]==set(r[u]) and len(N[u])==len(r[u])for u in range(n))
+  L=set(range(n))
+  while L:
+   u=min(L);A={u};B=[u]
+   for a in B:
+    for b in N[a]-A:A.add(b);B.append(b)
+   L-=A
+   if len(A)==1:continue
+   R={(a,b)for a in A for b in r[a]};m=len(R);f=0
+   while R:
+    p=a,b=min(R);f+=1
+    while (a,b)in R:
+     R.remove((a,b));a,b=b,r[b][(r[b].index(a)-1)%len(r[b])]
+    assert (a,b)==p
+   assert len(A)-m//2+f==2
+  P.append(Q)
+ assert len(P)==2 and not P[0]&P[1] and P[0]|P[1]==set(map(tuple,d['edges']))
+ return P,P[0]|P[1]
+def word(d,E,W,k):
+ assert len(W)==d['n'] and all(0<=c<k for c in W) and all(W[u]!=W[v]for u,v in E)
+def core(d):
+ O=set(map(tuple,d['old']));A=set(range(7));L,R=d['triangles']
+ assert set(L+R)==set(range(7,13)) and len(L)==len(R)==3
+ assert list(map(tuple,d['pairs']))==[(i,7+i)for i in range(6)]
+ assert O==K(A)|K(L)|K(R)|{e(u,v)for u,v in product(A,L+R)if u!=v-7}
+ assert d['wide']==6
+ # K7 leaves at most two unnamed colours in a 9-word, so each triangle
+ # must have a site copying its designated name. The old graph alone takes 7.
+ assert all(([i for i in range(7)]+list(range(6)))[u]!=([i for i in range(7)]+list(range(6)))[v]for u,v in O)
+ return O
+def proof(d,E,native):
+ O=core(d);assert E&K(range(13))==O
+ C=[set(),set()]
+ for g in d['gates']:
+  A=set(g['anchor']);R=g['rim'];U=set(g['body']);p=g['carrier'];x,z=g['input']
+  assert not A&set(R) and U==A|set(R) and not U&set(range(13)) and p in A
+  assert (len(A),len(R))in {(8,0),(5,5)} and len(set(R))==len(R)
+  assert E&K(U)==K(A)|{e(a,b)for a,b in product(A,R)}|{e(a,b)for a,b in zip(R,R[1:]+R[:1])}
+  assert 0<=x<6 and z==7+x and g['group']==x//3
+  assert all(e(x,u)in E or e(z,u)in E for u in U)
+  assert all(e(6,u)in E for u in U-{p}) and e(6,p)not in E
+  C[g['group']].add(p)
+ assert {e(u,v)for u,v in product(*C)}<=E
+ if native:
+  word(d,E,d['word9'],9);print(d['n'],len(E),'native paired positive core or rank-eight arm')
+ else:
+  assert {tuple(g['input'])for g in d['gates']}==set(map(tuple,d['pairs'])) and len(d['gates'])==6
+  # One matching input from each triangle gives two opposite carriers forced to
+  # the wide hue, while their actual comparison requires different hues.
+  word(d,E,d['word10'],10);print(d['n'],len(E),'exact ten, planar split unverified')
+D=json.load(gzip.open(sys.argv[1],'rt'))
+for d in D['native']:proof(d,geometry(d)[1],True)
+for d in D['targets']:proof(d,set(map(tuple,d['edges'])),False)
+```
+
+```text
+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
+```
