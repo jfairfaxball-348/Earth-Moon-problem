@@ -88,6 +88,30 @@ def main():
     for M0 in X['modes']:
         assert sorted(u for e in M0 for u in e)==sorted(U)
         assert set(map(tuple,M0))<=M
+    def match(V):
+        if not V:
+            yield []
+            return
+        u,*rest=V
+        for v in rest:
+            if edge(u,v) not in M:
+                continue
+            for t in match(tuple(z for z in rest if z!=v)):
+                yield [(u,v)]+t
+    h=set(range(d['n']))-U
+    words=[]
+    for f in match(tuple(sorted(U))):
+        assignment={v:i for i,pair in enumerate(f+[(v,) for v in sorted(h)]) for v in pair}
+        assert all(assignment[u]!=assignment[v] for u,v in E)
+        words.append(assignment)
+    assert len(words)==48
+    seen={}
+    for triple in combinations(range(d['n']),3):
+        signature=tuple(frozenset(w[u] for u in triple) for w in words)
+        if all(len(S)==3 for S in signature):
+            assert signature not in seen
+            seen[signature]=triple
+    print('48 old matchings distinguish all triples that always display three distinct colours')
     print('15/78 exact fractional nine: real 0–4 chord, equal remote overlap masses, both ordinary modes')
     for native,reader in zip(X['reader_sources'],X['source_readers']):
         H,U=tight(native);G=chart(reader);u=reader['u'];r=reader['n']-1
