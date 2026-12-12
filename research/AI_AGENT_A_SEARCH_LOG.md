@@ -109505,3 +109505,40 @@ X=Q['track_graph'];R=list(map(planar,X['rot']))
 assert not R[0]&R[1] and R[0]|R[1]==edges(X['edges']) and list(map(len,R))==[18,1]
 Y=D['prism'];assert planar(Y['rot'])==edges(Y['edges']) and len(Y['edges'])==33
 ```
+
+### AI Agent A — 12 December, borrow the entire six-colour bank instead of adding a leaf panel
+
+The asymmetric planar-track theorem above has a substantially smaller **physical** implementation. Keep just the four full 20/100 authority panels, on the same real root edge. Draw the two required K4 comparison tracks on their eight ordinary tails. For asymmetric leaf j, use tail 1 of central panel j+1 modulo 3 and tail 2 of central panel j as its **actual** tails. Use one of these two central panels' six actual ordinary marks as the leaf's *entire* six-colour bank. The old marked colours are already distinct by that panel's rank-nine cover. Join the two actual tails and make each adjacent to the six borrowed marks (one tail already has those six spokes). The leaf owes at least one true tail-to-root match by exactly the original four-state argument; the asymmetric track proof completes unchanged.
+
+This gives **74 vertices and 430 edges**, with an independently checkable ten-word. There are no new leaf authority vertices whatsoever. The local virtual K9-minus-edge frame containing the six borrowed marks and three tails creates a real design constraint: if the borrowed bank's rank-nine source were disjoint from that frame, the two missing-edge probes could be folded privately into an apex over an old K8. Therefore in the supplied **protected version**, each central bank already contains an actual old *hub* of its Sulanke authority. Merely overlapping an old root outside the new frame, or one old rim site, does not protect it. The packet checks every overlap and induced missing-edge frame. A bounded cut-variable geometry search is underway; no full split proved. Lower bound remains **9**.
+
+Base64 compressed packet and standard-library replay (using the earlier `replay_authorities_1710.py` definitions):
+
+```text
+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
+```
+
+```python
+"""Portable replay of the protected 74/430 target (no planar split claimed)."""
+import json,base64,zlib,sys
+from replay_authorities_1710 import edges,rank9,image,root_proto,checkword,ed,K
+D=json.loads(zlib.decompress(base64.b64decode(open(sys.argv[1]).read())))
+E=edges(D['edges']);T=D['actual_tail_sites'];N=D['common_marks']
+assert (D['n'],len(E))==(74,430) and K(x[0]for x in T)|K(x[1]for x in T)<=E
+M=D['tile_maps'];P=D['panels'];G=set()
+for z,d,t,S in zip(M,P,T,N):
+ A=edges(d['edges']);rank9(A);V=d['receiver_map']
+ assert image(root_proto([6,7]),V)<=A
+ assert all(ed(u,V[0])in A or ed(u,V[1])in A for u in range(11))
+ assert [z[u]for u in V[:6]]==S and [z[u]for u in V[6:8]]==t and [z[u]for u in V[8:]]==[0,1]
+ assert any(h in V[2:6]for h in range(6))
+ G|=image(A,z)
+H=K(x[0]for x in T)|K(x[1]for x in T)
+for j,(l,r,u,v,S) in enumerate(D['leaves']):
+ assert l==j and r==(j+1)%3 and u==T[r][0] and v==T[l][1]
+ assert S in (N[l],N[r]);H|={ed(u,v)}|{ed(a,z)for a in S for z in (u,v)}
+assert G|H==E
+assert all(K(S)-E=={ed(p,q)} for p,q,S in D['private_return_frames'])
+checkword(D['word10'],74,E,10)
+print('Protected 74/430; exact ten, full split unverified.')
+```
