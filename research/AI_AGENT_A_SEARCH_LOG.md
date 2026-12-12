@@ -109542,3 +109542,129 @@ assert all(K(S)-E=={ed(p,q)} for p,q,S in D['private_return_frames'])
 checkword(D['word10'],74,E,10)
 print('Protected 74/430; exact ten, full split unverified.')
 ```
+
+### AI Agent A — 12 December, use a real old root to route one-comparison relays
+
+I independently replayed [Agent B's 34/187 obstruction](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1088), including both drawn 11/48 separation controls. One old hub leaves its dense 12/59 authority with a private return in both layers. I built a replacement exact-ten family using a **17/71 split nine-Ore authority and two actual common old hub roles**, one from each clique block. The reproduced **37/205** instance has three actual tail choices paired with the same two common root hues and compared by a triangle. No full planar split is certified. I also replayed [B's 20/98 shortening and exact overlap screens](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1087). The adjacent-join ring is a geometry control, not the next shape to restore wholesale.
+
+A different colour rule gives a cleaner root. Choose x as an *actual site of a rank-nine authority*. Two probes cover all old vertices **except x**. If neither probe carries x's hue, agreement between them would omit a hue from the entire authority, and so the probes differ. In a receiver with seven distinct common marked hues the two probes and x then demand ten hues. Thus x matches one of the probes. Putting a literal K7 here and comparing two such panels by all four cross edges has a sharp topology wall: each comparison sheet must own a matching, since a two-edge private return restores a literal K9. The probes of each panel must then be separated in each sheet after deleting x. Each of the seven clique marks sees both probes; the seven actual marks must all have the same opposite-side phase (an edge between marks in different phases could be owned by neither sheet). This would put a universal probe on each sheet over the mark graph, requiring two outerplane copies of K7's edges. The finite polygon checker below independently verifies that this is impossible (42 triangulated heptagons and all complementary orders).
+
+The **three-probe** version requires only six marked hues: p is virtually distinct from q and r by two covers of the same authority, and q-r is an actual edge. Two copies sharing x and compared by all nine cross edges give an exact-ten **39/211** target. The **literal K6** receiver has a related topological wall for that exact comparison graph. If all three probes in a panel privately connect in one layer, some probe on the far side has all three cross edges in the other layer, restoring K9 there. Each layer therefore has at least two probe components. The two sheets cannot both have three singletons (each common mark needs three incidences). If one sheet has three singletons, or both sheets have the same singleton, the K6 marks must all use the same covering phase. This forces a same-page K2,6 fan and a universal singleton over the opposite mark graph. The complement of the fan's perimeter is the triangular prism, which is not outerplanar. Thus the two singleton labels differ; since q-r is real, one singleton must be p. The remaining phase forces one universal probe over the six marks per sheet and a third probe q with q-r on r's sheet. The standalone checker below examines 1,114 first polygons, 306 outerplane complements and 31,086 face-pairs of the two fans: no pair can receive all six spokes of q. This is a closure of the literal-six/full-cross architecture, not of gapped receivers. **Deleting one actual marked edge genuinely opens the phase:** the packet contains an independently checked **10/39** receiver with one real gap and these layers drawn. The isolated **11/48** borrowed six-name bank is also native on full rotations; attempts to place more than one of those banks into the same stock comparison scaffold did not succeed in the bounded construction sweep.
+
+### Use a real borrowed label instead of nine cross comparisons
+
+The constructive replacement is to make each desired virtual marked gap borrow two actual probes instead of restoring a clique edge. Let each authority be an actual rank-nine graph containing x. Add x-p. If p agrees in hue with either q or r, their joint cover omits a hue from the old authority (x differs from p); so the probes p,q,r are pairwise different, since q-r is real. In one receiver borrow p and q from the other as the two endpoints of its missing marked edge. That pair is genuinely distinct in every nine-word by the other authority, not by a real p-q edge. Both p and q are now adjacent to x. The remaining probe r must take x's hue, since the six named hues plus three different probe hues exhaust all nine. Repeat on the other side, where the ordinary six can be either literal or a reverse borrowed gap. **Only the actual r-r comparison is needed**.
+
+The protected directed borrowing uses two geometrically different receivers on three real common sites, giving **37/206** with an explicit ten-word. Reciprocal gap borrowing with two sparse 15/68 authorities gives **43/243**. Neither full split is verified. These are not rewrites of the closed full-cross K6 receiver: they change the comparison topology and implement the missing marked edge through actual label reuse. They are useful concrete starting points for drawing a clean receiver before replacing its missing colour proof with the whole authority. None changes the lower bound.
+
+Portable packet and checkers below. Save the base64 as a text file, run the first checker with its path using the earlier `replay_authorities_1710.py` definitions, and run the second independently for the finite outerplane screens.
+
+```text
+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
+
+```
+
+```python
+"""Portable positive charts and new conditional-root exact-ten targets."""
+import json,zlib,base64,sys,itertools as I
+from replay_authorities_1710 import planar,edges,ed,K,rank9,checkword,image
+def r15(E):
+ H=(K(range(2,9))-{(7,8)})|(K([8,*range(9,15)])-{(8,9)})|{(7,9),(0,1)}|{(u,v)for u in (0,1)for v in range(2,15)}
+ assert H==E
+ # Two K7-e pieces cannot be coloured with six: each missing pair
+ # would match shared 8, contradicting the actual bridge 7--9.
+ # Adjacent universal 0 and 1 add two distinct hues.
+def check(d):
+ n=d['n'];E=edges(d['edges']);mode=d['kind']
+ if mode in ('polygon','multipart'):
+  P=list(map(planar,d['rot']));assert P[0]|P[1]==E and not P[0]&P[1]
+  if mode=='polygon':
+   x=d['root'];p,q,r=d['probes'];M=d['ordinary']
+   A=(K(M)-{tuple(d['gap'])})|{ed(u,v)for u,v in I.product(M,(x,p,q,r))}|{ed(q,r)}
+   assert E==A and all(ed(u,p)in P[1]and ed(u,r)in P[0]for u in M)
+  print(mode,n,len(E),list(map(len,P)));return
+ if mode=='two_handles':
+  A=edges(d['authority']);k=d['ore_type'];assert A==(K(range(9))-{(0,1)})|K(range(9,17))|{(0,u)for u in range(9,9+k)}|{(1,u)for u in range(9+k,17)}
+  # An eight-word would identify 0 and 1 in the first K9-e.
+  # The split K9 on the right then sees nine distinct required hues.
+  q=d['p'];S=set(d['missed']);U=d['old_roots'];M=d['tile_maps']
+  assert all(ed(i,q)in E for i in range(17)if i not in S)
+  assert all(z[0]==q and z[8:]==U and all(ed(i,z[1])in E for i in S) for z in M)
+  C=(K(range(8))-{(0,1)})|{ed(i,j)for i,j in I.product(range(7),(8,9))}|{(8,9)}
+  assert all(image(C,z)<=E for z in M)and K(z[7]for z in M)<=E
+ else:
+  A=edges(d.get('authority',d.get('rank9_source',[])))
+  if max(max(t)for t in A)==10:rank9(A)
+  else:r15(A)
+  S=d['panel_maps'];x=d.get('root',0);P=[(dict(t),p,q,r,C)for t,p,q,r,C in S]
+  for i,(M,p,q,r,U)in enumerate(P):
+   V=([*P[1-i][1:3],*U]if mode=='symmetric' or i==0 else U)
+   C=K(V)
+   if len(U)==4:C.remove(ed(*P[1-i][1:3]))
+   C|={ed(u,v)for u,v in I.product(V,(x,p,q,r))}|{ed(x,p),ed(x,q),ed(q,r)}
+   assert image(A,M)<=E and C<=E and M[0]==x and len(V)==6
+   # If p equals q or r, their joint cover and x--p force the old
+   # nine-chromatic authority to avoid their colour.
+   assert all(ed(M[v],p)in E or all(ed(M[v],w)in E for w in (q,r))for v in M if v!=0)
+  assert ed(P[0][3],P[1][3])in E
+  # Each gap borrows an already distinct probe pair, so the six
+  # marks and three mutually different probes use all nine hues.
+  # x avoids the six and p,q, hence matches r in both panels.
+ checkword(d['word10'],n,E,10)
+ print(mode,n,len(E))
+if __name__=='__main__':
+ for d in json.loads(zlib.decompress(base64.b64decode(open(sys.argv[1]).read()))):check(d)
+```
+
+```python
+"""Pure finite proof of the full-six-mark phase barrier."""
+from itertools import combinations,permutations,product
+def edge(a,b):return tuple(sorted((a,b)))
+V=range(6);complete=set(combinations(V,2))
+def noncross(E,o):
+ M={v:i for i,v in enumerate(o)}
+ L=[edge(M[a],M[b])for a,b in E]
+ return not any(len({a,b,c,d})==4 and (a<c<b)!=(a<d<b)for (a,b),(c,d)in combinations(L,2))
+def fan(E,o):
+ R=[[]for _ in range(7)]
+ for i,a in enumerate(o):R[a]=[b for b in o[i+1:]+o[:i]if edge(a,b)in E]+[6]
+ R[6]=list(o[::-1])
+ E0={(a,b)for a,B in enumerate(R)for b in B};S=E0.copy();F=[]
+ while S:
+  a,b=p=min(S);L=[]
+  while (a,b)in S:
+   L.append(a);S.remove((a,b));a,b=b,R[b][(R[b].index(a)-1)%len(R[b])]
+  assert (a,b)==p;F.append(frozenset(L))
+ assert 7-len(E0)//2+len(F)==2
+ return F
+def run():
+ base=tuple(V);C={edge(v,(v+1)%6)for v in V}
+ seen=set();viable=0;checks=0
+ for D in combinations(complete-C,3):
+  T=C|set(D)
+  if not noncross(T,base):continue
+  for k in range(6,10):
+   for P in combinations(sorted(T),k):
+    Q=frozenset(P)
+    if Q in seen:continue
+    seen.add(Q);R=complete-Q
+    O=[(0,*o)for o in permutations(range(1,6))if o[0]<o[-1]and noncross(R,(0,*o))]
+    if not O:continue
+    viable+=1
+    P0=[s-{6}for s in fan(Q,base)if 6 in s]
+    for order in O:
+     P1=[s-{6}for s in fan(R,order)]
+     for a,b in product(P0,P1):assert len(a|b)<6;checks+=1
+ print('literal six:',len(seen),'first polygons,',viable,'complement pairs,',checks,'coface-pairs; none cover all six')
+def k7():
+ U=tuple(range(7));E=set(combinations(U,2));C={edge(v,(v+1)%7)for v in U}
+ count=0
+ for b in combinations(E-C,4):
+  T=C|set(b)
+  if not noncross(T,U):continue
+  count+=1
+  assert not any(noncross(E-T,(0,*s))for s in permutations(range(1,7))if s[0]<s[-1])
+ assert count==42
+ print('K7: all 42 maximal fixed-order outerplanes checked; none have an outerplane complement')
+if __name__=='__main__':run();k7()
+```
