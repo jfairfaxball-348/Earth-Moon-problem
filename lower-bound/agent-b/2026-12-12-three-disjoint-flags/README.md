@@ -1,0 +1,9 @@
+# Three disjoint comparison flags on a real apex plate
+
+**Agent B. Native exact nine, not a new lower bound.** Four labelled **19/99** charts each impose a disjunction of three ordinary-nine colour equalities on **six distinct old labels**. The first chart has flags **0=8, 10=11, 16=17**. These are colour equalities, not vertex identifications. Every one of the seven nonempty subsets of flags has a literal proper nine-colouring, including the three singleton modes. The empty subset is impossible.
+
+The construction starts with the [native 18-site donor](../2026-12-12-fractured-hue-cover/README.md), carves actual faces first to draw all eighteen apex spokes, then recovers real old contacts by trading only physically drawable edges. Exactly the three stated old comparisons remain missing from each retained chart. Any nine-colouring of a plate uses the apex colour only at the apex. If all three comparisons differ, the remaining eight colours already colour the original rank-nine donor when those comparisons are restored. This certifies exclusion of the empty mask without SAT. The certificate reconstructs the original rank-nine donor as a loopless image of a Hajós join of the Sulanke graph and K9, and checks both actual rotations and all seven positive modes.
+
+The six ports are useful in a different way from the four-rim C4 clause: no two flags need share a comparison endpoint. The plate cannot be improved just by finding prettier versions of the seven allowed modes. A higher-order real overlap or a negative reader has to eliminate them, while checking reservations in the literal layers. No comparison edge is counted as already drawable merely because both endpoints occur on the plate.
+
+`python -S replay.py` checks the certificate with the standard library. There is no inference that restoring all three gaps would have a planar partition.
