@@ -89,3 +89,24 @@ assert len(w)==57 and set(w)==set(range(9)) and all(w[u]!=w[v]for u,v in F-{f})
 assert w[55]==w[56] and w[55] not in (w[0],w[1])
 assert len({w[u]for u in N})==len({w[u]for u in M})==8
 print('57/301: 150+151 spherical, real cross-arm spare comparison on the whole prior board')
+
+c=d['triangle_source']
+P,F=planar_word(c)
+assert c['n']==57 and len(F)==301 and P[0]|P[1]==F
+assert c['arm_pair']==[1,2] and c['held']==[55,56]
+A,B=map(set,c['body_supports'])
+assert len(A)==len(B)==6 and A<=set(a['groups'][1]) and B<=set(a['groups'][2])
+assert F==previous|{(u,55)for u in A|{0,1}}|{(u,56)for u in B|{0,1}}|{(55,56)}
+t=d['triangle']
+P,F1=planar_word(t)
+U=set(t['spare_support'])|{0,1}
+assert len(U)==7 and max(U)<53
+assert t['triangle']==[55,56,57] and t['held']==[56,57]
+assert t['n']==58 and len(F1)==310 and tuple(map(len,P))==(157,153)
+assert F1==F|{(u,57)for u in U|{55,56}}
+w=t['word9_blank']
+assert len(w)==58 and set(w)==set(range(9))
+assert all(w[u]!=w[v]for u,v in F1-{(56,57)})
+assert w[57]==w[56] and w[55]!=w[56]
+assert {w[u]for u in U}==set(range(9))-{w[55],w[56]}
+print('58/310: 157+153 spherical; comparison triangle covers both actual available hues')
