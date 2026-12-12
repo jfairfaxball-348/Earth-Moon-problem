@@ -94,3 +94,21 @@ for x,w in enumerate(q['word8_each_single_deletion']):
 supports={(p,)for p in ports}|{edge(u,M[v])for T in [left,right]for u,v in product(T,T)}
 assert len(supports)==391
 print('56/268 true two-mark overlap: exactly two singleton classes and 10²+17² compatible pairs.')
+
+c=json.loads(Path(__file__).with_name('third-mark-control.json').read_text())
+d=c['fold_chart'];p=d['old_map'];T=set.union(*verify_pages(d))
+assert d['n']==55 and len(T)==267 and len(set(p))==55 and len(p)==56
+u,v=d['choice'];assert u in right and v in left
+a,b=d['fold'];assert (a,b)==(u,M[v]) and p[a]==p[b]
+assert len({i for i,x in enumerate(p)if x==p[a]})==2
+assert T=={edge(p[x],p[y])for x,y in F}
+assert len(d['word9'])==55 and all(d['word9'][x]!=d['word9'][y]for x,y in T)
+g=c['recombined'];N=set.union(*verify_pages(g));m=g['old_donor_map'];J=g['old_chart_labels']
+assert g['n']==28 and len(N)==133 and list(map(len,g['pages']))==[67,66]
+assert len(m)==29 and sorted(set(m))==list(range(28))
+assert m==[J.index(p[z]if z in right|ports else p[M[z]])for z in range(29)]
+assert N=={edge(m[x],m[y])for x,y in old}
+assert all(edge(J[x],J[y])in T for x,y in N)
+assert len(g['word9'])==28 and set(g['word9'])==set(range(9))
+assert all(g['word9'][x]!=g['word9'][y]for x,y in N)
+print('55/267 true third overlap and its native 28/133 exact-nine recombined donor.')
