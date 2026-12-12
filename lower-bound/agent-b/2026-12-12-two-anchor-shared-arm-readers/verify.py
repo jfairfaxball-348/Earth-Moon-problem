@@ -110,3 +110,16 @@ assert all(w[u]!=w[v]for u,v in F1-{(56,57)})
 assert w[57]==w[56] and w[55]!=w[56]
 assert {w[u]for u in U}==set(range(9))-{w[55],w[56]}
 print('58/310: 157+153 spherical; comparison triangle covers both actual available hues')
+
+g=d['diamond']
+P,F2=planar_word(g)
+X=set(g['old_neighbours'])
+assert g['n']==59 and len(F2)==319 and tuple(map(len,P))==(162,157)
+assert F2==F1|{(u,58)for u in X} and len(X)==9
+assert X&{55,56,57}=={55,57} and g['old_triangle_touch']==[55,57]
+assert g['held']==[57,58]
+w=g['word9_blank']
+assert len(w)==59 and set(w)==set(range(9))
+assert all(w[u]!=w[v]for u,v in F2-{(57,58)})
+assert w[57]==w[58] and {w[u]for u in X}==set(range(9))
+print('59/319: 162+157 spherical; two actual comparison triangles share an edge, still nine')
