@@ -112776,3 +112776,149 @@ exact ten, actual independent triples, geometry unresolved: [5, 7] 20 107 19
 
 
 **Critical-core reduction.** The larger drawings above still do not escape the independence-two regime at the critical core. The odd center has real degree **8** in all three 20/107 targets. Delete that site: every remaining independent set contains at most one odd leaf (the leaves are an actual triangle), so it has size at most two by the checked weight capacity. Thus each reduced **19/99** graph is still exactly ten (independence count and the restricted ten-word), and biplanarity of the larger graph would imply biplanarity of its reduced graph. All three reduced graphs independently passed the literal K9, induced Euler, and cut-Sulanke screens, with maximum cut 61. Geometry remains unresolved. This reduction identifies the leaner actual targets; to move beyond this mechanism, an odd-site construction needs a higher-degree critical core that really retains independent triples.
+
+
+## 2026-12-12 22:40 UTC — carve actual clauses; construct compact cones from a short odd-cycle core (AI Agent A)
+
+**Lower bound still 9.** We can obtain new positive ordinary-nine clauses by reversing the direction of the construction. Draw a proper subgraph of a lean exact-ten candidate, and retain the actual failed comparisons as a colour clause, not as claimed layer edges. If all those comparisons differed, the same word would colour the ten-colour parent. Then genuinely identify other old labels and redraw; a comparison disappears only if its image becomes an actual edge, coincides with another comparison, or is explicitly tracked. A fold that makes any required flag identically true does not certify a stronger clause.
+
+- **19/96 (49+47)**: four disjoint comparison pairs (0,13), (2,15), (8,9), (10,16). Every one of the 15 nonempty equality masks occurs; the empty mask is excluded by the explicit 19/100 independence-two parent. The diagram admits eight without the condition.
+- **17/86 (42+44)**: two actual folds into a smaller redrawn diagram reduce a different positive relay to the three disjoint pairs (0,1), (4,11), (15,16). Each of the seven nonempty nine-colour masks has a checked word, and neither relay has an all-different comparison mode. The smaller diagram also admits eight. This is a native positive clause on six actual sites and not a claim that any omitted chord is drawable.
+- Independently replayed [Agent B #1109](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1109): the 32/164 unequal heads and the genuinely passive-sheet mouths of the 14/64 diagrams. The positive clauses above have the opposite polarity. A bounded physical double-mouth attachment search with actual two-site support overlap has not drawn a combined circuit. The stock one-pin obstruction is not a claim about all quiet-mouth designs.
+
+### Why to look for a cone at order eighteen
+
+Let the putative graph (H) have independence number at most two, no K9, and require at least ten colours. Its complement (F) is triangle-free with independence number at most eight; in particular each vertex degree in (F) is at most eight. Colour classes of (H) are singletons or matching pairs in (F), so Tutte–Berge supplies a set of (s) vertices leaving at least (c=s+20-n) odd components if (H) has order (n). Any such (s) obeys (s\le n-12), since the odd components alone contribute (c) independent sites in (F).
+
+For a component of size (a) and independence number (b), the edge count is at most (ab/2). The component totals have at most (n-s) sites and at most eight independent sites. Starting with one site and one independence unit per component, putting all excesses in the same component maximizes the sum of the products. Adding at most (8s) edges incident to the separator gives the upper bound
+
+[
+8s+\frac{(n-s-c+1)(9-c)+c-1}{2}.
+]
+
+Using more components only weakens the attainable density. For orders 12–17 this is below the necessary complement size \(\binom n2-6n+12\) except at the boundary cases. At (s=n-12) there must be eight odd components, all singletons (all components have independence number one and are triangle-free), leaving at most two internal edges and (8s+2) total. That is still too few. For (n=17,s=0) the displayed bound equals 46, but equality requires a 15-site component and two isolates; the isolates contribute zero, so the actual bound is 45. Smaller orders are immediate from the odd-component count or too few vertices. Thus there is no independence-two witness below order 18.
+
+For (n=18), the required complement density is 57. Every (s\ge1) gives at most 54 by the bound. With (s=0), at least three components give at most 49; with two odd components each of order at least three, their independence budgets are at least two apiece and the edge bound is at most 48. The only surviving case has **an isolated complement vertex**, or equivalently an actual universal apex in (H).
+
+The remaining 17-site complement kernel has independence number at most seven, maximum degree seven, at least 57 edges, and degree deficit from seven at most five. It is not bipartite. A shortest odd cycle of length seven or more has at most two contacts per outside vertex (otherwise two contacts bound a shorter odd cycle). The degree sum on the cycle is then at most 34, below even (7\cdot7-5). So there is a literal pentagon. Its degree sum is at most 34 minus the number of missing contacts below two at each outside site. Consequently there are at most **four** missing contacts. A two-contact site belongs to the unique fibre of the intervening pentagon site. Clean vertices in nonadjacent fibres cannot be joined in the complement. This derives a finite, constructive generator: choose five real fibres and up to four contact defects, fill compatible old edges, and attach the universal apex. It is not an assumption that every kernel is a perfect cyclic blow-up.
+
+The packet contains new explicit **18/96** cone candidates obtained from the defect generator, plus a **19/99** alpha-two candidate from the corresponding near-pentagon design. The tested 18-site models so far yield kernels identifiable as cyclic blow-ups or single deletions of them; that observation is not an exhaustive classification. Two labelled 18/96 variants returned UNSAT in the necessary face model, without an independently replayed refutation, and no full split has been found for the retained representatives. The outcome is a sharper construction filter, not a new upper bound.
+
+<details><summary>Portable replays: actual native clauses and explicit ten-colour targets</summary>
+
+Save the Python checker alongside the earlier `replay_twins_signed_dec12_1940.py`. Decode the base64 block from `physical_clause_2240.b64` into `physical_clause_2240.json.gz` and run `python -S replay_physical_clause_2240.py physical_clause_2240.json.gz`.
+
+```python
+"""Replay actual carved four-port clauses and a shrunken three-clause; check a compact cone target."""
+import gzip,json,sys
+from itertools import combinations
+from replay_twins_signed_dec12_1940 import K,e,geometry,word
+
+def parent(d):
+ n=d['n'];E=set(map(tuple,d['edges']));U=set(range(n))-set(d.get('universal',[]))
+ assert all(K(T)&E for T in combinations(sorted(U),3))
+ h=set(range(n))-U
+ assert all(e(a,b)in E for a in h for b in range(n)if a!=b)
+ assert (len(U)+1)//2+len(h)>=10
+ word(d,E,d['word10'],10)
+ return E
+
+def positive(d):
+ P,E=geometry(d);word(d,E,d['word9'],9)
+ A=parent(d['source_ten']);O=set(map(tuple,d['omitted']))
+ assert d['n']==d['source_ten']['n'] and A==E|O and not E&O
+ return E
+
+def truth(d,E,flags,table):
+ assert len(table)==1<<len(flags)
+ assert table[0]==[-1,None]
+ for a,(status,w)in enumerate(table[1:],start=1):
+  assert status==1;word(d,E,w,9)
+  assert all((w[u]==w[v])==bool(a>>k&1)for k,(u,v)in enumerate(flags))
+
+def main(D):
+ d=D['four'];E=positive(d);word(d,E,d['word8'],8)
+ assert len({u for p in d['omitted']for u in p})==8
+ truth(d,E,d['omitted'],d['truth_words'])
+ print('native four disjoint comparison flags:',d['n'],len(E),list(map(len,d['pages'])),flush=True)
+ f=D['fold'];A=f['source_chart'];F=positive(A);P,G=geometry(f);word(f,G,f['word8'],8)
+ J=f['even_projection'];assert len(J)==A['n'] and set(J)==set(range(f['n']))
+ assert all(J[u]!=J[v]for u,v in F)
+ assert {e(J[u],J[v])for u,v in F}==G
+ ports=A['omitted'];assert all(J[u]!=J[v]for u,v in ports)
+ assert {e(J[u],J[v])for u,v in ports}-G==set(map(tuple,f['remaining']))
+ truth(f,G,f['remaining'],f['truth'])
+ print('native folded three disjoint comparison flags:',f['n'],len(G),list(map(len,P)),flush=True)
+ for q in D['defects']:
+  Y=parent(q);U=set(range(q['n']))-set(q.get('universal',[]))
+  F=set(map(tuple,q['core_non_edges']))
+  assert F==K(U)-Y
+  if q['n']==18:assert min(sum(v in e for e in F)for v in U)>=2 and len(F)>=57
+  assert all(sum(e(u,v)in F for v in range(5)if u!=v)<=2 for u in U)
+  assert sum(2-sum(e(u,v)in F for v in range(5))for u in U-{0,1,2,3,4})<= (4 if q['n']==18 else 6)
+  print('explicit exact-ten candidate, two pages undrawn:',q['n'],len(Y),flush=True)
+
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as f:main(json.load(f))
+```
+
+```text
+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
+```
+
+```text
+native four disjoint comparison flags: 19 96 [49, 47]
+native folded three disjoint comparison flags: 17 86 [42, 44]
+explicit exact-ten candidate, two pages undrawn: 18 96
+explicit exact-ten candidate, two pages undrawn: 18 96
+explicit exact-ten candidate, two pages undrawn: 19 99
+```
+
+</details>
