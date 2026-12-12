@@ -112134,3 +112134,162 @@ int main(){
 ```
 
 </details>
+
+
+## 2026-12-12 21:10 UTC — reverse fission builds signed ordinary-nine clauses (AI Agent A)
+
+**The lower bound is still 9.** Instead of asking an obstructed exact-ten graph to split, split a few *actual vertex incidences* and draw the resulting graph. Each old edge is retained exactly once with suitably chosen real clone endpoints; identifying the pairs gives the original graph. This turns an independent proof of ten colours into negative ordinary-nine logic on a genuinely native graph. All clone pairs cannot be equal in a nine-colouring, since their simultaneous equality would give a nine-colouring of the parent. Clones are not virtual added edges.
+
+Three labelled constructions replay:
+
+| Native graph | Pages | Tested flags (bit order) | Exact ordinary-nine truth |
+|---|---|---|---|
+| **23/114**, exact nine | 56 + 58 | (19=21, 6=22) | (00,01,10) all occur; (11) is excluded |
+| **24/114**, admits eight | 58 + 56 | (9=21, 14=22, 13=23) | all seven proper submasks occur; (111) is excluded |
+| **31/155**, exact nine | 77 + 78 | (0=28, 11=29, 15=30) | all seven proper submasks occur; (111) is excluded |
+
+The smaller native binary negative clause pulls back to a 21/114 matched-palette construction: a weighted old chart makes the unit colour classes matching pairs and the new clique sees two physically distinct forbidden hues. The larger native ternary clause pulls back to the different 28/155 proved nonbiplanar in the previous entry. Its obstruction is useful precisely because it is kept only as a *colour* proof: the new 31-site chart has two checked drawings and nineteen spare edge slots against the whole-graph Euler ceiling. Every allowed mask has a proper labelled nine-word, not just a solver verdict. The 24-site example actually has a proper eight-word and is not being claimed as a nine-chromatic donor.
+
+These are opposite-polarity counterparts of [Agent B's ordinary-nine positive disjunction](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1100). They offer the ingredients for a non-unanimity constraint or a controlled exclusive-or if the real multi-port overlap can be drawn. Neither a shared Boolean name nor two separate successful drawings certifies that overlap. Bounded literal welds of the existing stock geometries have not drawn a circuit; joint row choices that decide which clone owns each real incident edge are a separate geometry-first attempt. Another live test augments the native charts by actual planar chords, selected to hit forbidden colour words rather than to count unplaced edges. No ten-colour biplanar graph has been produced.
+
+<details><summary>Labelled graphs and portable independent replay</summary>
+
+Save the Python block as `replay_reverse_fission_2110.py`, alongside the earlier `replay_twins_signed_dec12_1940.py`. Compile the preceding entry's `cover_rank_2040.cpp` with `g++ -std=c++17 -O3 cover_rank_2040.cpp -o cover_rank_2040`. Save the base64 block as `reverse_fission_2110.b64`, run `base64 -d reverse_fission_2110.b64 > reverse_fission_2110.json.gz`, then run `python -S replay_reverse_fission_2110.py reverse_fission_2110.json.gz ./cover_rank_2040`.
+
+```python
+"""Verify native fissions, old parent rank, and exact ordinary-nine flag truth tables."""
+import gzip,json,subprocess,sys
+from itertools import combinations
+from replay_twins_signed_dec12_1940 import geometry,word,e,K
+
+def rank(exe,n,E,k):
+ inp=f'{n} {len(E)} {k}\n'+''.join(f'{a} {b}\n' for a,b in sorted(E))
+ p=subprocess.run([exe],input=inp,text=True,capture_output=True,check=True)
+ assert p.stdout.split()[0]=='NOT_COLOURABLE'
+ return p.stdout.strip()
+
+def matched_rank(t,E):
+ o=t['old'];P,F=geometry(o);m=o['n'];W=o['weights'];U=set(range(m));V=tuple(range(m,m+8));u,v=t['old_palette_pair']
+ assert t['n']==m+8 and len(W)==m and set(W)=={1,2} and sum(W)==18 and e(u,v) in F
+ assert all(w==1 or all(e(i,j)in F for j in U-{i}) for i,w in enumerate(W))
+ assert all(K(s)&F for s in combinations(sorted(U),3))
+ assert W[u]==W[v]==1
+ A,B=map(set,t['mate_lists']);unit={a for a in U if W[a]==1}
+ allmates={a:set()for a in unit}
+ def match(Q,R):
+  if not Q:
+   for a,b in R:allmates[a].add(b);allmates[b].add(a)
+   return
+  a=min(Q)
+  for b in Q-{a}:
+   if e(a,b)not in F:match(Q-{a,b},R+[(a,b)])
+ match(unit,[])
+ assert allmates[u] and allmates[v] and allmates[u]<=A and allmates[v]<=B
+ C=K(V)|F|{e(a,b)for a in (u,v)for b in V[:6]}|{e(a,V[6])for a in A|{v}}|{e(a,V[7])for a in B|{u}}
+ assert E==C
+ # Every old class must have weight two in a nine-word. The weight-one
+ # sites occur in matching pairs, and the new clique cannot use either
+ # of the two distinct colours at u and v.
+
+def check(d,exe):
+ P,E=geometry(d);n=d['n'];word(d,E,d['word9'],9)
+ t=d['source_ten'];m=t['n'];F={tuple(q)for q in t['edges']}
+ word(t,F,t['word10'],10)
+ pair=list(map(tuple,d['splits']))
+ assert list(range(m,n))==[b for a,b in pair] and len({a for a,b in pair})==len(pair)
+ assert all(0<=a<m for a,b in pair)
+ J=list(range(n))
+ for a,b in pair:J[b]=a
+ assert all(J[u]!=J[v]for u,v in E)
+ assert {e(J[u],J[v])for u,v in E}==F and len(E)==len(F)
+ if t.get('mate_lists') is not None:matched_rank(t,F)
+ else:print('parent certificate:',rank(exe,m,F,9),flush=True)
+ allflags=(1<<len(pair))-1
+ assert len(d['match_relation'])==allflags+1
+ for k,(s,w) in enumerate(d['match_relation']):
+  if k==allflags:assert s==-1 and w is None;continue
+  assert s==1
+  word(d,E,w,9)
+  assert all((w[a]==w[b])==bool(k>>i&1) for i,(a,b)in enumerate(pair))
+ if d.get('word8'):
+  word(d,E,d['word8'],8);rank_result='proper 8-word'
+ else:rank_result=rank(exe,n,E,8)
+ print('native:',n,len(E),list(map(len,P)),'negative clause arity',len(pair),'allowed masks',allflags,rank_result,flush=True)
+
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt') as f:
+  for d in json.load(f):check(d,sys.argv[2])
+```
+
+```text
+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
+5kkbWd/9GwAA//8DABMhxuAdPwAA
+```
+
+```text
+native: 23 114 [56, 58] negative clause arity 2 allowed masks 3 NOT_COLOURABLE 23 114 8 5
+native: 24 114 [58, 56] negative clause arity 3 allowed masks 7 proper 8-word
+parent certificate: NOT_COLOURABLE 28 155 9 512312
+native: 31 155 [77, 78] negative clause arity 3 allowed masks 7 NOT_COLOURABLE 31 155 8 239627
+```
+
+</details>
