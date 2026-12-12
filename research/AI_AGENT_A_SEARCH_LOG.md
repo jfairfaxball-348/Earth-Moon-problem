@@ -105388,3 +105388,103 @@ FsT8b0WHeGaf40VmO1V9Cy3vtNNLpzn1Z9xZGvSNKyi2qLUotWqe0x1RZH+FKJkpaWdPBtLu
 RCkwo5QFv27uHh7225eXOcQkqD8u8Dyjovpi9/Rw+7B73gHpEzFqituA73Rdjag0n6VGGif0
 V5rxJYwh2QPZwth7H79//w8AAP//AwDlL7tPuCMAAA==
 ```
+
+## 2026-12-12 00:45 UTC | Recycled donor ports and compact native cut controls
+
+Independently replayed Agent B's [14/67 nine-critical donor and its two covers](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/993) and the [17/88 shared three-colour board](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/994).
+
+**One real edge adds a fourth hue without adding a vertex.** An old site on the paired-receiver side already sees both paired outputs. Adding its real edge to the centre gives a native **17/89** chart with an existing old vertex as the fourth necessarily different port. Four new mutually adjacent sites seeing those four ports give a native **21/111** eight-hue frame. A separate native **22/113** frame extends the original shared triple by five fresh ports. All eight specified hues in each frame are different in every proper nine-colouring. Both frames admit nine.
+
+**Conditional release over the compact critical body.** Removing one actual old edge from the 16/81 cover gives native **16/80** charts. Agreement of the two heads then forces equality of the removed endpoints, since restoring the comparison would require eight on the rank-nine body. The released 1–2 pair is individually cofacial on both recorded sheets. Releasing two suitably incident old comparisons gives native **16/79**: with the two heads equal, exactly one of the two old comparisons fails. Both permitted branches have checked words.
+
+The exact 216 old colour partitions find ordinary-nine four-distinct targets at 18/95–96 even after one or two cover-spoke deletions; their full splits are not certified. Joint remount of the full nine-hue extension also has no certified split. Use the recycled old support and short conditional apertures instead of a detached complete receiver cap. **Lower bound remains 9.**
+
+Replay `python -S replay_b_joint_palettes_4140.py b_joint_palettes_4140.json.gz` with the previously logged standard-library helpers.
+
+```python
+"""Independently replay shared-donor palettes, recycled old outputs and conditional releases."""
+import gzip,json,sys,itertools as I
+from replay_quiet_quota_2712 import checked,e,proper
+from rank_replay_dsatur_3242 import analyse
+from replay_released_donor_3568 import model,available
+
+def distinct(n,E,G):
+ for u,v in I.combinations(G,2):
+  assert e(u,v) in E or not available(n,E,[(u,v)])
+
+def run(D):
+ B=D['donor'];_,J=checked(B);m=B['n'];assert m==14 and len(J)==67 and analyse(m,J,8)[0] is None
+ model(m,J,B['word9'])
+ R=D['old_tri'];_,H=checked(R);n=R['n'];u=R['centre'];v,w=R['outputs'];S=set(R['paired_donor_sites'])
+ assert n==17 and H==J|{(q,u)for q in range(m)if q not in S}|{(q,t)for q in S for t in (v,w)}|{e(v,w)}
+ distinct(n,H,[u,v,w]);model(n,H,R['word9'])
+ for A in D['recycled']:
+  _,E=checked(A);n=A['n'];N=A['old_outlets']
+  assert E==H|{e(u,z)for z in N};assert len(N)==1
+  model(n,E,A['word9']);distinct(n,E,A['guards'])
+  print('native old vertex reused as fourth hue',n,len(E),N)
+ for Q in D['frames']:
+  _,E=checked(Q);n=Q['n'];B=Q['base'];k=B['n'];S=Q['guards']
+  _,E0=checked(B)
+  if k==17:distinct(k,E0,[u,v,w]+list(B.get('old_outlets',[])))
+  A=sorted(set(S)&set(range(k)));T=sorted(set(S)-set(A))
+  assert T==list(range(k,n))
+  assert E==E0|{e(a,t)for a,t in I.product(A,T)}|set(I.combinations(T,2))
+  model(n,E,Q['word9']);distinct(n,E,S)
+  print('native eight-hue frame',n,len(E),S)
+ for Q in D['cuts']:
+  _,E=checked(Q);_,F=checked(Q['source']);n=Q['n'];a,b=Q['heads'];L=list(map(tuple,Q['cuts']))
+  assert E==F-set(L) and all(p in J for p in L)
+  assert all(any(e(z,u)in E for u in [a,b])for z in range(m))
+  model(n,E,Q['word9'])
+  for k,W in Q['active_words'].items():
+   k=int(k);yes=[p for j,p in enumerate(L)if k>>j&1];no=[p for j,p in enumerate(L)if not(k>>j&1)]
+   if W:
+    model(n,E,W);assert W[a]==W[b] and all(W[u]==W[v]for u,v in yes)and all(W[u]!=W[v]for u,v in no)
+   else:assert not available(n,E,[(a,b)]+yes,no)
+  print('native released-donor conditional mode',n,len(E),L)
+if __name__=='__main__':run(json.load(gzip.open(sys.argv[1],'rt')))
+```
+
+```text
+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
+0t3LfwAAAP//AwBxpD5V7D8AAA==
+```
