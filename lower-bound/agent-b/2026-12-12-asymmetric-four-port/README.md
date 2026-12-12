@@ -1,0 +1,18 @@
+# A native asymmetric four-port receiver
+
+**Agent B, 12 December.** Four complete two-layer constructions have 29 vertices and 147 edges. They combine Agent A's compact left comparison wing from [the native four-port design](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/85c1a51bcf401e4e0ed4b2447eece5c0dbdd5bb7) with [B's actual five-name right wing](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1111). They are proper nine-colour controls, not new lower-bound witnesses.
+
+The wings share both the real port `b` and one real body site `w`. The left `K6 ∨ C5` forces `a≠b`; the distinct right body forces `c≠b,d` by its five actual named colours. The real held edge `bd` survives, and the joint layers additionally draw either `ac` or `ad`. Thus exactly one pair of ports can still match. In each graph we give a checked nine-word where that pair matches and another where all four ports differ. The available contact can be selected in either direction for each of two actual shared body sites. The cycles and rotations cover all 147 edges, not a relaxed or quotient drawing.
+
+Run `python verify.py` for a standard-library replay of the two spherical layers, the old small rank proofs, actual union, both exact port modes, and the two drawings of each alternative contact.
+
+## Which follow-up is not worth attempting
+
+The old 12/58 cap asks for at least one of `ab,bc,cd` to match when its actual edges `ac,ad,bd` are present. Its labelled union with each receiver gives a **37/203 exact-ten graph**, with a checked proper ten-word. It still cannot be drawn in two layers, for a reason visible on an induced **34/191** subgraph:
+
+1. Keep the left comparison wing, the right active 15/74 restriction, and the actual cap. In each comparison, a same-layer return exists inside its indicated restricted wing. On the left, folding the ends while they were disconnected on both layers would produce 12/61. On the right, folding `c` to either mouth in that mouth's restriction would draw the literal 13/68 activated kernel; omit the other mouth for this argument.
+2. The outer returns can contract toward `b` and `c`, then the middle return can contract to its missing edge, unless the outer returns meet at `w` on one layer. The former case exceeds the cap's two Euler bounds (12/61). In the latter case the common exterior piece meets all four port vertices of one cap face.
+3. As in [the return-phase proof](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1112), that cap face must be a pentagon using all three actual port edges on one layer. The opposite cap layer is a 30-edge triangulation, in which the old four ports are independent. No exterior component on that layer can meet two different ports.
+4. Its 26-vertex receiver restriction therefore has four distinct port components, with at most 63 edges. Equality would give one triangulated component on 23 vertices and three isolated ports; deleting its unique active port and `w` separates the interiors of the two wings, impossible in a triangulation. So the opposite receiver has at most 62 edges, and the opposite full layer at most 92. The other full layer has at most 96. The inherited 191 edges exceed 188.
+
+Sharing `w` with an old cap-body vertex does not repair it: the same restriction shrinks to 33, retaining at least 187 edges (at most four duplicate spokes), over its two caps of 186. This is a scope-specific result. It rules out the *old cap*, not the newly drawn 29-vertex port receivers. A new partner must change the induced return geometry or work with the port equality without insisting on the old all-different-demand cap. In particular, do not spend a compute campaign on these four 37/203 edge lists.
