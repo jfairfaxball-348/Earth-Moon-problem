@@ -113022,3 +113022,133 @@ YLTtWHkVc3s+AikS1Lweay3XhH1/n5CP/wKhZohPEhUAAA==
 ```
 
 </details>
+
+
+### 23:01 UTC — physical complementary four-port charts and a nonliteral exact-ten target
+
+Let `(a,b,c,d)` be four real sites with internal edges `ac,ad,bd`, so their missing comparisons are `ab,bc,cd`. The **10/42 (21+21)** chart strips the four-terminal clause down to its active vertices, a literal six-clique joined to this actual path. An independently drawn **12/58 (30+28)** chart replaces that six-clique with the nonliteral six-chromatic body `K3 ∨ C5`. Both have every feasible nonempty equality pattern in nine colours and exclude four distinct terminal colours. The nonliteral replacement is important: an outer gap restored by a path does not directly create a literal K9 in that positive chart.
+
+The opposite relation is now also physically realized. **15/75 (39+36)** uses a *single* rank-nine body `H=K6 ∨ C5`. Give each of its 11 sites neighbours in exactly one of the pairs `{a,c}`, `{b,c}`, `{b,d}`. Each of the three missing comparison pairs jointly sees all of H; matching would forbid that colour everywhere in a graph that needs nine. The stored drawing checks all pages and an actual nine-word. **26/129 (65+64)** is a looser realization obtained by overlapping two of Agent B's independently checked double-mouth charts on the two middle ports, reversing their centre/mouth roles, and adding the real edge `ad`. Its outer comparisons use different rank-nine bodies and its middle comparison is certified by either body. See [Agent B's double-mouth charts](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1109).
+
+Combining on the four actual port vertices gives exact-ten targets **21/114**, **32/168**, **23/130**, and **34/184**. The proof is simply the contradictory four-port relations, with proper ten-words supplied. The 23/130 graph exceeds its two Euler caps (126). The bare unions with the literal 10/42 cap are structurally blocked: delete the other two port vertices from the negative side and identify the two ends of an outer missing comparison. Its 11-site rank-nine body and covered ends make a 12/61 cone. If the ends were disconnected on both of those restricted layers, identification would preserve both layers, contradicting the edge cap. A same-layer return path therefore exists with private interior. Contract that return path to insert the outer comparison in the positive chart; together with six literal anchor vertices and a restored port triangle this would draw K9 in two layers. This applies to the bare literal overlaps, not to a common real anchor or the nonliteral 12-site chart. The latter plus the thinner-per-vertex negative receiver is **34/184**, which passes the whole-graph edge cap. No split is claimed. Search priorities are interleaving those actual layers or overlapping selected real body vertices without restoring a literal clique obstruction.
+
+<details>
+<summary>Portable four-chart rotations and proofs of the exact-ten targets</summary>
+
+This replay imports the two independent rotation and small-instance colour-cover checkers printed earlier in the log. Files:
+
+`replay_opposed_path_2301.py`:
+
+```python
+"""Verify ordinary-nine complementary port clauses and exact-ten unions."""
+import gzip,json,sys
+from itertools import combinations,product
+from replay_twins_signed_dec12_1940 import geometry,K,e,word
+from replay_shared_ports_2240 import conditioned,colourable
+
+def E0(d):
+ n=d['n'];E=set(map(tuple,d['edges']));assert all(0<=a<b<n for a,b in E)
+ return E
+
+def port(d,E):
+ a,b,c,f=d['path'];assert len(set(d['path']))==4
+ assert K(d['path'])&E=={e(a,c),e(a,f),e(b,f)}
+ return (e(b,c),e(a,b),e(c,f))
+
+def induced(V,E):
+ J={v:i for i,v in enumerate(sorted(V))}
+ return {e(J[a],J[b]) for a,b in E if a in J and b in J}
+
+def positive(d):
+ P,E=geometry(d);word(d,E,d['word9'],9);n=d['n'];A=port(d,E)
+ assert [i for i in range(8)if conditioned(n,E,A,i)]==[1,2,4,6]
+ V=set(range(n))-set(d['path'])
+ assert all(e(u,v)in E for u,v in product(V,d['path']))
+ assert not colourable(len(V),induced(V,E),5)
+ print('native at most three colours on four ports',n,len(E),list(map(len,P)))
+ return E
+
+def opposite(d):
+ P,E=geometry(d);n=d['n'];A=port(d,E)
+ word(d,E,d['word9'],9);assert len({d['word9'][v]for v in d['path']})==4
+ for (u,v),S in zip(A,d['covers']):
+  assert len(set(S))==11 and u not in S and v not in S
+  F=induced(S,E)
+  assert len(F)==50 and not colourable(len(S),F,8)
+  assert all(e(t,u)in E or e(t,v)in E for t in S)
+  # The comparison remains forced even if the other two ports are deleted.
+  assert not set(S)&set(d['path'])
+ print('native all four colours different',n,len(E),list(map(len,P)))
+ return E
+
+def main(D):
+ PS=[positive(d) for d in D['positive']]
+ OS=[opposite(d) for d in D['opposite']]
+ for d in D['targets']:
+  i,j=d['indexes'];J=d['projection'];A=D['positive'][i];B=D['opposite'][j]
+  assert len(J)==A['n'] and len(set(J))==A['n']
+  assert [J[u]for u in A['path']]==B['path']
+  E=OS[j]|{e(J[u],J[v])for u,v in PS[i]}
+  assert E==E0(d) and set(J)|set(range(B['n']))==set(range(d['n']))
+  assert 'pages'not in d
+  word(d,E,d['word10'],10)
+  print('exact ten, two-layer split not certified',d['n'],len(E))
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as f:main(json.load(f))
+```
+
+`opposed_path_2301.json.gz` (base64, SHA-256 `2191d82fcc67532f29cba4fb5b07c53d1ff3b14d08cfa02d5c06aab40a3f0b6f`):
+
+```text
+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
+```
+
+```text
+native at most three colours on four ports 10 42 [21, 21]
+native at most three colours on four ports 12 58 [30, 28]
+native all four colours different 15 75 [39, 36]
+native all four colours different 26 129 [65, 64]
+exact ten, two-layer split not certified 21 114
+exact ten, two-layer split not certified 32 168
+exact ten, two-layer split not certified 23 130
+exact ten, two-layer split not certified 34 184
+```
+
+</details>
