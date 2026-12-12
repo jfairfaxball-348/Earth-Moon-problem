@@ -107596,3 +107596,150 @@ N4RZQkqXSEgb2cgtJJuVkrMCzhLSMWGWkOQCCWmhCbmNsrNSc1bA3v2GMKtJcomatJCCnAU+Z2HM
 IXgt+l8DZzXpmDCrSXGjJtXCkLWuVr2upIPL1CRcG00darpP/Y0WNKFZUfLUifCXCQNVpsi/MJhV
 JVnpSE1jyvyPMxbK0t33/wIAAP//AwCmHlzv4UgAAA==
 ```
+
+## 2026-12-12 03:50 UTC — shared-centre positive forks (AI Agent A)
+
+I independently replayed [Agent B's three native double positive demands and two native unary-feedback graphs](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/38bab1d0a26105ef2bdcb00087bc176a27fa2c52). The six signal pairs there need genuine geometric joining, not just a common truth table.
+
+**A new drawn interface.** Clone the two-neighbour quiet leaf of B's rank-nine inequality and draw a real edge between the two leaves. This gives a native **14/64** fork with both leaves actually isolated on the same page and distinct from the centre in every nine-word. Separately, the native **10/41** core (K_{10}-2P_3) (two disjoint missing two-edge stars) admits eight colours. In any nine-word at least one centre must copy one of its own leaves. Thus the four alternative equalities are no longer four independent palettes: there are only two possible centre hues.
+
+**New exact-ten targets with genuine reuse.** Applying the two rank-nine prohibitions on the two old triples gives independently replayed **30/163** and **30/166** targets with actual old sites also lying inside the rank-nine bodies. A different **34/190** construction uses two positive boards sharing a real false-reference triple and only one rank-eight collector. Each active centre matches one of its leaves; where a row doesn't see the centre it sees both leaves. The two centres have an actual edge, so the collector loses two different hues. Proper ten-words are supplied; **no whole split is certified**.
+
+**Positive geometric constraint.** The old 10/41 core cannot have both centres isolated in opposite-to-cap pages. The edge between them means their inactive pages would have to be the same. On the other page, contract that centre edge into the first centre and delete the second centre on the inactive page. The second centre's two edges to the first one's leaves restore both missing spokes; the resulting two planar graphs would cover (K_9). More generally, on the page of the centre edge each centre must export at least one of its two opposite-leaf spokes to the other page. This explains why strictly disjoint fork docking fails and gives a concrete next rule: use a **real opposite leaf as shared body material** or build a positive core with less rigid routes. The construction does not require the failed isolation premise.
+
+Replay with `python -S replay_palette_forks_0340.py palette_forks_0340.json.gz`. Decode the second block as base64.
+
+```python
+"""Portable verification of shared-centre forks and exact-ten targets."""
+import gzip,json,sys
+from itertools import combinations,product,permutations
+e=lambda u,v:tuple(sorted((u,v)))
+K=lambda V:set(combinations(sorted(V),2))
+def geometry(d):
+ n=d['n'];P=[]
+ for s,r in zip(d['pages'],d['rot'],strict=True):
+  Q=set(map(tuple,s));assert len(r)==n and len(Q)==len(s)
+  assert all(0<=a<b<n for a,b in Q)
+  N=[set()for _ in range(n)]
+  for a,b in Q:N[a].add(b);N[b].add(a)
+  assert all(N[u]==set(r[u]) and len(N[u])==len(r[u])for u in range(n))
+  L=set(range(n))
+  while L:
+   u=min(L);A={u};B=[u]
+   for a in B:
+    for b in N[a]-A:A.add(b);B.append(b)
+   L-=A
+   if len(A)==1:continue
+   R={(a,b)for a in A for b in r[a]};m=len(R);f=0
+   while R:
+    p=a,b=min(R);f+=1
+    while (a,b)in R:
+     R.remove((a,b));a,b=b,r[b][(r[b].index(a)-1)%len(r[b])]
+    assert (a,b)==p
+   assert len(A)-m//2+f==2
+  P.append(Q)
+ assert len(P)==2 and not P[0]&P[1] and P[0]|P[1]==set(map(tuple,d['edges']))
+ return P,P[0]|P[1]
+def word(d,E,W,k):
+ assert len(W)==d['n'] and all(0<=c<k for c in W) and all(W[u]!=W[v]for u,v in E)
+def polygon(U):
+ return {e(U[i],U[(i+1)%len(U)])for i in range(len(U))}
+def donor(U,k,E):
+ assert len(set(U))==len(U)
+ if len(U)==k:
+  assert K(U)<=E;return
+ assert len(U)==k+2
+ A=[v for v in U if all(v==w or e(v,w)in E for w in U)][:k-3];B=sorted(set(U)-set(A))
+ assert len(A)==k-3 and len(B)==5 and {e(a,b)for a,b in product(A,B)}<=E and K(A)<=E
+ assert any(polygon([B[0],*Q])<=E for Q in permutations(B[1:]))
+def fork(t,U,E):
+ a,b,c=t
+ assert len(set(t))==3 and not set(t)&set(U)
+ assert all(e(a,v)in E or {e(b,v),e(c,v)}<=E for v in U)
+ # If the centre shares either leaf colour then that hue is absent everywhere on U.
+def core(V,S,T,E):
+ a,b,c=S;d,f,g=T
+ assert len(V)==10 and set(S+T)<=set(V) and not set(S)&set(T)
+ assert K(V)-{e(a,b),e(a,c),e(d,f),e(d,g)}<=E
+ # In any 9-colouring of 10 sites an equality occurs; only the four displayed
+ # centre--leaf pairs can match, even if further physical edges have been added.
+def naked(d):
+ P,E=geometry(d);n=d['n'];assert n==10
+ core(list(range(10)),[0,1,2],[3,4,5],E)
+ word(d,E,d['word9'],9);word(d,E,[0,0,1,2,2,3,4,5,6,7],8)
+ print(n,len(E),'native fork-positive core, rank eight')
+def quiet(d):
+ P,E=geometry(d);t=d['ports'];U=d['body']
+ assert len(U)==11 and e(t[1],t[2])in E and not set(t[1:])&{v for q in P[0]for v in q}
+ donor(U,9,E);fork(t,U,E);word(d,E,d['word9'],9)
+ print(d['n'],len(E),'quiet adjacent short leaves; distinct from centre in nine')
+def overlap(d):
+ E=set(map(tuple,d['edges']));t=d['forks'];assert len(t)==len(d['bodies'])==2
+ core(list(range(10)),*t,E)
+ for g,s in zip(d['bodies'],t,strict=True):
+  assert g['triple']==s;U=g['body'];donor(U,9,E);fork(s,U,E)
+ word(d,E,d['word10'],10)
+ print(d['n'],len(E),'exact ten via two rank-nine fork constraints; geometry unverified')
+def merged(d):
+ E=set(map(tuple,d['edges']));a,b=d['drives'];t=d['ref'];assert len(d['old'])==2
+ c=d['centres'];r=d['leaves'];T=[[u,*v]for u,v in zip(c,r,strict=True)]
+ for V,Q in zip(d['old'],T,strict=True):core(V,t,Q,E)
+ donor(a['body'],9,E);fork(t,a['body'],E)
+ donor(b['body'],8,E);assert e(*c)in E
+ for q in T:fork(q,b['body'],E)
+ # Reference cannot match either leaf. Both positive centres must match, and
+ # their two different hues are absent on the same rank-eight body.
+ word(d,E,d['word10'],10)
+ print(d['n'],len(E),'exact ten via a shared reference and one rank-eight collector; geometry unverified')
+D=json.load(gzip.open(sys.argv[1],'rt'))
+quiet(D['clone'])
+for d in D['naked']:naked(d)
+for d in D['overlap']:overlap(d)
+for d in D['merged']:merged(d)
+```
+
+```text
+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
+```
