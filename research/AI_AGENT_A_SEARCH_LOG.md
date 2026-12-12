@@ -105563,3 +105563,236 @@ i9bqAOiZBdnPOy1cAWx2d3/4PULjkceLgf30fJjQZqEbQtuFv2xxB7Xy/jWBHnJ1OK6P0NL6
 wvltt5kxr7bWv9KpOVZUvHy/zWwUy95mOqfhnbBAXRpVSKFegfg1mAnZ8fEDlS5VMFe+CjLX
 6LS05a690vdaY9uEM4oSNz/+BgAA//8DAKNNn1/DFQAA
 ```
+
+## 2026-12-12 01:19 UTC | Two-carrier quiet wires and a native named spare choice
+
+Independently replayed Agent B's [new shared-wire independent frame](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/996). Its quiet bridge substitution makes the three old guards genuinely independent and still necessarily distinct. A rank-nine wire with the quiet terminal seeing only **two** old sites, rather than three, can be drawn and mounted in place of the old wire. Two **native 31/159** charts remount the full eight-hue frame with the real donor-to-receiver crossing 1–15; different carrier pairs are available. The high port's hue must occur on one of the two actual carrier sites. This is not an extra independent private return.
+
+From one new labelled chart, a **native 32/168** receiver sees seven of the eight named hues in actual faces. It is constrained to the omitted hue at site 19 or the spare ninth hue, and both choices have checked words. The receiver–19 comparison is not drawable as an extra edge in these recorded pages. This is a native two-choice aperture for a shared second filter, not a ninth-hue forcing claim.
+
+**New exact geometric screens.** The originally open B 34/187 two-cross cap has a replayed nonbiplanarity certificate: finite clauses just for literal K5/K3,3 subgraphs and short private paths across literal K9 gaps, with independent exhaustive Boolean replay. For a path with endpoints at a missing comparison and internal vertices outside the K7 witness, placing the entire path on one sheet lets it be contracted to that comparison and gives a forbidden K9. A new 33/184 two-carrier cap reusing a rim carrier is also excluded, with a five-clause diagnostic: the high port now sees all five donor rim vertices, and each of the five nonadjacent rim pairs has a length-two private return through that port prohibited by a K9 gap. Those requirements form an odd cycle on its five spoke ownership bits. Reusing the *other* carrier by simply adding its high-port edge can instead create an actual K9. Treat this as a design rule: shortening the quiet wire is useful, but its last two carriers cannot simply be consumed as in the detached spare cap. Use alternate rank bodies, or the actual seven-hue aperture and genuinely shared colour filters.
+
+Replay `python -S replay_short_quiet_frame_4610.py short_quiet_frame_4610.json.gz`, with the prior labelled rotation/colour helpers and the gap-certificate helper below. The native constructions still admit nine. **Lower bound: 9.**
+
+```python
+"""Replay two-proxy quiet wire and physically crossed eight-colour frames."""
+import gzip,json,itertools as I,sys
+from replay_quiet_quota_2712 import e,checked,proper
+from rank_replay_dsatur_3242 import analyse
+from replay_released_donor_3568 import model
+from replay_gap_obstructions_4551 import run as obstructions
+def clique(S):return set(I.combinations(sorted(S),2))
+def frame(A):
+ B=A['base'];host=B['host'];old=host['old'];_,T=checked(old);assert old['n']==12 and analyse(12,T,8)[0]is None
+ _,E=checked(A);p,q,r=host['guards'];S=set(host['contacts']);U=A['guards'];V=set(U)-{p,q,r}
+ assert T|{e(x,p)for x in range(12)if x not in S}|{e(x,y)for x,y in I.product(S,[q,r])}<=E
+ assert clique(V)|{e(u,v)for u,v in I.product(V,[p,q,r])}<=E
+ W=A['wire'];P,F=checked(W);M={int(k):v for k,v in A['wire_map'].items()};O=set(W['ports']);N=set(range(13))-O;core={b for b in F if set(b)<=N}
+ assert W['n']==13 and N==set(range(11)) and analyse(11,core,8)[0]is None
+ assert set(M[x]for x in O)=={q,r}
+ assert {e(M[x],M[y])for x,y in F}<=E
+ a,b=W['ports'];assert not any(a in f for f in P[1])
+ S0=set(W['low']);assert len(S0)==2
+ assert all(sum(e(u,v)in F for v in O)==1 and (e(u,a)in F)==(u in S0)for u in N)
+ assert {M[z]for z in S0}==set(A['carrier']) and A['port']==M[b]
+ model(A['n'],E,A['word'])
+ print('two possible wire carriers, real cross-supported virtual eight',A['n'],len(E),A['carrier'])
+ return E
+def run(D):
+ for A in D['native']:frame(A)
+ for A in D['readouts']:
+  _,E=checked(A);F=frame(A['source']);n=A['n'];u=A['receiver'];U=set(A['guards']);T=set(A['contacts'])
+  assert len(U&T)==7 and F|{e(u,t)for t in T}==E
+  q,=U-T;assert A['named'][0][0]==q
+  for k,w in (A['named'][0][1:],A['spare']):assert k==1;model(n,E,w)
+  assert A['named'][0][2][q]==A['named'][0][2][u]
+  assert A['spare'][1][u] not in {A['spare'][1][t]for t in U}
+  print('native spare-or-named readout',n,len(E),q)
+ obstructions(D['obstructions'])
+if __name__=='__main__':run(json.load(gzip.open(sys.argv[1],'rt')))
+```
+
+```python
+"""Independent standard-library proof of restricted planar 2-colour impossibility."""
+import gzip,itertools as I,json,sys
+def e(u,v):return (u,v)if u<v else (v,u)
+def shape(V):return set(I.combinations(sorted(V),2))
+def replay(D):
+ n=D['n'];E=set(map(tuple,D['edges']));assert all(0<=u<v<n for u,v in E)
+ L=[]
+ for b in D['blocks']:
+  if b[0]=='gap':
+   X,t=b[1:];a,c=t[0],t[-1]
+   assert len(set(X))==7 and len(t)==len(set(t)) and not set(X)&set(t)
+   assert shape(X)|{e(u,v)for u,v in I.product((a,c),X)}<=E and e(a,c) not in E
+   S={e(x,y)for x,y in zip(t,t[1:])}
+  elif b[0]=='k5':
+   X=b[1];assert len(set(X))==5;S=shape(X)
+  else:
+   assert b[0]=='k33';X,Y=b[1:];assert len(set(X))==len(set(Y))==3 and not set(X)&set(Y);S={e(a,b)for a,b in I.product(X,Y)}
+  assert S<=E;L.append(S)
+ V=sorted(set.union(*L));K={q:i for i,q in enumerate(V)};N=len(K)
+ P=list(range(N));sg=[0]*N
+ def root(x):
+  v=0
+  while P[x]!=x:v^=sg[x];x=P[x]
+  return x,v
+ while True:
+  A=[];chg=0
+  for S in L:
+   R={}
+   for q in S:
+    a,b=root(K[q])
+    if a in R and R[a]!=b:break
+    R[a]=b
+   else:
+    if len(R)<2:return 0,len(V)
+    if len(R)==2:
+     (a,b),(c,d)=R.items();P[a]=c;sg[a]=b^d^1;chg+=1
+    else:A.append(S)
+  L=A
+  if not chg:break
+ F=set()
+ for S in L:
+  P0=Q0=0
+  for q in S:
+   a,b=root(K[q])
+   if b:P0|=1<<a
+   else:Q0|=1<<a
+  F|={(P0,Q0),(Q0,P0)}
+ ctr=0
+ def solve(C):
+  nonlocal ctr;ctr+=1
+  p=q=0
+  while True:
+   T=[];newp=newq=0
+   for a,b in C:
+    if a&p or b&q:continue
+    a&=~q;b&=~p;s=a|b
+    if not s:return False
+    if s&(s-1)==0:
+     newp|=a;newq|=b
+    else:T.append((a,b))
+   if not T:return not ((p|newp)&(q|newq))
+   if not (newp or newq):
+    C=T;break
+   p|=newp;q|=newq
+   if p&q:return False
+   C=T
+  weight={}
+  for a,b in C:
+   s=a|b;score=256>>min(s.bit_count(),8)
+   while s:
+    t=s&-s;s-=t;weight[t]=weight.get(t,0)+score
+  x=max(weight,key=weight.get)
+  return solve(C+[(x,0)]) or solve(C+[(0,x)])
+ if F:
+  x=next(a|b for a,b in F);x&=-x
+  assert not solve(sorted(F)+[(x,0)])
+ else:raise AssertionError('vacuous formula')
+ return ctr,len(V)
+def run(D):
+ for a in D:
+  ct,m=replay(a)
+  print('nonbiplanar independently replayed',a['n'],len(a['edges']),len(a['blocks']),m,ct)
+if __name__=='__main__':
+ run(json.load(gzip.open(sys.argv[1],'rt')))
+```
+
+```text
+H4sICPCgHGsC/3Nob3J0X3F1aWV0X2ZyYW1lXzQ2MTAuanNvbgDsXemOFDkSfpf6ba3SR/rg
+VUatUtHUAkvTjaqbGa1GvPvaEeEjr6oMYGYZsJDKXRVhp9N2HGl/H/nn4fH08v738+HVb38e
+Hg+vtBSH85u35+f4w2+DkHcifir41PBp4NPBp4fPAJ9ywAJryFRFCvy08Ong08NngE+oIrGK
+zFXkGAsFdRTUUVBHQR2FdRTWUVhHQ5+0GOHTwaeHzwCfUEVjFY1VDCgbUDagbEDZoLJBZYPK
+I3RmBOURlEdQHlF5ROVYaCxSbyxoW9C2oG1R26K2xaYdKDhQcKjgUMFhcw6b86DhUcOjhscm
+Av4Y8MdAw0gTkUpNZWpHSvou6bvC8U6lpdJR6amEudKkp0lPk54mPV30lKYSvhuqZ6ieoXqG
+6hmqZ4QaqJRUKioNldSOonYUtaOoHQ31R7rOSNcZ6TojXcfS75Z+t/S7o++Ovnss1YD9SaWi
+UlNpqByptFQ6Kj2V1A70T0lqR1I7ktqR1I6kdiS1I6kdSe1IakdRfUX1FdVXVF9RfUX1FdVX
+VF9TPU31NNXTVE9TPZrHWGI9mgdF86BoHhTNQyoDlqg/kt5IeiPpjaQ3kp6l3y397kqJcp/K
+O3H44+nyJnqmuJxFXJrCx88oEtGeRTS5+C/9Fc0/fpMiuqlYRscQf1Xx2wA14nUOHw6vgjhc
+nh7Az8Ufnj6+f3k5x6YfPz88RMn59HC8vzw9gxsEp5Qu/v4S/SS4ybjAD59O5CaLnzTFH0rw
+lhJ+keBssgNsXF/1ZqpxYHbpwGTjsmzjuMLSSfmJY1IzJ1R9jKo+Q4K7jn/MPP0In3bh77On
+X7p4Xx25gkYUDIAS13x6dt+uOuvskuk2XHG5xW1O3WHs/V2azheYjTjqFJMCTL5M68CUG8WQ
+E2VxYKBjaekEWBwuz0RaP2lgU10afFhnNOAit2TTaoMyzRIsOYPjGwUqjzKORFqFMP5ppFVa
+oGntxpbirdMApVuhAY/3G39OKzv+SJMex04M+aaV0HkyQ1rdNPQC5zDabfx5xJ8VWEsaTkED
+SjpxRqG/OLLxy3CXjSwUK2utK40LzN3h09PlJS1+ifN9eHj6I36DETpcTo8fwvX8YWttNblE
+XlpLQ7qaT+xfeCpnBmZhfRtJxJoNLpKHG+nC1Bwbo/S4Ng7PL6eXz3Fo5RdxeH15H3Ox46d3
+p+foeQZ0QcePp0/JDUmJfkiqWBpxGA6vYpw5xF9jmDjEH6O3P+hYRB0Ti6gyxmIUBxsLKw4u
+Fk4cfCy8OMQZU9EpytiMHtK14ZolKdzydnX21iamze3W5mGax417Bt9dcxDV9ZlbyZZs06vq
+SVhJkaKkSNlp0rNIYty3JClNMjJPQmybZDRJhbuRLGwkCSU5GGfJwFYS4GdBfiu4hyaIz+PM
+zeeHiXWvWO40sw+bCbxfZOubaXoNlLpNv+U3J9x7E+mvSJz1LGG+luC2ie08kZ0lsIvEdSth
+nSSqTUIaZgmnbRPMlURynkC6NkGcJIZt1HcYKsnqIVJWe/Yp8qJ/chh0q7tIYQ991oAR2ggM
+2RDQY2X0TSEJUgxPUVFKDIPJC+YQriBfoPiKq8ZQepACN149xe0UamVsLpm/yEaebpDsBuJz
+sk2RLTh5AAva2fUklyGKY4JcAtdLgD9t9WCenqiT0cf2cZnotDzhCjo7pji+AmZDgH+pyyAI
+MGQBboVWgYfOquwcBLhAqO5p3gI0k1YBGoCScMXsikZQVnWSNehbUvZJBn5UoDdKXkNC3pXy
+GpmDvKzeQ8j8J6Q6ZJtSkF+AJwKdvX7K5siOwWJhblJGOFbHkTIpTPVSokiBLP0KtpwqpaeL
+bKzp6SJlSiEllXgXKb8K4KJGSPxgWgJMo4fZlzR32CROabJPGBucEJoeSQ/Vxew93EwgpwK9
+waXg4E+LgjRfIwyih9E01YFbaH7AeazxYyyuGuczt69wgiUsBwfLYcjuAhqQ2ahFcRGwcMCB
+VB8joRlN3cNFbhpXlJbdNAW1MMwekk9NiewIf1n624EFL1NVT+2kjAYf695+Pl3eQNaqBI3m
+mC0Lg+zh3dPzC2U9KUX6kbOe75bvaIohmvIWXWLIPPaUfGZcz1+w/kj16yYL1rNUb77Z4qge
+eReZ3ZIjfU/98yT31L4neSB5qHmRvLZZI9vNj/9jPuJ+mKykyTbm2YWeZawUfhRlsjgjY9HD
+GWkyWMpoUd/STFvStzSTjuSuzGx2c6ifPWGg74GuG0g/1Oxlsr022R5bzxYGeuqGpAHHhB7N
+HVkKPouj2eN2gs/ZQs0VVAoWUsiaK8wyBXgKb9OFJlOgTSv0JkLR9MP2FrlrWtIQSCwEx8Y4
+IE4WE4U4kocBbAJ+g3CbswFpyTcrQ3lIfbLAlhSEl9SCBiVfbF5BtImqJeCYksVQ+KrJJPgU
+kT1E+gFTGSPQyiGu16BePOMirss0eFJlC4MKkuK6K5Fd4hR58o0YW/Wu2A7BXFCEN6KYiJkF
+9uwYYmQX2abSbo+j7AtymXSX2UNA3FcUu2veNMAIGBplRc8FCsZS5ccwWWM8BFZpKW9KM0pO
+H5I9XBLUBQ/N2bJ0wCxr4ghxPPWQTAcDIPZKCbTxNgZjRPUQh0caDRwnA1ut+Hv6G8ZUwC7T
+rcib9lwf3uTdVPVNkXYzxH5FbA0bEdbmVbKIqT7v6d2KIqzwYXJE2AgVt2LEleCAUWG6Ywr+
+kLxhcYWWnpu2n5rKaNKWK+zKS9rL1GAj6ARpVPODksDhTxuc4+RJyWFeR3ukgbZVh2tOoRk0
+i495nm4ZfUHxBFgBPAHNAFk/7ZlOPAANVGP7d835w0hpKTqbknxGhcfTx/Ob4/n5/vTpfHx+
++ny5P8f1DYv9+M3nqpwD1X1HqJyz032HpvtOS2+dj24fjK4dha6ub3E4v3/77uX45vxwfnn/
+9HhMcwfDP8JDAs6ea2cP5nXclLgiW0os1JhK8GFkpJVismwhGcihrkkknF2tSxSFoDWJLg+e
+rvR8LtkaA9NI2l5PJW2v55La66Uk93pNMh3RdYnZ6FsrmfZtKmn7NpfUvi0lbd9cCYZLydYK
+ye3Ne10l8163kmmvp5K213PJfES3JGajb1my7FuVzPvWSqZ9m0qWs70lMRt9Q8la37Jk2bcq
+mfetlSz7ZjZ6gD0zm5K1HtS7MZuSqQ/BkdNCo3RFMuD2yKokbYNtSabeBSUDXGmtNbyK3pSs
+tyahPbUh2aqTxiA+InzJuzI/+y5M/LXvRmSgxZVTzviIkk4543NLOuWMzy7plDM+0KRTzvg8
+A6ecA55ySjzlVHjKqfGU0+AppxrLCSucrd4/Pb6c7uFUO2/YyrT4/s4zVzrvPVGX0hnssZ+8
+Lk5ev+oEtZ88fteTx9WTRfDWzy//fcD1u2PD/f50ubw/X6IOnTMDtASt69tX/hU86T8dejDD
+WW7iJb8X9GB+XBxu4BjdOm5xATGwa3jDKzjDsA452MIRdsjBXwg5kDNM7i3IwRy+cgM7u4Ae
+TKAGX4uBbaAIbgZr8WvQg3GGSfVz6MF0+yzZkmo30Qr+4Cr6gHbREH+QwXyz3bQJAmG2pZZ3
+1Zbog7yn1qAPRoH7xNnes9010AMjslFB0xmqUAMwohF82YGWqkIRAi0lX4AJdHRsEHxAJ/5B
+lEPf6qPAphEKABqy4hBsPsmgE8N6kK0RK0HnynjogSAFQ7vqiHGQ5Bxa6FY+bq+HRniMgk4s
+70TS8cT2ZqQRdEYxQx6kDUlhMzsAcQd5ZQzZJ4wASZ1tS5qK55zuTYoMCZgeTBSEZ0UeyGEC
+LJC2OawYM/KggSUQ7EAWRFsLMAh0XqDr6YETRQfxFa5CBiwdVADMBBEmBYiSnQWCPhChoBBm
+4BByki1RZIxBNj1QUmSQwwS9oOC0Ixs3LrNQz8JMQSPQb4h9yAZgEBIBOUznwnQuzHfgwqgW
+HvoN8VVfz+0yBybngp0L88txYTx9thCofEBrgY6AR7cWsgXgMPxVXBizwhLRDXzfbyDzw9ax
+1AojZum4pi5rgxJT3I9cZZFMuTBLf3+NtZAdvFm4+amDX5JjfPt4MWHB2OKSZw+aldezYPRM
+uTCmUFV0Ybs4OAOtWAgPy8NW+KQG7smYu+wxM02pI3abaDXoYxVtlGO+k4dZQUqsaWBhJY4o
+wEHGhYqPZhLyHYU8mMLckQr34NJitTkxqpQVhee7A2XHVlCgSL0jCpEYCI4DKZpURIexyAaj
+gaSs2SF6AbkwAU595BUuTIYYwvLY4MLA4u5cmM6F6VyYzoXpXJjOhelcmM6F6VyYzoXpXJjO
+helcmM6F6VyYzoXpXJjOhelcmM6F6VyYzoXpXJjOhelcmM6F6VyYzoXpXJjOhelcmM6F6VyY
+X5QLg+fSnQuzD3oww1lePwb+DtADMzsO1rNjYH8Dhxhu4A63uDDuBq7Qr0ENXIcc/JWQA7mB
+yQ07IQdMTkwFu88gCPY672pxCDCHucy5MHYGa5lwYSoE4efjwpC9AvRgyGiAfA74Pbgw7fEz
+8VTyGBcAQWGt0CnyKIo9I15B0/FzMXcpiB6Bm+K2YQjSuQcumSDKKhjzdrupLqOcQxP4AFkT
+6IR+MS6MpPFV4Zu4MIQUyEQYsL0aqgKBPTIGpBq8zkgTUwPKIAoMXGUEga9cGDogwVOw4jQy
+FwZBJGWmh8lCgEsVpIQkeErMYe4AAv7m6TM8DSAGUvV8ZDsfibMo/06OrqXrOSo7Z/fXyVM0
+zfn34u4aam+kcpsTpL8yf9F0EIz1fxRuL9nQT8rx1fJbaL5aLrKbujp+LrIvrnBw8D9DrqMl
+J90pPNyhBLDiD64nPVqu5T1aUv5KnF2XAZbZgjG5zH5izAltoeLKGkhwsQ6FAQcOgr4hYVgR
+UkRip0VxTZhxEQCzEoUzt1iamnurmi1VXB344pwG2xVS0PI1VPiXgjcKWXoN1TDBhXjCZOZT
+8c437nzj/u69zjfu797r797r797r797r797rfOPON+5848437nzjzjfufOPON+5848437nzj
+zjfufOPON+5848437nzjzjfufOPON+5848437nzjzjfufOPON+5848437nzjzjfufOPON+58
+4/7uvf7uvc7j6e/e6+/e6+/e6+/e6+/e+6e8e29P5nI535/f/55Sl4SPbJ4eVquQm8MNYkCV
+p/kkjC0ChAYCMHhArauyf2HpkGWNvgOI0U+nBEz/7WpzjthA5iobaII/TWc0r59fLp/v0/5p
+ZV6bThH6iSlCA/nur6UKZWJmLCml1ZpJIVpF1erCCNS0X6L1d6IYzZGTq9QiQ9c1dN1bqXRD
+X16lHNki1xQ5tV5HxxRqPaFjUM9PadCpJHSMJqyEJqyEJqyE1p3S9PdRmmj+F48kc5r3hOIE
+yQvIY0yBeUslhHqwo4aueXgdgj0+fTo/HrU5Su+Oxjj3r/88Pz0exOH1w9P9B/DQh7enTwdM
+FVxOP4oLhtQQQFDX1dRMTUKMmaolro29qQMMl+tKZkdDZk9DkLONe9TMPrWJSk0GBEwW2Z3K
+VCK9Wxl98G5tuV9bcTqiWB1RrI5oRMXuVXYcZU6vNavXhtNrw+m1YfXasHrtOL12zKZ3q3pO
+LzyvZc7YedYNBk6vA6tpeO7naDMb368rWR3hObPdfZac5SRZtyiZHXGsthmd9qyGOQtE8lpm
+9Xr/0LFcAm+Z8hYTbbjt1ma4SMVaHoozHpJ3i5xecGacE8k1J8xpVpgjrjZHe6+qYzXsWOPB
+GA3PU+b0InCGI7CGg+OWNMIuOdqcu2R1W7K6vbsXSDliKO9WdTzl/YNhWEvacG7Pc/rseS1z
+bjBw+hGYTXPGjmMthmUthmcthnWTHGvBpxFe4zt1LSe/sqwsyLIyG8uJ5JYVnC0r4FqOu7Gs
+EErHThztvaqOp8zpM2MwPE+Z0wvPGrnA6UhgdSTwrGvgTAzL31ieLUpWR3heYXefPef5xbOe
+Xzzr+cVz3I3nJL+ek6J6Vo7lOamCZwUkz4oanuMjPctHepaP9Jx5sTxlx1Hm3CDPYByrbcdt
+e69qYHVDssxc8iyX1RHJ6ojkNr5TN7BcWWC5ssBxZYHzhBRYLiSwXEhgeYXAMd7AMd7AMt7A
+Mt7AScsCy9ID5w49pxee0zInvQksrxBYg8Ex88Az8zbf+6D1ATE/ntAhyHysEiTMg7tUM0Gt
+siYhHzgV6fy/Gy6u00rW6oTVOmPGMC4knvjBi8bCusAQnGdDsNZlUyA1mxK5bC1sjY3J6KEE
+xJkJ9MaFxor8XJWYVYnflIQNicuYqHnfXEYxzQWesFT5P6xcE8gVwcrU+M1xbiUbdeS6ZHUG
+8kn9/G7SWb5d7UL+vznspmTZObltIACuy/9pyKQ5JezGKCi6Izsf6olgrcZydDSt9nHe1kQg
+VwVhq8a8w5qMYBR+WSWTIpZVpFzv2NZy1pvLWW8tNV1WAPyfUI0E0R1rww/gytwztSqYL4BG
+IpeSUEDeW4Lp5X1Fgs8k2zfTSsKGZGoCY7Z0O+/aWOrY2XXs3HLvvgjEf+qO/+z4z2v4z2EN
+B8rAf2ac57CG+/wKvOcWzvPGfymfqVX7qFNj0Suvr1E38J/DGg50Bf85rOFAG/znsIYDDeU1
+Nz8m3lOW1+9o9cv+l/bAhkG851DxnmqC83x+93R5OQIL+fnd6XJ+c/z35fTxfDRm1Ed5fDld
+3p5fNnGfxGxR+Z0m9W1DuOLrM8eKpi+aSKPb1MxvQUHrudqmre/0C9c1HcJh6ep3X+6+/A8A
+AP//AwAgiK3bKtQAAA==
+```
