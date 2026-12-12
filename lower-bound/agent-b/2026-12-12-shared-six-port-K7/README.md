@@ -1,0 +1,13 @@
+# Six actual ports replace the five alias sites
+
+The same seven private vertices can use the same six physical boundary labels across both sheets. On the first sheet the order is ABCABC. On the second it is ABABC on five of those six labels. The nominal pentagon shares two of the hexagon's edges; those edges cannot be owned by both sheets. In the small socket the second boundary instead takes two one-vertex detours, giving a heptagon. In a real host the detours can run along pre-existing old vertices.
+
+* **15/55** has exactly 17 normalized six-port colour partitions with the held edge deleted, and exactly 16 with it present. The one lost partition is ABCABC, equivalently all three prescribed pair equalities. A connected hexagon forces the three hues distinct when those equalities hold. The private K7 then has only six available colours. Both planar rotations and the exact partition comparison are independently replayable.
+* **15/75** is an optional dense chart; all 15 sites survive nine-core peeling, the held edge removes one of ten permitted patterns, but the graph still admits eight. It is a useful comparison, not a donor of rank nine.
+* **114/626** opens two overlapping apertures directly on the 107/590 rank-nine ring with seven cuts outside its protected donor. The six physical sites are **63, 66, 67, 69, 71, 68** in hexagon order; all are old, and the other page uses five of them. Only the seven actual clique sites are new. One true additional cross-page contact restores the full nine-core. The pre-word repeats the prescribed three pairs and uses the drawn reserved edge as the sole equality conflict. With the edge present, **every** old colouring matching that six-port pattern, under any hue renaming and whatever the other 101 old sites do, is excluded. Another ordinary nine-colouring survives.
+
+The distinction from the earlier five-alias mount is that this is an entire prescribed port pattern, not a veto on one complete old label assignment. A complementary portal pattern, forcing this one or covering the others on the same drawable frame, is still needed.
+
+Run `python -S verify.py` here. The verifier checks rotations, the actual six-port and clique incidences, both ordinary nine controls, the protected donor, and exact before/after colour projections of the small charts.
+
+The induced graph on the six old labels permits **16** normalized partitions. An explicit full nine-colouring certifies each of the **15** non-ABCABC partitions in the final 114/626 graph, and the equal-end before-word certifies ABCABC with the marked edge removed. Thus the large host has exactly the same clean one-pattern loss as the small gate, not a claim based on sampled old words.
