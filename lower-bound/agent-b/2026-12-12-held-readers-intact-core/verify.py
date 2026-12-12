@@ -57,6 +57,21 @@ def check():
         sets.append(U)
         print('21/112: 55+57 spherical, entire first reader retained, new held spoke vetoes a mode surviving it')
 
+    C,=d['released']
+    assert C['n']==21 and C['old']==19 and C['released']==1
+    Q=verify_pages(C)
+    F=Q[0]|Q[1]
+    assert F=={edge(*q) for q in C['edges']} and len(F)==111 and tuple(map(len,Q))==(55,56)
+    U0,U1=map(set,C['body_sets'])
+    assert len(U0)==len(U1)==6 and (U0|U1)<=set(range(3,19))
+    assert F==K|{(r,19) for r in U0|{0,2}}|{(r,20) for r in U1|{0,2}}|{(19,20)}
+    assert C['held']==[19,20]
+    y=C['word9_blank']
+    word(y,F-{(19,20)},9,21)
+    assert y[19]==y[20]==y[1] and len({y[u] for u in U0})==len({y[u] for u in U1})==6
+    word(C['word9'],F,9,21)
+    print('21/111: 55+56 spherical, same anchor absent on both readers, real held comparison')
+
     neighbours=[set() for _ in range(19)]
     for u,v in body:
         neighbours[u].add(v)
@@ -64,12 +79,17 @@ def check():
     order=sorted(range(3,19),key=lambda u:(-len(neighbours[u]),u))
     prior=[[v for v in neighbours[u] if v in order[:i]] for i,u in enumerate(order)]
     counts=[0]*8
+    released=[0,0]
     colors=[0,1,2]+[-1]*16
     def enumerate_words(i,k):
         if i==16:
             assert k==9
             mask=sum(1<<j for j,S in enumerate(sets) if len({colors[u] for u in S})==9)
             counts[mask]+=1
+            if len({colors[u] for u in U0})==len({colors[u] for u in U1})==6:
+                released[0]+=1
+                if not mask&1:
+                    released[1]+=1
             return
         u=order[i]
         exclude={colors[v] for v in prior[i]}
@@ -80,6 +100,7 @@ def check():
         colors[u]=-1
     enumerate_words(0,3)
     assert counts==d['counts']==[78628,9524,4772,244,4160,856,280,32]
+    print('released pair vetoes',released[0],'old modes, including',released[1],'unblocked by the first independent reader')
     print('98,496 normalized old partitions; first eliminates 10,656, then two alternatives eliminate 5,052 or 4,440 further')
     print('20/103: 50+53 spherical, all 94 old edges retained, exact nine, held 13–19 vetoes the saved old mode')
 
