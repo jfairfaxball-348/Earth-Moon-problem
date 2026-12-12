@@ -72,3 +72,20 @@ for b,counts in zip((d['first'],d['second']),([2,5,0],[1,2,4]),strict=True):
     assert {w[u]for u in X}==set(range(9))
     previous=F
     print(f'{b["n"]}/{len(F)} actual cross-arm held spoke, distributed contacts {counts}, still nine')
+
+c=d['comparison']
+P,F=planar_word(c)
+assert c['n']==57 and c['old']==55 and len(F)==301
+assert tuple(map(len,P))==(150,151) and c['arm_pair']==[1,2]
+S,T=map(set,c['body_supports'])
+assert (len(S),len(T))==(6,6) and S<=set(a['groups'][1]) and T<=set(a['groups'][2])
+N=S|{0,1}
+M=T|{0,1}
+f=(55,56)
+assert c['held']==list(f)
+assert F==previous|{(u,55)for u in N}|{(u,56)for u in M}|{f}
+w=c['word9_blank']
+assert len(w)==57 and set(w)==set(range(9)) and all(w[u]!=w[v]for u,v in F-{f})
+assert w[55]==w[56] and w[55] not in (w[0],w[1])
+assert len({w[u]for u in N})==len({w[u]for u in M})==8
+print('57/301: 150+151 spherical, real cross-arm spare comparison on the whole prior board')
