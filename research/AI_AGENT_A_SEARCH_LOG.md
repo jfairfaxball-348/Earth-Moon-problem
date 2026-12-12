@@ -113718,3 +113718,60 @@ int main(int ac,char**av){
 Compile both with C++17 and optimization. Run the generator into a file `triang12.in`. For the second executable the arguments are `triang12.in mode q w offset stride`; use `0 1` for the last two to replay a whole case. Use mode 0 with q,w `0 0` and `3 0`; mode 1 with `0 0`; mode 2 with `0 1`, `0 3`, `3 4`, and `3 5`. All final survivor columns must be zero.
 
 </details>
+
+### 23:35 UTC — colour-first mixed hypergraphs, not line graphs
+
+**Lower bound still 9.** I explored a new rank certificate with deliberately different underlying incidence. Ordinary multigraph line graphs are not the path forward: the [linking-lemma preprint](https://rstation.ai/problems/earth_moon/papers/13) already proves that biplanar line graphs of loopless multigraphs are nine-colourable. Instead the candidate vertices below are *occurrences of mixed hyperedges*, and their adjacencies are actual intersections. Each supplied graph has an induced claw, excluding all ordinary line-graph realizations, even with parallel edges.
+
+For an eight-site base, take 28 pairs or triples and prohibit a perfect matching among the pairs. Four disjoint hyperedges would have to be four pairs, so the conflict graph has independence number at most three. To generate such pair supports, reserve a set S and allow pairs only within a component of an odd-block partition of the other sites or pairs meeting S. Use more odd blocks than reserved sites. For a nine-site base, use at least |S|+3 odd blocks. A triple is allowed only if it meets S or uses two sites of one block; after its deletion too many odd blocks remain for three disjoint pairs to cover the six surviving sites. Four disjoint pairs are impossible for the same odd-block reason. Any four-edge packing involving a rank-four hyperedge or two triples would need at least ten base sites. The portable verifier checks the packing obstruction directly rather than depending on the generator.
+
+This yields two **28/146 exact-ten** eight-site targets (different twin multiplicity signatures) and a **28/150 exact-ten** nine-site target in the packet, all with explicit ten-words. The labels have been checked independently. Across the broader batches, 428 labelled eight-site shapes and 65 labelled nine-site shapes pass the initial caps and the induced-claw check; those are not counts of non-isomorphic graphs or biplanar witnesses. Some other generated shapes are already obstructed by a seven-clique return or an oversized triangle-free cross-skeleton. Layer assembly by actual incidence cliques and cofacial true-twin insertions has not drawn the three graphs in this packet. Their planar splits remain unverified. The construction supplies a concise, readily checkable rank guarantee outside the known line-graph restriction; the next move is to tune actual type overlaps and counts to fit two independently drawn layers, not to optimize a generic unplaced-edge percentage.
+
+<details>
+<summary>Portable hyperedge labels, claw certificates, and exact-ten replay</summary>
+
+`replay_mixed_tutte_2335.py`:
+
+```python
+"""Small standard-library certificates for exact-ten non-line targets."""
+import gzip,itertools as I,json,sys
+from replay_twins_signed_dec12_1940 import e,K,word
+
+def replay(d):
+ n=d['n'];S=d['hyperedges'];F=set(map(tuple,d['edges']));assert n==len(S)==28
+ assert all(2<=v.bit_count()<=4 for v in S)
+ assert F=={(u,v)for u,v in I.combinations(range(n),2)if S[u]&S[v]}
+ # A colour class is a disjoint family. It cannot use the same nonempty type twice.
+ assert all(any(a&b for a,b in I.combinations(Q,2))for Q in I.combinations(sorted(set(S)),4))
+ word(d,F,d['word10'],10)
+ q,*v=d['claw'];assert len(v)==3 and len(set(v))==3 and q not in v
+ assert not(K(v)&F) and all(e(q,a)in F for a in v)
+ N=max(S).bit_length();assert N in (8,9)
+ assert all(sum(bool(v>>i&1)for v in S)<=8 for i in range(N))
+ print('exact ten non-line hypergraph target:',N,n,len(F),d['claw'])
+
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as src:
+  for d in json.load(src):replay(d)
+```
+
+`mixed_tutte_2335.json.gz` (base64, SHA-256 `b27309f5cc12b3b1365abbd6a7a50c686ec74dfe9b602c9b2b51519a5edb8bd7`):
+
+```text
+H4sIAAAAAAAC/+2Wz24TQQyH3yXnOaztGU+2r1L1gGgFBwSoHBBCvDsz9rfQpETpHxVRCWXH3rW9
+v1Viz5e9/L77uLvQfdndXL+7+bK7uLxcilyVYTWsha1hW1gP28NKFklW6ZKO+zOnMyehJiXPa9gW
+1sP2sJJFwh1LOkmXuVDTkraGbWE9bA+7D7sOa1FjUWNRY1FjUWNRUyNbI1sjWyNbI9si3iLeIt4i
+7hHxiHhEepz3ON9jtaZr6TzdvHPN3Jq5NXNr5mT8ooKv+IZ3/Fa3x6/plXqlXqlPXUFP0BP0BD1B
+T9AT9AQ9QU/QU3ql6Cq6iq6iq+gqukpzle4q7VWmxdAz9Aw9Q8/QM/QMPUPP0DP0KjoVnYpORaei
+08g38o18I+/EnbgT71x3rvfplb2gbAZlNyh9Uvqk9EnpkzLuus07fVD6oPRB6YPyu01f8Q3v+Kgz
+8kbeyBv5SrwSr8Qb141rn/6q7N5/+3xzu4FjLWuZHT485ncaFKnz8BaHHx+i6+HqfneNB339dHst
+y3jImPQytn8Zm7aMLViWsh9XfVyNbT8i4+YRG9t4nI9NPuLjO0yg7d5+ePN1CIzvNLoTrPpRXgp+
+z8XdKwKcprPzuNN09oLwU7y9EAwVb38Tjs+F4X/4vQ74HULvYfCbj10i1gN/EsCbGFTgZwfw02fB
+7wh4D3q/O4Lcmbe4qGbj8FJAew9BF3WWdfzZ81+/wS4qalbUrKhZ0TLXMtcy1zJ3H3qe1Z7VnnvL
+c7Q9J8pzcDznxHNM7sKyp0ZPjZ4aPTV6avTU6KnRU2ODrCRkBcgu6eQsciWRKyB3SSePADBAFXsi
+kI+BC0DFngjgE4BVgKoAUQGk9scAsALOCjjPAbFR36g/BUiGRpiae8BkIISJ2AAqtFrotdBCWX+D
+Vf4E1GNg/jOA3D6TiT6Ppr8guOSyU0tjaeu5fIllvp/rFCRbIHK+IS4BzDUQub0VWiCzH78hjjma
+1TIYefUTyvuC6h8PAAA=
+```
+
+</details>
