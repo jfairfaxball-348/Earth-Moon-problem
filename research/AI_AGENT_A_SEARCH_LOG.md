@@ -112922,3 +112922,103 @@ explicit exact-ten candidate, two pages undrawn: 19 99
 ```
 
 </details>
+
+
+### 22:56 UTC follow-up — one shared root, then a four-terminal path
+
+True port overlaps shrink the positive clauses further. **16/80 (41+39)** shares vertex 5 between comparison pairs `(5,7)` and `(5,11)`, with `(4,10)` independent. All seven nonempty masks occur in proper nine-colourings; only the all-different mask is absent. A separate **15/76 (37+39)** realizes the same full relation on three disjoint pairs. Both admit eight colours.
+
+The smaller **14/72 (36+36)** has exact chromatic number nine, certified independently of the source folds. Its four terminals `(13,1,5,8)` have the three missing pairs along that path and the other three pairs actual edges. Write `p=(1,5)`, `q=(1,13)`, `r=(5,8)` for colour equalities. Exactly masks `1,2,4,6` occur, so `p` holds exactly when neither `q` nor `r` holds. Equivalently the four terminals cannot all use different colours, and every equality pattern consistent with the actual three edges and at least one equality is realized. This is a native overlapping rank-nine clause, not a ten-colour witness. It makes the complementary constructive target precise: force four colours on an induced four-vertex path and integrate the two interiors without losing the two planar layers. The 14-site chart has both layers triangulated, so the promising geometry is shared or separated interface structure rather than adding an edge between the existing four sites.
+
+<details>
+<summary>Explicit rotations, words and independent standard-library verification of all masks</summary>
+
+The replay below uses the same `replay_twins_signed_dec12_1940.py` geometry checker as above. For a required equality it merges the two labels in the colour-only decision problem. It then recursively covers the quotient by independent colour classes, considering every colour class containing the selected vertex. This checks the negative masks and the absence of eight colours in the first chart without SAT or the construction code.
+
+`replay_shared_ports_2240.py`:
+
+```python
+"""Exhaustive independent-set cover verification of three native colour relations."""
+import functools,gzip,json,sys
+from replay_twins_signed_dec12_1940 import e,geometry,word
+
+def colourable(n,E,k):
+ adj=[0]*n
+ for u,v in E:adj[u]|=1<<v;adj[v]|=1<<u
+ @functools.lru_cache(None)
+ def independent(A):
+  if not A:return True
+  b=A&-A;v=b.bit_length()-1
+  return not(adj[v]&A) and independent(A^b)
+ @functools.lru_cache(None)
+ def cover(A,k):
+  if A.bit_count()<=k:return True
+  if k<=0:return False
+  if k==1:return independent(A)
+  v=max((v for v in range(n)if A>>v&1),key=lambda v:(adj[v]&A).bit_count())
+  b=1<<v;B=A&~(adj[v]|b);C=B
+  while True:
+   if independent(C) and cover(A^(C|b),k-1):return True
+   if not C:break
+   C=(C-1)&B
+  return False
+ return cover((1<<n)-1,k)
+
+def conditioned(n,E,A,mask):
+ J=list(range(n))
+ for i,(u,v) in enumerate(A):
+  if mask>>i&1:
+   a,b=J[u],J[v]
+   J=[a if j==b else j for j in J]
+ L={j:i for i,j in enumerate(sorted(set(J)))}
+ J=[L[j]for j in J]
+ H={e(J[u],J[v])for u,v in E|{(u,v)for i,(u,v)in enumerate(A)if not mask>>i&1}}
+ return not any(u==v for u,v in H) and colourable(len(L),H,9)
+
+def main(L):
+ for D in L:
+  P,E=geometry(D);n=D['n'];A=list(map(tuple,D['remaining']));X=[]
+  word(D,E,D['word9'],9)
+  assert len(A)==3 and not(E&set(A))
+  for m,(status,w) in enumerate(D['truth']):
+   assert status in (-1,1); z=conditioned(n,E,A,m)
+   assert z==(status==1)
+   if z:
+    word(D,E,w,9)
+    assert all((w[u]==w[v])==bool(m>>j&1)for j,(u,v)in enumerate(A));X.append(m)
+  assert 0 not in X
+  assert colourable(n,E,8)==D['eight']
+  print(n,len(E),list(map(len,P)),A,X,'admits eight?',D['eight'])
+if __name__=='__main__':
+ with gzip.open(sys.argv[1],'rt')as f:main(json.load(f))
+```
+
+`shared_ports_2240.json.gz` (base64, SHA-256 `50a179489af84918cf18b188e34e0b328e363391e13b89003e3088403a7d806a`):
+
+```text
+H4sIAAAAAAAC/7WYwW7kNhBE/2XODCCSTUqzv2L4YGAnXgOON/B6kUOQfw+7qklJI2o0XiQXaiR1
+k1RVi0+ch79Pb6cvXtzp8vX58uP05eFhcP7RlTagjWgFbUKb0Y5oJ7RntH7ggdme6V7zPfryjr8z
+2hHthPaMFvkBQQFDBYQGhAaEBoSGGorOIyYXkRGREZERkRGREZkRObnIyUXmCzIFOYIcQY4wR5gj
+zBHmJIyTkJMQnRidGJ0YnRideS/zXua9zHsjRhzRx8i4kXcmXJt4beK1M8/OJquJ7U1tX+X2du7t
+HEo9utOfT2Zx8zguHEXX1aqlSStjtpYcmXEs/bHcVdwwy3SkTGwKlB+tnJeF3CnhXu3Gq0qtxXnu
+ltqykLpl4n+pMOaK2Lhe3abLxeb37x8wubjoYnsty/O6UH3VU1XORTPUq0FOZXeqthuqeaqgU3Vd
+ap4MrvlYOnZWe8HVaUVe0rEheCodqzNlyKBjOxZeuSCO/rJu1NISqDXgtA81ruhc0kTTdFC9xeKa
+zLNkEpVke2NGx4pUoZzK6cYmvoNsZq1Ovzjl9AETvS6h4gbrSJ+puKdPaza1Fy2XG7MBeGZz0+vA
+o1Pv1Yy/vr9/PRc7IJQ+ld4pY2irY6GyTu+XP55e3l7entU4b5Ox2p+0m4/3nx/f9OZv3r39fH1F
+wKLTkrPoNCNpHSGclFOldPZeI3Z6E0QIohOmeG/stO63zPzy8vyt1OPvT68/Lv844ib/r7gpB3bg
+02JFE7TpHgTJvQhaL3efoU7kHCPnWBfCvEei7Zoo7EDYQV1ppg6QFiRKTEpM6q47mSGZIR08rbhk
+y+6GOJ696DG1tYlHsWOyJULsiHM8TpdU4d6SWBLsHitv2dNbzI/EneXc6EjpOprtabXSyLR5uHpL
+7ngBlqW/W/SfKuht0d5dqFOvAOO2yppIq8LB2NeQS+SGrvxUoXJuwGo46fLOKwSdzVNZNJkhCjzc
+AGToKtc4+FCfQdd2vhE6YDBqDcQjs87ONBLksRYSWds8FhCUlih1yl1dm+vNTNLB7YhumAs+cyZY
+agcjm62FSllDuykMQAc+MVFYOkuuWo8p0mHAuH5YgPgGZs83UCko+DWBknzNMmhpPlvZedJAsVhx
+WD8CQNx4xUVSUGGiSqgME4gPWF2zUeqbN9avqRtwTIueCb7QIDkDMq3GZ9xR1F5fKBgolRpsFbzZ
+hZtR8SBqRvt1lM6K85ow+wm/q3oLABeRGn/Tf8Hf3XVnvd2TY+J6KzxbEOuHt5fP0ThUpsqv4rjH
+4aPNiVSm5r393wyGXdz2t4HS2QbKarMj9sUttyActmuoXEM2Lvz1S8uqM30v7tZa9oDR1VVuiLej
+WtOpI9BCiKUA17W/V/Xn+/7XkIMSX9T2cQmvt8nj9q+HZZ3l1ca4FQ4H3quOzXZRV5CmdXUsmx4k
+iBC0ozkNpmDDCMSc578C9NSkDtzP+TorFohXXNSN2UjMqPEG5FiXDQdS2vePvWftgZQmEzeMgYjN
+3H6o9thqipETWeZcIG+lojKYT+Cp18u0XDObsEAXZctumNV31TUkKw2Xm2HsQc0SXbUNqgM/M6ih
+42ay+iJY87nRtb70q2a7lSSKJgiU94HZvoqTfcne3EwqaUKjkerbIxyHnqlEMvVixGIG4/r42B8r
+YLTtWHkVc3s+AikS1Lweay3XhH1/n5CP/wKhZohPEhUAAA==
+```
+
+</details>
