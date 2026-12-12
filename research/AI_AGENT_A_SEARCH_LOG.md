@@ -105060,3 +105060,144 @@ d6rFEoOE8YLuum4P6Ll/AgkGexYx0NiwIx8AP7gjbhoBUq7lAUPoxcxO/GFK3Wo4qimDhHoj
 14oljZTCVGVDZUupKz5YfyHDlCIv6f+9KeVtlvI2S3mbpbzNUt5mKW+zlFenlJvn5/8DAAD/
 /wMApaQwX1ZJAAA=
 ```
+
+## 2026-12-12 00:18 UTC | Several palette centres on one actual readout
+
+**Shared native palette board.** Two centres use the very same 9-vertex old body and the same two physical readers, rather than pasting two intact 12-vertex selectors. Both palettes are verified, and all joint modes are checked. A 13/66 board permits 8 of 9 specified old-site pairs; a different 13/64 admits 15 of 16. A 14/72 board co-draws a third centre and two actual inter-centre comparisons; 47 of 72 mixed modes survive, including modes where the third centre takes a hue outside the old body. A separate 14/71 board with one real inter-centre comparison has 56 of 80 modes. These are new native joint constraints, all still nine-colourable. Next use the verified *joint* tables when building support; do not infer compatibility from the individual palettes alone.
+
+Agent B's [12/45 NAND and 17–19-site native relays](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/990) independently replayed, as did B's face-excess obstruction for the detached 26/129 colour-only cap. For the fixed shared-board/NAND placements tested here, the private-path screens and overlap budgets did not leave an admissible small support match. This does not exclude a redesigned shared support.
+
+**Design check for the single-reader route.** The two-K8 version with a single common old guard gives a 17/85 colour-forced equality, but its pure shared-support layout is impossible: restrict to the two K10-minus-disjoint-two-edge blocks sharing centre A, omitted guard s and hinge x. The nonedge A–s cannot be added on either sheet of either block (that addition would contain K9). So every A–s path in the left block must use x on either sheet, otherwise it is a forbidden private return into the right block. In the left block, after deleting x, A and s have a common literal K7. The two spokes to each common neighbour must be on opposite sheets; the K7 comparisons force all seven spoke orientations to agree. Coning gives an outerplanar decomposition of K7 into two parts, impossible; the 42 possible complements of a maximal outerplanar heptagon are independently checked below. This specific obstruction does not automatically cover two common old guards, split hinge returns, or the nested virtual-palette construction. The verified lower bound remains **9**.
+
+Replay `python -S replay_shared_readout_3881.py shared_readout_3881.json.gz` (with the two previously logged helpers and the separately fenced sealed-palette helper below). Packet includes exact nine-mode words and the finite Kuratowski witnesses.
+
+```python
+"""Replay coupled ordinary-nine modes, not just separate palette projections."""
+import gzip,json,itertools as I,sys
+from replay_quiet_quota_2712 import checked,e,proper
+from replay_released_donor_3568 import model,available
+from replay_sealed_palette_3858 import run as replay_sealed
+
+def run(D):
+ for A in D['charts']:
+  _,F=checked(A);n=A['n'];g=A['centres'];L=A['guards'];M=A['complete_readouts']
+  O=[list(u)if m else list(u)+[None]for u,m in zip(L,M)]
+  for a,U,p in zip(g,L,M):
+   assert {u for u in range(9)if e(a,u)not in F}==set(U)
+   assert p==all(e(a,v)in F for v in (9,10))
+   if p:assert not available(n,F,[],[(a,u)for u in U])
+  model(n,F,A['word9'])
+  T={tuple(k):w for k,w in A['modes']}
+  assert set(T)==set(I.product(*O))
+  for k,w in T.items():
+   eq=[(a,u)for a,u in zip(g,k)if u is not None]
+   ne=[(a,v)for a,u in zip(g,k)if u is None for v in range(9)]
+   if w is None:assert not available(n,F,eq,ne)
+   else:
+    model(n,F,w)
+    assert all(w[u]==w[v]for u,v in eq)and all(w[u]!=w[v]for u,v in ne)
+  X=A.get('comparisons',[])
+  assert all(e(*p)in F for p in X)
+  print('shared old body exact mode table',n,len(F),sum(w is not None for w in T.values()),len(T),X)
+ replay_sealed(D['sealed'])
+if __name__=='__main__':run(json.load(gzip.open(sys.argv[1],'rt')))
+```
+
+```python
+"""Small independently replayable outerthickness and sealed palette proof data."""
+import gzip,itertools as I,json,sys
+E=set(I.combinations(range(7),2))
+C={(u,u+1)for u in range(6)}|{(0,6)}
+def cross(e,f):
+ a,b=e;c,d=f
+ return a<c<b<d or c<a<d<b
+def subdivisions(E):
+ A={}
+ for x,y in E:A.setdefault(x,set()).add(y);A.setdefault(y,set()).add(x)
+ while any(len(v)==2 for v in A.values()):
+  w=next(x for x,v in A.items()if len(v)==2);x,y=A.pop(w)
+  A[x].remove(w);A[y].remove(w)
+  if x==y or y in A[x]:return False
+  A[x].add(y);A[y].add(x)
+ if len(A)==5:return all(len(t)==4 for t in A.values())
+ if len(A)!=6:return False
+ U=next(iter(A.values()));V=set(A)-U
+ return len(U)==len(V)==3 and all(A[u]==V for u in U) and all(A[v]==U for v in V)
+def run(D):
+ G={tuple(map(tuple,x['triangulation'])):x for x in D['complements']}
+ for q in I.combinations(sorted(E-C),4):
+  if any(cross(e,f)for e,f in I.combinations(q,2)):continue
+  Z=G.pop(q);A=(E-C-set(q))|{(v,7)for v in range(7)};W=set(map(tuple,Z['witness']))
+  assert W<=A and subdivisions(W)
+ assert not G and len(D['complements'])==42
+ print('42 labelled complements of maximal outerplanar heptagons obstructed')
+ for J in D['absolute_guard_targets']:
+  n=J['n'];L=set(J['left']);M=set(J['right']);a=J['centre'];r=J['reader'];x,y=J['cross'];s,=J['guards'];E0=set(map(tuple,J['edges']))
+  assert n==17 and L&M=={s} and {x}==L-M-(L-{x}) and y in M-L
+  A=L|{a,r};B=M|{a,x};q=tuple(sorted((a,s)));p=tuple(sorted((x,r)))
+  P={e for e in E0 if set(e)<=A};R={e for e in E0 if set(e)<=B}
+  assert P==set(I.combinations(sorted(A),2))-{q,p}
+  assert R==set(I.combinations(sorted(B),2))-{q,tuple(sorted((x,y)))}
+  assert A&B=={a,s,x}
+ print('absolute reader with one shared support excluded by incompatible K7 outerthickness')
+if __name__=='__main__':run(json.load(gzip.open(sys.argv[1],'rt')))
+```
+
+```text
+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
+```
