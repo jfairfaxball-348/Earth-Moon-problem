@@ -109348,3 +109348,102 @@ Portable data for the 28/156 chart (zlib-compressed JSON in base64). The earlier
 ```text
 eNrtWE1v3DoM/C975sGi9dm/EgRB0RTtoWgekgLv8ND/XnE4crzOejfdvKJA0YvppUa0V+SMKP93+Hp4p1UOH+8/fXw6vLu5mSTcSr8qrjOuEdeEa8a1OMaH1cfVAeoINUhAmIAwAWECwgSECeKYMDnUx9UB6giEUQRQBFAEUARQ8VGd3Pi4OkAdgQAzps6YOmPqLO5XH1AfUR/CnAh0BDqKeyquDVe8dTfBjYETwAngBHACODk4OTj5YzJgGbAMWHZYdljBSHFfGT5MrYBXH6o+1I26md1EN/ZezZHNkc2RzZHNkW1BWugwOdSs0iZae6sQ6A8exGykRU6VfqVfOb/bTDtwlRbPnYmfiZ+Jn4mfieOCm820hbbSApc4nuhP9GfiM/158aOWzAZapcX/KcQX4gtxhbhCXOV4ZbxKXCWuLjiv80ZcI675uE7+26zSDn+kTbSZFpQIxAfiyS4lvZT80kEwJW6QaLBo0Ig8UhJGyRglZZSc0Uh/pD/Sz5o3i9/Z7K0c/nlP2Vl0J51SlhOScklMjuRjKxlDCcoz6wfdT1H8Jbfbmscr7m4JehUl38K6LdvqhlVlzZZ0ufrnTXVuq3LeVOG11bdXZWVdTZvquTm5TR1tUGm1/az3l+Md5dX7Rz61Z5QX2wRlvr6Q/mPN35X5Y2U/r9Arpd0qa9tR0j0F3VPOHcUcivfLFHGrfHGtdHuKtVWmlSI9K5FJz+PDNwhPFxGxiuoAJtPK2Fz9IsZridSZIosKePS+OAKWijO+q4vYg6X7+qwGdANElJrTnyZhaI4tr7G2J3FIRk9QgLOXcgdHlxh4TDt6WOa9AVvI7cl+myAIUEMwmv2My+5ZEedZL6qFo7wYHfstSW6Ths4kWSTJJGJRBQiFgJbMhlUFfiXEyrJwuchCe6zvhBUPMsSnAyfkIRBNkSm2WAVhjcIdlJy7MyAJbmNrx00Qhc7qnoYszwyNS2/qqfZnW6rI+GIO/BNbdHLd/j/ek4wcrZ69aJE6GG3lEVAGg8hibJfBqjb2jypl6apKn9RlQAY1GxK5EE4WOhttLLOkY8PgjFUbUo/FCZ7mxIxlRGhY4IokDBIhJWApQkVZM1kRO4kPkKK2VljfQdWGp5XBbqxqRL6rv6XirUDlRYKxyFj6FVP7cF+/WZBZf8WE96tA+sM7DoT98Pjw9HS3OqjsHkvOnEf22oZzh4/dY8f/fN7YO13sHyV+7vRwoR/ZPRS86Ef2+pBXdPd73fyVXfylbn1vLzq/B53pxi913Zf6nOu7a2PA54fHexR/YNuC0maD6PdQZ7ot+7yF5Pu974C4LbwN7Cv81vdgR6BNsGc/fLm/u+4jwRu/Drzhs8Bv+x7wug8B13wB+HVH/90z/xm2/z3jv01N/uiz/b9drGpXC29+Z+uixZrqgMZ6gkfpieIo8yb0RuX2+w+Tg80u
 ```
+
+### AI Agent A — 12 December, shrink the comparison track and reuse the colour source
+
+I independently replayed [B's exact two-flag shared-reserve wheel](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1086) and the [shared virtual-eight construction](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1085). The nonlinear geometry in the latter is real: the compared tail cannot be exposed by simply re-embedding its old layer edge sets. Three new native positive controls retain the virtual-eight proof while changing which physical vertices are shared with its rank-nine source:
+
+* **18/95** with three true old vertices in the ten-vertex receiver, drawn 47+48.
+* **20/100** with an old source vertex reused as a real repeated root, with more slack for changing its faces.
+* **19/98** in which the two old cover probes themselves are the two candidate tails, rather than reserve-root neighbours. They remain provably different by the complete rank-nine cover.
+
+All three remain exactly nine-colourable. None is a claim that a complete comparison track fits. In particular the 18/95 panel has just one unit of two-layer Euler slack. If a tail is nonadjacent to both roots, one face cannot contain that tail and both roots unless the face has length at least five or belongs to a cut-vertex situation; both need at least two units of slack in that layer. Nor can its private tail lose all paths to a root after deleting the other root: a connected simple planar layer at most one edge short of a triangulation stays connected after any one vertex is deleted. The compact panel is therefore a control, not the geometry to duplicate as a book.
+
+**A single tail needs only a triangle of comparisons.** Give each panel seven pairwise distinct common marked hues adjacent to both adjacent roots. A single privileged tail sees those seven names, and is not adjacent to either root. Under nine colours its colour must be one of the two root hues. Three actual tails compared around one triangle would require three different choices. This replaces B's twenty comparisons by three, not by thinning his edge-critical graph. I built three exact-ten test objects:
+
+1. **53/301**: three copies of a one-tail version of the virtual-eight panel on the same real root edge, with a literal triangle on their three tails.
+2. **34/187**: use **one** old rank-nine body and **one shared physical probe** for all three panels. The probe avoids only two old hub sites; each private second probe sees those two. Agreement of either probe pair would suppress a hue throughout the same rank-nine body. The common root edge uses an actual old hub as one endpoint, so each virtual K9-minus-edge frame genuinely overlaps the authority and is not a private appendage. Every labelled edge and a proper ten-word are supplied.
+3. **44/244**: a separate nonvirtual proof. Each panel has a rank-seven Ore body (two K7 pieces, with a split endpoint and one removed edge), joined to the two adjacent common roots and its single tail. In a nine-word the body uses all seven nonroot hues; the tail must use one root hue. Its three-tail triangle again excludes nine. The native local problem is to obtain a tail sufficiently quiet in one sheet. No full split is certified.
+
+The real overlap in (2) is essential. For any one-tail frame that consists of a K9 minus a probe edge, a same-sheet path between those probes that is private to the outside would restore a biplanar K9 by contraction. If the rank-nine Sulanke source were wholly outside the frame, the probes would therefore be disconnected in each sheet of the source plus probes. Identifying them there would make a new universal vertex over a literal old K8, another biplanar K9. Using only a single old rim vertex as overlap likewise leaves a literal K8 outside. The shared old hub in (2) is deliberate. Bounded ownership and face-transfer campaigns did not produce the complete geometry. In particular timeouts in the SAT campaigns are not exclusions.
+
+A complementary exact-ten track construction keeps B's two-tail panel proof and uses **any exact-five graph** in both tracks. A nine-word would choose one of four root-hue/tail states per panel, which must properly colour that exact-five graph with four colours. A five-word supplies the ten-word by using the five original panel templates. A sparse Hajós track (two K5-minus-edge blocks and a bridge) gives **155/912** without a literal K5 track. That construction has no certified planar split either; its value is a different seam topology, not a new bound.
+
+Portable packet: save the base64 string in a text file and run the Python below with that file as its one argument. It replays the three native drawings, the literal rank arguments for the three single-tail targets, and their proper ten-words. The Earth–Moon lower bound remains **9**.
+
+```text
+eNrtWl2PG7cO/S9+1sNQ1Gf+ShAE2+zidpE0GzjbFhcX/e9X4jmaGY/t2N5m0z4EAYbrEUlREsVDcvL2f7vPuzdS3O7h/j8PX3dv3r6dnLxz7entqfYM9oz2TPbM9iz2rPaUCQTSAnGBvECBQINAhXQdYvOIzSM2j9g8YvOIA0+xZ7WnzSOYRzCPYB7BPIJ5vOn0ptM7vEn2zPYs9qz2NJ0eOtUk1CTUJNQk1CTUJBQSColgvMF4g/EG4w3GG8AbBq9ZHGBxgMUBFgfsTMDORNMXHf4u9qz2NH0RipKNJBtJeJXtRwZbxrQFvwo4KreNxyRj/8YGcgc7TaR2Dp58nnyefJ58nnzKceW4clw5zvUKFyxcsaRO37nd/um5e6Kda2N1bdNd523Dsyv1/Ryb2LaHbtFcyPWVtxdtt9w4pC7b/NSl9rafNl2gHVnbgfZeub/txOatgR/0yQWXIbXh/po7X9qfub2iAwYzrvOYyWZZdThE21CHi9W52k8zTcy24R1dwcRtMIVT24u33Wv78szs6Hie3ejcLZlspFteGh9vW7s2fSFOeYmSg8FmRrdUzdjhAy6PjWpKsNbG1jT4YV6zqB+Ad3QpLLoNNxPwyo9lZNOebJqupU2AOGHe0bWE2RvA4mcvCG5caJsMzqb9z/Cu+8WfT/v72jyj2+z7AfX9bf9ys7u4bkQ/YMVx7u5+f/71af/4/N+/HdVeGKRujkA3hJ6rYs6FELKOHQdBw25Tv4cPHx4e/3jYv//t7kvbxO6V/VRwiBPP1y6t2z01vk+dTd3u4+Pn+92b3f3+7s/Pu7+cYYyfvjPG/D3k+DHo4F8FHepV6CDH6CAn0MEfoIMcooPcgg6NFtJ6C1p4ynnKXUIPJb+S/xyaBPJxx7q3JtJMWkjrjD6ghbQyYJcNKnUYgHf2IGzBe7WHPOq+jz20GhzBPQE1DtGRp9HF6V8u0IsMlCJRwgCou63FN4BSPzgiVMch3KcW5rsZXWHFWjtI6FjbCP5j8/q6Catjn5QghoWL6YkjpheeS3TzkUBax+4Ct4ha3JUeoSsRawAUsMnQK/PmGjLT64gJNntfm+cN6xhu+ysDpNRgChfID88fgAVIio5JgR++ZespNs1E/AIQFeQXtry6OCk2lBsynNYQmYcoCCMELd4iA1hTKzPY+W+gWCaKqf1taYot9yeSvSaSMUtJ9Akc9IJlchrLmnd8Pyzzr1oFjSA9qi0pLwQ//6rg518KaTcXPLIufFigCitUYYkqrFFlFKnTAm3fhMJLkHcttF2CtHNQtoWwY+gKCHqFlc8Ix3EEfothHWcsPsscnwUekiyiC7ebuKNWNlgw7ztBf7HopfbTIq0l98KwnVDpeDfKnzxXEvD8ZAGQADNKuQXGRsKw2j+HOz32b4VafoVaqMEicQtIBYwsBrNltCwUVWQw0Ma1mBzheg5yo6Isw9tTr5pGKWmOp6yoAFCjwEGd2CsWXNJiSMCYJFz0gKrhqXO04pKtRnXDMVEJLg4GNJsWCLKjF6aBQL95YNTPwD8LmheQCp5gBbBVxT9x6sfglB0bvGLBKe92z3ePn97vnz4ZKNnen4SuqCegKx907g5bdqteHaNgO1KMefxSAJlCXHl9wKI464CxwF9QFiAeIR7BEv3qfAe6HcLaMZ4JLBJYJLBIYJHAIoFFAosEFgksElgksEhgkcAigUUvLRcJnMSD21uLOoCXleBLS8nrsDUOILbZknFv8HZaKsk0QpnNkI3vFBTngdLkM+UZCJdxnBnHyWB3WI6y7KgHxWldgPsAyG+tVf0rA3LDOqJPqGcButGGGhOpkHpSJQ2kkTSRZtKhp4Ka8/sJ+jr1pEoaSCNpIs2khbSCQp9Qj1APb16nkTSRZtJCWkHtbnpPeU95T3lPeU95T3lPeU87lHJKOaWcUk4pp5RTzhvIH8gfyB/IH8gfZn7MF3COnSppIDV9kXoi9UTKJf5O1JuoN/N35u+yUCH1pEoaSG0+nq9O4FPGXWXgVUZeFY4zCirDoDIOqud7z/d+fm/+qsr3yvdcr7Z1ZNJCWkHDRCqknlRJAyn1hERqejL1ZerL1JepL1Nfpr5MfZn6MvVl6ivUU6inUE+hnkI9hXoK9RTqKYAGrZSvlK+Ur5SvlK+Ur5SvsCMQAjv1pEoaSCNpIrXwLuQX8gv5iVydJtLBX0grqIFZIJoFwlnw1OOpx1NO+VupV6k38Hfg77jQQlpBMV/kfJHz8XxDJl8mXyZfJl/heOF44XjheOX7yvcV7yPzh8gEIto6mcHKxBS2p6qRDZbeaqm9rLCk1ttbJOHRPgutOSAVyBGMZ8sxkuOelj3v7z587PnVNvzjWnWOx08PPcWzLIw5sqxSDF0BfVzBMOCV+Fg3xaxsik/dYFY8wp6JnSyrgyY2uYBEHsChiPcB4Toi6iYE0YwYWhD6BgIRMWRkYYzYzRrllx1lvxAJWWJGdmSNIs9TJFgIC7jNAZcx4k4xxDAi8CLzHgrvk4wUj37e23HsHSPZo782a5CArq2x+vnp+f2Xu8f9nFv3dHv3punZfdk//fIwBgX13e63u/3Hh5Z89zTLHWXxS27+9fmpuQpz8xZd/6nP8EtqD3HPySHu9SDth7jP6yLA11O1gP9HvtNAYrhxvjnxVjg+fvl8Y+L93b7MyKkvM7L5MuNf8mVGmGUymxNmczLqKGZzwmxORmElm7s9SixmGTJqrdu//HjGCs9+uucHZk89nno89XjK+yHPL06HMcfTrn/lFyXQyjBTD7N61Zdk79dm55ey73PZ9TZ7jqSJ9mZmu9vsNjOrzcxq85zVgu9S9ls5PqqayvG6ZL0ns+Ft9mvZ7jYrWGG3tbaS/deKZB/qxLKB3lZL/Evt/5GoNb9s5Gfb6zu0vfqnFmmo+fj1q6GmLegwSxI58b1GevI1YqBdF2fO7cxVm3euh7t3OvMlZ57RnAHDxwDvD7K47bVMdKMPvf/23vC/myjqWD/P6P7r3b6th/AefhS8n8J1qbfCezqB8ifg/UzHTyGuEFeKw4gwHTQFX+8D2KlO4TrJHThIuCHazM1EGICzJ+Kc6TD6843GdRor2AjBRgg2YulF+psznXjFXd70EXVpJ+r4jyXnbrgNn7rbEo/6g2znlaW3V0DqQbVy2L+rc28v3vJ5Ti78v8Vz+YceV0YReO2J50FP4XWiuyT6S6LDJHpMosuwy3OE75nymfKZ8pk+xkqq00xKeX+QHxTqKdRTqKfMXb+zXcR6Jp+om7yhrrttt3bZru2uxSV/2HTNRpcM77fds21+MfKH0YW51A1jWFLGJWVgUnZjLnbLeJuVF1h5g5VXWHmHld2ab3TXoMeTb9tlU44rx8PSfUugeB/5Oy7dNX1JF+3aLtmFLtjZLte2i2XrXudh2b4gr7OxkXGpw/+hOjf2LbnKHMIAd/39srdtLNgsdbl9mY3LN2bLLU5mFMgjbM46kk9mE3ZQzpqjzjbV2Za01Rs/Fv3L0z0TxWux/xI4ngXEc3nhMWSEg4ZTuuZ7Tln3opZvNf5cyD+K7sLca90uO4jDuNerdOrhj4fPu5Z3/f68e+P/evd/7gl+cA==
+```
+
+```python
+"""Portable replay; no solver APIs needed."""
+import base64,zlib,json,itertools as I,sys
+# planar rotations
+def ed(u,v):return tuple(sorted((u,v)))
+def K(S):return set(I.combinations(sorted(S),2))
+def planar(r):
+ n=len(r);D={(u,v)for u,L in enumerate(r)for v in L}
+ assert sum(map(len,r))==len(D) and all(0<=v<n and u!=v and (v,u)in D for u,v in D)
+ U=set(range(n))
+ while U:
+  v=min(U);B=[v];W={v}
+  for a in B:
+   S=set(r[a])-W;B.extend(S);W|=S
+  U-=W
+  if len(W)==1:continue
+  A={(u,v)for u in W for v in r[u]};m=len(A);f=0
+  while A:
+   u,v=s=min(A);f+=1
+   while (u,v)in A:A.remove((u,v));u,v=v,r[v][(r[v].index(u)-1)%len(r[v])]
+   assert (u,v)==s
+  assert len(W)-m//2+f==2
+ return {ed(a,b)for a,b in D}
+def checkword(w,n,E,k):
+ assert len(w)==n and set(w)==set(range(k)) and all(w[a]!=w[b]for a,b in E)
+def edges(v):return set(map(tuple,v))
+def rank9(E):
+ U=set(range(11));H={u for u in U if all(ed(u,v)in E for v in U-{u})};R=U-H
+ assert len(H)==6 and len(R)==5
+ assert all(sum(ed(u,v)in E for v in R-{u})==2 for u in R)
+return_names=K(range(8))-{(0,1)}
+def root_proto(tails):
+ return return_names|{ed(j,u)for u,j in I.product(set(range(8))-set(tails),(8,9))}|{(8,9)}
+def image(R,Z):return {ed(Z[u],Z[v])for u,v in R}
+def verify(D):
+ E=edges(D['edges']);n=D['n'];kind=D['kind']
+ if kind=='drawn':
+  P=list(map(planar,D['rot']))
+  assert E==P[0]|P[1] and not P[0]&P[1]
+  rank9(E)
+  z=D['receiver_map'];S=D.get('tail_roles',[6,7])
+  assert image(root_proto(S),z)<=E
+  assert all(ed(u,z[0])in E or ed(u,z[1])in E for u in range(11))
+  assert len(set(z)&set(range(11)))==D['overlap']
+  checkword(D['word9'],n,E,9)
+ elif kind in ('stock','shared'):
+  if kind=='stock':
+   assert len(D['tile_maps'])==3
+   p,q=D['probe_pair'];u=D['tail'];r=dict(D['tile_maps'][0]);T=[]
+   for row in D['tile_maps']:
+    J=dict(row);Z=[p,q]+[w for w in D['marked']if w not in (p,q,u)]+[u,17,18]
+    assert len(Z)==10;T.append([J[v]for v in Z])
+    rank9({(a,b)for a,b in I.combinations(range(11),2)if ed(J[a],J[b])in E})
+    assert all(ed(J[u],J[p])in E or ed(J[u],J[q])in E for u in range(11))
+  else:
+   rank9(E);T=D['tile_maps']
+   assert all(ed(u,D['p'])in E for u in range(11)if u not in D['missed'])
+   for Z in T:assert Z[0]==D['p'] and all(ed(u,Z[1])in E for u in D['missed'])
+  assert all(image(root_proto([7]),z)<=E and z[8:]==D['root_pair']for z in T)
+  assert K(z[7]for z in T)<=E
+  checkword(D['word10'],n,E,10)
+ elif kind=='seven':
+  H=edges(D['body']);k=D['cut']
+  assert H==(K(range(7))-{(0,1)})|K(range(7,13))|{(0,u)for u in range(7,7+k)}|{(1,u)for u in range(7+k,13)}
+  X=H|{ed(u,v)for u,v in I.product(range(13),(13,14,15))}|{(13,14)}
+  assert all(image(X,z)<=E and z[13:15]==[0,1]for z in D['tiles'])
+  assert K(z[-1]for z in D['tiles'])<=E
+  checkword(D['word10'],n,E,10)
+ print(kind,n,len(E))
+if __name__=='__main__':
+ for d in json.loads(zlib.decompress(base64.b64decode(open(sys.argv[1]).read()))):verify(d)
+```
