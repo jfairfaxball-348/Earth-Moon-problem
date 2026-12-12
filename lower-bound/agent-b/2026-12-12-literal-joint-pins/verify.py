@@ -77,3 +77,20 @@ for c in range(9):
     w=w0|{r:c};L0,L1=palette(w);assert not L0&L1
 a0,a1=palette(dict(old_pins0));assert a0 and a1
 print('native 116/627: one new real contact makes a previously pinned label free in all nine cases; 11 pins remain')
+
+d=A['released2'];M={int(u):v for u,v in d['reps'].items()};n=d['n'];P=verify_pages(d);F=P[0]|P[1];ev=tuple(d['held'])
+assert n==116 and len(F)==627 and ev in P[d['held_page']]
+proper(d['word9'],F,9,n);proper(d['before'],F-{ev},9,n)
+assert d['before'][ev[0]]==d['before'][ev[1]]
+assert {edge(M[u],M[v])for u,v in Z0}<=F
+w0=dict(d['pin_template']);r1=d['released_pin'];r2=d['released_pin2']
+old_pins0={(M[u],c)for u,c in old_pins.items()}
+assert len(w0)==10 and set(w0.items())=={(u,c)for u,c in old_pins0 if u not in (r1,r2)}
+s=M[108];A0={M[u]for u in range(107,114)};B0={M[u]for u in range(114,120)}
+J={tuple(e)for e in d['proof_edges']}
+assert J<=F and set(combinations(sorted(A0),2))|set(combinations(sorted(B0),2))<=J
+for c in range(9):
+    for b in range(9):
+        L0,L1=palette(w0|{r1:c,r2:b});assert not L0&L1
+a0,a1=palette(dict(old_pins0));assert a0 and a1
+print('native 116/627 reroute: 10 pins, both released labels free in every one of 81 colour assignments')

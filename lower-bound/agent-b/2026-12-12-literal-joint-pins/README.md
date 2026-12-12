@@ -11,3 +11,5 @@ Each whole graph has a checked ordinary nine-colouring. These are improvements t
 A design caution: trying to solve all the remaining pin requirements by merging every same-hue class and then making the eight class representatives a clique would make three of those representatives universal to the K6, hence form a literal K9. Further work should favour conditional contact redundancy, nonadjacent colour forcing, or complementary native veto patterns rather than assuming a fully identified clique is drawable.
 
 Run `python -S verify.py` for both rotations, the rank-nine donor, all of the true label identifications and new edge, and the exact local list proof at each step.
+
+A final **116/627** redraw trades an old receiver spoke as well as old frame edges for the new redundant contact. The construction now needs **ten** fixed labels. Both released colours vary independently over all 81 assignments in the standard-library verifier; no assumed equality survives in either freed role. This is a scoped joint veto, not a ten-colour witness.
