@@ -1,0 +1,13 @@
+# Two undecided 33-vertex seven-hue cores
+
+**Exact chromatic number ten. No two-layer split is certified.** The graphs have **33/176** and **33/177**. Each has minimum degree nine. The four literal label variants reduce to these two cases by permuting only labels 30,31,32.
+
+This is the seven-hue core of the [two-predecessor wire frame](../2026-12-12-shared-two-predecessor-wire/). Its fifth cap vertex is not needed. Keep three pairwise independent guard sites whose hues differ because a matching pair would forbid one hue on an actual rank-nine body. The other four guards form a real clique joined to those three, so the seven marked hues differ. Each of three genuinely adjacent receivers sees all seven hues; for one particular high-port hue a receiver can instead meet both old predecessors, one of which necessarily has that hue. The triangle therefore has only two colours left in a hypothetical nine-colouring. The checked proper ten-words give equality.
+
+The core was exposed by trying real cross contacts and deleting the fifth cap vertex when its degree dropped below nine. After peeling it, removing each optional added cross still leaves the same ten-colour argument. **Those optional crosses are not colour-essential repairs.** Their geometry cannot make a nonbiplanar bare subgraph biplanar. Test the two bare graphs rather than repeating dozens of decorated versions. The stored `source.pages` specifies a partial native seed only; it is not a split of the core. Passing the short K9-path screen does not certify biplanarity either.
+
+## Direct design criterion for a meaningful cross-contact trade
+
+Suppose a proposed old-edge deletion admits a nine-colouring of the bare graph. Its two sides meet only in a port set with (r) distinct colours in that colouring. The other (k=9-r) colour names on one side may be permuted independently. Each new cross from an interior site to an interior site either conflicts in a port colour, is automatically harmless, or forbids one cell of the (k)-by-(k) permutation matrix. Fewer than (k) such forbidden cells cannot kill all alignments: the complete matrix has (k) disjoint perfect matchings. Therefore, among at most five crosses on these three-port cores, **each proper bare deletion colouring must have a real cross whose endpoints agree in a port colour**, or an alignment survives. This condition is also sufficient to obstruct that fixed local colouring orbit. For colour-guided synthesis, collect these anchored conflicts, not arbitrary equal-colour pairs, and look for drawable chords that hit every surviving orbit.
+
+Run `python -S verify.py` for the two native donor checks, exact-ten argument, proper ten-words and literal relabellings. Full two-layer geometry remains the outstanding check.
