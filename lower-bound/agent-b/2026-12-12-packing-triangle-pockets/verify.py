@@ -31,3 +31,23 @@ for a in F:K&=a
 assert K==0
 print('Verified the native 35/185 chart and two disjoint triangleless edges.')
 print('Every true 38-site clique expansion has the exact degree/triangle obstruction in README.md.')
+
+for z in json.loads(Path(__file__).with_name('repaired-charts.json').read_text()):
+    P=verify_pages(z)
+    assert P==(E-set(map(tuple,z['deleted'])))|set(map(tuple,z['added']))
+    assert set(map(tuple,z['added']))=={(3,16),(10,20)}
+    assert z['n']==n and len(P) in (185,186)
+    A1=[set()for _ in range(n)]
+    for u,v in P:A1[u].add(v);A1[v].add(u)
+    assert all(A1[u]&A1[v]for u,v in P)
+    if len(P)==186:
+        assert z['deleted']==[[5,17]]
+        assert all(len(A1[u]&A1[v])>=2 for u,v in ((3,20),(10,16)))
+        assert all((u,v)in P for u,v in combinations(sorted(ends),2))
+    M=[sum(1<<v for v in a) for a in A1]
+    F=list(independent(V,5))
+    assert len(F)==z['five_count'] and all(a&b for a,b in combinations(F,2)) and not list(independent(V,6))
+    w=z['word9']
+    assert len(w)==n and set(w)==set(range(9))and all(w[u]!=w[v]for u,v in P)
+    assert n>5+7*4
+    print(f'Verified native {n}/{len(P)} triangle-pocket repair; exact nine, {len(F)} intersecting fives.')

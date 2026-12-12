@@ -22,3 +22,7 @@ Take **any** three additional true clique copies, allowing repeated choices of t
 This excludes the **whole true-clone family on this fixed base**, not other 35-site bases, selective contacts, edge substitutions or arbitrary biplanar graphs. The constructive change is to put new real sites next to both ends of these old edges on their own sheets, without requiring them to inherit a complete old neighbourhood. The other one-triangle edges off the square give additional local design constraints when slack is only two.
 
 Run `python -S verify.py` to replay the two source rotations, the independent-class bound, all source degrees, and the exact old triangle-pocket edges. The proof above is analytic and doesn't rely on a timed planarity search.
+
+## Positive change of the old native base
+
+The repair is not only a future condition. Both formerly missing diagonals \(3\text{–}16\) and \(10\text{–}20\) can be drawn on actual sheets after a small real edge trade. In the **35/186** chart, omit only \(5\text{–}17\). Both old pocket edges now lie in two triangles of the actual union, and the four old endpoints form an actual \(K_4\). The **two 35/185** charts make additional selective seam exchanges. No edge of any of these three actual unions is triangleless. The checker also replays the two layers, the ordinary nine-words, and the pairwise-intersecting independent-five property. They are exactly nine, and invalidate the fixed-original-pocket premise without claiming a ten-colour witness.
