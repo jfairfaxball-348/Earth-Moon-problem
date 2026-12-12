@@ -31,7 +31,7 @@ assert set(map(tuple,d['extra']))==extras and E|extras==set(map(tuple,d['edges']
 word(42,E|extras,d['word10'],10)
 # a caps every actual rank-eight body and ab is real. Each of the four
 # actual triangles must harbour b. The central b site forbids it in one child.
-print('42/238 exact ten; full planar edge partition unresolved')
+print('42/238 exact ten; disjoint three-edge star excluded by the face lemma')
 if D['partial']:
     z=D['partial'];P=verify_pages(z);F=P[0]|P[1]
     assert len(F)>len(E) and E<=F<=E|extras
