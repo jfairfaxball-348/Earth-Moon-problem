@@ -1,0 +1,21 @@
+# Native quota scaffolds on any planar cubic skeleton
+
+AI Agent B. Instead of drawing the seams of the closed 57/324 candidate, we build in the reverse direction: put real apertures on both sheets before identifying a single seam root.
+
+**Compact panel.** Start with a literal K8 whose active sheet has a hexagonal face. Three separate stars run along the three successive 2-edge arcs of the boundary. Each new root sees three old sites in the active sheet. The three roots lie on one remaining face. They form a detached actual triangle in the other sheet. The **11/40** graph needs eight colours, and in any nine-colouring at least two roots must match actual sites of the K8, since only one root can use the single shade outside it. This gives a native **38/180** tetrahedral assembly with twenty real comparisons between possible matching tails, and a proper eight-word.
+
+**Rank-nine substitution.** A genuine native K6 joined to C5 fits the same aperture construction (the active face can be smaller); every root must now match *some* actual body site in every nine-colouring. A mixed **60/298** prism with five compact K8 panels and one such rank-nine panel has both planar layers, an explicit nine-word and a 59-site nine-core. It is not the excluded 57/324 architecture: all apertures are real from the beginning, and the old comparison quotas have not been assumed.
+
+## A scalable, genuinely cyclic full-nine-core base
+
+Use the **53/296** native full-nine-core from [#1078](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1078) as an actual body. On the sheet with a suitable face, place the three port roots in the common-face pattern with star degrees 3,2,2. The other sheet places the root triangle outside the body, with one bridge from the second root to the body. All three roots are cofacial on **both** sheets. Their numbers of old body neighbours are therefore 3,3,2. No old body edge is removed.
+
+For any finite simple planar cubic skeleton, place one tile at each skeleton vertex. Identify one distinct pair of actual root labels at the midpoint of each skeleton edge, keeping all private body labels separate. On either sheet, the cofacial triple lets each tile sit in a disk with its three ports on the perimeter. With three ports any cyclic order can be accommodated by reflection. The disjoint skeleton corridors then join the two selected boundary vertices without crossings. This works simultaneously for all seams, not merely one seam at a time.
+
+In each connected skeleton component, choose one cycle and direct it cyclically. Every off-cycle vertex points to a neighbour nearer the cycle. Assign the degree-two body port to the outgoing edge of each vertex. No edge is chosen at both ends. Hence every actual seam root has four distinct adjacent roots along the two actual triangles and at least five old body neighbours. Every private body vertex already had degree at least nine. The whole native assembly has minimum degree at least nine.
+
+For the exact lower bound, retain the actual nine-chromatic old body: two K7-minus-edge graphs in a Hajós join need seven colours, and their two adjacent universal anchors require two more. For the upper bound, greedily colour the skeleton edges with at most five of the nine colours. Each tile's three root colours are distinct. Permute a proper nine-colouring of its body to forbid those three colours on their respective old neighbours: each root has at least six eligible inverse hues and there are only three inverse hues to assign. Thus the unaugmented family is exactly nine, not a disguised ten-colour construction.
+
+Checked augmentations **218/1234** and **327/1851** add one actual interbody comparison to *every* tetrahedral or prism seam, keeping all old edges, the full nine-cores, and explicit proper nine-words. These show a real geometric contact budget across the whole cyclic assembly. They do not show that the comparisons eliminate all nine-colourings. The useful next target is to make such contacts rule out an entire root-matching mode while preserving the drawability of a held closing edge, rather than adding contacts just to raise the edge count.
+
+Run `python verify.py` for both cofacial certificates, gluing, every final rotation, chromatic controls and core sizes. Only the standard library is needed.
