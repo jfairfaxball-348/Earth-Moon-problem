@@ -43,7 +43,7 @@ for q in D['rows']:
     assert all(w10[x]!=w10[y]for x,y in G) and min(sum(v in e for e in G) for v in range(33))>=9
     nproof+=1
 assert nproof==4
-print('four bare 33-vertex cores each require exactly ten; geometry undecided')
+print('four bare 33-vertex cores each require exactly ten; colour proof only')
 R=[{tuple(e)for e in x['edges']}for x in D['rows']]
 for i,j,P in ((0,1,{30:31,31:30}),(2,3,{30:32,31:30,32:31})):
     assert {edge(P.get(a,a),P.get(b,b))for a,b in R[i]}==R[j]
