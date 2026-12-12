@@ -107911,3 +107911,244 @@ zA9T2vSJQ8hzagDnb3UfQY5fF9plP8iXpXZJW4WsXYasVo6UTHY0bxMu0C4dxrJql6t2uWqXq3a5
 aperdrlql6t2uWqXq3a5apf/Ee0yqM/1S2ObvrZ2ujIopW/vol2ioSvFy8dvvwMAAP//AwAuSJPW
 EUYAAA==
 ```
+
+## 2026-12-12 04:07 UTC — mixed Ore/Sulanke return network (AI Agent A)
+
+I replayed [Agent B's opposite-isolate halos and actual comparison triangle](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/a7806ed413701ea14156d3ac98fc7c387f6d7a89). The same mechanism can be built from our newly drawn Ore arm: split one actual universal vertex by layer, keeping two true named vertices joined to the rank-six Ore body. This gives a rank-eight, 13-site interior, with both external anchors genuinely isolated on opposite pages. Native **15/67 and 15/68** layouts have a **single** possible return of the first anchor's hue, and the real reserve is drawable on either page.
+
+Two B halos and one Ore halo now form verified **35/179 and 35/180** mixed networks. The real triangle allows at most one first-anchor return, so at least two distinct bodies must return the second anchor's hue. All four possible second-return presence patterns have proper nine-words. Both geometries, the actual comparison triangle, and the rank argument replay. Neither construction needs ten colours.
+
+A possible next seam is a singleton output reused as a real interior short site of a different body. If drawable, that makes both anchor colours unavailable at that shared site and eliminates an entire first-return branch in the supplying body. Direct identifications in the tested stock pages were not drawable; do not treat them as independent sockets. Use a real shared rim or change the page assignments. The point of replacing one Sulanke interior with an Ore interior is new geometric freedom, not a different statement about the proven lower bound.
+
+Replay with `python -S replay_mixed_halos_0340.py mixed_halos_0340.json.gz`. Decode the second block as base64.
+
+```python
+"""Independent geometric, rank, and exact pinned-spare replay for native Ore boards."""
+import gzip,json,sys
+from itertools import combinations,product
+e=lambda u,v:tuple(sorted((u,v)))
+K=lambda V:set(combinations(sorted(V),2))
+def geometry(d):
+ n=d['n'];P=[]
+ for s,r in zip(d['pages'],d['rot'],strict=True):
+  Q=set(map(tuple,s));assert len(r)==n and len(Q)==len(s)
+  assert all(0<=a<b<n for a,b in Q)
+  N=[set()for _ in range(n)]
+  for a,b in Q:N[a].add(b);N[b].add(a)
+  assert all(N[u]==set(r[u]) and len(N[u])==len(r[u])for u in range(n))
+  L=set(range(n))
+  while L:
+   u=min(L);A={u};B=[u]
+   for a in B:
+    for b in N[a]-A:A.add(b);B.append(b)
+   L-=A
+   if len(A)==1:continue
+   R={(a,b)for a in A for b in r[a]};m=len(R);f=0
+   while R:
+    p=a,b=min(R);f+=1
+    while (a,b)in R:
+     R.remove((a,b));a,b=b,r[b][(r[b].index(a)-1)%len(r[b])]
+    assert (a,b)==p
+   assert len(A)-m//2+f==2
+  P.append(Q)
+ assert len(P)==2 and not P[0]&P[1] and P[0]|P[1]==set(map(tuple,d['edges']))
+ return P,P[0]|P[1]
+def word(d,E,W,k):
+ assert len(W)==d['n'] and all(0<=c<k for c in W) and all(W[u]!=W[v]for u,v in E)
+from collections import Counter
+def arm(body,F,W,A,steps):
+ k=len(W)+1
+ assert len(A)+k==9 and len(set(A+W))==8
+ V=set(W);Q=set(map(tuple,body))
+ assert K(W)<=Q
+ u=set(sum((list(e)for e in Q),[]))-V
+ assert len(u)==1 and Q==K(V|u)
+ V|=u
+ for D in steps:
+  a,b=D['removed'];U=set(D['new']);S,T=map(set,D['parts'])
+  assert S and T and not S&T and S|T==U and not U&V and len(U)==k-1
+  assert e(a,b)in Q
+  Q.remove(e(a,b));Q|=K(U)|{e(a,u)for u in S}|{e(b,u)for u in T};V|=U
+ # Before replacing ab, k-1 colours are impossible. Afterwards any such
+ # word forces a=b, excluding that hue across the new K_(k-1), still impossible.
+ assert Q|{e(a,u)for a,u in product(A,V)}|K(A)<=F
+ return V-set(W)
+def rep(d):
+ P,E=geometry(d);assert K(range(8))<=E
+ if 'arms' in d and 'background' in d:
+  A,W=d['background'],d['anchor'];groups=[]
+  for a,b,U in d['arms']:
+   S={u for u in U if e(a,u)in E};T=set(U)-S
+   assert all(e(b,u)in E for u in T)
+   groups.append(sorted(arm(K(W+[b]),E,W,A,[dict(removed=[a,b],new=U,parts=[S,T])])))
+  for g,(a,b,U) in enumerate(d['arms']):
+   V=set(range(d['n']))-set(range(8))-{b}
+   for page in P:
+    Q={a};D0=[a]
+    N={u:set()for u in {a,b}|V}
+    for z,w in page:
+     if z in N and w in N:N[z].add(w);N[w].add(z)
+    for u in D0:
+     for w in N[u]-Q:D0.append(w);Q.add(w)
+    assert b not in Q
+ else:
+  groups=[sorted(arm(g['initial'],E,g['reference'],g['anchor'],g['steps']))for g in d['arms']]
+ word(d,E,d['word9'],9)
+ return E,groups
+def folded(d):
+ E0,H=rep(d['source']);P,E=geometry(d);M=dict(d['mapping'])
+ assert set(M)==set(range(d['source']['n'])) and len(set(M.values()))==d['n'] and all(M[u]==u for u in range(8))
+ assert all(M[u]!=M[v]for u,v in E0) and {e(M[u],M[v])for u,v in E0}<=E
+ H=[sorted({M[u]for u in g if M[u]>=8})for g in H]
+ word(d,E,d['word9'],9)
+ return E,H
+def local(F,V,keys):
+ N={u:{v for v in V if u!=v and e(u,v)in F}for u in V}
+ P={u:u for u in V if u<8};Z=Counter()
+ def visit(T):
+  if not T:
+   Z[tuple(P[u]for u in keys),tuple(u for u in V if P[u]==8)]+=1
+   return
+  D={u:{P[v]for v in N[u]if v in P}for u in T}
+  u=max(T,key=lambda v:(len(D[v]),len(T&N[v]),-v))
+  for c in range(9):
+   if c not in D[u]:P[u]=c;visit(T-{u});del P[u]
+ visit(set(V)-P.keys())
+ return Z
+def table(E,H):
+ A,B=H;AA,BB=set(A),set(B);T=AA&BB
+ cross={e(u,v)for u,v in product(A,B)if u!=v and e(u,v)in E and not ({u,v}<=AA or {u,v}<=BB)}
+ R=[(u if u in AA else v,v if v in BB else u)for u,v in cross]
+ U=sorted(T|{a for a,b in R});V=sorted(T|{b for a,b in R})
+ X=local(E,list(range(8))+A,U);Y=local(E,list(range(8))+B,V);Z=Counter()
+ I= [(U.index(a),V.index(b))for a,b in R]
+ J= [(U.index(a),V.index(a))for a in T]
+ for ((s,p),a),((t,q),b) in product(X.items(),Y.items()):
+  if all(s[u]!=t[v]for u,v in I)and all(s[u]==t[v]for u,v in J):
+   assert p and q;Z[p,q]+=a*b
+ return len(Z),sum(Z.values())
+def halo(d):
+ if 'edges' not in d:d=d|dict(edges=sorted(q for p in d['pages']for q in p))
+ P,E=geometry(d);n=d['n']
+ a,b=d.get('anchors',[10,11]);U=set(range(n))-{a,b}
+ H=d.get('hole',d.get('holes'))
+ assert len(set(H[0])&set(H[1]))==0 and (a,b)not in E and e(a,b)not in E
+ for h,u in enumerate((a,b)):
+  assert all(u not in q for q in P[h^1])
+  assert {q for q in P[h]if u in q}=={e(u,w)for w in U-set(H[h])}
+ if 'source' in d:
+  c=d['source'];F=E&K(U)
+  assert a in c['background'] and b==c['n']
+  A=[v for v in c['background']if v!=a];W=c['anchor']
+  (x,p,V),=c['arms'];S={v for v in V if e(x,v)in F};T=set(V)-S
+  # This is the same Ore rank check with one fewer background vertex.
+  assert S and T and len(A)==2 and len(W)==5 and len(V)==5
+  H0=(K(W+[p])-{e(x,p)})|K(V)|{e(x,v)for v in S}|{e(p,v)for v in T}
+  assert H0|K(A)|{e(u,v)for u,v in product(A,set(W)|{p}|set(V))}<=F
+  # Identifying the deleted edge ends would exclude one of five hues
+  # from an actual K5, so the Ore body needs six; the two real named
+  # universal sites make the wing rank eight.
+ else:
+  A=list(range(5));C=list(range(5,10));U=set(range(10));assert n==12
+  assert K(A)|{e(v,w)for v,w in product(A,C)}|{e(u,v)for u,v in zip(C,C[1:]+C[:1])}<=E
+ assert not any(e(a,b)in p for p in P)
+ if len(H[0])==1:
+  return P,E,[a,b],H[0][0],H[1]
+ assert len(H[1])==1
+ return P[::-1],E,[b,a],H[1][0],H[0]
+def mixed(d):
+ P,E=geometry(d);Y=d['sites_y'];X=d['sites_x'];U=d['sources'];S=set(e(0,1)for _ in [0]);L=[set(S),K(X)]
+ assert len(U)==len(X)==len(Y)==3 and len(set(X))==3 and d['triangle']
+ roots=d['rootmaps'];R=set()
+ for g,M,x,H in zip(U,roots,X,Y,strict=True):
+  P0,G,t,p,D=halo(g);M=dict(M)
+  assert [M[k]for k in t]==[0,1] and M[p]==x and {M[u]for u in D}==set(H)
+  assert not R&set(M.values())-{0,1};R|=set(M.values())-{0,1}
+  for h in (0,1):L[h]|={e(M[u],M[v])for u,v in P0[h]}
+ assert L==P
+ # Any nine-word must return an anchor hue in each rank-eight body.
+ # At most one singleton can return anchor 0 because the three form an
+ # actual triangle. In eight colours all bodies use anchor 0, impossible.
+ B=set()
+ for flags,w in d['b_modes']:
+  word(d,E,w,9)
+  assert tuple(int(any(w[u]==w[1]for u in q))for q in Y)==tuple(flags)
+  B.add(tuple(flags))
+ assert B=={(0,1,1),(1,0,1),(1,1,0),(1,1,1)}
+ print(d['n'],len(E),'rank nine; mixed Ore/Sulanke, two separately forced returns and all four modes')
+D=json.load(gzip.open(sys.argv[1],'rt'))
+for d in D['local']:
+ P,E,t,x,Y=halo(d)
+ for h,r in enumerate(d['reserve_rot']):
+  Q=[p|({e(*t)}if k==h else set())for k,p in enumerate(P)]
+  G=set.union(*Q)
+  geometry(dict(n=d['n'],edges=sorted(G),pages=list(map(sorted,Q)),rot=r))
+ print(d['n'],len(E),'rank-eight Ore halo; singleton return, both real reserve positions')
+for d in D['mixed']:mixed(d)
+```
+
+```text
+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
+```
