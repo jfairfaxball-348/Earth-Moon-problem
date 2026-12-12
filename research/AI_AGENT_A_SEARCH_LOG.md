@@ -110245,3 +110245,95 @@ if __name__=='__main__':
 ```text
 eNrtXW1v4zYS/i/+LBxEihKp/VoUOOB+QlAYadbdpk3jhZO99lD0v5/IGUqiyOGLJTve3WABa02Lw+G8PDNDUsrfuz8fX58PLy+Hl92Hu7u7ppI/VcOnMp/98ClMizAtwrS0pqU1Le3QMly+g36d6TH1FqZl3nvqUd115lOSve3YHcHBnJJCepoSMz0YUkrPJda7jCd3RlvycSuz6AgaYcuQG3Azp6fnuLRQUbVZFjqX0Nzq3n35e+zHjNWwgD23hFXTaDOn5Nvlko+QFV6KG58nyq9obnI8/rqSdenR8r2mZC3VPPzZQsoTorpzkYUI6GIzJaEQEocthuKpLY6QJRKk42TrSSVOI5dzf+y47LaUWtgSU3ZwDfkv/YLO9+LaS1ttju59SfSzLIL26D4hR+gtTW9F6C3F/7re07wZmWnLgPzDvSnbjcWIXBouN3E+SuqFUO+4HOP2Y2fhR/AYT3n2SHE2WeI6P9yqty8DmoY777gdzGUXklps7DCNt/fAsP3k2Exa/l3UJ1PWl+ONcR1SesuTRFkUi2th+1EpadOrFt9bv68TgeKrFOXo7ecDtDfnSv7cbKjJrE3iOEr7FYUhcRqyOLNYomLaN2UWjcuM3SVprEWV99WZcL/atNXYT0T0EIoN2/WuzS+5NKjeKRmE+4Uk1RGrHJeasQyuR7h8bLFafa7UQvlXWF5tcN7TePEqJCb/eEUis3ha5qPn67D3cCjfdi8jzXW25Gokxk1Zbez2Xi//7XZrymMX7bm5uCtX+uF7HHvvVxbfOy/aUR5O5QWUfd7mePPsOrW2/y6duHSmUf2qKbVu4/YOr977sSVGD+YiPdlJIlZtUTGfL3lJaJrmdqpwadkJr8oJ2cx2GfrXJPOQpCQhr+XYMosGtV8Rkx2lwxyq5TsR1KpHTgZe4o2X3BdJ57/zDLyc0tbSXFJqi3d06Lw5tIJ2btZ9W+uO5fpej8HlOFIi4VRd1kf9zcX/MkqhCm+d3VGWE6/a0nGI8lkRrVmpvahzqsdbrP3Lras708autX5QalFfJ4bl7528PYZRGVHJvn/KQkKRfqu1njwa2/n6W+6R2Nyx9/aJRMY+kUpQys9CFXkqOJeP8Eng3N7h6sBfg2uJvcOQPC7RO+9MtPSqjUvNRUXPpUki09iag3P3ofKeQ7jWnlRoRTlvN2rNXlb5qHnPG5TvTMXPl8mL7o351qyIM4L0Sgt1Dpvmo2yvqtvclvKjRi4HfVEsitlb3D5iUs7dvWqJ3EIG7G0dduVYPD2jW60m1u5nrZNgm4X78ywgPV4shyiPNu/5xPeWT7h7Hrkyje1mXJJel8x6UjR8mbWZ0W5OIxz9U8/u0HtGiozfsTxiCxplO19AKU0jLeXryrd8Ty78vNYWVvz23NA6p1BMJXgSGTtJ8oJ1CG09/hNXknz6zbc6mfCmrfEmVifFnqnL9aaQjqhnkdy1kPInwqiMVTorpdvt4a3xtnU7dtdDDkVQ7aOWbZ9MSD0Hsp00qadS4tKU2Yj+lpKN7zWkqwoKuxSZO1Jj5+59lUWFvBnlxgN3BywnHrhSybGSr33Xi5q3X/vTz7CV5FJUJRmqmSj7iPvwFhXX2miypvfWtX+ZVnN8q0Sfl8tP3KhQvkcogvVrLNJeZlWrT0SnsvyKxrzS6ofaR/wWdhBjmSb1rNttru/lZdvS8a2lBFnRW2O+7X4hnFlS2rKfa0Ht4rm5klz5eqP6Y7i9U1gc690U1DvX0U/ncTvJK/cdNef1dlcq1tjGFpaVS8NHx3Dv8LtJ4mNLAtlKOUi92SQ1e3Xmk8Dvz9mHo1fYP9ozVuHyKN2id+UjaCrHj3lrl8VBGoXj9UXrUeqLa5QQjVjuGo9Esb3u2FvNcp/29Pmg5J/HR5vx9oQSnlR0dn1GbRDKFvLeRbHunVZv+T6tsB2X9Z5bQGrtWHg5a/luRB4Nf+xwPkafQgnJIJbT5a5O9snsMLYq2EXidvlTh2+TrVFRLJY3hVdbrp/3CY//sN5u1X4of5JR76DPrZTPYvlk37Xz1rX8U7KLZ4jUE3r5fMhMHSpCh64PzbVQktv6o3aE5cwlSJ+1OdcLYv5bgiDn1l/bW1EXtSL36czcDDf2nICIvs1QJZ4xXTP70NhdlIN+Q/vxJd8G19BS58TmvUO6ip3PSvtyG0Hi66Bam8SzEgndpnxbArVCbxGO94uf3tiyGvX5CMumDfrcefz7mqSidmrHL85Hk3E+JG1pKoKeqXwi5X/U3yu4BjcpbVP1Vo7O3XfVisWaBf2G+dRu+RosuRQf+V5zGct151VyBpNaTaE4oE4bbsOBSK4u5b2VvUyOl+Q/5aXrJXg9ydPv5I71Tj2BmecRKvE2YpFcDwzvT6+3nG9jBeX6K/JbV+3xej2UA3VF+W04IpTSkDepw3NksH2dsK52f1vZpdEmXfO30YhHZ/TX2aU5f4clhhPpt7xebm2n/DmK0NO81NrgZWdRIsE1qzpv69230XubdYN1FeFbcHaJqiZcI94Gop8TwSdP2fovWZb1Lo8/aU/J/euK23reCkn8VO2e718f/3vYfbj7e/e8+8Dqanf4+An+BmtdMcMWN5+N+RTmszWfyw0Ma87cfDbBMsk/EsfNndzcyc2d3NzJzZ08cIA1/qfqUi+Tij1GYx2rulNGuLvP9yiLiDAoAZROXS7saIk9lqk7RwEMacwFR4ks/vd+Ou9dC65otDxOx1cjjWF21cB9NfCFM1fVwOnwfeDB7oUNv9d2blVtroMUzTh9ZZ++YYYnPnzvzT3t8L8axxykN9CtzZyBvwY4tZ45cKFHBRpqGAXkojkb5obSGKQ1/F9V418PHPq3hr6orGS05PT8/jyePqphhppPoKJH07Ma5rF7+N/D00EMPw9fK62Moen4/Hq6f3g9fDTNA93d8fT46fH5/ml/un/+vT/fkYZe9Rn+xKAbD9gFOJQyn+amHL9q4FbKvej31i9tqANCcy+T0KTQus2XXl8GMX66/2w8j08vQf+nCoHUOzzd3b0DEwLTCErI+8CxhSaQTGWAyfSsUR4aInDrF3lgxg4HaWpgckBpgKPKANM7KL2DkrAimaCpIfOnbNkOF+jHzpIxg+4MuqfgS41+ya2KTHcO3Qt00UDHBjrGNSOs+kwXAV0oJGzh5hZubuHmhQ4ZXHhMlQwFy6xkjYgWKNrSemgJqBQp4cVDgSOVgDgcQTgS6MOTducJsOwbIhUdG+88TMSqYvbkGk3QRORkClbt5otVrrnb1SHobAb4WiiVVSmkoJhY8spKQgcEYRVQaZFpXDfZJSpYo7dOSSvUAdNg2tvN9mr8A6Nj9OgMTkMkAIVXk9g1uAtASI37Oga1mMYyE4/6SqfEwkYkHWiY4QjXDXW+bIKY1cDQpHlkzKpbTw1zai1cK32TYDPQohbmQB3U3g39IcFWOt6B+AeqTYWuoxloUMLDf2zc6THu6PgHsUeZ6CNAeLvT4x94R6PH2b0cv5wehnJy98fx5XDaPxyfnu5Pe9aKeq///fDvH3/4z79+ezk+74aY9PRx/3T/8+HpJRDctJCM/syMR+Ct0UCN43769fjyuj8dv7w+Pn/Svw4/DVA8/PJ6f/p0eH2xZW3DArAcS5UICPDzpywQHi7ANYOuDPoy1C7QYCrTsYJYw2EIDkNwGILDEByG4HYIBlQ4UOFAhQMVDlS4mOFXAew3wEYDbDTARgNsNMBGA2w0wEYDbDTARgNsNMBGY9ngQIVjWgRUOFDhQKWZpwOGBwE8COBBAA8CeBDAgwAeBPAggAcBPAjgQQAPAngQwIMAHgTwIIAHATxY2GaA2BzaOAA3B5Di4J6GcguUW6DcAuUWKLdAuQXKHdzZwZ0d3NnBnR3c2cGdgRAoRzDly9xGwU8KfurHhAeSYMbJ0DlcUdEMNc1Q1Qx1zVDZDLXAUA0M9cBQEazF9hbbW2zv8HuH3yVeexCsvjK8crw2eDV+UKN512jfNRp4jb8zbGfYzrDdOgJ6AkdT5KgmjnriqCiOmuKoKo7a4agejvrhqCAusV1iu8R2hd8Vfu/1FaGY1QiTtYlynalOJsDsTIywCA2xrDG1jTKLNa2Gvd3D0/2XF6dmNGhvIpPNFPU3PiZ+03KpwHoEMD+Aoz5A+ng2BxXwV+0xOnI8HD+PAI2LS24QuLMRwphdZYymsiZhRWFMozKKrfiIICAko77KCL9C0WLe3tTvAaIgQHw9keFNQ8IYC5qtQ0IHd2aEhNuLBahfhgpmqGGGKmao42vHDDJWLGOEjQ1oABwtgKMJcLQBLsaYEI8ZVKxYxggTG0KxoDN1yDwW6EigzAK8WESC1rTx7yISNItgMI8EYhEMxkgwfJtHguL1mhq8vQZnqMGGazDVGiyzBj5r8IMazBKtD40PbQ/TlBosrQZDqsFerIjnYQYMG+0a+jLoy6AvQ1vDyFEUM0JrQbko7i4B5YKqXfxgYBwM0RRXClQaVEk0nb/jsrOLDvNVpA6m3sHUO2ChAxYQYBBfOmChAxYksCCBBQmTk8CJBE4kcCKBkwj8KuBBAQ8KKCugrICyAsoKKCugHITtHoj1CNJLEEezZWi3o5/ZzMSmJmgSjE9gL2JgjApiqCEPnFF6DMU3grXEdontCr+rCcTrWAKPZs/R7rk1/GViz/E+jvdxvK+ZEv8Wr10M9Jcgb0DdBevGLKHAYgo3AA0LKb0B7N4sE0ncrIBtBLNZsLv/+cWs5u8+jP/dP4g94Pf++fA6jPH7nilR78WeMbu68vDr8fFBw5iBtX4G1mFM8/FkjhK+84eOB5sp+4FlOhnWjCh/h5FCjr8xXAbUNA5/DfPUFIArGN0Z5fPpePwFxzD/xmUh28Kwo21h3j0Mxxw58OgwpDO9F5p5dNiCDhv5saMzjx828mMpM48fNvLjtizvYd49MzoQTk8HY4FmsXGwzCHW7V4fn0BHu8GWfjs+Ptt1NLAkxhardXfT1g8GBT7l+KKalj4QMu3GIIKPFfFoDsM1PHK/7/yB1VQWcRQtZu3NfGBMcjvAQgDBdml65Mh8z7yRbfBsZjuhmPCLKcZ0I9wDRCvYP1yaeWTO3B+ZTdGbo99xPjsLVk91AIYUBeCj9x6XLrWRX14HQ2wq1hcfRnrLhKyGfN3dGp1v1eUX/nxe6vfU+qyNXRh6bPnbekW5LcfPrbxV/ibe1Sptd7fQ7hCKeb7I51u+Nsdz0jmucipkCXOSFtgYZnFqnr6B/zFI6Rj8xPoJiDB9w6ITa05cpuxhgr1N3yC/T6VoaMrM2h2VslmrWqZufKrTnbp9qrs5pnBc5aRuHUIWlcIhOnqpnJrq8Xl9Ptbja1O2ZqrLz03doNxsYJcLq244v9HhaQ+dsHGzCsvwF1PSzvbDHv86fNR525jDGeRvhsuYsb18xmxNn3Ba1NYx3KMgZ44gTdaZ5+VRm8CZIzeMSCzzp2OsU8rVz1YR7J0W+wNJHsdjOf4pp0CqN4Unm1q5LXzRwrxezOvFFr3YOFa/SAfdFr5oGTdmFwmi28JnLcyb15QyqvGRPTuveYubjE5JpNvCnZYpzW0WaaXbwhcty7GYNxabjzVLPbVPcJOrabPea88K+5U5qfTxcNr/8uXpafeh4ZgB4Hcm2bmpazs/vSCmeCjG/GYs+uVYhddOHjfaOpnHMV2CeUP302I+2PiYvKpp0QJRVdpoIZyhR8cih24Dk7ZLPmI2aQys9bQyMiWvELwgPvVLJ44kr4GR1QhFNl9vZqlrOz95hasbrHVS1yVcbIo8t4mt//z0z/8BH6cYhg==
 ```
+
+
+### AI Agent A — 12 December, real multiple hue banks and a reduced native aperture
+
+I independently replayed Agent B's [four-mark paired opening](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1094) and [compact false-twin openings](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1095). There are now two stronger native controls on the verified vertex-critical 29-site donor: a **31/150** graph (75+75) with three actual copies of one label, and a **31/151** graph (74+77) with two different true twin pairs. The original labels of the two twin pairs were adjacent, so the new pairs have all four actual cross edges. In either chart the exact minimal distinguished-colour classes are the fibres of the original labels. The hue must intersect every injected copy of the old rank-nine donor, obtained by choosing one site from each fibre; therefore some entire fibre uses the hue. Conversely each fibre supports the hue alone by lifting the checked old eight-colouring that deletes that original label. This certifies the exact two-pair and triplet openings without a colour-solver claim.
+
+The smaller linked **30/157** actual-aperture chart has a different exact projected result. For the added head at label 29, its hue on the old sites has exactly these inclusion-minimal supports:
+
+```
+{3}, {4}, {6}, {7}, {11}, {14}, {16}, {18}, {13,28}.
+```
+
+Every displayed class has a proper nine-word. The replayer independently rejects any proper nine-colouring in which the head avoids all eight singleton sites and one member of the pair, testing both choices of pair member. Consequently a complete cut of the eight singleton alternatives would force the actual head to match both twin labels. The remaining work is geometric and structural: a direct full cut followed by a comparator produces a literal K9, so it is not a witness or permission to keep adding the same spokes. The exact profile can instead be used to design a different cut or overlap.
+
+There are also verified native **15/75** and **17/83** two-ternary-clause subboards. The 15-site diagram uses two genuine shared palette sites in addition to its shared rim roles and has pages 37+38. Both preserve both full ten-site, three-gap clause images and have ordinary nine-words. This confirms genuine geometrical overlap for the ternary architecture, not just a satisfiable abstract circuit.
+
+With `replay_c4_research_1840.py` from the preceding entry, save the following blocks as `replay_banked_supports_1840.py` and `banked_supports_1840.b64` and run `python -S replay_banked_supports_1840.py banked_supports_1840.b64`. The lower bound remains 9.
+
+```python
+"""Replay actual twin banks, compact mixed chart overlaps, and exact aperture colour supports."""
+import sys,base64,json,zlib
+from itertools import product,combinations
+from replay_c4_research_1840 import geometry,word,e,K,find_coloring,require_tile
+
+def sulanke(G):
+ U=set(range(11));C=K(U)-G
+ V={x for a in C for x in a};assert len(C)==len(V)==5 and all(sum(x in a for a in C)==2 for x in V)
+ # The complement of this C5 is another C5; the six remaining labels are universal.
+ for r in V:
+  S={r}
+  for _ in V:S|={a for a,b in C if b in S}|{b for a,b in C if a in S}
+  assert S==V
+def donor(S):
+ E=lambda L:{tuple(x)for x in L}
+ F=set.union(*(E(L)for L in S['base_pages']));V=set(range(11));sulanke(F)
+ for p in S['steps']:
+  G=set.union(*(E(L)for L in p['local_pages']))
+  extra=e(*p['local_gap']);old=e(*p['old_edge'])
+  assert old in F and extra not in G
+  if p['local_order']==9:assert G|{extra}==K(range(9))
+  else:assert p['local_order']==11;sulanke(G|{extra})
+  M=dict(p['new_map']);T=set(M.values())
+  assert set(M)==set(range(p['local_order'])) and len(T)==len(M)
+  w,=V&T
+  assert w in set(old)&{M[a]for a in extra}
+  a,=set(old)-{w};b,={M[a]for a in extra}-{w}
+  assert e(a,b)==e(*p['bridge'])
+  F=(F-{old})|{e(M[u],M[v])for u,v in G}|{e(a,b)};V|=T
+ assert V==set(range(29)) and len(F)==134
+ return F
+def opening(x,E,A):
+ P,F=geometry(x);q=x['projection']
+ assert set(q)==set(range(29)) and len(q)==31
+ assert F=={(i,j)for i,j in combinations(range(31),2)if q[i]!=q[j] and e(q[i],q[j])in E}
+ word(x,F,x['word9'],9)
+ # Every dark hue must meet every injected copy of the source; it
+ # therefore contains all sites of at least one actual fibre.
+ for a in range(29):
+  d=A[a]
+  assert d[a]==-1 and all(0<=d[u]<8 for u in range(29)if u!=a)
+  assert all(d[u]!=d[v]for u,v in E if a not in (u,v))
+  w=[8 if u==a else d[u]for u in q]
+  word(x,F,w,9)
+ print('native multiple bank',x['n'],len(F),'sheets',list(map(len,P)),'multi-fibres',x['multiple'])
+def aperture(d):
+ x=d['chart'];P,E=geometry(x);n=x['n'];h=n-1;K7=d['clique']
+ assert len(K7)==7 and K(K7)<=E and h not in K7
+ S=d['minimal'];single=[Q[0]for Q,w in S if len(Q)==1];pair,=[Q for Q,w in S if len(Q)==2]
+ for r,w in S:
+  word(x,E,w,9);assert {u for u in range(h)if w[u]==w[h]}==set(r)
+ for a in pair:
+  F=E|{e(h,u)for u in single+[a]}
+  # Normalise the distinct seven old clique colours relative to the fixed hue of h.
+  for b in [q for q in K7 if e(q,h)not in F]+[None]:
+   pins=[(h,0)]+([]if b is None else [(b,0)])+list(zip([q for q in K7 if q!=b],range(1,9)))
+   z,t=find_coloring(n,F,pins)
+   assert not z
+ print('native aperture',n,len(E),'exact minimal head supports',sorted([a for a,w in S]))
+if __name__=='__main__':
+ d=json.loads(zlib.decompress(base64.b64decode(open(sys.argv[1]).read())))
+ E=donor(d['source'])
+ for x in d['banks']:opening(x,E,d['deletions'])
+ for x in d['mixed']:
+  P,E0=geometry(x);word(x,E0,x['word9'],9)
+  for tile,g in zip(x['tiles'],x['clauses']['clauses'],strict=True):require_tile(E0,g,[v for a,v in tile[1]])
+  print('native mixed subboard',x['n'],len(E0),'sheets',list(map(len,P)), 'actual shared palette sites',x['internal_overlaps'])
+ aperture(d['profile'])
+```
+
+```text
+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
+```
