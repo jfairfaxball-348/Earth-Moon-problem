@@ -11,3 +11,5 @@ For a set S of private clique vertices, let B(v) be the set of colours already s
 The page ownership of rim edges differs from the original wheel tile. It is not claimed to be a plug-in replacement in any fixed embedding used for the 114-vertex mount.
 
 Run `python -S verify.py` for both plane rotations, held-edge certificate, and exact projection.
+
+A single common endpoint cannot be created by identifying one endpoint of each observed edge in this layout. For each of the four choices, the merged label and original site 3 are adjacent and together with the unchanged K7 form a literal K9. The clean comparison thus needs to retain two disjoint actual edges in this template. This is a restriction of the labelled construction, not of every implementation of the colour relation.

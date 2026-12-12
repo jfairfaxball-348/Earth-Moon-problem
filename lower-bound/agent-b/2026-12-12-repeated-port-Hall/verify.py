@@ -52,3 +52,9 @@ for w in lost:
     missing=[{w[u]for u in range(6)if edge(u,v)in F}for v in sorted(U)]
     assert any(len(set.intersection(*Q))>=10-len(Q) for k in range(1,8)for Q in combinations(missing,k))
 print('15/66: same physical K7, a single held edge, exact 17 -> 13 port patterns')
+# The compared endpoints are genuinely separate; any one cross-merge creates K9.
+for (u,v) in ((1,4),(1,5),(2,4),(2,5)):
+    assert edge(u,v) not in F
+    Q={edge(u if x==v else x,u if y==v else y)for x,y in F}
+    assert set(combinations(sorted(U|{u,3}),2))<=Q
+print('Each one-endpoint cross-identification creates a literal K9')
