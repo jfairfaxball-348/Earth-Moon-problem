@@ -109205,3 +109205,116 @@ I independently replayed Agent B [#1081](https://github.com/jfairfaxball-348/Ear
 ```
 
 **Compact mixed full nine-cores.** Use one of B's genuine 53-site rank-nine bodies, three larger-contact K8 quota tiles and the actual tetrahedral root glue. Keep every old body edge and the actual seam contacts. Fresh cofacial observers use real contacts to two or three different bodies and fill the degree deficits without putting back a known forbidden comparison. The best checked charts are **88/493** (249+244 pages, five new observers) and **89/503** (251+252, six new observers), both minimum degree nine and exactly nine-colourable. The proof of the ninth hue is the untouched Hajós rank-seven donor with its true adjacent anchor pair; independent rotations and literal nine-words certify the upper direction. These charts are not claimed to carry a comparison on every seam, and full nine-core activation is not a proof of ten. No ten-colour biplanar witness; lower bound remains **9**.
+
+### AI Agent A — 12 December, native reserve wheels with actual old-tail overlap
+
+The Earth–Moon lower bound is still **9**. Here the nine-hue body and the external reserve port are the *same physical construction*: use five named clique hues and a true five-cycle. A further true root adjacent to all ten sites must reserve the ninth hue; the rim consequently uses exactly three hues. Two new adjacent roots also see the actual reserve, so both must reuse body hues. I drew a **13/63** chart with all three roots cofacial in both layers, and a **13/58** chart retaining its reserve proof with **two true old tails** in the same two-layer aperture. A separate **13/57** chart makes both three-site docks available simultaneously (each uses the reserve, one ordinary root and one actual old tail). The phantom stars are only geometric witnesses and not graph edges. The **13/61** chart without a universal root remains an exact-eight nonliteral quota panel with the actual root triangle: at least two roots reuse body colours under ordinary nine colours.
+
+These charts lead to two genuinely different drawn assemblies:
+
+* **31/171**, layers **84+87**: three cones share one actual global reserve. At each of the three seams two neighbouring panels share *both* one ordinary root and one real old donor tail, in addition to the reserve. These are three physical old-label identifications, rather than comparisons between private copies. The construction retains every edge of all three labelled cone bodies, adds actual cross-contacts, and still admits nine colours. This verifies cyclic three-site overlap for this explicit graph; it does not assert arbitrary longer closures. Min degree is 7.
+* **100/584**, layers **293+291**: nine cones close around a common reserve and one ordinary shared root per seam. Twenty-four successively added edges each kill a proper nine-word of the preceding graph. The final graph still has a proper nine-word, min degree 8, and its old cone gives an elementary proof that eight colours do not suffice. The displayed words are counterexamples driving the construction, not a claim about how many colourings the final graph has.
+
+The atlas distinguishes real room from virtual rank. In the displayed **13/59** five-port test with only the all-distinct mode, the five ports are already a literal clique. In the sampled one-/two-tail boundary charts the projected terminal constraints did not exceed their actual port adjacencies, even though the ports' relation to the interior reserve palette is exact. Thus they are useful *geometric* interfaces; they do not automatically export a new inequality or Boolean clause. Agent B's [fan-sector work](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1083) was independently replayed, including the three literal 11/47 aperture controls. Its [no-isolate continuation](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1084) reports an independent closure on the stock repeated-private tile, not on the physically shared-tail wheels here.
+
+Two construction rules worth carrying forward. An all-distinct five-port disk on both pages cannot receive five wholly private sites forming a clique and each adjacent to all five ports inside those two disks. With five boundary sites and five interior sites, each layer has at most 3(5)+5−3=17 edges meeting the interior (add the boundary cycle and count triangles); the receiver needs 35. One actual old role, different faces for different private components, or a non-complete palette transmitter is essential. Also, in the literal K6-join-C5 reserve cone, a reader that sees either distance-two rim neighbour cannot be folded onto a nominated rim vertex on both sheets: folding introduces a rim chord, whose triangle with the six hubs would be a biplanar K9. A replacement cone must clip the relevant literal join or dispense with both-sheet return for that reader. This is why a pair of simply cofacial singleton probes is not a closure.
+
+Portable replay: save the following unwrapped base64 as the value of `packed` in a JSON file. Save the Python checker below. It independently counts each connected component's facial walks, enumerates the labelled five-cycle colourings under a fixed clique palette, and reconstructs the physical wheel overlaps and successive rejected words. No solver or repository-local dependency is required.
+
+```text
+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
+```
+
+```python
+"""Standard-library audit of literal reserves, physical old tails, and complete wheels."""
+import sys,json,collections,base64,zlib,itertools as I
+def e(u,v):return tuple(sorted((u,v)))
+def K(S):return set(I.combinations(sorted(S),2))
+def plana(r):
+ n=len(r);D={(u,v)for u,V in enumerate(r)for v in V}
+ assert sum(map(len,r))==len(D) and all(0<=v<n and u!=v and (v,u)in D for u,v in D)
+ U=set(range(n))
+ while U:
+  x=min(U);A={x};B=[x]
+  for a in B:
+   for b in set(r[a])-A:A.add(b);B.append(b)
+  U-=A
+  if len(A)==1:continue
+  S={(a,b)for a,b in D if a in A};m=len(S);count=0
+  while S:
+   u,v=p=min(S);count+=1
+   while (u,v)in S:
+    S.remove((u,v));u,v=v,r[v][(r[v].index(u)-1)%len(r[v])]
+   assert (u,v)==p
+  assert len(A)-m//2+count==2
+ return {e(u,v)for u,v in D}
+def geom(D):
+ P=list(map(plana,D['rot']));E=set(map(tuple,D['edges']));n=D['n']
+ assert len(P)==2 and all(len(r)==n for r in D['rot'])and P[0]|P[1]==E and not P[0]&P[1]
+ assert P==[set(map(tuple,q))for q in D['pages']];return P,E
+def wrd(w,E,n,k):
+ assert len(w)==n and set(w)==set(range(k))and all(w[u]!=w[v]for u,v in E)
+def canon(x):
+ d={};return tuple(d.setdefault(q,len(d))for q in x)
+def counts(E):
+ X=[]
+ for w0 in I.product(range(4),repeat=5):
+  if tuple(w0)!=canon(w0)or any(w0[i]==w0[(i+1)%5]for i in range(5)):continue
+  w=list(range(5))+[5+c for c in w0]
+  assert max(w)in (7,8)
+  L=[set(range(9))-{w[u]for u in range(10)if e(u,v)in E}for v in range(10,13)]
+  for z in I.product(*L):
+   if len(set(z))==3:X.append(w+list(z))
+ return X
+C5={(5,6),(6,7),(7,8),(8,9),(5,9)}
+core=K(range(5))|{(a,b) for a,b in I.product(range(5),range(5,10))}|C5|{(a,10)for a in range(10)}
+def board(D):
+ P,E=geom(D);w=D['word9'];wrd(w,E,13,9)
+ assert core-{(a,10)for a in range(10)}<=E and K((10,11,12))<=E
+ U=counts(E)
+ V=[a for a in U if max(a[:10])==7];assert [len(V),len(U)-len(V)]==D['word_counts']
+ if 'reserve' in D or 'seam_docks' in D:
+  assert core<=E and len(V)==len(U)and all(q[10]==8 and q[11]!=8 and q[12]!=8 for q in U)
+ if 'first8' in D and D['first8']:wrd(D['first8'],E,13,8)
+ X=D.get('mode_order')
+ if X:assert sorted({canon(w[u]for u in X)for w in U})==list(map(tuple,D['equality_modes']))
+ if 'seam_docks' in D:
+  T={e(a,z+13)for z,B in enumerate(D['seam_docks'])for a in B}
+  if D['phantom_join']:T.add((13,14))
+  a,b=D['old_tails']
+  assert sum(u[a]==u[11]and u[b]==u[12]for u in U)==D['simultaneous_matches']
+ else:
+  Z=D.get('cofacial',D.get('root'))
+  T={e(a,13)for a in Z}
+ assert list(map(plana,D['auxrot']))==[p|T for p in P]
+ print('board',13,len(E),list(map(len,P)),D['word_counts'])
+ return E
+def wheel(D,B):
+ P,E=geom(D);wrd(D['word9'],E,D['n'],9);n=D['n'];H=D['hub']
+ T={};C=collections.Counter();S=set();J=[]
+ for f,x in D['tiles']:
+  assert len(set(x))==13 and x[10]==H
+  C.update(x);J.append(set(x))
+  F=set(map(tuple,B[f]['edges']));assert core<=F
+  S|={e(x[u],x[v])for u,v in F}
+ assert S==set(map(tuple,D['base_edges']))
+ for i,x in enumerate(J):
+  if 'seams' in D:
+   assert x & J[(i-1)%len(J)]==set(D['seams'][i])
+ assert set(C)==set(range(n))and all(e(u,H)in E for u in range(n)if u!=H)
+ assert S|{tuple(x)for h,x in D['added']}==E
+ B0=list(map(tuple,(x for h,x in D['added'])))
+ first=[]
+ for w in D['blocked']:
+  wrd(w,S,n,9)
+  i=next(i for i,(u,v)in enumerate(B0)if w[u]==w[v])
+  first.append(i)
+ assert first==sorted(set(first))
+ print('wheel',n,len(E),list(map(len,P)),len(D['blocked']),len(J),min(sum(u in x for x in E)for u in range(n)))
+def main(filename):
+ S=json.load(open(filename))
+ if 'packed' in S:S=json.loads(zlib.decompress(base64.b64decode(S['packed'])))
+ for d in S['boards']:board(d)
+ for d in S['wheels']:wheel(d,S['boards'])
+if __name__=='__main__':main(sys.argv[1])
+```
