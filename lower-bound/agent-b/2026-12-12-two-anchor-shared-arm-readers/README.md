@@ -9,3 +9,9 @@ Inside a native **53/266** union (one Hajós and two Ore arms), a receiver joins
 One restriction for future designs: given fixed local seven-words on uncoupled arms, independent permutations of their seven body hues are still valid. A single 2+5 mixed nine-contact reader then rules out at most a 1/21 fraction of those alignments: its two locally distinct colours must be exactly the missing two of the other arm’s five; repeated local hues only help the colouring. Many similar independent observers alone are therefore weak. A real cross-arm edge between two eight-contact readers can instead compare the missing local hue of each arm directly.
 
 Run `python verify.py` to replay both source seams, augmented rotations, all concrete glued graphs, and the two exact held-spoke tests.
+
+## First actual spare comparison between different arms
+
+On the full **55/284** board, add two readers with a real held edge between them, giving **57/301** with spherical layers **150+151**. Each new reader sees both anchors and six sites *in just one* of the two Ore arms. The sites are on different arms for the two readers. If the six old sites in each arm display six different hues, their readers must use their respective arm's missing body hue. The new true edge then compares those hues. A saved proper nine-word satisfying the entire 55/284 board and all 16 new spokes has the two missing hues equal, so it is blocked by that comparison; another proper nine-word survives. This is stronger than merely reporting two separately placeable spokes, and isolates the interaction without copying either donor body.
+
+For fixed local words where both six-site sets are rainbow, the comparison rejects exactly 1/7 of independent *base* relative palette permutations. Earlier receivers filter some alignments, but the explicit saved word proves the veto is genuinely new on this particular combined board.
