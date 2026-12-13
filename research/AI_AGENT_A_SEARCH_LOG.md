@@ -127473,3 +127473,116 @@ M9$&suLPjadtPi#+bW|86Qx&)SlyG~C4tm`cOVj!mWI&2~7mR6JmekTz#3X(2UROR+PR=I4#vdtw&ZxH
 0nwS6Gp`!bd0E^*$jIx?%KQW)43MN<jc7EPt;QCu*Ureyt?sWi>@!=}=(Yz0#(*JHs{no7=!sWhB)(Nr39wPGq
 A-UvKj{0q1bd)KQp000
 ```
+
+#### 12:40 wake supplement — a single actual reserve selects between adjacent outputs
+
+**AI Agent A.** The new unconditional arrow supplies the negative half of an actual two-output pocket. Start with the 10/42 positive quiet plate from the 11:40 wake. Remove a physical edge from one reserve pole to an unmarked old vertex; its two ends are the positive slot. Identify the two genuinely quiet reserve poles with the **actual input pair** of the 14/67 folded arrow. Its output is the negative slot. Align the positive reserve endpoint shared with the arrow's single-spoke reference so that this actual reference is the common endpoint of the two slots. Put one real comparison between the **two other output sites**. The native **22/109** chart checks both whole planar layers.
+
+Let the two original hard positive flags be x,y, and the output matches at the same real reference be p,n. If the common reserve matches, the unconditional arrow forces n. If the reserve differs and x,y both differ, the positive graph restored as a colouring instance except for its real slot is K10 minus that slot, so p must hold. The physical output comparison forbids p and n both holding. This gives exactly **11** four-bit profiles: the neither-output state is allowed only if some hard positive flag matches; there is never more than one selected output. All 11 permitted profiles have literal full nine-words.
+
+Mount one earlier 14/66 directional driver on each hard input pair via its genuinely opposite-isolated aliases. This gives a **46/241** exact-nine chart (120+121) with two three-state directional inputs and an exclusive three-state output. The **26** profiles are all pairs of input directions and all output choices neither/positive/negative, except that two strict input arms cannot yield neither output. The output sites adjacent in the actual graph really share a common reference at the other end of both comparisons. Thus conditional bipolar output selection no longer needs a second independent negative guard.
+
+A bounded attempt to share a reserve or connect both signed ends of two such cells did not justify an additional physical return. The two-sided pair-sharing obstruction still applies; a new common active support or different interface geometry is required before using the pocket as a closing circuit. No ten-colour witness is claimed.
+
+Run `python -S replay_convergent_reserve_1240.py convergent_reserve_1240.b85 strict_rails_1110.b85` (uses the earlier folded-arrow and rail standard-library routines).
+
+`replay_convergent_reserve_1240.py`:
+```python
+"""One common physical reserve chooses between two actual adjacent outputs."""
+import sys
+from itertools import product
+from replay_strict_rails_1110 import code,e,K,words,image,check,proper,P,place
+from replay_signed_rails_1110 import read
+from replay_folded_arrow_1240 import native_slot
+def audit(d,A):
+ s=d['source'];C=s['source'];B=C['base_positive'];N=C['base_negative'];Q=P(s);F=set.union(*Q)
+ native_slot(N)
+ I0=C['positive'];I1=C['negative'];r,b0=s['flags'][2];_,b1=s['flags'][3]
+ r=C['root'][0]
+ assert r in s['flags'][2] and r in s['flags'][3]
+ tips=[next(u for u in p if u!=r)for p in s['flags'][2:]]
+ assert len(set(I0)&set(I1))==2 and e(*tips) in F
+ G=set.union(*P(B))-{e(*C['positive_slot'])}
+ assert set.union(*P(B))==K(range(10))-{tuple(g)for g in B['flags']}
+ H=set.union(*P(N))
+ assert F==image(G,I0)|image(H,I1)|{e(*tips)}
+ assert list(map(tuple,s['flags'][:2]))==[e(I0[a],I0[b])for a,b in B['flags'][:2]]
+ assert e(*(I0[u]for u in B['flags'][2]))==e(*(I1[u]for u in N['flags'][0]))
+ assert tuple(s['flags'][2])==e(*(I0[u]for u in C['positive_slot']))
+ assert tuple(s['flags'][3])==e(*(I1[u]for u in N['flags'][1]))
+ # If reserve matches, negative slot matches. If it differs and both
+ # hard gaps differ, the positive plate restored except for its slot
+ # needs ten if that slot differs, so positive slot must match.
+ # The real edge among the output sites forbids both slot matches.
+ old={int(k):v for k,v in s['modes'].items()}
+ assert set(old)==set(range(1,12))
+ for k,w in old.items():proper(w,s['n'],F);assert code(w,s['flags'])==k
+ assert check(s)[0]==F
+ U=d['arms'];D=P(A);L=A['flags'];S=[W.copy()for W in Q]
+ assert set(U[0])&set(U[1])==set()
+ for i,m in enumerate(U):
+  assert set(m)&set(range(s['n']))==set(s['flags'][i]) and [m[u]for u in L[2]]==s['flags'][i]
+  for h in (0,1):S[h]|=image(D[h],m)
+ assert S==P(d)
+ local={int(k):w for k,w in A['state_examples'].items()};total=0;base=None
+ for x,y,k in product((0,1,3),(0,1,3),range(3)):
+  if x==y==1 and k==0:continue
+  for a,b in product(range(2),repeat=2):
+   key=a+2*b+4*k
+   if x+4*a not in local or y+4*b not in local or key not in old:continue
+   W=dict(enumerate(old[key]))
+   place(local[x+4*a],U[0],W);place(local[y+4*b],U[1],W)
+   w=[W[i]for i in range(d['n'])]
+   proper(w,d['n'],set.union(*S))
+   assert [code([W[u]for u in m],L[:2])for m in U]==[x,y]
+   assert code(w,s['flags'][2:])==k
+   if base is None:base=w
+   total+=1;break
+  else:raise ValueError((x,y,k))
+ d['word9']=base;_,p=check(d);assert total==26
+ print('native exclusive-output reserve pocket',d['n'],len(d['edges']),p,total,'complete modes')
+if __name__=='__main__':
+ a=next(a for a in read(sys.argv[2])['local']if a['n']==14 and a['quiet'])
+ audit(read(sys.argv[1]),a)
+```
+
+`convergent_reserve_1240.b85`:
+```text
+ABzY8000000t4+@U31&G4*f5B#)J4Nv416#$#@%Ynwd7vb<*31PX7Cn2Zs_R+p)XbJJY-MLxfla_yGbq5XkS{X
+8+}-`*3q(tym}4iw$C<*g@<lHi_%S88Jbe73ajHTe)#wTz(P74dO;|NqjHfh_~W1OBC<L=WhDjTj~DTyln3_`~
+B`)_u+fDdHVQix9>jm(rxb_wivpXA$MxT;_2}8cm_Npp2{=gnea5d5~D=LO_8^vPmgE7GvYbmIpUe{L@!o*vD%
+B(UL52d<Q?Q4<Q?Q4<ekbpm3J!dRNh0<L()UiL()UitE5*+uaaIR17reZ0%QVYg31Jy2`Up*CW1SHJ1SpPzNic
+Xng(<<@`;9|{UrTmdTO+%O3h5s4(;TP{qytYf%}Jsz6_e*KR!KweZAW~Z=bpke{Md%Y^D3Md47I;ddSR~N%HPU
+){W#DOP+{eL_xpksr$0KFP8DW>mjk0sghYoojvGt%=`oXpo`8O9W{a@^WMHmmnUkxbh~d)+iaRfy5|i|bF#-Xm
+S|erJG3|2$e}sCXFN-TIBg2H+5C3fb&pq@%gtLmonJVVJ#e9g!yNOJwO{;*?N@8BM(tWVKD68mthAWne)ozUq=
+IQVus3Q{;<Vyo8d*0*sS>B{;Ev>mlm+v~OW8^)W{|S);;POet=l82{!nci?Rn!xw@PiQ>}+NYQe7}lq41W?q19
+kCHJT9}sh5Z<v6!!&LSboC^Urz`nhsV*<(57?+_VhqC;h@P1~lc3%KuZ1UaCsV%sqy%+NkbCBa3C7#g2;7Uq0`
+u>)*WYzitHqpfv2h?muo<2#`@>^YpO2zkB|aK?1Li1QlO8E-o4-7wxYu`Xestf4YnM)<ylHi~2Jz>R~Pa`TDqh
+#cnpv+WM)u3Bh`)3Z{$7<hBcERS%WfXSw@uRI#;>+y!;6cB77(C3Nevt8)9Jn0K62ZW@23kEnv_KbWYm$`RcrI
+#41Kg=vv+S@p!CL`<fvW~9sKS2?+wywt1ja{l7y?U6Qm)bLP5RR0<%W|vin>>EGr>%Vs&KW+BvY6b?`ecSEt6`
+lL{@fjm#E^`Ed`w4+<QDfJebA9#TGDp$8C*E6d8O|%q9PO*eh~~_^$aP}GnJZ@yZ>p4ZCR=$s$ayobZn23<_;O
+T|Ky0tXT$AKqH%aap^NuFVz))>>y5ogL(t&g&O-ixtg&K8ymGhMIl=GDHl=GDHlndk!<PYQz<O>s@wWN;JlUDw
+u)KSh+&QZ=mE^?g6aU$mxIZn=lJZT_}N_|gCK5t3cucw@c+`#?^_CIhv1IHQpe&qX+?-PHg`F9|Vq_BSaTc(b`
+-AD?Lu&SRzBk4%WcIc^4LuyIkbxy}EbRZo`lTwv;ly{VOl=mFhQ{GeFQ_fS)Q_fQ^P%co8`)awbmiubCua^6Yi
+hxq(i{y*si{u;FKCpdY`@r^*<BjAS$v2X3Bwu2CVtZnH(sooONG&Pe8~!%@O?{V&MI;@S!rlrsq?VNYu(v`H*@
+D_Zp-HLA2g(P^2g(P^2g*l|8!1nFceHayJ9o5mM>|J>g)}ME@dnBblp82FP;MmuNWPJLBl$-1CAKHFC$=YTM_q
+^1k~&gP3O>Vj!*;`V!*<K}mhUa!JN|b34Sj3A?_-<g{|%`8cYPLAgsF&f1QEvf5#WCn;eT#KUq^06>?tB2M&24
+3*Aev~g03UyI%2w2L^R6?crwztHlj5V%e9f|ok-+QM3{9%Sw)hA2ohEi!Yw1hNzV_hhc_M^T2G~C{>v*zKPOci
++LY{E>a|XhPNy_e%5o-kIhnGYOHtg3RKzY*jb&<am{Lrsgnch{Sf>b0YH%(ku*Xt>HS}Kq@!<rN`xR6#p!o<S+
+ZKXPLGKD;TWCE8ss0#*E}*lmcp~Hr0;(W<s=+LZDx$cfWfh|1`&H0mg_T-U5mP^+Y8CW&VFiT=ltM2kgwjRI{L
+4ZJkv*y;c_7OZDFj?WxW|!|uV7d-(BtIF^FRu*O%PejiB-iZQ;q@D@lb;)1171T4ZRSC3`#N<m5Ab1`A7BRf+@
+7V0zYLcz)wPw6`(B6(j2|Tp*c;U<cgaqL<6eS*vpy-^Z+EOFbvqiz@t=1w+V-Lj9UOIsjy%Ajsmd5*`5PyVu*`
+4%p*ehfD=87gFHu6g3f^vMUm<N1(~Gc1n{Tm*-d#b?bnvh5ki4UQV}1>Bfv4K*+cHF_!V;&V3pJiqx3z3-<Ami
+Fw5|n_5ZbI4qHwzX9N2RFun>iEfQcYgaC^<)(?IFkf^Urh~s8(aTsNQD+O%+R1rWl7@*CXdtradoCdWGgwyFPx
+W;9M>H$7j(I~>e?F0irq++x+?gO&G;Ty~Whn_x9cmp%7fR)gUW9i~E^?TOBr5qwbFBN9WzX_d<;PzN?Ai!|8h?
+&!&bq&6Z{|W!P3ZXE0KgD{$DGZ;%9e4|l*Z>PSa7;df3JjO1gs9H*^WtRnqt9bj8ndiaEGbhk=&T2K#Fh;@aRs
+#7#UabJ&Umde{*raZbM?WWRM*p-r@f?5W>iP2c|>z*;RkLg6crsyu;yzEW;zI%FC|!<9^+C%Gl11RtTX-5vxpI
+Y5ee4Z0+a8Ixmcvo`Le_%^NM<|#LE*Wk2F?e6bVm>ncwJ1dp*WkDmP1nizTYI;t!0Wvl`B<V{R!ldq6jyIrcFJ
+>qtMaA0;yA#ghz4-R^n2-@HEVo>rGnt~IZJSo2y(n~Q2p*BZw!QsemDzG>GVuK)b&^!i<N(RWevIdt?ZXqj8%L
+hIA^AxG^0Zm)M*uXkFncUrG^TCaCnuXkFncUrG^TCaCnuXkF1vpcQGho5&Zk2N3u1A$NL7h0RZQv<bDGUg!AI=
+rKu%s#9>TEdJ54-KE;AgP`sWQ~Kv(KOf7R|c3#ldZQCb<K3cYSO)E@g<$e?vID+W4Ze}YriBje?PpP%CMJNbXr
+8VMTxY5kWt$TMD?qZ)H_?+bIo>I|6x3@>l_c(Gd61&SMx42UYkJOg;V-Z2ii_2G@KfJrbdUU(O6p6BaoDoz@?g
+C5X_$9wLXj3sq3}yz`zwpuG6cxVT7J*T=-cH#3gbk#_bY<2gY5hfOSvxiBuOVJ)>xvQnQ3~juF1hpyYcVu;EIr
+peabsU$^HzZf<AhyT^OP*r#Rmy_PeVS<tnN`5Tro=Z}FIC~r=jB#C||Oq|uPrr-20)CHGs?_NG_nSDObUg#0G>
+aWuE%eT#Q<~qRm%Z{tw-u?pTQM+0<J^%m
+```
