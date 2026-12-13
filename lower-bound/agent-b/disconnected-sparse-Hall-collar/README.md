@@ -1,0 +1,13 @@
+# Sparse Hall gate with a disconnected collar
+
+This native 12-site, 48-edge chart is a second ownership template for the sparse K8 Hall gate. One sheet is literally the disjoint union of a K4 and an 8-site piece. On its eight interior sites, this sheet is an isolated old edge 0–1 plus K2 joined to a P4 (the K2 is 2–3). The other interior sheet is K2,6 plus a three-edge P4 in consecutive rim positions. Expand the respective designated disjoint support edges by K4 edge-sums. Rotations and the precise labels are in graph.json; run python replay.py with the standard library.
+
+## Constructive mounting rule
+
+If an old host has an actual four-cycle identified with the four roots, match the two opposite root edges of the gate's connected layer to edges in different host components of that layer. On that layer, glue the two separate host components to the gate along those root edges. In the other layer, the gate's two components are already disjoint and glue separately to the host. The pagewise edge-sums preserve planarity. If the root edges are on the correct sheets no change of ownership is needed. This template therefore calls for a deliberately separated host edge, not merely slack measured by its total edge count.
+
+## Necessary density screen for this architecture
+
+Take any K8 gate made with two private K4 strips on each layer, with the four support edges a perfect matching of the eight palette sites. Hold the strip spokes on their prescribed layers. Suppose the gate and an old host meet on the four roots only. Call a host-layer path between different strip-root groups a crossing path. If a crossing path were present in each layer, contract each path to a new apex in that layer and retain only its spokes to the four palette matching endpoints in that layer. Their union gives a biplanar K9, impossible. Thus some layer of the host, even with the two corresponding root edges inserted, must separate those two root pairs. (Root-edge ownership need not be assumed for the necessity: each strip itself already connects its own pair.) On at least five old vertices, that layer has at most 3n−11 edges: split into two blocks of size at least two and maximize their planar edge counts. The other layer has at most 3n−6. Hence the unchanged host must satisfy m≤6n−17. In particular none of the 17/86, 17/88, 17/89 alternating-C4 cores can mount this *disjoint-interior fixed-strip* form as-is. Genuine sharing of palette sites or a different spoke ownership is not covered by this screen.
+
+The constructive design target is an alpha-two 17-site core whose intended colour-constraint edge pair is already disconnected in the right layer. No failure of all Hall mounts, or any ten-colour witness, is asserted.
