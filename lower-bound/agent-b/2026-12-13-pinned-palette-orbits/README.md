@@ -19,6 +19,8 @@ For a biplanar graph, m≤6n−12, so one can take D≥max(0,2n+12−8s−binomi
 
 ## Whole-body colour rigidity is not available
 
+[Harary, Hedetniemi and Robinson, *Uniquely colorable graphs* (1969)](https://doi.org/10.1016/S0021-9800(69)80086-4) give the classical connectedness condition for each two-colour subgraph of a uniquely colourable graph. The pinned estimate above counts component switches rather than requiring whole-body uniqueness.
+
 No biplanar graph is uniquely nine-colourable. The preceding bound handles n≥13. For n≤12, uniqueness requires every two-colour induced subgraph to be connected (a proper component switch otherwise changes the unordered partition; the entire graph requires nine). There are at most three vertices beyond the nine nonempty classes. Every singleton hue contributes a vertex adjacent to every other vertex, by pair connectivity. With at most two nonsingleton classes, one can select a clique representative from each (their classes have at least one cross edge). Along with the singleton hues this gives a K9. The only other case has three two-vertex classes and six singleton classes. Between any two of the size-two classes, connectivity leaves at most one cross edge absent. Among the eight triples picking one from each class, at most two are invalidated by each of those three possible missing edges. An allowed triple together with the six singleton classes again gives a K9, which is not biplanar.
 
 The examples are actual two-sheet colour controls from A and B. Run `python -S replay.py` to verify the rotations, explicit words, and distinct pinned switches (a bounded prefix when a full orbit is large). This note does not use uniqueness as a hypothesis for a gadget, make an upper-bound claim, or certify a ten-colour witness.
