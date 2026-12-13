@@ -116996,3 +116996,54 @@ zDNrbuzKIQK(8i!UM{}<>GAU@4!%rclCeRT&-
 j!t^pr2}lrQR(FXiCZMzn=dyIno}x?bIHU2dzi3;Ad*Z0RL&Qk8*srM$NIZJ>#_2q9Sfw$0)8U%E!8sES;8k^|IJFk&DV5SQ}l|I
 xP(rlXty00
 ```
+
+**Same wake, physical attachment check.** A **36/195 (96+99)** extension of the verified 28/154 three-head selector attaches a literal rank-six pair relay to the **actual held edge 3–26**. It introduces two actual outlets 28,29 and the real comparison 3–29. In every nine-word the outlet palette meets the held-edge palette. With flags in the order (3=28, 3=29, 26=28, 26=29), the exact attainable bit masks are **1, 4, 8, 9**: normalization of the head hues to 0,1 leaves at most three combined rim hues for the remaining K6. The new relay meets the old graph only in the held edge, so the full exact three-head hue constraints still apply. This changes the physical outlet interface without restoring any forbidden comparator. An ordinary nine-word and both actual layers are checked. Save the two small blocks and run `python -S replay_sector_dispatch_hook_0389.py` beside the previous replay.
+
+`replay_sector_dispatch_hook_0389.py`
+
+```python
+"""Replay a true signed dispatch edge sum after the main hue atlas."""
+import base64,gzip,itertools as I,json
+from replay_sector_hue_atlas_0386 import K,E,e,geom,checkword
+d=json.loads(gzip.decompress(base64.b85decode(''.join(open('sector_dispatch_hook_0389.b85').read().split()))))
+s=d['inputs'];t=d['outputs'];w=d['guard'];a=d['compares']
+assert s==[3,26] and t==[28,29] and len(w)==6
+old=set(map(tuple,d['old_edges']));assert e(*s) in old
+assert all(u<28 and v<28 for u,v in old)
+assert E(d)==old|K(s+w)|K(t+w)|{e(s[0],t[1])}
+assert [(h,tuple(g))for h,g in a]==[(1,e(s[0],t[1]))]
+checkword(d,9)
+assert geom(d)==(96,99)
+# The head colours may be normalized to 0 and 1. Every listed output
+# pair extends the private K6 iff head+output use at most three colours.
+patterns=set()
+for u,v in I.permutations(range(9),2):
+    if v==0 or len({0,1,u,v})>3:continue
+    patterns.add(int(u==0)+2*int(v==0)+4*int(u==1)+8*int(v==1))
+assert patterns=={1,4,8,9}
+print(d['n'],len(E(d)),geom(d),sorted(patterns))
+```
+
+`sector_dispatch_hook_0389.b85`
+
+```text
+ABzY8000000t4-s%WfPu5JmrG)?D!Y@UI9$AVh{?!0`x*ge-
+#mdsz40?rHTr94m_~qJ>y$@>Vsct9Yts{ycm?d`i_FK0ki>{QKe4-JN&g-pw&$%oq#ChOuKD7z3rjw815e8DqoPF%FE-hD93-
+O{Fn;glojjqN^A=-!Tr1!P5j9i<TfxT$-
+lPXtKdXUPWCEm_&yZXc#LcnoMKCGWL<NkBog}ZXk05nIETM9|ht9ae=sSXN5k6o2ZUs$2c%TRw=8DS-JB{rv`b0yiwjLZ`?_vSEI
+Z`*eUE3b_zR%o#8w6gUUhWpmI<-
+C<#jXv`nE_4!zcw3@<5GazoU$@)ML9vt4%3MlTy=qim8zg=Hq#Y?mFh^w09o^3U?mtACU~_g56JXkSI~isBW;D~eYXuP9E{KC1kx
+{Hpw_{Hpxw>c{&x`8D}9`8D}9`8Dmo$-m35%dg9?%dg9?%Wp_Gq#M!=>BdQiBj~9!8)cJhmW3{8J!m~>U1vN-
+%}32g%`2Z#M>Lj`#o@23#c4GgWTR}7&9VSU=OLe#eqDZDeqDZDeqDY;`XT+0en>y0AJiu=e0cH03m{$u@zMpY2dxLK2dziVN6kmg
+FC-F*QZ{?<4o?r_^$P5E0m)k!3z_{VG1{(i@FD?k@a`u`CrmBuI)~PZsWUL$1kwpOD`3(UfV=_5IUvr!umi$d09-
+i8KRUqI4sQOz!K~YZxH))l4%~$URCWg@?G8l#HwC{b@LPp_ck$KZ^wP1sX1sZ|c*i@%*uEsZ@9iL~+V@?bt^HQ7zSyM0rAEBzz-
+!C>2Q78qO5^R;dDbfTt#NEy--TB9-
+qx14t?EWgs@s;cX*K&6^WIjHcP(SzD)uenT5Bj*(4Oy&+0Vxp5PK4NW_CsO#I#dFjdu$bgPkO2Pp^pIGvB6Q2?KC$taW3!bp}H?@
+}nD_9s7ep-WjHyrDq}ZRExsN=9@zl+lLTqaGq|#qRi)Ov01y>G$vl5wekmu($##n4#+dX%ESV>XR_v%ZTFOP4{dVsRInCx0b#|mV
+bcN94rn`_fey7zY)I=?J_ZMb!^<N=Mzo~eWCZR!XtQgvhfV}JhBV%qKY+#z4|{B$?Q_9l7C#JkGyk)+9FQuWB=|37I2DG~%`1t`0
+nwQDbODP`xb#?dB)E}ta&B&OV8_Gq)AVEuK{A;-S1sitWwYmGq3~Hy*cO(@#(A-;&;Oz*Cw!uE=JV+e_2kA<P?)u~IptA-
+_T&PJ2M?(^eoq-oFBb;q>R_QpRF6mH52Y2g8IgH=`s+6a7EQt(kw#k`Zb5+gC!}o4xKkr%Z3aY6ZUtF$3o9e_83i`P*N%yR!a@1k
+N@Xe+DBAv6nSoxQkHg^{IQ*)`j88UWxU>{O#!eQB8!Uh_d_tTjbQa(RIg1-
+UAppv3Y3|D@1fJXqvthD%^R5fkDyk{0(`2Es>yP8}<CygFc6;R9n2=^g6;zb{Rb0<<Lcy4>p(3qp5_I#1&hrBtj^7@C`5*o2@bM$
+U$BzgfKO+2xKO#)zeEt6P`eMAH@Nj&6(S%<94qsj$o*zv>6tl<UtBE`Odi?F_;hDS&`l4`u|JUDmz3r<*6#xJ
+```
