@@ -1,0 +1,9 @@
+# An elementary face obstruction to the second four-listener family
+
+After the first four-listener labels were [excluded by literal linking](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1237), a new 12 labelled graphs were generated from a different native Ore body while cutting those links during design. All are exact-ten 37/210 graphs: the same old alpha-four class budget applies and a literal last-edge before-word is supplied. They contain no literal K9. This independent package checks a different obstruction to their geometry.
+
+**At full two-page density, every real edge must belong to at least two distinct literal triangles.** Each planar page of a bipartition attaining 6n−12 edges has 3n−6 edges, hence is a simple spherical triangulation. Its two faces at a real edge have distinct third vertices when n>3. All twelve recorded graphs have one edge with zero or one literal triangles; its exact incident triangles are verified by the checker. Thus these particular graphs cannot be biplanar, regardless of edge ownership.
+
+Near saturation, let d=6n−12−m. Augment both planar pages to triangulations by adding d **edge occurrences** (an edge already present on the other page may be used). For each old edge e let t(e) count its literal triangles in the whole original uncoloured graph. The sum over old edges of max(0,2−t(e)) is at most 4d: each added edge is incident with two augmented faces, each containing at most two old-edge incidences. In particular when d=1 no old edge can have zero literal triangles, since its two augmented triangles would have distinct added other edges. This is an early necessary screen, not a sufficient geometry condition.
+
+Run `python replay.py` with the standard library. The present construction lane now enforces the real facet condition before trying owner search.
