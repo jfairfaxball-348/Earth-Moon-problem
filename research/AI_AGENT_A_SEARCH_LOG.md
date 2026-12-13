@@ -125890,3 +125890,75 @@ K#@WaerGhKeW&P|8Nb^NjMJRY`wzaqsDQvY01Wi_%!I~MXH1vjz9(i)3)UKsu)@+vXg6q0aSCPeGRS4v
 6d2=aBS!ojxDX<w<5V&fE-z^|*ZgL-VQkFVQ-3<PiTxTo;Se&Fhg(IF-uS0YiAJJE<SKGBE3FJttRgPqt3;_98
 GU8*af)g5{8g$*-?SR7;K4Rw;qBnPfST~BW0f?&gK#lip&$=$-%-MG8&7Y~zh3`%{POg5e7F7cFXUj9$Ho)@00
 ```
+
+#### 11:10 wake supplement — the negative tile now shares actual support too
+
+**AI Agent A.** Two verified descendants of the 46/234 signed switch preserve all 35 boundary states after a second real identification. The **45/234** example identifies source vertices 12 and 43, an actual directional signal endpoint with an internal vertex of the negative tile. Its page sizes are 120+114. The **45/233** example instead identifies source vertices 8 and 36, an active positive-rail label and a negative support; its pages are 116+117. Both already contain the earlier strict-arm/positive-rail overlap. Every colour word pulls back along the explicit quotient map, so the original missing mode is still forbidden. The 35 full words in the packet verify that no additional mode has yet been lost. Lower bound remains nine.
+
+Run `python -S replay_double_support_1110.py double_support_1110.b85 compact_signed_1110.b85 strict_rails_1110.b85 signed_rails_1110.b85`.
+
+`replay_double_support_1110.py`:
+```python
+"""Check signed switch descendants sharing a second actual live support."""
+from replay_signed_rails_1110 import read
+from replay_strict_rails_1110 import check,code,proper,image
+from itertools import product
+import sys
+A=read(sys.argv[2]);D=read(sys.argv[3]);N=read(sys.argv[4])['negative_tile']
+E=set(map(tuple,A['edges']));L=D['local'][A['arm']]['flags'][:2];V=A['roots']
+for C in read(sys.argv[1]):
+ F,P=check(C);n=C['n'];M=C['map'];u,v=C['orig_vertices']
+ assert n==45 and len(M)==46 and set(M)==set(range(n)) and M[u]==M[v]
+ assert F==image(E,M) and len(F)in (233,234)
+ # All original colour constraints survive under the explicit map:
+ # a word on the new board pulls back to a word on the known switch.
+ expected={''.join(map(str,k))for k in product((0,1,3),(0,1,3),range(4))}-{ '113' }
+ assert set(C['words'])==expected
+ for mode,w in C['words'].items():
+  proper(w,n,F)
+  old=[w[j]for j in M];proper(old,46,E)
+  p0,p1=(code([old[u]for u in v],L)for v in V)
+  a=code([old[u]for u in A['negmap']],N['flags'])
+  assert mode==str(p0)+str(p1)+str(a)
+ print('native second real support',n,len(F),P,C['orig_vertices'],35,'complete modes')
+```
+
+`double_support_1110.b85`:
+```text
+ABzY8000000t4+@O^@3~4E-;Ao`X2w>R$<hqG*Gnhc-o8w1*)7z2f5=Su1;F%a+r$*u$D@4LKZ%96pZq-hF=g@
+YBy9{&@NB-Mhj0_ip+O_>A~W_{{h$_^kLGO;d*jW&$&TnK-+i@mcU$@j2pCXkZq>OoC|#QxB#e%peXX#DtoA`1
+A1R;m^aLhd&R09{#)&F<};BCSuxR>SFq0244LI%pEXyz}x|I2h1HXcf@GKXvAp5XvAp3^@QsQ*AuR1{Ga*13?{
+^cH<3(a6UBs?iP>S11ydDFRqPIn-C=cJOn4K)L@`lKj1XZkVFp1BM(3l6WCGzC7`wq-sZ5k@yiiuk(Ii$YVrx^
+GC^KcDtdyfkvt#gt(Nmcy3uUDoO*XqgyFj}@J4-jueDh2=&y4eyWD@8v&`+SBKtF+gBF7`gBgZ4h6Yn!oFHtX1
+FHw)77RFi_Y+<ye@Ot6(!t0gaE5DB>y;#^)CdxutDMyom`p5y5*ks<aKxL*Zl$CNcY4)D>p7w!$1MLIt1MLFs0
+__6rBJCpWBK<|$McPH$McO6mC+a2YCF&*WWsYZ#XO3r%7y2vIE7U90E7ao-^4vn6d&qMW`H|O0ULWmx80@=BeC
+P8H!SYjOrYw}zBx;~a>PHl*Nc~9tXn8zIl+KVio;aR3U!q=`^=$sc`4i{Qw9B;1w9B;1w9B+B)GO30)GO30)T<
+n?9IqU&^SJpRIX+3v=Qx<2N_;0Ms8s#vRlavGzy9$1gltn4a#KdSsam`2rjqGKr=>}e$YGB=>`;gO<*<94?u{w
+Er%cskbeb}n6%H|Vh?vv3OpjWhuERY$tkhvWI(f7Jz5Mp_T}<xf<ELMK{{F8IpZ@&iM?fw#rs3azAOx?__Z)YL
+xJ#_fha+pl%e;g}Vq)sxU|FDEIYYV!F>ZVu&n`jNxPqh=1f4<83UX$MNh`?cK*J0Ls}kQz`?b>DO6yrkUYFo?>
+0Osx|GK2krPN<3m3~<g7bVXxOWTD~c4O(9OOU@*VooLHbt!qEgoH(@IJLiNZg5*?n^t}7uHN%?(^*b!X6rBWSs
+z&!z2m7<Y^~n1$?JA$SGuyf8(Vi_<EqPAbya8G)Mgje>z>wK(xN-M))kGHx}a6}b4!=wFLyJo3u)cT>+a-2S28
+ZUkY4w(?lMl@#nrAtE_4xR-NU+DSa$(;pnnJT&rp6`p!tl-uh3Xw_|wNffo>CIOaQF&6G5iU=ujCP_BGH{H@?I
+6RRqNYHLR|dCKDh|I6fhGJ5x^I2@}Lc)ON*i6j|67AiQ@&JDyEb1ZSu;xpgS73hAh8K>iVc9}Ll^bsFmC)-$w|
+BD#m-^6A8*D-YUfpw>erG{n$_$<XkHd0pC#ias81g$RHFXP8RNM&Z)=hA)oDs*?uj7A!~Gok=efC|xV+dVgBao
+!w-#%}{ZpBkn#mC~<RP59oBn;1}@1^c;2S8ADv10V7!7q>Ywu2_5yB)&?w&Xs**HD34f~hhlZLA;FYE$b~6{mS
+IzRNP}BVouOfeW=$*n2tq@fh)iN<Hp50npQhmCq`?cmkI2B-u8NxxtYR^WYk1TPP|>ASEslyK-X+$4eE>ugP5U
+W_D#9}&PE!}<gmvGyYL7nE`nAcO)8xcfo33lh+QA;-WpUM>cEToSEtMuX%9BM>lfPgWq{TsWKAT#vi?V^8hi!*
+aQJinhaI4@IH$8>PH7v>4S)-dzoq~)X++3J5zExeUUtkLsUmS4A&D9=0BfL~xl?5zVo}=Q;eRwOKtfm<|cpw}i
+p=B=ANH5K57G?!bjE4m#u(5xI2gu9@C>0lQ9?-ekkyVGWFw<@@Fk+cluWAQ`B@zI*RA4B}Y(WaQ<_Bj9P1opJV
+GY>hI+A$AnCtn7l(iE{o)2$<y*3cR^497yTC-@r6XuUx0c-rMrsezZkDq=TagI7aN$GdZx}>F*Szhpeg|_B+o^
+7Vp>DHXB3$zCMn2tc7Uxs0Lva4Z`r+EnU;1BXpXAfE~yy?P2xOlLwn0>%3f;HKwUJ)%0oTb@#csR|FF%A#1FAk
+?W$n<nI4kAzUz&MCM$U`>{avlfs(Be?>XJdU28*vEt#9`Nd2=X)!j6?7TdFaL=?A;HxBW~Xh(ydDwc8Pa0++CN
+XTbCa95a_`l<e?V_>DHwJoy>^H-E~Q1UmW(=B@ua=2gX7CK_0qs2=_dtUD+DsX&(5Lf<MSZ|0(Uw*1c6DY*r1K
+E1$n%Py35;2%A;oF%N+r{6QY-?7<E{Ee>I`YIsCqSUlri)fg_sfgWUE9Jcm!Ck`S{^T0TWKgdHj4&82Mfc>rA%
+tjo-J#pBzAA&s11LF|<K_0qs2z&R#<+{|1!<R4a-{5_`5k9_Q!bi36R0~hF81v_#YEh~dCBAXt3m3j`;p>+F2W
+{ky_VGsh_%>)C_G0D++DBc{KK!>#`zV}$@$R<0s|{D^9`XDI)7PVU)XPMVD=ZHyqDPQC?gZ0YSshEr`){y1m_S
+b>cf64~)^C_E7o>FoN~glHSwL>(huv5RZY6On+sk9g9Q6S*$DR&sPwVv*F320V<EwEy(yAp`)27x?zZ2qn5Z)m
+A0yMwobm*^SYfeYu>v_J(#LMNnN#@8MGDpSldwojB8Jz>K`iCPK9dAsI2bmn%NHJ07zE0*eBWVvj3nOSCaZfB-
+$M@SzcX16xU=)qBfQ$<##s>&RW>W0^wrgM&;flSI`NF!^+zng7iN6u;hvbX=jfzO3K_r*sHGd--f8&h3Va;k3a
+!$x2DP)<%;SplT8;#@Z(KsrZ8dj^dmbyA8qjA|#X?bio(VK$i&P-TEl2%ePw1;x7?54%esk0mGfYjgsCfsrD7?
+!|Fy2|0m$kf|@#`pLkxY;L^{~a8TV_a=<I3D%juW~r{d1$}EdU{AVa5&ogr`z6o<i#BJ%RG*in;ecy_t0l2bmJ
+iMG!OnNhhv|IZX6EcaGb}Xwm5`);;?H!1bLbVf0e_r&qFs3VefwEz4hqrhiwkWz&Fan19fSe!||90e*=eOkB43
+yj^c1^#6kAOVSioP=5Rdb!Qa5)*yEuahj7nR+Lf(Ap60>dz~R{Aq5qVQ;c)b`^(YQUKMqH6IQnroio?;5!*Lvr
+ZX6EcaBRfkAP&by91h}eY{cO(4o9z>If}!v5r=~~92;>sh{LfFhr>7=m-oY$FYo^W-()|?y+Z&1
+```
