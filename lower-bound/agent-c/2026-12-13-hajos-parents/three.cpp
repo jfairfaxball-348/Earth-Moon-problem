@@ -492,6 +492,7 @@ void chain() {
         cerr << "finished t=" << t << "\n";
     }
 }
+#ifndef HAJOS_NO_MAIN
 int main(int argc, char **argv) {
     if (argc != 2)
         return 1;
@@ -503,3 +504,4 @@ int main(int argc, char **argv) {
         return 1;
     report();
 }
+#endif

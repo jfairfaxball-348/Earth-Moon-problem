@@ -7,3 +7,7 @@ Latest cyclic-clause continuation: [native rings, fixed-ownership augmentation b
 [Vertex mergers and Hajós constructions](2026-12-12-nonedge-mergers/README.md). All 271 S025 parents and seven 38-vertex parents resist every single independent-class collapse.
 
 [Hajós parents through three joins](2026-12-13-hajos-parents/README.md). Every single-edge deletion stays nonbiplanar in both three-join shapes. A biplanar 10-constructible graph needs at least nine joins and sixteen pair identifications. [Separator lemmas](2026-12-13-hajos-parents/SEPARATOR.md) and [all-order counting proof](2026-12-13-hajos-parents/BOUNDS.md).
+
+[Four joins with a one-join and a two-join parent](2026-12-13-hajos-four/README.md). Every such image resists a single-edge deletion. This leaves the leaf versus three joins case, with [restrictions from reordering the joins](2026-12-13-hajos-four/README.md#remaining-shapes). At arbitrary order, [the graph of frame gaps is a star forest](2026-12-13-hajos-four/STARS.md) with maximum degree three. See also the [four-contact separator](2026-12-13-hajos-four/CONTACTS.md).
+
+[Twenty-two identifications are necessary](2026-12-13-hajos-four/COST.md). A constructible graph with a biplanar edge deletion needs at least ten elementary pair identifications. This strengthens the earlier counts of seven and sixteen without using the four-join census.
