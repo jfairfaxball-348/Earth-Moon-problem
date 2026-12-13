@@ -1,0 +1,7 @@
+# The Lunar 22/115 control needs a trade, not just extra selector spokes
+
+Keep this labelled graph and its held comparison. Permit new edges only between a selector and an old-body vertex. Also retain **some** proper before-word in which the selector endpoints agree and the quiet inlet sites agree. At least **eight** new selector spokes are necessary even without placement constraints; the same simple 22-vertex quotient can afford only **five** by Euler. This closes the additive lane on these labels, not the route with old-edge trades or different bodies.
+
+The two agreeing selectors must borrow one actual old colour class. The nineteen-site old body needs exactly eight colours, since the common inlet colour is forbidden throughout it. There are exactly nineteen viable classes that miss both selectors before the held edge. The verifier enumerates them by independent-set covering, without trusting a catalogue. In each case the supplied ordinary nine-words have equal inlet colours and keep the held edge. Their valid word-breaking spokes give a packing of constraints with cost at least eight in every case. The case of the supplied original before-word already has a particularly short literal nine-word packing.
+
+Run `python -S replay.py`. Every inequality is tied to the same checked graph and genuine sites. This does not limit swaps, changes to the old core, edges of other kinds, or constructions starting from another native chart.
