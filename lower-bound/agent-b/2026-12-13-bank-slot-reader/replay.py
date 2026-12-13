@@ -1,0 +1,40 @@
+"""Exact ordinary-nine readout from canonical independent-class partitions."""
+from itertools import combinations
+from pathlib import Path
+import json,sys
+P=Path(__file__).resolve().parent
+L=P.parent/'native-proxy-colour-languages'
+if not L.exists():L=P.parent/'native_proxy_colour_languages_checkpoint'
+sys.path.insert(0,str(L))
+from controls import geom,word
+def e(u,v):return tuple(sorted((u,v)))
+def matching_rows(n,F,singles):
+ C=[{v for v in range(n)if v!=u and e(u,v)not in F}for u in range(n)]
+ def visit(V,k,A):
+  if not V:
+   if k==0:yield A
+   return
+  if k>len(V)or (len(V)-k)%2:return
+  v=min(V);U=V-{v}
+  if k:yield from visit(U,k-1,A+({v},))
+  for u in sorted(C[v]&U):yield from visit(U-{u},k,A+({u,v},))
+ return visit(set(range(n)),singles,())
+def verify(d):
+ F=geom(d);word(d,F,9)
+ b=d['outlet'];n=d['n'];assert (n,b)==(17,16)
+ O={tuple(x)for x in d['old_edges']};G=set(d['guards']);T=set(d['slots'])
+ assert len(T)==2 and tuple(sorted(T))in O and O|{e(b,u)for u in G}==F and not G&T and len(O)==75
+ assert all(any(e(u,v)in O for u,v in combinations(U,2))for U in combinations(range(b),3))
+ assert next(matching_rows(b,O,0),None)is None
+ ct=0
+ for row in matching_rows(b,O,2):
+  ct+=1
+  assert all(S&G for S in row if not S&T)
+ assert ct==d['exact_old_partitions']==7200
+ assert set(map(int,d['witnesses']))==T
+ for k,w in d['witnesses'].items():
+  word({'n':n,'word9':w},F,9)
+  assert w[b]==w[int(k)]
+ print('Exact-nine native sparse reader, both possible outlet hues',n,len(F),sorted(T),len(G),ct)
+if __name__=='__main__':
+ for q in json.loads((P/'readers.json').read_text()):verify(q)
