@@ -6,4 +6,4 @@ Latest cyclic-clause continuation: [native rings, fixed-ownership augmentation b
 
 [Vertex mergers and Hajós constructions](2026-12-12-nonedge-mergers/README.md). All 271 S025 parents and seven 38-vertex parents resist every single independent-class collapse.
 
-[Hajós parents through three joins](2026-12-13-hajos-parents/README.md). Every single-edge deletion stays nonbiplanar in both three-join shapes. A biplanar 10-constructible graph needs at least nine joins and fourteen pair identifications. [Separator lemmas](2026-12-13-hajos-parents/SEPARATOR.md) and [all-order counting proof](2026-12-13-hajos-parents/BOUNDS.md).
+[Hajós parents through three joins](2026-12-13-hajos-parents/README.md). Every single-edge deletion stays nonbiplanar in both three-join shapes. A biplanar 10-constructible graph needs at least nine joins and sixteen pair identifications. [Separator lemmas](2026-12-13-hajos-parents/SEPARATOR.md) and [all-order counting proof](2026-12-13-hajos-parents/BOUNDS.md).

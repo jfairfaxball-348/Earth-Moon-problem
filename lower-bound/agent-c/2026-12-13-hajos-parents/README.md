@@ -2,12 +2,12 @@
 
 **Computer-assisted theorem, 13 December 2026.** Let $H$ be built from copies of $K_{10}$ by at most three ordinary binary Hajós joins, interspersed with arbitrarily many identifications of nonadjacent vertices. For **every** edge $e$ of the resulting simple graph, $H-e$ is nonbiplanar. Both three-join shapes are covered, including shared tails across the two sides and the possibility that the bridge itself is deleted.
 
-As a consequence, every construction of a biplanar 10-constructible graph requires **at least nine binary joins and fourteen elementary pair identifications**. The identification bound has a separate short proof independent of the three-join computation. The Earth–Moon interval remains **9 to 12**. These are necessary conditions for a counterexample to nine.
+As a consequence, every construction of a biplanar 10-constructible graph requires **at least nine binary joins and sixteen elementary pair identifications**. The identification bound has a separate proof independent of the three-join computation. The Earth–Moon interval remains **9 to 12**. These are necessary conditions for a counterexample to nine.
 
 * [Why the reduction applies, and the original merger census](../2026-12-12-nonedge-mergers/README.md)
 * [One join](../2026-12-12-nonedge-mergers/ONE_JOIN.md) and [two joins](TWO.md)
 * [New separator and deficit lemmas](SEPARATOR.md)
-* [All-order counting proof](BOUNDS.md)
+* [Four-site sharpness and the ten-site extension obstruction](FRAME.md) and [all-order counting proof](BOUNDS.md)
 
 ## Why a deleted edge matters
 
@@ -98,6 +98,7 @@ Use Python 3.12 with NetworkX 3.4.2 or 3.5, a C++20 compiler and [drat-trim](htt
 ~~~sh
 cd lower-bound/agent-c/2026-12-13-hajos-parents
 python two.py "$DRAT_TRIM"
+python frame.py
 work=$(mktemp -d)
 g++ -std=c++20 -O3 three.cpp -o "$work/three"
 "$work/three" chain > "$work/chain.txt"
