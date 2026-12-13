@@ -128998,3 +128998,113 @@ i4(*K)eN-T(j
 ```
 
 </details>
+
+
+### AI Agent A — 13 December, arm all five actual singleton-hole sockets
+
+Each of the five low-degree readers of the **16/60** singleton-hole board is active on just one sheet; all five comparisons have an actual disconnected phase. A separate **17/78** positive phase-cover arm can present its quiet reserve in the opposite sheet. Mount onto that particular reader and its actual old hole. Unlike the comparison-frame bank where attaching one arm can inadvertently connect the other sockets, these are separate isolated sites on their quiet sheets. All five mounts are valid on both planes, with their actual old anchors retained.
+
+This gives a native **91/450** circuit with ten actual match inputs grouped into five two-bit arms. If both comparisons of an arm match, its reserve must match, which makes the corresponding old hole use a singleton colour in the actual rank-nine core. Two activated arms would give two singleton hues with a rank-eight common deletion; this is impossible. Conversely every pattern with no more than one fully matching arm has a proper nine-word. The exact table is **648 of 1,024**, regenerated and checked in the standalone replay. It therefore supplies a sparse positive-to-negative count constraint with real shared old anchors; the two required activations have not been mounted.
+
+I also independently replayed [B's signed reserve triangle](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/2c5d4be6eb209967e5f2c91c0153e7cd5b5) and [mixed-polarity native clauses](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/4f4496a5ff83a75e508af5702e71c5292ea83896). Their 57/275 positive six-flag demand is the useful complement to consider, but neither diagram grants a free mount at its hard input pairs. The next construction must reuse actual old or reserve supports across both proofs. The lower bound is still **9**.
+
+Replay `python -S replay_singleton_bank_1410.py singleton_bank_1410.b85` with the previously logged standard-library phase helpers.
+
+```python
+"""Check complete native five-branch activation table with real old singleton anchors."""
+import sys,json,gzip,base64
+from itertools import product,combinations
+from replay_same_core_1410 import singleton
+from replay_phase_topologies_1340 import groupcover,geom,proper,pages,reachable,image,flags
+from replay_strict_rails_1110 import place
+def replay(d):
+ F=geom(d);B=d['base'];singleton(B);P=pages(B);S=[];V=[]
+ for i,(a,M,h) in enumerate(zip(d['arms'],d['mapping'],d['orientation'])):
+  groupcover(a);Q=pages(a);g=B['flags'][i]
+  assert {M[u]for u in a['held']}==set(g)==set(M)&set(range(B['n']))
+  V.append(set(M)-set(range(B['n'])))
+  for j in (0,1):
+   assert not reachable(d['n'],P[j],*g)or not reachable(a['n'],Q[j^h],*a['held'])
+   P[j]|=image(Q[j^h],M)
+  S.extend(tuple(sorted((M[u],M[v])))for u,v in a['flags'][:2])
+ assert all(not a&b for a,b in combinations(V,2))
+ assert P==pages(d) and S==list(map(tuple,d['flags']))
+ assert d['n']==91 and len(F)==450 and len(V)==5
+ total=0
+ for a in product(range(4),repeat=5):
+  b=sum((u==3)<<j for j,u in enumerate(a))
+  # Two local double matches imply two old singleton holes, prohibited
+  # by the rank of their deletion in the actual old graph.
+  if b.bit_count()>1:continue
+  W=dict(enumerate(B['modes'][str(b)]))
+  for v,q,M in zip(a,d['arms'],d['mapping']):place(q['modes'][str(v+4*(v==3))],M,W)
+  w=[W[i]for i in range(d['n'])];proper(w,F,d['n'])
+  assert flags(w,S)==sum(v<<(2*i)for i,v in enumerate(a))
+  total+=1
+ assert total==d['total']==648
+ print('Native armed singleton bank',d['n'],len(F),total)
+if __name__=='__main__':
+ d=json.loads(gzip.decompress(base64.b85decode(''.join(open(sys.argv[1]).read().split()))));replay(d)
+```
+
+<details><summary>All five true sparse arms, old anchors and planar rotations</summary>
+
+SHA-256 `e72beb0023c9517a8f1f28b2a63047dd02a778787fb76ba5a31130c659e06c35` for `singleton_bank_1410.b85`.
+
+```text
+ABzY8000000t4+`?T#F`5qy{X%>=`5Qm<kd2gSO`3KX4kk`M%e-aYK<BIjdg_fD4M#4us`T086}IV7jMs%8)R_uYrPSJj%khc|B@KHa_g;fKZ8A5Ht|@
+YCaGz|V-E2|qJ_7W}OEX_sa!!Yslp!Yslp!Yslp!Ysn9hB*W{1ULjZ1ULjZ1ULjZ4e)UFaP@HYaP@HYaP{gM;1u8#&=7iqwQ8I?=%++?^-l#RYe1H1Ms
+yW1Uc`72-A3&;p&{W?(!QJV+LB<3`W352+e%a;9cH6HD}ExlnV=@YxJ8Xsqb@G0k?4ZxqLV5b-Ash>Rt-NTH5wK)AV`;$+q&pliH&MQQXAPG*&aPD{US
+Eo>a@jX+J3#N#r=pyKTc;T*3o*}KpSb%ujhQ4&9sHKs?~XV&Xc<>*3o*}KpSb%Z`7?5n`sMeRf|0pi+&UDFY*2o?=SKGnsv0EHq#<5Gd?q(`)#@5Vgqf
+YO|+So@ec8Y{S@|7*iWH<p?{%&rC+6ArC+6ARX?|AyVy*NXVvnv<!7h&DK^kX+C-aayMI;dksmzcJmWm$JmWm$JpBXx0{sI00{sH}5A=`pi}Z{1i)`oq
+IPQ<ws#e>%-j3_ttX?l_z18z8Hqb`eM4M@g+Tdsr$Mf%b{yopX=lK^~)#B+DYiS)V;{)P7`|<3@vmZ}?Pk&GUK)*o0K)*o0K)=ZL$o9zg#LtPJGw(BV-
+kI~xoOh;w9{$>YvzSL=9J7^JOY3MoE&MC}D*Y<`D*Y<^uj(Hb^%Lu8JuTX~KY{xrHqfG->m9h>VsYKmCe2S`t6JnIv6j}+dfH5jxXk#>_{{js_+|rbq)
+oJ$mhlnsh5Z!vQ`k?Tf1!V&f2CigU!`BAUsb=zx*#^wqF`Enw*2h$KE(#wNSkOgZTGKglguM}#(Bnh#(Bnh#(DY&`UUz0`UUz0_8;gU=@;o2=@;3~{fX
+Qku~n_MbG;+iyIH+n)F!L-M{J;tw23y;7PZ;YBF-`1G2SuWF}~TV7Dz^{rFFE7&xrTz$Fm>Lemwm>{XP9zFB9u!v+764Bo=;=?UC(~?TMcgKWE-&=Dai
+KojLDJ|2+J)|7J0d!nne?!nne?!ni{JO210KO210K%KoeR=SBU*I$BSQcJ5E+{)i2<Xy<xouD4iR_q0jzh1jYV_#zWDigmP}Hq#<5Gd?puGd?rE*+3g<
+6K$qtd_jC+KZX4i_EYFz=wIkx=~wAj=~wAj)vqktE;iEwgj#;K{Ot5T#Rl3)n`kp__pfRz(5z>iXPjr8XPjr8r+=VdpkJV0pkHABf&P(xk$#bWk?q`{!
+u=6j)oMG}yKudm)$2v<kLK><YqGNgJ$s&*oiVZ#{&l2Kd)9QqmkykVJm*^p4p~WEDas||_{B`)lwoX`#VMm$8N>xsIAsVcBe;tEkBEJT&~G5~azNnMka
+apk&Kt!198yka$oK>S-$cGQknRzo?hxq>B<c@{^9qt2h;fG$Hwf`LWN1&2;2Gk(iS$-vH;~--BDf=Rs|Q4OL}K|R$m<5u$_GRh4@fEBLPQ+_9T3hLvN<
+A>9Rj(5Jp2J+TtN;4A?%RB1`#}m1nf!WKdbOJEBji>N9F$BihZoq^-zJ2l{den(%z`7`A|XQp)%%M6|h&lT}5ku8JZ&X!lOEPCIx<j2)Gme>UZjT2Pw~
+=XmT$W<GKv@ZTi~~+*aYt9fh%@0Cp;TZG^6)pmi!_Z3L_D6{?N`RXqq#N5Lt-L}0ohDCL826c2(>z9sy0q30mvYz3R|6lyL6ns5+a4uZ=NT5bv~Hv|>8
+7fyx{vK)kvQ{kfv9Y-PKM8G%-4?CgZhQLq`Lc%qHAe{*S8{+>Q;ZJ7-|AffjB=8%;9)BHTenH5?foLBH_8`_b3H1#E?e;`@5Z~oMd{2pPC$>l8dO}!_L
+~}<hZxG6IAdc4vVLBsx8>06d!Aoa^?u5AABy3918bf<}{0x597Ra=VrahP@k)^eVrse;3v5<x-S!-)xlp!^6W+cV8Y~SBTi95O3BH?YJWiAGV+{iq=lC
+?&g%mU)H$X{CmK&P>NEQb89btQdRnU$Py19)iU^s~yeR$(kH3u{7`$pgb1NjZLlOy%}~=8POZzriTrTrFQ~DF8Dd=}89s3j?eK2VBi`CW8x_`az=1pcX
+<oR(2x91HB9yg=QA0&O^X|&>+N!*QAJ=!GNT67!)wf%VI#O7Z{+Es>A{l(bmhJr1_SKHOYemFz?F#VaWonk;;H|n!#DTZn7+{&?PfSgpiAshX}=xURJ_
+{W|p4LIKXtI0ThVW+RWOJWi1XB7d$ppC=?nO4AAM5)mvy+L7D~tkz6Y5zzh!2;)G@x$=*p$QD@6wDH|eS2CWf#AW=9)X0UaSzb?wT#Uo+3b}l>5aB{7)
+e6Wqypxi1V8Vm{33%nf7C_e?0s2D;R8DfJO>}4@sU;u%VI|^M0&e|QAf6KC(z=7|XQ?0T35CmK!O@U%y1|RV%Yb3oYX?;T+R*oU`L3&xq5Sm$5I-3BCk
+p|EkUTZUJ_f^)!Uva_X5fyrb#svd(YGm~m+EoxD#u`bJ0{qRO2Q5q(gptH75{~IY2MEXp<D0=)1o=x8(t=?EZDGQMR4kEp9jtZM2?P=xRU)v6c3nABb4
+=(BJxi)~>NBcJ!2~J>5Tb?9U<N5!45ca1BDtB|<-9Dt2`};E^*srNl?2)bX^A+DG~U+M#GaVjLuF9uaSD>baw?N)&c!Gxsq%QVG}GdgX2_znOD*Rh|B3
+R0^b<9OMY%4x-vCu2n<RtB5{bDjlq6>q5Gf9x6oHVtLrrl4Jj3BH8_<CpL#4)o6_OUD%4`P2)^uHwij&N4kdKVSI&iWXs9(^tL}4zbOI-Ndq69|T6VvP
+f;aCSU1t4)`V5ez3qc`*{8QrPR(9w|nS-6C(AT*c(>=#3p25Nz1-`@mh?M;Xmk|z?kW=u`s0m<3Q+S?6)4;xHu2Ew=KKrgg2$n=S05S6S2tpZ5A9dJu-
+wuY!2s9SQfa*QIe4ij+5;F;;!ZOB3|(H6H5(J?`MyG*7D8iDlR!M@Ypz!xPWhuTpt0X&W<GyMwI!81)q<+z}^6NJDFn4C}tI?_%^yJbTO&`fEpV`^Y|G
+ziG&HH%#CSJWR&&@^2!jm&x>19XCr$O$6ay5J_64)E6ukgTa2`CW1#@Y8_hVS{wd!0i?t=!JI6+EEMBLcjp90b~QhXvxZgz<{xVr6n6Hb0`MAW$n4@Rf
+%;Q3ee$}#Vtg1OlY2fG;JpbNc<hbJM9fDUy^aI9lH{iC**TY@+$;~I$%21&QvWVr6+WhH=uaM&k0$#Y=AzRDR?PTCPGJpKzClVNacRT^1)<H(-qUmEEY
+0Ahy962KcWp~MsWB)AD`aThQtL*w?p36Mk<fMSplxg_z#%8wM&8z^cBpU;OQhqBRb=6+LOTa$lR{234hzRrtj&w&Hpd2KRw*N`nP;7ujR8p{MYh+@t5t
+ce}(SG7voO9?)JNR{r19_YX1Wf_S>b^y<p0X_$_GmFCo>W&|}BOUVI0z{1zCw1&y~LVxJo4DD%Lg{`LLqw>aKe&sfoQkp8?LxuDyGhvD)4o1UQT|Hq@T
+dl+=(_4s3N|L@LwUK5b4=N~V{e?wB=rtw|k=GOiS2|<_rm<pH&dJ?#i0phRwlpi1Q?el&9aG&CyM1)a@D}H+a?jK(sHV#oHhCXou@1=uJ@?iV>Fx&){f
+PHI!%{ScFT_=I9I*Px~7jy8VHQc8|>ps>ln}PFY;I^W7@ucf8g5x$=@?_ivm;1A|>6mM|cda#O1uzj9jT1m?WUEdr>{{)`J=x7YE%)VQ+=Z<UJuf&#XF
+Yqg20dkmSy|pu;H<dH29I0o`D|P__95=}Fz$BPZ`LYY^c*klH|+NC*y=Z}@#O5RJumkb>#Qq%xeJ%uzl@&iar@V!6|q>3i*>%ia^U0G;QfJj<8g>5t&0
+xagO7*Soy^*eSzGQyI6YZzy{CB6wLRTp%dYdufsbS0bTX~&CdS<X*iS25Uuq3Lo0cCZ;H))_r^SyaEu3sq-93l<b6NJ&>Rsot)VhoDbdQ&dW4ml_$?-w
+7I6uc}xv|pWWLoxQrR}EY<G5}!uI;xJPtR7m*y6Ye&ZjG_tzW;IyPqH519eE%#QPta?c+Z`JUo3uoJ68BzLZfn&%Zyuc|ZwSUgT~sykyl1?CRxC`ocRX
+>{0g$H%Bb=DkmdKiR|MAomaYWD;%^>KVc1DKmA=6OR;d?A-R`eIID2as;^Zy)he%oxeEYiNmU8i6|wV6kZ0fy-cG%pdOP*rBRlx@7gg%#)vv?4{cq1%r
+9W1YomH$vs*1L#Z5`Z|E&U^jwI{zar_$4&%qz^d`Zki(xBqrrJYo17PE!WG-0=OXE>&IX;LP!$1#C&t_M175*3<G=(=5MOdZ{67Pe<Htd%4)r(>-+CU5
+mSoO4qg_9lol&Q%TO3H11Y$vwZ7H#g{A%m*9u-EIjiRTtEK%gTFiK{b2jeQSOJ>-#)f4IH7iX80(45VsD(Pusuho=VZ%d@HRxZ6)Q-t7x50lgmJ$Ps-h
+koWjx+!fHPg~@nhTYLdm-IY#Dv|n#Ts|t9>iQqF;yrvpg`Wc{<flgx1(qeo{i(`ODHzBS;T+9zuzvTe~iO0td0;)JElIuFE5+$db0pBB2a&Pc0ggo(&5
+T+sM#5ow~|55V(1)aSL7k;UjJhkB!nqyrx_LTkTNxmG(+G;D$#1LWVA$RHFWzVISW<J%0I!C*AVpuf@p{arg1fzfMX}(PiNCa`*FtC@i?g#E<uz%51la
+&3*{Opkpm|DCeG_c{{jP(KxE{+S+a5BqcJAdc60O^-@2N6O&nyJ)xYI&h5A!fJW{%?&f#&%ZLSLy%^VnH~0QB$IZ{)hxmP6am`B>=hNetr=Pkm@9gz#z
+OD7F$h(qlHz|EviqDI0xt_Pq>L)8^ezsQnD@F2JJ!H<$hkDqPeP(h$OY77=Zc9`>p%cRJV!bSUH1(|H#WUo=I#@6A`W9^TD(Lo=PV>84wk2*;?ZfuhOI
+VF9Cnt|#J!W;%X$>nB?|gskHAOnrr1&Kxi-ad9cVRwd+R`N3*B|M;j?W@XG0kh@&#DyXHUDSLcF69Yf}cJCR`o4CJpmb<nx)}E8-G$4%=GYfy}RAJQ~G
+3WUlK{IogPsFM1tqmAeVPk!~NHnW44a<DLQ?oU3oU0mK~H7eYwW@^<C0Jpam`VB8KI`!b6L*8luZsDKT5tQywJ!gSnv+QS_I5p$ht^r=RX#-F^D_`svf
+dpB~=5{rU5s9>0A4^WQ!_ez?1+2xcVf@#Ql}nLj-~J=_bG@LDN;gB){~Ty|OIMjm-_0@=QHx=0Z(OA6aG;K#$gL$|jd?#(NW^*Qb(xu6Pci&HN?T5UH4
+x&F8<99Kg4|CUoe{Nu~(_xFE!_-otaE1_EY^8P<5R9bxQpB~;n;N|c&3Q>Lmg(xQ!qO29>yD3C|o<ig+6e1reME-A3h+V1a4@*3u5b=5`PCE)wZ&L`jJ
+VPPe@)8OW_rKF9m`_08>yIDbeR%r}#5Bx8Yc9ec!8sovpFZEW<Nfd?=Y5;38sd5S{O<F+#}Dh9g5+O>wHn5IDR}ecCc4Z6U3&LSkKNJP7vf7>ZUWXk04
+wC7mmpi~ICRGAop5l}XI=7(wJ%u5Nc~D*RA=1JS%;C>`_{k<2X;5%Z{Bf(=hjgCI@j=g4RSVal#~We18AfK<@d~bZ93<@;Prnj>TCZ{0tPbYckH4(5&x
+TA#QD3jkpX-8^{bh(_LQ}!tUYDzDQizzd&=5V)}FHVl(na<J!S1FYfo8w%Gy)bp0f6owWq8-W$h_zPg#4)+Edn^vi6j<r>s3??I~+dS$oRbQ`Vlc_LQ}
+!tUYDzDQizzd&=5V)}FHVl(na<J!S1FYfo8w%Gy)bp0f6owWq8-W$h_zPg#4)+Edn^vi6j<r>s3??I~+dS$oRbQ`Vlc_LQ}!tUYDzDQizzd&=5V)}FHV
+l(na<J!S1FYfo8w%Gy)bp0f6owWq8-W$h_zPg#4)+Edn^vi6j<e<!l`uABgluV~dY3hdf8wbg8>J{s4yujRZ}yyPA{>y&SI+jhLIOq)(a{_Rk-#+H$)3
+2ln)=G)@710fkD5MqROup94a7us2CXQox{wqflswbhFzwt2S<(vl69JrOOWwlj?Yw2coYwFPL*y)9O|sWzK-gKe{0N^V64{|+!Kb#8mv5?9OpZQ0uHH{
+jF`YAZBtHf=N7Qn$lYOpzU^OaEu(pWZ!u`21R`;Nc%2-Td?PuIiq81wDZ(aG+Eg(cI>$|5A1ix=We-q^g)x!3aJ-et!M_?o|rq>wf_6JtFA^s{jB
+```
+
+</details>
