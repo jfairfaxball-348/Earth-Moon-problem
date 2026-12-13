@@ -49,3 +49,17 @@ for d in D:
  print('Verified native plate',d['tag'],L,'single-restoration K9s',Q0,'slots',len(d['slots']))
 assert len(D)>=3 and hard_free and shared and slots
 print('Verified native plates',len(D),'real positive rail slot poses',slots)
+# The disjoint-hub slot (4,5) gives a true one-gap-restorable interface.
+a=next(d for d in D if d['tag']=='K6-Moser-1')
+assert any(s['slot']==[4,5] for s in a['slots'])
+original=set(map(tuple,a['edges']))
+for x,y in map(tuple,a['flags']):
+ p={u:u for u in range(13)}
+ p.update({x:4,4:x,y:5,5:y})
+ Q=[{e(p[u],p[v])for u,v in q}for q in a['pages']]
+ assert not Q[0]&Q[1] and set.union(*Q)==(original-{(4,5)})|{(x,y)}
+ for q,r in zip(Q,a['rot']):
+  rr=[None]*13
+  for u,W in enumerate(r):rr[p[u]]=[p[v]for v in W]
+  planar_rotation(13,q,rr)
+print('Both one-gap restorations of the actual (4,5) slot replay planar.')
