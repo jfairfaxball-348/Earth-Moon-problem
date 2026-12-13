@@ -1,0 +1,7 @@
+# A real guard edge reduces the native fallback to two routes
+
+Three actual **35/175 or 35/177** biplanar graphs restore exactly one formerly omitted guard contact on a matching-centre root that was physically identified first. The checked source has five full equality patterns in nine colours, in the order (exit gap, missing contact 1, missing contact 2). The new actual edge deletes exactly two, leaving `010,100,110` or `001,100,101` depending on the guard restored. Thus **one of two real routes must be active in every nine-colouring**, with no assumed inlet equality. There is a checked genuine equal-end word before each edge. All three graphs still require exactly nine colours.
+
+The compact alternative also accepts a genuine restoration. A **31/161** graph adds the actual edge 7–9 and a separate actual cross-child edge 23–29 to the independently checked 31/159 quiet tree. The former changes the full ordinary-nine root projection from four patterns to precisely `010,100,110`. The latter cuts actual words (its endpoints can coincide without it) but does not further reduce these three root patterns. Both have explicit new planar rotations. A full proper eight-word and literal K8 show that this compact chart is still exactly eight. Directly restoring either of the other two comparison edges would leave K10 minus only one edge on the ten root labels, hence a literal K9; the remaining alternatives need a different kind of interaction.
+
+Run `python -S replay.py` and `python -S compact.py`. No lower-bound change.
