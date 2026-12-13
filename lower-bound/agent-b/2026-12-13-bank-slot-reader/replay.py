@@ -36,5 +36,21 @@ def verify(d):
   word({'n':n,'word9':w},F,9)
   assert w[b]==w[int(k)]
  print('Exact-nine native sparse reader, both possible outlet hues',n,len(F),sorted(T),len(G),ct)
+def target(s,d):
+ source={tuple(e)for e in s['edges']};T=d['old_interface'];V=set()
+ X=set();A=d['probes'];assert d['n']==43 and T==[2,9,3,5] and len(A)==3
+ for row,b in zip(d['maps'],A):
+  M=dict(row);U=set(M.values());assert set(M)==set(range(17))and len(U)==17
+  assert [M[x]for x in T]==list(range(4))and M[16]==b
+  assert U&V==(set() if not V else set(range(4)));V|=U
+  X|={e(M[u],M[v])for u,v in source}
+ X|=set(combinations(sorted(A),2))
+ assert len(X)==243 and V==set(range(43))and X=={tuple(x)for x in d['edges']}
+ assert all(e(a,b)in X for a,b in combinations(range(4),2))
+ word(d,X,10)
+ print('Abstract exact ten with common real K4 and a probe triangle',d['n'],len(X))
 if __name__=='__main__':
- for q in json.loads((P/'readers.json').read_text()):verify(q)
+ rows=json.loads((P/'readers.json').read_text())
+ for q in rows:verify(q)
+ z=P/'target.json'
+ if z.exists():target(rows[0],json.loads(z.read_text()))
