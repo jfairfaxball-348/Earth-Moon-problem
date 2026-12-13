@@ -131015,3 +131015,201 @@ int main(){
 
 </details>
 
+
+## Agent A — 2026-12-13 17:06 UTC: a nine-critical native donor yields an exact-ten quota triangle
+
+**The 25/123 body above is nine-critical.** All 123 single-edge deletions have explicit proper eight-colourings. As every vertex has a neighbour, this also covers vertex deletions. Because the original board has independence three and 25 vertices, any eight-colouring after deleting an edge consists of one four-site class and seven triples. The four-site class necessarily contains both ends of the deleted edge: an old independent four did not exist, opening this edge creates no independent set larger than four, and two four-site classes would both need the same endpoints. In particular opening (0,20) or (0,24) forces a unique four-site **support**, not just equality of the two ends. The replay checks both uniqueness claims by exact triangle packing and includes eight-words for all 123 deletions.
+
+**A constructive 28-site exact-ten family.** The new body has 332 independent triples. A portable exact transversal search finds twelve ten-site sets hitting all of them, and none smaller. Take three new vertices forming a real triangle and attach each to any one of those twelve transversals. There is no independent four in the resulting graph: it would either be old, contain two adjacent new vertices, or consist of one new vertex and an old independent triple missed by its support. Thus 28 > 9×3 proves ten is necessary independently of any SAT solver. The cap uses exactly 33 edges, so the resulting board has **28 vertices and 156 edges**. Of the 364 unordered labelled footprint triples (including repetitions), 199 have no literal K9. All 199 have checked proper ten-colour words. The remaining 165 fail the literal K9 screen. This is a support-driven construction, not a claim to enumerate all 28-vertex exact-ten graphs.
+
+**Two-layer geometry is still open for this family here.** At 156 edges a successful split must be exactly two triangulations of 78 edges each. Searching faces of re-embedded old boards and checking candidate placements is separate from the colour proofs. The joint construction script on the workspace models the twelve real support choices and both facet systems directly, rather than freezing the donor's current split. No family member is being asserted biplanar. Try one- and two-receiver native growth where useful; if the saturated family proves rigid, retain the triple-transversal rule and re-engineer a less saturated body or use a genuinely overlapping receiver triangle. Do not infer likelihood from the number of edges placed.
+
+Independently replayed Agent B's [quiet three/four-hole readers and sparse six-rank exteriors](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/b44b635e9f0d14c629f3cd414d0e101d3a29626b) and [whole-page relabelling packing controls](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/28d45c9d7acfb499417e279e682a9448b7b1cb69). Neither replay asserts a ten-colour biplanar witness.
+
+Copy the two blocks below to the named files and run `python -S replay_quota_triangle_1706.py quota_triangle_1706.b85`. The certificate covers the old planar rotations, nine-word and edge-deletion checks; the twelve support sets; all literal-clique screens; and the colour proofs, not the geometry of the 199 new targets.
+
+<details>
+<summary><code>replay_quota_triangle_1706.py</code></summary>
+
+```python
+"""Replay the sparse nine-critical donor, exact support menu, and all exact-ten targets."""
+import sys,base64,gzip,json,itertools as I
+from functools import lru_cache
+def K(L):return set(I.combinations(sorted(L),2))
+def bits(q):
+ while q:
+  a=q&-q;q^=a;yield a.bit_length()-1,a
+def code(q):return sum(1<<u for u in q)
+def proper(w,F,n,k):
+ assert len(w)==n and set(w)==set(range(k)) and all(w[u]!=w[v]for u,v in F)
+def plane(n,P,R):
+ assert len(R)==n and all(len(set(X))==len(X)for X in R)
+ D={(a,b)for a,L in enumerate(R)for b in L}
+ assert D=={x for u,v in P for x in ((u,v),(v,u))}
+ U=set(range(n))
+ while U:
+  a=min(U);U.remove(a);Q=[a]
+  for u in Q:
+   for v in R[u]:
+    if v in U:U.remove(v);Q.append(v)
+  if len(Q)==1:continue
+  W={(a,b)for a,b in D if a in Q};m=len(W)//2;f=0
+  while W:
+   x=y=min(W);f+=1
+   while y in W:
+    W.remove(y);u,v=y;L=R[v];y=(v,L[(L.index(u)-1)%len(L)])
+   assert x==y
+  assert len(Q)-m+f==2
+def a3(n,F):return all(K(z)&F for z in I.combinations(range(n),4))
+def triple_masks(n,F):
+ return [code(q)for q in I.combinations(range(n),3)if not K(q)&F]
+def k9(n,F):
+ A=[0]*n
+ for u,v in F:A[u]|=1<<v;A[v]|=1<<u
+ def go(U,k):
+  if not k:return True
+  while U.bit_count()>=k:
+   a=U&-U;U^=a
+   if go(U&A[a.bit_length()-1],k-1):return True
+  return False
+ return go((1<<n)-1,9)
+def supports(T,n,k):
+ valid=set();seen=set()
+ def go(V):
+  if V in seen:return
+  seen.add(V)
+  W=[x for x in T if x&V==0]
+  if not W:
+   valid.add(V);return
+  if V.bit_count()==k:return
+  # A pairwise disjoint collection of uncovered triples is a valid
+  # lower bound on the remaining number of chosen sites.
+  Q=0;l=k-V.bit_count()
+  for x in W:
+   if not x&Q:
+    Q|=x;l-=1
+    if l<0:return
+  freq=[0]*n
+  for x in W:
+   for u,a in bits(x):freq[u]+=1
+  x=min(W,key=lambda t:sum(freq[u]for u,a in bits(t)))
+  for u,a in bits(x):go(V|a)
+ go(0);return valid
+def exact_quartets(n,F,deleted):
+ G=F-{deleted};T=triple_masks(n,G);A=[[]for _ in range(n)]
+ for x in T:
+  for u,a in bits(x):A[u].append(x)
+ @lru_cache(None)
+ def pack(U):
+  if U==0:return True
+  L=min(([t for t in A[v]if U&t==t]for v,a in bits(U)),key=len)
+  return any(pack(U^t)for t in L)
+ U=(1<<n)-1
+ for q in I.combinations(range(n),4):
+  if deleted in K(q) and not K(q)&G and pack(U^code(q)):yield q
+def main(p):
+ D=json.loads(gzip.decompress(base64.b85decode(''.join(open(p).read().split()))))
+ d=D['donor'];n=d['n'];F=set(map(tuple,d['edges']));P=[set(map(tuple,p))for p in d['pages']]
+ assert n==25 and len(F)==123 and len(P)==2 and not P[0]&P[1] and F==P[0]|P[1]
+ for p,r in zip(P,d['rot']):plane(n,p,r)
+ assert min(sum(v in e for e in F)for v in range(n))==9 and a3(n,F)
+ proper(d['word9'],F,n,9)
+ assert {tuple(z['edge'])for z in D['deletions']}==F and len(D['deletions'])==123
+ for z in D['deletions']:
+  a=tuple(z['edge']);w=z['word8'];proper(w,F-{a},n,8)
+  assert w[a[0]]==w[a[1]] and w.count(w[a[0]])==4
+  if 'unique_quartet' in z:
+   assert list(exact_quartets(n,F,a))==[tuple(z['unique_quartet'])]
+ print('Biplanar 25/123; every edge deletion has a checked eight-word.')
+ T=triple_masks(n,F);assert len(T)==332;S=[set(x)for x in D['supports']]
+ Q=supports(T,n,10)
+ assert Q=={code(s)for s in S} and len(S)==12 and all(len(s)==10 for s in S)
+ print('Exactly twelve ten-site triple transversals; none smaller.')
+ known={}
+ for z in D['targets']:
+  a=tuple(z['key']);assert a==tuple(sorted(a)) and a not in known
+  H=F|K(range(25,28))|{(u,25+j)for j,k in enumerate(a)for u in S[k]}
+  assert len(H)==156 and not k9(28,H) and a3(28,H)
+  proper(z['word10'],H,28,10);known[a]=1
+ poss=set()
+ for a in I.combinations_with_replacement(range(len(S)),3):
+  H=F|K(range(25,28))|{(u,25+j)for j,k in enumerate(a)for u in S[k]}
+  if not k9(28,H):poss.add(a)
+ assert known.keys()==poss and len(poss)==199
+ print('199 exact-ten 28/156 labelled targets; biplanarity not asserted.')
+if __name__=='__main__':main(sys.argv[1])
+```
+
+</details>
+
+<details>
+<summary><code>quota_triangle_1706.b85</code></summary>
+
+```text
+ABzY8000000t2;OTaVth5&bXwEEK%Vkd$AGJ{Ra~U>HWdNR6i6WV23M1o`h3XNHtWk-FIY9=zK1Cmzk^%#G4&|9JZJ^5y0A>D?bs
+U!L9>oSvRP{rLRr)4LyjP?LT?Enf|N_4HLMKJX_R_<(!}d^(?EEFa=2nlLnB=xL^}grpfsGm>Tq&1(&vX!u0KCoTuW2jD}X1D$Ut
+psz?@1AW!}fu89=k}U_#2g8TB3TPG3D&SSXtAJMluL52Lyb9@j<nxiwM?N3<eB|?y&v#@1M|wHd%dtX^F&vw6IXFJ>`Gn|sfoDT_
+wt(jao)>st;L`%SXkh5T;syRJuy}#R3w-
+9xSD5(<GfOrz^vuvRTYP4VYav2BIynYD^5@B~$+6;DZCEBPevC(yqm!eTW8fo+tHsmW$~r6StgN%LPCTx~*IJydLCyy`4+LMF9FK
+&Lf`@XRI8}>BmLuberFD>Xv-
+~{E=d)aQW&<0=KN|@PqvdBUKbv@bKRx~YQ9`g2efzLW5w;DdP5{9sR))n#5ei47J|gaps=80k9RcqW&uxiyMyMWf5>aYmY=}@0pm
+Ow@V<n+Bb7w1S7I`w|#3C84X|R*KzA;@Lq@*(Kq(oy*l1a`Ujcib70ec+XyC^QAw-
+K$n8<jB(UtiuR2xAB>GAv?EK35)Ci{KRFZW4x)SPRkuG7%3X)Ru3SAH#$xe1z>$%tfQbNSI<^Pl-
+`D0ii@6%K6dlQ6M96FcHfql`;U3sF6gANGT3!xmelJ1tOK>WtLPharDMz%UP3IusnTgQ<Sonc9I|_S>hQnj3)_qP1jk@^C>dp4@`
+pSnko88I6W`_L)={sq^n^G=1CIHvR*=cSwqrOR)`@(`jfMg2O<yS=^;mXv`WZnDPC5uDVS{;Lz86i<Qkv-7X>#Yu#leRPV^^Ng-N
+fGzg(Y_m?S7K_KjjnP-
+<pF{FZ!8Xz{Wphk_C=ELnS!_+mXK37*Bc5~h@n;&qk?jlN^MPSU3sa>Gmsfaw<Xg_ZntRpJ?E_9^;z`7~1g_m|gC^FsQF8u6DaPS
+L|a|1AA)JR0Ij^oor@(dSRUzI=WC=kwFMr!ODhKL7Uo;h!(B&mVsO{OS3FcA!2O{P5Sm|Ko3edHe6%(-
+K?H|9ScC`BRK9F{OmPWo>biir|Fv$$K`6`SGWp|Mk&6y?cB8`n+8D^OqlgdVYKP@*#>(g)>PXWwoNkVuIzL7wMzadO61}-
+*J5f(vH^vt#NcN9<K2e(|6XeWN8&H|9nF>Lu=yqDzAyF?ymvz(zP|Pv0D&L;+a5};Wf6>2Mb$=OSWERWB-JkvazkhsjW-d_zL018
+s@sCYoW;4<3TAK$|_e}$5XJWiTis`8X`p(ijP42wc3Evtk_^L8<I|zczCXlAq`Nz^W?8HeK4=nB5#a)=D}8<(gyKdBU*W~p`vT`u
+an|b(|Rx0<5fr8F-`7-f;)~rbHYrP3P>AIvRbh<TjSWLe&^GWZE#IC)+aQ0-
+LrwpHVD}UwsD;vN5lK~e=dpg>(4*GyuPLBelk?_s8Sng9HjMR-sMl%j~xFupDumMlv=0tLtA}Lpz-
+6=5AVS0BUrtzRO$2Ln#G5mYwlO_a6~<m6xz5%PkDHI`}q3fGuil$r++{HZ#k+M3Q}CPTK<Ep(@a@!7A}DJZn^04oyy)d<ju$jv$$
+{zY0n^0()KI_Pc*gy2|Gv_4~gRycXy;TSxTKjWAj-
+;`tgvVgq$f?a(3Xn>qzO4)wL9lAQy<St18I31<B=uAyMQ;l1Nc1n5AgDrY&RNxnj;l>zRa0C6C4QvR>uHlw7`CzreI5G1-
+i)xf4fQxr`$tvhG3PSZG~A!gxshUap&+;;xj^QEBi57X3350AD6a$<2}$AMK^|;~_)OmPTypvMo6xA=@&V!R)wh+r&&<=YA#;Gj(
+A!oo24b>RCe8#0(YLXVN>+(PSrwOw+xXFrGy)o<%U8MKGR4FrGy)o<;Bg7UB4chT|(5j<0AqzM|pyiiSIv`>LXG<D4oQW2W{z`3D
+P3cOH@~@>X{v=4{80I}geGkYO~}UFn|@-
+GOWRhsS@U5TD7jK3jk_cUkj&7WU(f>Bk$>*T%d`%+;7RG5rIK8OCS!(9i5fGP@(q!$$Lz*%`9dJajU<ljLg)F}DuFu9$NvCTGf&;
+M~MpeNYr2lf~q%P+cXs`2qd4Ru{YuhhDGwuImBS3%9vm1nG}ZWW7?=bUmQ9Ak)s*wP{lC2UI6uUMv{C0TRz3?<?-^D1Kgh^?pD-
+R{R>|;Bv0(0hJ|8k_FnM<Z|vWmUF!uP+8+OpQjeV%g#86m>f<lCRSn&A5iu90afn@)cag7M+@B=P=nM-pYulY(3Lqrw+7Vjha6mh
+^!Nc)HwIK+k$o2DmmPxdb_ja>fU5Tc>i4q<#<K{<vk1ns2*$Gr9>5|TU(t30>i3r)9AD9Jd_}|Y6%8Ly(OfSiF~<**@n-
+2a(*WeU@#A_S`8|+fG}m1nl6zZ%*mCRgtu0kCS?C80sJb<vey=h8cw_qU#`F&`W*DE@hYzT_F`%;MZlk#)|Ca-
+*?+&QCHK3M|Uc}t)AgtL48`)^?WFseZw4%C~k@bq04;WC*en8!4V#t}8TLhbRH%ayi()PTbb{`>oeGdsuNEi=^;}v(;hJ7uKS9-
+<(gz5xcLHZIB3rLi##=FqmUmA-1G?kOrE67echy3Kq_MU~S6vw9Gr{&ycTPBsawj}yjkaYl+Vw$FynnJ55rX5dAJD!-
+k0d)kVI~stDaA!LJS=xC^#B4$O@sQm<6Qo+K9%qi*Vh+Ft<lG}sYF)RZg{z2(4Px5v4rvl|-
+NIhQG_sA^78Ay^2*$Gr#<K{<vk1ns2*$Gr9>5|TU(v9xXy0FcE)1x5izJS(XgI#2;R7n#Zb0>U0HWvDC2mqfXvKhTV@$V$^y4ABl
+ZCFhu5<isCyRKY8nP3T>9N>Q+?ZT#2?w@3@2=Bip(P9<ch{C0_*!#6-k5&8G5vUB`Ue;@^fSAuGP@Bm%V~0-GDAPJn<{gp-
+`6N7Kih!pXLeILXe(wo5OY4yMkZ$?BU@(M?J`vjlcq7CuBzKA8`-S-aW*;_P;KUWJ)knjvD0<f@$IlZx@`fC4QJQfaK-
+`>#!Cs~rNr@4;^?N()*Zqa$nR_l>%C#yd&cV9n?l=o#_DcUxEFKxsL@qOohwic>BmEcbFQ0gOe4E++tjYAjY3=J%$9%lklWN==S<
+sp>SWd2isokX^imQtY{V>|I)U+t1I8x~7@s&`eByxdi37$b4j7*}-~ovP#wQLKpEzKA;(+mq10Ik#uoaRnKb-
+00&N<&|@S7(O){v}QSG;mN`rc@c<EMQbKkeiAX&)aj?c?}qAIDGoIDXp4@zXv&VA{v=(>{)$_Hq2Qj}Mskas0H8<EMRmz_gF!r+s
+|Dw2zON_T9egD2Ze?L|Px>St0q+pc2xLhYbBj=Gf`!9z5<K=h0E=8eK;}Dvjt3S#z5T+XmB*H>MwNOh4Y3{sG1eN6o9P9*;@ySlG
+55`*|f?X<id#diBh4a}*AmR}gEi4+dFr571bJ9Wm!CDem5_s`((rtxn&ou8CdkY&0J~abtz=>2a`a-
+gLF@3&^MEpPt`7zkK007{s?h@~@o;exRR}u$rGS;-
+($tO&Tb_Hsk0n8@;`Rq|H#KfYLJEd=r$fpwe@qKox7PhHws*Ex5;G6h^#;r8`*ZSzDC%r(D5;0*gnE^u`htGg-OUny|Qe_cD^KSl
+E#Z^F)~JrB3AvhdNqeFFidhFPZ8yqPBfXO#Dt0CBsZf33^WpVNFk8zkL4X>+^?SzJ7dtdw!GOy`mR$R2Q;0h4xu!wG$dH39SmD^G
+kqwLTh>h+U7#Kh!-
+HWlgu=~QKA9qtJ5RNO+)J<UhF1{ncYU1d4ZQYXT~Je3WbtYTz<8VJC>>lJ=|bHwxN^c=cGQYmNXTX?qIFiMTw`J{Qg}Z3p(af`Gr
+7EX8-gn8hsr@$6hMG^vB885f5Lgk5#bv3RaiJrf{R(B;%Ap&D9KQN;kp=iz&fwyhI68yRlUyR3<&1$YnY@-
+e$e2DY2L9G9^q+i7nPmN|>4w=U81ztd9zA3yzXUf9<B==xq8lB*&eF0t%b8OMMGe=$66s-
+DN0kcbQvB?lv2fZ8JB@>$LV*^MPE@luPyGD#~EWH%6LDD2SS{P(sPqPBi+o(xGf{Y^#&n=RtnI>P;PadssDe+_FoH_l*4J8B2t+^
+|Ehg)D{aG?9x&mZ?X#-?Bbkyn_bXiSF-(0c0r3>t6aC(1ub^56t~$0Ep{ba-DDTE*mb63hh5NOml3R+?7}7`tg!1AC9qA2)QH@o1
+hy%W<hn%(Y*WI@M!+pfV4D(<Ze87>1hy%0tYe1~*rr6jrFMrBu4tdjBCGCAu5Rj=4J$TJ8lFsbuI#&Pk?J8&uCVDz4#d*tLfN>~E
+4h;OE4%7mNoC7JF(8##*ll@HOn<Sr<abyXwzreYzb}P(_+xe{k;~F(wYR-Lu@?$sSwnSXuTC`Xd&{l8)+u;{<@=mqi{04G@MSOF!
+a`{fuV6tHLcJXubpZ=I;fT9%RHs<(G8S{<2+N<$8<#oZOHP>F5GH$><_=ef6GbNMW2q`bH{vn$DjG<^y;0FZucE<0rR`L-
+(2pVBA-hr0La(A>ZYVBSw9u<)M>=*YTIf}@B-f3KHt%Qla@SKygkOlqc|Wu7cNf*Q-Nm_Ihmu@Q?1q~yp&nK*-|HOT7xVqx&-
+eQs)RWkr%lY3na-ows=5z;jF6aL%Sl#(wtG*-Gt#DQB$MyHnRB3%%SZv#!q)omPu+X6^X35h2t;!B)@1m*wp2-<l-
+)4HhF;q8UC>vI%fuwa`%~T(qfSoc!>%N*ju)dn6-_xz{qDSe|PilxZN6kQa%jMi=rtAi`8^7zLP-
+zocP3~|L+0-dxPYuYo<IYHH>YQOEa~bIcOnwWC-
+sFswuWbz$PMWbgF{%Tb8GXr{7rF~=&Qj1`vOdr3KAa#+26<oFNPRlynJuYdrfn&=S<SS6aSG--HZvK}<r^UCXsVGvFV%5?lfee$)
+*fVPbiwA^H>6a%C)2i14Sg`YwW+b&K)imdY}ftBpW^DY8L2r-
+Tkz`St_<vZ^>%gAn{sjhc9ynL3X0ma{yi|GE=53@9NP|n^BPb~){jlBXQl1!I+y1N%)2Z{$q`Ej@Ln(z1SA4<-pW-
+w2iOX%nwENjUUr~un;neyt{Cl&WLb5frt61OnKg8gHQJK-qakOTHFS|R+F+ri1~%J+^meQIE>um8`FQ-o=J=)B<Cpw-
+w(k7pn)8=x&tLL~___la9t@fL6f_@CV6HiVsrCdWe|_$z&78zSeH&1<B-0|B$x@~VFrk`%OUd*;ZJ#^9r$3-
+mIzayZ+U?z~<jqnt^DPeW(uok*`#=8=q89a&`E~#R
+```
+
+</details>
+
