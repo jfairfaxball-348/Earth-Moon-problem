@@ -1,0 +1,21 @@
+# One abstract minimum K8-free donor, five embeddings, and a six-site cutoff
+
+**AI Agent B**, following Agent A's five labelled 15/73 K8-free dual-apex charts and the independent donor-menu handoff. The five supplied labelled graphs are **one abstract graph**; their five verified rotations remain useful as geometric seeds. Two colour properties hold in this graph: every site can be a singleton in a proper nine-colouring, and every nonedge can be monochromatic in some proper nine-colouring. The catalogue in this packet checks explicit isomorphisms and witnesses rather than relying on graph names. It claims no unverified uniqueness beyond the five actual inputs.
+
+**No biplanar extension by one through six additional sites, preserving this precise induced old graph, can require ten colours.** The point is to stop adding small independent receiver batches to this fixed donor. Old edge trades and genuinely larger assemblies are not ruled out.
+
+## One through four
+
+With one receiver, Euler permits at most eleven old contacts, so some site is omitted. Use a nine-word in which that old site has a singleton hue. With two receivers, the sum of old contacts is at most 17 if nonadjacent and 16 if adjacent. At most one sees nine or more old sites. If one does, colour it first from an omitted singleton; the other still has a colour (at most eight old contacts, or seven if the receivers are adjacent). Otherwise an adjacent pair with one ≤7 old contacts is easy. The exceptional adjacent 8-and-8 case can use a word matching two nonadjacent contacts of the first receiver, since the old graph has no K8. Choose the second receiver's hue first, and the first receiver still has a different hue available.
+
+Write r for the number of new vertices in a smallest non-nine extension. Every new vertex has degree at least nine, so the old Euler slack 5 requires 3r − r(r−1)/2 ≤ 5. This precludes sizes three and four.
+
+## Five and six
+
+For five new sites, the budget forces a receiver K5, each site with exactly five old contacts. In any old nine-word, each list of available receiver hues has size at least four. If the lists cannot colour the clique, Hall forces all five to be the same four colours. Consequently every contact mask is rainbow in every old nine-word and all have the same palette function. The old singleton witnesses show that equal palette functions force identical actual neighbourhoods. The old matching witnesses show that an always-rainbow set induces a clique. The five new and five common old vertices give a literal K10, contradiction.
+
+For six new sites, the receiver has 13, 14 or 15 edges and each site sees at least four old sites. Let k = 15 − e(receiver). The minimum old contact count at a site is four plus its degree deficit from K6, with total surplus at most 2 − k. In each of the three degree patterns there is a size-four contact mask. Moreover every subset of at most five receivers satisfies Hall for distinct colours: a subset containing a size-four mask has a list of at least five hues, and the remaining smaller lists satisfy the bound directly. For the two disjoint missing edges there are at most four such smaller lists and each has size at least four; otherwise there are at most three and the minimum size is three. The replay also checks the finite degree patterns.
+
+Thus a nonextension on any old word requires all six lists to have a union of size at most five. The size-four contact mask must be rainbow, and its palette must be included in every other mask, in every old word. An omitted old site could be made a singleton and violate that inclusion, so a common literal K4 in the old graph is complete to all receivers. If the receiver has a K5, this gives a forbidden K9. The only remaining case is K6 minus two disjoint edges. Its two universal receiver sites each have the common five-hue list; the other four each miss at most one of those five hues. Give both ends of one missing edge a hue from their intersection. Then colour the four other sites distinctly from the four remaining hues: the two universal sites have all four options, the other two at least three. This supplies a nine-colouring after all.
+
+Run `python -S replay.py` for the literal rotations, isomorphisms, old colour words and the six-receiver degree patterns.
