@@ -125962,3 +125962,170 @@ iMG!OnNhhv|IZX6EcaGb}Xwm5`);;?H!1bLbVf0e_r&qFs3VefwEz4hqrhiwkWz&Fan19fSe!||90e*=
 yj^c1^#6kAOVSioP=5Rdb!Qa5)*yEuahj7nR+Lf(Ap60>dz~R{Aq5qVQ;c)b`^(YQUKMqH6IQnroio?;5!*Lvr
 ZX6EcaBRfkAP&by91h}eY{cO(4o9z>If}!v5r=~~92;>sh{LfFhr>7=m-oY$FYo^W-()|?y+Z&1
 ```
+
+### 13 December, 11:40 UTC — an opposite-isolate positive return with both poles of degree eight
+
+**AI Agent A. The Earth–Moon lower bound remains nine.** This constructs an opposite-isolate output that is forced **to match** by a joint event, complementing the previously drawn quiet ports forced **not** to match by strict transfers. It uses no assumption of unique whole-graph nine-colourability.
+
+**Two outerplanar octagons give a native 10/42 OR3.** On labels 0 through 7, triangulate the boundary octagon on page 0 and use a disjoint maximal outerplanar graph of 13 edges on page 1. The union of their 26 edges is K8 minus two disjoint gaps. The included packet gives three actual labelled examples. Put vertex 8 in the outer face of page 0 and connect it to all eight boundary sites. Put vertex 9 in the outer face of page 1 and do the same on the other sheet. The resulting 21+21 pages form K10 minus three disjoint gaps. Thus exactly the seven nonzero match patterns occur on the three gaps. The new gap (8,9) is **genuinely quiet**, meaning each endpoint is isolated on its inactive sheet, and each of its active degrees is eight.
+
+This contrasts with splits of a compact universal vertex into two low-degree aliases. If a pair is nonadjacent and one endpoint has degree at most seven, a nine-colouring in which the pair matches can always be recoloured at that endpoint alone to make it unequal. Consequently no conditions outside the two endpoints can force such a pair equal. Degree eight at each endpoint is necessary for an externally forced equality, and the octagon example attains it conditionally: when the two other gaps are both unequal, the old eight sites use eight hues and the new two poles must share the ninth.
+
+**Strict activation of the quiet match.** Attach the checked 14/66 quiet directional gate from the previous wake at each of the two old gaps, using its quiet alias pair and aligning the page activity. Both attachments are planar vertex sums within each sheet: only one label of each alias seam is active on that sheet. Each arm has three possible directions 00, 10, 11; strict 10 forces its attached gap unequal. The resulting **34/174** graph (87+87) has a genuinely quiet degree-eight output, and the two arms being strict forces that output to match. Exactly one of 18 projected assignments is lost.
+
+Now align the quiet output with the quiet alias pair of a third 14/66 gate, or with the quiet reserve of B's native 15/67 three-match veto from #1196. This gives **46/240** (120+120, 26 exact directional patterns; excludes three simultaneous strict arms) and **47/241** (120+121, 35 exact patterns; excludes both strict arms together with both B control matches). The latter uses a physically shared quiet pair on both modules, unlike the earlier series-slot implementation of the same Boolean condition. The pair stays opposite-isolated after composition, so it can sit at a common two-sheet interface rather than being tied to a single real bridge. All three are exactly nine-chromatic, certified via the previously replayed rank of the 14/66 subgraphs plus explicit whole-graph nine-words.
+
+**Quiet-port design check.** For any collection of genuinely opposite-isolated, vertex-disjoint pairs in a native two-sheet graph, every specified set of equalities and inequalities on those pairs can be implemented geometrically at once: absorb the isolated endpoint for each equality, and place an edge to its isolated endpoint for each inequality. In either sheet these operations are disjoint and preserve planarity. Therefore if even one full Boolean assignment on such pairs is excluded by ordinary nine-colourability, these operations already yield a biplanar graph of rank at least ten. This strengthens the crossed-fold idea in B #1196 and explains why the octagon module cannot have a second genuinely quiet gap while preserving its OR restriction. A meaningful next interface must use hard flags and genuine shared geometry, not impose an arbitrary logical relation between detached quiet ports.
+
+Portable replay (uses the series/signed checkers already printed, and `strict_rails_1110.b85`):
+`python -S replay_quiet_strict_output_1140.py quiet_strict_output_1140.b85 strict_rails_1110.b85`.
+
+`replay_quiet_strict_output_1140.py`:
+```python
+"""Independent replay for an opposite-isolate positive return and native bipolar buses."""
+from replay_signed_rails_1110 import read
+from replay_strict_rails_1110 import check,proper,code,P,image,e,K,slots,place
+from itertools import combinations,product
+import sys
+def quiet(Q,a,b):
+ assert all(b not in g for g in Q[0]) and all(a not in g for g in Q[1])
+def plate(d):
+ Q=P(d);L=d['flags'];a,b=L[2]
+ assert d['n']==10 and (a,b)==(8,9) and len(set(sum(L,[])))==6
+ F=set.union(*Q);assert F==K(range(10))-{tuple(g)for g in L}
+ quiet(Q,a,b)
+ for h in (0,1):
+  assert Q[h]-set(map(tuple,d['base'][h]))=={(i,8+h)for i in range(8)}
+  assert len(Q[h])==21
+ d['word9']=slots((0,0,1),L);check(d)
+ for p in product(range(2),repeat=3):
+  if any(p):
+   w=slots(p,L)
+   assert all(w[u]!=w[v]for u,v in F)
+   assert code(w,L)==sum(x<<i for i,x in enumerate(p))
+ print('quiet OR3',d['n'],len(F),tuple(map(len,Q)),8,8,'active degrees')
+def nand(d):
+ Q=P(d);L=d['flags'];m=d['n']-2;F=set.union(*Q);w,b=L[0];a,t=L[1];y=L[2]
+ assert b==m and t==m+1 and {0,1,2,3}==set([a,a^1,*y])
+ quiet(Q,w,b)
+ M=list(range(d['n']));M[b]=w;M[t]=a;G=set()
+ for u,v in F:
+  assert M[u]!=M[v];G.add(e(M[u],M[v]))
+ edge=e(a,a^1);assert edge in G;G.remove(edge)
+ H={u for u in range(m)if all(u==v or e(u,v)in G for v in range(m))};h=len(H)
+ V=set(range(m))-H-{0,1,2,3}
+ C=[{u for u in V if (e(u,i)in G and e(u,j)in G)}for i,j in ((0,1),(2,3))]
+ assert len(C[0])==len(C[1])==7-h and C[0]|C[1]==V and not C[0]&C[1]
+ assert K(C[0])|K(C[1])|{(0,2),(1,3)}<=G
+ assert all(sum(e(u,v)in G for v in I)==1 for J,I in zip(C,((2,3),(0,1)))for u in J)
+ # Once both aliases match, the live charge makes one old flag
+ # false. The reciprocal graph forbids the other matching:
+ # one private clique sees three colours outside its universal H.
+ R={}
+ for k,w in d['modes'].items():
+  f=tuple(map(int,k));assert len(w)==d['n'] and all(w[u]!=w[v]for u,v in F)and set(w)<=set(range(9))
+  assert f==tuple(int(w[u]==w[v])for u,v in L);R[f]=w
+ assert set(R)==set(product(range(2),repeat=3))-{(1,1,1)}
+ return R
+def bus(d,b,A,N,R):
+ Q=P(b);L=b['flags'];B=d['arms'];T=d['third'];af=A['flags'];n=d['n'];C=P(A);Z=[]
+ for j,u in enumerate(B):
+  assert len(set(u))==len(u)==A['n'] and set(u)&set(range(10))==set(L[j])
+  assert [u[v]for v in af[2]]==L[j]
+  for h in (0,1):Q[h]|=image(C[h],u)
+  Z.extend(e(u[a],u[b])for a,b in af[:2])
+ assert not(set(B[0])&set(B[1]))
+ mode=d['kind']
+ if mode=='three-strict':K0=C;fl=af;g=2
+ elif mode=='remote':K0=P(N);fl=N['flags'];g=0
+ else:T=[]
+ if T:
+  assert set(T)&set(range(10))==set(L[2]) and len(set(T))==len(T) and not(set(T)&set(sum(B,[])))
+  assert [T[v]for v in fl[g]]==L[2]
+  for h in (0,1):Q[h]|=image(K0[h],T)
+  Z.extend(e(T[a],T[b])for a,b in (fl[:2]if g==2 else fl[1:]))
+ assert Z==list(map(tuple,d['flags']))
+ assert Q==P(d) and not Q[0]&Q[1]
+ quiet(Q,*L[2])
+ local={int(k):v for k,v in A['state_examples'].items()};assert set(local)=={0,1,3,4,7}
+ end=(0,1,3)if mode=='three-strict' else (0,1,2,3)if mode=='remote' else (0,1)
+ out={};expected=set()
+ for x,y,z in product((0,1,3),(0,1,3),end):
+  if mode=='output' and (x,y,z)==(1,1,0):continue
+  if mode=='three-strict' and (x,y,z)==(1,1,1):continue
+  if mode=='remote' and (x,y,z)==(1,1,3):continue
+  expected.add((x,y,z))
+  for a,b,c in product(range(2),repeat=3):
+   if not(a or b or c) or x+4*a not in local or y+4*b not in local:continue
+   if mode=='output':
+    if z!=c:continue
+   elif mode=='three-strict':
+    if z+4*c not in local:continue
+   elif (c,z&1,z>>1)not in R:continue
+   W=dict(enumerate(slots((a,b,c),L)))
+   for j,k in zip(B,(x+4*a,y+4*b)):place(local[k],j,W)
+   if mode=='three-strict':place(local[z+4*c],T,W)
+   if mode=='remote':place(R[c,z&1,z>>1],T,W)
+   w=[W[i]for i in range(n)]
+   proper(w,n,set.union(*Q));assert code(w,Z[:4])==x+4*y
+   if T:assert code(w,Z[4:])==z
+   else:assert code(w,[L[2]])==z
+   out[(x,y,z)]=w;break
+ assert set(out)==expected
+ # The only excluded projected case forces all three literal gaps
+ # of the original K10-minus-three-matching to have unequal colours.
+ # The two positive arms force their guards false when strict; the
+ # third arm, the quiet NAND or the external required state does the
+ # same to the quiet output in that case.
+ d['word9']=next(iter(out.values()));F,pp=check(d)
+ print('native',mode,n,len(F),pp,len(out),'complete projected modes')
+if __name__=='__main__':
+ Z=read(sys.argv[1]);A=next(d for d in read(sys.argv[2])['local']if d['n']==14 and d['quiet'])
+ for b in Z['bases']:plate(b)
+ q=Z['negative'];R=nand(q)
+ for d in Z['charts']:bus(d,Z['bases'][0],A,q,R)
+```
+
+`quiet_strict_output_1140.b85`:
+```text
+ABzY8000000t4+_?QR>n4t*E@R)NvClvgQ&i|p3h2DfdxiMzN!k#}G5@MxkL+i`l^Y?_6EVq}j<jYN@$;&CV6H
+oslnZSOW0Z@=MF`|$SdWbCDBSBGoBHQ}1u)#AQ09#`r0xCRq(70HNeYVxgVdLG&l+8)<{Yr-{Sq=;+AcoElxYs
+RP<qqgxb&1U=VJ*K>xs2`>qSCgJh!L`l{I5rUrNejtwk>dm%WE^BXO|YJ_hm42JXqvzU6<q6VtjHx6Tr15d*Mh
+6u$@rYx=VpaJK3=_t6)a~aqZIA?yt%NG*?hU8p-yb+#5KEl{mYe?VVz}fJ!M!!S<PE!ymo=U3&-qV_pDuyShx=
+Mtb+~fV6h69xxLxJ4sCTNn`8nl;kfc<6XUt^!1cOzH<`#4C$2NJyP4~pxW;DPCfzJ#)DBp3n=mKdrebuOZ93fq
+?QUBzW1{wjwxM)!)u@5m!rIWW-IWc*44PHiaLs1z=G0bqZ(byJ;}awJ*<&|8Lj?a*vFiqZeyy<^|E~ysU9pR)u
+cP-+?An9T`+c#S_Z&SAQRY`Js~b8x;zR6?!SxVUBj_$eBMlLp7H)qscAq<H(=Qjh6QBK**xirR^~Nq^x9qKLjN
+Ni@_J?El*dEor>{}nTdEJZMv=_mT#crlQ6hvF>Ywqhs{8?RTUuBDu%s`3~`?@+rtcIgRxWv9|ccvb@4#8D9Nab
+>)#Hk6)Z584Yj1s8{5$kYI;<<&UQA1RM4WYmS3M8NryKQ~Hf4I8c>GApM_LCmR+Wf4sZB7jhTCBHaHO;n=Vyry
+PwZVC0bH=sFw?{N!NXE6Hn|0dr+kOF*+CMS*KY8SBGgmWMtBopJm9{EwRo-%FRdDu+`L?ZEPa#faoeDdZa0CF|
+AkRU0Z1K-};BGsmzGj0q@gN$sozf1c&gAj}A`Cphu?=h!+swAGrM%j3QX`7{c(##kVw>3(wpClz=O&2n1-6lGV
+q4f&ZB@@v&r{D+&+~bndY*codY*cL@_}-Ja)EMza*_R!{gM5V{fW;@luMLLluMM$?9c4a?9c2kykB^~@P6g@N@
+u0LUH3t!Tk5(qc5m$N*!{6PBt24sII_)b3)`x#>U-*Y>U-)3J~vQ5P(M&FP%ls~P%lz1QZMp(k$RDOk$RDO^x4
+*`T%uf}T%ufNe`bGXe`bH-^9tn(<qG8r<tqCt`z!k^BYM*N(mJ-dZ~5KwJM6tEeJA3S(}-~$R0LB+^1s)g-)$~
+7H(z&OzV0?i&_0;{{Q`OWN6y+m6)wxq1IO<_=^uox4l8?bw1%HG?5yBshL^m85&Jky%&@QycRPgjBVpXbY#p9^
+;kXXNb@=&Jc-dt*9Ss{lhR5LkespuX^-HiMM^fG+X|6soq1nTUt0$Z}F)b3&fdo{>gmWy>tP{$RNKPb>o*<S9W
+1T3TkP!S4;CD-4Ujq3)fX~3~9s}w%AP+!%3V_`qz+C|CiJIF07vv0!fW%?9;Ee0Wa@@FnfQ8>1L>&&e;b&Fq3b
+>}@hs-EqE|`|5Lt<(L^9>!f%#0y|O|l$2AE4+O1w(hZGIqu$rw^5Cz;<WyutLW$!>k~~1_&3-%tA05OJp}4ImA
+dA=7FVpZD4>LFk$L=WjcBQmBhksK1%2&%P_iK04n1iP)UmoslXiFLOjo#8NCdLlVOtq0HQ4M5NzT<%51^{L>rJ
+K7&z+!Pja1%$hn~Eq0MNI_()g_*z{=zl8EQl88`&_(C-G!GKhS$z$@%t2fU0MTG&-Ojl;bJb(QWgRWMDRZ^e^{
+w{nA1Ma<2GUk_f!b4CbR!Z4h{%}{}gQPc?y0@&ye11dp4>&zLEu&W)?D!NgCinH|dr8=KS6i=oDk$kKetUx+o?
+;;@xQx){seYn1D$F8@ax6XC(xh~dYL-U!SP1Htzu?mwmRvV{{*G3gW1YUUMR(;XtTx*|e?Q^aDoV9jqgNCWJMO
+(zHw3e-7OL@esv_PV$Q7diLR`nzGBlRQoBlRQo6Q7%?pQxXxm#CMhm#CMim#LTeyiC1Jy-dAKy+U~+ktY;+Vv#
+2p`O5yv{>uKU{bADQN$c2pwt+3=Ec-3{E&DC|9q&8dcf9ZU-Sa!_{d8_bceGnL4_wLa!|ita=5BX;{W}?xkj{+
+BLB`|<6WW<@c}c?MFt&vwn6<{J6*lc*Qe0t<Ut-KrEQup#444qd*k`Q29>VD8(e2D4{aab2ryUjIkt0D^rTj&T
+Kakqpn97f(@KvfFQ}n6S91f-8MGAfuteFACwdopQivhAV>njeP3AGm>)b!k7dQJ$Eb7WHr_9ttc$e98=73unti
+A>K6$TzaDem*(VbDa!bdI~Z_zKI4|%kb>dhLUhnheBR5Jlx2zn4t_-4RWJAxx6S9h}klooH@Z?of9NR!inueJ=
+F6;#YfKr0{lG8&|VP_eunZ2{|jc$3JPZ)_r?qYhh+)^gu`bvta_ywFr^4NXL{n030Mp^K{~<Jvd&tw*T{0Bkb+
+d!A?9^5<}ky0CPU9;=#mUw6pg+vYDa&Z_k@eHWZ+SzHR()-p2^TN8T#yGXgoq3_!9)ene-egt4Z<dB>8D6cZ>v
+e>_13`;xHZ3_mZL*aZQTeZa>}ZwxmPznGQWhhdwc-ote*HkNNaJi2?OT7*KbD0gWSI*y9YSf8^JX*UN}LeyBUs
+r2lG~)IXI5bth<0|3n(pouEVAiKHD?$@ySX*5vy-Xi;SlCZkju>~>~DUxW=MlQSG5up`-Y>_^U0g0iOzQl54Wk
+WO=xP$jLIOc{QNn@Oda3RjB9DX*%0>XIduSp_pD9gwifoVJOQ$^8j$fd4Q#3UaLlpz>O0mh@Gyq<$`<9@zY9I>
+6S>Ue-AQRI>7OwFbgpsm{4#if{uZG<%gPSZ?Z&U<|0$kUCAvXZIu%tP-zsEA`)uFxzCtpQ|VR?SXH9o?=J~IZ`
+sDk}u??%Fo;PSG()KwwsG@o9+L0w^#B(-n4wbmC;aQ_3!_Y(ra^JTb9}0ZEr=Xn9bdnkJl~dO!q_SSJZ)6aY*6
+RM)`E}u4!!k{Cd6Jy?J-@^|z1PH-Bw+HyiD`lP6Epq)(N%Op!F?>X<tChH8_tlydq$DgxQhQabC&uE)~x9>$s=
+wH`~x=`uzCFZ9M9oY#X?z!UAkdF@FZoYyEdUEb^a&2d@oj)g9wx>wkXH=GY~$8M-x(@?)^a?}3t0Pgix(D8$Q>
+(ng1bOIJ5WWI>ZFIInQvs#Q=J!f08pE~1SlwxjLOxV4m!P=o}&<euZJ;oUW``%;yP)%zs0fEp<2O{sJjUB3MEh
+Bh~i-ZGby_t20Jf{k+Bl`OEN0s?x;>X$<=l}71=8XO<q5nlmY>F4DxvMy8$UE8d{u#av<Z$kqd6oV$S$~V&VqB
+UEe+@yt_mYNx?<7M^olo+#rJW`-a0MBEU?Jiia=Jm!waU7PrT7OJXh*TC$Uf|az6-AG57M&5-)+#H&OB1lkeaX
+NvskyD3@5RH8EZ!Nd?no?*E2hNZWq@g8)1;vxMi@eIREA4{r%rSot;99NdN!
+```
