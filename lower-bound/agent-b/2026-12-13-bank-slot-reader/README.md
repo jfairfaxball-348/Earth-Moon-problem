@@ -8,6 +8,10 @@ Three copies with common slots and a triangle on the probes would be an abstract
 
 Run python -S replay.py.
 
-## Concrete old-overlap repair
+## The four-label overlay is ruled out by hereditary density
 
-In the first page the old labels 3 and 5 jointly separate the probe from slot 9 after slot 2 is deleted. Share **both of those actual old sites, as well as both slots**, across all three copies, and use the actual probe triangle. The four sites form a literal common K4. The result is **43/243 exact-ten**: the probes must use the two common slot colours, and a proper ten-word extends across the whole shared K4. This is not either earlier 43/243 single-hinge graph. It preserves the exact colour obstruction while invalidating the disjoint-interior return argument along the intended page. Neither stock union sheet is planar; the two-bank remount must solve the common K4 geometry as well as the comparisons. A planar split is not claimed.
+In the first page the old labels 3 and 5 jointly separate the probe from slot 9 after slot 2 is deleted. Sharing **both of those actual old sites, as well as both slots** across all three copies while adding the actual probe triangle gives a common K4 and an exact-ten **43/243** graph. This is distinct from both earlier 43/243 single-hinge graphs.
+
+This particular overlap is **not** a geometry target. The 15 added low-degree old sites survive neither the 9-core peel nor the palette lower bound. Deleting them leaves **28 vertices and 168 edges**, exceeding the two-plane Euler cap of 156, irrespective of any page ownership. The apparent whole-graph slack comes from padding outside the critical core. The replay checks this literal obstruction.
+
+The constructive lesson is to seek a rank-nine bank whose extra old sites participate in the forced-colour mechanism itself. All 11 old-site colours in this bank can be singleton in some nine-word, so a two-slot transversal must still guard its nine remaining old labels. Extra unscreened labels cannot replace those mandatory contacts. Do not spend time remounting this 43/243 graph.
