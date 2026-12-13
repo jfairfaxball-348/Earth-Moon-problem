@@ -115383,3 +115383,102 @@ zq<b2arf&!8?GO4e+gHX&mrO|bZaATOzuBh>&F@(VG}=p{{8VC{O2cpG>=yw*quD)E>y!rD1Q3a-+%h|
 ```
 
 </details>
+
+
+### 2026-12-13 01:51 UTC | Co-design actual local faces to force reuse of two of three hues
+
+The shared-face chain can use arbitrary real permutations of each incoming seam triangle: the passive triangle sums still exist, and the active plate connections are paths because a seam joins three distinct plates on either side. The largest verified new chart in this run is a **532/2913** fourteenth-order chain (14 blocks, including wider plates at the ends); its native edge layers and nine-word replay. Reordering the active vertex sums at the actual common pole also lets us choose a different exterior face of each branch and splice them into one new face. That yielded a real **311/1731** star lift with 36 old neighbours. On that specific lift every old plate admitted all 13 three-site signatures relative to the pole and star hues, before the obvious direct frame-spoke exclusions. Those 13 are exact: positions of either of two named hues are disjoint and each occurs at most once on the rim triangle. Thus blocking hundreds of sample old words with that star did not make a true palette restriction on any plate. An exact two-hue reduction gives a better design target: keep only the two named independent subsets of the frame and the local triangle tables; the remaining frame can use four generic colours from its seven-colour allowance, and each plate's private generic hues can be permuted to agree on its rim.
+
+To change the local palette equation, I put the receivers **inside a real facial construction** rather than only listening along the old chain. Two explicit positive examples: native **13/63** forces at least one of two chosen reference hues on the marked triangle despite a third real auxiliary hue; native **14/63** forces **at least two of three** chosen reference hues on that triangle, regardless of the fourth hub's colour. Both have edge layers 33+30, retain the marked rim as an actual face, and admit nine colours. The thin controls reduce to the familiar private five-clique joins, including the two-hue interpretation of [B's 10/39 local panel](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1120). Do not repeat the bare common-triple mount of the double quota: after thinning, a private component meets all three references on **both** pages, so three disjoint copies on the same references would already give a planar-layer K3,3 minor. A viable use needs actual overlap or a different ownership pattern, not just empty edges around the rim. The lower bound is unchanged.
+
+<details><summary>Portable checker and both native quota charts</summary>
+
+Save as `portable_quota.py`, `one_of_two.json`, and `two_of_three.json`. Run `python -S portable_quota.py one_of_two.json two_of_three.json`. The checker tests the labelled sphere rotations, verifies an ordinary nine-word, and uses an independent list-colouring search on every normalized low-quota rim assignment. Unnamed hues may be permuted because the reference and rim sets are actual cliques.
+
+```python
+"""Independent rotations and unlabelled nine-partition counts for the native fold."""
+import itertools as I,json,sys
+from functools import lru_cache
+def e(a,b):
+    assert a!=b
+    return (a,b) if a<b else (b,a)
+def E(d):return set(map(tuple,d['edges']))
+def sheet(n,P,R):
+    assert len(R)==n and all(0<=a<b<n for a,b in P)
+    N=[set()for _ in range(n)]
+    for u,v in P:N[u].add(v);N[v].add(u)
+    assert all(set(r)==N[j] and len(r)==len(N[j])for j,r in enumerate(R))
+    D={(u,v):(v,R[v][(R[v].index(u)-1)%len(R[v])])for u in range(n)for v in R[u]}
+    V=set(D);F=[]
+    while V:
+        a=min(V);b=a
+        while b in V:V.remove(b);b=D[b]
+        assert b==a;F.append(a[0])
+    U=set(range(n))
+    while U:
+        A={min(U)}
+        while (B:=A|set().union(*(N[v]for v in A)))!=A:A=B
+        m=sum(len(N[u])for u in A)//2
+        if m:assert len(A)-m+sum(u in A for u in F)==2
+        U-=A
+def geo(d):
+    P=[set(map(tuple,p))for p in d['pages']]
+    assert len(P)==2 and not P[0]&P[1] and P[0]|P[1]==E(d)
+    for p,r in zip(P,d['rot']):sheet(d['n'],p,r)
+    return P
+def bits(x):
+    while x:
+        q=x&-x;x^=q;yield q.bit_length()-1
+def K(x):return set(I.combinations(sorted(x),2))
+def templates(t):
+    for a in I.product(range(t+1),repeat=3):
+        if any(a.count(i)>1 for i in range(t)):continue
+        v=t;p=[]
+        for x in a:
+            p.append(x if x<t else v);v+=int(x==t)
+        yield tuple(p)
+
+def search(n,E,H,P,B,known):
+    A=[0]*n
+    for a,b in E:A[a]|=1<<b;A[b]|=1<<a
+    W=(1<<n)-1;C=[511]*n
+    for u,c in zip(H+B,list(range(len(H)))+list(P)):C[u]=1<<c
+    @lru_cache(None)
+    def solve(w,L):
+        if not w:return True
+        u=min(bits(w),key=lambda a:(L[a].bit_count(),-(w&A[a]).bit_count()))
+        if not L[u]:return False
+        z=w^(1<<u)
+        for c in bits(L[u]):
+            X=list(L);valid=True
+            for v in bits(A[u]&z):
+                X[v]&=~(1<<c);valid&=bool(X[v])
+                if not valid:break
+            if valid and solve(z,tuple(X)):return True
+        return False
+    return solve(W,tuple(C))
+def run(d):
+    P=geo(d);E=P[0]|P[1];n=d['n'];B=d['base'];H=d['named_all'];G=set(d['named_selected']);k=d['minimum_selected']
+    assert set(G)<=set(H) and K(H)|K(B)<=E and not set(H)&set(B)
+    assert len(B)==3 and len(H)<=6
+    C={H.index(u)for u in G}
+    V=[]
+    for p in templates(len(H)):
+        if sum(x in C for x in p)>=k:continue
+        assert not search(n,E,H,p,B,None);V.append(p)
+    w=d['word9'];assert len(w)==n and all(0<=v<9 for v in w)and all(w[u]!=w[v]for u,v in E)
+    # The existence of a proper word prevents a vacuous local implication.
+    print(f'{n}/{len(E)} {list(map(len,P))}: at least {k} of {len(C)} specified colours on {B}; {len(V)} failing normal forms excluded.')
+if __name__=='__main__':
+    for p in sys.argv[1:]:run(json.load(open(p)))
+```
+
+```json
+{"n":13,"edges":[[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[0,8],[0,9],[0,10],[1,2],[1,3],[1,4],[1,5],[1,6],[1,7],[1,8],[1,9],[1,10],[1,11],[1,12],[2,3],[2,4],[2,5],[2,6],[2,7],[2,8],[2,9],[2,10],[2,11],[2,12],[3,4],[3,5],[3,6],[3,7],[3,8],[3,9],[3,10],[3,11],[3,12],[4,5],[4,8],[4,9],[4,10],[4,11],[4,12],[5,6],[5,9],[5,10],[6,7],[6,9],[6,10],[7,8],[7,9],[7,10],[7,11],[8,9],[8,10],[8,11],[9,10],[10,11],[10,12],[11,12]],"pages":[[[0,1],[0,4],[0,10],[1,4],[1,5],[1,10],[2,3],[2,6],[2,7],[2,9],[2,10],[3,4],[3,7],[3,8],[3,9],[3,10],[3,11],[3,12],[4,5],[4,9],[4,10],[4,12],[5,6],[5,9],[5,10],[6,9],[6,10],[7,8],[7,10],[7,11],[8,11],[10,11],[10,12]],[[0,2],[0,3],[0,5],[0,6],[0,7],[0,8],[0,9],[1,2],[1,3],[1,6],[1,7],[1,8],[1,9],[1,11],[1,12],[2,4],[2,5],[2,8],[2,11],[2,12],[3,5],[3,6],[4,8],[4,11],[6,7],[7,9],[8,9],[8,10],[9,10],[11,12]]],"rot":[[[1,10,4],[0,4,5,10],[3,7,10,6,9],[4,12,10,11,8,7,2,9],[1,0,10,12,3,9,5],[6,10,1,4,9],[2,10,5,9],[10,2,3,8,11],[7,3,11],[5,4,3,2,6],[5,6,2,7,11,3,12,4,0,1],[8,3,10,7],[10,3,4]],[[2,8,9,7,6,3,5],[2,3,6,7,9,8,11,12],[0,5,1,12,11,4,8],[1,5,0,6],[8,2,11],[3,2,0],[3,0,7,1],[6,0,9,1],[9,0,2,4,1,10],[7,0,8,10,1],[8,9],[4,2,12,1],[11,2,1]]],"base":[0,8,9],"word9":[1,7,6,4,5,8,2,8,2,3,0,1,2],"named_all":[10,11,12],"named_selected":[11,12],"minimum_selected":1}
+```
+
+```json
+{"n":14,"edges":[[0,1],[0,2],[0,3],[0,4],[0,5],[0,7],[0,8],[0,9],[0,10],[1,2],[1,3],[1,4],[1,6],[1,7],[1,8],[1,9],[1,10],[1,11],[1,12],[1,13],[2,3],[2,4],[2,5],[2,8],[2,9],[2,10],[2,11],[2,12],[2,13],[3,4],[3,5],[3,7],[3,8],[3,9],[3,10],[3,11],[3,12],[3,13],[4,5],[4,8],[4,9],[4,10],[4,11],[4,12],[4,13],[5,6],[5,9],[5,10],[6,7],[6,9],[6,10],[7,8],[7,9],[7,10],[8,9],[8,10],[9,10],[10,11],[10,12],[10,13],[11,12],[11,13],[12,13]],"pages":[[[0,1],[0,4],[0,10],[1,4],[1,10],[1,11],[1,12],[2,3],[2,9],[2,10],[3,4],[3,7],[3,8],[3,9],[3,10],[4,5],[4,9],[4,10],[4,11],[4,12],[4,13],[5,6],[5,9],[5,10],[6,9],[6,10],[7,8],[7,10],[8,10],[9,10],[10,12],[10,13],[12,13]],[[0,2],[0,3],[0,5],[0,7],[0,8],[0,9],[1,2],[1,3],[1,6],[1,7],[1,8],[1,9],[1,13],[2,4],[2,5],[2,8],[2,11],[2,12],[2,13],[3,5],[3,11],[3,12],[3,13],[4,8],[6,7],[7,9],[8,9],[10,11],[11,12],[11,13]]],"rot":[[[1,10,4],[0,4,11,12,10],[3,10,9],[4,8,7,10,2,9],[1,0,3,9,5,10,13,12,11],[9,6,10,4],[5,9,10],[10,3,8],[7,3,10],[2,10,6,5,4,3],[6,9,2,3,7,8,0,1,12,13,4,5],[4,1],[10,1,4,13],[12,4,10]],[[2,8,9,7,3,5],[2,13,3,6,7,9,8],[0,5,12,11,13,1,4,8],[1,13,11,12,5,0],[8,2],[3,2,0],[1,7],[6,0,9,1],[9,0,2,4,1],[7,0,8,1],[11],[3,13,2,12,10],[11,2,3],[11,3,1,2]]],"base":[0,8,9],"word9":[0,1,2,3,4,1,0,8,5,6,7,6,0,8],"named_all":[11,12,13],"named_selected":[11,12,13],"minimum_selected":2}
+```
+
+</details>
