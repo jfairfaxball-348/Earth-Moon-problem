@@ -44,3 +44,9 @@ through an unproxied old site in **each** donor. This gives a
 new coupled target: defeat combinations of those escape sets
 rather than require an entire extra universal star. The recorded
 single comparison still allows a proper nine-word.
+
+A distinct 60/312 control shares **both** proxy and apex along
+their actual common edge. This stronger overlap supports six real
+comparisons between the two old donor sets in the checked layers.
+It still admits nine, and the two original nine-chromatic interiors
+are independently verified to survive the overlap.
