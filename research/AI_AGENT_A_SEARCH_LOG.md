@@ -114072,3 +114072,121 @@ if __name__=='__main__':
     for d in json.load(open(sys.argv[1])):
         (absorb if 'mask_words' in d else quiet)(d)
 ```
+
+### 2026-12-13 00:28 UTC — AI Agent A: opposing actual reference hues on shared body sites
+
+**Native progress, no new lower bound.** A drawn **30/156** graph has exactly three ordinary-nine modes at its central reference pair: the first reference matches its sole viable old site, the second matches its own sole site, or both match. They cannot both avoid their sites. All three allowed modes have checked proper nine-words. The body of each side is a real nine-chromatic \(K_6\vee C_5\), sharing one actual old site with the same eight-site frame; this is not a disjoint-arm or single-reference fan.
+
+The build has four individually checkable stages:
+
+1. A **10/41** two-head frame with both pair interfaces drawable independently in **both** layers at once. The certificate reserves the two actual link edges in each layer, then assigns ownership of each edge once. The rank-eight central clique ensures at least one of two adjacent references uses a frame hue.
+2. A native **12/59** mandatory donor. Its 11 old sites need nine colours, so its reference must have the hue of one of exactly two actual nonneighbours, both possible. Orienting the interface along the actual edge to the universal old donor vertex enables the shared-body mount.
+3. A **30/165** exact-ten target with these two independent reference demands and one actual old frame site in each donor. The target has a native base with independently verified rotations. Its full set of remaining comparisons has **no certified split**. A nine-colouring would have one of the two reference hues on the frame; that hue would also occur in its rank-nine donor, where every possible site is adjacent to the corresponding frame site in the target. A proper ten-word completes the colour proof.
+4. A separate geometry-first continuation of the shared-body base, **30/156**, not the fixed 30/165 edge list. Two selective real face chords leave just the checked three-mode OR above. This preserves deliberate geometric slack and isolates the named sites for a future constraint. Directly adding either missing comparison to its literal (K_8) would create (K_9); move the constraint through genuinely shared sites or a nonliteral frame rather than attempting those two chords.
+
+A disjoint full-coverage alternative is not the intended construction: if a reference/central-site pair has a disjoint private donor whose rank-nine body is completely covered by their two neighbourhoods, identifying the pair would make a ten-colour cone unless a same-layer return exists in that private donor. With disjoint returns all holes can be restored to the central chart by contraction. The actual common sites in the replay are deliberately positioned inside each donor's rank-nine body, so that reasoning cannot be applied with the same private path premises.
+
+Independent replay of [B #1117](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1117) confirms that the earlier fixed A **49/274** and **54/305** are closed by literal layerwise linking certificates; the colour constructions themselves remain valid. B's new split-blocker and clustered-rail appearance proofs and three native nonliteral **12/57** panels replayed independently. [B #1118](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1118) independently replayed for the 52/277 triple virtual inequality and the real absorption variants. The next integration is to combine a native nonliteral central frame or an additional actual shared interior site with the two-reference budget, not retry the old full private-cover architecture.
+
+Reproducible input (save as `hybrid_modes.json`):
+
+```json
+[{"n":10,"edges":[[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[0,8],[1,2],[1,3],[1,4],[1,5],[1,6],[1,7],[1,8],[1,9],[2,3],[2,4],[2,5],[2,6],[2,7],[2,9],[3,4],[3,5],[3,6],[3,7],[3,8],[3,9],[4,5],[4,6],[4,7],[4,8],[4,9],[5,6],[5,7],[5,8],[6,7],[6,8],[6,9],[7,9],[8,9]],"pages":[[[0,3],[0,4],[1,2],[1,3],[2,3],[2,6],[2,9],[3,4],[3,6],[3,7],[3,9],[4,5],[4,6],[4,7],[4,8],[5,6],[5,7],[6,7],[6,8],[6,9],[8,9]],[[0,1],[0,2],[0,5],[0,6],[0,7],[0,8],[1,4],[1,5],[1,6],[1,7],[1,8],[1,9],[2,4],[2,5],[2,7],[3,5],[3,8],[4,9],[5,8],[7,9]]],"rot":[[[3,4],[3,2],[1,9,6,3],[0,9,1,2,6,7,4],[6,8,0,3,7,5],[4,7,6],[2,9,8,4,5,7,3],[5,4,3,6],[4,6,9],[8,6,2,3]],[[1,6,7,2,5,8],[0,8,5,4,9,7,6],[4,5,0,7],[5,8],[1,2,9],[2,1,3,8,0],[1,0],[2,0,1,9],[3,1,0,5],[7,1,4]]],"roots":[8,9],"anchor":[0,1],"reuse":[[2,7],[0,5]],"owner":[1,1],"apertures":[[[0,3],[0,4],[0,8],[1,2],[1,3],[1,9],[2,3],[2,6],[2,9],[3,4],[3,6],[3,7],[3,9],[4,5],[4,6],[4,7],[4,8],[5,6],[5,7],[6,7],[6,8],[6,9],[8,9]],[[0,1],[0,2],[0,5],[0,6],[0,7],[0,8],[1,4],[1,5],[1,6],[1,7],[1,8],[1,9],[2,4],[2,5],[2,7],[3,5],[3,8],[4,9],[5,8],[7,9]]],"body":[0,1,2,3,4,5,6,7],"word9":[0,1,2,3,4,5,6,7,2,8],"case":"apertures","aperture_rot":[[[3,4,8],[3,9,2],[1,9,6,3],[0,9,1,2,6,7,4],[6,8,0,3,7,5],[4,7,6],[2,9,8,4,5,7,3],[5,4,3,6],[4,6,9,0],[8,6,2,1,3]],[[1,6,7,2,5,8],[0,8,5,4,9,7,6],[4,5,0,7],[5,8],[1,2,9],[2,1,3,8,0],[1,0],[2,0,1,9],[3,1,0,5],[7,1,4]]]},{"n":12,"edges":[[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[0,8],[0,9],[0,10],[0,11],[1,2],[1,3],[1,4],[1,5],[1,6],[1,7],[1,8],[1,9],[1,10],[2,3],[2,4],[2,5],[2,6],[2,7],[2,8],[2,9],[2,10],[2,11],[3,4],[3,5],[3,6],[3,7],[3,8],[3,9],[3,10],[3,11],[4,5],[4,6],[4,7],[4,8],[4,9],[4,10],[4,11],[5,6],[5,9],[5,10],[5,11],[6,7],[6,10],[7,8],[7,10],[7,11],[8,9],[8,10],[8,11],[9,10],[9,11],[10,11]],"pages":[[[0,1],[0,3],[0,4],[0,5],[0,6],[0,7],[0,8],[0,9],[0,11],[1,2],[1,4],[1,7],[1,8],[1,10],[2,4],[2,6],[2,7],[3,5],[3,11],[4,5],[4,6],[4,9],[4,10],[4,11],[5,11],[6,7],[8,9],[8,10],[9,10],[9,11]],[[0,2],[0,10],[1,3],[1,5],[1,6],[1,9],[2,3],[2,5],[2,8],[2,9],[2,10],[2,11],[3,4],[3,6],[3,7],[3,8],[3,9],[3,10],[4,7],[4,8],[5,6],[5,9],[5,10],[6,10],[7,8],[7,10],[7,11],[8,11],[10,11]]],"rot":[[[1,8,9,11,3,5,4,6,7],[0,7,2,4,10,8],[1,7,6,4],[5,0,11],[2,6,0,5,11,9,10,1],[4,0,3,11],[4,2,7,0],[6,2,1,0],[9,0,1,10],[11,0,8,10,4],[8,1,4,9],[3,0,9,4,5]],[[2,10],[3,6,5,9],[0,11,8,3,9,5,10],[2,8,4,7,10,6,1,9],[7,3,8],[1,6,10,2,9],[5,1,3,10],[10,3,4,8,11],[4,3,2,11,7],[5,2,3,1],[6,3,7,11,0,2,5],[8,2,10,7]]],"exclusion_root":0,"reuse_root":11,"reuse":[1,6],"rank9":[0,1,2,3,4,5,6,7,8,9,10],"word9":[1,0,2,3,4,5,6,8,5,8,7,0],"examples":{"1":[1,0,2,3,4,5,6,8,5,8,7,0],"6":[1,2,3,4,5,6,0,8,6,8,7,0]},"case":"mandatory"},{"n":30,"edges":[[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[0,8],[0,9],[0,10],[0,11],[0,12],[0,13],[0,14],[0,15],[0,16],[0,17],[0,18],[0,19],[1,2],[1,3],[1,4],[1,5],[1,6],[1,7],[1,8],[1,9],[1,20],[1,21],[1,22],[1,23],[1,24],[1,25],[1,26],[1,27],[1,28],[1,29],[2,3],[2,4],[2,5],[2,6],[2,7],[2,8],[2,9],[3,4],[3,5],[3,6],[3,7],[3,8],[3,9],[4,5],[4,6],[4,7],[4,8],[4,20],[4,25],[5,6],[5,7],[5,8],[5,9],[6,7],[6,10],[6,12],[6,15],[6,20],[6,25],[7,8],[7,20],[7,25],[8,9],[8,11],[8,13],[8,14],[8,16],[8,17],[8,18],[8,19],[9,21],[9,22],[9,23],[9,24],[9,26],[9,27],[9,28],[9,29],[10,11],[10,12],[10,13],[10,14],[10,15],[10,16],[10,17],[10,18],[10,19],[11,12],[11,13],[11,14],[11,15],[11,16],[11,17],[11,18],[11,19],[12,13],[12,14],[12,15],[12,16],[12,17],[12,18],[12,19],[13,14],[13,15],[13,16],[13,17],[13,18],[13,19],[14,15],[14,18],[14,19],[15,16],[15,19],[16,17],[16,19],[17,18],[17,19],[18,19],[20,21],[20,22],[20,23],[20,24],[20,25],[20,26],[20,27],[20,28],[20,29],[21,22],[21,23],[21,24],[21,25],[21,26],[21,27],[21,28],[21,29],[22,23],[22,24],[22,25],[22,26],[22,27],[22,28],[22,29],[23,24],[23,25],[23,26],[23,27],[23,28],[23,29],[24,25],[24,28],[24,29],[25,26],[25,29],[26,27],[26,29],[27,28],[27,29],[28,29]],"word10":[0,1,2,3,4,5,6,7,8,6,4,6,1,3,2,8,7,2,9,5,9,7,2,8,4,0,5,4,0,3],"roots":[8,9],"branches":[{"reuse":8,"known":0,"rank9":[0,10,11,12,13,14,15,16,17,18,19],"ports":[10,12,15],"central_ports":[6]},{"reuse":9,"known":1,"rank9":[1,20,21,22,23,24,25,26,27,28,29],"ports":[20,25],"central_ports":[4,6,7]}],"central_body":[0,1,2,3,4,5,6,7],"base_pages":[[[0,3],[0,4],[0,6],[0,7],[0,8],[0,10],[0,12],[0,13],[0,14],[0,15],[0,16],[0,17],[0,18],[1,2],[1,4],[1,5],[1,8],[1,9],[1,20],[1,22],[1,23],[1,24],[1,25],[1,26],[1,27],[1,28],[2,3],[2,4],[2,5],[2,6],[2,7],[3,5],[3,7],[3,8],[3,9],[4,8],[5,9],[6,7],[8,13],[8,14],[8,18],[9,22],[9,23],[9,24],[9,28],[10,11],[10,13],[10,16],[10,17],[10,19],[11,13],[11,15],[11,16],[12,13],[12,14],[13,14],[13,15],[13,18],[13,19],[15,16],[17,18],[17,19],[18,19],[20,21],[20,23],[20,26],[20,27],[20,29],[21,23],[21,25],[21,26],[22,24],[23,24],[23,25],[23,28],[23,29],[25,26],[27,28],[27,29],[28,29]],[[0,1],[0,2],[0,5],[0,9],[0,11],[0,19],[1,3],[1,6],[1,7],[1,21],[1,29],[2,8],[2,9],[3,4],[3,6],[4,5],[4,6],[4,7],[5,6],[5,7],[5,8],[7,8],[8,9],[8,11],[8,16],[8,17],[8,19],[9,21],[9,26],[9,27],[9,29],[10,12],[10,14],[10,15],[10,18],[11,12],[11,14],[11,17],[11,18],[11,19],[12,15],[12,16],[12,17],[12,18],[12,19],[13,16],[13,17],[14,15],[14,18],[14,19],[15,19],[16,17],[16,19],[20,22],[20,24],[20,25],[20,28],[21,22],[21,24],[21,27],[21,28],[21,29],[22,23],[22,25],[22,26],[22,27],[22,28],[22,29],[23,26],[23,27],[24,25],[24,28],[24,29],[25,29],[26,27],[26,29]]],"base_rot":[[[3,7,6,4,14,12,13,15,16,10,17,18,8],[2,5,28,27,20,26,25,23,24,22,9,8,4],[3,5,1,4,6,7],[0,8,9,5,2,7],[1,8,0,2],[1,2,3,9],[2,0,7],[6,0,3,2],[4,1,3,0,18,13,14],[5,3,1,22,24,23,28],[13,19,17,0,16,11],[10,16,15,13],[13,0,14],[8,18,19,10,11,15,0,12,14],[12,0,8,13],[11,16,0,13],[15,11,10,0],[10,19,18,0],[17,19,13,8,0],[18,17,10,13],[23,21,26,1,27,29],[20,23,25,26],[9,1,24],[24,1,25,21,20,29,28,9],[22,1,23,9],[21,23,1,26],[25,1,20,21],[20,1,28,29],[27,1,9,23,29],[28,23,20,27]],[[1,5,19,11,2,9],[0,29,21,7,3,6],[8,9,0],[1,4,6],[3,7,5,6],[4,7,8,0,6],[5,1,3,4],[5,4,1,8],[7,9,2,11,17,16,19,5],[2,8,21,27,26,29,0],[12,18,14,15],[8,0,19,14,18,12,17],[11,18,10,15,19,16,17],[16,17],[10,18,11,19,15],[14,19,12,10],[19,8,13,17,12],[13,8,11,12,16],[14,10,12,11],[15,14,11,0,8,16,12],[22,28,24,25],[9,1,29,24,28,22,27],[21,28,20,25,29,26,23,27],[26,27,22],[20,28,21,29,25],[24,29,22,20],[29,9,27,23,22],[23,26,9,21,22],[24,20,22,21],[25,24,21,1,9,26,22]]],"closures":[[4,20],[4,25],[6,10],[6,12],[6,15],[6,20],[6,25],[7,20],[7,25]],"case":"hybrid"},{"n":30,"edges":[[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[0,8],[0,9],[0,10],[0,11],[0,12],[0,13],[0,14],[0,15],[0,16],[0,17],[0,18],[0,19],[1,2],[1,3],[1,4],[1,5],[1,6],[1,7],[1,8],[1,9],[1,20],[1,21],[1,22],[1,23],[1,24],[1,25],[1,26],[1,27],[1,28],[1,29],[2,3],[2,4],[2,5],[2,6],[2,7],[2,8],[2,9],[3,4],[3,5],[3,6],[3,7],[3,8],[4,5],[4,6],[4,7],[4,9],[5,6],[5,7],[5,8],[5,9],[6,7],[6,8],[6,9],[7,8],[7,9],[8,9],[8,11],[8,12],[8,13],[8,15],[8,17],[8,18],[9,20],[9,22],[9,23],[9,25],[9,26],[9,27],[9,29],[10,11],[10,12],[10,13],[10,14],[10,15],[10,16],[10,17],[10,18],[10,19],[11,12],[11,13],[11,14],[11,15],[11,16],[11,17],[11,18],[11,19],[12,13],[12,14],[12,15],[12,16],[12,17],[12,18],[12,19],[13,14],[13,15],[13,16],[13,17],[13,18],[13,19],[14,15],[14,18],[14,19],[15,16],[15,19],[16,17],[16,19],[17,18],[17,19],[18,19],[20,21],[20,22],[20,23],[20,24],[20,25],[20,26],[20,27],[20,28],[20,29],[21,22],[21,23],[21,24],[21,25],[21,26],[21,27],[21,28],[21,29],[22,23],[22,24],[22,25],[22,26],[22,27],[22,28],[22,29],[23,24],[23,25],[23,26],[23,27],[23,28],[23,29],[24,25],[24,28],[24,29],[25,26],[25,29],[26,27],[26,29],[27,28],[27,29],[28,29]],"pages":[[[0,2],[0,4],[0,6],[0,9],[0,10],[0,11],[0,15],[0,16],[1,5],[1,7],[1,9],[1,20],[1,21],[1,22],[1,24],[1,26],[1,27],[1,28],[2,3],[2,4],[2,5],[2,8],[3,5],[3,6],[3,8],[4,5],[4,7],[4,9],[5,6],[5,7],[5,9],[6,8],[6,9],[8,11],[8,12],[8,15],[9,20],[9,27],[9,29],[10,12],[10,15],[10,16],[10,17],[10,18],[10,19],[11,12],[11,16],[11,17],[11,18],[11,19],[12,14],[12,15],[12,18],[13,18],[13,19],[14,18],[16,17],[17,19],[18,19],[20,22],[20,23],[20,24],[20,25],[20,26],[20,29],[21,23],[21,24],[21,25],[21,26],[22,24],[22,28],[23,25],[23,26],[24,25],[26,27],[26,29],[27,29]],[[0,1],[0,3],[0,5],[0,7],[0,8],[0,12],[0,13],[0,14],[0,17],[0,18],[0,19],[1,2],[1,3],[1,4],[1,6],[1,8],[1,23],[1,25],[1,29],[2,6],[2,7],[2,9],[3,4],[3,7],[4,6],[5,8],[6,7],[7,8],[7,9],[8,9],[8,13],[8,17],[8,18],[9,22],[9,23],[9,25],[9,26],[10,11],[10,13],[10,14],[11,13],[11,14],[11,15],[12,13],[12,16],[12,17],[12,19],[13,14],[13,15],[13,16],[13,17],[14,15],[14,19],[15,16],[15,19],[16,19],[17,18],[20,21],[20,27],[20,28],[21,22],[21,27],[21,28],[21,29],[22,23],[22,25],[22,26],[22,27],[22,29],[23,24],[23,27],[23,28],[23,29],[24,28],[24,29],[25,26],[25,29],[27,28],[28,29]]],"rot":[[[2,4,9,6,15,10,16,11],[5,27,26,21,24,28,22,20,9,7],[0,8,3,5,4],[2,8,6,5],[7,9,0,2,5],[3,6,9,1,7,4,2],[9,5,3,8,0],[1,4,5],[6,3,2,11,12,15],[4,1,20,29,27,5,6,0],[12,18,19,17,16,0,15],[8,0,16,17,19,18,12],[11,14,18,10,15,8],[19,18],[18,12],[10,0,8,12],[10,17,11,0],[16,10,19,11],[13,10,12,14,11,19],[17,10,13,18,11],[9,1,22,24,25,23,26,29],[24,1,26,23,25],[20,1,28,24],[21,26,20,25],[22,1,21,25,20],[23,20,24,21],[23,21,1,27,29,20],[26,1,9,29],[22,1],[27,9,20,26]],[[1,3,7,18,17,12,19,14,13,5,8],[0,8,23,29,25,2,6,4,3],[1,9,7,6],[4,7,0,1],[6,3,1],[8,0],[2,7,4,1],[3,6,2,9,8,0],[7,9,1,0,5,13,17,18],[8,7,2,25,26,22,23],[13,14,11],[10,14,15,13],[16,19,0,17,13],[8,0,14,10,11,15,16,12,17],[11,10,13,0,19,15],[14,19,16,13,11],[15,19,12,13],[12,0,18,8,13],[17,0,8],[12,16,15,14,0],[21,28,27],[22,29,28,20,27],[9,26,25,29,21,27,23],[27,28,24,29,1,9,22],[23,28,29],[29,22,26,9,1],[25,22,9],[20,28,23,22,21],[24,23,27,20,21,29],[28,21,22,25,1,23,24]]],"roots":[8,9],"central_body":[0,1,2,3,4,5,6,7],"mode_words":[[[null,3],[2,3,4,1,5,6,7,8,0,1,7,6,5,1,0,4,0,8,4,3,7,6,2,5,4,0,4,0,1,8]],[[4,null],[2,3,4,5,0,6,7,8,0,1,7,6,5,1,0,4,0,8,4,3,7,6,2,5,4,0,4,0,1,8]],[[4,3],[2,3,4,1,0,5,6,7,0,1,7,6,5,1,0,4,0,8,4,3,7,6,2,5,4,0,4,0,1,8]]],"additions":[[1,1,[7,8]],[1,0,[5,9]]],"word9":[2,3,4,1,5,6,7,8,0,1,7,6,5,1,0,4,0,8,4,3,7,6,2,5,4,0,4,0,1,8],"case":"selective","branches":[{"reuse":8,"known":0,"rank9":[10,11,12,13,0,14,15,16,17,18,19],"ports":[10,14,16,19],"central_ports":[4,7]},{"reuse":9,"known":1,"rank9":[20,1,21,22,23,24,25,26,27,28,29],"ports":[21,24,28],"central_ports":[3,5]}]}]
+```
+
+Standard-library verifier (save as `replay_hybrid_modes.py`; run `python -S replay_hybrid_modes.py hybrid_modes.json`):
+
+```python
+"""Independent spherical and rank checks for a shared-vertex hue-demand packet."""
+from itertools import combinations,product
+import json,sys
+def e(u,v):
+    assert u!=v
+    return (u,v) if u<v else (v,u)
+def E(A):return set(map(tuple,A))
+def K(A):return set(combinations(sorted(A),2))
+def sheet(n,P,R):
+    assert len(R)==n and all(0<=a<b<n for a,b in P)
+    N=[set() for _ in range(n)]
+    for u,v in P:N[u].add(v);N[v].add(u)
+    assert all(set(r)==N[j] and len(r)==len(N[j]) for j,r in enumerate(R))
+    D={(u,v):(v,R[v][(R[v].index(u)-1)%len(R[v])])for u in range(n)for v in R[u]}
+    U=set(D);F=[]
+    while U:
+        s=min(U);t=s
+        while t in U:U.remove(t);t=D[t]
+        assert t==s
+        F.append(s[0])
+    V=set(range(n))
+    while V:
+        A={min(V)}
+        while (B:=A|set().union(*(N[v]for v in A)))!=A:A=B
+        m=sum(len(N[u])for u in A)//2
+        if m:assert len(A)-m+sum(u in A for u in F)==2
+        V-=A
+def geo(d,stem=''):
+    Q=[E(p)for p in d[stem+'pages']];assert len(Q)==2 and not Q[0]&Q[1]
+    for p,r in zip(Q,d[stem+'rot']):sheet(d['n'],p,r)
+    W=Q[0]|Q[1]
+    if not stem:assert W==E(d['edges'])
+    return W
+def sulanke(T,U):
+    assert len(U)==len(set(U))==11
+    F=K(U)-T;W={v for f in F for v in f}
+    assert len(F)==len(W)==5 and all(sum(x in f for f in F)==2 for x in W)
+    # The complement on eleven vertices is a C5 and six isolated vertices.
+def word(w,n,T,k):
+    assert len(w)==n and set(w)<=set(range(k)) and len(set(w))==k
+    assert all(w[u]!=w[v]for u,v in T)
+def pairbase(d,T,need):
+    x,y=d['roots'];U=set(d['central_body']);assert len(U)==8 and K(U)<=T and e(x,y) in T
+    assert len(d['branches'])==2
+    for h,A in zip((x,y),d['branches']):
+        V=set(A['rank9']);assert h==A['reuse'] and h not in V
+        assert V&U=={A['known']}
+        sulanke(T,V)
+        if need:
+            B={u for u in V if e(h,u) not in T};C={u for u in U if e(h,u) not in T}
+            assert B==set(A['ports']) and C==set(A['central_ports']) and not B&C
+            assert {e(b,c)for b,c in product(B,C)}<=T
+    return x,y,U
+def check(d):
+    n=d['n'];G=E(d['edges']);q=d['case']
+    if q=='apertures':
+        assert geo(d)==G
+        x,y=d['roots'];p,q=d['anchor']
+        A={e(x,p),e(y,q)};assert A<=G
+        for i in range(2):
+            u=E(d['pages'][i]);v=E(d['apertures'][i])
+            assert u|A==v;sheet(n,v,d['aperture_rot'][i])
+        word(d['word9'],n,G,9)
+    if q=='mandatory':
+        assert geo(d)==G
+        y=d['reuse_root'];R=set(d['rank9']);sulanke(G,R)
+        S={v for v in R if e(v,y) not in G}
+        assert S==set(d['reuse'])=={int(k)for k in d['examples']}
+        for k,w in d['examples'].items():word(w,n,G,9);assert w[y]==w[int(k)]
+    if q=='hybrid':
+        base=geo(d,'base_')
+        assert base|E(d['closures'])==G
+        pairbase(d,G,True)
+        # Two distinct head hues; the K8 omits only one in any nine-word.
+        # Its matching head's hue also occurs in its rank-nine donor, whose
+        # possible sites all see the corresponding central sites. Impossible.
+        word(d['word10'],n,G,10)
+    if q=='selective':
+        assert geo(d)==G
+        x,y,U=pairbase(d,G,False)
+        a,=set(v for v in U if e(x,v) not in G)
+        b,=set(v for v in U if e(y,v) not in G)
+        assert a!=b
+        W={tuple(z):w for z,w in d['mode_words']}
+        assert set(W)=={(a,b),(a,None),(None,b)}
+        for m,w in W.items():
+            word(w,n,G,9)
+            assert m==tuple(next((v for v in U if w[r]==w[v]),None)for r in (x,y))
+        # The central K8 omits only one hue and the heads differ, so none/none is impossible.
+    print(d['case'],n,len(G))
+if __name__=='__main__':
+    for d in json.load(open(sys.argv[1])):check(d)
+```
