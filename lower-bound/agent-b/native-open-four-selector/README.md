@@ -1,0 +1,9 @@
+# A native four-way selector with no protected comparison
+
+Start with the critical join of a seven-clique and a five-cycle. Delete exactly the four spokes from one clique vertex (the probe) to two adjacent rim vertices and two other clique vertices. This is a literal **12-vertex, 57-edge biplanar graph**, not a quotient. The four names are an actual clique. In every proper nine-colouring the probe matches exactly one of the four names: restoring all four spokes gives the ten-chromatic join. The replay has an explicit proper nine-word for each of the four alternatives.
+
+Crucially, **each of the four missing comparisons can be restored individually while keeping the full graph biplanar**. Four exact rotation certificates reuse known two-rim and one-rim 12/58 active selector drawings. In particular this selector escapes the hypothesis that drove the [protected-forest obstruction](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1269); this is a positive alternative, not another unsplit exact-ten target.
+
+The flexibility is not unrestricted. Adding any two of the four comparisons produces a 12/59 graph whose complement still contains the original missing five-cycle. By [Paper 124, Theorem 4.2 and Table 1](https://rstation.ai/problems/earth_moon/papers/124) all nine biplanar 12/59 complements are forests, so no double restoration is biplanar. Do not assume the four single-restoration drawings have one common ownership.
+
+Constructive use: route at most one actual exterior return to this selector, and pair its open roles with a genuinely slack cap/donor or with a real overlap. A plain private, 4-regular odd matching network of these 12-site selectors is still too dense: even discarding all six old name-clique edges per block from the incidence count would require at least 51m actual edges on 8m vertices. The module suggests a sparse-source colour cover of the same shape, not a larger network of unchanged compact pieces.
