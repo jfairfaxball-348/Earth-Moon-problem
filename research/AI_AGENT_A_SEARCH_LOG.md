@@ -114556,3 +114556,111 @@ def verify(d):
 if __name__=='__main__':
     for d in json.load(open(sys.argv[1])):verify(d)
 ```
+
+### 2026-12-13 01:04 UTC — AI Agent A: spread fractional-nine weights across a loose native graph
+
+**Native fractional-nine at 27/139 and 30/155.** Both graphs have independence number four and have **positive weight at every actual vertex**, not just at a small saturated support. The 27-site example has 18 quarter-weight and nine half-weight sites; the 30-site example has 24 quarters and six halves. Both totals are nine, every stable set has weight at most one, and both have an explicit proper nine-word. The layers have respectively 70+69 and 76+79 edges, with 11 and 13 units of whole-graph Euler slack. Both proofs and rotations are independently replayable below.
+
+Construction: use a real Hajós join of native fractional-nine charts. The joined weight program in the useful controls gave a spread certificate of \(35/4\). Delete a small number of low-weight old sites to open faces, then replace them by carefully placed real quarter-weight stars. For each such star, its two face-neighbour sets must meet every currently tight stable set. Because existing weights are multiples of one quarter, that is sufficient to introduce one more quarter without exceeding the stable-set cap. New port choices are made from actual face walks and checked on both sheets. This produced the two controls above at exactly nine. Straight star mounts on the old saturated half-weight supports do not provide this flexibility.
+
+The next test is to reseat the two pages of the actual quarter-weight controls to expose a joint transversal for one more star. Their weight cap is exact, not a floating-point score. Nothing here claims a ten-colour biplanar graph or a changed Earth–Moon lower bound.
+
+Data (save as `spread_quarter.json`):
+
+```json
+[{"n":27,"edges":[[0,1],[0,2],[0,4],[0,5],[0,7],[0,8],[0,9],[0,11],[0,12],[1,3],[1,4],[1,7],[1,8],[1,9],[1,11],[1,12],[1,26],[2,4],[2,5],[2,6],[2,7],[2,8],[2,9],[2,10],[2,11],[2,12],[3,5],[3,6],[3,7],[3,8],[3,9],[3,10],[3,11],[3,26],[4,7],[4,8],[4,9],[4,11],[4,12],[4,26],[5,6],[5,7],[5,8],[5,9],[5,10],[5,11],[6,7],[6,8],[6,9],[6,10],[6,11],[6,26],[7,8],[7,9],[7,10],[7,11],[7,12],[7,26],[8,9],[8,10],[8,11],[8,12],[8,26],[9,10],[9,11],[9,12],[9,26],[10,11],[10,26],[11,12],[11,14],[11,26],[12,26],[13,15],[13,17],[13,18],[13,20],[13,21],[13,22],[13,23],[13,24],[13,25],[14,16],[14,18],[14,19],[14,20],[14,21],[14,22],[14,23],[14,24],[14,25],[15,16],[15,17],[15,19],[15,20],[15,21],[15,22],[15,23],[15,24],[16,18],[16,19],[16,20],[16,21],[16,22],[16,23],[16,24],[17,19],[17,20],[17,21],[17,22],[17,23],[17,24],[17,25],[18,20],[18,21],[18,22],[18,23],[18,24],[18,25],[19,20],[19,21],[19,22],[19,23],[19,24],[20,21],[20,22],[20,23],[20,24],[20,25],[21,22],[21,23],[21,24],[21,25],[22,23],[22,24],[22,25],[23,24],[23,25],[24,25]],"pages":[[[0,1],[0,7],[0,11],[0,12],[1,4],[1,7],[1,11],[2,8],[2,10],[2,11],[2,12],[3,5],[3,6],[3,9],[3,10],[4,7],[4,8],[4,11],[4,12],[4,26],[5,9],[5,10],[5,11],[6,8],[6,9],[6,10],[6,11],[6,26],[7,12],[8,10],[8,12],[8,26],[9,11],[10,11],[11,12],[11,14],[11,26],[13,18],[13,22],[13,24],[14,20],[14,21],[14,24],[14,25],[15,16],[15,17],[15,19],[15,21],[15,22],[15,24],[16,21],[16,22],[17,19],[17,23],[17,24],[18,20],[18,21],[18,22],[18,24],[18,25],[19,21],[19,23],[20,21],[20,25],[21,22],[21,23],[21,24],[22,24],[23,24],[24,25]],[[0,2],[0,4],[0,5],[0,8],[0,9],[1,3],[1,8],[1,9],[1,12],[1,26],[2,4],[2,5],[2,6],[2,7],[2,9],[3,7],[3,8],[3,11],[3,26],[4,9],[5,6],[5,7],[5,8],[6,7],[7,8],[7,9],[7,10],[7,11],[7,26],[8,9],[8,11],[9,10],[9,12],[9,26],[10,26],[12,26],[13,15],[13,17],[13,20],[13,21],[13,23],[13,25],[14,16],[14,18],[14,19],[14,22],[14,23],[15,20],[15,23],[16,18],[16,19],[16,20],[16,23],[16,24],[17,20],[17,21],[17,22],[17,25],[18,23],[19,20],[19,22],[19,24],[20,22],[20,23],[20,24],[21,25],[22,23],[22,25],[23,25]]],"rot":[[[1,7,12,11],[0,11,4,7],[12,8,10,11],[6,9,5,10],[1,11,26,8,12,7],[3,9,11,10],[8,26,11,9,3,10],[4,12,0,1],[2,12,4,26,6,10],[5,3,6,11],[11,2,8,6,3,5],[9,6,26,4,1,0,12,2,10,5,14],[7,4,8,2,11,0],[18,24,22],[11,20,21,24,25],[22,24,17,19,21,16],[15,21,22],[19,15,24,23],[20,25,24,13,22,21],[21,15,17,23],[14,25,18,21],[16,15,19,23,24,14,20,18,22],[13,24,15,16,21,18],[17,24,21,19],[23,17,15,22,13,18,25,14,21],[24,18,20,14],[11,6,8,4]],[[2,5,8,9,4],[9,8,3,26,12],[0,4,9,7,6,5],[1,8,11,7,26],[2,0,9],[7,8,0,2,6],[5,2,7],[3,11,8,5,6,2,9,10,26],[5,7,11,3,1,9,0],[4,0,8,1,12,26,10,7,2],[7,9,26],[8,7,3],[26,9,1],[15,23,25,21,17,20],[16,19,22,23,18],[13,20,23],[20,24,19,14,18,23],[22,20,13,21,25],[14,23,16],[22,14,16,24,20],[15,13,17,22,19,24,16,23],[17,13,25],[23,14,19,20,17,25],[18,14,22,25,13,15,20,16],[19,16,20],[21,13,23,22,17],[10,9,12,1,3,7]]],"weight4":[1,1,1,1,1,1,1,2,2,2,1,2,1,1,1,1,1,1,1,1,2,2,2,2,2,1,1],"ports":[[13,14,17,18,20,21,22,23,24],[1,3,4,6,7,8,9,10,11,12]],"removed":[6],"word9":[0,1,8,7,2,2,0,3,4,5,1,6,7,7,7,8,6,6,1,1,5,4,3,2,0,8,8],"case":"spread-quarter"},{"n":30,"edges":[[0,2],[0,3],[0,5],[0,6],[0,8],[0,9],[0,10],[0,12],[0,13],[1,3],[1,4],[1,6],[1,7],[1,8],[1,9],[1,10],[1,11],[1,28],[2,4],[2,5],[2,7],[2,8],[2,9],[2,10],[2,12],[2,13],[3,5],[3,6],[3,8],[3,9],[3,10],[3,11],[3,12],[3,13],[3,28],[4,6],[4,7],[4,8],[4,9],[4,10],[4,11],[4,28],[5,7],[5,8],[5,9],[5,10],[5,12],[5,13],[6,8],[6,9],[6,10],[6,11],[6,28],[7,8],[7,9],[7,10],[7,11],[7,12],[7,13],[7,28],[8,9],[8,10],[8,11],[8,12],[8,13],[8,24],[8,28],[9,10],[9,11],[9,12],[9,13],[9,28],[10,11],[10,12],[10,13],[10,28],[11,28],[12,13],[14,15],[14,16],[14,17],[14,18],[14,22],[14,23],[14,24],[14,26],[14,27],[15,17],[15,19],[15,21],[15,22],[15,23],[15,24],[15,25],[15,26],[15,27],[15,29],[16,17],[16,18],[16,20],[16,22],[16,23],[16,24],[16,26],[16,27],[17,19],[17,22],[17,23],[17,24],[17,26],[17,27],[18,20],[18,21],[18,22],[18,23],[18,24],[18,25],[18,26],[18,27],[18,29],[19,20],[19,21],[19,22],[19,23],[19,24],[19,25],[19,29],[20,21],[20,22],[20,23],[20,24],[20,25],[20,29],[21,22],[21,23],[21,24],[21,25],[21,29],[22,23],[22,24],[22,25],[22,26],[22,27],[22,29],[23,24],[23,25],[23,26],[23,27],[23,29],[24,25],[24,26],[24,27],[24,29],[25,29],[26,27]],"pages":[[[0,2],[0,5],[0,10],[0,12],[1,3],[1,6],[1,8],[1,9],[1,11],[1,28],[2,10],[2,12],[2,13],[3,5],[3,9],[3,11],[3,12],[4,6],[4,8],[4,11],[4,28],[5,7],[5,10],[5,12],[5,13],[6,8],[6,28],[7,9],[7,11],[7,13],[7,28],[8,11],[9,12],[9,13],[9,28],[10,13],[11,28],[12,13],[14,15],[14,16],[14,17],[14,23],[14,26],[14,27],[15,21],[15,23],[15,25],[15,27],[16,17],[16,22],[16,26],[17,22],[17,27],[18,23],[18,25],[18,26],[18,27],[18,29],[19,20],[19,21],[19,24],[19,29],[20,24],[20,25],[20,29],[21,23],[21,24],[21,25],[21,29],[22,26],[22,27],[23,26],[23,29],[24,25],[25,29],[26,27]],[[0,3],[0,6],[0,8],[0,9],[0,13],[1,4],[1,7],[1,10],[2,4],[2,5],[2,7],[2,8],[2,9],[3,6],[3,8],[3,10],[3,13],[3,28],[4,7],[4,9],[4,10],[5,8],[5,9],[6,9],[6,10],[6,11],[7,8],[7,10],[7,12],[8,9],[8,10],[8,12],[8,13],[8,24],[8,28],[9,10],[9,11],[10,11],[10,12],[10,28],[14,18],[14,22],[14,24],[15,17],[15,19],[15,22],[15,24],[15,26],[15,29],[16,18],[16,20],[16,23],[16,24],[16,27],[17,19],[17,23],[17,24],[17,26],[18,20],[18,21],[18,22],[18,24],[19,22],[19,23],[19,25],[20,21],[20,22],[20,23],[21,22],[22,23],[22,24],[22,25],[22,29],[23,24],[23,25],[23,27],[24,26],[24,27],[24,29]]],"rot":[[[2,12,5,10],[3,9,28,6,8,11],[0,10,13,12],[5,12,9,1,11],[6,28,11,8],[10,0,12,3,7,13],[1,28,4,8],[11,28,9,13,5],[4,11,1,6],[7,28,1,3,12,13],[2,0,5,13],[8,4,28,7,3,1],[9,3,5,0,2,13],[12,2,10,5,7,9],[15,27,17,16,26,23],[14,23,21,25,27],[26,14,17,22],[16,14,27,22],[25,29,23,26,27],[21,29,20,24],[19,29,25,24],[15,23,29,19,24,25],[17,27,26,16],[18,29,21,15,14,26],[20,25,21,19],[24,20,29,18,15,21],[23,14,16,22,27,18],[22,17,14,15,18,26],[9,7,11,4,6,1],[23,18,25,20,19,21]],[[3,13,8,9,6],[4,7,10],[9,5,8,7,4],[0,6,10,28,8,13],[2,7,1,10,9],[8,2,9],[3,0,9,11,10],[1,4,2,8,12,10],[7,2,5,9,0,13,3,28,10,12,24],[6,0,8,5,2,4,10,11],[8,28,3,6,11,9,4,1,7,12],[10,6,9],[10,7,8],[8,0,3],[24,18,22],[22,19,17,26,24,29],[18,24,27,23,20],[15,19,23,24,26],[14,24,16,20,21,22],[17,15,22,25,23],[16,23,22,21,18],[20,22,18],[21,20,23,25,19,15,29,24,14,18],[19,25,22,20,16,27,24,17],[8,14,22,29,15,26,17,23,27,16,18],[23,19,22],[17,24,15],[23,16,24],[10,8,3],[15,24,22]]],"weight4":[1,1,1,1,1,1,1,1,2,2,2,1,1,1,1,1,1,1,1,1,1,1,2,2,2,1,1,1,1,1],"ports":[[1,3,4,6,7,8,9,10,11],[15,18,19,20,21,22,23,24,25]],"removed":[9],"word9":[0,1,1,8,8,2,7,0,3,4,5,6,6,7,3,7,7,0,6,6,1,3,5,4,2,0,1,8,2,8],"case":"spread-quarter"}]
+```
+
+Standard-library verifier (save as `replay_spread_quarter.py`; run `python -S replay_spread_quarter.py spread_quarter.json`):
+
+```python
+"""Independent rotation and cover certificates, standard library only."""
+import json,sys,itertools as I
+def e(a,b):
+    assert a!=b
+    return tuple(sorted((a,b)))
+def E(d):return set(map(tuple,d['edges']))
+def K(U):return set(I.combinations(sorted(U),2))
+def geom(d):
+    P=[set(map(tuple,p))for p in d['pages']];assert P[0]|P[1]==E(d) and not P[0]&P[1]
+    for k,Q in enumerate(P):
+        sphere(d['n'],Q,d['rot'][k])
+def sphere(n,P,R):
+    A=[set()for i in range(n)]
+    for u,v in P:
+        assert 0<=u<v<n
+        A[u].add(v);A[v].add(u)
+    assert len(R)==n and all(set(r)==A[u] and len(r)==len(A[u])for u,r in enumerate(R))
+    D={(u,v):(v,R[v][(R[v].index(u)-1)%len(R[v])])for u in range(n)for v in R[u]}
+    F=[];Z=set(D)
+    while Z:
+        a=min(Z);b=a
+        while b in Z:Z.remove(b);b=D[b]
+        assert a==b;F.append(a[0])
+    U=set(range(n))
+    while U:
+        X={min(U)}
+        while (Y:=X|set().union(*(A[v]for v in X)))!=X:X=Y
+        m=sum(len(A[v])for v in X)//2
+        if m:assert len(X)-m+sum(v in X for v in F)==2
+        U-=X
+def rank(U,E,k):
+    T=sorted(U,key=lambda a:-sum(a in g for g in E));C={}
+    def go(i,b):
+        if i==len(T):return True
+        u=T[i];bad={q for v,q in C.items()if e(u,v) in E}
+        for a in range(min(b+1,k-1)):
+            if a in bad:continue
+            C[u]=a
+            if go(i+1,max(a+1,b)):return True
+            del C[u]
+        return False
+    assert not go(0,0)
+def word(w,n,E,k):
+    assert len(w)==n and len(set(w))==k and all(w[u]!=w[v]for u,v in E)
+def verify(d):
+    H=E(d);n=d['n'];case=d['case']
+    if case=='panel':
+        geom(d)
+        a,b=d['hub'];U=d['private']
+        rank(U,H,6)
+        assert K(d['base'])<=H and {e(u,v)for u,v in I.product(U,d['base']+[a,b])}<=H
+        for h,(P,R)in enumerate(zip(d['apertures'],d['auxrot'])):
+            Q=set(map(tuple,P));assert Q==set(map(tuple,d['pages'][h]))|{e(a,b)}
+            sphere(n,Q,R)
+        word(d['word8'],n,H,8)
+    if case=='mixed-native':
+        geom(d)
+        for U,B,R in zip(d['arms'],d['base'],d['heard']):
+            rank(U,H,6)
+            assert K(B)|K(R)<=(H) and {e(u,v)for u,v in I.product(U,B+R)}<=H
+        word(d['word8'],n,H,8)
+    if case=='cover':
+        A={r['a']for r in d['arms']};b,={r['b']for r in d['arms']};D0={tuple(r['AP'])for r in d['arms']};D,=D0
+        assert len(A)==len(D)+1 and K(A|{b})<=H and {e(b,v)for v in D}<=H
+        for r in d['arms']:
+            U=set(r['body']);a=r['a'];B=r['BP']
+            assert set(D)|set(B)<=U and not set(D)&set(B) and a not in U and b not in U
+            rank(U,H,8)
+            assert {e(a,v)for v in U-set(D)}<=H
+            assert {e(b,v)for v in U-set(B)}<=H
+        for a in A:
+            S,T=(r['BP']for r in d['arms']if r['a']==a)
+            assert not set(S)&set(T) and {e(u,v)for u,v in I.product(S,T)}<=H
+        # A clique's distinct hues cannot all be represented on the smaller common set D.
+        # In the uncovered group each of its two rank-eight bodies must represent b, on
+        # one of its acceptable B sites, contradicting their complete real cross join.
+        word(d['word10'],n,H,10)
+    if case=='spread-quarter':
+        geom(d)
+        W=d['weight4'];assert len(W)==n and set(W)=={1,2} and sum(W)==36
+        # Nonnegative weights and no stable set of weight >=5 give fractional lower nine.
+        def go(P,w):
+            assert w<=4
+            for i,u in enumerate(P):go([v for v in P[i+1:]if e(u,v)not in H],w+W[u])
+        go(list(range(n)),0)
+        word(d['word9'],n,H,9)
+    print(case,n,len(H))
+if __name__=='__main__':
+    for d in json.load(open(sys.argv[1])):verify(d)
+```
