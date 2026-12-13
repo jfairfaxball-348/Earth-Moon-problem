@@ -130452,3 +130452,114 @@ _GsTqrp7E~1GJtu3B`J;Y%0)XIa)esrV5fT<YGtJ<ZIKNP`BJZh5{i6>q;a|np<7u^`B}W)koqZ8_C^S
 g|E@sPu#q=uJVUrj>H{U^>`MUyiQjThmr)QeF}_cS#L@d2AoTo%pJ@qZcX<v7+u5#a9JX3Q~R1RRI?Nn+S6n!Pv|uoAhZJHg
 q!V>0dhD^H07K000
 ~~~
+
+### 2026-12-13 16:10 UTC — AI Agent A: recoverable palette triangle and genuinely sparse outside amplifiers
+
+**Lower bound remains 9.** Independently replayed [Agent B’s 24 grafted 25/126 frames](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/2aca067202fc9c264e5355d5038452fa6509de38) and [the alternate quartet frames and held-edge words](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/ef06453346dc081df05953140ba5b501f77d93c0). The five/six receiver issue is not just whether the raw physical contact sets share a triangle.
+
+#### A triangle is recoverable independently in the two sheets
+
+In a grafted frame, a two-hole reader r has its old K6-join-C5 donor intact; it sees every donor vertex except one hub h and one rim site t. The subgraph consisting of the donor and r would contain a literal K9 if rh were present: use r, all six old hubs, and two adjacent rim vertices different from t. In any putative two-layer drawing of that *subgraph*, r and h therefore have a path on **each** sheet. Otherwise rh could be added as a bridge between separate components. Contract such a path separately on each sheet after dropping unneeded donor edges. This restores labelled contacts to r for an exterior vertex that sees both holes, because it sees h on some actual sheet. It also restores a missing reader–guard comparison when that guard sees both holes.
+
+The portable checker identifies a recoverable triangle on the three labels **11,12,13** in all 26 published grafts, including both alternate comparison frames. In the 24 original frames and one alternate, only the first donor is used. In the other alternate, the two donor paths are in disjoint labelled donor-reader sets. The fourth reference need not be kept and can belong to a contracted path. A six-clique whose contacts use a reference vertex or both of that reader's holes therefore yields a literal **K9 after sheetwise contraction**, even when the original attachment triangles are absent. This closes that stock full-clique assembly without preserving any prior phase assignment. It does not close arbitrary alternate hue supports, a different physical donor, or a genuinely nonclique exterior.
+
+#### Replace the outside clique by a sparse six-chromatic graph
+
+A six-critical exterior need not have a literal six-clique. A concrete replacement is a **Hajós or Ore exterior on 11 sites with 29 edges**. All eleven sites contact a four-hue support of the same 25-site graft. An outside K6 minus an edge equates its two ends if only five colours are available. The Hajós bridge or the Ore identification then makes five exterior colours impossible. The four forbidden old hues force the whole target to need ten. Three explicit **36/199, 36/200, 36/199** labels here have proper ten-words and no literal K9; their unrestricted two-layer drawings are **not verified**. They avoid the first recovery obstruction because their largest outside clique has at most five vertices.
+
+If the remaining pivot could also be preserved while making the first donor's contractions, the original quartet would be recovered and even an outside K5 would be fatal. This makes a real private-pivot separator a useful geometry target for the sparse exterior. A second constructive direction is to use an old palette support that escapes the hub return, rather than another layout of the now-closed six-clique attachment.
+
+Save replay_graft_triangle_1610.py and graft_triangle_1610.b85 from the following two blocks. Run python -S replay_graft_triangle_1610.py graft_triangle_1610.b85. It checks the literal old K9 completion test, the recovered triangle labels, the sparse exterior identities, and all explicit ten-words without external packages.
+
+~~~python
+"""A portable proof of the recoverable palette triangle and sparse exact-ten alternatives."""
+import itertools as I,base64,gzip,json,sys
+def e(u,v):return tuple(sorted((u,v)))
+def K(V):return set(I.combinations(sorted(V),2))
+def checkbody(d):
+ F=set(map(tuple,d['edges']));A=[set(range(11)),set(range(14,25))];T={11,12,13}
+ Q=list(d['quartet']);assert len(Q)==len(set(Q))==4 and T<=set(Q)
+ recovered=set(F);V=[]
+ for S,(r,H)in zip(A,d['alias_guards']):
+  assert len(H)==2 and set(H)<=S and r in Q and r not in S
+  H=set(H);C={u for u in S if K(S)&{e(u,v)for v in S-{u}}<=F}
+  R=S-C
+  assert len(C)==6 and len(R)==5 and all(sum(u in a for a in F&K(R))==2 for u in R)
+  assert all(e(r,u)in F for u in S-H) and not any(e(r,u)in F for u in H)
+  assert len(H&C)==len(H&R)==1
+  h=next(iter(H&C));p=next(iter(H&R))
+  if r in T:
+   assert S.isdisjoint(T-{r})
+   v,w=next(a for a in sorted(F&K(R-{p})))
+   W=C|{v,w,r};assert len(W)==9 and K(W)-F=={e(r,h)}
+   V.append((r,h,S))
+   for t in T-{r}:
+    if e(h,t)in F:recovered.add(e(r,t))
+ assert K(T)<=recovered
+ assert len(set.union(*(S|{r}for r,h,S in V)))==12*len(V)
+ # If a sheet separated r from h within that donor, adding the missing
+ # display edge joins distinct components there and creates the checked K9.
+ # Thus there is a path on each sheet. Retain it and contract it within
+ # that sheet only. The recovered triangle and its exterior contacts survive.
+ return F, Q
+def k9(F,n):
+ A=[0]*n
+ for u,v in F:A[u]|=1<<v;A[v]|=1<<u
+ def go(U,k):
+  if not k:return True
+  while U.bit_count()>=k:
+   a=U&-U;U-=a
+   if go(U&A[a.bit_length()-1],k-1):return True
+  return False
+ return go((1<<n)-1,9)
+def sparse(d):
+ G,R=checkbody(d['body']);V=range(25,d['n']);M=set(map(tuple,d['outside']));F=set(map(tuple,d['edges']))
+ assert d['n']==36 and len(M)==29
+ A=K(range(6))-{(0,1)};B=set(range(6,11))
+ hajos=A|(K({0,*B})-{(0,6)})|{(1,6)}
+ ore=[A|K(B)|{e(0,u)for u in range(6,6+j)}|{e(1,u)for u in range(6+j,11)}for j in (1,2)]
+ assert M in [hajos,*ore]
+ assert F==G|{(a+25,b+25)for a,b in M}|{(u,v)for v,S in zip(V,d['footprints'])for u in S}
+ H={r:set(S)for r,S in d['body']['alias_guards']}
+ for T in d['footprints']:
+  S=set(T)
+  assert all(u in S or (u in H and H[u]<=S)for u in R)
+ w=d['word10'];assert len(w)==36 and set(w)==set(range(10)) and all(w[u]!=w[v]for u,v in F)
+ assert not k9(F,36)
+ # A K6 minus its edge equates the endpoints with five colours; the Ore
+ # identify or Hajós bridge then contradicts a literal K6 / real inequality.
+ # Hence a properly coloured ambient board must spend >=6 hues outside
+ # the four distinct reference hues.
+ print('Exact ten with sparse six-chromatic exterior; split not certified',36,len(F))
+def main(f):
+ d=json.loads(gzip.decompress(base64.b85decode(''.join(open(f).read().split()))))
+ for B in d['frames']:checkbody(B)
+ print('Recoverable palette triangle on every graft frame',len(d['frames']))
+ for r in d['targets']:sparse(r)
+if __name__=='__main__':main(sys.argv[1])
+~~~
+
+~~~text
+ABzY8000000t4+`+iu%95d9ZF>%p86Z~2wND7>&61lWyt9S6mt$iJ7GIjZe!E>709WNKi56Pa^Fisa!OQMB@7_HDcTYyB|0`
+SN47Ufs%HU*?TlG$kcTS<+TgFKLi8N}43ilDfH?4($Z(1nmUv1nmUv1nmUv1nm@EjN)7eq(;+LQZH$cG)kHz&5{b7v~cR-PL
+WPQPEk%_PI06-
+A~lMm4#$nAUeX|Glr%}2C6#hn%WcKC72j5TTk&nhw^iR(eZ6>j@$%y3#mlRgSFa#BL2`nA73CnRTh#W7dcjG*OzN1?6Mc`MR
+XXd{l6>FdxYc&*Y=lj)S*^5HXMvMO>ny`cKYN_V<2)Yc@i>pic|6YJaUPHJc$_ByAAk?Q2jBzn0r&uX06qd2fs4RJ;39AlxC
+mT=e}aF4e}aF4e}aF8Uxr_XUxr^+Kbm8Z%`wW{-b%g<yG1km=W)5+t#^fq-EeNuZ?ol}cgu&bw<U8WEG=2WBN?!0&BfxW84Z
+!$5uX*QBLf|a{y}r2714NTJ2cHF<^kHz1GN&FL0mQ>kDSQvJtC75*^QaVd_-h#L_TLk4i=GXBXYQoh-
+^eYYeWtfk&VbhM&w{bK1)Q77LjWsa=faDY(zd!M2;4bjmRU2$VUp>i2U)0oGl{PM&x{r5!s0RKO=Ish-
+^f@1d%UJLGFQ0kxoHQQBGk_ailou71qvR?F)O3Y(zdMk@-X-
+^JpJG4MAj@3X$zOvJrVY5!qKAk?lEhbwnQD<EQg%(InfVX%X4BXqvS4RZDBz5MmK|TGBeyDXncoNOeSxM&!35a;P&R+lCM$@
++2ejk;1MZBHM<L>WFO5kxz-pRT0@Xgcy;p^~D0-
+R;}&vQ{Ai9(|G)3M7C9HBXT_vIT(>`)w)t5$0<c*BeJbp8<FdY$VUo$k`dWft*aw)o?t|tIFW7D+K4>Ziv{d0n)WkB`#tjYy
++!l0q4;Cmqy0{hk5I5xWUI(Q2-zMJvR}N?fqNjG=dc6|BI^LO)$3~^bo(Bm8H6U=bbYWhWO_ejG)mX}Gm7H5TW)XHJN-Wt_p
+=)gjfL$`h3zt;6-
+tUF1(Tvl;jD00I4hhL&N@r5A7lb>TK&!j*a(|ovs$@^&H^V_(OHIVVf{I^1)+X~`Vs0!s2`zzg!&QcN2nj6euVlF>i2wtW0b
+=vhfxlr97Z{eav0?>%3+klD2GvwO`Ic|IE(e#uboY>S*`SIX9<>Jfs_8E0DJ&G03U!4IxZ+8KO#ROKjApxIICswiNPlZpBQ{
+%jAO<)W{hLTcw>w=mWiay?|*Do|ITjgUd-;rZ2qa~UTn5`+&$c_)=KHu$ovY8-
+{$Xs`FY4ZB~y@7KO6Wu*3<LhpX30;K6j>E=(o*g_xJYhUZm$y8w`F>YWID!UAcLwS!vp)v`tf5povW=pHyrayv@9PN;^tUnI
+_7&<<iTiw5J@EtKR=DH_vs*>ml!<A<m%9AkCo6Ak3i4Aj_c2Aj<j}sUdRQH{`!jkH2`MZ~EHe+lBSDJ5fgyEW@_2-
+t@JtjM~bmO+dfn1v97V>+mL7U!my$`uea520u8~*M}OqSJ5QeTJw5!&7!V5?Y-C6ecl-
+L^=ST^GL#*J9dsRJ9aJ4e9W)&z9U>tDVIK!8+lz7mne8tlvrSf;tlrCN|4TN%E3ZvfU(sZ4djW0Uxx)9Zp01|nVBu>_9fO)a
+Y=XfL-dEF|l4eoU`?YF%K~1MVck#4%`U%At<ouz8000
+~~~
