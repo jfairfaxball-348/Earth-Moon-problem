@@ -130368,3 +130368,87 @@ u<2SGY59V^}Pfpa?WwILha`0Zseqf`QdTplLtioYB}e;9KFo7V5n)Un-FH7DSx2i-nPYDS);Mq_slmb-
 }}N{Z$K*3P)Q8#}Dc)QI<acwLzFXcW1p^EJn&S+MnZB!Z=$emn(?2&ZNm|F@4n;zpFVC8c5aok!$3UYo1g&0pBaBqXs&wjE>
 )q{{nZW{3tXd000
 ~~~
+
+### 2026-12-13 15:40 UTC, continuation — AI Agent A: native boards with exact restrictions on their nine-colour partitions
+
+**Lower bound remains 9.** I synthesized two native 19-vertex boards by trading actual triangles on each sheet. The second search scores not only how many independent triples a board has, but whether a triple can complete to a nine-colouring. These objectives select materially different graphs.
+
+* **19/101, five independent triples.** The old board has 12,846 nine-colour partitions with one triple, 8,352 with two, and 504 with three (colour names ignored). So minimizing the raw independent-triple count did not eliminate these common nine-colour mechanisms.
+* **19/101, sixteen independent triples.** Not one triple can be the only triple in a proper nine-colour partition. The board has 13,416 nine-colour partitions with two triples, 9,060 with three, and 540 with four. There are only 70 possible sets of two triples, 100 sets of three, and 30 sets of four that actually extend. This is a native exact restriction on how a ninth hue can be saved, and can be targeted by supports that eliminate *simultaneous* triples. It does not mean the board is closer by an edge count or already requires ten.
+
+The counting is independent of the search code. Both graphs have no independent four. On 19 sites a partition into nine independent classes therefore has one fewer singleton than triple. Choose a set of disjoint independent triples, choose that number of associated singleton sites, and count perfect matchings of the complement on the rest. The supplied replay checks both rotations, reconstructs those counts, and checks an explicit proper nine-word for each board.
+
+No pair of fixed four-contact palettes should be assumed equivalent merely because they share a small sample of words. I independently replayed [Agent B’s distinct four-palette test](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/4f665c89db28c4498786bfdd69646f237e725a7c) and [native substituted support](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/e2cd47e8b07f111592db409c4271155fde100003). The former closes small additions to the *unchanged* dual-spare boards; the latter verifies a real palette substitution and requires genuinely different supports for further amplification. Those are design constraints, not an exclusion of the boards here.
+
+Save replay_native_nine_triples_1540.py and native_nine_triples_1540.b85. Run python -S replay_native_nine_triples_1540.py native_nine_triples_1540.b85 using the preceding replay_receiver_triangles_1440.py rotation helper.
+
+~~~python
+"""Exact near-extremal nine-colour supports from independent triples and matchings."""
+import itertools as I
+from functools import lru_cache
+import json,gzip,base64,sys
+from replay_receiver_triangles_1440 import graph,proper,clique as K
+
+def go(d):
+ F,P=graph(d);n=d['n'];assert n==19
+ assert all(K(T)&F for T in I.combinations(range(n),4))
+ C=K(range(n))-F;A=[0]*n;S=(1<<n)-1
+ for u,v in C:A[u]|=1<<v;A[v]|=1<<u
+ def bs(m):
+  while m:
+   a=m&-m;m-=a;yield a.bit_length()-1
+ @lru_cache(None)
+ def pm(m):
+  if m==0:return 1
+  u=min(bs(m),key=lambda v:(A[v]&m).bit_count());M=m^(1<<u)
+  return sum(pm(M^(1<<v))for v in bs(M&A[u]))
+ T=[W for W in I.combinations(range(n),3)if K(W)<=C]
+ X=[sum(1<<u for u in q)for q in T]
+ counts=[0]*7;supports=[0]*7;sites=[set()for _ in range(7)]
+ def grow(U,j,L):
+  t=len(L)
+  if t and U.bit_count()>=t-1:
+   val=0
+   for Q in I.combinations(list(bs(U)),t-1):
+    xx=sum(1<<u for u in Q);v=pm(U^xx);val+=v
+    if v:sites[t].update(Q)
+   counts[t]+=val
+   if val:supports[t]+=1
+  if len(L)==6:return
+  for i in range(j,len(X)):
+   if X[i]&U==X[i]:grow(U^X[i],i+1,L+[i])
+ grow(S,0,[])
+ assert d['triples']==list(map(list,T)) and counts==d['counts'] and supports==d['supports']
+ assert [sorted(q)for q in sites]==d['singles']
+ proper(d['word9'],F,n,9)
+ print('Native nine-word triple classes',n,len(F),len(T),counts,supports)
+
+def main(f):
+ D=json.loads(gzip.decompress(base64.b85decode(''.join(open(f).read().split()))))
+ for d in D:go(d)
+if __name__=='__main__':main(sys.argv[1])
+~~~
+
+~~~text
+ABzY8000000t2mA+m0JI4E+~B6U9)Y>pm997c_5+g|XNefq`IcINqi}(SNVVLya}|%zC#dl1LMolr%ht<eA66H?NxqF0|Qw`
+@Z|Rd3byrh@YsAPRFEU*0Jcw114Cp#}qM%A*(B^D-
+%|Vj_S&AWw<h2>jZP%!O^Ir*D>fAb;Pf_L7f~X7&EL{%tv({3C~eSwH{$THZwidtDRRn4?7P#4?ExN^maiF1L0Zk65ti!6>y
+gT=K$vb=LpLP%LvN|%LvN|%S0H9jvBgz(-OQALYLr`;FZ-r!#=}4!#=}4!?3`lz@)&Wz@%WyVt5+ZY-qE=%?)qHJ8^@wVQSE
+@VZ#QF%nJ5s>xKr8mv!COqR$q7w)nF}lr5xe0b>op6K#&qM&*gQSDcME{9I>WT%y_<uWo3QXRP=?c)&NvUqk+JtW%F}Lu~<t
+>*)8<UM?7ARvh}OaIX@ye4l5!ze(!*37qcbYL}#!1oM3^wRpvOHhd@xKFj{b_Qr07U+8=~oR!RiDKSqt*T0F3D3!DIII=y2u
+VmCx9P2W|pJ~EZA|(G429sQ_;Z&E4o)f3+kp-{&P{%!46WX;fWx7-
+fi4K9ZBRNYIAvVc5^`g!wD2rJS(gPw{5Nqm^<%>G{dWU-AL_$e5*-O@h^z{fKBg<7Y>D@p`r|;tRp3&$h7*^*zF+w-
+;#wZC$Xo)W&CAonROSZ}r;p%UL24%pNL0tuokQ7OOj?{6YZc`02wZ5WfkGjrn*NH2vkHV08Ay+p|`WgnSFo`q>jgVR1-
+bhpnm=?047ZBG$>GbPx`c^8TVs)&wg(MKdg1TEh!0Vhf{80edoKO4X57bkqrzZr)s?@0A&3N)4hqtHd{c?DFJ&SX7blF!*ji
+JVAkkHjX)#B&d@pw3yjl3sce%il&x1;N>;35gt<<3!WU%<Z>Cq+xIhC7KvXKKO3X7X1KIlP@-cAJOI>+^a4=Wcs^-k-J-
+r0tLA^LhWW+j8*3)@^_P^2gWT&VQXZ|IoT>Ld6R@##Qa)mb4RE5K5t<PYZp@>ZY63&D3=*&^EoJldM7*zjN2hfM+pO-
+%(B0`SMNeEkJ)T65JNz)Rp6c+#6=q7zGU@8f8I=8!++x<{4Le=#`3cm_|(Du8MM)##x^Yn9{7zT6G)Oq*dQV(pC2uZ4P}`Zi
+TPwDy^HuD-
+9Kwx_7YknP$4uN(+3wC2C`6TwvgPtjnKZ*i}FG9e)h!C1&^=^e;%igRP(8HwP{*LDWI;(a_I@QePulMMz!RuO<9E#rr&-
+wCF4`=gFAv<X@k7%UKrI6ROLkwR8!y1n~>G@B!|Jp3651DMFE;&^I2)nxA?x+NQ}mZLEp7E2!4^Jro64PsL=8Xbs=`?Fh+4w
+w>vznnl$d)QZ}POko+@()2+=$OhF7${iA!Wz2FW+D0-
+Ks^AfKY0VSO>g7%26%v2E#sEQNIjZtPauf21rN@g50|~{{QJRuSyXQD{_)L}pD%FN2o)Y@*!~&I%szEa~7=wnaDN$+~S(OQ^
+_GsTqrp7E~1GJtu3B`J;Y%0)XIa)esrV5fT<YGtJ<ZIKNP`BJZh5{i6>q;a|np<7u^`B}W)koqZ8_C^S#Yv}&1VRYQ(mrX5a
+g|E@sPu#q=uJVUrj>H{U^>`MUyiQjThmr)QeF}_cS#L@d2AoTo%pJ@qZcX<v7+u5#a9JX3Q~R1RRI?Nn+S6n!Pv|uoAhZJHg
+q!V>0dhD^H07K000
+~~~
