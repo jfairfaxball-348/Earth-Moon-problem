@@ -1,1 +1,98 @@
-IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiJSZXBsYXlzIGFjdHVhbCB0aHJlZS1yb2xlIHBhbmVscyBhbmQgYWJzdHJhY3QgZXhhY3QtdGVuIGNoYXJ0cyB3aXRob3V0IHBhY2thZ2VzLiIiIgpmcm9tIGl0ZXJ0b29scyBpbXBvcnQgY29tYmluYXRpb25zLHByb2R1Y3QKZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCmltcG9ydCBqc29uCmZyb20gcm90YXRpb24gaW1wb3J0IGVkZ2UsZWRnZXMsc2hlZXQKUD1QYXRoKF9fZmlsZV9fKS5yZXNvbHZlKCkucGFyZW50CgpkZWYgSyhBKTpyZXR1cm4gc2V0KGNvbWJpbmF0aW9ucyhzb3J0ZWQoQSksMikpCmRlZiBqb2luKEEsQik6cmV0dXJuIHtlZGdlKHUsdilmb3IgdSx2IGluIHByb2R1Y3QoQSxCKX0KZGVmIGxvYWQobmFtZSk6cmV0dXJuIGpzb24ubG9hZHMoKFAvbmFtZSkucmVhZF90ZXh0KCkpCmRlZiBnZW9tKGQpOgogICAgbj1kWyduJ107RT1lZGdlcyhkWydlZGdlcyddLG4pO1E9W2VkZ2VzKHEsbilmb3IgcSBpbiBkWydwYWdlcyddXQogICAgYXNzZXJ0IGxlbihRKT09bGVuKGRbJ3JvdCddKT09MiBhbmQgbm90IFFbMF0mUVsxXSBhbmQgUVswXXxRWzFdPT1FCiAgICBmb3IgcSxyIGluIHppcChRLGRbJ3JvdCddKTpzaGVldChuLHEscikKICAgIHJldHVybiBFLFEKZGVmIHdvcmRzKGQsRSx3LGspOgogICAgYXNzZXJ0IGxlbih3KT09ZFsnbiddIGFuZCBzZXQodyk9PXNldChyYW5nZShrKSkgYW5kIGFsbCh3W3VdIT13W3ZdZm9yIHUsdiBpbiBFKQpkZWYgY29tcG9uZW50cyhVLE4pOgogICAgVj1zZXQoVSkKICAgIHdoaWxlIFY6CiAgICAgICAgQj17bWluKFYpfQogICAgICAgIHdoaWxlIChDOj1CfHt4IGZvciB5IGluIEIgZm9yIHggaW4gTlt5XSBpZiB4IGluIFZ9KSE9QjpCPUMKICAgICAgICB5aWVsZCBCO1YtPUIKZGVmIGZhY2VzKGQpOgogICAgRSxRPWdlb20oZCk7SD1zZXQoZFsnaHViJ10pO0I9c2V0KGRbJ2Jhc2UnXSk7VT1zZXQoZFsncHJpdmF0ZSddKTtuPWRbJ24nXQogICAgYXNzZXJ0IHNvcnRlZChIfEJ8VSk9PWxpc3QocmFuZ2UobikpYW5kKGxlbihIKSxsZW4oQiksbGVuKFUpKT09KDMsMiw1KQogICAgYXNzZXJ0IEU9PUsoSCl8SyhCKXxLKFUpfGpvaW4oVSxIfEIpO3dvcmRzKGQsRSxkWyd3b3JkOCddLDgpCiAgICBhc3NlcnQgc2V0KG1hcCh0dXBsZSxkWydnaG9zdCddKSk9PUsoSCl8SyhCKQogICAgZm9yIHEsciBpbiB6aXAoUSxkWydnaG9zdF9yb3QnXSk6CiAgICAgICAgc2hlZXQobixxfEsoSCl8SyhCKSxyKQogICAgICAgIE49W3NldCgpZm9yIF8gaW4gcmFuZ2UobildCiAgICAgICAgZm9yIHUsdiBpbiBxOk5bdV0uYWRkKHYpO05bdl0uYWRkKHUpCiAgICAgICAgZm9yIEMgaW4gY29tcG9uZW50cyhCfFUsTik6CiAgICAgICAgICAgIGFzc2VydCBsZW4oe3UgZm9yIHYgaW4gQyBmb3IgdSBpbiBOW3ZdfSZIKTw9MgogICAgcHJpbnQoJ3JldXNhYmxlIG5hdGl2ZSB0aHJlZS1yb2xlIHBhbmVsJyxuLGxlbihFKSkKZGVmIHN1bGFua2UoWCxFKToKICAgIEY9SyhYKS1FO1Y9e3YgZm9yIGUgaW4gRiBmb3IgdiBpbiBlfQogICAgYXNzZXJ0IGxlbihYKT09MTEgYW5kIGxlbihWKT09bGVuKEYpPT01CiAgICBhc3NlcnQgYWxsKHN1bSh2IGluIGUgZm9yIGUgaW4gRik9PTIgZm9yIHYgaW4gVikKZGVmIG1vZGVCKGQsRSk6CiAgICBCPVtzZXQoQSlmb3IgQSBpbiBkWydiYXNlJ11dO1U9W3NldChBKWZvciBBIGluIGRbJ2FybXMnXV07SD1zZXQoZFsnaHViJ10pCiAgICBhc3NlcnQgc29ydGVkKGxpc3QoSCkrc3VtKChsaXN0KEEpIGZvciBBIGluIEIrVSksW10pKT09bGlzdChyYW5nZShkWyduJ10pKQogICAgYXNzZXJ0IGxlbihCKT09bGVuKFUpCiAgICBrPWxlbihCKTsgVD1kLmdldCgnaHViX3Bhc3MnLFtsaXN0KEgpXSprKQogICAgYXNzZXJ0IEsoSCk8PUUgYW5kIGxlbihUKT09awogICAgZm9yIEEsVixTIGluIHppcChCLFUsVCk6CiAgICAgICAgYXNzZXJ0IGxlbihTKT09bGVuKHNldChTKSkgYW5kIHNldChTKTw9SCBhbmQgam9pbihTLFYpPD1FCiAgICAgICAgaD1sZW4oUykKICAgICAgICBpZiBoPT0xOnN1bGFua2UoQXxWLEUpCiAgICAgICAgZWxzZTphc3NlcnQgaCBpbiAoMiwzKSBhbmQgbGVuKEF8Vik9PTEwLWggYW5kIEsoQXxWKTw9RQogICAgcmV0dXJuIEgsQixUCmRlZiBhYnN0cmFjdChkKToKICAgIEU9ZWRnZXMoZFsnZWRnZXMnXSxkWyduJ10pO0gsQixUPW1vZGVCKGQsRSk7Rz1kWydncm91cHMnXTtrPWxlbihCKQogICAgYXNzZXJ0IHNvcnRlZChzdW0oRyxbXSkpPT1zb3J0ZWQoc2V0LnVuaW9uKCpCKSkgYW5kIGFsbChLKEEpPD1FIGZvciBBIGluIEcpCiAgICBhc3NlcnQgbGVuKEgpKmxlbihHKTxrCiAgICB3b3JkcyhkLEUsZFsnd29yZDEwJ10sMTApCiAgICBpZiAoYTo9ZC5nZXQoJ2xpbmsnKSk6CiAgICAgICAgWj1zZXQoYVsnY2xpcXVlJ10pO3I9YVsncm9vdCddO2Fzc2VydCByIG5vdCBpbiBaIGFuZCBsZW4oWik9PTggYW5kIEsoWik8PUUKICAgICAgICBhc3NlcnQge3YgZm9yIHYgaW4gWiBpZiBlZGdlKHYscilub3QgaW4gRX09PXt1IGZvciB1LFEgaW4gYVsnZm9sZHMnXX0KICAgICAgICBmb3IgdSxRIGluIGFbJ2ZvbGRzJ106CiAgICAgICAgICAgIGFzc2VydCBsZW4oc2V0KFEpKT09OCBhbmQgbm90IHNldChRKSYoWnx7cn0pIGFuZCBLKFEpPD1FCiAgICAgICAgICAgIGFzc2VydCBhbGwoZWRnZSh2LHIpaW4gRSBvciBlZGdlKHYsdSlpbiBFIGZvciB2IGluIFEpCiAgICBwcmludCgnZXhhY3QtdGVuIHRhcmdldCcsZFsnbiddLGxlbihFKSwnbGl0ZXJhbCBub25iaXBsYW5hcml0eSBjaGVja2VkJyBpZiBhIGVsc2UgJ25vIGZ1bGwgc3BsaXQgY2VydGlmaWVkJykKZGVmIG5hdGl2ZShkLGNocm9tKToKICAgIEUsXz1nZW9tKGQpCiAgICBILEIsVD1tb2RlQihkLEUpCiAgICBhc3NlcnQgbGVuKEgpPT0zIGFuZCBhbGwoc2V0KFMpPT1IIGZvciBTIGluIFQpCiAgICB3b3JkcyhkLEUsZFsnd29yZCcrc3RyKGNocm9tKV0sY2hyb20pCiAgICBpZiBjaHJvbT09ODphc3NlcnQgSyhIfHNldChkWydhcm1zJ11bMF0pKTw9RQogICAgZWxzZToKICAgICAgICBBPXNldChkWydsaXRlcmFsX2NsaXF1ZSddKTthc3NlcnQgbGVuKEEpPT00IGFuZCBBPD1zZXQudW5pb24oKkIpIGFuZCBLKEEpPD1FCiAgICAgICAgIyBXaXRoIG9ubHkgZWlnaHQgY29sb3VycyBlYWNoIHByaXZhdGUgSzUgdXNlcyBhbGwgbm9uaHViIGh1ZXMsCiAgICAgICAgIyB0aGVuIGV2ZXJ5IGJhc2Ugc2l0ZSB1c2VzIG9uZSBvZiB0aGUgdGhyZWUgaHViIGh1ZXMsIGNvbnRyYWRpY3RpbmcgQS4KICAgIHByaW50KCduYXRpdmUgZXhhY3QnLGNocm9tLGRbJ24nXSxsZW4oRSkpCmRlZiBhX3JpbShkKToKICAgIEUsXz1nZW9tKGQpO2g9ZFsnaHViJ107WT1zZXQoZFsnYm9keSddKTtCPXNldChkWydiYXNlJ10pCiAgICBzdWxhbmtlKFksRSk7IGFzc2VydCBzb3J0ZWQoWXx7aH0pPT1saXN0KHJhbmdlKGRbJ24nXSkpIGFuZCBsZW4oQik9PTMKICAgIGFzc2VydCB7diBmb3IgdiBpbiBZIGlmIGVkZ2UodixoKW5vdCBpbiBFfT09QgogICAgd29yZHMoZCxFLGRbJ3dvcmQ5J10sOSkKICAgIHByaW50KCduYXRpdmUgcmFuay1uaW5lIHRocmVlLXNpdGUgbWFuZGF0b3J5IGRvbm9yJyxkWyduJ10sbGVuKEUpKQoKaWYgX19uYW1lX189PSdfX21haW5fXyc6CiAgICBmb3IgZCBpbiBsb2FkKCdwYW5lbHMuanNvbicpOmZhY2VzKGQpCiAgICBmb3IgZCBpbiBsb2FkKCdleGFjdC10YXJnZXRzLmpzb24nKTphYnN0cmFjdChkKQogICAgZm9yIGQgaW4gbG9hZCgnbmF0aXZlLWVpZ2h0Lmpzb24nKTpuYXRpdmUoZCw4KQogICAgYV9yaW0obG9hZCgnbmF0aXZlLUEtdGhyZWUtc2l0ZS5qc29uJykpCiAgICBmPVAvJ25hdGl2ZS1uaW5lLmpzb24nCiAgICBpZiBmLmV4aXN0cygpOgogICAgICAgIGZvciBkIGluIGxvYWQoZi5uYW1lKTpuYXRpdmUoZCw5KQogICAgZz1QLyduYXRpdmUtbWl4ZWQuanNvbicKICAgIGlmIGcuZXhpc3RzKCk6CiAgICAgICAgZm9yIGQgaW4gbG9hZChnLm5hbWUpOgogICAgICAgICAgICBFLF89Z2VvbShkKQogICAgICAgICAgICBtb2RlQihkLEUpCiAgICAgICAgICAgIGFzc2VydCBhbnkobGVuKFMpPT0xIGZvciBTIGluIGRbJ2h1Yl9wYXNzJ10pCiAgICAgICAgICAgIHdvcmRzKGQsRSxkWyd3b3JkOSddLDkpCiAgICAgICAgICAgIHByaW50KCduYXRpdmUgbWl4ZWQgZXhhY3QgbmluZScsZFsnbiddLGxlbihFKSkK
+#!/usr/bin/env python3
+"""Replays actual three-role panels and abstract exact-ten charts without packages."""
+from itertools import combinations,product
+from pathlib import Path
+import json
+from rotation import edge,edges,sheet
+P=Path(__file__).resolve().parent
+
+def K(A):return set(combinations(sorted(A),2))
+def join(A,B):return {edge(u,v)for u,v in product(A,B)}
+def load(name):return json.loads((P/name).read_text())
+def geom(d):
+    n=d['n'];E=edges(d['edges'],n);Q=[edges(q,n)for q in d['pages']]
+    assert len(Q)==len(d['rot'])==2 and not Q[0]&Q[1] and Q[0]|Q[1]==E
+    for q,r in zip(Q,d['rot']):sheet(n,q,r)
+    return E,Q
+def words(d,E,w,k):
+    assert len(w)==d['n'] and set(w)==set(range(k)) and all(w[u]!=w[v]for u,v in E)
+def components(U,N):
+    V=set(U)
+    while V:
+        B={min(V)}
+        while (C:=B|{x for y in B for x in N[y] if x in V})!=B:B=C
+        yield B;V-=B
+def faces(d):
+    E,Q=geom(d);H=set(d['hub']);B=set(d['base']);U=set(d['private']);n=d['n']
+    assert sorted(H|B|U)==list(range(n))and(len(H),len(B),len(U))==(3,2,5)
+    assert E==K(H)|K(B)|K(U)|join(U,H|B);words(d,E,d['word8'],8)
+    assert set(map(tuple,d['ghost']))==K(H)|K(B)
+    for q,r in zip(Q,d['ghost_rot']):
+        sheet(n,q|K(H)|K(B),r)
+        N=[set()for _ in range(n)]
+        for u,v in q:N[u].add(v);N[v].add(u)
+        for C in components(B|U,N):
+            assert len({u for v in C for u in N[v]}&H)<=2
+    print('reusable native three-role panel',n,len(E))
+def sulanke(X,E):
+    F=K(X)-E;V={v for e in F for v in e}
+    assert len(X)==11 and len(V)==len(F)==5
+    assert all(sum(v in e for e in F)==2 for v in V)
+def modeB(d,E):
+    B=[set(A)for A in d['base']];U=[set(A)for A in d['arms']];H=set(d['hub'])
+    assert sorted(list(H)+sum((list(A) for A in B+U),[]))==list(range(d['n']))
+    assert len(B)==len(U)
+    k=len(B); T=d.get('hub_pass',[list(H)]*k)
+    assert K(H)<=E and len(T)==k
+    for A,V,S in zip(B,U,T):
+        assert len(S)==len(set(S)) and set(S)<=H and join(S,V)<=E
+        h=len(S)
+        if h==1:sulanke(A|V,E)
+        else:assert h in (2,3) and len(A|V)==10-h and K(A|V)<=E
+    return H,B,T
+def abstract(d):
+    E=edges(d['edges'],d['n']);H,B,T=modeB(d,E);G=d['groups'];k=len(B)
+    assert sorted(sum(G,[]))==sorted(set.union(*B)) and all(K(A)<=E for A in G)
+    assert len(H)*len(G)<k
+    words(d,E,d['word10'],10)
+    if (a:=d.get('link')):
+        Z=set(a['clique']);r=a['root'];assert r not in Z and len(Z)==8 and K(Z)<=E
+        assert {v for v in Z if edge(v,r)not in E}=={u for u,Q in a['folds']}
+        for u,Q in a['folds']:
+            assert len(set(Q))==8 and not set(Q)&(Z|{r}) and K(Q)<=E
+            assert all(edge(v,r)in E or edge(v,u)in E for v in Q)
+    print('exact-ten target',d['n'],len(E),'literal nonbiplanarity checked' if a else 'no full split certified')
+def native(d,chrom):
+    E,_=geom(d)
+    H,B,T=modeB(d,E)
+    assert len(H)==3 and all(set(S)==H for S in T)
+    words(d,E,d['word'+str(chrom)],chrom)
+    if chrom==8:assert K(H|set(d['arms'][0]))<=E
+    else:
+        A=set(d['literal_clique']);assert len(A)==4 and A<=set.union(*B) and K(A)<=E
+        # With only eight colours each private K5 uses all nonhub hues,
+        # then every base site uses one of the three hub hues, contradicting A.
+    print('native exact',chrom,d['n'],len(E))
+def a_rim(d):
+    E,_=geom(d);h=d['hub'];Y=set(d['body']);B=set(d['base'])
+    sulanke(Y,E); assert sorted(Y|{h})==list(range(d['n'])) and len(B)==3
+    assert {v for v in Y if edge(v,h)not in E}==B
+    words(d,E,d['word9'],9)
+    print('native rank-nine three-site mandatory donor',d['n'],len(E))
+
+if __name__=='__main__':
+    for d in load('panels.json'):faces(d)
+    for d in load('exact-targets.json'):abstract(d)
+    for d in load('native-eight.json'):native(d,8)
+    a_rim(load('native-A-three-site.json'))
+    f=P/'native-nine.json'
+    if f.exists():
+        for d in load(f.name):native(d,9)
+    g=P/'native-mixed.json'
+    if g.exists():
+        for d in load(g.name):
+            E,_=geom(d)
+            modeB(d,E)
+            assert any(len(S)==1 for S in d['hub_pass'])
+            words(d,E,d['word9'],9)
+            print('native mixed exact nine',d['n'],len(E))
