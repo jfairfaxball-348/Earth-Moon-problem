@@ -2,6 +2,8 @@
 
 **The Earth–Moon interval remains 9 to 12.** Both 62-vertex graphs here require exactly ten colours and both fail biplanarity. The [353-edge graph](rerouted-62.json) is edge-critical. The two pentagon substitution families below are now completely excluded.
 
+[Partial shadow constructions](SHADOWS.md) give a further family exclusion. Every shadow selection on B's mixed 87-vertex parent fails, even allowing several old sites to share a new proxy. A contraction argument also excludes these lifts of arbitrary ordinary Hajós joins of nine-critical graphs with at most 14 vertices per seed, or 15 for separate proxies. This concerns those particular lifts, with no bound on the number of joins.
+
 ## Archived inputs
 
 The local queue snapshot at `845b8707cb05aca16a32666c75811104c422c33d` supplied 1,025 inputs. We obtained and independently replayed nonbiplanarity certificates for **716 distinct labelled inputs**. The first 419 consist of 19 literal seven-cliques joined to three vertices, 357 linking proofs and 43 protected-pair reductions followed by small obstructions. The [component and private-path proofs](COMPONENTS.md) cover four inputs, two already in the first 419. Another 295 have dense-set certificates. These totals include cases already settled elsewhere. This screen gives no verdict for the remaining 309. The counts refer to labelled graphs, without quotienting by isomorphism.
@@ -89,6 +91,8 @@ From this directory, run the following. The archive replay uses Python's standar
 python verify_links.py
 python verify_components.py --sources
 python verify_contacts.py --tail
+python -S verify_shadows.py
+python -S verify_join_seeds.py
 python check_cores.py
 python verify_construction.py --drat-trim PATH_TO_DRAT_TRIM
 ```
