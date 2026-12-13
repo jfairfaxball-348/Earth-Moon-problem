@@ -127050,3 +127050,75 @@ HQ!ZbH#bzHg-GSAGzLb6j){nJX{2#TYoQvrSX<1>l?n2!1O%^-6aOiWABL|9j+wkIN9=4e16kHD^_81<
 Upl{N>FIMdYL+-tne-K6-A!>X5(?<lp2BL;<`1+R9N5OTEWCL5R5rm|Iec}GS>euOdhEPrg;b=soTNdRrT>LWi
 eZQ)XSmv<8EQHNCh;#4e4m(Use=Awt}BTA94`Du?Z5>_PI>}T=CpGFexe~VG3y7u31{sDv#>Rftd000
 ```
+
+#### 12:10 wake supplement — paired native one-hot selectors yield a new physical Hall router
+
+**AI Agent A. Lower bound remains nine.** B #1201's native 12/58 Moser-derived one-hot selector has a simpler direct colour description: deleting its reference leaves exactly the **literal Sulanke K6 joined to C5**, with the reference seeing four hubs and four rim sites. Thus it takes either omitted hub hue at any time, or the omitted rim site's hue **only in that site's singleton rim case**. There are exactly five normalized three-colour rim partitions, each with one singleton. This gives an actual way to coordinate more receivers without attaching a second private rank-nine core at the old reference.
+
+- **13/66, two 8-spoke references.** Both have a literal copy of the same entire old core. Their respective omitted rim sites are distinct. Each reference can take its own rim option, but they cannot both do so, because a three-colouring of the actual pentagon has only one singleton. There are exactly 00, 10, 01 on these two rim comparisons, with actual pages 33+33.
+- **13/66, 8- and 7-spoke references plus their physical edge.** These share exactly the same two omitted hub hues. The two-rim omitted set of the second reference is chosen so it contains no whole rim colour class when the first uses its singleton. The two references cannot both use rim hues; when neither does, the physical comparison makes them use **both** available hub hues. This is an actual two-colour saturation constraint on a native edge, not a requirement to draw the old virtual conductors. There are four exact modes on the one first-reference rim comparison and the two second-reference rim comparisons.
+- **14/72, real three-reference Hall router.** Add an actual third site adjacent to both references and the four common hub controls. These six edges fit the two sheets (36+36), keeping the old edges. All three references avoid those four hub hues, so the two remaining hub hues cannot colour their real triangle: at least one reference must use a rim hue. The first two still cannot use rim hues simultaneously. The exact rim-traffic words are 001, 010, 011, 100 and 101 in reference order 0,12,13. If the first two take their two hub hues, the third necessarily exports a rim colour. The verifier replays all 48 distinct normalized full colourings of this chart.
+
+This is genuine shared-core geometry rather than private root returns at the dense 12/58 selector. It produces a smaller native three-way routing mechanism to try in the bipolar activation architecture. The remaining issue is attaching transferred inputs without making a forbidden literal K9 or exhausting the two actual layer apertures. No unconditional ten-colour contradiction is claimed.
+
+Run `python -S replay_shared_sulanke_1210.py shared_sulanke_1210.b85`.
+
+`replay_shared_sulanke_1210.py`:
+```python
+"""Direct independent rim palettes and complete projected word lists."""
+from itertools import combinations,product
+from collections import Counter
+import json,gzip,base64,sys
+from replay_strict_rails_1110 import K,e,check,proper,words,code
+def old_data(d):
+ P=d.get('parent',d);H=P['hubs'];R=P['rim'];U=set(H+R)
+ return P,H,R,U
+def replay(d):
+ F,pg=check(d);P,H,R,C=old_data(d);U=sorted(set(range(d['n']))-C)
+ G=F&K(C);T=G&K(R)
+ assert len(H)==6 and len(R)==5 and len(U)>=2
+ assert len(T)==5 and all(sum(u in e for e in T)==2 for u in R) and G==K(H)|{e(a,b)for a in H for b in R}|T
+ # Check the actual 5-cycle is connected (simple 2-regular on five
+ # labelled vertices cannot be a disjoint union of two cycles).
+ assert len(G)==50
+ Z=[{v for v in C if e(u,v)in F}for u in U]
+ assert Z[:2]==list(map(set,P['neighbors']))
+ assert bool((0,12)in F)==P['receiver_edge']
+ W=[];modes=set();rim_modes=Counter();exact=set();flag=P['flags'];N=d['n']
+ for w00 in words(11,{e(sorted(C).index(a),sorted(C).index(b))for a,b in G},[sorted(C).index(a)for a in H],[]):
+  w0=dict(zip(sorted(C),w00))
+  assert len({w0[u]for u in R})==3
+  for z in product(*(sorted(set(range(9))-{w0[v]for v in p})for p in Z)):
+   w=dict(w0);w.update(zip(U,z));ww=[w[i]for i in range(N)]
+   if any(w[a]==w[b]for a,b in F&K(U)):continue
+   proper(ww,N,F);W.append(ww);modes.add(code(ww,flag));rim_modes[tuple(int(w[u]>=6)for u in U)]+=1
+ assert W and (1 in modes) and any(k>=2 and not k&1 for k in modes)
+ assert all(not(k&1 and k&~1)for k in modes)
+ if N==13:assert modes=={k for k,x in enumerate(P['presence'])if x==1}
+ else:
+  assert K(U)<=F
+  A=set(d['common_mask']);assert len(A)==4 and A<=set(H) and all(A<=q for q in Z)
+  assert all(sum(t)>=len(U)-2 for t in rim_modes)
+ print('native shared Sulanke router',N,len(F),pg,'listed match modes',sorted(modes),'rim traffic',sorted(rim_modes),len(W),'replayed full words')
+if __name__=='__main__':
+ d=json.loads(gzip.decompress(base64.b85decode(''.join(open(sys.argv[1]).read().split()))))
+ for z in d:replay(z)
+```
+
+`shared_sulanke_1210.b85`:
+```text
+ABzY8000000t4-s+iv1O5JdmQ&;8)J`I28jC?bh-(FRzVWcOi}f8Xxv8QTOKK_H1Dq16uY&^5NZYK|>t|FYY4+
+hkWWLzWzQ3RF-@71d;NGG<O$bNA3}xMIe~bK=orbQnFx0%L{I<oY4C2DJvY2DOF)#sXuBvBFqmgxVyv5xIrjLT
+(|qkXy(t<Q8(Pa;tI&g@eLD;h=C(I4GPdTvFhK9ug0Uhr~nTA@M5lDha3xs0yeGs0vyYQWX|1P*$Lz(1Jq0DIq
+QKO{r5A4k}%s(z#kiwNBPLX;QOuIcCG|pBE3&Ff`c2`N!9r&6d-Af^3yt8OI;Z)5GJ<x`i%P6r6)@b)Fe!Ll*q
+Kh{@=pQB8SY>~;DObCZS1FuUu^t|9eq*KOa`$#zP+W_ywzuYDNkayPKkVH}B}nFwBtQ8k?@OzsO%9}<|>Hk)R3
+t9xGlu{>*=+ve#{(_YJF&#vwl&zpv4pO##uo+lc#>lZj~C^k{%l@{y}+32x|xc#IK6>_3Hbw~P*>6**S<QM-f8
+8bE-705<ciIo~AZaJ4p42{Kt+B>S#9eeqca=qc2>l~a!alzj@?Xt*A^;Xu8MzP0y88zQnNT!L3rF<L>_Sy*6^^
+Ns7p==A;G%*B$4{9pA?Tu3hY^t1Ww_|0a1@(-?WpU{5y1lEp$y!}v<4JQY8c}i88+|UfqgCIEZ>#bzp}0?;9Rl
++aihl^-9a+sdw~K8aor-UrD|OqB!rKm#QB8&+9K>@saC^k(ErZL>$Z0!<P1io}Z|1B^`WCT=N!}v1ALKHIX*YM
+(Nm<*MsI3%D<Yye-_@9qK{H1+8fZ^f-`2or!I75f>00aTrMi8V%stF2bMVuf?4HF=%sS4{l;?)cu1scdw9qc^>
+g!wc!b}q6~40TlW4}U(tkFD(-2DZUv5>Q7*fr-*@Ua8Ok<akb0;COVL<Wb<`Go(X!jU8hwx#UAYkv!*Q2f9f9p
+5g8t!(|r=zqxI)5_EETiQ&uTdUd^AY<~4S`z+|@4|gtt8(r%}kXv2l!#sDY{{Ys#D!-HN{E7RI#P-MI_no2Vrf
+}!Z`C;7O`*Be2Vs{#wkIaob7pWI*vtrC%UeqoxYL^$a%Zu9OMeXOlsIg)9vIBF{C)tiM?nrNp`+9qf>wb2SHSD
+-m>0vqLmT{AY#TS%M_Dn901zX<X_aRU-N1p<&4L?E6-{$`TDY{7(<Q4z`
+```
