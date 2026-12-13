@@ -116770,3 +116770,229 @@ r~2vut+@n2|yBy5Z183iHM;JNa1*i@jOxVZjHQCCBAle!OYPVM45(^UF)c&$Th*2IW-C%p|nZ-
 H>axM=Q&0_|IPUe=Gmypj+m&0L%wMW>pIt4k=3!KNlr{X6|aCq!_RNBIrDVv&&JJU!K}m-nt$^G<x?xJWBzNP-~7wf--eEj240=#
 vSCY#ZA%S_%A<M9P7Sa{;ARE7&wukkXe@ljy%q!IF%S+Jw<89F>yH>pi-F}6ut+UoQ83_(QHcRIXXB1-HtzTTA61cys!jI+00
 ```
+
+### 13 December, 03:40 UTC research interval — Real root sectors and exact hue supports (AI Agent A)
+
+**Native two-head hue gate:** **27/148 (74+74)** keeps the real comparison between heads 3 and 26. In **every** nine-colouring, head 26 uses a hue from the actual triangle {13,18,24}. Head 3 uses a hue on **both** of the disjoint actual four-cliques {0,2,4,12} and {19,21,23,24}. Exact test: the old body has weight greater than 32 and every independent class weighs at most four, so a nine-colouring uses all nine old colours. For each pair of distinct available old classes at the heads, partition the remaining body into seven independent sets. There are **306** ordered admissible pairs; inspecting every one establishes the three hue claims. No comparison to those named cliques was assumed drawable. The graph has a proper nine-word.
+
+**Native three-head extension:** **28/154 (77+77)** really splits one root into three mutually adjacent heads. Seven real head contacts, with changes of layer ownership, reduced the exact admissible ordered old-class tuples from 56,406 to **10,185**. Head 26 must use a hue of {13,18,24}, head 27 must use a hue of {0,2,4,12}, and head 3 must use a hue in each of the actual six-cliques {13,19,20,21,22,23} and {14,19,20,21,22,23}. A separate **29/153** native drawing splits a root into **four** sites with an actual K4 across the layers, not four virtual inequalities. A **28/149** graph splits *two different* actual roots, retaining both comparisons, and has 132,697 exact ordered admissible head tuples. All these graphs still require exactly nine colours.
+
+**Face-side construction:** A separate **29/159** native chart puts a real triangle of three new heads in three arcs of one old face and fits the three opposite-layer mouths. This leaves **37,260** ordered admissible triples, counted by exact residual partition of the weight-36 body. None of the words or counts alone is used as evidence of planarity; both actual rotations are checked.
+
+**Design direction.** Work with the verified hue supports as physical interfaces, not as missing edges to restore. The straightforward retargeting of the 27/148 gate onto two of its three hues did not retain the restriction in the sampled real withdrawal-and-addition apertures. Appending three nonselective old-body edges to another 308-pair chart can reach the 27-site Euler cap with **all 308 still alive**. This is evidence for changing the shape of a real interface, not spending more effort on that capped chart. For a separate constructive test, weight mass 38 would certify a lower-bound improvement if every independent class weighed at most five and no two weight-five classes were disjoint (nine colours could then carry at most 37). Reweighting and native trades reached no such witness; the recorded 26/140 control still has eight minimal weight-six exceptions and a proper nine-word.
+
+**Cross-checks.** Independently replayed Agent B [#1134](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1134), [#1135](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1135), [#1136](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1136), and [#1137](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1137). All 28 of the labelled 31/174 retargets from #1134 contain the same induced 17/97 subgraph, which exceeds 90. This closes those targets, not the constructive root-sector family.
+
+Save the next two blocks and run `python -S replay_sector_hue_atlas_0386.py sector_hue_atlas_0386.b85`. The standard-library replay checks both literal layers, colour words, weighted old independent sets, exact residual partitions and the named clique hue supports. The certified lower bound remains **9**.
+
+`replay_sector_hue_atlas_0386.py`
+
+```python
+"""Standard-library replay for actual signed station assemblies and scoped colour targets."""
+import itertools as I,json,sys,gzip,base64
+from fractions import Fraction
+def e(u,v):
+    assert u!=v
+    return tuple(sorted((u,v)))
+def K(U):return set(I.combinations(sorted(U),2))
+def sphere(n,Q,R):
+    N=[set()for _ in range(n)]
+    for u,v in Q:
+        assert 0<=u<v<n
+        N[u].add(v);N[v].add(u)
+    assert len(R)==n
+    assert all(set(R[u])==N[u] and len(R[u])==len(N[u])for u in range(n))
+    U=set(range(n))
+    while U:
+        t=min(U);C={t};W=[t]
+        for u in W:
+            for v in N[u]-C:C.add(v);W.append(v)
+        U-=C
+        if len(C)==1:continue
+        D={(u,v)for u in C for v in R[u]};m=len(D)//2;f=0
+        while D:
+            a,b=s=min(D);f+=1
+            while (a,b)in D:
+                D.remove((a,b));a,b=b,R[b][(R[b].index(a)-1)%len(R[b])]
+            assert (a,b)==s
+        assert len(C)-m+f==2
+def E(d):return set(map(tuple,d['edges']))
+def geom(d):
+    P=[set(map(tuple,p))for p in d['pages']]
+    assert len(P)==2 and not P[0]&P[1] and (P[0]|P[1])==E(d)
+    assert all(len(p)==len(q)for p,q in zip(P,d['pages']))
+    for p,r in zip(P,d['rot'],strict=True):sphere(d['n'],p,r)
+    return tuple(map(len,P))
+def checkword(d,k):
+    w=d[f'word{k}'];assert len(w)==d['n'] and all(0<=o<k for o in w)
+    assert all(w[a]!=w[b]for a,b in E(d))
+def joins(U,V):return {e(a,b)for a,b in I.product(U,V)}
+def rank5(B):
+    C=B[2:]
+    return K(B[:2])|joins(B[:2],C)|{e(a,b)for a,b in zip(C,C[1:]+C[:1])}
+def tail_edges(T):
+    A=T['A'];B=T['B'];U=T['bank'];assert len(A)==2 and len(B)==3 and len(U)==7;assert len(set(A+B+U))==12==T['n']
+    return K(A)|K(B)|rank5(U)|joins(A+B,U)
+def walk(D):
+    A=D['rims'];G=D['guards'];G=[G]if isinstance(G[0],int)else G
+    assert len(A)==len(G)+1 and all(len(a)==4 for a in A+G)
+    for j,g in enumerate(G):
+        for r in A[j:j+2]:assert len(set(g+r))==8 and K(g+r)<=E(D)
+    return A[0],A[-1],5-len(A)
+from functools import lru_cache
+def bits(U):
+    while U:
+        x=U&-U;U-=x;yield x.bit_length()-1
+def stable(E,V,w):
+    n=len(w);X=[0]*n;M={}
+    for a,b in E:X[a]|=1<<b;X[b]|=1<<a
+    def gen(S,T,c):
+        if T:M[T]=c
+        while S:
+            x=S&-S;S-=x;j=x.bit_length()-1
+            gen(S&~X[j],T|x,c+w[j])
+    gen(V,0,0)
+    return M
+def atlas(E,w,V,c):
+    W=stable(E,V,w)
+    assert all(z<=c for z in W.values())
+    L=[[s for s in W if s>>j&1]for j in range(len(w))]
+    @lru_cache(None)
+    def mass(S):return sum(w[i]for i in bits(S))
+    @lru_cache(None)
+    def f(S,k):
+        if not S:return True
+        m=mass(S)
+        if not k or m>k*c:return False
+        j=min(bits(S),key=lambda j:(len(L[j]),-j))
+        return any(s&S==s and W[s]>=m-c*(k-1) and f(S^s,k-1)for s in L[j])
+    return W,f
+def root_graph(d,exact=True):
+    shape=geom(d);checkword(d,9);old=d['source'];n=old['n'];A=d['heads'];Q=E(d)
+    roots=set(d.get('roots',[d.get('root')]));assert None not in roots and roots==set(u for u in A if u<n)
+    H=((1<<n)-1)^sum(1<<u for u in roots);F={g for g in Q if not set(g)&set(A)}
+    w=old['weight'];c=old['cap'];assert sum(w[u]for u in bits(H))>8*c
+    L,f=atlas(F,w,H,c)
+    S=[sum(1<<j for j in bits(H)if e(j,u)in Q)for u in A];D=[[p for p in L if not p&s]for s in S]
+    if not exact:
+        assert K(A)<=Q
+        assert d['class_menu']==list(map(len,D))
+        return shape,'K4; menu sizes',d['class_menu']
+    X=[set()for _ in A];t=0
+    def recur(j,U,W):
+        nonlocal t
+        if j==len(A):
+            if f(H^U,9-len(set(W))):
+                t+=1
+                for j,v in enumerate(W):X[j].add(v)
+            return
+        for p in D[j]:
+            if p&U:
+                if p not in W or any(p==W[z]and e(A[j],A[z])in Q for z in range(j)):continue
+            recur(j+1,U|p,W+[p])
+    recur(0,0,[])
+    assert d['count']==t
+    if 'selectors'in d:
+        for v,Q0,O in zip(A,d['selectors'],X):
+            assert Q0['head']==v and sorted(O)==Q0['candidate_classes']
+            for D0 in Q0['minimum_clique_selectors']:
+                assert K(D0)<=Q and all(any(q>>u&1 for u in D0)for q in O)
+    return shape,t
+def triod(d):
+    shape=geom(d);checkword(d,9);old=d['source'];n=old['n'];w=old['weight'];cap=old['cap']
+    assert sum(w)==9*cap;F=E(old);assert E(d)==F|K([n,n+1,n+2])|{e(n+i,u)for i,T in enumerate(d['contacts'])for u in T}
+    H=(1<<n)-1;L,g=atlas(F,w,H,cap)
+    L0=[c for c,z in L.items()if z==cap];A=[sum(1<<x for x in p)for p in d['contacts']]
+    X,Y,Z=[[c for c in L0 if not c&m]for m in A]
+    r=0
+    for x,y in I.product(X,Y):
+        if x&y:continue
+        for z in Z:
+            if z&(x|y):continue
+            if g(H^x^y^z,6):r+=1
+    assert r==d['class_triples']
+    return shape,r
+def packed(d):
+    shape=geom(d);checkword(d,9);w=d['weight'];assert sum(w)==38
+    H=stable(E(d),(1<<d['n'])-1,w)
+    X={s for s,m in H.items()if m>=6};Y={s for s,m in H.items()if m>=5}
+    M={s for s in X if all((s^(1<<u))not in X for u in bits(s))}
+    V={s for s in Y if all((s^(1<<u))not in Y for u in bits(s))}
+    Z={tuple(sorted((a,b)))for a,b in I.combinations(V,2)if not a&b}
+    assert M==set(d['heavy6']) and V==set(d['heavy5']) and Z==set(map(tuple,d['disjoint5']))
+    return shape,len(M),len(Z)
+if __name__=='__main__':
+    D=json.loads(gzip.decompress(base64.b85decode(''.join(open(sys.argv[1]).read().split()))))
+    for name,k,d in D:
+        T={'root':root_graph,'four':lambda d:root_graph(d,False),'triod':triod,'packing':packed}[k](d)
+        print(name,d['n'],len(d['edges']),T,flush=True)
+```
+
+`sector_hue_atlas_0386.b85`
+
+```text
+ABzY8000000t4+`+m7Ql68)9H&%}cF%e)2w7T8Z13=D6#lX241p19q!34;9lvM!`0Te9W0r*EMjL`p1DG+9-
+u;!#l_Kh7SOH{11Q{`qk^-)<K758sxXhsE8)T$(87a{lALfBNx1|N8Y|eLoYk&3e6^iN9v|vky9m+4A<6<-
+_d5$B$B|Pa+>R9xWan9s?dD9upoFkt(27!r;;3G2k)cG2szuRiRZ>q@iVvb+n+o$78@_#ACvvl9VV)pc#Wz3|28%#b6bKRSZ=zR3
+#^t5~5Z_sEI^VbDG-IKw_~$iw#<A&{9j5Zf=R%;oTh)J0x~U?C9=}>NslCBbi4sk7S<6Jdt^7Gax}gf<Od;2m;+Z5M4xyNEDGMB2
+h%5NK}@nEKymaGR5<k({hfTRArKQdX(lg4_ZkBr;*b{DUK$jic`(0;S`y}(i}h<IZc#OearPN*SB2X*80>>$L%=okK=Y6x8t}S$L
+%<7hbKdMzQ5;sp6hw8=eeHedY<bArVmUXm_9IlVEVxQ4O}mBy~y<<*Na>)a=pm)cn(!!`o#2!=@Zi@rcZPqEr||N&8gwka*A|{%N
+3U^E>~Qx`MT!ony>RbY7~@DV)k{xs-
+x<TFrXc}dVz&FP7~~&Fz*TMp`;GV=n;uLDT^#mMacTnrS=4AP=I!VQU$||Fn*8G4;lP`vG*9d&%gr=d5RHx4A@~jdxEiimytS*vt
+yW?8GNejo+srA(tB#0^SDR{&w-<=-
+&M_isKiNAA5+AA4Xk>~wy$MRYSDe|sgG;R1MTSdw4WZ)Zs%$<yQiJp2`%KiTBf62_O(h!dwc>zWQ)opD~CLCRcmC8LE0kg2~k8W3
+#tGq5Xf6J-k?r$-+)T<<bz;}B972;I8TC=2q*_ZstWXt04*VW(GEti0)SR?qh3Hy1<5-og-oxYdhP+-
+gOo(pK5&`~ia=G_K=I+T+%yOy6jy0=NGxegP?mQiE0NL&z2gRGu?VQgVi0G6$^(W4ds|s7BE1(?SAY%x8d;S-
+suvtkiLF>{(Qtn(HXdm_vbH2WE(P8Tm<OlBp?GJR%mfKZQqIx+9mzwM`dkzQ4W)wVf*FTmFA8_VypXWPoYO3pWm*-
+~f~nFl!?GxM5J|XKzDUz6p>dob(D`r^lHww>0ToRyOoCY%r3R--
+vRGp8Jx+$I5?Ptv@_*BK$yEIZP0`?5x&wC1B4JU{8b{pVpewuqPfQVcps+ZLNmMa(c;<0#ELOBUNnR8ghtA`?Ku-eAQ$m>%_<sU-
+(&9fu#RCHPzxC!eWf9D^1q=={b|$xZtYseUfMf3Q3`P_Fyhhpx`jI?|4@S&BFBi992+(-
+U9@dYWo8{~S`56A$eT<iIE?n<H!)%*+mW%2cFsAz~x}wMNx?PRe?qWREwK&(MIM<ap*M*qqI-GPF#$1Jc7lAFk=XD8+(1imB;Yps
+sRb7JTb_Gtk0M|DC_f7uGP5mp`_^GFC&3m%=&$aZYTKFSMV$`BXq3>DnXmka^oR78wO9&a{G&*2+`C@Puh9={mZFL+>Q?35Av+yM
+`jwU0#81ra|`?7q8*1l&ABFLgA)>FmS2QLEVi6##2n^lG2+mTJZ<7ZK&A&})vc6S{dMe~cccM(Li_|Y0uSfdJ^s3M&N`3Yp5likK
+_jN;CgzN+lYu7li}_EwNXurtLAqZm;{-IFU7Q7YL!7rI*L#XJY&jtz9?Z#K@Wt%!ZK9U~nLbWtS62|aG4qirsVsXoC-hmnq5BfVp
+uqb2N!!)bsuOF+UbkCyFP=tbVJ5yj@RCf9?e9G$GbeNOX;mU)pELB_e+scW{xMaM#?uCOjbTU-
+>=yl0ey9_t$50ZnSSF3C}<rglKri;ghtWSpY}R5N?_^Ja0gU9ImIcR$=OwyST;AAWyaZ&%Cv?GJL6@3LI|@)-
+nG!MJ0yl#;z)&Q<R^mE{ST-7LP&KG-bm%P;G1%Ufs%`Qh)}gXJ9p5AekQ3%vkz2W}Skx2xO5b~(SfTRc3VLEyC2F-u=gl7_^{{7-
+Z=5hgbU<qW5uQV%jBm9}|kOpIP8N<mpbng>6cq=N*l8D&b*l}v<;lKF=jD<cfom(~61%j1{ar`7L|%Xzo&$kA*d&~z3tFIm)he~a
+=b!KoSgmr<qMUF`xKAQzywnFpeU|AC#A+JYfu9IRyM{9iEv4$Dcvi&nxChW0QP-l_x_y}^GPLeR*+kcp~f%9Z3PV=NQfz(tt|Gby
+(SnW#+2Vq{#tPZl=LWC@nWC~p&IoIWvhMI+_m0cKf0-
+h)pleLg#ZOQ~^OD!z=*$V*i@372`0e#lJi`G%U#bodU4Q<&}s`m!3X!x>ItAoA0`VXP~0;e@A{h-4I-
+l3c!TSMyxGTCB=)|6U5S;+cIm?CMoxR%lk#G|(biPQR1m>W?_9m*7`VlI(HUm4&p5<$)j`6~KmZUB&U8`shjBX9+(&F7j*lb-
+5bS*F#?J1kHODe5<2DpM-Nw(126C;iutTqZ;RI{7cE=>iHq;3*}R!I)99O=^zNR@#FZHt`L|G1p@=uSqJi{(L487g2BuLAk16}g`
+Eb%E{4GfA5^Y-
+;W$3%(fUD5Ob7m7Bd{3Els|!lArI|4+B+x=%Fe*TbeQ00>rkPvjwMx5jIif!Gk5OLu#Qmg6n+l_6IF6MNLcZ=3mC?leZcKLfrO#B
+36uhIzAF@__m(+mit(cMjFkbn7zeO2oREr@(P~I`>TxLv5Hq65_dw*#jH6{Z2@No7fLQ~~8erA{vj&(oz^nmg4KQnfSp&@e;eeU8
+0C8yxn31;8!1T)qo;Y4dED2yV;~}vM6KC;al$nLJr?LoTN?L@>ASD#aMrbpq30hUsNh)^;sR0D10fmAzQfg(y)O##XSPl?fF1IRK
+K(rvWhEnJ0dd&CFsps+t<p|+9k7+QJMh}o)ObYNalO&ZV4duqTkfcnU$xJ~Ro7J3^AqL<}%2>|iyBX`H!CIJ6<qFht-
+YFMd$wbO{kdzSeAeq1!AjXW3^f#qdC1W`grl4eHEu)wK%I;sAf-nMlNRVO=O~iFdO;BNh5&QU|E=V8)fE|!<02{P+I_|gYbQs~~W
+D^KABp#D|L!I)3=3!4p!{Z_+`9DCC*~6q@6vD)#pfPZ;3xU$iftV(Z9PHu$p8%C<;vA=Zt|f7(l+Ot|cahWFyXX)*y<I>4_ij0dW
+rI26sLMaH-U9U0`MH{#*NC591f1#ui}sO|3s(%jBhu;{;QERH*U%OuE?kf(FvSZ1qSp)Wn<|HI8y9^i>lc#%&-
+z@LvUG6_6Wt5P#*;UVkcL;c%u!XyQxHz=_aL=1an9EOa!y1zFN*X#hHjc`fScwNoM{Sv*2gk+fio4a9+b6$FaT|4Vm6?B0XW0aSi
+egFPF{HkHBgTbOwa2dI|HTaXj4{nItwSNtgo0|V4p4W$BRHT{k`=NWp=A1sYC~|rY4lr5&l`1k7$*oa9Ah{IHtEW0_Y}+4=pPx+Y
+PYHl|MCnvEhpiUu^hd!xx)<-tfhSFE)I!;foDle4qFtU;qfXz|__k4K;855)fv%-vWq$!D;}XKol6nd!-N}f@(HK-
+N7S__9+bQ6|(>SBQT!BQIR}a^d2Of$4>}p{G11<U>Td`;%@$%ol6tc{9uzppe$fUdND8~Ue9eQyO_BHOv2E8t_@AZvoVP?zz9DTj
+EK`vh(we}yc5#K9S|bEW)Q-
+1|1OC73NIP;#cL<8A^IykG5RYUi~jPvSd2)^PC7n^x5V3!Jq_20XUXzO&uB#SULd|JoD<(Qfi<5R=M_fcyn3wUiB+zEd&CLu)v@Q
+rrD0!w0Mv*RK#i)3<8y!;9aZ|K!@r8kAysoWIO0b4Jk+sld)P-
+r{IqQkb?hJ_ovjbAv+rS;xbI=OEZ!>|kM|0fLLx9}g2CV(KBduv9S-
+>FI&}xpUa>@0xd|~}{z%MMJPQ&j;&j}bQ`MIf90C>(_Cf3ieX)=o#C>_uT`YOVxG(I~LD&~M(gpM>QD5X7MNw1|M(XiCmC7~%r2#
+0@0F=Iq(twl(q%<I<0V(eaNGVFL0V)Kj6gY*4n<14GfC@?y>`KlOCwSlT^4utZO2tyj)?@^y2*a-
+~u>tOm0V)Md5v+%<0H_r6zG5mxs6|f%573l4wU+=YJG*}$P|;{%N7kv4%sx$n<8XnRO!LrtFA2JZre4u?B;*=RX+mINt(z2Ur2WR
+pxK3=RC)(;;;rh4a9nK}j{s%%`iYQfa!_f$3pYX(nb0~(hu2#6&dpC&;Ze>Q^O)A)sW|d2(blrcv`&N=DBF08_b&>0~<wY>a)bGE
+c)PFZgv(aCrPYSZ273j7%2CMu%zEJ~uL0tgF7zaNqtPLK+pq!0KIhZAFAb<u#VCG+z_m9x61i}Dvki|ke_-EV2_VFQ)jM@iSJa$X
++I0W8c!XQ%xgjOVPF`-Bg6o_T}d9z&3q383T7dNo&-
+fDe2m&UvK!H#=a_QEL3rLiJqd5&Dv=l68J6MEALEO`=^<I8LCI==jOrDT0|UdI!tj(^P|CKsSN@i|<nvQG0>LQS3zh0$f{{0Sb{p
+oCxfV^dX5&;RDsxNr>%)idBZaUz}*-;MjWdl<#<<;)E~4W<SYHb?Jx$jY!PnvT-
+w(EUyo?bTP^Kw|WfuT_=6l<wE6bUgcmRe^yUL>=5%C<}$jaFE6Th+}p_#qJ@T#lCOYQ2<O{zCRV2OHO-
+;hrXexl23lk&QB~_1I`MDGwdWXhQm(cL0C)A|K=CKco#nv#-dz?LR@sL-
+?BP%Cc`kM!#G<BL8>7ySN*ybze9H{<YmCEd}|>urYJvz<uu7H2EefFIt(sq$W23T8gkQ+n}*yp<fb7v4Y_H^O+#)Pa`T>%n+`UEu
+AHwgQ0||Zdd|KdLp9sY>gyd?3npkU#cX|d%Mc2nDHuzG+IseNv-
++~w{5ii{{JGp9fV0@#@Qr=d=^Eb+>|s09ee%|JAKI0i(%32tgEO=#1;ot}wgcfl^RJ7W-
+&Xg(%xTPEGcd2`X0H3t4pS9yr};ha*6&dq*y-B_0L}Yp-cR#>{+ZrSUlF$L0G<$HQjm+|8*rJyXcKcbU~$bblefL))>PnuH`eNH0
+<hcc=|mXGNtgk@cXJlla4L)>cJ>5d$r+6xAq_G$e#D##A2Ac6M>-
+n=><5n=ZVb?1ga#ut1G*W|&46wOblX9z?V#0m&}utqwH>tH;SO4(E!#;gFaOwX7N9_8i`&~-
+zDNrbuzKIQK(8i!UM{}<>GAU@4!%rclCeRT&-
+j!t^pr2}lrQR(FXiCZMzn=dyIno}x?bIHU2dzi3;Ad*Z0RL&Qk8*srM$NIZJ>#_2q9Sfw$0)8U%E!8sES;8k^|IJFk&DV5SQ}l|I
+xP(rlXty00
+```
