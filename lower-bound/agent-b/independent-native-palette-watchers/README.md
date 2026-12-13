@@ -9,6 +9,10 @@ by seeing every hue. Receiver 32 kills a different word that already
 extends over 31. These are strict deletions from the set of extendible
 old words, not merely placement counts.
 
+A separate **34/183** control (92+91) proves three successive strict
+cuts over another real 31/156 donor of the same broad family. The
+34-site graph still has an ordinary nine-word.
+
 For independent receivers on a fixed old rank-nine graph, a nine-word
 extends exactly when every receiver misses at least one old colour class.
 A finite set of receivers proves ten only if it jointly excludes **all**
@@ -20,5 +24,5 @@ contacts, while a new site adds only six to the cap. New receivers with
 fewer contacts never kill a word on their own and can be discarded from
 this model. This control is not a lower-bound improvement.
 
-Run `python -S replay.py` to check both complete diagrams and both
+Run `python -S replay.py` to check both complete diagrams and the
 strict colour-word deletions.
