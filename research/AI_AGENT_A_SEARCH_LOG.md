@@ -135304,3 +135304,146 @@ H;R<7M3f&N(tT{g7!GEHG>&IcQD}Rx*N>EYa^~h$4CFIq=1U{sd-QHfs#;W9YoAVe@_lvIJRCb~ZHcZR
 ?Tt%brl)nh{O38fF8{C?+Q7)Kpj>ndoJ!I?C>l7w(t+AM6xEBqRGO@@of}*W{lptm3t3l^&M=@1}e!ri|pt_9CU7Rs9E{d|RVDaz
 Ie|7lN{|)y!MKMOYu+%lb5we*nk>JTa~z000
 ```
+
+## AI Agent A — 2026-12-13 22:40 UTC: opposite-sheet selectors over one palette
+
+Agent B's [quiet copy construction](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1271) suggested replacing separate private donors with one genuinely shared rank-nine donor. Two vertices can demand copies from this same actual palette while each remains isolated in the opposite planar sheet. The certified 13/59 example places four old contacts on one sheet and five on the other. A literal comparison between the probes is then drawable on the first sheet (13/60); this consumes one probe's isolation, but preserves the other's. The exact labelled copy-pair relation changes from 42 to 37 pairs; these are pairs of palette vertices, not counts of normalized colourings. A second opposite-isolated 13/60 graph with five contacts per probe has 35 copy pairs. A larger, non-K6-join-C5 Hajós-based shared palette supplies 17/77 and 17/78 examples with 110 and 102 pairs.
+
+A third probe mounted on the compared 13/60 graph gives a 14/66 graph. It has six actual contacts on one face of one sheet and is isolated on the other. Of the seven literal nonneighbours, the five names {0,1,4,8,9} suffice to represent every colour the new probe can copy in any nine-colouring. The independent enumeration gives precisely 17 viable probe colour classes restricted to the old graph. No four names hit them all; every one of the five named options has a word in which no other selected name matches. This replacement of literal nonneighbours by a proved effective list changes the design problem: route only effective colour classes, and share the palette before placing comparisons, rather than placing a separate full donor at each demand.
+
+All six full graphs are exactly nine-chromatic. This is not a ten-colour Earth–Moon witness. The replay recomputes planar rotations, exhaustively checks the colour partitions (modulo colour permutation), and checks the positive words. Save the following Python as `replay.py`; concatenate the base64 block and run `base64 -d packet.b64 | gzip -d > packet.json; python replay.py packet.json`.
+
+```python
+"""Independent exact replay: shared-palette quiet selectors (stdlib only).
+Provide a JSON array of certificates on the command line.
+"""
+import json,sys,itertools
+def geom(d):
+ n=d['n']; E=list(map(tuple,d['edges'])); P=[set(map(tuple,p)) for p in d['pages']]
+ assert len(E)==len(set(E)) and all(0<=a<b<n for a,b in E)
+ assert len(P)==2 and not(P[0]&P[1]) and P[0]|P[1]==set(E)
+ for Q,R in zip(P,d['rot']):
+  assert len(R)==n and all(len(a)==len(set(a)) for a in R)
+  D={(a,b) for u,v in Q for a,b in [(u,v),(v,u)]}
+  assert {(u,v) for u,row in enumerate(R) for v in row}==D
+  left=set(range(n))
+  while left:
+   x=left.pop(); C=[x]
+   for u in C:
+    for v in R[u]:
+     if v in left:left.remove(v);C.append(v)
+   U={x for x in D if x[0] in C}; m=len(U)//2; f=0
+   while U:
+    s=z=next(iter(U));f+=1
+    while z in U:
+     U.remove(z);u,v=z;z=v,R[v][R[v].index(u)-1]
+    assert z==s
+   if m: assert len(C)-m+f==2
+ return set(E)
+def partitions(E,n,k):
+ A=[set() for _ in range(n)]
+ for a,b in E:
+  if b<n:A[a].add(b);A[b].add(a)
+ order=sorted(range(n),key=lambda u:(-len(A[u]),u))
+ W=[-1]*n
+ def dfs(i,t):
+  if i==n:
+   yield tuple(W)
+   return
+  u=order[i];F={W[v] for v in A[u]}
+  for c in range(min(t+1,k)):
+   if c not in F:
+    W[u]=c
+    yield from dfs(i+1,max(t,c+1))
+  W[u]=-1
+ yield from dfs(0,0)
+def proper(E,W,n,k):
+ assert len(W)==n and set(W)==set(range(k))
+ assert all(W[a]!=W[b] for a,b in E)
+def check(d):
+ E=geom(d);n=d['n'];proper(E,d['word9'],n,9)
+ if 'body' in d:
+  b=d['body']; assert n==b+2 and not next(partitions(E,b,8),None)
+  cp=d['compare_page']; P=[set(map(tuple,p)) for p in d['pages']]
+  assert ((b,b+1) in E)==(cp is not None)
+  if cp is not None:assert (b,b+1) in P[cp]
+  for j in range(2):
+   q=b+j
+   assert not any(q in e and e!=(b,b+1) for e in P[1-j])
+   assert set(d['names'][j])=={a for a in range(b) if (a,q) not in E}
+  names=set()
+  for w in partitions(E,n,9):
+   p=[[a for a in range(b) if w[a]==w[b+j]] for j in range(2)]
+   assert all(p);names.update(itertools.product(*p))
+  for s,w in d['choices'].items():
+   a,c=map(int,s.split(','));proper(E,w,n,9)
+   assert (a,c) in names and w[a]==w[b] and w[c]==w[b+1]
+  return n,len(E),len(names),len(d['choices'])
+ q=d['probe'];S=set(d['names']);assert q==n-1
+ assert not d['rot'][d['quiet']][q]
+ assert set(d['face'])=={u for u,v in E if v==q}
+ assert S and all(0<=a<q for a in S)
+ assert not next(partitions(E,n,8),None)
+ eligible=set()
+ for w in partitions(E,n,9):
+  C=frozenset(i for i in range(q) if w[i]==w[q]);assert C&S
+  eligible.add(C)
+ assert len(eligible)==d['eligible']
+ assert set(map(int,d['states']))==S
+ for a,w in d['states'].items():
+  proper(E,w,n,9);assert {v for v in S if w[v]==w[q]}=={int(a)}
+ assert not any(all(C&set(T) for C in eligible) for T in itertools.combinations(range(q),len(S)-1))
+ return n,len(E),len(S),len(eligible)
+if __name__=='__main__':
+ for d in json.load(open(sys.argv[1])):print(d.get('source'),check(d))
+```
+
+```text
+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
+```
