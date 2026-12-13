@@ -33,6 +33,13 @@ def row(d):
  # carriers, and the required comparisons separate all of those.
  assert e(v,a)in G and e(z,a)in G and e(v,b)in G and e(z,b)in G
  assert e(u,y)in G and (e(v,y)in G or e(q,v)in G)
+ Soft=set(M[0].values())
+ assert {f for f in G if bool(set(f)&(Soft-T)) and bool(set(f)-Soft)}=={e(p,u0)for p,u0 in product((a,b),(v,z))}
+ assert e(v,z)not in G and e(q,z)in G
+ for p,p0 in ((a,b),(b,a)):
+  for y0 in (v,z):
+   D={u0 for u0 in range(n)if e(p,u0)in G and e(y0,u0)in G}
+   assert D<={p0,x,q}
  w=d['word10'];assert len(w)==n and set(w)==set(range(10))and all(w[u]!=w[v]for u,v in G)
  print('Exact ten on a triple true old seam',n,len(G),d['soft_shared_role'],d['mode'])
 if __name__=='__main__':
