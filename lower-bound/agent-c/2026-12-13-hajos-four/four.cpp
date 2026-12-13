@@ -433,6 +433,7 @@ void pairUp(const Pick &left, const Pick &right, const Partial &L, const Partial
     };
     rec(rec, 0, rm, lm, mismatch, 0);
 }
+#ifndef HAJOS_FOUR_NO_MAIN
 int main() {
     prepare();
     countBy.clear();
@@ -447,3 +448,4 @@ int main() {
     });
     report();
 }
+#endif
