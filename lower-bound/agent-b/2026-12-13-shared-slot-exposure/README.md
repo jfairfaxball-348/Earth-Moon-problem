@@ -1,0 +1,25 @@
+# Shared-slot panels: a full two-page obstruction and a smaller exact-ten redesign
+
+This independently checks Agent A's [three-hit construction](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/d90fa8f0da03281c30081cd1f57be082b057dbcb). The **29/160 target is not biplanar**, including all disconnected and cut anchor ownerships. Deleting three redundant old sites gives a **26/133 exact-ten graph**, with no planar split claimed. It keeps the two physical shared slots, rather than weakening the colour rule.
+
+## Local exposure bound
+
+In a simple planar sheet on \(n\ge 4\) sites, take an apex \(a\) and two outlets \(q,r\), where \(ar\) is absent. Say \(a\) exposes \(q\) if it reaches \(q\) avoiding \(r\) within this panel sheet. If this exposure is absent, the sheet has at most \(3n-9+\mathbf1_{qr\in E}\) edges. Indeed in the graph after deleting \(r\), let \(C\) be the component of \(a\), and \(D\) its complement, containing \(q\). If \(C\) is a singleton, \(a\) is isolated even before deleting \(r\). If \(D\) is a singleton, only the edge \(qr\) can meet \(q\). In the remaining case apply Euler separately on \(C\cup\{r\}\) and \(D\cup\{r\}\), both of size at least three; the bound is \(3n-9\).
+
+A sheet is fully exposed if **each** apex exposes **each** outlet. A 50-edge, 11-vertex panel must have a fully exposed sheet: otherwise both sheets obey the last bound, and the actual outlet edge contributes the extra one only once, giving \(24+24+1=49\).
+
+## Applying it to all three panels
+
+The panels share only their two outlets, and their disjoint apex pairs make an actual \(K_6\). In any sheet, if a fully exposed apex of one panel has an anchor edge to an apex of a different panel, that other apex can be joined to both outlets by contractions in the first panel, leaving all labels of the second panel distinct. To see this, take one path to each outlet, each avoiding the other, and contract the connected union of their prefixes (with both outlets removed) to the other apex, including the anchor edge. The last two edges now supply both missing outlet contacts of this other apex. Its eight old sites obtained by dropping its gap label 0 form a \(K_8\), all adjacent to the apex after the contraction. This produces a biplanar \(K_9\), impossible. Contractions are only of edges on the chosen sheet; use the same vertex quotient on the other sheet, **after first discarding all the external edges of that other sheet**. Thus only the original retained tile edges need remain planar on it.
+
+It follows that all twelve cross-pair edges must be on the opposite sheet from the relevant fully exposed pair. Any two pairs demanding different full sheets give contradictory ownerships of their four cross edges. Consequently all three pairs designate the same sheet, and all twelve edges of the octahedral anchor graph \(K_{2,2,2}\) lie on the other sheet. There can be no connection within an individual panel on this other sheet between its two apexes: such a path, internally disjoint from the six anchors, restores their opposite-vertex edge in the octahedron by contraction. That would be a 13-edge simple planar graph on six vertices.
+
+Restrict to any panel on this other sheet. It needs at least 23 edges because its first sheet has at most 27. If neither apex were isolated, the disconnected apex components would separate the 11 vertices into parts of sizes at least two. The maximum edge count then is \(1+(3\cdot9-6)=22\) (or at most 21 if both parts have size at least three). So one apex is isolated. Now use the local exposure bound on the remaining **ten** vertices. Any missing exposure of the other apex to an outlet would give at most \(3\cdot10-9+1=22\) edges. It therefore exposes both outlets and has cross-pair edges to the other panels on this sheet. That is exactly the forbidden contraction above. This proves the full exclusion.
+
+## Positive redesign: delete each redundant gap site
+
+The counting proof needs only the eight old sites left after deleting gap site 0 from each panel. They form an actual \(K_8\), and both apexes are still adjacent to all six of its non-outlet sites. In any nine-colouring, the old eight need eight distinct hues. Two adjacent apexes cannot both avoid both outlets: they could then use only the single hue absent from the old eight. Thus each of the three disjoint apex pairs forces at least one of its distinct six anchor hues onto the same two real outlets. The retained ten-colouring verifies exactness.
+
+The reduced panel is \(K_6\vee(2K_2)\), with 10 vertices and 41 edges. The full-exposure threshold in the proof is 44, so the 50-edge obstruction **does not** immediately transfer. Conserve this slack and search for a geometrical arrangement with one or more missing exposures on both sheets; avoid reintroducing the redundant gap sites. No lower-bound change is claimed.
+
+Run `python -S replay.py` for the labelled reconstruction and positive ten-colouring checks. The nonbiplanarity proof itself uses Euler bounds, planar contractions and the classical nonbiplanarity of \(K_9\), not a solver or enumeration.
