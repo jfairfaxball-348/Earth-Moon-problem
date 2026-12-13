@@ -7,3 +7,7 @@ In the old graph every independent class has size at most two, so a nine-word is
 Three copies with common slots and a triangle on the probes would be an abstract ten-colour demand. **Do not mount this stock chart using only the two slots:** on both pages its probe reaches both slots even when the other is removed, so an outside probe comparison would restore both forbidden contacts to another copy. The geometry to look for next is a genuine old interior overlap that breaks those outside returns, or a native remount with a separated slot route. The present reader itself needs exactly nine colours, not ten.
 
 Run python -S replay.py.
+
+## Concrete old-overlap repair
+
+In the first page the old labels 3 and 5 jointly separate the probe from slot 9 after slot 2 is deleted. Share **both of those actual old sites, as well as both slots**, across all three copies, and use the actual probe triangle. The four sites form a literal common K4. The result is **43/243 exact-ten**: the probes must use the two common slot colours, and a proper ten-word extends across the whole shared K4. This is not either earlier 43/243 single-hinge graph. It preserves the exact colour obstruction while invalidating the disjoint-interior return argument along the intended page. Neither stock union sheet is planar; the two-bank remount must solve the common K4 geometry as well as the comparisons. A planar split is not claimed.
