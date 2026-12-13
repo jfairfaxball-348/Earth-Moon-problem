@@ -128808,3 +128808,193 @@ LvQO<000
 ```
 
 </details>
+
+
+### AI Agent A — 13 December, a single real rank-nine body supplies several signed holes
+
+I independently replayed [B's minimum opposite-phase signs and dockable two-by-two NAND](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/987e71807bd6612e97c8b87a7cee7b2b74a11e6e). Instead of another independent copy of each sign, the constructions below use one actual critical body.
+
+**One old body, different real holes.** In pair \(i\), its two readers collectively touch every old site except \(h_i\). If two pairs match in the same hue, that colour is absent on the union of their covers, the whole rank-nine body. If they match in different hues, both hues are absent on the common cover, the rank-eight deletion of their two distinct holes. Thus at most one pair can match. This yields native **16/78** and **17/85** two-pair gates with no inter-reader edges and with a nonclique rank-eight intersection, plus native **18/89** three-pair and **20/100** four-pair gates. The complete equality-bit tables are, respectively, zero or any single bit. Several charts have one truly phase-isolated reader; do not infer all pairs are safe to mount simultaneously.
+
+**Positive release without a real intergroup comparison.** In the actual 16/79 gate delete one spoke from each group at two different common-covered old sites. This gives **16/77**. If both reader pairs match, they must still use different hues: their combined covers still cover the whole old body. One or both released comparisons must then match, else the original common rank-eight cover avoids two hues. All three nonempty release patterns are realised with proper nine-words and the same actual old body. This is a conditional positive OR; the two group matches are not assumed active in the full graph.
+
+**Use the old hole itself as a signal anchor.** Add one reader at hole \(h\), adjacent **only to the old nonneighbours of \(h\)**. If the reader matches \(h\), that hue occurs on no other old vertex: old neighbours of \(h\) avoid it by their original edges; nonneighbours avoid it by their new reader contact. Thus two such matches would delete two singleton hues from a rank-eight pair deletion. This replaces the two-reader full cover by one low-degree reader and a genuine old vertex. Native **16/60** and **17/70** boards have five such comparison pairs and exactly six possible masks (none, or any one). In both diagrams every new star is wholly owned by one phase, with an actual mix of phase owners. This supplies far more slack than the full-cover charts. Directly putting a complete eleven-site two-match frame on the tested anchors exceeds hereditary Euler for these real overlaps; the next positive driver must be smaller or use more existing contacts, not simply add all missing frame edges.
+
+**Strict-branch caps and a detached colour proof.** Native **13/65** and **14/70** caps over an actual deleted critical edge retain respectively nine of sixteen and forty of seventy-two clique-pinned old colours with that edge unequal. Those counts are exact for the old projections, not counts of complete cap colourings. A separate abstract **12/59** positive OR recycles all four residual core sites in two opposite tips: if both head diagonals disagree, the six old sites use five hues and both tips must take the one omitted head hue, contrary to their edge. The positive relation and all three words replay, but its geometry remains **unknown** in the bounded attempts, so it is not among the native constructions.
+
+**Rank amplification direction.** Selective cloning also works with one replacement proxy per *group* of omitted old vertices: join that proxy to the union of their old neighbourhoods and give the new apex contacts to all proxies and all other old vertices. In a nine-word, recolour each old vertex of the apex hue with its group proxy's hue. Those old vertices are independent, and each proxy forbids every original neighbour colour, so this would give the old rank-nine body an eight-word. Two proxies sharing \(c\) old neighbours save \(c+1\) edges when combined and cost one label, improving the Euler budget when \(c>5\). The weighted coface and component-aware trials did not reach a full native grouped-clone target. This is a construction rule, not a claim that the necessary faces exist.
+
+Both layers and the advertised exact colour tables have independent checks. The lower bound remains **9**. Replay `python -S replay_same_core_1410.py same_core_1410.b85` with the previously logged standard-library phase helpers.
+
+```python
+"""Verify same-core hole quotas, true released spokes, and the recycled OR proof."""
+import base64,gzip,json,sys
+from itertools import combinations
+from replay_phase_topologies_1340 import geom,flags,proper,E,K,e
+from replay_phase_weave_1340 import rank_no
+def checkbase(d):
+ n=d['n'];F=geom(d);V=set(range(n));rank_no(V,F,8)
+ return F
+def veto(d):
+ F=geom(d);Q=d['old'];m=Q['n'];H=set(range(m));B=checkbase(Q);assert F&K(H)==B
+ J=list(map(tuple,d['flags']));L=d['holes'];V=set(sum(J,()))
+ assert len(V)==2*len(J) and H|V==set(range(d['n'])) and not F&K(V)
+ assert len(L)==len(J)==len(set(L))
+ for x,g in zip(L,J):assert {u for u in H if any(e(u,v)in F for v in g)}==H-{x}
+ for x,y in combinations(L,2):
+  A=H-{x,y};rank_no(A,B&K(A),7)
+  # A common mono hue would be absent on all of Q. Two different
+  # mono hues would both be absent on the corresponding intersection.
+ W=d['modes'];assert set(map(int,W))=={0}|{1<<j for j in range(len(J))}
+ for k,w in W.items():proper(w,F,d['n']);assert flags(w,J)==int(k)
+ print('Native same-core hole quota',d['n'],len(F),L,len(W))
+def release(d):
+ F=geom(d);s=d['old'];n=d['n'];G=E(s);J=list(map(tuple,s['flags']));H=set(range(s['old']['n']));B=E(s['old']);X=set(map(tuple,d['releases']))
+ veto(s);assert G-F==X and not F-G
+ assert d['groups']==s['flags']
+ assert len(X)==2 and len({u for u,v in X})==2
+ assert all(a in H and a not in s['holes']and b in J[i]for i,(a,b)in enumerate(d['releases']))
+ for u in H:assert any(e(u,v)in F for v in set(sum(J,())))
+ # Under two mono groups, a common colour is absent from Q. If colours
+ # differ and both released contacts disagree, the full eight-chromatic
+ # pair deletion avoids both colours, contradicting its checked rank.
+ A=d['armed'];assert set(A)=={'1','2','3'}
+ L0=J+list(map(tuple,d['releases']))
+ for k,w in A.items():
+  proper(w,F,n);assert flags(w,J)==3 and w[J[0][0]]!=w[J[1][0]]
+  assert flags(w,L0)==3+4*int(k)
+ print('Native same-core two-release OR',n,len(F),d['releases'],len(A))
+def recycled(d):
+ # This proves the constraint, not the existence of a planar split.
+ F=set(map(tuple,d['edges']));L=list(map(tuple,d['flags']))
+ assert d['n']==12 and L==[(6,8),(7,9)]
+ P=K(range(10))-{(0,1),*L}
+ assert F==P|{(v,10)for v in (0,2,3,4,5,7,8,9)}|{(v,11)for v in (1,2,3,4,5,7,8,9)}|{(10,11)}
+ # Two strict head diagonals require four head colours. In a nine-
+ # word the six old vertices can use only five colours, so 0=1.
+ # Both tips see the five old colours and the same three head colours.
+ # Their only remaining colour is the same, contrary to their edge.
+ W=d['words'];assert set(W)=={'1','2','3'}
+ for k,w in W.items():proper(w,F,12);assert flags(w,L)==int(k)
+ print('Two-head OR colour proof only',12,len(F),len(W))
+def singleton(d):
+ F=geom(d);old=d['old'];G=checkbase(old);n=old['n'];V=set(range(n))
+ J=list(map(tuple,d['flags']));holes=d['holes'];assert len(set(holes))==len(holes)
+ assert J==[(u,n+i)for i,u in enumerate(holes)]
+ assert F==G|{(v,x)for u,x in J for v in V-{u}if e(u,v)not in G}
+ P=[set(map(tuple,p))for p in d['pages']]
+ for (u,x),a in zip(J,d['owners']):
+  assert all(x not in t for t in P[1-a])
+ for u,v in combinations(holes,2):
+  W=V-{u,v};rank_no(W,G&K(W),7)
+ # A matched old hole cannot share its colour with any other old
+ # vertex. Thus two matches delete two singleton colours from the
+ # indicated rank-eight old pair deletion.
+ T=d['modes'];assert set(map(int,T))=={0}|{1<<i for i in range(len(J))}
+ for k,w in T.items():proper(w,F,d['n']);assert flags(w,J)==int(k)
+ print('Native singleton-hole caps',d['n'],len(F),len(J),d['owners'],len(T))
+def open_cap(d):
+ from replay_migrated_nand_1310 import extensions
+ F=geom(d);s=d['base'];G=checkbase(s);n=s['n'];g=tuple(d['gap']);X=set(d['contact']);J=tuple(d['body_clique'])
+ assert g in G and F==(G-{g})|{(u,n)for u in X}
+ A=list(extensions(n,G,J,9));B=[w for w in A if len({w[u]for u in X})<9]
+ assert (len(A),len(B))==(d['strict_original'],d['strict_count'])
+ for k,w in d['words'].items():
+  proper(w,F,d['n']);assert (w[g[0]]==w[g[1]])==(k=='gap')
+ print('Native conditional open cap',d['n'],len(F),len(B),len(A))
+def main(f):
+ d=json.loads(gzip.decompress(base64.b85decode(''.join(open(f).read().split()))))
+ for a in d['quota']:veto(a)
+ for a in d['release']:release(a)
+ recycled(d['recycled'])
+ for a in d['singleton']:singleton(a)
+ for a in d['open_cap']:open_cap(a)
+if __name__=='__main__':main(sys.argv[1])
+```
+
+<details><summary>Actual shared-core quotas, releases, singleton anchors and open caps</summary>
+
+SHA-256 `15cd546a241c3db209ebf769bebfaee026e2a95e61bc7b3fb02c5c896f2284ba` for `same_core_1410.b85`.
+
+```text
+ABzY8000000t4+`*>2r968#rH>w!C|`IR6rJc&CKAQPt@2ZKf<|2|?Z+^MVUINOZSfSkUfD5~nP$T}<*|GxS2%fr*%%|BlKee?0=AJQ#1_ix|bf8Kt0B
+^LR5*{%w%8m<Pe7OoDi9<BkdD_o_(Klrr7$7Os*LR}K-l2Dgi@OKAS57z+K6|PX1#JVKbC9y6AwJ4}XE%=Lr>k3zRL}6JCrSyXTc5wA@4RBrI3h&bR;P
+yx3pZJVf@ao{|;Tqt&!WEu0_@u!n4L)h%84J%?EMT#K#R3j)IjGJ-bq=d@SlZ!7Z-3$^cqr$wgvW|J-U{$=z*_;I3iyr{e_XM~74NO264H>ASepd#zFu
+xV-4P5D4)nEJuhnhmYAy9?3r&?eB1L4e&qd2JWdWMGuxjyia@qcoIzS11LbI7*7b;?CUIL}thu{c%dw3&Mjqs#e1l4FEd^AYdpz!$c1VD&-+lnsh5|&L
+li%Z(xw7YBy+#Xm~R<31*ZY4LU#CtM{UT?*t{$m|Fsc<Vt3Ub>&Hx$I162-JBU|AUj(2UraSZg5VEeKQ>A6o?Ka9yycShzYYxkOAw)kaNhr45QUwowtj
+H+jdmNfxJ!KgGsK(xixQfi`cyM#aUJBNVm@7s9uSb;d7Q7leZZNi2j&5kFror0uP{5EwS~ZPgiQZG=I5w_UJDyM>g5_`!c~AXy?#qqhF@@c4G!^cAHOb
+rSEn?O&S^pxW4W=*BmHe7JiDT|Bk{RBovA|NG%>?EHV<h(i@gDixrdqmohaQK(^o&U2$K)U}m-{dKu{`0zHqIgUnZZiWsFLG#h3H$t`b@s~|aZKV;^0R
+7%%kd<rA#MC~FMyuI4b;&yP!^_A3K+lhQf6=l3+eZ6C<NNgk`!z%PQ0@D}btB!il5rMwX;U?H0x&Tv$r3DGHmj96^<?Iv9m97eODfomZqMQ;+eMJQTxm
+?(>JAGvn5-ihOty!pD7X036f}e+mF?dSZJH%B2$smA0d$2*z~X^XL=8u)AVm@n*a?&<nm&-!X7u1QS1=JHi{`+5_`<|&HQv1W@cz#)_f$kvqfzjH>DyQ
+Z7&LursMsb@XoP~g;v<`CZ_I7^CIh7$-1l%_-}<U0@s46+2hY1yKN>?_)vs@*NCga7Kn<S~KPlQ$J9vRDULbDSj*8yeZudj_09%O4!*K23d0W*ln&;PB
+DW|fwP(j%48yo@C2blB%m0sYx=V7q8)o@>fY-OhbNgojZKi1!BK$3(ty}y;P${*l|5)yk~7!l+43dE7jXC-DO`QjB0WYj7l%g8iJ&`lF{fkHEoflVlLG
+@RDYo9g|h(~&Mvss}POdlJwn!|lF?YQ;c_Vt`^%qf87W<PfN!Wrn#NDp93=tY=CV1DNK1CZGaM_w@jVwTfi(0=Xw52?YY-c-&9iKt!g(&{RZ*K-5>DD-
+hLRpgNH4e1Sp~hyjdp3v>Z9Gx$Wi_XgCGPD;>27_Fqlu`LL>g+9r^!GOvzGKI0wgBQ301tVjk)2ww2!?iK@ElPSF$?AFTh-UIUeW01Z*xjz(3rY$3q@w
+aZzu@aO-~QLb2bl9I94<fo>+bXY?fcIUAMT!TF8IgYhtKy*cio2R^0%kQFMMOG<^9K}`^V4sZ=T*ie7vnjXKuv0&Gm7X@4p-8MDuTVcrx1XO!^4j<l%}
+ldg%^KN|{-5yVFr=W-L;GEBYl;RP2YU_$7B0zl6+*w8boTt;i;v-x7<!q>39*Psp%Hw?jRVFO2eLx=7^T9T5;cHML}KRb8N}YylS1Y_H~-GFgkh&{C(L
+Z&J*}C)*dXX#{qSpjyY&O}o+c{b$}+s896XY~2rBhI``gF5`5~(9HO|26(1rxNu5@pz*-YkY5*#CJ{xb+o%nk4n_EY!(q@NibN6eQ}`*H_7+P56fnX_1
+7u0W!ouo|CVnMWgh;Tk5UB^hIo2snx|pc6#7sp#3K0&}lVz8xgouDyJUM&h%1Q7y<2RtjfNgR}Y+3RG<KQV-)#wApmJ&OLV-vaAq+BHDh^zDHmLlSl^g
+%#G%YrXy7S>Hv6>vf>m5zfR(kzbrR(x5a`3$*~0bQdVHq0lo%78+Upvrt0v5pe@>OLPfu1eCN9dJ5WjqS{dsUauU*4MLQdSvkq+PXa}r^&KqqWvoK#s-
+ay*k}Y%&4NQsu<OI7Y2O(2Lv?9=%CVLW&Dz-+U-Ehb1}B*m#OsT5XNNv?tm4b_l>G_HY)Wz^7!FN4E>1L#Dxk+zYtx4o9Y2mgY0+eKqgh|cl;gBGN^Y@
+CPztc;8u}@}x8Sr((ohjC7VR-HcWALC*lIMy8rK1kvPwqSRp!?c2pkwUvb(^WdtOgL!;7q&M3c^JCNF&;F^CjlK+{aq3s`<(a&D#a5v;Wp%|@y;Sq%qQ
+73nCr&9PNGbt!NxO)BAg16uHK$k2^SFcXJ$XkrS=66>rXJ{4g$E^D`HEc&=&@-;F!nF^dt1FjDcxJ^sK?O3|G1k!fp(g{<Y#n;H`*RVI7sWU8*Sph@-s
+HHk|5?kF=Ddy_)i912B*$otIY7TCM0YOa(gA(lD`ou)GB?K!F-RC{1nUd@q6;b3vPgShxi`}p(s%VNyl0~`plC?=Y{BqT(*bLv|t8U?%ZlSxkjG-n=MD
+GbrHuRrMh^`gvE4+%X<E%5O`Xn=z%zz)wqY9eP?jX%j=R>*oolhlGq9<<=a{!3ckR2GA)N|yt=Wq|TRS(sjVEsgYI<?j{HjBBd{5^hO!@6W2`ywi#(Ki
+ORH`2C3V~=?~M0AbU9l=T}GO9!tosW4&Zb%OTF%hdMZ1hwjnKMSb`hk9#b#_g+X#2RlV6zC1dqqS+JnAVNncCzI*Na{yW5OMyH70&fIhxQo7OW~N8L2O
+g!wpHfegj8Y-q|538C!88lvv8}T_fYJVkwUW$Zdc8m2q+kANiJWIdg>D97fHliuQEV2rr`2%vIzj&6oW}vds_pOua)Z=}arF`1BDv)6!pmnZCS)C3OTn
+1Kh{~Qc84Cj2dZYq_>g)9r=Dkq5B=C&P=5?393nfc&_RTy&qgd{d$Za19yYu3cTi+J3IhoLZco5&o{1bfvhIVM5@F-A?b)XT7jjCnt>QIbWNGeCC(Ef^
+N3?zR;1~O^~6X#xuE_bpiX+CNF7v4@g^PyWaLB%K=EP0eMcZ2nQ$c)(|eM_Snx{?iBBzwL_}!06vSdMGLKn9?jlht%Sv%`(c6|9`9+L6#I-phtC1*h7?
+Y@2<r)}Y!W#Jh;5M6VlrR)fDvF{39+cGwqo?%jjeB(a6ElrLa6p;j`T+Rx9PAT_CnXv{k__p8R*ICFMD%Tc9T}T5y6%jwJEQB)=(;ny?u@QGqwCJ-x-+
+`&jIKMQ>wZLZ9mH}>cjp8eMl@`y(YS+Ye;>~Hk$NvqH9T<K0hLr2>I|?|DV8)<$v`4<Brs9NDLmfaz5OdQaycsS8gi~C>b@fbr=J-oc$k562bSb(astT
+<X^zJe4(T|RH%)3}37)@+)nEn9gk8*7Ig7;)kaN1?iCj6u-w7|&dFy7Tkj6V(IWR!eU;f=UeB2B0aMwWT=-y^qpkx4yMt^p~$F*vyJ*tC}o=TIXchD_Q
+UBbMS%Xt{<V|@D-(nHwJfO-jk8E3Uu3htA}4WJgo2q_XyAWK9%oFqaB0iz+F5UDDL!y-6*BT@J?pkv4#LqMd+I%$B=;vKS5FGvFN2J5tqRv<wJ!F@^h3
+-EgcGV&|QA+|6cFt?YyQN<xAw)TRFh;&0o7@}c-e+;-dC77copICyM3$ww5lf|Sy<zS04Y)4kOa~D+%A4GwU4tP+C;DjJXO=KpDETV(_WvP<OOne(YLp
+yMz+pf#qxv*yTyD)N!de}30If{V$rHHv{Urycj_ao-~Po?L?wJcpr&&dKRjU~(+9SJih6kyY5Q=m07ba95eUSjA}!_k3p<IXR0nt%aG7tlv}9!W=0d=f
+s6xH{tW16v5q@e3tMhZf50l62W$C5jGQl>teoC|$vnq%(=6OP*at()o_0a}`OKTcXG>bQMWw5=mFquSc#o`Na)Mm+$-H1xV7F1p_0q-|CuZy1M=xR%GW
+5@C}P+6N^{gFIc?nm~sot$h7(eq6loNUtpUTWERgP&%G33X7POIxz~YyCOO{a^Qxr|Y>KgB2|xi;x$b@xHdl+FEHDy59}ma(bt3{@pwJ9H(Kb}DX`VO3
+_v`e2U7%DCL}cm@G@S%8NoNvCS5_bfC>8~ZRnZO0ZswZMHZwuF6s-y}jG2s{;#^P@{DcFuRWw>k@6y4v2>%(OB-4N<5kxhPM@o{Z0dCMhQ#8=czp!QT@
+_k)YpqnpL9SRE>o52^Fc?)#M;^q6QG)Ci&l)Iu%GSowyF^f001!3Mo+pu_JC1n<GW=wPfvKatXRpZIX*!4P+RY$4E6MjB-l<5b`hQ;$8i{~m9uYBGO!p
+}U9sIzTF7I-%dFvPuH;?nk^@guS;iH?w>?L)cbXbX{|i2)LUfl8VKZy(cm`wZP|Bk+*MQ{qPi(rtg%mtgZK5XR&vsqIg=BCJkV(RCDB6<&_%&{*5^$UT
+!e5Q74{7;<NsGLhlx>~)TJzRGn!m!0RJF}Ysk|JI$TJj(9o8upL>e{J^6a=cj>vw=NGcOW?p>g)sZ4q&Yc%#$TG?B`&qb}Nfs$E;mb>a&lt@JZse{MXv
+AvyD(oVZIu6XzsRamrJkcio-a*x>JQ+@}TK6v(B<!=pT7Q*D;2B2ljgquk#U(VeArYYgal@;2Y+f104`%6>)}vg5WgLW`Q=dNr(QkWpYb!K06NAOgqOY
+CN9>*z)5Tb=C;G2J&asiX==>zlN_}sR~XG;Glu18J_kG`Y#YXH&lGP+a;IQFY+||B82ot4tQ*1&#{QLK|0v*xTyu+&e+IE&G0rbw@S_a8X&tsXuP_fmd
+X_`)1e1Z%=TJcDh{(Wg%qz0Ar2G|~D9^Et4ynyV7~&3aWGPkFHgkzO#S$Wy0bDKG6q@C}T46{JycgP0q@YRt#{)ZZfREh%Lf1Yc1<y#qGg9!36g(pZ&q
+%>DQt*rvJR=3qNWn8w@P|YS;)EmY(2O~4wuIn2$$yV#?(QFxJEa2=iMh0zPXd@kEJ~Z5I74np;JA~UFer`fsN3BVm3xtf&y7872+TNLy#H{2_xb(@oR?
+u<ioU!q{7`@6sTnHol)RFYw3k8*uix>Tya09aoD9?PhkFrkhfd14YX7d85QPVo+sE+~G9Ht<W)uwA3F?3_?A+IG56IX%6XOE%z7=yd%;uqf9ennnGNR!
+$<-0SjHyMz4>K)21v_*80Es3RVf?Fi!*CRiaI+RYEZe2<X2#i-5?ZThPJ~8d!6)AzBs9jN7EW>P67QIoOI~`^;gpfQ_o{~XsDULcW(XbpJLx*mln<{OJ
+ypeob25h;Niq~7qb22P(Udc&iY8oMvoLNl_Bc^(M_xSMT)A-a2GVXBG6d5h|Xfsn~z63cm<k@d9L>$a<`>Tu;`W!HxJzz{D%m?F!;e@s4@bPO6ANIfqL
+Wu`{<RD^3!^r>aKyoPr1Xk97$9mQ|OQVY9U>}yEP?fw}OI@hzS2<_tj5|N$&d<2>Gw%G1J3r&j&$#n5?);29KjY5NxbtD$x&0AoPi4yQ8?&BX^luDIDq
+_^f-Q&OS!IzMSimQuWOk4-jld$$cb;VL&IW@#Der$OW*?S$wW_}vEX0Ay1@bVm+J)G2mPkWe!YnK7oz2+`!tJje1)iDr$BV+yiM7EXa`a?0Yw0ilVbKG
+}<>%gx&PkNGCwLeTIq0<~o%21`09fk9m{``+YdWAOb8Dn(8t0TqpgeWH)btyptWm90c4-=6}4tOSh4$ohJK;Dp5MW;MDj51E27wAAG4Cj^TxH%5k<(NX
+BPW-_92}O>D6`ZZ8PL1b!fTJpLA|99w3n>pRB`Cnd#xWLoQRKD?B-b4BUz!1Eio-z+bICaN8a|^5_YqNebd-RmL<xd|kPT&o<(#oAhH)D{QR|u&n9#81
+(<PYDpL+J=)?m)@;b)8w`dP!o?h?%Z&v2p7QKJRKFFJbYZyP}9kgnMfV(U@l*BV0Xd=!CgM0+bRst$8|{t8TAQJr0nkJE6)seW>2OKvz<V9phoa|PyHf
+jL)T&J~z*1?F6VIagrL6_|4c=66_u!DE1*u>{lZOW9w6;YRMRz_2T!U?a`N6_~#GI6}<Bj3SrPJBfw3)K}aT^X9KNAMQ(MrkGbhYexNysq~RKbSP)i;^
+$1LXD4Tuhmp4lSmc1lkzL}OG|5ixu1n`@(@gSn21%$?OZlP_I9kQW5*ZY}c@|HdtROqCek=0%{l|A7?w=k$zWgStXF6b4qvi^@)Hs<Qe0TvO%|Z1lXQg
+gVP}g(L)N~nUO4@Ii6}_y0k>m$*-al)8D3?kK)uHkASDN;_N*a^UVY_(pUh!9`yi)Tz)MBGJ-Ri1d#3MyiZnB5KZydOomoyX?PU04HhPzLRyAx~4?6O!
+^)`8&j>L3?36K?|3+~^d)9e53D#oRPG$4=5%(go3q4AsTvd_b||uLK~46zXERDJ!$YFq&vSq#h5hwnPm=v^V(DoNh?))*A(e3FWBp3=B#fgluR!G%(b;
+Z<0k#2Xz*!8jd<c!OqEFqia;1q2yYMgg3ts-hDPeFGscgPA2{eqh6ZvK3&a=7z7l1YYNB?uo2j?0QO~jdE3Ry{ypy8L(ZT1mq7f>U^dMQ@l!HP!SV5$<
+~gRxKU1bNaP*c;gylBqbT`vre7Am9isHq-c(JW0uw1oC58LwL?2q!p;dUe&o4BcxJ+moajxMM#vv9*|XI6IKB#Up#tXKJ7L3cCfWrj8LIpi`OFJInW)7
+|V~vXifd?^Q_;w$h=kG^`6*nXYEreXpr>*xuE}T|2-|c?3N2Ybfbn3%&Y9s(EeIpP^+t;;66MKq#RoMCps;;7#EQw|9w9;)h$%szIw&YBiHdW{50RJMn
+GRa;RcSRr>+pZF;dAG^<pitpHFr%gjaXD{`l7mQDy5-8HGV=+x89Kuv4a4{Kb8x>+s#%#4m5>R5EJ6~!mjY);#(%;lItv*bY1vZ%RzuPWY~SR6aVmg`h
+(i--MC(s;Md+#GPFJGS=WKOgTOKPNvI7j4IEi=m}m!T;^A8IOvOI2i*cPy3>j8q@_VJfI^kWp>{fs8krd5fez``wX_r4RTDIs`)O5*!tfuD`7q~%f9{z
+ISO;kj=MHvVfN&Aj^#3=%*UpV>fz1S=2#HaGb0Y%J{xDVE_9LEll`3CxC5Km4mt7m>7(nfys)LbOu|gF)cMZx5<KqtVF|k+*wuci_pE8##JAb*j4_y+r
+**GaA_wdQR+CEkEOBiJ*Qf)1p`uVzNBg;LUOKlFx}%XffJ~X>L&G9G<(piYVE}(Xal&2<bmDxqfqeF6n>ehh+j1ekh(#G}4yQ;cPjHkjA2TL+F`g3LQb
+bpvlfWdd&gC@4kPH}g?J%jar|5xVk9f*aOlsrQ#4BOAq8vi9MLNgv`69RTnQ`~bxO-;YJu~i}8F$Z&yJyDTGvn@=arex)duH7IAsKfA5%FtH4Po9Tc_0
+n%L2_vPz&!PC*dd5~LF)t<5a$$;Pp5_nQ1_f9QuJPYtDn(C90in#B9D<k51;No-oCl}ltMf7bY}g`EqC9%*G_%E8Ft#sb=8JCb%FRew0ExM57Z=aVaFG
+#*(PdJ>S5;899nao%G3`;cTik@ETL-eVC{Fb_?scGOtZ+)s<G3eX6mVyK&TGg+ErxlKxN&HH#{dQgqDF7twxbXz)|5nR|YvBPqIL73pXa=PPMd2jky!v
+;)ay9q%3$4s>zIpL_#L56%%>1(gHIaofNa?Ew7MsLdpaU2`Xce#Yy$)cy>WVmEyyx7C~{kga(CM(TYvc`Isn8Jd|Qls<fP}6QdQMB6@7)H0Kf4QM~_zM
+BgVLbMi4KA9M0CCm(b2F()5$@-ZhLbMi4KAM;)Kn0G)Nz$EYHpAT>Uy4@R0-#mPLx_k3fWv+7+92+MIH=my#-@kdfee>|;<5p@-KRi6XfA{|5-3Q!w^2
+fvDoBOx7_kVtgzq~59$#8Qd#g=ExD-6A*8oRFwX~T=}w{eYX;usrq^}P3THWqz&{#$yv2hR=)c}e@y1eikX$8+9eJEU?zjlL?Y&|sfTv9Bs;8q#|+<ub
+)kd!#{|QAU$zsasN|Rb#D&5k+-D&I8$oXGn5HB^{Gg5(9s}$|;1}#7f@+S6_m1#=!UnTnMW@py=buR>K1uG@Y}|S%4&`(ZL7dNNPAxV8N3k0wuulV95+
+_S^>gEqQAs(Iplg`tUtP7oV><BP`f9Gj3VD-+b~?l(FqbTlHd&tn3bA251eaxW@I$_Q&J)2Qtm5&4FSBXz-DTOfa%g614V=k?HmwztV1IC=%i}M?ZbPt
+$Z3<Bwksf6Lu8Cd@lGkH5L(%_BWLu8oGEiwQOELwUe;Q(J{witudc9DjJPVmYwc*-+JKa#O=&IM?s+i#2EMoArI{`}OtW3B<|XAJ^GKWTUVopAd)JR-M
+~1NdvFk+!tt)x_sqsCkfF4%`(IY8*9(VGpL>SR02L2@CdNC?^U6K(JWST77D*;wYqp1@d>X}xvD$1S%^w3mLODVF@6Zr#_jH1aNsm`SAX1sref=_{dAj
+1a}EYHD<$@KVS;Fwh7y@tuSNDQBrii{D^=7Kq*Y?WL?1o2$1UPx=GpsGm61a1D6+Nn!{e`8V!pGxo?y`+PXC>oVuLdZ~5za)n{msn>F@u>)tLRq_2W6L
+c{{nyCk>nQMb3~rd9tqx^N!tGePxdgID<(g#W2bBEL=xf?+Ib0$;r>5Gw#7)&*Q)4!knfiQk;n8_>0|lF!3L0TRP*cL7ge`W5iD3y*<ld3{P^<F$jEX3
+7<)$ju^u=!26g5Z##Bl5-Yl~b)_;S^#*bLv|t8U?%ZlSxkjG-n=MDGbrHY}7&h^`gvE4+%X<E%5O`Yv-2W4Q0+%vRYQq#5dbDEGeesbos@<Sk+j0FiUE
+%wc4jJVv9Q<EunOELhzM)=%`OQ)^vgvzS83-{bc+tV<HCFQO6}ePdvIBW)`*_L$d0MAvxT5v;7XpVcK~(fOF};)e7f5EHSA!bVRelBr8W`9gaAGWqG6Z
+qfE}dBJ889`}lfg8$M}II6S}6+2undX<a`cZ}AU_&w!lLgQGls;Fe7zBCS3T$vwmW$kRErpi<j!OE-d4OeEwfGqRsFj-ccINTd+YPxJZR1OKVacy5;fB
+i4(*K)eN-T(j
+```
+
+</details>
