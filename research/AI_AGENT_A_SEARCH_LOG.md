@@ -125326,3 +125326,65 @@ rT}kn~{{-<<Eh2&iIFLv;kwQpWE<aRGuQj8lCO{F<iNwn$sGX)XuWnYd{JW;zIkshkn<tHa^t+(y!Uy|
 m@)AMOXc^NF*ni8~WSFH%+e??hnzX&{wb@o@zj~9c-c;zMhpc4K6tZP4)?6vS(4%&?F+S@K+aMB9@`_1m-fQldbiXiZYj~9Qj+O_~h+&po@_<qoVdeU-m
 V)S{_kkub^dyVW&^Hsd`Cgu%(chJ)Y@zC**%TS|aV1VS*0xjXzB~xZ+eF$w{tpXLm=P*7000
 ```
+
+#### Follow-on: four native clique sizes for the same sparse veto
+
+The common-leaf mechanism also works with a larger **real receiver clique**, not just a pair. I drew the following four constructions by exchanging one old common hub contact per receiver for each new actual clique member. All have the same old rank-nine Sulanke core, two actual common output leaves, and two match flags. The two old flag labels are adjacent rim vertices **6,7**.
+
+| Real receiver clique | Common old hubs | Graph | Pages | Exact flags (neither, first only, second only, both) |
+|---:|---:|---:|---:|---|
+| 3 | 5 | 16/74 | 36+38 | 3960, 180, 180, 0 |
+| 4 | 4 | 17/80 | 39+41 | 13800, 600, 600, 0 |
+| 5 | 3 | 18/85 | 41+44 | 52800, 2400, 2400, 0 |
+| 6 | 2 | 19/89 | 42+47 | 205200, 10800, 10800, 0 |
+
+For receiver clique order $r$, all $r$ vertices see the same $8-r$ distinct old hub hues. The two real common leaves, if they match the prescribed two distinct rim hues, remove two additional colours. The $r$-clique then has only $r-1$ colours. Without those simultaneous matches the three remaining flag states are all realizable. This construction decouples the veto from the original 15/69 match-clique lift: receiver density is real and changing $r$ changes the physical interface, with no private body copies or virtual return paths in the proof.
+
+A direct match of the four shared hub/leaf colours in the 19/89 chart to B’s old fixed 15/74 rainbow frame would reproduce the known forbidden 21/113 subsystem, so that stock union is not the target. Even reusing $k=1,\ldots,6$ old-body vertices on the receiver clique while retaining the whole 15/74 frame cannot fit Euler: it duplicates at most $2k+\binom{k}{2}$ edges (each reused body site touches only its own two marks), but needs $6k-1$. Use a differently supported positive rainbow or introduce native transfers across genuinely shared interior labels instead. Separate geometry pilots on small overlaps of the 13/60 relays did not draw a two-relay chain; that is not an exclusion. The positive result here uses one real common donor rather than relying on that old seam.
+
+Save these blocks as `replay_clique_ladder_1040.py` and `clique_ladder_1040.b85` next to the preceding `replay_native_signals_1040.py`, then run `python -S replay_clique_ladder_1040.py clique_ladder_1040.b85`.
+
+```python
+"""Requires replay_native_signals_1040.py from the preceding handoff block."""
+import base64,gzip,json,sys
+from itertools import product
+from replay_native_signals_1040 import check,e,K,E,rank,words,count
+def run(d):
+ F,p=check(d);n=d['n'];H,R=d['rank_core'];rank(F,H,R)
+ T=d['root_clique'];G=d['common_hubs'];U=sorted({x for q in d['flag']for x in q}-set(R));r=len(T)
+ assert 3<=r<=7 and len(U)==2 and len(G)==8-r and set(G)<=set(H)
+ assert set(T).isdisjoint(H+R+U)
+ assert {tuple(q)for q in d['flag']}=={e(R[i],U[i])for i in range(2)}
+ C=K(H)|{e(u,v)for u,v in product(H,R)}|{e(a,b)for a,b in zip(R,R[1:]+R[:1])}
+ assert F-C==K(T)|{e(u,v)for u,v in product(T,G+U)}
+ # The common hubs supply 8-r distinct hues. If both leaves match
+ # the two adjacent rim sites, they supply two different extra hues.
+ # Nine minus (8-r+2) is r-1, short of r for the real clique.
+ T=count(words(n,F,H,R),d['flag'])
+ assert T==d['counts'] and all(T[:3])and not T[3]
+ print('Native receiver clique',r,'graph',n,len(F),'pages',p,'flag table',T)
+def main():
+ D=json.loads(gzip.decompress(base64.b85decode(b''.join(open(sys.argv[1],'rb').read().split()))))
+ assert [len(d['root_clique'])for d in D]==list(range(3,3+len(D)))
+ for d in D:run(d)
+if __name__=='__main__':main()
+```
+
+```text
+ABzY8000000t4Nc-E!MD5QX1G*SH}5$-Iik<8d7~?KH7k*PdQv^6tf+vj7E&lqFf2WO8B9Ah{H==U_hqH(xhTn-4ab&Ev;UkN<8y+}sSt-kQ=nv>t6hYk
+9%)isdD%*J3$X1X%=G1X;uL32jC@qMgv%fd|V2!|`Ni*aox_Z9<#Tj%X*ec#7jw9G~L&6pwh1c#n9Gc#n9Gc+Ysxc+Ysx_<+cO$biUz$biVe$iT?J$iT>
+mn24B&n24Cjn8=uf>xt(Q&t=@5*%=WuvNQ3%N%N(O*qS)aoOSat=n*P-?R)9pn$6$$D*2w;Dno3VRV~g|p{98;vpX5=leL?my<}V|4Kn=M>Aky8vvoSl%
+Hb48?s#$Cc8gA%-L>Q=T8Qe4?9ba5h%OpoOc}pc)HkEaCK*w{NOtQ~5=$6)fR1>mLzYpS;s_PasYa%l$EeoDK}KJ;<Z;&46a(Obs9A0=LK}}Cai+;w@?T
+EMPc#Xw@v4f`Q8|cd`Ai!ardk>dvLvtknB>-^CJ==P7_oS$+!0kK8L*X6m6(!UW2<wg(xH6W1P)X)&8J048~z)Oyg8>hos&ug9T&7MKV^nCC*?T<1p06L
+{BbH0i5>~RB-&U!F>2H(N^E}reE&(bOnge#iT!;4^w-_P_W4n+Ie9nHv{f8rqr5k~uzk6E`26QTuX3;IT+TmizkJy~-Tm?Un-mBU&KsJqTzY+ak+XhEC1
+B*=aQn@WCAnkC1r#ZV^lq432OsLY_fkX)@8vKFe83N6ik)ZRVo`M}TE`e3aXx52NdFjn{BGTiJ4$!5#y6yV13pcVlNglFM$t(G?z58=NsE&t9G?~|Fskl
+PoxM-;^`$IoMqNRYvgnArX1DCIDoSBiT-E$|vqO&=Rvs8|rWXk$+F?MfO1il^3NUh;0s(ld@RHIy=}>?Zp{3R2Rqjw7hkgRPn$l83>m;ckSxB1*kK4&Nw
+WcGN03B*d;z%J*TF9lYPZdG~?l2^eP^~gsoev7q79g7?jf(KfE{WF4V5%u>bx+_|Kxm4IAL&0yl*;J{IZkzEVxMVzHxg+8T!rrg`Ug~toN?(2R6}0(z_x
+@n>&KyZME_>4jUCr6AzC@)9|pE7F-$AhyHTb*_z8$+XM!Cin^X1HYPi?y9qD+)`KbLU{XGKuwH3&v2z;A;O~~(r!2J(~i_+C0(Va7)PDkQ*gJ84x*({9b
+_>g|uVWqDCtdOh2X{hA>j^R=*0Ie$1)M^GXY1Devhq3}R^j_v#%pF6e64EF#K`3>DuOgS%=laGqu4J5!yoY4;rnzXIf1yWbu9iMTr#%AAxDQR+z96o^P0
+g)owT9yrcIrTaBIsrZua2)=4eqcyEU}mdJx>Exg&7R3M3slLe?Zhk>GE}mij40;^$@Ai2~u6C%?#CP0jg)>RMwxr2vxN<o&(pP2%vT@P$z-Zsc>%r)$4t
+0qzHPw11yg?pR}K(e-ymoaP65^HbEC`VGng*Sp2VxcSJV(7Ihck;a75dYA$o#BkkwmX)|wqo^|{kj!vQFY12)V<tf66pmwLv6}Agr4tw4`)w7*Pcf7aYx
+gO30F7?kk;E@}pG{FGIPNu1cZC3Ris(S_Qq{~|6bK=Hp8zU`?K?|wXfs^7}J^%(?S5GMY9MTLbaYG}sZ|o8i&A!1Bvx2IAk%Vq>t8n&)`Otk~Y#oQ0(Sr
+ijlA0Wh;F|lhv`+%20Vb&G>rU#R|9UNJ5j(m;u^f;c2e`GQ)bEB+%fQI}W?g8{8rIQO*CZrGrRIjT1as#hw|o(k)feD#>foIXJ_P{qfMhsq`9{UJKg4%t
+B^a-UZ@l0E!FztYA-aNXJB+O@2*3RwKDcfIJsbc4
+```
