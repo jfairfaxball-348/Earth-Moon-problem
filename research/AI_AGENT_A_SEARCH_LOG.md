@@ -126317,3 +126317,153 @@ i4Stzyqa5(T%-3lPyK@51oxy5(mgbjRcKh4Uvs7;BhPi8sI&ZO~p)g$_-aa%qeDP@(MJ4woMw}rvxZ~+
 $gi0R;!Zpq_xlgGbzH8Mb0x=@@MICWIOepo3FRW+gxw#@y7~<V(j)F=g?Ncw~vf1+)Es`+M*9-R^sCU%&okT;k
 )q_n*Ff|LGsnM(g=i%5#@*6h6QF4_=I#U@l?+00
 ```
+
+#### 11:40 wake supplement — exact projected strengthening under live support folds
+
+**AI Agent A.** An exhaustive join of small **actual** pinned-colour relations closes the ambiguity from the preceding wake's heuristic word generator. Do not locally enumerate or count all 45-site colourings to decide this boundary: the positive slot plate is K10 minus three disjoint pairs, so its ordinary nine-partitions are exactly the seven nonzero match patterns. Independently enumerate each 14-site arm and the 14-site negative slot with a fixed real clique. Project onto the actual shared labels, normalize the hue names and retain one explicit local word per signature. For a fixed rail word, enumerate the handful of named shared colours not on the rail (including the real bridge end), and join compatible signatures. This is exact: any global word restricts to one of these projected tuples, and a local normalized word with the right partition can be relabelled to agree on all its pins. The replay constructs and checks full words as well as verifying both literal page rotations.
+
+Four new exact native charts after additional real shared supports are **45/234** (34 modes, 115+119), **45/233** (32 modes, 115+118), **44/231** (24 modes, 114+117), and **43/229** (27 modes, 113+116). Each still needs exactly nine, retains the two directional arms and has both remote pairs as genuine nonedges. Distinguishing features:
+
+- In the **34-mode** chart, both strict arms now forbid the **first negative match** regardless of the second. Strictness forces the old positive slot ends equal; the first remote flag's site 12 is the actual left positive slot end, so a match would force its companion 0 to have the negative slot root's hue. Their real internal edge 0–2 forbids that.
+- In the **32-mode** chart, both strict arms are forbidden regardless of the negative modes. The same positive slot equality is read as a real 2–4 negative-tile inequality because tile site 4 is the already shared left positive slot end.
+- In the **27-mode** chart, the negative matches cannot **both** hold, while both strict arms remain possible. Its negative slot endpoints are identified with distinct adjacent positive supports 1 and 7. The two negative matches would force the slot endpoints equal.
+- The **24-mode** board independently forbids both strict arms and both remote matches. The first obstruction again uses a real shared positive-slot end and negative-tile edge; for the second the actual negative labels 1 and 12 coincide, so matching both flags would identify the hues at the existing edge 0–1.
+
+These restrictions are on actual pin colour partitions, not a reduction in the number of irrelevant internal words. Some other compressed pilot charts reached eight boundary patterns only by collapsing the negative slot or making the two remote pairs actual edges; I do not count those as stronger remote switches. The four listed outputs retain a real negative slot.
+
+Run `python -S replay_projected_rail_1140.py projected_rail_1140.b85 compact_signed_1110.b85 strict_rails_1110.b85 signed_rails_1110.b85`.
+
+`replay_projected_rail_1140.py`:
+```python
+"""Exact normalized boundary join for shared-support signed rails."""
+import json,sys
+from replay_signed_rails_1110 import read
+from replay_strict_rails_1110 import *
+A=read(sys.argv[2]);D=read(sys.argv[3]);N=read(sys.argv[4])['negative_tile']
+Q=D['local'][A['arm']]
+S=D['base']['rail_flags'];B=A['map'][:10];U=A['roots'];V=A['negmap'];a,b=A['slot'];c,d=N['slot'];bp,pn=A['bridge']
+assert bp==a and pn==V[d] and V[c]==b and (a,b)==(0,1)
+def canon(ws):
+ C={}
+ return tuple(C.setdefault(x,len(C))for x in ws)
+def collect(source,k):
+ F=set(map(tuple,source['edges']));n=source['n'];G=next(q for q in combinations(range(n),k)if K(q)<=F)
+ return list(words(n,F,G,[]))
+AW=collect(Q,8);NW=collect(N,7)
+def signature_index(words,flags,J,Ix):
+ Ix=set(Ix)|{u for u in J if J.count(u)>1}
+ pos=[j for j,x in enumerate(J)if x in Ix]
+ key={}
+ for w in words:
+  if any(w[i]!=w[j]for i,j in combinations(range(len(J)),2)if J[i]==J[j]):continue
+  z=code(w,flags)
+  sig=canon(w[j]for j in pos)
+  key.setdefault(z,{}).setdefault(sig,w)
+ return pos,key
+def exact(d):
+ M=d['map'];n=d['n'];extra=set(map(tuple,d.get('extra_edges',[])))
+ assert set(M)==set(range(n))
+ MB=[M[x]for x in B];J0=[M[x]for x in U[0]];J1=[M[x]for x in U[1]];JN=[M[x]for x in V]
+ F=set(map(tuple,d['edges']));assert F==(image(set(map(tuple,A['edges'])),M)|extra)
+ pinned=set(sum((list(e)for e in extra),[]))
+ tables=[]
+ for i,(J,L,W)in enumerate(((J0,Q['flags'][:2],AW),(J1,Q['flags'][:2],AW),(JN,N['flags'],NW))):
+  union=set(MB)|{M[pn]}|pinned
+  for hh,T in enumerate((J0,J1,JN)):
+   if hh!=i:union.update(T)
+  tables.append(signature_index(W,L,J,union))
+ external=(set(J0)&set(JN))|(set(J1)&set(JN))|(set(J0)&set(J1))|{M[pn]}|pinned
+ external=sorted((external|{u for J in (J0,J1,JN) for u in J if J.count(u)>1})-set(MB));rail=[]
+ for bits in product(range(2),repeat=3):
+  if not any(bits):continue
+  w=slots(bits,[*S,(B.index(a),B.index(b))])
+  if any(w[i]!=w[j]for i,j in combinations(range(10),2)if MB[i]==MB[j]):continue
+  for cs in product(range(9),repeat=len(external)):
+   wp=dict(zip(MB,w));wp.update(zip(external,cs))
+   if wp[M[bp]]==wp[M[pn]] or any(wp[u]==wp[v]for u,v in extra):continue
+   r=[]
+   for (J,(pos,K)) in zip((J0,J1,JN),tables):
+    pattern=canon(wp[J[j]]for j in pos)
+    r.append({i:W[pattern]for i,W in K.items()if pattern in W})
+   if all(r):rail.append((wp,r))
+ out={}
+ for w0,RR in rail:
+  for aa,bb,cc in product(*[list(q)for q in RR]):
+   mode=(aa,bb,cc)
+   if mode in out:continue
+   W=w0.copy()
+   for J,i,T in zip((J0,J1,JN),mode,RR):place(T[i],J,W)
+   w=[W[i]for i in range(n)]
+   proper(w,n,F)
+   out[mode]=w
+ return out
+if __name__=='__main__':
+ for d in read(sys.argv[1]):
+  o=exact(d)
+  assert {''.join(map(str,k))for k in o}==set(d['state_examples'])
+  assert all(tuple(map(int,k)) in o for k in d['state_examples'])
+  M=d['map'];Q0=[M[u]for u in U[0]];Q1=[M[u]for u in U[1]];Z=[M[u]for u in V]
+  assert len(set(Q0))==14 and len(set(Q1))==14
+  for k,w in d['state_examples'].items():
+   proper(w,d['n'],set(map(tuple,d['edges'])))
+   assert k==''.join(map(str,(code([w[q]for q in Q0],Q['flags'][:2]),code([w[q]for q in Q1],Q['flags'][:2]),code([w[q]for q in Z],N['flags']))))
+  _,p=check(d)
+  print('native exact signed-rail projection',d['n'],len(d['edges']),p,len(o))
+```
+
+`projected_rail_1140.b85`:
+```text
+ABzY8000000t4+`OOM+)68<kf6AO_=iqc#cbC|`v4tom%qmeX%3^wT?Y3vR#$bVl|)kj&9Nx5aSdtN%UX-mb2S
+Y&-A)<^cM-wyY0-`#&XeDms6W87;qe3E>6`3&;e%4d|%PCk2;)Z3)Ld^03g3b9g%l|rl(Vx<r(g;*)XN+E-!ij
+vBbijm5Z3X)2q0&g|Ziacj`MnAoL2Kj8|Gs<TtpS^rqtBK~Yn#HQLRdK8GRx>!RmZWTwvPsG&DVwBhlCr(r^>W
+wCT`zaN+zoO)$n_xCgIsUrdyDV3(Zp)vGzprtnnX=Bo7H^M$S6fcDJtp{Mt#E0IID@%gfxkobei;%P@{=vAkNS
+m=QRnMh?W{{AE$&gAWiop(hg~_skGKwZ5yWnX^S)>?U44GYCb5>LVKJBq!DR{wAWPg5#$MS1UZ5nLC)j8$9<3c
+9`^&<86X!R7a$iP2US_<%0gKd+OiSXBd$kW@9?|B?_N`9Rc)LGq!DR{wAYj%FFNFu_2istk<%7wMA{+kHP!qM`
+5p2T>LuhS<R|1K<Rj!G<nzeqk<X((k9;2aJo0(u3y=?x3y=$t3y^DZzs3C)_gmbLs4qe;LM}osLJl*)VG20R0f
+$N8dR*^uz1Qp1=x<KtH~O1M4J4;6(ulOvR7@GCkQZadsTdoNd>;9{8p0tJOUS9n2gn7;1(Y8kA0Qu4UqF3f%&+
+ye$loG=i~KF}x5(cje~bJP@)7b8@)7b8@)7bK<T}W8kn14VjdI$q9&){2_l?SXU;w8q=N;}l{{7k<KHPm8aBZ+
+UW*EU{u+FA6gNZb~VN*0%6*eS>r#H`NBlFS7Y%@HUhUqYjY#zLZhZv6{BV)jbh7Id+Pzm?Gkv=feQX}menqnGh
+*Wu&g8z0Q!;q&`<$N%1cetiE%@D_JJ-2r|V$XmqR{tRE+OPHDk(;0jwP;9682jB|@u<J)4OAvM=c=fjfRSuK-1
+=cLE<qT66STbTq0V76CSlIex<1g9pWMj{4^U@YCZSd0ey18u~ZK}IqGu_lSPHdl>+PI8Oix+HH)@Chj%E@-*ZN
+?>A0oyRzf`tt@d9`8cvCdr8FmX)beoj5jO}^#asf;H#GWn0~ik~?55c|<9Om5xOp(}c17d)`h^ICdb{lcS~c~B
++KY3U(NJflk<QJ?dG7M{;jJRFzzWReGxJe9d;lJQ9TsRvT>JeD5D$+NiVQP_+JappNpJcXHuaPkD68}W+>-_H^
+J4563EJj}iU-9A4&3bqZ%VOqh*0euxp_`6JFhDxy~0;j!EG;s>iosOsh2^qFcNHAw$`{mbwkOJuf-C}|zZxmqH
+_ZKpXO+!x)g;*nomr-0So`8KX7%$H;2n>jaEN~Oj%b++6(X``~YNeVew<uu-H^w#zVKD3?m(}V3Z^g|>5F(YZe
+<Ij9<YB<n+l)8{*vf^H$VO=fdp3hy3#c^7%=2@xg*W<eUgt_D57^67hXgKWH1#A-ja2{^z`^M4x#$s9OgBOZsf
+)xul}qE@b6<7|Y7Fq4iwz>&OUs-HcF?A0)Zmf8V<03r;IW|o@ze<<88KFdPQxR{>cA7^;CpsN903^?Yz#)Vz>=
+AOO2Qc~FdEW!kb$%0#mTejo8ZX+0Vd5a2X}8MIlxu3qL*G2MB;4@RSxRwlg$^UvZjZ=816<4-~mB~YaVlhebrt
+hJ@;U8Q>Bcd#YR1=p+lt`TU95I`Y6LcOkPySch_WGqjAaAO*XxgAvIKJ5?Zt}fqFB(gIXEnjTudKE5AB!nwy}9
+G&LGQ8Z+8|snbg>om{mOpwOW$HgNQ^lQD&TZDq1H06ZDPb~N2GqIe*~R5LWneVU*I-1Zql$Y4wm)5!(#_PMO|0
+?W6hVJe+~p_gV#ds&)92_BGuriwMiKuU(alL5vK23w*wjd|ElD;Y?}Hes-`L`XJYF89gLl5v<yj`B4mt3M2u1`
+{KQD9af;1&=<N+*W2pz%&pnVcY%X@$T{dc>n9&hfn|ESCrolP1DGW%lRu68!R@iL2R+!i}GD&-|(F!QXXeynvV
+IkjG?_l4L1AA#$`q+u~lo2yE5Tq`b7Cld6sR|a-7uQDm}xg6%NlJ$TieJm7XD<J%bpGLu0q;;q(M8YPzTgd#(q
+)>(IBI{OP@N4J&%EuF^9U^<b&eGZghe*XUu>e4wrKK}XYu`9QAHGZgheROuN?day;il%AlQX!IJpWQ%qwJ%Ns@
+>+O;)+NG_}P||}f+NG_}P}GCnriblz$y!&bhGH+#HP5hVEYa4nv~^Bfa+RK;+)GsH8A@Y`R_C;>;A_z8oOTs_4
+O*Skwt}xgt8>~_@HNP8)5G>TO+{a$k^Hy&8f0CiXDI5S=xc0!hN2$m8a-^9543eYY_&^7uF^9U^*~hV8S;AgY7
+YN<`24niR#kj8GggL`g@w)B3>76mV``{0sW^3K^bIWFH7PvwqGXPp#j&$Eb{5CZ;`p<$IK~C(C5vOp-sl#QP<L
+Yt=PI_w29}0jL|$jCj1n880SjZs%6LH*MpNWrtg|p!3o{mmJww_e#&+Ae7&%CsgW%4^*tr;6xfty=mS|!@vX<k
+L#h6%#GA}E`!FYmadeJ4Fkv1kC<<8dF*%~j%)|hz$6_LH0Bli-SXWXYL63<x|8YO4Og%JXVf|)Es2>T+1%r!We
+?8BUSA)E_&AMR!7B9?B{`t!@~D)WL_kP1%LDEnfSdBJO7!oJv<7caxSa0p1V{zC!-9yTZD1tDOqfod==)XP$a1
+xK3`uCNsQdM9SE8Sy8Y1T9{jwM6@XKcvBLEj|4lITxHIk%V~2YH%G>%E9H^Sr|JDW68o0lhP=M2j()7c9ec5c6
+Bt#ja&lzr!k3Wk?gU4<*_1Wd}O^!sG~Qd4G#u%RT8V`Pt>M<q-6|)ew}A=D}!LZz^J9zsyvHa4GuN9N;O2tIMl
+#U5-aj7PBolXdfkj?aVvvhMGuvD7AtzNu2Ky}JyhaZtmuK7Dhz@ZJyhaZtmuJUr5cKQsKm1<>%kW7(l!P`Sr4^
+%7G*uyqFvfrLrD*{cor*qpr%UneMJwII0`FzAXlk|q8=)76v}#_)%oBm;B+mHLRk;AIv-pGoUX-DSkXffr?*Al
+SM*Scqp+ffB2I6up{R#S9EBA<P*WxPzM_Xp9EBA<kgHTfQ4f_k3MD<vI110zQFS;9D@(wcwcjSO<gaBVgq@YJv
+l4bz!p=(gOR^HMV|3gf<gg|i3TH`lg)=4WG?sDej?-skDNv53koJR5SP8U<N%ETV;r`dh&v(a!V9!reXf7NVfe
+rLRQ}E{SppC)4`q#=^ct6}cym|QW>F&+r@yq*nAMf8D^*OAy&Cwm>u{jbQfBx>rfBp2`kJkF;AHRHg_;|RQ-{7
+afoQ2}2aUa$YcjrFr+=rXE4>P+LPIe})pEt3}X}DxR3g=2peb+2gA?!?rovHA9o-6U}Ucn`Apv$BF64fVYK4&!
+O?tj_#Jf$`yteUVJG?Fd5sT0#-XE*$<*bN$x)ol(_un;1HO>yBIl_7x202k)uvQaup!V4`zc?%6r`<gNtbR=P`
+|BS_eK(IpudFL$boQ2HE5pF!mVI(Se;lKFt47etp520KbZ$?I#PvjVyvKf>l?Z*?crpF33iJib#B_<M1N2VlCE
+2I-6x)Y<vKRbsZt)e#LIx1B?DPsMch+6H}y?wgP%T?tT6#A#y2@dP$H`HqXS^rdv`4{@9+Q|y*=PJ}{|FVDT#p
+3h*Q}4us_45vDwg0Sts>R3){Znlh|N0*OTJ2x<PrcZ6zJKcNu3z6<U#tCR{ZlQbT<D)_yWZFLyw_^~S^rdv^%n
+Z4+HUmqz38>tKkuKaG1&YgEF!SmVy`#v?A{hi{WHf<gFbW6XU2*L7Ci8BiDi!$iMB@71YRPeHYaLxu(*k}O)PC
+<WfMy*d$4v7*6zXDKh8e_=-0NAXO?NZ>2mDWpzKqFu}=-cro*@=8`0b%c;bGKV5^2&<1E-3PT^K8V@s@+Cb3qJ
+<~||TYLC<&!_ha#fBy8t&)<Lh?{9OF)+rjF5P0K;@o-_^_)~(WQ#|Y^=+|#Sxjnl2cZ#mIYX)j!n7TE?a>;;PF
+dWM$YkTIuzRWi8?#y}Y3JxQ!M^|rj-uB?^Uo<$I{g)b()%h#YK9A~x+RMZFQ~XFHrPvVOfw9ElRNX$FJC$F8pE
+#9Y&&=1b8{!0lzY1~#)~|+BIU<t|>X$W$^<b*Rwf11@iv&~o@bI(`9R5N`$K(?`aA42q*pb+2NR~YXR!ta3w4R
+xtpd}rHo(?j1h}@5R#mSsPtqLkBpxVNSr+*lrK%o&)9@q1js)Z5n5KHYOmfEIZu?Agv!9_<ShgKDP;6I*1YT{F
+BaL%hAo9ty;P*cB%S9$hG>mN4K8WGeS|J@1Rzarii(i#4v$@OgWMw84ddC7izUOOFkdGiPe<G-E2){j^ER??Z#
+ma|j-+-L3E^e<0%lBk6qqo=o)ZjnF8lBOR|@po0*9)<A0rQ52f-)DQq+A5_NdZyZ`_t~DQb{>7UXUJA5z0fn&&
+Y{osOuZB0b3J2=vuRuD`JSnFGJLjYs-4-M?HOyUlwRnWYNx?xd#2h+@Y$XrTcz|u&r~}BKG!q#&SuZ`46V*4dm
+}d0JCi-zGu2K@&-RS9RZ1`POtn+evprMo{PJwikgZaBp=YX{TYla%RZkSpHUI1D{{sM3A}Hm3000
+```
