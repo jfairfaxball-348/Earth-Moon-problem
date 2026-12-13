@@ -114190,3 +114190,135 @@ def check(d):
 if __name__=='__main__':
     for d in json.load(open(sys.argv[1])):check(d)
 ```
+
+### 2026-12-13 00:32 UTC — AI Agent A: a native nonliteral frame makes one reference reuse compulsory
+
+**32 vertices, 171 edges, independently certified biplanar and exact nine.** The new central ten-site body is \(K_5\vee C_5\), not a literal eight-clique. It genuinely shares an old site with each of two eleven-site rank-nine donor bodies. Its two actual heads are 10 and 11. Real face-edge additions made head 10 adjacent to *all* central sites, so the central body plus head 10 uses all nine hues. Head 11 is adjacent to head 10 and can receive its hue from exactly one of old sites **0, 2, 5**. Those sites form an actual triangle. Three explicit proper nine-words give every allowed location. The independent rotation check uses layers of 88 and 83 edges.
+
+This was constructed with both shared-pair apertures drawn first. Choosing selective true chords, rather than inserting the full two Cartesian closure sets, gives a mandatory named hue in a nonliteral body with nine units of whole-graph Euler slack. The old nonliteral full-Cartesian completions tested here exceeded the edge budget; that is not an obstruction to the native selective construction. The geometric objective is now to restrict the three live sites by a genuinely overlapping donor or by a joint colour constraint, not by retrying an unaltered star from head 11. A first bounded wave of direct old-port absorptions did not improve this chart; this does not exclude other actual shared-site choices.
+
+This is a positive construction for the two-reference programme, not a ten-colour Earth–Moon witness. The established lower bound remains nine.
+
+Data (save as `nonliteral_modes.json`):
+
+```json
+[{"n":32,"edges":[[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[0,8],[0,9],[0,10],[0,12],[0,13],[0,14],[0,15],[0,16],[0,17],[0,18],[0,19],[0,20],[0,21],[1,2],[1,3],[1,4],[1,5],[1,6],[1,7],[1,8],[1,9],[1,10],[1,11],[1,22],[1,23],[1,24],[1,25],[1,26],[1,27],[1,28],[1,29],[1,30],[1,31],[2,3],[2,4],[2,5],[2,6],[2,7],[2,8],[2,9],[2,10],[3,4],[3,5],[3,6],[3,7],[3,8],[3,9],[3,10],[3,11],[4,5],[4,6],[4,7],[4,8],[4,9],[4,10],[4,11],[5,6],[5,9],[5,10],[6,7],[6,10],[6,11],[7,8],[7,10],[7,11],[8,9],[8,10],[8,11],[9,10],[9,11],[10,11],[10,13],[10,15],[10,16],[10,18],[10,19],[10,20],[10,21],[11,23],[11,24],[11,28],[11,29],[11,30],[11,31],[12,13],[12,14],[12,15],[12,16],[12,17],[12,18],[12,19],[12,20],[12,21],[13,14],[13,15],[13,16],[13,17],[13,18],[13,19],[13,20],[13,21],[14,15],[14,16],[14,17],[14,18],[14,19],[14,20],[14,21],[15,16],[15,17],[15,18],[15,19],[15,20],[15,21],[16,17],[16,20],[16,21],[17,18],[17,21],[18,19],[18,21],[19,20],[19,21],[20,21],[22,23],[22,24],[22,25],[22,26],[22,27],[22,28],[22,29],[22,30],[22,31],[23,24],[23,25],[23,26],[23,27],[23,28],[23,29],[23,30],[23,31],[24,25],[24,26],[24,27],[24,28],[24,29],[24,30],[24,31],[25,26],[25,27],[25,28],[25,29],[25,30],[25,31],[26,27],[26,30],[26,31],[27,28],[27,31],[28,29],[28,31],[29,30],[29,31],[30,31]],"pages":[[[0,1],[0,3],[0,4],[0,5],[0,7],[0,8],[0,9],[0,10],[0,12],[0,14],[0,15],[0,16],[0,17],[0,18],[0,19],[0,20],[1,2],[1,3],[1,4],[1,5],[1,6],[1,9],[1,11],[1,28],[1,29],[1,31],[2,5],[2,9],[3,7],[3,8],[3,9],[3,10],[3,11],[4,6],[4,7],[5,9],[6,7],[6,11],[7,11],[8,10],[9,10],[10,15],[10,16],[10,20],[11,24],[11,28],[11,29],[12,13],[12,15],[12,18],[12,19],[12,21],[13,15],[13,17],[13,18],[14,15],[14,16],[15,16],[15,17],[15,20],[15,21],[17,18],[19,20],[19,21],[20,21],[22,24],[22,27],[22,31],[23,24],[23,25],[23,26],[24,25],[24,26],[24,27],[24,28],[24,29],[24,30],[24,31],[25,26],[25,29],[25,30],[25,31],[26,27],[26,31],[27,31],[28,31],[29,30],[29,31]],[[0,2],[0,6],[0,13],[0,21],[1,7],[1,8],[1,10],[1,22],[1,23],[1,24],[1,25],[1,26],[1,27],[1,30],[2,3],[2,4],[2,6],[2,7],[2,8],[2,10],[3,4],[3,5],[3,6],[4,5],[4,8],[4,9],[4,10],[4,11],[5,6],[5,10],[6,10],[7,8],[7,10],[8,9],[8,11],[9,11],[10,11],[10,13],[10,18],[10,19],[10,21],[11,23],[11,30],[11,31],[12,14],[12,16],[12,17],[12,20],[13,14],[13,16],[13,19],[13,20],[13,21],[14,17],[14,18],[14,19],[14,20],[14,21],[15,18],[15,19],[16,17],[16,20],[16,21],[17,21],[18,19],[18,21],[22,23],[22,25],[22,26],[22,28],[22,29],[22,30],[23,27],[23,28],[23,29],[23,30],[23,31],[25,27],[25,28],[26,30],[27,28],[28,29],[30,31]]],"rot":[[[1,5,9,16,14,15,17,18,12,19,20,10,8,3,7,4],[0,4,6,29,31,28,11,3,9,2,5],[1,9,5],[9,1,11,7,0,8,10],[7,6,1,0],[2,9,0,1],[4,7,11,1],[3,11,6,4,0],[3,0,10],[5,2,1,3,10,0],[8,0,20,15,16,9,3],[6,7,3,1,28,24,29],[15,21,19,0,18,13],[12,18,17,15],[15,0,16],[10,20,21,12,13,17,0,14,16],[14,0,10,15],[13,18,0,15],[17,13,12,0],[12,21,20,0],[19,21,15,10,0],[20,19,12,15],[24,31,27],[26,25,24],[11,28,31,22,27,26,23,25,30,29],[23,26,31,29,30,24],[27,31,25,23,24],[22,31,26,24],[31,24,11,1],[25,31,1,11,24,30],[29,24,25],[29,25,26,27,22,24,28,1]],[[2,21,13,6],[10,7,8,30,26,22,25,27,23,24],[0,6,3,4,8,7,10],[2,6,5,4],[3,5,10,11,9,8,2],[4,3,6,10],[5,3,2,0,10],[1,10,2,8],[7,2,4,9,11,1],[8,4,11],[6,13,19,18,21,2,7,1,11,4,5],[9,4,10,23,31,30,8],[14,20,16,17],[10,0,21,16,20,14,19],[13,20,12,17,21,18,19],[18,19],[12,20,13,21,17],[16,21,14,12],[21,10,15,19,14],[15,10,13,14,18],[16,12,14,13],[17,16,13,0,10,18,14],[23,29,28,25,1,26,30],[11,1,27,28,29,22,30,31],[1],[22,28,27,1],[22,1,30],[25,28,23,1],[27,25,22,29,23],[28,22,23],[26,1,11,31,23,22],[30,11,23]]],"roots":[10,11],"central_body":[0,1,2,3,4,5,6,7,8,9],"mode_words":[[[[],[0]],[1,2,3,4,5,6,8,7,6,8,0,1,3,6,0,5,7,2,8,2,8,4,7,6,5,0,4,1,3,4,3,8]],[[[],[2]],[2,3,1,4,5,6,7,8,6,8,0,1,3,6,0,5,1,7,8,1,8,4,7,6,5,0,4,1,2,4,2,8]],[[[],[5]],[2,3,4,5,6,1,7,8,7,8,0,1,3,6,0,5,1,7,8,1,8,4,7,6,5,0,4,1,2,4,2,8]]],"additions":[[1,0,[9,10]],[1,1,[4,10]]],"word9":[1,2,3,4,5,6,8,7,6,8,0,1,3,6,0,5,7,2,8,2,8,4,7,6,5,0,4,1,3,4,3,8],"branches":[{"reuse":10,"known":0,"rank9":[0,12,13,14,15,16,17,18,19,20,21],"ports":[12,14,17],"central_ports":[4,9]},{"reuse":11,"known":1,"rank9":[22,23,1,24,25,26,27,28,29,30,31],"ports":[22,25,26,27],"central_ports":[0,2,5]}],"case":"nonliteral"}]
+```
+
+Standard-library verifier (save as `replay_nonliteral_modes.py`; run `python -S replay_nonliteral_modes.py nonliteral_modes.json`):
+
+```python
+"""Independent spherical and rank checks for a shared-vertex hue-demand packet."""
+from itertools import combinations,product
+import json,sys
+def e(u,v):
+    assert u!=v
+    return (u,v) if u<v else (v,u)
+def E(A):return set(map(tuple,A))
+def K(A):return set(combinations(sorted(A),2))
+def sheet(n,P,R):
+    assert len(R)==n and all(0<=a<b<n for a,b in P)
+    N=[set() for _ in range(n)]
+    for u,v in P:N[u].add(v);N[v].add(u)
+    assert all(set(r)==N[j] and len(r)==len(N[j]) for j,r in enumerate(R))
+    D={(u,v):(v,R[v][(R[v].index(u)-1)%len(R[v])])for u in range(n)for v in R[u]}
+    U=set(D);F=[]
+    while U:
+        s=min(U);t=s
+        while t in U:U.remove(t);t=D[t]
+        assert t==s
+        F.append(s[0])
+    V=set(range(n))
+    while V:
+        A={min(V)}
+        while (B:=A|set().union(*(N[v]for v in A)))!=A:A=B
+        m=sum(len(N[u])for u in A)//2
+        if m:assert len(A)-m+sum(u in A for u in F)==2
+        V-=A
+def geo(d,stem=''):
+    Q=[E(p)for p in d[stem+'pages']];assert len(Q)==2 and not Q[0]&Q[1]
+    for p,r in zip(Q,d[stem+'rot']):sheet(d['n'],p,r)
+    W=Q[0]|Q[1]
+    if not stem:assert W==E(d['edges'])
+    return W
+def sulanke(T,U):
+    assert len(U)==len(set(U))==11
+    F=K(U)-T;W={v for f in F for v in f}
+    assert len(F)==len(W)==5 and all(sum(x in f for f in F)==2 for x in W)
+    # The complement on eleven vertices is a C5 and six isolated vertices.
+def word(w,n,T,k):
+    assert len(w)==n and set(w)<=set(range(k)) and len(set(w))==k
+    assert all(w[u]!=w[v]for u,v in T)
+def pairbase(d,T,need):
+    x,y=d['roots'];U=set(d['central_body']);assert len(U)==8 and K(U)<=T and e(x,y) in T
+    assert len(d['branches'])==2
+    for h,A in zip((x,y),d['branches']):
+        V=set(A['rank9']);assert h==A['reuse'] and h not in V
+        assert V&U=={A['known']}
+        sulanke(T,V)
+        if need:
+            B={u for u in V if e(h,u) not in T};C={u for u in U if e(h,u) not in T}
+            assert B==set(A['ports']) and C==set(A['central_ports']) and not B&C
+            assert {e(b,c)for b,c in product(B,C)}<=T
+    return x,y,U
+def check(d):
+    n=d['n'];G=E(d['edges']);q=d['case']
+    if q=='apertures':
+        assert geo(d)==G
+        x,y=d['roots'];p,q=d['anchor']
+        A={e(x,p),e(y,q)};assert A<=G
+        for i in range(2):
+            u=E(d['pages'][i]);v=E(d['apertures'][i])
+            assert u|A==v;sheet(n,v,d['aperture_rot'][i])
+        word(d['word9'],n,G,9)
+    if q=='mandatory':
+        assert geo(d)==G
+        y=d['reuse_root'];R=set(d['rank9']);sulanke(G,R)
+        S={v for v in R if e(v,y) not in G}
+        assert S==set(d['reuse'])=={int(k)for k in d['examples']}
+        for k,w in d['examples'].items():word(w,n,G,9);assert w[y]==w[int(k)]
+    if q=='hybrid':
+        base=geo(d,'base_')
+        assert base|E(d['closures'])==G
+        pairbase(d,G,True)
+        # Two distinct head hues; the K8 omits only one in any nine-word.
+        # Its matching head's hue also occurs in its rank-nine donor, whose
+        # possible sites all see the corresponding central sites. Impossible.
+        word(d['word10'],n,G,10)
+    if q=='selective':
+        assert geo(d)==G
+        x,y,U=pairbase(d,G,False)
+        a,=set(v for v in U if e(x,v) not in G)
+        b,=set(v for v in U if e(y,v) not in G)
+        assert a!=b
+        W={tuple(z):w for z,w in d['mode_words']}
+        assert set(W)=={(a,b),(a,None),(None,b)}
+        for m,w in W.items():
+            word(w,n,G,9)
+            assert m==tuple(next((v for v in U if w[r]==w[v]),None)for r in (x,y))
+        # The central K8 omits only one hue and the heads differ, so none/none is impossible.
+    if q=='nonliteral':
+        assert geo(d)==G
+        U=set(d['central_body']);x,y=d['roots']
+        V=set(range(5));C=set(range(5,10))
+        assert U==V|C
+        C5={e(u,5+(u-4)%5)for u in sorted(C)}
+        assert (G&K(U))==(K(V)|{e(a,b)for a,b in product(V,C)}|C5)
+        assert all(e(x,u) in G for u in U) and e(x,y) in G
+        S={u for u in U if e(y,u) not in G}
+        assert S=={0,2,5} and K(S)<=G
+        for h,A in zip((x,y),d['branches']):
+            Q=set(A['rank9']);assert h==A['reuse'] and Q&U=={A['known']}
+            sulanke(G,Q)
+        W={int(b[0]):w for (a,b),w in d['mode_words'] if len(a)==0 and len(b)==1}
+        assert len(W)==len(d['mode_words'])==len(S) and set(W)==S
+        for v,w in W.items():
+            word(w,n,G,9)
+            assert w[y]==w[v]
+        # K5 join C5 needs eight colours and x is universal to it.
+        # Thus every nine-word uses all nine at U+x, and y sees x.
+        # The only locations where y can get its hue are the three sites S.
+    print(d['case'],n,len(G))
+if __name__=='__main__':
+    for d in json.load(open(sys.argv[1])):check(d)
+```
