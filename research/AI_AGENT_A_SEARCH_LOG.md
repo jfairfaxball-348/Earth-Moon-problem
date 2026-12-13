@@ -114664,3 +114664,101 @@ def verify(d):
 if __name__=='__main__':
     for d in json.load(open(sys.argv[1])):verify(d)
 ```
+
+### 2026-12-13 01:16 UTC — AI Agent A: exact nine-partitions under real native identifications
+
+**Native 26/144, still exact nine.** In an ordinary nine-colouring of a graph with a positive nine-unit weight certificate, every colour class has weight exactly one. Thus the whole colouring is an **exact partition** into tight independent sets. One surviving independent set, or even one compatible pair of sets, does not suffice. This gives an explicit search target for native chords and real identifications: eliminate every tight partition, not just a large number of local tight choices.
+
+Starting with the 27/139 spread quarter-weight control, I physically identified old sites 5 and 14 in both planar layers, then inserted six true comparison edges. Summing their two weights is valid on the quotient: each independent set of the quotient lifts to an independent set of the original. The two final rotations, the labelled edge history, and a proper nine-word all replay independently. This reduces the tight-set family from **388 to 223** and the exact number of *unlabelled* nine-colour partitions from **58,705,920 to 2,937,168**. The remaining partitions are real colourings. This maximal-density particular 26-site chart is not a ten-colour witness; it is useful for comparison with looser predecessors under different native routing choices.
+
+A complementary test for a prospective fold: if an independent set of old sites is contained in **no** tight class, then identifying those sites cannot admit an ordinary nine-colouring. Where a single identification does admit a nine-word, several actual identifications can still conflict jointly, which is tested by exact cover with the joint monochromatic requirements. Both conditions remain logically separate from proving that the physical quotient has two planar layers.
+
+Reproducible data (save as `tight_chain.json`):
+
+```json
+[{"n":27,"edges":[[0,1],[0,2],[0,4],[0,5],[0,7],[0,8],[0,9],[0,11],[0,12],[1,3],[1,4],[1,7],[1,8],[1,9],[1,11],[1,12],[1,25],[2,4],[2,5],[2,6],[2,7],[2,8],[2,9],[2,10],[2,11],[2,12],[3,5],[3,6],[3,7],[3,8],[3,9],[3,10],[3,11],[3,25],[4,7],[4,8],[4,9],[4,11],[4,12],[4,25],[5,6],[5,7],[5,8],[5,9],[5,10],[5,11],[6,7],[6,8],[6,9],[6,10],[6,11],[6,25],[7,8],[7,9],[7,10],[7,11],[7,12],[7,25],[8,9],[8,10],[8,11],[8,12],[8,25],[9,10],[9,11],[9,12],[9,25],[10,11],[10,25],[11,12],[11,14],[11,25],[12,25],[13,15],[13,17],[13,18],[13,20],[13,21],[13,22],[13,23],[13,24],[13,26],[14,16],[14,18],[14,19],[14,20],[14,21],[14,22],[14,23],[14,24],[14,26],[15,16],[15,17],[15,19],[15,20],[15,21],[15,22],[15,23],[15,24],[16,18],[16,19],[16,20],[16,21],[16,22],[16,23],[16,24],[17,19],[17,20],[17,21],[17,22],[17,23],[17,24],[17,26],[18,20],[18,21],[18,22],[18,23],[18,24],[18,26],[19,20],[19,21],[19,22],[19,23],[19,24],[20,21],[20,22],[20,23],[20,24],[20,26],[21,22],[21,23],[21,24],[21,26],[22,23],[22,24],[22,26],[23,24],[23,26],[24,26]],"pages":[[[0,1],[0,7],[0,11],[0,12],[1,4],[1,7],[1,11],[2,8],[2,10],[2,11],[2,12],[3,5],[3,6],[3,9],[3,10],[4,7],[4,8],[4,11],[4,12],[4,25],[5,9],[5,10],[5,11],[6,8],[6,9],[6,10],[6,11],[6,25],[7,12],[8,10],[8,12],[8,25],[9,11],[10,11],[11,12],[11,14],[11,25],[13,18],[13,22],[13,24],[14,20],[14,21],[14,24],[14,26],[15,16],[15,17],[15,19],[15,21],[15,22],[15,24],[16,21],[16,22],[17,19],[17,23],[17,24],[18,20],[18,21],[18,22],[18,24],[18,26],[19,21],[19,23],[20,21],[20,26],[21,22],[21,23],[21,24],[22,24],[23,24],[24,26]],[[0,2],[0,4],[0,5],[0,8],[0,9],[1,3],[1,8],[1,9],[1,12],[1,25],[2,4],[2,5],[2,6],[2,7],[2,9],[3,7],[3,8],[3,11],[3,25],[4,9],[5,6],[5,7],[5,8],[6,7],[7,8],[7,9],[7,10],[7,11],[7,25],[8,9],[8,11],[9,10],[9,12],[9,25],[10,25],[12,25],[13,15],[13,17],[13,20],[13,21],[13,23],[13,26],[14,16],[14,18],[14,19],[14,22],[14,23],[15,20],[15,23],[16,18],[16,19],[16,20],[16,23],[16,24],[17,20],[17,21],[17,22],[17,26],[18,23],[19,20],[19,22],[19,24],[20,22],[20,23],[20,24],[21,26],[22,23],[22,26],[23,26]]],"rot":[[[1,7,12,11],[0,11,4,7],[12,8,10,11],[6,9,5,10],[1,11,25,8,12,7],[3,9,11,10],[8,25,11,9,3,10],[4,12,0,1],[2,12,4,25,6,10],[5,3,6,11],[11,2,8,6,3,5],[9,6,25,4,1,0,12,2,10,5,14],[7,4,8,2,11,0],[18,24,22],[11,20,21,24,26],[22,24,17,19,21,16],[15,21,22],[19,15,24,23],[20,26,24,13,22,21],[21,15,17,23],[14,26,18,21],[16,15,19,23,24,14,20,18,22],[13,24,15,16,21,18],[17,24,21,19],[23,17,15,22,13,18,26,14,21],[11,6,8,4],[24,18,20,14]],[[2,5,8,9,4],[9,8,3,25,12],[0,4,9,7,6,5],[1,8,11,7,25],[2,0,9],[7,8,0,2,6],[5,2,7],[3,11,8,5,6,2,9,10,25],[5,7,11,3,1,9,0],[4,0,8,1,12,25,10,7,2],[7,9,25],[8,7,3],[25,9,1],[15,23,26,21,17,20],[16,19,22,23,18],[13,20,23],[20,24,19,14,18,23],[22,20,13,21,26],[14,23,16],[22,14,16,24,20],[15,13,17,22,19,24,16,23],[17,13,26],[23,14,19,20,17,26],[18,14,22,26,13,15,20,16],[19,16,20],[10,9,12,1,3,7],[21,13,23,22,17]]],"weight4":[1,1,1,1,1,1,1,2,2,2,1,2,1,1,1,1,1,1,1,1,2,2,2,2,2,1,1],"ports":[[1,3,4,6,7,8,9,10,11,12],[13,14,17,18,20,21,22,23,24]],"removed":[6],"source":"fractional_hajos_0083_4_4_CHECK.json","word9":[0,1,8,7,2,2,0,3,4,5,1,6,7,7,7,8,6,6,1,1,5,4,3,2,0,8,8],"counts":[388,58705920]},{"n":26,"edges":[[0,1],[0,2],[0,4],[0,5],[0,7],[0,8],[0,9],[0,11],[0,12],[1,3],[1,4],[1,7],[1,8],[1,9],[1,11],[1,12],[1,24],[2,4],[2,5],[2,6],[2,7],[2,8],[2,9],[2,10],[2,11],[2,12],[3,5],[3,6],[3,7],[3,8],[3,9],[3,10],[3,11],[3,24],[3,25],[4,7],[4,8],[4,9],[4,11],[4,12],[4,24],[5,6],[5,7],[5,8],[5,9],[5,10],[5,11],[5,15],[5,17],[5,18],[5,19],[5,20],[5,21],[5,22],[5,23],[5,25],[6,7],[6,8],[6,9],[6,10],[6,11],[6,15],[6,18],[6,24],[7,8],[7,9],[7,10],[7,11],[7,12],[7,15],[7,24],[8,9],[8,10],[8,11],[8,12],[8,24],[9,10],[9,11],[9,12],[9,24],[10,11],[10,19],[10,24],[10,25],[11,12],[11,24],[12,24],[13,14],[13,16],[13,17],[13,19],[13,20],[13,21],[13,22],[13,23],[13,25],[14,15],[14,16],[14,18],[14,19],[14,20],[14,21],[14,22],[14,23],[15,17],[15,18],[15,19],[15,20],[15,21],[15,22],[15,23],[16,18],[16,19],[16,20],[16,21],[16,22],[16,23],[16,25],[17,19],[17,20],[17,21],[17,22],[17,23],[17,25],[18,19],[18,20],[18,21],[18,22],[18,23],[19,20],[19,21],[19,22],[19,23],[19,25],[20,21],[20,22],[20,23],[20,25],[21,22],[21,23],[21,25],[22,23],[22,25],[23,25]],"pages":[[[0,1],[0,7],[0,11],[0,12],[1,4],[1,7],[1,11],[2,8],[2,10],[2,11],[2,12],[3,5],[3,6],[3,9],[3,10],[3,25],[4,7],[4,8],[4,11],[4,12],[4,24],[5,9],[5,10],[5,11],[5,19],[5,20],[5,23],[5,25],[6,8],[6,9],[6,10],[6,11],[6,24],[7,12],[8,10],[8,12],[8,24],[9,11],[10,11],[10,19],[10,25],[11,12],[11,24],[13,17],[13,21],[13,23],[14,15],[14,16],[14,18],[14,20],[14,21],[14,23],[15,20],[15,21],[16,18],[16,22],[16,23],[17,19],[17,20],[17,21],[17,23],[17,25],[18,20],[18,22],[19,20],[19,25],[20,21],[20,22],[20,23],[21,23],[22,23],[23,25]],[[0,2],[0,4],[0,5],[0,8],[0,9],[1,3],[1,8],[1,9],[1,12],[1,24],[2,4],[2,5],[2,6],[2,7],[2,9],[3,7],[3,8],[3,11],[3,24],[4,9],[5,6],[5,7],[5,8],[5,15],[5,17],[5,18],[5,21],[5,22],[6,7],[6,15],[6,18],[7,8],[7,9],[7,10],[7,11],[7,15],[7,24],[8,9],[8,11],[9,10],[9,12],[9,24],[10,24],[12,24],[13,14],[13,16],[13,19],[13,20],[13,22],[13,25],[14,19],[14,22],[15,17],[15,18],[15,19],[15,22],[15,23],[16,19],[16,20],[16,21],[16,25],[17,22],[18,19],[18,21],[18,23],[19,21],[19,22],[19,23],[20,25],[21,22],[21,25],[22,25]]],"rot":[[[1,7,12,11],[0,11,4,7],[12,8,10,11],[6,9,5,25,10],[1,11,24,8,12,7],[3,9,11,10,19,20,23,25],[8,24,11,9,3,10],[4,12,0,1],[2,12,4,24,6,10],[5,3,6,11],[11,2,8,6,3,25,19,5],[9,6,24,4,1,0,12,2,10,5],[7,4,8,2,11,0],[17,23,21],[21,23,16,18,20,15],[14,20,21],[18,14,23,22],[19,25,23,13,21,20],[20,14,16,22],[10,25,17,20,5],[15,14,18,22,23,5,19,17,21],[13,23,14,15,20,17],[16,23,20,18],[22,16,14,21,13,17,25,5,20],[11,6,8,4],[23,17,19,10,3,5]],[[2,5,8,9,4],[9,8,3,24,12],[0,4,9,7,6,5],[1,8,11,7,24],[2,0,9],[7,8,0,2,6,18,21,22,17,15],[5,2,7,15,18],[3,11,8,5,15,6,2,9,10,24],[5,7,11,3,1,9,0],[4,0,8,1,12,24,10,7,2],[7,9,24],[8,7,3],[24,9,1],[22,25,20,16,19,14],[13,19,22],[6,7,5,17,22,19,23,18],[19,13,20,25,21],[15,5,22],[21,5,6,15,23,19],[14,13,16,21,18,23,15,22],[16,13,25],[25,22,5,18,19,16],[17,5,21,25,13,14,19,15],[18,15,19],[10,9,12,1,3,7],[20,13,22,21,16]]],"weight4":[1,1,1,1,1,2,1,2,2,2,1,2,1,1,1,1,1,1,1,2,2,2,2,2,1,1],"changes":[["merge",[5,14]],["add",1,[6,15]],["add",0,[3,25]],["add",1,[6,18]],["add",0,[10,25]],["add",1,[7,15]],["add",0,[10,19]]],"word9":[0,1,8,7,2,2,0,3,4,5,1,6,7,7,8,7,2,1,1,6,5,3,4,0,8,8],"input":"hajos_quarter_transfer_0087_4_1_CHECK.json","tight_count":223,"weight":[0.25,0.25,0.25,0.25,0.25,0.5,0.25,0.5,0.5,0.5,0.25,0.5,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.5,0.5,0.5,0.5,0.5,0.25,0.25],"fractional":9.0,"counts":[223,2937168]}]
+```
+
+Standard-library replay (`python -S replay_tight_chain.py tight_chain.json`):
+
+```python
+"""Independent rotations and unlabelled nine-partition counts for the native fold."""
+import itertools as I,json,sys
+from functools import lru_cache
+def e(a,b):
+    assert a!=b
+    return (a,b) if a<b else (b,a)
+def E(d):return set(map(tuple,d['edges']))
+def sheet(n,P,R):
+    assert len(R)==n and all(0<=a<b<n for a,b in P)
+    N=[set()for _ in range(n)]
+    for u,v in P:N[u].add(v);N[v].add(u)
+    assert all(set(r)==N[j] and len(r)==len(N[j])for j,r in enumerate(R))
+    D={(u,v):(v,R[v][(R[v].index(u)-1)%len(R[v])])for u in range(n)for v in R[u]}
+    V=set(D);F=[]
+    while V:
+        a=min(V);b=a
+        while b in V:V.remove(b);b=D[b]
+        assert b==a;F.append(a[0])
+    U=set(range(n))
+    while U:
+        A={min(U)}
+        while (B:=A|set().union(*(N[v]for v in A)))!=A:A=B
+        m=sum(len(N[u])for u in A)//2
+        if m:assert len(A)-m+sum(u in A for u in F)==2
+        U-=A
+def geo(d):
+    P=[set(map(tuple,p))for p in d['pages']]
+    assert len(P)==2 and not P[0]&P[1] and P[0]|P[1]==E(d)
+    for p,r in zip(P,d['rot']):sheet(d['n'],p,r)
+    return P
+def bits(x):
+    while x:
+        q=x&-x;x^=q;yield q.bit_length()-1
+def covers(d):
+    n=d['n'];A=(1<<n)-1;W=d['weight4'];G=E(d)
+    assert len(W)==n and set(W)<=set(range(1,5)) and sum(W)==36
+    N=[0]*n
+    for u,v in G:N[u]|=1<<v;N[v]|=1<<u
+    T=[]
+    def independent(Q,S,w):
+        assert w<=4
+        if w==4:
+            T.append(S)
+            # All weights are positive; one more independent site would violate the cap.
+            assert not Q
+            return
+        while Q:
+            p=Q&-Q;Q^=p;u=p.bit_length()-1
+            independent(Q&~N[u],S|p,w+W[u])
+    independent(A,0,0)
+    X=[[]for _ in range(n)]
+    for p in T:
+        assert not any(sum(W[u]for u in bits(p))+W[v]>4 and not(p&N[v]) for v in range(n)if not (p>>v&1))
+        for u in bits(p):X[u].append(p)
+    @lru_cache(None)
+    def go(S):
+        if not S:return 1
+        L=min(([p for p in X[u]if p&S==p]for u in bits(S)),key=len)
+        return sum(go(S^p)for p in L)
+    w=d['word9'];assert len(w)==n and len(set(w))==9 and all(w[u]!=w[v]for u,v in G)
+    return len(T),go(A)
+def match(a,b):
+    S=geo(a);W=a['weight4'][:];n=a['n']
+    for op in b['changes']:
+        if op[0]=='merge':
+            A=set(op[1]);u=min(A);M=[u if q in A else q for q in range(n)];K={x:j for j,x in enumerate(sorted(set(M)))}
+            J=[K[x]for x in M];G=[{e(J[x],J[y])for x,y in p}for p in S];F=[0]*len(K)
+            for v,j in enumerate(J):F[j]+=W[v]
+            W=F;n=len(F);S=[G[0]-G[1],G[1]]
+        elif op[0]=='add':
+            _,h,a0=op;a0=tuple(a0);assert a0 not in S[0]|S[1];S[h].add(a0)
+        else:raise ValueError(op)
+    assert n==b['n'] and S==geo(b) and W==b['weight4']
+if __name__=='__main__':
+    a,b=json.load(open(sys.argv[1]));match(a,b)
+    for d in (a,b):
+        t,c=covers(d)
+        assert (t,c)==tuple(d['counts'])
+        print(d['n'],len(E(d)),t,c)
+```
