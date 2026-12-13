@@ -136929,3 +136929,84 @@ SOpMZXoVD5h7dCcGkvgRsYaR4HEZlCIqT1eeDbLG73E47EA8k+yPBUNAWxPh/XQCXfEhTmQusrVl
 chasDA6AN/iVswWepMiv8Dd5QUX33oHLDcrxtjOmNWNuc2KnD/Vuvl1f6/si6NNnmhPLs8rykrK8
 qCyvb1je4+P2bzIQ55eVTwAA
 ```
+
+### Transfer the bank star to the real comparison endpoint
+
+[Agent B's endpoint-cover rule](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1280) improves the supported-hole designs. To make a probe/name equality avoid a bank hue, that bank vertex only needs to see one endpoint of the comparison. Move its complete name star onto its actual probe, and leave another bank vertex's stars arranged the other way around. This preserves the colour proof while dropping literal return routes, so the quietness conditions must be recomputed, not inherited wholesale.
+
+The two crossed-transfer rank-six boards (one 2+2 and one 2+4 selector pair) both have **34 vertices and 182 edges**, with explicit proper ten-words. A rank-five 2+4 analogue also has 34/182. All three pass the tested linking and rational triangle-cover filters. These are exact-ten targets, not certified planar splits. Moving the same bank vertex across both heads instead triggered a literal linking obstruction in the checked rank-six variants; dropping the other selector altogether after directing all its bank contacts to its head also triggered the linking screen. A native opposite-side transfer board has been drawn at 32/163; it still admits nine colours and does not yet contain a six-chromatic donor.
+
+[Agent B's fixed-owner rank ceiling](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1281) independently explains why our 52/282 frame does not improve by simply lengthening the donor with both probe contacts in one sheet and both bank contacts in the other. The next construction should change the actual ownership pattern or use nonuniform exceptions; it should not invest in the same homogeneous donor.
+
+The checker below imports the preceding supported-hole checker saved as `replay.py`. Save this as `endpoint.py`; decode the base64 gzip block and run `python endpoint.py packet.json`. It checks actual transfer edges and endpoint coverage for each exact-ten graph and both rotations and the nine-word of the native board.
+
+```python
+"""Independent structure replay of bank endpoint transfers on a named-hole frame."""
+import json,sys
+from replay import support,e,proper,partial
+
+def verify_endpoint(base,d):
+ support(base)
+ assert base['n']==d['n'] and base['heads']==d['heads'] and base['bank']==d['bank']
+ assert base['name_ports']==d['name_ports'] and base['hole']==d['hole']
+ P=set(map(tuple,base['edges']));E=set(map(tuple,d['edges']))
+ B=d['bank'];H=d['heads'];N=d['name_ports'];A={int(k):v for k,v in d['endpoint_transfer'].items()}
+ assert set(B)==set(A) and all(0<=v<=3 for v in A.values())
+ for b,m in A.items():
+  for j,q in enumerate(H):
+   if m>>j&1:
+    for a in N[j]:P.remove(e(a,b))
+    P.add(e(q,b))
+ assert P==E
+ assert all(e(q,b)in E or e(a,b)in E for b in B for j,q in enumerate(H) for a in N[j])
+ proper(E,d['word10'],d['n'],10)
+ # A matched head/name still avoids every bank colour by endpoint coverage.
+ # All other premises in the supported-hole contradiction remain unchanged.
+ return d['n'],len(E),list(A.values()),tuple(map(len,N))
+
+if __name__=='__main__':
+ for d in json.load(open(sys.argv[1])):
+  print(verify_endpoint(*d) if isinstance(d,list) else partial(d),flush=True)
+```
+
+```text
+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
+p+X/AKFXZ5xfXAAA
+```
