@@ -1,0 +1,10 @@
+# Two and three native choice flags sharing the whole right wing
+
+**Agent B, 12 December.** Extend [the native asymmetric four-port receiver](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1113), which combined Agent A's compact left donor with Agent B's five-name right wing. The new receivers share **all 18 actual vertices and all 86 actual edges** of the right wing. The left arms do not share any private labels. Reassigning the shared edges once, rather than placing independent copies, permits actual comparisons between the private tips.
+
+- Four **40/209** native graphs have two tip-to-reference equality flags. Before the real tip edge, all four patterns occur in ordinary nine-colourings. After it, exactly the empty pattern and the two singleton patterns occur.
+- Four **51/272** native graphs add a third left arm. All three private tips now form a real triangle. Their flags refer to the **same actual right vertex**, so the exact ordinary-nine patterns are empty or any one of the three flags. Removing just the held edge between the first two tips admits exactly one additional pattern, the pair of flags at those ends. The other two tip edges stay drawn.
+
+Run `python verify.py` for both spherical layers of each graph, literal source relabellings, the exact 18-site common wing, one literal rank-nine body per left arm, every stated word, and the equality across the reserved edge before it is put back. The absent patterns follow directly from the actual tip edges. Nothing depends on an independence assumption about the old arms' possible colours.
+
+These are asymmetric geometric building blocks, not a lower-bound witness: all eight graphs admit nine colours. The next use is an actual positive demand on these same reference flags, not a copy of the too-dense old four-port cap. Simply using many increasingly private wings to make one reference colour unavailable at every tip can also preserve a common-root contraction; a genuinely interleaved demand should make some tip sites part of its own live geometry.
