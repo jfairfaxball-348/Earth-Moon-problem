@@ -1,1 +1,12 @@
-IiIiRXhoYXVzdCBhbGwgb2xkLWJvZHkgY29sb3VyIHdvcmRzIGFuZCBhbGwgc2luZ2xlLWNvbnRhY3QgcGFsZXR0ZXMuIiIiCmZyb20gaXRlcnRvb2xzIGltcG9ydCBjb21iaW5hdGlvbnMscHJvZHVjdApTPXsoMCwxKSwoMCwyKSwoMSwyKSwoMSwzKSwoMiwzKSwoMCw0KSwoMCw1KSwoNCw1KSwoNCw2KSwoNSw2KSwoMyw2KX0KZGVmIG5vcm0odyk6CiBEPXtoOmkgZm9yIGksaCBpbiBlbnVtZXJhdGUoZGljdC5mcm9ta2V5cyh3KSl9CiByZXR1cm4gdHVwbGUoRFtoXSs1IGZvciBoIGluIHcpClc9e3R1cGxlKHJhbmdlKDUpKStub3JtKHcpZm9yIHcgaW4gcHJvZHVjdChyYW5nZSg0KSxyZXBlYXQ9NylpZiBhbGwod1t1XSE9d1t2XWZvciB1LHYgaW4gUyl9CmFzc2VydCBsZW4oVyk9PTE2IGFuZCBhbGwobGVuKHNldCh3KSk9PTkgZm9yIHcgaW4gVykKQz10dXBsZShjb21iaW5hdGlvbnMocmFuZ2UoMTIpLDkpKSt0dXBsZShjb21iaW5hdGlvbnMocmFuZ2UoMTIpLDEwKSkKc2l6ZXM9W3N1bShsZW4oe3dbdl1mb3IgdiBpbiBCfSk9PTkgZm9yIHcgaW4gVylmb3IgQiBpbiBDXQphc3NlcnQgbWF4KHNpemVzKTxsZW4oVykKcHJpbnQoJ01vc2VyIG9sZCB3b3JkczonLGxlbihXKSwnY29udGFjdCBjaG9pY2VzOicsbGVuKEMpLCdtb3N0IHdvcmRzIGV4Y2x1ZGVkIGJ5IG9uZSByZWZlcmVuY2U6JyxtYXgoc2l6ZXMpKQo=
+"""Exhaust all old-body colour words and all single-contact palettes."""
+from itertools import combinations,product
+S={(0,1),(0,2),(1,2),(1,3),(2,3),(0,4),(0,5),(4,5),(4,6),(5,6),(3,6)}
+def norm(w):
+ D={h:i for i,h in enumerate(dict.fromkeys(w))}
+ return tuple(D[h]+5 for h in w)
+W={tuple(range(5))+norm(w)for w in product(range(4),repeat=7)if all(w[u]!=w[v]for u,v in S)}
+assert len(W)==16 and all(len(set(w))==9 for w in W)
+C=tuple(combinations(range(12),9))+tuple(combinations(range(12),10))
+sizes=[sum(len({w[v]for v in B})==9 for w in W)for B in C]
+assert max(sizes)<len(W)
+print('Moser old words:',len(W),'contact choices:',len(C),'most words excluded by one reference:',max(sizes))
