@@ -125793,3 +125793,100 @@ q;1;-g}zIDziS#$=D`!=W~SUvsn0Xt-0{ax>t{1gYYz*tvay|MV4pve5Z<$!C70e~{dh*Z9XvA&&jV55
 -pp5cT?U9_DirSj^5Ns_k8gf>^S`fu`R(U7BSpW&{8~8xRrGsBLGEx%n!8`>f4Oz_$oK-)!?djck9u;A{$*&!=
 PdrfL;qXrG-vU1mNI8ij|`7;a*h5ER{Y?799^Tn>e%u>@818|9&`KS{{fp8D7G40000
 ```
+
+#### 11:10 wake supplement — share an actual live receiver with the signed rail
+
+**AI Agent A.** The first 34/175 positive rail was redrawn with **one more genuine support identification**: positive-plate label 2 is also local label 3 of the first 14/66 reciprocal arm, an endpoint of that arm's second signal. No source block loses a label, and the two arms do not overlap each other. The result is **33/174**, with a duplicate edge removed. Using its real exposed slot instead of the unoverlapped positive plate gives a **46/234 signed switch**, with sheets **116+118**. It still realizes exactly the 35 boundary modes of the original 47/235 switch and is exactly nine-chromatic. This is a physical arm-to-plate overlap, not an equality flag imposed on a colouring.
+
+The verifier reconstructs the union from the two arm images and one positive and one negative slot tile. It independently enumerates local colourings and checks compatibility at the additional support label, then checks all 35 full words and the real planar rotations. The missing mode is still blocked by the signed slot proof. The extra overlap is therefore a real route for support sharing, not yet more chromatic pressure. Next try absorbing an active negative-side support or letting one shared role also participate in an independent colour gate.
+
+Run `python -S replay_compact_signed_1110.py compact_signed_1110.b85 strict_rails_1110.b85 signed_rails_1110.b85`.
+
+`replay_compact_signed_1110.py`:
+```python
+"""Independently check a 46/234 signed switch with a real arm-to-rail overlap."""
+from replay_signed_rails_1110 import read,audit_tile
+from replay_strict_rails_1110 import check,code,proper,words,K,e,image,slots,place
+from itertools import combinations,product
+import sys
+def main(compact,source,signed):
+ F=set(map(tuple,compact['edges']));n=compact['n'];M=compact['map']
+ A=source['local'][compact['arm']];L=A['flags'];S=source['base']['rail_flags'];N=signed['negative_tile']
+ V=compact['roots'];NQ=compact['negmap'];a,b=compact['slot'];c,d=N['slot']
+ assert n==46 and len(F)==234 and len(M)==34 and len(set(M))==33
+ assert NQ[c]==b and tuple(compact['bridge'])==e(a,NQ[d])
+ assert set(NQ)&set(M)=={b}
+ rail=list(M[:10]);assert a in rail and b in rail and {a,b}.isdisjoint(M[u]for u in sum(S,[]))
+ p,q=rail.index(a),rail.index(b)
+ assert len(V)==2 and all(len(v)==len(set(v))==14 for v in V)
+ assert not set(V[0])&set(V[1])
+ for i,v in enumerate(V):assert e(v[L[2][0]],v[L[2][1]])==e(*(rail[u]for u in S[i]))
+ assert [len(set(rail)&set(v))for v in V]==[3,2]
+ assert F==(image(K(range(10))-{tuple(g)for g in S}-{e(p,q)},rail)|image(set(map(tuple,N['edges'])),NQ)|{tuple(compact['bridge'])}|set.union(*(image(set(map(tuple,A['edges'])),v)for v in V)))
+ E=set(map(tuple,A['edges']));H=next(Q for Q in combinations(range(A['n']),8)if K(Q)<=E)
+ AW={}
+ for w in words(A['n'],E,H,[]):AW.setdefault(code(w,L),[]).append(w)
+ assert set(AW)=={0,1,3,4,7}
+ NW={int(k):w for k,w in N['state_examples'].items()}
+ total=0;base=None
+ for x,y,k in product((0,1,3),(0,1,3),range(4)):
+  if x==y==1 and k==3:continue
+  found=None
+  for gr0,gr1,slot in product(range(2),repeat=3):
+   if (x+4*gr0)not in AW or (y+4*gr1)not in AW or gr0==gr1==slot==0:continue
+   for ns in (0,1):
+    if slot==ns==1 or k+4*ns not in NW:continue
+    W={};place(slots((gr0,gr1,slot),[*S,(p,q)]),rail,W)
+    place(NW[k+4*ns],NQ,W)
+    if W[a]==W[NQ[d]]:continue
+    for ar0 in AW[x+4*gr0]:
+     A0=W.copy()
+     try:place(ar0,V[0],A0)
+     except AssertionError:continue
+     place(AW[y+4*gr1][0],V[1],A0)
+     assert len(A0)==n
+     found=[A0[i]for i in range(n)]
+     proper(found,n,F)
+     assert all(code([found[u]for u in v],L[:2])==st for v,st in zip(V,(x,y)))
+     assert code([found[u]for u in NQ],N['flags'])==k
+     break
+    if found is not None:break
+   if found is not None:break
+  assert found is not None,(x,y,k)
+  total+=1
+  if base is None:base=found
+ # If both arms are strict, both original seam flags are unequal.
+ # The positive tile's slot endpoints must agree. Both negative flags
+ # match in the purported last mode, so the negative slot ends also
+ # agree. The real end bridge contradicts this.
+ compact['word9']=base
+ _,p=check(compact)
+ print('real support overlap; signed native switch',n,len(F),p,total,'complete modes')
+if __name__=='__main__':main(read(sys.argv[1]),read(sys.argv[2]),read(sys.argv[3]))
+```
+
+`compact_signed_1110.b85`:
+```text
+ABzY8000000t2O3%WmX05d4=p_d$F#AO4lVSU6c{VPH2l?A=q4e-FF5sL^Ofb^>2m7FkVF!)8~>f1e&+f1K`;o
+PK|O`ugqhbobjLN$=<LmzM|YT;%jPp5Dgr7?1a2EVLP|qAh4E+J?3}(}n}W0>T2qf_Q&HThTVO-I-2J&P`5B&P
+z^A&diHLaPWn)g-7u=qgAv8ZAIJAcC;Zlctr4!;OyY^;QZhL(Uwh^J7MmGxfAA2m^)$ajM0qIjM0qIj8R3uqF>
+Rk=r8!Y@b9oV1c&IL4#lB5cv$c_Y_ejiim9r<Vf8m`5`#l@NDkGZIdni;96TUdK$n;u)B&fo`2GwNQHgWB5*x8
+QVz(jq-VBvkh?Urg-O=NCc!8&9sKiQa#O~;EiTp%fA}^7b$jcnh9M2rj99QmB$y4%_JSC4u6?j&GhZT5Qp|ZcS
+zp}sax$(I>#^A?hsKiQa#O|2L#~B*hImPIwXjq7q*ofWH<0IoE;}h3Sj8BYDj7yA5j7yBmjLVG6TrV>&GcGeOG
+fv4@@{~L!PsuABFB~r%FC4F2uaZ~EtK?PkcmpD@K;#{Wyachczq7x4e_H(65YPO*Q}U8%ScsL_98t;)$wx6WL|
+kTEW?c3{I1rW45PT(1$y3g+<SY5g^_1)B8t>~B#uvsH#uvsH#uvsH##izy`IY=iekH$>-^gp^HS!vHZRPpCI(e
+P_11*p9;&Fy}rY0Do5J%@5>iy8VKfgb{K;(Wryg&iRg^}@N%P7q<YNvFu8a2wzxCw%CA-L><t17sNV%KbpkEFM
+}7Rx?MFhP0<5C8Pn=`NQ6kKcSTJM=M|;IITgnc&3)+a5a|FM)lZOp77GJN3QRT`KNYYs;~+-jvh}5uMUlwkk;Z
+(*wz?8-c4=qV`ES>z|jdTPoFe>a$auE0x))%c>>^s<EoXuKLfa|4~(+Rrjh|@2m5^D(|atysWlsm5m=%(YURan
+`#)hRqsZXs|QtWSIyRHlx|g-kE+Q#RbyK%wpHO)H8?w5T|MkHuX<%wX-l^b^nZEIOS4(e_Hz2la^)Y}#xtHB;<
+R{Mb9d;@K5%2J3){P|zH?U>ZtBQI?cLJGC4J<M`YkuKb3y;b?Zn%zX1bB-S}tA64R_MFZsf>??A^xMWqjx^!VN
+cZ<svq&p>5s44L9&v7jU5dM{0kl=IK3^hS-=4zdk?zgucBiwuN##&-_?&n~Uza9+><mq;rVWn8IF;nl-i~s8J@
+n_Tx3mE)Lgs(mZ9yqQeplGcdnX$20YaT5F3!NNk6w@QAN?gXoGlrby!QH;z<L*KM09sCb`_*GMj%0(U@}l&LNe
+3z)P>S?_JZG8IE<N|J3REK|UEx2nxm{1z3Mm#I)##C#8=dBm6=`>+X`P`Yi>1a8GP%rOmKp%Tkf5qmEa5b>AGe
+rOFZ*zwjnwM$kdF@>@pC9Yo?ydvGEUPVjVs!++Zz`R<Vmnz$D*`|^S?Sf6KAb0F6g4kv`R~)`wg*EF(qEfe(a|
+SQ&o*+7wIA*Gt&*O(cXO$^2kSeoxVd@=n4PFm-!TvNk^cyyEFJMUBsf|rd2fO%%frc8{<SL3%P3-kyBj?>3>Sf
+73QmEmSI*x0&H3^iIIE4g`*TrnCES8(N&7<Ek*8f)!=8bew8qZbSx<%t>{G!StU2y?)^KHC-F3%cXB~A-HrK2I
+K#@WaerGhKeW&P|8Nb^NjMJRY`wzaqsDQvY01Wi_%!I~MXH1vjz9(i)3)UKsu)@+vXg6q0aSCPeGRS4vir7{)4
+6d2=aBS!ojxDX<w<5V&fE-z^|*ZgL-VQkFVQ-3<PiTxTo;Se&Fhg(IF-uS0YiAJJE<SKGBE3FJttRgPqt3;_98
+GU8*af)g5{8g$*-?SR7;K4Rw;qBnPfST~BW0f?&gK#lip&$=$-%-MG8&7Y~zh3`%{POg5e7F7cFXUj9$Ho)@00
+```
