@@ -74,6 +74,20 @@ def combined(d,G,R,ports):
   assert Z==([0,2]if k else [1,1])
  print('Forward outlet is now literally a named apex',z['n'],len(H),'sharp (1,1) vs (0,2)')
 
+ path=P/'joint.b85';j=json.loads(decompress(b85decode(''.join(path.read_text().split()))))
+ O=j['map'];J=geom(j);assert j['ports']==[[0,q],[3,v]] and O[q]==0 and O[v]==3
+ assert O[:8]==list(range(8)) and len(set(O))==n-2==j['n']
+ assert J=={edge(O[a0],O[b0])for a0,b0 in F}
+ assert all(len({O[t]for t in S})==len(S)for K0 in R for S in K0)
+ S0=[[{O[t]for t in S}for S in K0]for K0 in R];I1={O[u],O[v]}
+ for mode,k in [('word9_sharp',False),('equal_word9',True)]:
+  w=j[mode];word({'n':j['n'],'word9':w},J-{(0,1)}if k else J,9)
+  assert w[0]==0 and w[1]==int(not k)
+  Z=[sum(any(w[t]==w[i]for t in K0[l]-({O[q]}if l==0 else I1))for i,K0 in enumerate(S0))for l in (0,1)]
+  assert Z==([0,2]if k else [1,2])
+ print('Two genuine named outlet aliases',j['n'],len(J),'sharp (1,2) vs (0,2)')
+
+
 def main():
  d=load();F,X=local(d['forward'],True);I,Y=local(d['inverse'],False)
  M=dict(d['local_map']);a=d['forward']['guard'];b=d['inverse']['guard']
