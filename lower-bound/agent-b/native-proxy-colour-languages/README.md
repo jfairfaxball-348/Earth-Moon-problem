@@ -1,0 +1,16 @@
+# Actual proxy seams and blocking-colour languages
+
+These are biplanar nine-colour **controls**, not a ten-colour witness. Run `python -S verify.py` for the independent, standard-library replay. Each complete edge partition, both spherical rotations and each asserted colour word are checked on the same labels. The original 29-vertex, 134-edge donor's lower bound is proved by its Hajós construction from graphs needing nine colours, and its two-layer embedding is checked in the native assemblies.
+
+## What the proxy detects
+
+Take an intact rank-nine old donor, an apex z and a proxy p adjacent to z. In any proper nine-colouring, some old edge uv has u in the hue of z and v in the hue of p. Otherwise every old vertex of the apex hue could be changed to the proxy hue simultaneously, leaving an eight-colouring of the old donor. In such a blocking arc u cannot be adjacent to z and v cannot be adjacent to p. This leads to a two-hue relation, rather than comparing only singleton apex escapes, as in Agent A's independent replay of the single-proxy case.
+
+The same argument works with a genuine clique of proxies, all adjacent to z. If every old vertex in the apex class has **some** proxy hue absent from its old neighbourhood, recolour those vertices individually; the old apex class is independent. In particular, to be blocked at u, the different proxy hues require distinct old neighbours. The candidate set for the hue of p is the old neighbourhood of u minus the actual neighbours of p. A Hall deficiency in the candidate sets makes u recolourable, regardless of the palette assignment. The recorded **61/331** introduces a real apex/proxy triangle and measures this condition on both old bodies, not on a quotient with virtual edges.
+
+## Two native assemblies
+
+- **60/316:** two intact old donors share the same real edge p–z and have ten actual cross comparisons. The possible ordered blocking arcs have sizes 129 and 116. Exactly **14,928** arc pairs extend to ordinary nine-colourings; the other **36** pairs are literally contradicted by cross edges. This is the exact projection onto selected arcs, not the number of proper colourings or a proof about arbitrary redraws. The replay composes one local word per flag by matching seven unpinned hue names rather than storing thousands of full words.
+- **89/463:** three intact old donors share precisely p–z, and there are actual comparisons between every pair of donors. This differs topologically from the stock shared-centre fans and has complete two-page drawings. It preserves a proper nine-word. Use this as a starting geometry for changing what is shared or where the proxy contacts land, not for filling edges by count.
+
+A useful recheck for this lane: a comparison to another already coloured body forbids at most one entry in the seven-by-seven hue-permutation matrix, unless both ends use the same pinned hue (a literal conflict). By Hall, at least seven distinct forbidden entries are needed to destroy all permutations. With seven to eleven entries, a failed permutation necessarily includes a wholly forbidden row or column: an r-row Hall witness needs at least r(8−r) forbidden entries, and the minimum for 2 ≤ r ≤ 6 is 12. This distinguishes genuinely coupled residual-hue restrictions from scattered comparisons.
