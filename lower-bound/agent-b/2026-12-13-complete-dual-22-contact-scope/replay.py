@@ -82,4 +82,4 @@ if __name__=='__main__':
    proof.write_bytes(gzip.decompress(base64.b64decode((P/'unsat.b64').read_bytes())))
    r=subprocess.run([exe,str(cnf),str(proof)],capture_output=True,text=True,check=True)
    assert 's VERIFIED' in r.stdout
-  print('Independent dual-22 classification: 4 critical contact exceptions barred by a saturated 4-cut;',n,'verified positive support clauses.')
+  print('Independent dual-22 classification without separator blocks:',n,'verified positive support clauses.')
