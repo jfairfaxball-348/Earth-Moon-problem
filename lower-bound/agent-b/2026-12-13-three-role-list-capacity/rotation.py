@@ -1,1 +1,64 @@
-IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiJWZXJpZnkgZmluaXRlIHNpbXBsZSBncmFwaHMsIGV4cGxpY2l0IHNwaGVyaWNhbCBzaGVldHMsIGFuZCBleGFjdCByYW5rIG5pbmUuIiIiCmZyb20gaXRlcnRvb2xzIGltcG9ydCBjb21iaW5hdGlvbnMKaW1wb3J0IGpzb24KZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCgpkZWYgZWRnZSh1LHYpOgogICAgYXNzZXJ0IHUgIT0gdgogICAgcmV0dXJuIHR1cGxlKHNvcnRlZCgodSx2KSkpCgpkZWYgZWRnZXMocm93cyxuKToKICAgIGUgPSB7ZWRnZSh1LHYpIGZvciB1LHYgaW4gcm93c30KICAgIGFzc2VydCBsZW4oZSkgPT0gbGVuKHJvd3MpIGFuZCBhbGwoMDw9dTx2PG4gZm9yIHUsdiBpbiBlKQogICAgcmV0dXJuIGUKCmRlZiBzaGVldChuLEUsUik6CiAgICBhc3NlcnQgbGVuKFIpPT1uCiAgICBBPVtzZXQoKSBmb3IgXyBpbiByYW5nZShuKV0KICAgIGZvciB1LHYgaW4gRToKICAgICAgICBBW3VdLmFkZCh2KTsgQVt2XS5hZGQodSkKICAgIGFzc2VydCBhbGwoc2V0KHIpPT1BW2ldIGFuZCBsZW4ocik9PWxlbihBW2ldKSBmb3IgaSxyIGluIGVudW1lcmF0ZShSKSkKICAgIGY9eyhqLGkpOihpLHJbdC0xXSkgZm9yIGksciBpbiBlbnVtZXJhdGUoUikgZm9yIHQsaiBpbiBlbnVtZXJhdGUocil9CiAgICBkb25lPXNldCgpCiAgICBmYWNlcz1bXQogICAgZm9yIGQgaW4gZjoKICAgICAgICBpZiBkIGluIGRvbmU6Y29udGludWUKICAgICAgICB6PWQKICAgICAgICB3aGlsZSB6IG5vdCBpbiBkb25lOgogICAgICAgICAgICBkb25lLmFkZCh6KTsgej1mW3pdCiAgICAgICAgYXNzZXJ0IHo9PWQKICAgICAgICBmYWNlcy5hcHBlbmQoZFswXSkKICAgIGxlZnQ9c2V0KHJhbmdlKG4pKQogICAgd2hpbGUgbGVmdDoKICAgICAgICBWPXttaW4obGVmdCl9CiAgICAgICAgc3RhY2s9bGlzdChWKQogICAgICAgIHdoaWxlIHN0YWNrOgogICAgICAgICAgICB2PXN0YWNrLnBvcCgpCiAgICAgICAgICAgIGZvciB1IGluIEFbdl0tVjoKICAgICAgICAgICAgICAgIFYuYWRkKHUpOyBzdGFjay5hcHBlbmQodSkKICAgICAgICBsZWZ0LT1WCiAgICAgICAgbT1zdW0obGVuKEFbdV0pIGZvciB1IGluIFYpLy8yCiAgICAgICAgaWYgbTphc3NlcnQgbGVuKFYpLW0rc3VtKHUgaW4gViBmb3IgdSBpbiBmYWNlcyk9PTIKCmRlZiBjaGFydChkKToKICAgIG49ZFsnbiddCiAgICBRPVtlZGdlcyhwLG4pIGZvciBwIGluIGRbJ3BhZ2VzJ11dCiAgICBhc3NlcnQgbGVuKFEpPT1sZW4oZFsncm90J10pPT0yIGFuZCBub3QgUVswXSZRWzFdCiAgICBmb3IgcSxyIGluIHppcChRLGRbJ3JvdCddKTpzaGVldChuLHEscikKICAgIEU9UVswXXxRWzFdCiAgICB3PWRbJ3dvcmQ5J10KICAgIGFzc2VydCBsZW4odyk9PW4gYW5kIGFsbCgwPD1jPDkgZm9yIGMgaW4gdykKICAgIGFzc2VydCBhbGwod1t1XSE9d1t2XSBmb3IgdSx2IGluIEUpCiAgICByZXR1cm4gRQoKZGVmIGNsaXF1ZShuKToKICAgIHJldHVybiBzZXQoY29tYmluYXRpb25zKHJhbmdlKG4pLDIpKQoKZGVmIHN1bGFua2UoRSk6CiAgICBGPWNsaXF1ZSgxMSktRQogICAgVT17diBmb3IgZiBpbiBGIGZvciB2IGluIGZ9CiAgICBhc3NlcnQgRTw9Y2xpcXVlKDExKSBhbmQgbGVuKFUpPT1sZW4oRik9PTUKICAgIGFzc2VydCBhbGwoc3VtKHUgaW4gZiBmb3IgZiBpbiBGKT09MiBmb3IgdSBpbiBVKQogICAgIyBUaGUgZml2ZSBtaXNzaW5nIGVkZ2VzIGZvcm0gQzUuIEl0cyBjb21wbGVtZW50IGlzIGl0c2VsZiBDNS4KICAgICMgVGh1cyB0aGUgZ3JhcGggSzYgam9pbmVkIHRvIEM1IG5lZWRzIG5pbmUgY29sb3Vycy4K
+#!/usr/bin/env python3
+"""Verify finite simple graphs, explicit spherical sheets, and exact rank nine."""
+from itertools import combinations
+import json
+from pathlib import Path
+
+def edge(u,v):
+    assert u != v
+    return tuple(sorted((u,v)))
+
+def edges(rows,n):
+    e = {edge(u,v) for u,v in rows}
+    assert len(e) == len(rows) and all(0<=u<v<n for u,v in e)
+    return e
+
+def sheet(n,E,R):
+    assert len(R)==n
+    A=[set() for _ in range(n)]
+    for u,v in E:
+        A[u].add(v); A[v].add(u)
+    assert all(set(r)==A[i] and len(r)==len(A[i]) for i,r in enumerate(R))
+    f={(j,i):(i,r[t-1]) for i,r in enumerate(R) for t,j in enumerate(r)}
+    done=set()
+    faces=[]
+    for d in f:
+        if d in done:continue
+        z=d
+        while z not in done:
+            done.add(z); z=f[z]
+        assert z==d
+        faces.append(d[0])
+    left=set(range(n))
+    while left:
+        V={min(left)}
+        stack=list(V)
+        while stack:
+            v=stack.pop()
+            for u in A[v]-V:
+                V.add(u); stack.append(u)
+        left-=V
+        m=sum(len(A[u]) for u in V)//2
+        if m:assert len(V)-m+sum(u in V for u in faces)==2
+
+def chart(d):
+    n=d['n']
+    Q=[edges(p,n) for p in d['pages']]
+    assert len(Q)==len(d['rot'])==2 and not Q[0]&Q[1]
+    for q,r in zip(Q,d['rot']):sheet(n,q,r)
+    E=Q[0]|Q[1]
+    w=d['word9']
+    assert len(w)==n and all(0<=c<9 for c in w)
+    assert all(w[u]!=w[v] for u,v in E)
+    return E
+
+def clique(n):
+    return set(combinations(range(n),2))
+
+def sulanke(E):
+    F=clique(11)-E
+    U={v for f in F for v in f}
+    assert E<=clique(11) and len(U)==len(F)==5
+    assert all(sum(u in f for f in F)==2 for u in U)
+    # The five missing edges form C5. Its complement is itself C5.
+    # Thus the graph K6 joined to C5 needs nine colours.
