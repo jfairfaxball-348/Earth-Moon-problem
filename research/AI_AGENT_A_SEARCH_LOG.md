@@ -137178,3 +137178,64 @@ S44o4ahVRiZxUIpXHg9jn579llTAbpmOAejKFdGtEoYadhuayeHK8VVqu3uOATTZGZAJY1Kvu+MO
 QMORJM3uVj4zZgtRA9zzd9EU6fwpsmr5nsufEoXpNx303NT2BpxVqT+AHVHyvtQA/8oN2LEr20lX
 tpWurJeurKWu7LOq9k/0HP5WjrzS9M99/x94Za15OTAAAA==
 ```
+
+### A complete native six-rank half, not just a donor
+
+Three **23/118** boards now draw the *entire* rank-six K3+C5 donor, the two actual bank vertices and both probes, and one complete activated two-name selector with all of its exterior support. The checked first probe must use a colour outside the six donor hues and the two bank hues in every proper nine-word. Its literal donor spoke to one rim site is absent; both actual open names instead meet that site. The other probe is a real adjacent vertex, but has three deliberate donor holes and no complete activation constraint. All three whole boards have two certified planar layers and proper nine-words.
+
+The construction separates the protected head in the core first, then mounts its full selector and the two real support sites. It establishes that a native six-rank donor, a complete activated selector, the actual bank and the second probe can coexist, and identifies what the second demand must achieve without disguising it as a count of unplaced edges. It uses a different, lower-density exterior than merely remounting the two near-complete rails.
+
+For comparison, adding all literal contacts of the second probe to the remaining bank/donor sites yields a 23/122 exact-ten **benchmark**; the literal benchmark triggers the checked K9-linking obstruction, so it is not a placement target. The next constructive experiment is to work against the surviving ordinary-nine modes of the already drawn half (including possible deliberate second-head omissions), not to add or remove arbitrary edges from the compact benchmark.
+
+Save this checker as `half.py` in the same directory as the preceding checker saved as `replay_constructive_bridges_2382.py`. Decode the base64 gzip packet to `half.json`; run `python half.py half.json`.
+
+```python
+"""Verify an actual native six-rank donor and one already activated head."""
+import json,sys
+from replay_constructive_bridges_2382 import geom,proper,K,e,join,template,colourable
+def verify(d):
+ E,P=geom(d);proper(E,d['n'],d['word9'],9);Z=d['donor'];B=d['bank'];q,h=d['heads'];N=d['open_names'];m=d['n']
+ assert len(Z)==8 and len(B)==2 and len(N)==2 and Z==list(range(8))
+ Q=Z[:3];R=Z[3:];G=K(Q)|join(Q,R)|{e(a,b)for a,b in zip(R,R[1:]+R[:1])}
+ assert {a for a in E if set(a)<=set(Z)}==G
+ assert join(Z,B)|K(B)|{e(q,h)}<=E
+ M={a:a+12 for a in range(11)}|{11:q};A={a for a in M if M[a] in N}
+ assert A=={0,5}
+ assert {e(M[a],M[b])for a,b in template(A)}=={e for e in E if set(e)<=set(M.values())}
+ for b in B:assert e(q,b)in E or all(e(a,b)in E for a in N)
+ for u in Z:assert e(q,u)in E or all(e(a,u)in E for a in N)
+ # Every proper nine-colouring has q outside the two bank hues and all
+ # six donor hues, otherwise the restored four-name selector rank or the
+ # actual name-support edges would contradict it. So q is truly activated.
+ assert not colourable(Z,G,5)
+ return m,len(E),[len(p)for p in P],sorted(u for u in Z if e(h,u)not in E)
+if __name__=='__main__':
+ for d in json.load(open(sys.argv[1])):print(verify(d),flush=True)
+```
+
+```text
+H4sIAAAAAAAAA+1ZTW/bRhT8LzwvCu4nl7n1EPRe5GYYghqrCdpGNGQHRVH0v3ffvFmSEmXJSevE
+cXQI1+K+WZK7M8NZ5urvZtu8ct40m5t3m7vm1dVVa+y1KUeHo8cx4BhxTDh2OGYcexxtq42gLdAW
+aAu0BdoCbYG2QFugraIdAA4AB4ADwAHgAHAAuArA5TwQHlUeVR5VvnZbp40UBAwcUBZQFnSwoNUR
+l4zoj+iP2p8wfkJHQkfSjg6nOpzq6imMlXEu67lez/V6N73eja0zVlrPNrCNbBPbzLbX1rVsiXeY
+c8dxHHGO13HEO+Id8Y54R7zn9Tlb0ma2vbaK88R54gLvNxAXiAvEBeICcYG4yPuMxEXiInGRuEhc
+JC6xPrE+sT6xPrE+sb5jXce6jnUd6zrWZfZn9mf2Z/b3PN/zfK/nHdfBcR2clfbaNLdr6moU00I0
+D6slz7Ux10OeNFDJnyfCHxL6CH33iIsf+yw9wct93s14dsgve4o3M76c40flReXDyfWfre/Buo7r
+NV+/uk6HvveQ49He5jamfjR3LnUr+pQ6kFoTTemkGy39J9FZ6C+TsSyt5JxlHFoErWG0gjMWMEp9
+T+IzCedjkj0vySq1hfSq5JYSE23thnsoq0xsIS8VUFBGKE8hZSNk50qWK5gwI7jxWHRRkqkuWooo
+lCqScr9GSqtcrWmxNkWMpkjIYKQyrAHJTaWwqLDcmK9sM/KAqWrHjEwURuNEC3RlrzOjNhyg3eRw
+Ft2UhECTMgHqMtAk6qOZ6QpSntTmUJFR3aOn5WDBqOpEFYXk8nSF2SZSCIWORqmLB++MJ9U7jOjI
+YpnKnm5TFsNkvunLWlAHIg4Zg1yOWLEyQrlCoX+BOFmfytKMGdNHiyh0Rg0Lsy49fiK0TlmYMXgS
+iU5gO7EX6Eov0Fp+gVVVKx0G8xgYZKssd0qeXImtN4zrxZGvVSIOV4cgUQEvECb/Oexu+sJleXKZ
+mGI3OFrMQ8QkJ/wLOB8NXg7N22G3eZmh7WvHNH0Blil+v1nfyAucb8Tml/X29/ITmOZm2A678ktW
+StgKlcgNNO82w4fN/e6v1d3wcfe2LFLzfv3Hr6u7j7e3w+5+5XxOq3Zl/erNjz//9PrND7/dDdvG
+NMPtZrvarj8gM5D7DUGIEfuvj/kb4Pof89LT/JPG+KTAS5o3lzT/mDRvZ5I6KaNz+tnL94tMXylu
+2xmrSdhj7D3G2+892S8zPY3t0Lr2PetBt3pcpqcpqRvN4/xkQGo2lzQ/T/NWEyYSPeUlL1Zk8zhK
+hnMsAbJOi/HjvlhCP4UiIbM3KleRgJxSjbV1l5A0x1bJIH86bBUQ7vdSvZVo1uttfLOpXiYyjIZB
+x8ImRtK07Hg4kZrnQdhCXiZ2ZWwp1r8chaB7LbW63nB7pHLAxotZ3ozGPE/z4ZLmX2SafyYx7Qul
++ecc5j+TEFYn8JN58cQpPmr/JcyfCGKXMP/fw/yjBPSwXLq5ILrPoPeRrxjzr/WXMF+9bmljx8xq
+sqn9/zZ5jDNVrzlmLHvf5I9byfca5r1G+UQpSTLUz+WS5z2VI5FIBWPGL/GUkiR2Cdz1e3zUNF8/
+97ua58fP/Al5SrXi+MEfETQtwrzsH6i4bz3M6z6yo3ll7KEqh2uMJ/tln2TqBqqlq+lnfp1H+VZf
+Yx12Ykip+nU+jzk+GGa/RZjvmfxfWJiXSBgR5uMY5v3ThvlnEtqeV0z7MmE+/Z9h/vpfuQ6q02kj
+AAA=
+```
