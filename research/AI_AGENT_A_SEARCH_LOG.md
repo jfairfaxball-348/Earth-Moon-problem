@@ -124264,3 +124264,235 @@ NS}~(`7xoO1VQELSg9ZDl60&j@KVcJS;cH^65an5)^P;sSY>uN%A}LroIo_!*p$v>V;b~Wn+%C|7^*SI
 SY!#|Q(0Dt1J-uum}%@?oTJw!L!upqYIJTV;T$72HM5|og}6~vxz3Muc+xp~y_W5-1?Q-6XQI?OQewlXb5yIHBW_KwXOz}6lJ?bj
 M!!ZUV{^~t%E&Vco?w!m5fr;zrW1cNBe>@oja!uL7U{CUEs6rSh?R`~AI{PLuT^*f00
 ```
+
+### 13 December, 08:40 UTC — Dual-apex donors without an eight-clique
+
+**New constructions.** Agent B's folded fallback assembly (#1176) contains an induced 15/69 biplanar donor (34+35). Two actual adjacent apices see all thirteen old vertices. The old 13/42 graph has independence number two and 2,208 near-perfect complement matchings, so the donor is exactly nine. Native edge trades produced five labelled 15/73 charts with the same two universal apices, independence number two, and **no literal K8**: the old six-clique count drops from two to zero. Each new old graph has 1,136 matching menus. The replay checks every layer and proper word; no nonisomorphism or literature novelty claim is made.
+
+As a geometric control, a native 17/90 chart has two **actually adjacent** receivers and a tighter old matching base. Each of its 126 old matching menus still extends, with 231 distinct ordered pairs of reused old classes, so its smaller menu is a donor effect, not a joint contradiction. A separate 58/319 native reweave of B's 56/291 assembly has two actual adjacent new receivers and twelve old comparisons; five explicit nine-words preserve all five possible root branches. Do not prioritize simply adding more edges to either control.
+
+**Rail shape and precise design constraint.** Delete the actual apex edge of the 15/69 seed in each of two copies, add one common universal cap, and identify one of the old apices across the copies. Join their two remaining tips by an actual bridge. The resulting **30/166** graph is exactly ten: at least seven colours on each old body and the cap's distinct hue leave the same lone hue at the common root and both tips in every hypothetical nine-word. The proper ten-word is included. This target has no literal K9 and every induced subset passes the Euler density bound, but **it is not biplanar**. Each 16/83 lobe needs at least 41 edges on either page. If a lobe page disconnects after the common cap is deleted, its edge maximum is 40 (largest split 1+14; bound the pieces with the cap put back). Thus on the bridge's page the other lobe gives a root-to-tip path avoiding the common cap. Contracting this private path and keeping the bridge restores the missing apex comparison in the first lobe, yielding a biplanar literal K9, impossible. This is unrestricted over edge ownership; no placement percentage is used.
+
+For another rail with a literal restored K9 and only these two shared labels, a lobe must make a genuine cut after deleting the common cap on the bridge's page. It cannot have more than 82 edges. Do not retry the 83-edge rail. The positive move is to install a multi-vertex shared interface from the new K8-free donors, or use a partial-cap equality mechanism with a real separated boundary rather than two almost saturated private routes. Exact target and native donors are separate results. The Earth–Moon lower bound remains **9**.
+
+Replay using `python -S replay_dual_apex_0840.py dual_apex_0840.b85` after extracting the blocks.
+
+```python
+"""Portable replay for the two-apex donors and the exact-ten Hajós target."""
+import base64,gzip,itertools as I,json,sys
+from functools import lru_cache
+def e(u,v):
+ assert u!=v
+ return (u,v)if u<v else(v,u)
+def K(a):return set(I.combinations(sorted(a),2))
+def edges(d):return set(map(tuple,d['edges']))
+def replay_pages(d):
+ n=d['n'];P=[set(map(tuple,p))for p in d['pages']];E=edges(d)
+ assert len(P)==2 and len(E)==len(d['edges']) and P[0].isdisjoint(P[1])and set.union(*P)==E
+ for p,R in zip(P,d['rot'],strict=True):
+  assert len(R)==n
+  for u,r in enumerate(R):
+   assert len(r)==len(set(r)) and set(r)=={v for v in range(n)if v!=u and e(u,v)in p}
+  todo=set(range(n))
+  while todo:
+   u=min(todo);Q={u};W=[u]
+   for a in W:
+    for v in set(R[a])-Q:Q.add(v);W.append(v)
+   todo-=Q
+   if len(Q)==1:continue
+   A={(u,v)for u in Q for v in R[u]};m=len(A)//2;f=0
+   while A:
+    s=min(A);u,v=s;f+=1
+    while (u,v)in A:
+     A.remove((u,v));u,v=v,R[v][(R[v].index(u)-1)%len(R[v])]
+    assert (u,v)==s
+   assert len(Q)-m+f==2
+ return tuple(map(len,P))
+def checkcol(d,k,w=None):
+ if w is None:w=d[f'word{k}']
+ assert len(w)==d['n']and set(w)==set(range(k)) and all(w[u]!=w[v]for u,v in edges(d))
+def matchings(S,H):
+ if not S:yield ();return
+ u=min(S)
+ for v in sorted(S-{u}):
+  if e(u,v)not in H:
+   for z in matchings(S-{u,v},H):yield ((u,v),)+z
+def donor(d,thin=False):
+ E=edges(d);a,b=4,13;V=set(range(15))-{a,b};H=E&K(V)
+ assert d['n']==15 and K(range(15))-K(V)<=E
+ assert all(K(X)&H for X in I.combinations(V,3))
+ checkcol(d,9)
+ p=replay_pages(d);M={(u,t)for u in V for t in matchings(V-{u},H)}
+ # On thirteen body vertices with alpha at most two, seven colours
+ # requires six disjoint complement pairs and exactly one singleton.
+ assert set(u for u,_ in M)<=V
+ n6=sum(K(S)<=H for S in I.combinations(V,6))
+ if thin:assert n6==0 and len(E)==73
+ print('Dual-apex donor:',p,'old edges',len(H),'old six-cliques',n6,'old menus',len(M))
+ return M
+def paired(d):
+ E=edges(d);P=replay_pages(d);checkcol(d,9)
+ V=set(range(15))-{4,13};H=E&K(V)
+ assert d['n']==17 and (15,16)in E and K(range(15))-K(V)<=E
+ assert all(K(X)&H for X in I.combinations(V,3))
+ joint=0;one=[0,0];total=0;ordered=set()
+ for u in sorted(V):
+  for M in matchings(V-{u},H):
+   total+=1;classes=(*M,(u,),(4,),(13,))
+   A=[[s for s in classes if all(e(v,q)not in E for v in s)]for q in (15,16)]
+   for i in (0,1):one[i]+=bool(A[i])
+   W={(a,b)for a,b in I.product(*A)if a!=b};joint+=bool(W);ordered|=W
+ assert d['pair_option_counts']==[joint,one,total]
+ print('Adjacent receiver pair:',P,'old menus',total,'joint menus',joint,'ordered reused class pairs',len(ordered))
+ return ordered
+def fallback(d,src):
+ E=edges(d);P=replay_pages(d);checkcol(d,9);assert edges(src)<E
+ V=set(range(15))-{4,13};assert K(range(15))-K(V)<=E
+ assert all(K(X)&E for X in I.combinations(V,3))
+ assert d['n']==58 and len(E)==319
+ F=[(28,29),(14,30),(14,34)]
+ L=d['modes'];survive=[]
+ for name,v in L.items():
+  if v['status']!=1:continue
+  w=v['w'];checkcol(d,9,w)
+  assert name==''.join(str(int(w[a]==w[b]))for a,b in F)
+  survive.append(name)
+ assert sorted(survive)==['001','010','100','101','110']
+ print('Actual cross-fallback receiver pair:',P,'five surviving root patterns')
+def target(d,seed):
+ F=edges(seed);B=F-{(4,13)}|{(u,15)for u in range(15)}
+ H=F&K(set(range(15))-{4,13})
+ J0,J1=[{int(u):v for u,v in d[k].items()}for k in ['first_map','copy_map']]
+ for J in (J0,J1):assert set(J)==set(range(16))and len(set(J.values()))==16
+ assert set(J0.values())&set(J1.values())=={J0[4],J0[15]}
+ assert all(J0[v]==J1[v]for v in (4,15))
+ bridge=e(J0[13],J1[13]);assert bridge==tuple(d['bridge'])
+ E=edges(d);assert E=={e(J[u],J[v])for J in (J0,J1)for u,v in B}|{bridge}
+ assert d['n']==30 and len(E)==166
+ checkcol(d,10)
+ # In a nine-word, the thirteen alpha-two body sites use at least
+ # seven hues. The common universal apex uses an eighth; each tip and the
+ # root have only the same ninth hue available in each lobe. The real
+ # bridge then contradicts proper colouring.
+ U=set(range(15))-{4,13}
+ assert all(K(X)&H for X in I.combinations(U,3))
+ # Certify the hereditary Euler screen, combining maxima conditioned on
+ # the common pins, number of private vertices, and bridge-tip presence.
+ tab={}
+ for k in range(1<<16):
+  S={u for u in range(16)if k>>u&1}
+  key=(frozenset(S&{4,15}),len(S-{4,15}),int(13 in S))
+  tab[key]=max(tab.get(key,-1),sum(u in S and v in S for u,v in B))
+ worst=None
+ for (a,s,q),x in tab.items():
+  for (b,t,r),y in tab.items():
+   if a!=b:continue
+   n=len(a)+s+t
+   if n<3:continue
+   m=x+y-int(len(a)==2)+(q&r)
+   w=m-(6*n-12)
+   if worst is None or w>worst[0]:worst=(w,n,m,a,s,t,q,r)
+ # Any page in a split of the 16/83 lobe has at least 41 edges.
+ # With g removed, suppose two or more components remain. Put g back
+ # into each piece. A one-vertex remainder contributes at most 1 edge;
+ # a b>=2 remainder contributes at most 3*b-3 edges by Euler.
+ # The most generous split is 1+14, giving 1+(3*14-3)=40.
+ def bound(b):return 1 if b==1 else 3*b-3
+ assert max(bound(k)+bound(15-k)for k in range(1,15))==40
+ assert all(bound(a)+bound(b)<=bound(a+b)for a in range(1,15)for b in range(1,16-a))
+ assert len(B)-42==41
+ # Hence the bridge's page contains a path through either lobe from
+ # its tip to q avoiding the shared apex g. This path and the bridge
+ # restore the other lobe's missing q--tip by contraction without
+ # identifications among that other lobe's labels. The restored graph
+ # contains this literal K9:
+ gap=(4,13)
+ Q={4,13,15,0,1,2,3,6,14}
+ assert K(Q)<=B|{gap}
+ print('Exact-ten Hajós target is nonbiplanar by the 41-edge return lemma; Euler excess:',worst[:3])
+ near={u:{v for v in range(30)if v>u and (u,v)in E}for u in range(30)}
+ def has(S,k):
+  if not k:return True
+  return len(S)>=k and any(has(S&near[u],k-1)for u in S)
+ assert not has(set(range(30)),9)
+ return worst
+if __name__=='__main__':
+ d=json.loads(gzip.decompress(base64.b85decode(b''.join(open(sys.argv[1],'rb').read().split()))))
+ donor(d['seed'])
+ for x in d['decliqued']:donor(x,True)
+ for x in d['receivers']:paired(x)
+ fallback(d['fallback'],d['fallback_source'])
+ worst=target(d['target'],d['seed'])
+ assert worst[0]<=0
+```
+
+```text
+ABzY8000000t4+`?QY#Tl6{x^n>!G{L@9p<3oI~?5Cn!h_Vi{p6K5S~2ZKi5eO0GUQIxK(uY7GM=|-c`qOU|s6suULst(2ccKC98
+dvkd6+u_sUjnD3Id-Ln<m&2R4Z#(DTx#<{ij5sD7GmbruUN3mL;!)S5u6KGS<JjZq^#bY!)Cx}j&N%isdcA;J(djYc*yD)nQLiUl
+Nw|_+!EwNG#L;(JcrAh!Q46_2Mx%^I8I7_w%37`0w!OCP>q%)_(5j$S(N;yP7p-2j`hXgP))=(Lpfv`qG3vEZuZ?<b<al*@R?5H<
+=RJS>`8S4~Bj`DV9z*rc9X?-EuvMn%q#V<+2$sYC^a0;L((ADu>gdE1@1Hi_cUIt7m3FD17pi8fji!HSw^Wi{8nIIqj&#7!GLG*=
+xc7Gt5UreWlXxhnMyAQ7D#NMP^y02_qnifWVMv{JbHtw=g^Iy-D$~)K@TSWu`>E<ARt(hOG9HZqNUlo5JC4rOXcD`V?zqUY?WCh3
+M+f~9p-sY}eaTW2@6($_na;^CT8Jz+gBY@_${OT(=<#$*bR(+J@s~Wzh8Mr<=(?dw$h*-*BGPch6jVeyof@hFPA8@Zirj6yAdG+A
+-QSFpI0}0_u$sKMblb~|zx(D6H@ELUe)!+7Vt?OWYJkTlo8bY+an}3O3P0dDw#uJcQ|zfvzfZ$lwE9!*^P?8It2+N&%iIckJYk<(
+LGF-IE0w+SxJVGQ1ax56c6&WaVQsHx?LK3#AJ^NZUYaUepX1Xs<g9L-G|_9}tI*dbTa6;eOGVSU(Yg+!$$|DTqLFsfi|Am42ODEp
+sA8zCrr4_poytb+u&*Xq?4??7g$WpS!!xm2`W7Ntm(2c8imDbw>{^r#in^)+&$LW3%4+dci1PgDq{^u=zhcq@J45}8u#t`3PBhDP
+sA1Qutg1~H*+5|jTJ9P2qT27lgd#ryJh03IWiuJ|g$?guyG1sIwp_plz$0xAzuevYyFa|?^sg%#@6_w><_6QK0Biv%CcNne*PlPU
+$L!ah9^U`=^(Qk2s`H}mD*5SkF~-Cv8V8j`tXEkbt#LvTRc(RQ2wINyhSCIob0)u4F^+cI!_C*bt1q9g@4wt$J=|a4++KA<>aOI!
+RIdK|U;p{nzy0MOU+z8~rl!U0)KDipZcW373A%WZzII-pI{p34T^y2xCqQCZgW-86Fq{cf3XbFJVd9n%9(2NX&w<8$!OEa_I&xIM
+XRy*pcq!D<K;lwdX(gLilEX>@aeK@+Vwtpwg|X4@g(l}+8oTfZ@(GQs%Ci9Q7f^~VOgs)>PGBM&d5f}&i}Ztfg)|j5&h@bB@Wm0l
+bcTz30mVeam#EQ;c|~IR6+u-x1h@!PjEf-090>gb@s#SO1V+9?JT-?rVY)<9o0^b@Xr>}WKtMZ^G@Pk$6=*C1kdQ;%%o49pQZxx1
+7U~owBvFYQXSZe%z4VOxd=nHFBB;E(>H<bnx;&f!#VkRg>mZ=;eLzuNQEKf_u|++@g$clHBm(wY*!+Jt*G0>B28RT}QW4g4&5X$c
+xBPsoXT#Rh1G%z4kSl-aK<)zj^y-0}KO@@I2y$%XRT_^jos8hVpE%ZXIG2WN(r?@Pz7^D!Q#!oJyY)v(`jlMTPTkm2inIk<VGUZ|
+tT5$05;HP^DpgeSOuS`Fy`>t^^&G<v$W$!M(mb3~XkqqiV8B=yuN6&wX#f{0kXan4;hg2?e9Z|mFGtzKstbzJVK?v!h<-{{V&>(j
+#+|0YqIIs*vqZ8A@&utezRA_JTqC4H0I%RRSnx(+X=qnfKyatj;4d2TsqNputO0ngFZBBg<mULP%zE3zSDb^KP-8tm*7M^c0BmEw
+COlM$KQ9LBE=)`69Nd?eMBP6VlP8FyaaNDl2*J8DX-N}KciMud9|mP-D5d99N#|0NOJt8tEcVpQ<oHzGNGFwGD=P`GATC;7(#ETe
+#gG&1o2+D1jH_@qR1_oyw3V0i9TSt;*s9|UWgx7gd&mni9up8En(>_?f-->Mnp+}X#U>IPD4}FQ55=<x#SF>nRFd~lD4-J&n3}9%
+*FYML;wVizQdl)+$_-mB4vU6Nn%F#-m8^8wj{~zgt4O#qs5f&#Yp}>e65uRQGq0;bK|>?OzmDbXqAiebk$Ic}FxI=~<4hzww(t4=
+`-gewl9Tk2{ZEpe99}g?dEvT>S4&Q&U18q1A*fa~ZCdgYG3<oH?$LD?yB1iqXc%5#c}1(Q+bPPW@`RU)`p)roCv%gD!Ia5stVpOh
+Tc{Hf<i$D6>l^dhtg}eQk#t<{;HeU$GhocN+QMSH!niAI5N3;YT!lu(n|9R&-$>UXv{YTB6fJ(Ucn?`e4FxTx!^(x4X4Hm}oSj8?
+M)-t^pZyGwzQ)^~L8ZoRl$)CaK=BuP7iLvZXmh&gA~;na@QeNgG77MDkU*gS(Em=tyd!!}TQvE{8P95sTmkBc(OYCc8#638CW?Lg
+{`SNF-QItxt5C|5QLQ{{G2m46JJOdes0D4ZwLp*#R(C1{jN0_sfHxIf{nhU<zu6Xvm6r_?i}qqynybHbtzkFEl9^@y7;<{n+eA<;
+aXrg@HWQ~ORw!-*N@_901Rq}{$b6cR&n{w|g%F=OzG-V5Ieu?fOkvqG4Hr{xW3ug=Wnn#`)_T4Zuuo|7a~DXi6%mTJOxk)~G}t%v
+VqJApJpl8aI%V*<ZgQ%vG3&g_#v)zQP$e79Lu*sE5b~V3t<DdES`qAGRZef2-+4u)E<@2+x(R!+I7p*Mg)N-zb%hQW#`sJZfKjME
+Iw?WfGbY9o8Oibbo<Xyqu<vcjqfP}+4f2SgyDG-0t80SA=CLM!@piW8XPp4{&SW?m*y~Fvb17}9Skcw>nH2S)Oel3IgO=n9qhfBi
+`3s+~Kips4eSY|G_vz~W-PcbKVt#z+9S+m~@AN=?hpuq);{FyaW}DQ6-(0nh>stCcuhAsh_-d0+Uq61FeSyQ>$D6AQ{g4*L)h?Xk
+YsDcNR3hqAO=e2`fWKdV{P@fD`~Ts`0D1Us9|KHvHE9?$){UA3j_O54-iWI`v_a&eGQC;U=24p`ZJx`EeP=LT*SuX$FXTCB&7d`d
+-YMv<g5E1=m8eys-Yn|PqTVd(&7yWE>RqDVCF)(G-X-Z>lHMihU6S4<>0OfECFxy~-X-Z>vNq4!JZtmJv?Yf`o9BJL5c>L<7u2ix
+_B%tleE&}^{5;<ct_w>pGYnj(5!gPkePH{r=_Unzo5o$z---99;z&vR8o0(^=Mk01Q*Au;##3=TMeiwXPjP$7+f(44GWHa*r<6U#
+Of!RWU^!~3@16O+neUlZ)1@o~C6>@EDN(QRcTrW7GO@(<fzKH@4g;Sza6AS+ci^}TeEz`a4}AW}_9NSmY(KL7$o3=Kk8D5I_85oI
+X?rOH%g8dZ%q*>b(K7SA-iLY;s3(DX5~wFqT0OK6tQS}>uwG!jQ0ry>R+|`EKk|BFJIXasPE%>WwO!BpgIXmiJ<Gr{vP>*{mZO%5
+?GoE1wo7aWBP1o;K`+C|=Z$>c$mflG-pJ>TY6_*ac7v8_)H3rvne8*%XSRntVyDlMGO&y+la`6+ll?|JVpSwqMWWSI;{9Ua`M~p$
+B~AELqMwnLHqz9_tnVY`z;e_Q<0&QT_pH~mUe9_x>-DTxc)jp?;q}7nlvkv@BIOlF{vHV=9m_xr2?UWq6bXcpKpcsz7g;Z|USvJO
+Y%(x1G%`3cJjy(uc|P-e&)+?Nms&!P(?|rP{1fG$DE~zH=T7TM8CXV^i6!cJUiZB2dEN7R;Q7Gwf#>N*NQvLHs~Mp8#836;Ic<AK
+jXzY~p2bIfTh7fh+?ti^5;nY)ZBOKBZpN#BOZbAozKGWw06ziTXMuWX0eJ@CBfu>yV9aNLuB-rT0ay(%T?j-+0CWO)mVna$${I-4
+0CFK<EC8W3{HZnMX1MnoY%{pkAfGYB)zEGk+}6;Rl_5Q6K-Y$I(_osRJYgWKA@s9Biz|cH8nE*VCeFr#j|GB@nD1nicl5FDVxh(3
+A=oPDis$32^Pv<YBa3_%ArE7n{qfC<d^o&_H1ayKSVa&PAsj^p>xf_-2`oJS7xef~dHSb3{1cx1kq5u_+)sJx3lH5qZS$<ngWlmW
+r<G^C@Pv1Gw5L4SmFIfaV_kcy>5S*;TTip`Bo`j!c-})CT8}Wzo?XB6<f;dE%2PY%p{+f$)Oupj<JJ17#Bb>hcqS1!82}oDu6|`d
+_0bt5ufM9FMiMCFU@M(G(Bl>Y5!2u}V3^!Ny0XY5FP2S($1};RG;;Gbe$5>_pfpp<K|C2JYMQERliHmEX5LsZ#Q|v?@K|06pV<Uv
+n2X#b@ROZv{*ORB9%FXFHx3pY38rL&gB!sKB@>5pTbvjNR|V(9w6IBs6CM{MS69J@n5@`5!3*BiTo-;5<jlu_Z{*<dNUN!BNOO<O
+9z;CD+(FS!CtxXWngoeNE&S{p2x2*S0V47=dmX+;j*SljaaYG(D#1~4<_==^%IzidKB*00Sq*cPRD4poi&~D*Bj3b-O-MI89Y_Ro
+B1?FHHz=shbqC^U;a;;r(gh7t=r_Q_?0krsYFv!j3n_9B&nXZ03@Vgdbv-hE)i0mX5`GlsNYF`Yp@jHrj+g^yLw@L3(gn-d9wN&C
+rO~vw`YP%eBnZE#LS(2^2uCXeb@alBo{4=FnQ|wJTvnS=EVrVt>}G&Ypq;8rmNymS3Pl6@K;=7(z8H1&3zUkQdN6Nck##wIMeFBp
+V=>)hV<(GTND|cTEC6=W<*DOPO&NI_*69_1wVZ7QL+{O!I^a8@JmY;6ECObmyg2#79;Xs!c6NrEKy}Pc@zOA2No8K66vNq~{)WzE
+^8#en4tT0fV~jcGaDbH@VNU3*1c<kH=2QR#MP@)zXc&DS4?zhgqB{ac#9y5V0rKXg4W@<D&4BZm+B&VhT7){y6ET;wGpI(4^Nbdj
+M!)g^^x_&Vfw%}zSJ9hP=R6==^?qQr!l<RwSqRNcIv3%XID=?xRnifEq5nZ4fD=8~%s1Chuk?(@MrcFDTS$*U3x^L{1S1LP0XXwd
+T?N&myn{~&brO)*mj>>Ge-%ejBoQEOPfG<qR>Yht{RgxH#Q$>r<@W0H^~1yM{U^z?9J<aQ+@bT`bo8Ab<&2-sO!fbHcO%)D-%xKV
+zC2t%e4S2sclg)Td;l#Puo4%`xGL4wbH5i|i6kA+wYs_^4A&sL4relVu8E-L68DPHs{_~f^79^{>$JODoyqJ>+UQJ&E)-a^9t@yu
+Pt!Zy3ZdgB4Q*#K9=+^LTz6(MGXJ5y5pwgJ4(V}EJ?Z9xXRLdwET!`8Wif0XL)W7(q4sSaHjja`p6ahO_tbC7FjpCFb*5)WJ4$oA
+GjT^}@~SibrAH>77?}*cNRN)pX&HVKzxeLq>hB+~e??w040C))+Zc6e?1xXEZf~x1TO(|Nv}CS@sh*wymYN^LjRp&VXALuz#n+Ye
+fi9bH-ZwYcE9ot~&djueL6WOcq^ohItC6I$m=o(7hkB8p)7Pv5BcRS%k_XcywQCH2(2O^J{_4x!*ZcRkM$`AdYnuKi*$40s%gFx$
+H#mGP)_o&M|3g{!mtxm{61Mzemi)C?@l!1L6LNQdvfUeO_i2{<Pj>q?*zKR1)xKck*{5*YFS<qTKK}Y5;`&d<`t=y=7iFr~VDPgr
+&}-v*-l$&2K+i^U9}~S{{4QdocQVnfF+0ylKW7){{T%eA`$fMr1>NmtqVo^jt@;@x^ImfKmB`{f4s7`&lEash!Fx&IQ{->s_zaCh
+^LnIjrF@+szvS{8@|Pd8EcR2!N2m*$*En8f?iz|Wr;WYW3GO6&o6Vl|YaML7Zu@T(vmeL<&U+Pd_i?2TmFC5_NlTj7z70;*ZF0@7
+?DJ>9mC!}bE~gCw*qE=%@?J#rKF;!PQM@6W6XT5HU6Q*iX18*>oio?K2wm;ROyRmUz55ua8^KZ-R0Gv3pwF~!K$>;I?5ZBZJ;1GX
+4@!``gjeUcINjux(<M(h)4K3X!0ggJUU0h6B1|+LZ~=2mPMNdP@VYY!lih7F8;q{2$bN#?<ri#l5NJ;-tDEOYRN+#XS><qb{u-gn
+r4kmtV2FZ!V&ZKQgX+~ygY};;$lx@3{iJV;$JO?>cNw7?IaV6HR2J;4@{SEhtJ{VhQM-w|A!)|FZhM9qNpE`I`D|=IkJpdohi1E&
+^`>V;Uvjwp=B{V*?nw7{M|`aT9i|pwQIkUkWJ<@nhNi8{FjC9Tn$45y!7V9TI?RTL#ToQ2d0As*F{1}VZuV-XWaSZwtnJ`*HAXVr
+;&hUULfFXM9-yUWv$@5}#JUAPOCL`sKt<Y0%Ff;w8lI$M6QRu+4sS5A%E3DGs>5KdG?>gv!BR27!X8nuWL}N0H7(W|rZg@^L#Slz
+tvsntJyNjdH@mvv+}D(2P%^ul`CCtmhdFB77b@|px8MCwU65HUphISwL(dhGCcZL_JAMfr@^F3s>+J(skV$;cVL|M>>!<BmkazPJ
+{4n(VXNLUP{L(#OmS3wgc27Flj=~LX9<+I20)*@M^A-y-?%U=dpZ&BCRi3cV!R`$X^7%dS@|k@O@+JEk*oVLC{S9KxlK6E>znq9@
+x>a^0tg<BOv6O%2^D-l=dAY4V$Bb>y=k$C|&vrfAaaoO&{H^s1>lfB9tp5nbFt8j?PzVFdaVIq}Y-M%)e13e|hjH4jp#n0?MK*|X
+Y`#~}>uJsw4a*Pb^gQKJBfWn9Jt|V_Z;qqV>NKmeHUJw14K9%Rw~cHH_LlWrkTAmT4!l0XO3GRncX)sI`QKOny#9>ED~C6ecn@B;
+cL`H5xI>(Z(H+v^O>&2Pcry*~p`Qxx4rMBWI}B41-C?rv(@P$tPt!{sWT`-qyG{3*I)Cufji$~Y{B)-YJ`O(1-e|&Ef4Kkh&~%~G
+9-spO&yUUHGoIe#;RVkg@aR#W>^pt(G!60OY1-k*(=@}AeQKWk%l(HNe7CQY@Y}cl2Y_vYcIs{b00
+```
