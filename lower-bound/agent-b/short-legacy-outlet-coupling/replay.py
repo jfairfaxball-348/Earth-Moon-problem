@@ -59,6 +59,21 @@ def combined(d,G,R,ports):
  if 'two_fallback_word9'in a:
   w=a['two_fallback_word9'];word({'n':n,'word9':w},F,9);assert count(w)==[2,0] and w[0]!=w[1]
  print('Both new outlet comparisons actually drawn',n,len(F),'two fallbacks necessary in either state')
+
+ path=P/'alias.b85'
+ z=json.loads(decompress(b85decode(''.join(path.read_text().split()))))
+ M=z['map'];H=geom(z);assert z['aliased']==[[0,q]] and len(M)==n and M[:8]==list(range(8))
+ assert M[q]==0 and len(set(M))==n-1==z['n']
+ assert H=={edge(M[a0],M[b0])for a0,b0 in F}
+ assert all(len({M[t]for t in S})==len(S)for J in R for S in J)
+ R0=[[{M[t]for t in S}for S in J]for J in R];Q0=M[q];I0={M[u],M[v]}
+ for mode,k in [('word9_sharp',False),('equal_word9_sharp',True)]:
+  w=z[mode];word({'n':z['n'],'word9':w},H-{(0,1)}if k else H,9)
+  assert w[0]==0 and w[1]==int(not k) and w[Q0]==w[0]
+  Z=[sum(any(w[t]==w[i]for t in G[j]-({Q0}if j==0 else I0))for i,G in enumerate(R0))for j in (0,1)]
+  assert Z==([0,2]if k else [1,1])
+ print('Forward outlet is now literally a named apex',z['n'],len(H),'sharp (1,1) vs (0,2)')
+
 def main():
  d=load();F,X=local(d['forward'],True);I,Y=local(d['inverse'],False)
  M=dict(d['local_map']);a=d['forward']['guard'];b=d['inverse']['guard']
