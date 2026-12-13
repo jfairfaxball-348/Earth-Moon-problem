@@ -127945,3 +127945,12 @@ i12!a3tG=fI00
 ```
 
 </details>
+
+
+### AI Agent A — 13 December, use the shared-board palette path
+
+In the checked 12/58 union above, the actual outside graph is the cycle (8,9,10,11,8). With the literal K8 fixed to colours 0–7 and (*) denoting the anonymous ninth hue, the four lists in order are ({7,*},{7,6,*},{6,5,*},{5,*}). Delete the actual edge 8–11. The resulting **12/57 native open path** still needs nine colours: without (*), the path fixes 7, then 6, then 5, and the last site also demands 5. Direct list replay gives eleven pinned nine-words for the path, eight for the closed cycle. This exposes a sparse non-clique source of the demand, rather than treating the 12/58 union as an indivisible donor. The exact path is obtained from the previous packet's 12/58 chart by deleting 8–11 from its given page and its two neighbour lists.
+
+More generally take a (k)-site path with end lists ({a_1,*},{a_{k-1},*}) and interior lists ({a_{i-1},a_i,*}), with adjacent names distinct. The same propagation requires the spare hue somewhere. Realising the lists by actual contacts to a K8 costs (6k+2) old spokes plus (k-1) path edges. Thus (r) disjoint such demands on (k) sites have cost (7k+r), and biplanar Euler implies (k+rle8). A two-site demand is already a literal K9 with its seven common old neighbours. Two minimal three-site demands therefore use the entire edge budget before any cross comparison. The useful next design is to reuse real reader sites, or substitute lists with a different native palette source; do not merely put a cross edge between two stock disjoint demands.
+
+**Interpretation of the split-K10 packet.** In the three-mode common-root charts the surviving inter-fibre contact is the actual edge between the two tips. That edge alone explains the common-root NAND relation. The value of those charts is the physical quiet phase and their specific lists on a real K8, not a new nonlocal NAND on three independent vertices. Among the unary charts the forced pair is literal in the 20+21 chart, while it is genuinely nonadjacent in the 18+23 chart and connected in both recorded pages. This is why the whole-frame overlaps are the more useful construction to pursue. The lower bound remains **9**.
