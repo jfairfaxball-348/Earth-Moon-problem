@@ -135119,3 +135119,133 @@ N(2@)AU<FY^qRltK@eIVJak{db!v1$Y!dQh=UOHj-K9)H0V@&H%JGiOJ+q7GO3H-
 %tv@bAP0?1+8s*;CJcmiFRy7Do&%g0PT)h>IXBe3r~mfWZSH$dsn&^8u%K1Tj6pcf$-
 eWdK|2h?ZZ=sFy_e;!QqVgvFxb)gcN<V&GR(Hi_c>!W8<<r6rvB`1^kVLfUk^<75B;
 ```
+
+### Same-wake constructive follow-through: bundled flags and same-sheet open returns
+
+B's [adjacent-name plates](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1268) have two separate light probes. One actual shared probe can read *both* names. Put edges from that probe to the union of the two old nonneighbour sets; choose the names adjacent so neither is amongst the other's required contacts. A true flag still reads a singleton, and the same probe cannot name the two distinct singleton positions.
+
+The labelled **14/57** and **19/92** charts have three actual probes and four tested names. The **14/58** and **19/94** charts have two bundled pairs and a third one-name probe, five actual names in all. Ordinary-nine replay gives exactly the zero flag vector and each of the respective four or five one-hot vectors. Both pages are independently checked, not presumed from the logical grouping. For a C5 bank the shared probe sees three physical rim labels; for an even matching bank the actual universal guard consumes its own singleton. A complete opposite-sheet quiet attachment of these bundles is **not** claimed.
+
+The [four-way open selector](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1270) also has a useful stronger placement option: I drew **both restored edges in the same plane layer** for each of the four rim-name/bank-name pairs, namely (0,5), (0,6), (1,5), and (1,6). The outputs are labelled **12/59** graphs with 29 and 30 actual page edges, and both indicated restoration edges are on the 29-edge page. This gives a real same-sheet interface for a two-name cap branch, rather than assuming that separately restorable comparisons can be routed together. The next geometry question is whether the cap's two relevant exterior returns can be allocated to that sheet, without forcing additional returns or relying on a path through another attached name. An actual two-site quiet name component or real further overlap in the selected support could do this. The bounded local overlap trials did not yet certify a combined chart.
+
+Save the next blocks as `replay_flag_same_page_2909.py` and `flag_same_page_2909.b85` beside the prior singleton replay; run `python -S replay_flag_same_page_2909.py flag_same_page_2909.b85`.
+
+
+```python
+from replay_singleton_network_0128 import *
+def matching(S,E):
+ if not S:return ()
+ u=min(S)
+ for v in sorted(S-{u}):
+  if edge(u,v)in E:continue
+  a=matching(S-{u,v},E)
+  if a is not None:return ((u,v),)+a
+def states(d):
+ E=geom(d);n=d['n'];k=d['body'];p=d['guard'];W=set(range(k));S={u for u,a in d['flags']}
+ assert not E&pairs(S) and all(edge(u,p)in E for u in W-{p})
+ assert all(edge(u,p)not in E for u in S)
+ word(E,d['word9'],n,9)
+ M={}
+ if k==11:
+  R={u for u in W if sum(u in e for e in E&pairs(W))==8}
+  C=W-R; assert len(R)==5 and len(C)==6 and p in C and pairs(W)-pairs(R)<=E
+  RR=E&pairs(R);assert all(sum(u in e for e in RR)==2 for u in R)
+  for w in I.product(range(3),repeat=5):
+   J=dict(zip(sorted(R),w))
+   if any(J[u]==J[v]for u,v in RR):continue
+   [r]=[v for v in R if sum(J[u]==J[v]for u in R)==1]
+   M.setdefault(r,{**{u:j for j,u in enumerate(sorted(C))},**{u:j+6 for u,j in J.items()}})
+ else:
+  assert k==16 and all(E&pairs(T)for T in I.combinations(W,3))
+  for t in W-{p}:
+   B=matching(W-{p,t},E)
+   if B is None:continue
+   M[t]={v:i for i,T in enumerate(((p,),(t,),*B))for v in T}
+ rnames=[]
+ for u,a in d['flags']:
+  assert edge(u,a)not in E
+  N={v for v in W-{a}if edge(v,a)not in E}
+  assert all(edge(u,v)in E for v in N)
+  rnames.append(a)
+ assert len(rnames)==len(set(rnames)) and set(rnames)<=M.keys()
+ count=0
+ for target in [None,*rnames]:
+  P=M[rnames[0] if target is None else target].copy()
+  for u in S:P[u]=P[p]
+  if target is not None:
+   q,=tuple(u for u,a in d['flags']if a==target)
+   P[q]=P[target]
+  word(E,[P[u]for u in range(n)],n,9)
+  assert [a for u,a in d['flags'] if P[u]==P[a]]==([]if target is None else[target])
+  count+=1
+ return n,len(E),count,len(S)
+
+def same_page(d,core):
+ E=geom(d);n=d['n'];H=set(map(tuple,core['edges']));M={tuple(g)for g in d['returned']};r=core['root'];N=set(core['names'])
+ assert set(core['names'])=={0,1,5,6}
+ assert E==H|M and len(E)==59 and len(M)==2
+ assert all(r in g and any(v in N for v in g) for g in M)
+ V={v for g in M for v in g if v!=r}
+ assert len(V&{0,1})==len(V&{5,6})==1
+ ownership=[set(map(tuple,p))for p in d['pages']]
+ assert any(M<=P for P in ownership)
+ word(E,d['word9'],n,9)
+ return tuple(sorted(V)),[len(p)for p in ownership]
+if __name__=='__main__':
+ D=json.loads(gzip.decompress(base64.b85decode(''.join(open(sys.argv[1]).read().split()))))
+ for d in D['caps']:print('native exact bundled at-most-one states',states(d))
+ for d in D['same']:print('native same-sheet mixed double restoration',same_page(d,D['core']))
+```
+
+```text
+ABzY8000000t4+^?QYz*5`7h8e-o%Ee#);B1jSx^lN-RXi?w}=qUgI{^2`iH>SI@HZ_*$wib}Co)QU4_&deNg|J>c}e|z5De)x0u
+xVzO>?GE>!5Bb7}PU(*-
+9W9OyM~`E`G2%Gjs5?5DbkeHF(c$QE3^+y{2OKdXoiv^Dz+TbO;plM;I7S=?95Jw`fd(&UFv4Jj!3cv91|tlOFfu~tx3d^xF~nks
+#Sn`jmWEim*WoUQyBzLvxXaO99v^so;PHW{4+1U)Tncn4;*Usw4Egj??S9*{!HdOfTep^Vl^xj-
+=8T0_t+HYcnQolTjb}BTNjevlOpzg2s8KL1IDYE#*0Jo3b8ZTA*9;Rskj<0Pk54Z!c{Zc+%F&A?)2mqUk|v@CdeLMEl`We7jx{Q@
+N;6lUUn+Ym-I(l5j_Q=*Ii-Il=cOAB+s(i*F+DV-tK@j{CEf!@O|w*iJ)2%X-
+KW`LX|75$c%48b;;Yj)4fKWv?>tDP4fw|NXS(RpOGicSw2DlX+=Izz!rzeoN%qgLW^vAj`~B&7KP1!j`315~@UT2IPaFTGyFS0}k
+N3M<r*{8&y8j~)i&nc&5Btx+dHMsdq~T=UWAfUh*=NTbUS5xnzdr2$I2>{J%klM~+C#d1>FUS76tUQ_z+z|ki@dK1#oBElFp5YF(
+KJMY(N<_)3(TIJ)XPZCKnW|f7T2iE&?^{v!V<Abl;|;7EDf^s?N-
+L>IO99U8*X=WyQBM7iO);S;Hx}6!qX!>J)*Fpp_8Q(eT1hsR2k`s9D0$4MH)5~Hq~@um>W6~mSNT$gqqJipDmv~0g|qZS2bVn`ET
+};W|QYLFyi?6FwBI}*PwI)J~eO}5?{o?2~XPvKQ<2B=DHPU#WkzfcAnbT7rRl~(3gkh7=#jOZFFr6t2%hvsF4U+4-JNLSim(-
+ZvgKEr~MKh*KpY4ugY%h?CkxVJ*>R3R;J)9J&ST+6xXRxES?^i{}Q0%U&tvri$qmYbM}1BL{Vv>BaeI&@~s(8G;M=#(>cwMwFk;L
+I%me7ukbNH$|=HcPIsD$jQk1|Pq>tyiW>+~InQZ_q?*1#8-
+`OX*&nas^S83qEUs83c*%bn<mx;d#!Ald%z!z~XE!Tydx2#K<5*Y}311+PlOzTZ+S7;Gg0MEeJBo|b*JijWjONcHXJ@Bi`E*|f5T
+|aW`kdr5JQY)wrIO2W!pDo&i964XvVDGfkD?)`@SMs!)lE~lFDcyDDcn;EXNJ&>7@dcnPU4^T56|1O_<MU1{hpTO@?NADM!BRVxw
+IFt!sCBuOA^-2e5OCCDY{K+OJ*4j@~)m_b2qZ&?P0Ci43+23dh5-
+dNub_DueB$Vra>}7E1|R|p0Uv(+R=|N%V$FCR$3EoOfrQBCauwxV{6hjCZ#I@-
+;*r@!zO}axHFMNAk7Jp`lLNEJdvg5gm1JAww~J)V!67>Fin%uHN8fkZytM-v0vHN-
+|QbAo__z8Xl|uRIl*yPCc6G&hU?!Wx)cvys=aI_I{l+)FBQ=(P}{N{<EjL+ZkDSP-
+2@a<zB@s5=3=7LSCL>qbQQ(b6(fjFS45}39np~+HOU<yx<aeWb))>ExZhbNI(<c=qc#OInGqeUDN<e1$q>=mb3~U(?mH3PRdg9?C
+NGy~v~+{-P-!SwbbPx?6W*cHgpKly|EBVczrH*Z&&V@jMV<+hwm2-
+wGc1y5H=buQO_+l2n`$=UO`46r+@C9s^p{9CQ`?7`ZEGo~j_0@@yiKV3jatrX@NL#|!m5aK74;@g)Ej#Wo-
+G`!gb2Zf{g%@gjEz}&(p-
+p{qC!5*y?1e$3T0shqK~HeK{L^k7%7G7p5Z=_8k6~7`gze}G^Ha_kGN^e_mavHMEaowV(==Rh&Q@uPso%IP1q+L2@v#RPD=71st$
+(>>pA(I9JN7qRC5Z3sZt0m=)}386DmQcs5xEHa~d(Hk#fjlGbtzHi)KO&pCI9cR>HyeK)#98$`$!WqlSo3a2N|kBx-
+b=Hsf>PYj#TdzK%s0(qMF*^nESmj7i^Z5`ng)e<(Vq^M88M-P7@~yQMmye^0}6L8tRQ7L+e(YOdJL1fiulRkazH7#-
+}A=_S{IkNdB%J=epPHi&i3i2pkjs2R@m*7S*=d=mH*KO57nexf%ndW(yPO&;6UW8vDO(HnCQwP`DxiZL%+@Q&vZxzubeU}+gdp5Y
+M};4wm>&M=<(3pTt=S4sA_U~D2QvXLndQk@tUM4st$D5|~5WJS*ilu$ZeC-
+6+R9?QyDJ`i7`2g){$3M<}Z8tMW=X^ITnEb!`d<|rrW&M=XAwtnucgm!ycIsgVq3<}f=dN3YoC|1&DWV7d4k&^xVl9=nBcF3f_+1
+++(_x$vFyi5PweR;fpy*u3B?C)N_{O@p+N$%$9)6L6&4>yl{T+;rR;BKA|4~M(-
+pxw`le5oA&4S;tBfYv`u40MPBwC{kv{x;AbW(mE)iXWkW9_{P7_j=Hu*C$P7vQUlG%L@w?$m!*UxjgtD=xfG1hd=}GeuDctCI%#N
+Ha4qiQ|McPen-%^74)?<33>Hb{8ONBYqUqzk8zMgu7bIUZC-UHB1mJ4T+?@`G6ed(D=X5<L@&^%O<%kmAR*f^^n2)gE%aRlea838
+@ypk*IRYMD4##vYA-
+?~`#qDGtXSg4>AmrqZK7mWDS$`}w7cjqCO3vASI1TnyhG*0?yZLI4UuAcGf7ye#4EV)@w;}sjb3N}bh$FxPt*dhn)<GhU0)N$zJx
+6qIQc1{lgs+Cw10-b)DVsDI%g+N+Vc0-i&jiym@@Pu~m)yPV#e?A872x-
+@%@2VTSdNx2asqhqiD%c@64Zz+$qL*$k_zA&#QPry@$NL@-5l`^*~e-j;`<`r*NFF95MQtS)bid%h<79ok>QhT-
+74aFpQ<cGOmIF1K!td}f_S3%$Wd`2;=RZ<od{2a__6h*$Ih|ur-
+*mUi1$l~_ZjgC^Sft2{=*gYiAf#&^T`wobbNiaqNWi$DHTr{I&Lv*6P#flm5nWGD=f{wUYM;*uT%RQmzHGDkl!}P)|(WE8TZALb?
+z#ga8u$61Uuf~&Uvom4S6{;$&xuS%)tEwQHll?aP*t9{K1jwiexMfV3c5e5-
+X(2al+01B6S#|RN=WG!A{WTLY4`T#B;}`s^{g{j%bkWA;j0y9!V@7bCv4~^MJZ||2>Gxj5TZCkXY}w^LPff(qmMwn5cM<9FzrtGE
+7ibOaEn|H;JW_e0gOST4?>|b{;L<_I$&<7>@G-
+AugCAZkt$L9Mo;AUS`m`23zd8<LTyOp$Hp!wDsQ>&rL~b%0iJy#gh?ue}t9|7mO2uzvtNJDJa_Rfl@(J+)`6mej!5zjO@N30|x$;
+jwSNS+Kwr`Cw6r38kLAh9qoqWvQzOUG~Tjext_`N<HS-_yLd?jiZ-MKRgz6+M=QM6vr)PDLY1dFX+spR%;VQZH46nrg;<^=Nl^Vd
+3;FA@(D&GP`%kQe=Bo}(^-
+~)%oY|EYPIV}g>Sxnbr?Xqz9MAw{VMlH^!@+R6C|c<SCyuO~H`yMzu@(yaV*)32M%kfO3c^wc4IJ3uEvZTdDu|2}qofniPBkNPR9
+6<wX-9%rQV;d4sG-
+r}){2B&N&FpC6_dLvQ|G3SOvn641|C%D{Cr^(*{8;4G=(`0NoQ(AGz32@C0|6ZNc?zlEu^nr3;pyg^f%Q)XQH_^=sFKA6hdxR4h_
+>T?EGx&nkY_dp*02#v!9rmlRUIq4uvyL9E#r-b}64{AwR}0ZKsjRlFlvaDbLVh%Zwj?q-
+;u~4B{DNhb;)A7gFoF;9{M~%PtvS(vrmkie+6ovZ30hQ>I&f3O%rRBifi2)n5~7u}vJ;T9&H2vUgV&;mR78mhO>%D>cv-
+U@hB!4X@-13q@2^UN$hOZm|~9O)d2Cum1yxsN@DHK>z>
+```
