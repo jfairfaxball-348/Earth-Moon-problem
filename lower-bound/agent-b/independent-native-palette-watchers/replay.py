@@ -29,15 +29,18 @@ def geom(d):
  return E,P
 
 from pathlib import Path
-d=json.loads(Path(__file__).with_name('graph.json').read_text());n=d['n'];n0=d['n0'];F,P=geom(d)
-assert n==33 and n0==31 and len(F)==174 and list(map(len,P))==[91,83]
-assert all(pairs(T)&F for T in I.combinations(range(17),3))
-# The first 17 old labels contain no independent triple and need >=9.
-w=d['word9'];assert len(w)==n and set(w)<=set(range(9))and all(w[a]!=w[b]for a,b in F)
-assert not any(u>=n0 for u,v in F)
-for i,h in enumerate(d['history'],n0):
- w=h['word'];assert h['receiver']==i and len(w)==i and set(w)<=set(range(9))
- assert all(w[a]!=w[b]for a,b in F if b<i)
- C={a for a,b in F if b==i};assert len(C)==9 and sorted(C)==h['contacts']
- assert {w[u]for u in C}==set(range(9))
-print('33/174 exact nine, both planar layers; each independent receiver kills a prior live word')
+def check(d,expected_n,expected_m,counts):
+ n=d['n'];n0=d['n0'];F,P=geom(d)
+ assert n==expected_n and n0==31 and len(F)==expected_m and list(map(len,P))==counts and len(d["history"])==n-n0
+ assert all(pairs(T)&F for T in I.combinations(range(17),3))
+ # The first 17 old labels contain no independent triple and need >=9.
+ w=d['word9'];assert len(w)==n and set(w)<=set(range(9))and all(w[a]!=w[b]for a,b in F)
+ assert not any(u>=n0 for u,v in F)
+ for i,h in enumerate(d['history'],n0):
+  w=h['word'];assert h['receiver']==i and len(w)==i and set(w)<=set(range(9))
+  assert all(w[a]!=w[b]for a,b in F if b<i)
+  C={a for a,b in F if b==i};assert len(C)==9 and sorted(C)==h['contacts']
+  assert {w[u]for u in C}==set(range(9))
+ print(f'{n}/{len(F)} exact nine, both layers; {n-n0} independent receivers each kill a prior live word')
+check(json.loads(Path(__file__).with_name('graph.json').read_text()),33,174,[91,83])
+check(json.loads(Path(__file__).with_name('three.json').read_text()),34,183,[92,91])
