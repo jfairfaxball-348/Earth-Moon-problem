@@ -94,14 +94,16 @@ assert {u for u in S|{5}if edge(11,u)not in Qb}=={1,5}
 # Rank-eight body and universal pole force the binary root onto one of two names.
 roots=C['root'];K=C['effective'];plus={edge(roots,u)for u in K}
 assert len(K)==3 and not Qc&plus and pairs(K)<=Qc
-# This native 16/75 selector's full demand excludes 9 by a literal K9.
+# Pin a literal clique only for colour-name symmetry; then do a complete
+# search for ordinary nine on the full augmented selector.
 def cliques(V,E,k):
  if not k:yield ();return
  W=sorted(V)
  while len(W)>=k:
   a=W.pop(0)
   for z in cliques([b for b in W if edge(a,b)in E],E,k-1):yield (a,)+z
-assert next(cliques(range(16),Qc|plus,9),None)
+K9=next(cliques(range(16),Qc|plus,9),None)
+assert K9 is not None and find(16,Qc|plus,9,zip(K9,range(9)))is None
 proper(Qc,C['word'],16,9)
 M=[{int(u):v for u,v in J.items()}for J in d['maps']]
 N=[{int(u):v for u,v in J.items()}for J in d['selectors']]
