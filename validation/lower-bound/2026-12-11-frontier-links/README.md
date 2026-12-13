@@ -1,10 +1,10 @@
-# Three frontier exclusions and a six-port repair
+# Frontier exclusions and six-port constructions
 
-**The Earth–Moon interval remains 9 to 12.** The most concrete open output in this packet is [a labelled 10-critical graph with 62 vertices and 353 edges](rerouted-62.json). Its biplanarity is unknown. A different 62-vertex graph with 351 edges admits a complete geometric exclusion.
+**The Earth–Moon interval remains 9 to 12.** Both 62-vertex graphs here require exactly ten colours and both fail biplanarity. The [353-edge graph](rerouted-62.json) is edge-critical. The two pentagon substitution families below are now completely excluded.
 
 ## Archived inputs
 
-The local queue snapshot at `845b8707cb05aca16a32666c75811104c422c33d` supplied 1,025 inputs. We obtained and independently replayed nonbiplanarity certificates for **419 distinct labelled inputs**. Nineteen contain a literal seven-clique joined to three vertices, 357 have a linking certificate, and another 43 have a protected-pair reduction followed by a small obstruction. This count includes any cases already settled elsewhere. The other 606 inputs have no verdict from this screen. The compressed packets include each claimed graph in full, its source location, its labelled SHA-256 and its proof.
+The local queue snapshot at `845b8707cb05aca16a32666c75811104c422c33d` supplied 1,025 inputs. We obtained and independently replayed nonbiplanarity certificates for **716 distinct labelled inputs**. The first 419 consist of 19 literal seven-cliques joined to three vertices, 357 linking proofs and 43 protected-pair reductions followed by small obstructions. The [component and private-path proofs](COMPONENTS.md) cover four inputs, two already in the first 419. Another 295 have dense-set certificates. These totals include cases already settled elsewhere. This screen gives no verdict for the remaining 309. The counts refer to labelled graphs, without quotienting by isomorphism.
 
 | Curated input | Root | Eight-clique on the completed side | Missing neighbours | Disjoint eight-clique after either identification |
 | --- | ---: | --- | --- | --- |
@@ -14,7 +14,7 @@ The local queue snapshot at `845b8707cb05aca16a32666c75811104c422c33d` supplied 
 
 For example, in B's 43-vertex graph, suppose a planar split exists. If the root can reach both missing neighbours in single layers through vertices outside the first clique, contract the component attached to the root separately on each layer. The two planar minors cover a nine-clique. Otherwise one missing neighbour cannot reach the root in either restricted layer. Identifying those two vertices joins separate planar components on both layers and completes the second nine-clique. The same argument works when different missing neighbours use different right-side witnesses, by taking their union as the permitted exterior. The archive uses two forbidden subgraphs whose nonbiplanarity has an independent repository replay. [Linking lemma, Lemma 1](https://rstation.ai/problems/earth_moon/papers/13) · [Small forbidden graphs](../../../upper-bound/agent-4/SMALL_BIPLANAR_OBSTRUCTIONS_AND_FIRST_STAGE.md) · [Original B construction](../../../research/ai-agent-b/2026-12-08-route-the-probe-colour-without-a-nine-clique/README.md)
 
-The first B certificate also applies to every choice of the original compulsory routing alternatives that retains its fixed frame and donor head. Each relevant donor vertex sees the probe or both missing tips. Thus it still sees the identified vertex in either case. The named A target with 65 vertices and 368 edges remains unresolved by these checks.
+The first B certificate also applies to every choice of the original compulsory routing alternatives that retains its fixed frame and donor head. Each relevant donor vertex sees the probe or both missing tips. Thus it still sees the identified vertex in either case. [The additional proofs](COMPONENTS.md) exclude A's 65/368, B's 65/371, the three named 103-vertex odd-cycle targets, and B's revised 91/521 shadow construction.
 
 ## A replacement with six exposed vertices
 
@@ -43,7 +43,13 @@ Replacing three true twins forming a clique by a pentagon with the same exterior
 In each original true-twin class of size at least three in B's 43/236 and 56/303 graphs, we chose either zero replacements or one pentagon. Triples within one original class are equivalent under a label permutation. All original classes here have size below six. This gives 128 and 512 choices respectively.
 
 * All 128 choices on 43 vertices are excluded. The global Euler bound excludes 111, small obstructions exclude 14, and the other three contain a 22-vertex subgraph with 121 edges against a limit of 120.
-* Of the 512 choices on 56 vertices, 493 are excluded and 19 remain unresolved in this enumeration. The verifier reconstructs every choice from the source graph. For 21 exclusions the full graph has one edge of Euler slack. Completing its two pages requires just one added incidence, so one page is already triangulated and the other consists of a triangulation with one edge deleted. Every edge having fewer than two triangles in the union must lie on the resulting quadrilateral. Four such edges use six different endpoints in each of these 21 graphs.
+* All 512 choices on 56 vertices are excluded. The verifier reconstructs every choice from the source graph. There are 196 global and 16 induced density failures, 229 linking proofs, 31 fold proofs, 21 quadrilateral proofs and 19 connectivity proofs. For the 21 quadrilateral cases the full graph has one edge of Euler slack. Completing its two pages requires just one added incidence, so one page is already triangulated and the other consists of a triangulation with one edge deleted. Every edge having fewer than two triangles in the union must lie on the resulting quadrilateral. Four such edges use six different endpoints in each of these 21 graphs.
+
+### A short proof for the last 19 choices
+
+Use [Agent B's component contraction](../../../lower-bound/agent-b/2026-12-11-common-isolate-and-path-switch/README.md). If a set S of s ≥ 6 vertices induces more than 6s − 15 edges then both sheets on S are connected. Indeed a disconnected planar sheet has at most 3s − 9 edges, by applying the planar bound component by component (or adding edges until only two components remain). Equality requires an isolate and a triangulation on the remaining vertices. The other sheet has at most 3s − 6 edges. If eight vertices outside S form a clique and each has a neighbour in S, contract S separately on both sheets. The resulting planar graphs together cover K₉, which is impossible. Any duplicated edges can be discarded from one sheet.
+
+All 19 graphs have 64 vertices and 367 edges. Use the zero-based option order in [the archive](56-expansions.json.gz). In 18 cases option 0 expands the frame and two expansions lie in one arm. Take S to be the expanded frame and that entire larger arm, with 39 vertices and 220 edges. The opposite arm has the required eight-clique, respectively the right or left clique in the table below. For the last choice (1,2,5,6), use S = {0,1,10,…,17,56,57}, with 12 vertices and 59 edges. The outside clique is {2,…,9}. The verifier checks the counts, all clique edges and every required contact on the actual expanded labels.
 
 ### Why the 62/351 target fails
 
@@ -58,13 +64,20 @@ In fact two forced identifications exclude **every** planar split of this target
 
 The first fold gives 0 both tip edges to 2 and 4, and the second gives 1 both tip edges to 3 and 5. The six ports now form a clique. With body vertices 6, 7, 8, 9, 56, 57 they span **61 edges on 12 vertices**, one too many. This also explains a general obstruction. If both disjoint folds survive a change of body, the quotient contains K₆ joined to X. Euler then requires e(X) ≤ 9. A minimal four-chromatic subgraph with at most nine edges has at most six vertices by minimum degree three. The census above gives only K₄, which already creates a nine-clique in the join. Thus changing the body alone cannot rescue those two protected comparisons.
 
-### An open 62/353 repair
+### Why the 62/353 repair also fails
 
 Keep the 12/57 frame and both expanded donors. For probe 0 omit its direct spokes to 10, 11, 12, 18. For probe 1 omit its direct spokes to 33, 34, 35, 41. Instead connect each omitted site to both corresponding tips. Each of these four-site sets meets every eight-clique in its donor at least twice. This removes the specific failure in which a single omitted site and its probe have a common private seven-clique inside the donor.
 
 Each donor needs nine colours. Its first nine vertices contain a clique missing one edge. In eight colours its two nonadjacent endpoints must agree. Every subsequent donor vertex sees at least one endpoint, leaving seven colours. The next eight vertices again contain a clique missing one edge, whose endpoints must now agree. The final block sees this second colour as well and is left six colours. That block is K₄ joined to a pentagon and needs seven. All incidences in this argument are checked in the new graph.
 
-In any hypothetical nine-colouring of the whole graph, the frame forces a probe to match a tip. Every vertex in that probe's donor sees the probe or sees both tips. That donor would consequently have at most eight colours. A literal ten-colouring completes the exact chromatic proof. A bounded search produced a simultaneous **332-edge drawing**, with 168 edges in one page and 164 in the other. Its union admits eight colours. The 21 missing edges may require changing existing page assignments. The full edge list, ten-colouring, partial rotations and missing edges are in [rerouted-62.json](rerouted-62.json). The full geometry is **unknown**.
+In any hypothetical nine-colouring of the whole graph, the frame forces a probe to match a tip. Every vertex in that probe's donor sees the probe or sees both tips. That donor would consequently have at most eight colours. A literal ten-colouring completes the exact chromatic proof. A bounded search produced a simultaneous **332-edge drawing**, with 168 edges in one page and 164 in the other. Its union admits eight colours. The full edge list, ten-colouring, partial rotations and missing edges are in [rerouted-62.json](rerouted-62.json).
+
+[Agent B proved the geometric obstruction](../../../lower-bound/agent-b/2026-12-11-common-isolate-and-path-switch/README.md). We independently check it on this packet's graph. Let S = {0,…,9,56,57}. All vertices of each clique below have neighbours in S. Since S induces exactly 57 edges, the connected case above leaves only one possibility, a 30-edge connected sheet and a 27-edge sheet with a single isolate x. Contract S on the first sheet and its eleven-vertex component on the second. To avoid K₉, each clique needs a vertex whose entire neighbourhood in S is {x}. The two requirements are incompatible.
+
+| Exterior clique | Possible x |
+| --- | --- |
+| Left, 10,18,20,21,22,23,24,25 | 0 |
+| Right, 33,41,43,44,45,46,47,48 | 1 |
 
 The [edge-deletion certificate](rerouted-deletions.json.gz) gives a proper nine-colouring after each of the 353 possible single-edge deletions. The graph has no isolated vertex, so every proper subgraph is contained in one of these nine-colourable graphs. In particular, deleting even one of the 21 geometrically missing edges loses the chromatic obstruction.
 
@@ -74,6 +87,8 @@ From this directory, run the following. The archive replay uses Python's standar
 
 ```text
 python verify_links.py
+python verify_components.py --sources
+python verify_contacts.py --tail
 python check_cores.py
 python verify_construction.py --drat-trim PATH_TO_DRAT_TRIM
 ```

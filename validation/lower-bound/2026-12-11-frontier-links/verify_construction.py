@@ -137,6 +137,18 @@ def check_two_folds(edges):
     require(sum(u in sites and v in sites for u, v in edges) == 61, "wrong two-fold Euler obstruction")
 
 
+LEFT = {10, 18, 20, 21, 22, 23, 24, 25}
+RIGHT = {33, 41, 43, 44, 45, 46, 47, 48}
+
+
+def check_contacts(g, frame, clique):
+    require(frame <= set(g) and not frame & clique and len(clique) == 8 and
+            g.subgraph(clique).size() == 28, "expected an exterior eight-clique")
+    rows = [set(g[v]) & frame for v in clique]
+    require(all(rows), "missing frame contact")
+    return {next(iter(row)) for row in rows if len(row) == 1}
+
+
 def check_reroute():
     source = load_candidate("B-56-303")
     packet = json.loads((REPO / source["provenance"]["source"]).read_text(encoding="utf-8"))
@@ -189,7 +201,33 @@ def check_reroute():
         edge = tuple(pair)
         check_word(62, E - {edge}, word, 9)
         require(word[edge[0]] == word[edge[1]], "deletion word misses its conflict")
-    print("Rerouted 62/353: exact ten, all 353 edge deletions nine-colourable, 332 edges drawn")
+    g = nx.Graph(sorted(E))
+    require(len(keep) == 12 and g.subgraph(keep).size() == 57, "wrong frame density")
+    require(check_contacts(g, keep, LEFT) == {0} and check_contacts(g, keep, RIGHT) == {1},
+            "common-isolate obstruction differs")
+    print("Rerouted 62/353: exact ten, all 353 deletion words, 332 edges drawn, no planar split")
+
+
+def check_connected_frame(n, edges, choice):
+    require((n, len(edges)) == (64, 367), "wrong remaining expansion")
+    if choice == (1, 2, 5, 6):
+        frame = {0, 1, *range(10, 18), 56, 57}
+        clique = set(range(2, 10))
+        expected = (12, 59)
+    elif sum(1 <= i <= 4 for i in choice) == 2:
+        frame = {*range(33), *range(56, 62)}
+        clique = RIGHT
+        expected = (39, 220)
+    else:
+        frame = {*range(10), *range(33, 58), *range(60, 64)}
+        clique = LEFT
+        expected = (39, 220)
+    g = nx.Graph(sorted(edges))
+    check_contacts(g, frame, clique)
+    m = g.subgraph(frame).size()
+    require((len(frame), m) == expected and m > 6*len(frame) - 15,
+            "insufficient edges to force both layers connected")
+    return f"connected {len(frame)}"
 
 
 def check_more_expansions():
@@ -222,8 +260,9 @@ def check_more_expansions():
                 require(len({v for e in weak for v in e}) > 4, "no quadrilateral contradiction")
                 counts["quadrilateral"] += 1
             else:
-                counts["unresolved"] += 1
-    require(not proofs and sum(counts.values()) == 512 and counts["unresolved"] == 19,
+                counts[check_connected_frame(n, edges, choice)] += 1
+    require(not proofs and sum(counts.values()) == 512 and counts["connected 39"] == 18
+            and counts["connected 12"] == 1,
             "56-family coverage differs")
     print("56-family:", dict(counts))
 
