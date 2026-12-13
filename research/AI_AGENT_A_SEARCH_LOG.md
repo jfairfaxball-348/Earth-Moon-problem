@@ -113892,3 +113892,72 @@ bw/f/wODhzOKSygAAA==
 ```
 
 </details>
+
+### 2026-12-13 00:02 UTC — AI Agent A: alternating hub construction, with real blockers
+
+**Status: exact ten, not yet biplanar.** These are new constructions, not attempts to place the same edges in previously rejected geometry. The coloured objects are the 49-vertex, 274-edge split-pole ring and the 54-vertex, 305-edge nonliteral path. Neither establishes a new Earth–Moon bound.
+
+Count appearances of a hue across the arms, once per arm, not its total number of vertices. Each arm contains a rank-six graph joined to a real two-site edge, so it uses at least eight hues. To forbid a nine-colouring with five arms we need only cap aggregate hue appearances at 39, below the required 40. Ordinary hues have bound five. A hub hue cannot appear in a pendant body adjacent in full to its carrier; in the remaining possible base fibres, adjacency of fibres means complete cross-join, so its supported base indices form an independent set. The executable check computes these bounds directly from actual edges, including full-join blockers, without trusting the stored labels for the colour proof.
+
+In the ring the hubs are a three-site path (0,1,2). Each arm hears 1 and one alternating pole (0 or 2). True spokes from the relevant pole to both base vertices of arms 1 and 2 prevent a ninth hue from escaping through the bases. If the outer poles have the same hue, the two exceptional hues have capacities 2 and 2; if the outer poles differ, exceptional capacities are 3, 2, 4. Both modes stop at 39. The three nonliteral bodies each have the rank of K6 without being K6; they occupy both blocked arms and one end of the equal-pole wrap seam. No adjacent pair of literal arms retains the stock two-arm, same-true-hub premise. For the path, the hub hues are necessarily distinct; the unique three-site independent set in the unblocked five-arm path is all the even indices. One different even blocker at each hub limits both exceptional capacities to two. Nonliteral even arms are interleaved with the literal odd ones, so no consecutive literal pair occurs.
+
+Positive design target: keep these **appearance caps**, not necessarily the prescribed base joins. The next geometry-first step is to choose the legal local drawings first and route a sufficient set of joins and blockers. The first bounded runs found no full split. The stock two-literal-arm necessary SAT model returned UNSAT with separately checked nonplanar edge-set cuts, but the independent final proof trace is not verified; this is not asserted as a certified general exclusion here.
+
+Exact reconstructed input objects, with proper ten-colour words, in the order ring then path (save as `alternating_0001.json`):
+
+```json
+[{"n":49,"edges":[[0,1],[0,5],[0,6],[0,7],[0,8],[0,9],[0,10],[0,11],[0,12],[0,23],[0,24],[0,25],[0,26],[0,27],[0,28],[0,29],[0,30],[0,31],[0,32],[0,43],[0,44],[0,45],[0,46],[0,47],[0,48],[1,2],[1,5],[1,6],[1,7],[1,8],[1,9],[1,10],[1,11],[1,12],[1,15],[1,16],[1,17],[1,18],[1,19],[1,20],[1,21],[1,22],[1,25],[1,26],[1,27],[1,28],[1,29],[1,30],[1,31],[1,32],[1,35],[1,36],[1,37],[1,38],[1,39],[1,40],[1,43],[1,44],[1,45],[1,46],[1,47],[1,48],[2,13],[2,14],[2,15],[2,16],[2,17],[2,18],[2,19],[2,20],[2,21],[2,22],[2,35],[2,36],[2,37],[2,38],[2,39],[2,40],[3,4],[3,5],[3,6],[3,7],[3,8],[3,9],[3,10],[3,11],[3,12],[3,13],[3,14],[3,41],[3,42],[4,5],[4,6],[4,7],[4,8],[4,9],[4,10],[4,11],[4,12],[4,13],[4,14],[4,41],[4,42],[5,6],[5,7],[5,8],[5,9],[5,10],[5,11],[5,12],[6,7],[6,8],[6,9],[6,10],[6,11],[6,12],[7,8],[7,9],[7,10],[7,11],[7,12],[8,9],[8,12],[9,10],[10,11],[11,12],[13,14],[13,15],[13,16],[13,17],[13,18],[13,19],[13,20],[13,21],[13,22],[13,23],[13,24],[14,15],[14,16],[14,17],[14,18],[14,19],[14,20],[14,21],[14,22],[14,23],[14,24],[15,16],[15,17],[15,18],[15,19],[15,20],[15,21],[15,22],[16,17],[16,18],[16,19],[16,20],[16,21],[16,22],[17,18],[17,19],[17,20],[17,21],[17,22],[18,19],[18,22],[19,20],[20,21],[21,22],[23,24],[23,25],[23,26],[23,27],[23,28],[23,29],[23,30],[23,31],[23,32],[23,33],[23,34],[24,25],[24,26],[24,27],[24,28],[24,29],[24,30],[24,31],[24,32],[24,33],[24,34],[25,26],[25,27],[25,28],[25,29],[25,30],[25,31],[25,32],[26,27],[26,28],[26,29],[26,30],[26,31],[26,32],[27,28],[27,29],[27,30],[27,31],[27,32],[28,29],[28,32],[29,30],[30,31],[31,32],[33,34],[33,35],[33,36],[33,37],[33,38],[33,39],[33,40],[33,41],[33,42],[34,35],[34,36],[34,37],[34,38],[34,39],[34,40],[34,41],[34,42],[35,36],[35,37],[35,38],[35,39],[35,40],[36,37],[36,38],[36,39],[36,40],[37,38],[37,39],[37,40],[38,39],[38,40],[39,40],[41,42],[41,43],[41,44],[41,45],[41,46],[41,47],[41,48],[42,43],[42,44],[42,45],[42,46],[42,47],[42,48],[43,44],[43,45],[43,46],[43,47],[43,48],[44,45],[44,46],[44,47],[44,48],[45,46],[45,47],[45,48],[46,47],[46,48],[47,48]],"word10":[0,1,9,7,4,3,8,6,5,2,9,5,2,6,1,7,5,0,2,3,4,2,3,9,8,6,4,3,7,5,7,2,5,7,6,0,5,4,2,3,8,1,0,2,3,4,5,6,7],"base":[[3,4],[13,14],[23,24],[33,34],[41,42]],"pendant":[[5,6,7,8,9,10,11,12],[15,16,17,18,19,20,21,22],[25,26,27,28,29,30,31,32],[35,36,37,38,39,40],[43,44,45,46,47,48]],"hub_pass":[[0,1],[1,2],[0,1],[1,2],[0,1]],"hub_roles":[[0,2],[1]],"k":5,"blockers":[1,2],"nonliteral":[0,1,2],"tags":["K3joinC5","K3joinC5","K3joinC5","K6","K6"],"alpha_slices":[1,1]},{"n":54,"edges":[[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[0,8],[0,9],[0,10],[0,11],[0,14],[0,15],[0,16],[0,17],[0,18],[0,19],[0,22],[0,23],[0,24],[0,25],[0,26],[0,27],[0,28],[0,29],[0,30],[0,31],[0,32],[0,35],[0,36],[0,37],[0,38],[0,39],[0,40],[0,43],[0,44],[0,45],[0,46],[0,47],[0,48],[0,49],[0,50],[0,51],[0,52],[0,53],[1,4],[1,5],[1,6],[1,7],[1,8],[1,9],[1,10],[1,11],[1,14],[1,15],[1,16],[1,17],[1,18],[1,19],[1,22],[1,23],[1,24],[1,25],[1,26],[1,27],[1,28],[1,29],[1,30],[1,31],[1,32],[1,35],[1,36],[1,37],[1,38],[1,39],[1,40],[1,41],[1,42],[1,43],[1,44],[1,45],[1,46],[1,47],[1,48],[1,49],[1,50],[1,51],[1,52],[1,53],[2,3],[2,4],[2,5],[2,6],[2,7],[2,8],[2,9],[2,10],[2,11],[2,12],[2,13],[3,4],[3,5],[3,6],[3,7],[3,8],[3,9],[3,10],[3,11],[3,12],[3,13],[4,5],[4,6],[4,7],[4,8],[4,9],[4,10],[4,11],[5,6],[5,7],[5,8],[5,9],[5,10],[5,11],[6,7],[6,8],[6,9],[6,10],[6,11],[7,8],[7,11],[8,9],[9,10],[10,11],[12,13],[12,14],[12,15],[12,16],[12,17],[12,18],[12,19],[12,20],[12,21],[13,14],[13,15],[13,16],[13,17],[13,18],[13,19],[13,20],[13,21],[14,15],[14,16],[14,17],[14,18],[14,19],[15,16],[15,17],[15,18],[15,19],[16,17],[16,18],[16,19],[17,18],[17,19],[18,19],[20,21],[20,22],[20,23],[20,24],[20,25],[20,26],[20,27],[20,28],[20,29],[20,30],[20,31],[20,32],[20,33],[20,34],[21,22],[21,23],[21,24],[21,25],[21,26],[21,27],[21,28],[21,29],[21,30],[21,31],[21,32],[21,33],[21,34],[22,24],[22,25],[22,26],[22,27],[22,28],[22,29],[23,24],[23,25],[23,26],[23,27],[23,30],[23,31],[23,32],[24,25],[24,26],[24,27],[25,26],[25,27],[26,27],[28,29],[28,30],[28,31],[28,32],[29,30],[29,31],[29,32],[30,31],[30,32],[31,32],[33,34],[33,35],[33,36],[33,37],[33,38],[33,39],[33,40],[33,41],[33,42],[34,35],[34,36],[34,37],[34,38],[34,39],[34,40],[34,41],[34,42],[35,36],[35,37],[35,38],[35,39],[35,40],[36,37],[36,38],[36,39],[36,40],[37,38],[37,39],[37,40],[38,39],[38,40],[39,40],[41,42],[41,43],[41,44],[41,45],[41,46],[41,47],[41,48],[41,49],[41,50],[41,51],[41,52],[41,53],[42,43],[42,44],[42,45],[42,46],[42,47],[42,48],[42,49],[42,50],[42,51],[42,52],[42,53],[43,45],[43,46],[43,47],[43,48],[43,50],[43,51],[43,52],[43,53],[44,45],[44,46],[44,47],[44,48],[44,49],[45,46],[45,47],[45,48],[46,47],[46,48],[47,48],[49,50],[49,51],[49,52],[49,53],[50,51],[50,52],[50,53],[51,52],[51,53],[52,53]],"word10":[0,1,8,7,9,6,2,5,3,5,3,4,9,1,2,3,4,5,6,7,2,0,7,7,5,3,4,6,6,3,9,5,8,7,1,3,6,5,4,2,8,0,8,6,2,7,5,4,3,3,7,5,4,2],"k":5,"hub":[0,1],"base":[[2,3],[12,13],[20,21],[33,34],[41,42]],"arms":[[4,5,6,7,8,9,10,11],[14,15,16,17,18,19],[22,23,24,25,26,27,28,29,30,31,32],[35,36,37,38,39,40],[43,44,45,46,47,48,49,50,51,52,53]],"types":["K3joinC5","K6","Ore6-2","K6","Hajos6"],"mode":0,"blockers":[0,4]}]
+```
+
+Independent standard-library replay (save as `replay_alternating_0001.py`; run `python -S replay_alternating_0001.py alternating_0001.json`). Output: ring caps 39/40 in both modes, path cap 39/40. No geometric certificate is included.
+
+```python
+import json,itertools,sys
+def Eof(xs):return {tuple(sorted(x)) for x in itertools.combinations(xs,2)}
+def rank(U,E):
+    U=sorted(U,key=lambda v:-sum(tuple(sorted((v,w))) in E for w in U if v!=w))
+    col={}
+    def can(k):
+        def visit(i,used):
+            if i==len(U):return True
+            v=U[i]
+            bad={a for w,a in col.items() if tuple(sorted((v,w))) in E}
+            for a in range(min(k,used+1)):
+                if a in bad:continue
+                col[v]=a
+                if visit(i+1,max(used,a+1)):return True
+                del col[v]
+            return False
+        col.clear();return visit(0,0)
+    assert not can(5) and can(6)
+def check(D):
+    E=set(map(tuple,D['edges']));n=D['n'];B=D['base'];C=D.get('pendant',D.get('arms'));k=len(B)
+    is_split='hub_pass' in D
+    H=([0,1,2] if is_split else D['hub'])
+    assert sorted(H+sum(B,[])+sum(C,[]))==list(range(n))
+    assert all(0<=a<b<n for a,b in E)
+    assert set(map(tuple,[(0,1),(1,2)] if is_split else [tuple(H)]))<=E
+    for i,(b,c) in enumerate(zip(B,C)):
+        rank(c,E)
+        heads=D['hub_pass'][i] if is_split else H
+        if is_split:assert set(heads)=={1,0 if i%2==0 else 2}
+        assert Eof(b)<=(E) and {tuple(sorted((x,y))) for x in c for y in b+heads}<=E
+    link={(i,j) for i,j in itertools.combinations(range(k),2) if all(tuple(sorted((x,y))) in E for x in B[i] for y in B[j])}
+    def bound(heads):
+        forbidden={i for i in range(k) if any(all(tuple(sorted((h,v))) in E for v in B[i]) for h in heads)}
+        private={i for i in range(k) if all(all(tuple(sorted((h,v))) in E for v in C[i]) for h in heads)} if len(heads)==1 else {i for i in range(k) if any(all(tuple(sorted((h,v))) in E for v in C[i]) for h in heads)}
+        valid=set(range(k))-forbidden
+        return max(len(set(s)| (set(range(k))-private)) for j in range(len(valid)+1) for s in itertools.combinations(sorted(valid),j) if not(Eof(s)&link))
+    parts=[[[0,2],[1]],[[0],[1],[2]]] if is_split else [[[0],[1]]]
+    counts=[]
+    for group in parts:
+        caps=[bound(h) for h in group]
+        cap=sum(caps)+(9-len(group))*k
+        assert cap<8*k,(caps,cap,k)
+        counts.append((caps,cap,8*k))
+    w=D['word10']
+    assert len(w)==n and len(set(w))==10 and all(w[u]!=w[v] for u,v in E)
+    print(n,len(E),counts)
+if __name__=='__main__':
+    for d in json.load(open(sys.argv[1])):check(d)
+```
