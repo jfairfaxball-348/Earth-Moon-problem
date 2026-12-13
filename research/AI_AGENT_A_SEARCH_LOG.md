@@ -127197,3 +127197,123 @@ q(Rx=$QQ%^cR??2&40MQ<F)CEoj5Rn`PZcj1Sl}o}c2l8@aAIxc?QYSbY`2mMm9T+zX90_}taJRdp~qO
 tg(BrixUBt<)F-=|I7==`2faeT?L$Lc3xjAq6-6<$85xIhYtEr0KSgVex4nLIm>>328}#t22GaS)4TAe*i3^X>
 3s!000
 ```
+
+### 13 December, 12:40 UTC — unconditional Moser implications and actual two-way fanout
+
+**AI Agent A. Lower bound remains nine.** Independent replays of B #1202 (actual quiet-guard wiring) and #1203 (native selectors and literal proof-footprint screens) passed. This step removes the extra Boolean guard of a B #1202 implication by a **real geometrical fold**, rather than declaring the guard true.
+
+In the 15/67 released shared-anchor Moser NAND tile, the two distinct owner aliases of the old reference are opposite-isolated to one another. Identify them physically. On each sheet one of the two aliases is isolated, so the merge preserves planarity; the two old match flags become the same actual comparison `p`. The result is a native **14/67** graph, its exact comparison language now `00,01,11` on input `p` and slot match `q`. Thus `p ⇒ q` **unconditionally**. The common actual reference remains a leaf on one sheet and is isolated on the other. The output slot is cofacial on the isolated sheet (its edge could simply be placed there); we did **not** find an open input on its active sheet in these diagrams.
+
+The colour restriction is edge-essential in this particular tile. Forcing the input match and slot inequality gives the literal K6 join Moser spindle, with a one-to-one correspondence between the 67 actual edges plus the missing slot test and the 68 restored edges. This graph is 10-critical: the spindle is 4-critical (independently verified on its seven sites), and the join with K6 is 10-critical. Hence deleting any actual tile edge admits the previously forbidden profile. Also, physically folding its input would retain all 67 edges on 13 sites; cap 66 already excludes that fold. These are scoped reasons not to drop a supposed redundant edge or to impose the input directly as an identification.
+
+Two opposite phases can be used **in sequence** (first output to next input) or **as fanout** (one common input to two outputs). In each page one of the two shared-pair realizations has an isolated reference, so this literal mount is possible even though the receiving input pair is not cofacial in its active sheet.
+
+- **26/134 chain**, sheets 67+67: all four suffix-monotone input/intermediate/output states occur and no others.
+- **26/134 fanout**, sheets 67+67: when the common input matches both outputs must match; with false input there are all four independent options. The same five-state language is verified in a **25/134 fanout**, with one more real shared site instead of isolated tile interiors.
+
+These are unconditional transfer and fanout devices, not claims about serial closure. A bounded direct third-arrow or output-comparison scout did not draw its sought return. Use actual shared interiors or an independently drawable alternate support for feedback. A large shell is not evidence of a valid return when its actual retained colour proof is already too dense.
+
+Run `python -S replay_folded_arrow_1240.py folded_arrow_1240.b85` using the earlier `replay_strict_rails_1110.py` helper. It checks actual source folding, full rotations and every allowed projected word.
+
+`replay_folded_arrow_1240.py`:
+```python
+"""Portable check of opposite-isolate folding, true implication, and actual fanout."""
+import base64,gzip,json,sys
+from itertools import product,combinations
+from replay_strict_rails_1110 import K,e,image,check,proper,code,P
+M={(0,1),(0,2),(1,2),(1,3),(2,3),(0,4),(0,5),(4,5),(4,6),(5,6),(3,6)}
+WHOLE=K(range(6))|set(product(range(6),range(6,13)))|{(u+6,v+6)for u,v in M}
+def native_slot(d):
+ n=d['n'];F,sheet=check(d);src=d['source'];r=d['anchor']
+ Z=sorted(next(v for v in g if v!=r)for g in src['flags']);u,v=Z
+ assert n==14 and len(F)==67 and len(Z)==2
+ Q=P(src)
+ assert all(not(any(u in g for g in W) and any(v in g for g in W))for W in Q)
+ J=d['mapping'];assert J[u]==J[v] and len(set(J))==14 and len(J)==15
+ T=[image(W,J)for W in Q]
+ assert not T[0]&T[1]and T==P(d)
+ L=list(map(tuple,d['flags']))
+ assert L==[e(r,J[u]),e(*(J[x]for x in src['slot']))]
+ A=F|{L[1]};assert len(A)==68
+ G=list(range(n));G[J[u]]=r
+ assert image(A,G)==WHOLE  # no actual edges collapse to a loop
+ assert not any(all(w[x]!=w[y]for x,y in M)for w in product(range(3),repeat=7))
+ for x in M:assert any(all(w[a]!=w[b]for a,b in M-{x})for w in product(range(3),repeat=7))
+ for k in range(7):assert any(all(w[a]!=w[b]for a,b in M if k not in (a,b))for w in product(range(3),repeat=7))
+ # Thus WHOLE is 10-critical: the join consumes 6+4 hues and deleting
+ # any actual edge admits nine (if cross-edge, share its endpoint hue).
+ # Every actual folded-tile edge maps bijectively to its WHOLE edge,
+ # so removing it admits input-match/output-unequal in the tile.
+ assert set(d['modes'])=={'0','2','3'}
+ for k,w in d['modes'].items():
+  proper(w,n,F);assert code(w,L)==int(k)
+ h=d['owner'];assert sum(r in g for g in T[h])==1 and all(r not in g for g in T[h^1])
+ restored=T[h^1]|{L[1]};assert len(restored)==len(T[h^1])+1
+ assert len(F)==67 and 6*(n-1)-12==66
+ print('native unconditional folded arrow',n,len(F),sheet)
+def assembly(d,B,kind):
+ n=d['n'];F,pg=check(d);source=d['sources']if kind=='chain'else d['source']
+ X=[B[i]for i in source];L=list(map(tuple,d['flags']))
+ if kind=='chain':J=d['maps']
+ else:J=[list(range(14)),d['map']]
+ assert all(len(v)==len(set(v))==14 for v in J)
+ flags=[]
+ for a,b in zip(X,J):
+  flags.append([e(*(b[u]for u in p))for p in a['flags']])
+ assert set.union(*(image(set(map(tuple,a['edges'])),b)for a,b in zip(X,J)))==F
+ assert set(range(n))==set(sum(J,[]))
+ if kind=='chain':
+  assert flags==[[L[0],L[1]],[L[1],L[2]]];expected={'0','4','6','7'}
+ else:
+  assert flags==[[L[0],L[1]],[L[0],L[2]]];expected={'0','2','4','6','7'}
+ assert set(d['modes'])==expected
+ for k,w in d['modes'].items():
+  proper(w,n,F);assert code(w,L)==int(k)
+ print('native unconditional',kind,n,len(F),pg,len(expected),'complete profiles')
+if __name__=='__main__':
+ Z=json.loads(gzip.decompress(base64.b85decode(''.join(open(sys.argv[1]).read().split()))))
+ for a in Z['tiles']:native_slot(a)
+ for a in Z['chain']:assembly(a,Z['tiles'],'chain')
+ for a in Z['fanout']:assembly(a,Z['tiles'],'fanout')
+```
+
+`folded_arrow_1240.b85`:
+```text
+ABzY8000000t4+^%W~T|5d0UNaUdQ9$^Dg7Dy4F~iL1Pp*N@smD*wJfPY(#bEGu!g9IXx^B@qMC0J^7pz<k?Xe
+cj*O?f&@iZFl|o%k^XW^r11`N0W}ONhfO@jvmK=V~b<NvBR;)alp|^n6+|}aGT?ukz>HI#WCX8;n?Fi;D}zF^x
+~u!C%t&Yd&GOhd&GOhd&GN*_Y&_V-b;KyWI$v<WI$v<WRS=pkwGGZM7D@&5z`{3MNBI(t;Dnv(@IQ4>xkA-+C^
+y>r9p>F9XjfH#Dzin8RVO7IHC=QG@S#_EzgnXj_01|LC%ixj`5E14)HowoGZ)Gwt@Wz_8-`PVE=*r2d<aE`vl%
+6o!O7vFYtaX`)k=>%l=yS*RsEs{k80`Wq&REYuR69Kau@J_7mApWIvJpMD`QePh>wG<2%N8jPDrVF}`Db$M}x%
+J>z=D^^EHo*E6nXT+g_H?FY6W*lv(^j`Qa@f6nskB;I+p^Zbr+{%Cf8-tNB;)|k*n7GaaSPnZAN-|JPA@M#h{O
+j@%hEk%PhXLKdx1!pjA27_eq$OaE$aQk$}+<ETx@HunIw_TI^Zp^%My+z!*lDY_t9Iqy_;jy1Z+0?GbzqAB)5s
+`I^e67R3xQLafkb8EE$m+V;yz=q8*(DBj(d_Q`B+-#S{cAYW)-1VXMzYzG_+Fy9DRpg=maAy0CMaQ}B@MMl=p}
+5>M>nH`4H{U$eFpP&IR7YYE4YRVehav5z)Q2GrpYi#fo_rXCMj+$x6L!zDcMT%lcphGXP#xQIht2y`K08H)qGL
+qhu7wXaD?~$5nkWmZ{^{m{5$8}3EximHFMhi*Zm`~okk>meK<S;=T1-rzVs$T(FmB*NVS=9h-{MqX)@|eEO_;0
+_M04<RtET~BeoOWWOAciK(s(n=)|Fe6wxYjGACmxr^e9;Rb<K}A*3ah`cQF^p2!=51Na(8)Z*qs=oz^j3$T5Gr
+epw%B;b%4f>E4+7fh8Lb8BKMuPj7#CDnme@Ut$r4j*G-kNkAx5MU7P8+6+dk6scKP)XXvzzS>j7%WL=M$nTf+!
+fWDFG{jV05RlF%p6gb`v`dcJdU9N3rV5FrG(J*nYai>?iP?BTVzeFhBPnvVn&=%%o(So8}l^Vav|dHMykbH9+x
+qOSlJXf#a()g#86<Nh|MGDFo6NFE!suJ9DWX_;A+4K_hf?}6GmVFJEkzjfO+aURf8#1(Ba+=*CH_VczAxeB8U=
+hc276A*PpHq&vyw+&g}j<JbWI0P%(VZT4#TEcz%MLxjOuHzkj%SJfy^Y_k4S6R{V{>_?!3ZZ?^o1=c@BuZ@z#^
+h{H2ac;*RDlJNwN5)>2p#owH*ziH@iBxS$GyZE=UF7Ai{sjqe5`(8A|Nu~#ON373@re}PP?nKigzv23p>G5Z1d
+RDk+#yN#s+Vj`KXJ~rn$)-v!TgfDxzq_qn4u?hk4LC~>1%7H?;c`ZMW5n<X)?sjrR}`wtX|tiil(mLV2iLQBc3
+ZY)s<l%K^*OrwAxC|!s^!mCJ*}voDQV(f)V{hc>1Lv;6^y2m)C(~UB`p(*q=RNweh?o-MZJ{MzLL}L%H_P?)|j
+bL)zyzdQ!<?xPorp1?>Ukvnl5~(0>Bj5VpMW?r=XgcPd_uC>O70J%tIeW{nMGzf_knW$cyynj4r2C3VzDfm?Ks
+u)RM>YTT7QMCviJmUXJ3(juuEub{8j9lmh`zdM5x$@`NsPI#JJz&V<f1K=l7EwrcnlcId5a(9hbRH^`vPnsl1k
+nvz*9Gpdtz`5a27U9~Nvk}S5xDzSu@oJ+IjT9AoBBMuqb8OZ~47tm~amdYg*|FDb;NA6eq6^CE8HfdhEUypnhS
+KUhGNeYc_Y|yk*ucAD;N|5i!$BZ<zWSn2&aW;rx;Z@=WfZqhTBVdb1Y1RO@0kF;77$^BJycZiYW}LND^Fmg6Q{
+Qs}+xsJ|?q=+JjCJR1TeIwxRcl{D9o`vTA71Q0&(eyHPQy(Z5rtx6ut8&8DS&(R8Cs%}O&w=+E2i41vD~GJAU!
+5-9cpnr+<bAgCXt&hgSaHGTR3?)2los`o4TOXl%7hwL1cM;Ogd&%qE6+fr5Hsyo&znqwqbIS4F#_C9xb!TPr(G
+EBpYRbST=M-huci!3T?4DLJS#jfwoG_kS^}g4q$k#I1G3TL6wmuD%3rYw&4|Q!!0FlKZvN0YDld784&kv@jq&M
+vSG=t1{b<Kj6&x0M#2uQ7@N^Si9vF*Ev8OMz}L`YU@@B_06Mi~gLnn@6EsT)6Lfp5K*N;XDzzu#F|<G%ikPstu
+fnnyQ=+pM%8m@C6|E-z!$BL={^K-R@SR&UkJwV#-(7t@Jna5x7JDfd>+m~mqHGn-)9*KT_s>tC4)@ndE&aK_eY
+}Pey}!BpvRWjbydrd3`TTg9JhkvIm!>J}5=M51f9|f+(zLa}JIgBc*;ild?9Krm3yx((-%-u6dX?gLt;tE&xIH
+NJKRi7=UmFlWl};uZVE^#2zx#6i`4e7?!A~os0;`)L+7^g57l@t$(eUOF4K+l=5~AS<L`8uA{d{x%gxRdXTI1C
+ClELsI)TqNDo(bEduR#@{Qh;Zf9gW+34GK`@^haY~eDA5kD={JiT;AM)kmcYQnI^l`sT@hwqrpJWwZy9`()3f7
+Xo}Jx*yZz^Fiy`@kCGm8$W)RlWF<v56;2!d`048F{z0H-Wv@3&LCMa|%lR31Os(un25w3QhECo!_E=vHTG`cX-
+Z0;bR<(RCJJ|&9s@4{*UVbjN+PLG`Dk+HXud2_Z4!^E{?d5+-oP_}H-huv|lt5SY@1)qd)W6NFz}cMZ%NUut{|
+5rtzLS@Wn-ktA&QmkXsYgmbvyu;$an6_4>%bzb`bmwaq*GmPC8Mg=X3<OYscB~w9%L}2)P({T^k*IXS_N!htAO
+nVq~|1o?P+kG>R;2Axj8`up90rc%3$_^dh;ks2MAcpVHDBpY8@)V*y@51-zrtvoUk}|>REFcRw~(KkWmejA~@r
+tYZY-N)F2v|uaWc>Xpttn|4af)nwB>(e^vr(Up)lx&q?6=xt0<*vRy*~(c$w&0$(KXSxMmkO9^-ax=RiCUDbf)
+v83p#bMs#c;D!~YQUsn!U_0jQ7bNhd2>fn9dZ_~c;wtbGv8DXWJr@zce0}Xhg;cEs&&t3(W$fB(34yOAY$3LSD
+`#R_24)R75ACJ|wks02lS1)D0{^H4{`mc0I4wdUGDiRa
+```
