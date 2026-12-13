@@ -13,3 +13,5 @@ The same old rank-nine (K_6ee C_5) donor supplies both constraints. Partition i
 The native eight-mark graph remains a usable construction. A next step is to use a **different** way for the original four marks to be distinct, with fewer edges or a comparison that does not depend on the same full old colour cover.
 
 Run `python -S replay.py`.
+
+See also [the external-interface obstruction](EXTERNAL.md), which proves a barrier independent of the global edge-count cap.
