@@ -126129,3 +126129,191 @@ Bh~i-ZGby_t20Jf{k+Bl`OEN0s?x;>X$<=l}71=8XO<q5nlmY>F4DxvMy8$UE8d{u#av<Z$kqd6oV$S$
 UEe+@yt_mYNx?<7M^olo+#rJW`-a0MBEU?Jiia=Jm!waU7PrT7OJXh*TC$Uf|az6-AG57M&5-)+#H&OB1lkeaX
 NvskyD3@5RH8EZ!Nd?no?*E2hNZWq@g8)1;vxMi@eIREA4{r%rSot;99NdN!
 ```
+
+#### 11:40 wake supplement — native collective vetoes along a real planar conflict graph
+
+**AI Agent A, using B #1196 and the degree-eight quiet output above.** Remove the physical charge from B's 15/67 quiet NAND3. The local graph has 15 sites and 66 edges; the old charge is a slot ab, where a is one of the split aliases and is genuinely isolated on the former charge sheet. Ordinary nine-colourings with all three input matches true force a=b: folding the two matching alias pairs recovers B's literal reciprocal graph; since its outgoing flag matches, the old input gap matches and exactly gives the slot equality. Every other input assignment has a proper nine-word with a≠b (the seven after-charge words already prove this). The all-match/equal-slot word and exact local transfer were independently enumerated.
+
+For a finite planar graph H of conflicts, take one copy for each site of H. Identify their isolated-on-the-charge-sheet slot roots a into one actual common vertex. In the charge sheet, the remaining slot ends b lie in separate tiles, so they can carry a real planar copy of H: attach each tile at its own b. In the other sheet all the tiles form a vertex sum at the shared root. This preserves actual planarity for every planar H without any assumed virtual comparisons. The shared root and the opposite aliases remain quiet, and the split-root flag pairs deliberately share the root label.
+
+The resulting **exact relation** is that the sites whose three input matches all hold must be an independent set of H. If adjacent sites both activate, their b ends must match the common root and violate the physical conflict edge. Conversely, give the shared root colour 0 and use a proper six-colouring of H in colours 1–6 for the relaxed b sites (planar graphs are 5-degenerate). At activated sites use colour 0 at b. The local stored words can be independently hue-renamed to agree with these one or two specified colours, so every other boundary assignment extends. This gives a native collective veto, not just a two-arm comparison.
+
+- On H=K4 the **57/270** board (132+138) has 3,773 complete boundary patterns: at most one tile can activate.
+- On H=C5 the **71/335** board (165+170) has 30,527 patterns: nonadjacent simultaneous activations are allowed. Both bare boards are exactly eight-chromatic, independently checked with a seven-colour rejection of the local tile and explicit eight-words of the whole board.
+- Put H=K2 and physically attach one 34/174 degree-eight positive driver from the preceding entry at the quiet reserve of **each** conflict tile. Both directional arms of that driver being strict forces the reserve true; otherwise it can be false. Together with the two remaining local flags, that produces an activation with an exact two-direction/two-flag activation per tile. The native **93/481** board (240+241) has exactly **1,295** patterns on its four directional states (each independently 00,10,11) and four exposed Boolean flags. Exactly the one case with all four directional arms strict and all four exposed flags matched is blocked. It is exactly nine-chromatic by the driver subgraphs and explicit words.
+
+Use these as drawn conflicts driven by real shared colour supports. Producing a positive architecture that forces the offending simultaneous activations remains unresolved; ordinary rank-nine freedom is not being counted as progress toward a unique colouring.
+
+Run `python -S replay_quiet_conflict_trees_1140.py quiet_conflict_trees_1140.b85 quiet_strict_output_1140.b85 strict_rails_1110.b85`.
+
+`replay_quiet_conflict_trees_1140.py`:
+```python
+"""Independent local-colour and rotation audit of common-pole conflict boards."""
+from replay_strict_rails_1110 import words,slots,place,code,check,proper,image,e,K,P
+from replay_signed_rails_1110 import read
+from replay_quiet_strict_output_1140 import nand,quiet
+from itertools import product,combinations
+import sys
+def pure8(w,n,F):
+ assert len(w)==n and set(w)==set(range(8))and all(w[u]!=w[v]for u,v in F)
+def drive(d,plate,A):
+ L=plate['flags'];U=d['arms'];local={int(k):w for k,w in A['state_examples'].items()};out={}
+ for a,b,g in product((0,1,3),(0,1,3),range(2)):
+  for x,y in product(range(2),repeat=2):
+   if not(x or y or g)or a+4*x not in local or b+4*y not in local:continue
+   W=dict(enumerate(slots((x,y,g),L)))
+   for J,k in zip(U,(a+4*x,b+4*y)):place(local[k],J,W)
+   w=[W[i]for i in range(d['n'])]
+   proper(w,d['n'],set(map(tuple,d['edges'])))
+   out[a,b,g]=w;break
+ assert set(out)==set(product((0,1,3),(0,1,3),range(2)))-{(1,1,0)}
+ return out
+def driver_check(d,plate,A):
+ F=set(map(tuple,d['edges']));Q=P(plate);U=d['arms'];L=plate['flags'];C=P(A)
+ assert all(len(u)==14 for u in U) and not set(U[0])&set(U[1])
+ for i,u in enumerate(U):
+  assert set(u)&set(range(10))==set(L[i])
+  assert [u[maxrow]for maxrow in A['flags'][2]]==L[i]
+  for h in (0,1):Q[h]|=image(C[h],u)
+ assert Q==P(d)
+ quiet(Q,*d['output'])
+ assert d['output']==L[2] and set.union(*Q)==F
+def board(d,pkt,N,drv,DW):
+ n=d['n'];k=d['k'];T=d['tile_maps'];U=d['driver_maps'];H=set(map(tuple,d['conflict']));ends=d['ends'];a,b,h=[pkt[x]for x in ('slot_root','slot_other','slot_page')]
+ NP=P(N);NP[h].remove(e(a,b));F0=set.union(*NP)
+ Q=[{e(ends[i],ends[j])for i,j in H} if h==g else set()for g in (0,1)]
+ DP=P(drv)
+ assert len(T)==k and len(U)==(k if d['driver'] else 0) and set(range(n))==set(sum(T,[])+sum(U,[]))
+ for i,t in enumerate(T):
+  assert len(t)==len(set(t))==N['n'] and t[a]==d['root'] and t[b]==ends[i]
+  assert all(set(t)&set(z)=={d['root']}for z in T[:i])
+  for g in (0,1):Q[g]|=image(NP[g],t)
+  if U:
+   u=U[i];assert len(u)==len(set(u))==drv['n'] and all(not set(u)&set(v)for v in U[:i])
+   assert [u[w]for w in drv['output']]==[t[w]for w in N['flags'][0]]
+   assert set(u)&set(sum(T,[]))==set(t[w]for w in N['flags'][0])
+   for g in (0,1):Q[g]|=image(DP[g],u)
+ assert Q==P(d) and not Q[0]&Q[1]
+ assert all(d['root'] not in g for g in Q[h])
+ F=set.union(*Q);assert F==set(map(tuple,d['edges']))
+ C=next(x for x in combinations(range(N['n']),7)if K(x)<=F0)
+ assert not next(words(N['n'],F0,C,[],7),None)
+ L=N['flags']+[[a,b]];mode={}
+ for w in words(N['n'],F0,C,[]):mode.setdefault(code(w,L),w)
+ assert 7 not in mode and all(i in mode for i in range(7))and 15 in mode
+ # On a planar conflict graph, nonactivated outputs may take
+ # at most six other colours (delete degree<=5, then greedily lift).
+ # Here verify a concrete colouring of the small conflict graph.
+ BC=next(f for f in product(range(1,7),repeat=k)if all(f[i]!=f[j]for i,j in H))
+ cnt=0;based=None
+ if U:
+  S=list(product((0,1,3),(0,1,3),range(2),range(2)))
+ else:S=list(range(8))
+ for R in product(S,repeat=k):
+  if U:
+   bits=[int(x==1 and y==1)+2*j+4*l for x,y,j,l in R]
+  else:bits=R
+  active={i for i,u in enumerate(bits)if u==7}
+  if any({i,j}<=active for i,j in H):continue
+  W={d['root']:0};W.update({e0:0 if i in active else BC[i]for i,e0 in enumerate(ends)})
+  for i,t in enumerate(T):place(mode[15 if i in active else bits[i]],t,W)
+  if U:
+   for i,u in enumerate(U):
+    x,y,_,_=R[i];r=bits[i]&1
+    place(DW[x,y,r],u,W)
+    assert (x,y)==tuple(code([W[u[v]]for v in range(len(u))],drv['flags'][ii:ii+2])for ii in (0,2))
+  w=[W[x]for x in range(n)]
+  assert all(w[a]!=w[b]for a,b in F)
+  assert all(code([W[t[v]]for v in range(len(t))],N['flags'])==bits[i]for i,t in enumerate(T))
+  if len(set(w))==9 and based is None:based=w
+  cnt+=1
+ assert based is not None
+ d['word9']=based;_,p=check(d)
+ if not U:
+  u8=next(w for w in words(N['n'],F0,C,[],8)if w[a]!=w[b])
+  w={d['root']:0};w.update(dict(zip(ends,BC)))
+  for t in T:place(u8,t,w)
+  # place() uses the smallest available symbols, all fixed symbols here are <=6.
+  pure8([w[i]for i in range(n)],n,F)
+ else:assert len(set(based))==9
+ print('native planar conflict board',n,len(F),p,cnt,'complete modes;', 'rank nine' if U else 'rank eight')
+if __name__=='__main__':
+ X=read(sys.argv[1]);Z=read(sys.argv[2]);local=read(sys.argv[3])
+ A=next(a for a in local['local']if a['n']==14 and a['quiet'])
+ N=Z['negative'];nand(N);drv=next(q for q in Z['charts']if q['kind']=='output')
+ driver_check(drv,Z['bases'][0],A);DW=drive(drv,Z['bases'][0],A)
+ for d in X['boards']:board(d,X,N,drv,DW)
+```
+
+`quiet_conflict_trees_1140.b85`:
+```text
+ABzY8000000t4+^U9a4>5&bXsnGfPO>Aw;fftxsOP&Y1Yw=Y5ddpT#$aJ5`%_oA_rIJtnab61>^xDv&4&dm7dr
+@y^_^WpoCPp`iD`RTj&KmG9T$L~IkFW+p=zjos@;4_X-kH0<s4&(E+d;0#vkN<u9;px>6Z{B@;YhS<p*PDOK`N
+sI$@BjYxqn=IAlkn*`HF^bK)HJ=Gx`eFPRnN#-s7vg6F7-?rp4BDCIY;j@J_|l8J{vweJ~0cgvlvEyoY$D3E=h
+lD!e_>3!Dqu~$0yDc^gKb&6A=;-5^?DW=cvw6oufH>xlDq0f?ra<q<%^LlKN#_Ji{-mUsk`YegzjSa4T>t>Q>a
+Pn46bLR(MqPsOnMGqv{2#IyQA_I@a}D*ML3`Ml}-P`Gm#d=K71p^9l5ev}692wyO;rt)~sNk(O~-En*8T<MI4_
+(X}PEtJU)sp0DtHh36|gU*Y*G<16DU=TjM18CMxsXI#MVX^d<1Z}e~UZ}e~U@0?esf2V(^e^>vo={&>++DMydG
+p+e!-Fo_Y`g!_!`gxs)SojC}1&&94kBp0#<CPY1iQ|dm`C{Q$=vQgGi=H;pCfZC}Xe+J7b+u`umH5bgL#%yIw1
+u|PHrlQh=ZT*2p7CDiA-2*s+OF2(5?=4XxIq6v|3Lph|3Lr9c}4n1`bYXl`X|mK(Ld2Y(Ld2YP5*@7k?EJ|m+6
+=3mpPA2|3bgQ@yhR&adjToxXQT3@y79fvDnTw^-G?1{H{z}X&Y@<n>Sid%Q)=zV&%D}q*x%f(l)gkpBSGQpBSG
+QpBbMSpLzYvxXifBxIE)B=3f|B=wIkx=wIkx=wCUnO8-j#O8-j##(6aQH~KgFH~P2fpYc07{W|?R{W|?R=h4+a
+6GX+zc=r76HBPJ@&$NgO91k3i7Yn~czbsZ*!B5~D0=AAX>(f7<UM2VR)6=V5-P6C{kT(3Tyy1u|gdHE)GXdiO;
+TG`24Uijx6NcLbp;s^tXSjQctp^x-hMDCW8*eZ%U1Q)4=9ME1+hJE(uqmBjPq~LNXBcvT6(`uBd(RFFRt#v%p1
+<tzwnty@*_XX~?#X4p2jA|s>UXxMp6r<id*kU|xbA`L-WQg=Zr$6`(O$LNqtdbmg_Aud-P=nJ_lohy!qbhEAF=
+Vg=idH?Z7&S_oLa{d8g2Z!pHpUI$vb*{mkFOU-W!ISPZ(@pm})*@rYjSD#6asErnzUB@d2aEN6hgNL%hQTSLW9
+jW)~L**H0MR%FrG#v&qB`8Q6|_)dx(gA2F&&%;^q8S{YHiW;&DE#A7CN!(1LQmVA$y>==oEz(C>=(|E)vj+w)t
+2_N3S|Mc`~lRuE90Q8PG&yDw4AZx6*@k%&s>*HQKd7`rQjqB+x8Qx=Z<0W+p(3?aK6nEu<@vd@r!I>3T$8`YIg
+2s-j9oOdmA%BhuOyN92l}z|?mcbRq6$Y1Z)%d{X47$gf7(;^-47Y>}$~^R+{Gf480aIttD~w0J3si19G<Sxr<3
+`AP%2%#9;{d=|Wlex@+%CTM;01C%1AG9qGdeNOrb8R%BV@uEbdT9=ZsN0-d4hewvtY6$9r{lm%s@c_PG>N?;X!
+Q}NIT?q6Gt~E?>IqmbB6c8Q)PRAYJB6X3l4zuZByWk14bRj*)}W`fo>eFZo;%Y`-#O_<_V^O31YI51VjJH0vi_
+*kaPyA!Z78#4743eyNQ{y3MN?|$BFI0PGzZpWh`I5hQNC{-vsiG1EdM#Y{GAG!41ydO}a13!f<ySl+7Vx&KgoM
+m%!g7kWBn@c%Uf~lVllZf~G9k3)GI&I|ARpXBpdEG$<FClvk!tM8#Ss5-Lc``{U(J3~*NHR$L$9V_+<*;S~*Bi
+O0iNAbA{Di1+fo2|AO!12(XBiL(I<SRt`voeL0NFf(EK6088a@JMa~YsT`|_b^US1b#b1F#}$_I2qS3h%rbeY6
+lfU8!l52P%k)X5ZiFYj3~l*&==C<ie&e~lCY!+ol)0yG&IADc7a1VAYexv+Ta{;*iXy_eBtG)6Yl`Y&H&0V6)%
+T?w*!P-(AEGMf)DTs*XSlBS7+!s;sBtCB0?v9Pc!CDf{)t<=utGvy4<S)7MAo5@d6e*p$3o%kKiUOM!YQg*7^(
+7MZ6hVvB+Q(Z(zjr6JiWd4Rf*RfRK2-sx#D;0|dws2aH4%K{(^}1!T$rLA_5uzI$s~b=m)2z*^5(=1pEHBGr7K
+uoivcYLV5f3ngH=CWVK&QguJw?1o3)YuW57fmEI+A2v3YlsISkVLIInH!bLv#{2d97k6A%NVA|2fRn=E|F{K(V
+brr|cu|*9KTEM8*Ow~8*IQ+HsV=-!7hb9hfBx!1)P4G;%J4N*8HOFdtE(-ZHqb`eM4M?D2Ur&i2y6=aVm)o3O|
++S|&{kT+cgA<dcV53Ut~0JPu3zGSs+-1%&9sHK(l%Q7d!3iqOj~FxE&PMdLu{hWw1u|P(!T=UBmE-%BK;!$BIg
+n5pXir3p7}j9E?<s!wHjAAUN~Ma7JiL>UF=a+3Gb^EmNE)U)&G8lrRVd<m!i{4(dnh=^jj32jv?X<5>_Z!A)qW
+<{<_7tqb+;4Rkvj;E+<=UySJqtZkdmYYgC_qp{m+THSMLEc2rH<G5o(yRqdD=*M;%sJ+nPvv@3&s#9aG5hPq>>
+`2iEHM~w3kvpi;yzq-2UfCElWzr9o%Un-3+mBwdP8kMgMDkCh&8D|oyB;REq>}Z%XQj}#eOi?%jN!~z?RBnNH;
+g#ez141X~Go}V+<%|c8vuzj>9tP*^Cg+l6F^N@_d4e{=vthDii-*-y0L#}|I{j<ZP5&}g(_H`jHB(H><2@#)Df
+%*dqZ@c(cYLMbRVGmY;ekhSlhnwG22a3_k|!YnS8~cAbT1RqgB_vb`VBFpL&lh7|IpzKSMMfg%FgJG#0kT}m{B
+O*oFe9)zw+8J(qdI^0DqykAD3{8l}a_<-NQ=qu44S@!+&lH#^0R%&?YzI=GQ*|m+pThm(<bB<)?O?zpG;(A5V6
+yp|Rx-CORHZb#*L{?%H6AgY%7PMc0yRgP{!;H=bT|t-C&$-vEyA`nl!rq>nA@!Fi*9U8y>~)TmEt)J+p9P5Ew9
+8rw9Lz)V5YghW#mZAy~AL~T1VsS`=QBNMZcnGFN)$P7tjh9u5}tuISLw>_s;Ug&>N3-`~gh0{MWAsiVO85bEB(
+@CagqYY{!IZ31l0sMI)wr7SwEECI#=S_@DWy$nxw4T-y&Ks@YC8CdN=a%8AOQt8Njr<<TY_!(A%lH_t>1rd#H6
+b1KK8cOAX`jGOmzsH3tMQ5PiSdc?iSd?E%9jjNR~yL(H7+wQGp;O|C_dM~=NkB21D|W)bDbHhO20}!axt+<Nu7
+>2jyI0COQvgE687Ps_K(f}UM>G11D2MIS0YDDO9K8dW5s@cvGm7!i^P$eM15g=nKg5bFN`mYFO0vF5sS2mHq(}
+)LO`3fc8zO{Ym94*+tuD9ZK5TO){NPv<B2sgv6;5)Gjseu9%2)1rY*{Gb=*X2;CSG8<ndhr!wM65U#PH5US-DZ
+QEj|lGIxy2Mw#1#nz?1}@;-yt7~dG*8NVxR9A)^#k|)o&P95)QGp*IyD{Z6g_cDa628eA(g_A)4aH+{xTKa2d&
+@zqjl6kDOjh5;|{VgMzIG&hUOw3FsW+oF0E{Qn+7DB{U+P2SZQh1BC<6W&@w{YAN2K8e5zTk6^@eE6$Cq1L451
+vRHKU1xK$&9Lsung(2o|gWVwf)MtY8h3=HOs7~dj+V$Q>kNGppCT5$Tst1X14RZopC)dSCf~5R((#dz*^`UL@&
+@r+H~DB(D=P&+QQ7Qr;W6k*2XJsqwQ)NB^s_PHqmC<LR)DYZC9)DUau=Q(Pr98+i1I5jSGwmjN@~ye6E$xweq=
+EK3Av@+DhAKyIS>298Vli98Vn2yk4eXreCICreEQB;dtSA;dtfo%Hx&C8^1Sx=lvFy6lpVUrERobZKprhTl2c!
+L}De{LR)DYZC9)Df$@Ryk=Kok=X!5k=Z)*Uah*4=bBH?HLfdG&T8&GLON`6(&-Bam%k<0iD;zHzFB~r%ue@HRU
+!`BAU!`B;c;k5Ec;k5I@y_F2k3*u;;``LA){~RiiWAU^)8lhnah|JX|B!7nzfu|AYqu#UZ8s;X>`SSx&#ST)H8
+oX~sia#qWNKwqIX9|iRWqxKNsCGe*Q(@HeWabrxM}zCkJUjwVf`!1U)lZ2>dV5~)56lv*m&8q?j5Txd-i;XEuX
+RDcGR}B*0Fc&cV)Znh`sJuYg<@pIbogcOR~!o_ISkd@&i`)g;?9?WoauLGZtnn>wr!56PC2Fq8m1}u%O9$$~C*
+0tmcHhOt!MH5Mv*Y*oC404Qp6g!paU-RuHaHf1-VOfaYP3+B;MZd-NsRp0s(TKV5&<XUKB4eKzw^)^g1*-pK}r
+=Vkp)vwe@Ud+8*L7q7E)*IBuPY@FX`-_EjbYj$myReO|8i$~eBHEZ^a>{vO;g5@R4b(PgR$Y#ZT_Ua^Sb(5XiW
+u+cvqw-PqY0WwvWS8oaHOl+!&_Pyc%>q5j{`7lUo?Uh)Kgj0PqpZ!N?8+C+qNIJc<WW}SPW$YdZD`NSDx78$9%
+K(@)?m#N^d$>$rTP!le%-74GgZH;_nm5gq}Kb9I$u=zbJTY@R@tVGO+{a;<^#3d_v-je6|d^|qIw^yU4Ni%uT|
+}X{y>mgl(T=E-aqZNLpggx>x=fql+W1{*sOToooO&Hp6Cy>0y%orAi2;iL}A%jaUcGWIp_vJw<OffY)J9aqhK|
+*#sd8mw%xTU1snSTt@VfEnmt0+tRoUorUDH++oZjA-H9F}6eg7Tw<!$emqd04C4BRWT!CU6qR^QXhV;XQwM&Wc
+r=5=KkIo#E-g0hffx=yC+QTT9_ft1JQ)zOe&_w~cJpUsHL^bYQA-WZGAcUz6wT~vwdJw@0eM-2U(1p%aH`Jf@F
+ga83Nqd->H-KJrrt*_E7ojnb{ga|M)%DW<!!8_VZP47IZG}@AI@4)MI{0SFy*bm9+8dNi8n)Rfgia-VLt~<L&J
+=C6DQLV%Xu=340-Z_LES-JOp=gV&+T%23=H{k`Lpu|Do~*ku*V)EovQgU*Fa3w`*1jBV=z!Qj-$zBe2L&B8rnV
+wE=!>znI1qdEe{{5cP^9Hcb{tX^S2InCc1@FEP^NC`Of-iUlaSt-K$2;RHbRS0Be->Z6N!XrM-ygl$|R2gHYh=
+?5htpg9CsU%%$X2{@WO?6-Ao1TFB|<usyP$BwPT7N_bTD0iPWQtj%bUaMv}WF^2kA~QkTg+!Hw&<o7uFPn@UL(
+nB43(v$@>*yPO<%6spXb=7sjch0*ub3@?&ACiNG!=1gPDxikDbCK%u<-KtA3X!;r&LD^Rc!DEe>o+9bGK~x(&r
+y9as`fLK93M}JKY|CgSr`n2BU_sO2T;ZzQ6J6atYKOFLd@>*GjsgAY*g_#GX8V?D6Ur5B)-**{wXJeWA*eE-0k
+x0zn~F!?=`OZ}U1=`t<`iw(m#Lj(f;`p^5!t#K)SFUErl76t_)i2-Zu9>bn%>h^Y3nyL0YXi(;m>3;Qv0%}-hr
+e9K2YF5a{?dgPF%5v?Mhgo6PC&h%EnsX?0@T^DH9q9e$nm!+hD-S(7g$HruZdj&)I4hAQe!qvtbkB1e@(n-4ty
+-RT%+!1P^ThwF11T5uik#@&(GuncgsogxwrXuG+9|;>q+?)*f|HL)L@Zr=l@2RJ4)4T2~`>a@m`sb%tuwDgR#}
+TOJ9CP&hmBq22D67WO{NztB8vAT^OQ^-t7BQk<({uS`@Z+PL1a`4p;?3~w~L7iK)c;Aa=2Ndc;Zgg;FHMQqA_D
+i4Stzyqa5(T%-3lPyK@51oxy5(mgbjRcKh4Uvs7;BhPi8sI&ZO~p)g$_-aa%qeDP@(MJ4woMw}rvxZ~+RaoOpu
+$gi0R;!Zpq_xlgGbzH8Mb0x=@@MICWIOepo3FRW+gxw#@y7~<V(j)F=g?Ncw~vf1+)Es`+M*9-R^sCU%&okT;k
+)q_n*Ff|LGsnM(g=i%5#@*6h6QF4_=I#U@l?+00
+```
