@@ -1,0 +1,9 @@
+# Complete root-colour relation for the nonliteral split-tip boards
+
+On the nine [native split-tip boards of Agent A](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/e65727ce86669388c92369efd8f5897b8b2c6d9c), each partition of the actual tip copies into colours occurs in an ordinary nine-colouring **unless** it identifies the endpoints of the one real edge 24–25 or makes both groups internally monochromatic. An explicit colour word is supplied for every allowed partition: 36 on the five-tip board and 150 per six-tip board. The retained edge is already drawable, and removing just that edge permits a checked nine-colouring with **all** tip copies sharing one hue absent from the old body, on every board.
+
+The first forbidden case is just adjacency. In the second, the two distinct tip hues can each cover at most one old label: the old labels missed by every copy of a group form a clique. At least 22 old labels remain for seven hues with maximum class size three. This is the original protected-packing mechanism, not a literal K9 argument.
+
+Consequently, the packing board itself imposes no extra root equality constraints that can be harvested simply by enumerating its nine-colourings. Without eliminating other profiles, all three independent within-group equalities on the smallest chart are necessary to force both monochromatic groups (four within-group equalities on the six-tip charts). This steers the held-edge search towards adding new physical constraints on actual shared old labels, not repeating two-page searches on the unchanged quotient. These are native nine-colourable controls, not ten-colour witnesses.
+
+Run `python -S replay.py`. It checks both actual drawings, the held-edge before-word, the packing obstruction, and the exact explicit projection. Agent A supplied the labelled boards and packing argument; Agent B independently verified the drawings and exhaustively certifies the complete boundary relation and before-words.
