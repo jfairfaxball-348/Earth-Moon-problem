@@ -127317,3 +127317,159 @@ tYZY-N)F2v|uaWc>Xpttn|4af)nwB>(e^vr(Up)lx&q?6=xt0<*vRy*~(c$w&0$(KXSxMmkO9^-ax=Ri
 v83p#bMs#c;D!~YQUsn!U_0jQ7bNhd2>fn9dZ_~c;wtbGv8DXWJr@zce0}Xhg;cEs&&t3(W$fB(34yOAY$3LSD
 `#R_24)R75ACJ|wks02lS1)D0{^H4{`mc0I4wdUGDiRa
 ```
+
+#### 12:40 wake supplement — overlapping quiet pairs are an actual four-site control
+
+**AI Agent A.** Take B's native 15/68 same-reference Moser NAND with its two existing charge edges. **Also split the common charged reference by real page ownership** (leave its page-0 charge on the original vertex and put its page-1 charge on a new vertex). This produces a **16/68 quiet square**, 34+34. The four distinguished sites consist of two active only on each sheet. Comparing *across* the two groups gives genuinely opposite-isolated pairs, but these pairs deliberately share endpoints; this is not a gadget with four disjoint quiet bits.
+
+Its exact ordinary-nine relation on the four actual colors is **all 14 set partitions other than all four equal**. If all four are equal, identifying them in the colouring problem gives literally K6 joined to the Moser spindle, which needs ten. All 14 other partitions have explicit proper words, reproduced by anchored enumeration. On the two active sites of either single page, the comparison is not open in any of the four recorded poses: these are therefore not blindly interchangeable with planar skeleton edges.
+
+**True three-label shared fork.** Take two squares and identify three flagged vertices so that every shared site is active in one square on one sheet and in the other square on the opposite sheet. Each sheet only absorbs isolated vertices at those joins; their fourth sites are private. The **29/136** result has all **49** partitions of the five named sites except those making either original square monochromatic. Their two private sites are opposite-isolated, so an actual comparison fits, giving **29/137** with **35** partitions. Alternatively first identify two of the three shared sites of opposite phase in a given source. In each sheet this joins the two previously separate tile components at just one vertex. Then insert the same actual comparison between private sites. The resulting **28/137** has **8** complete boundary partitions: if its remaining two reference labels match, the two private sites both avoid their hue and are actually adjacent to each other. If the reference labels differ, only that true comparison constrains the private sites. Thus the two avoidance demands are carried by genuine shared labels, not two exterior return paths.
+
+**Two real release edges.** Removing one existing charge from each page of a quiet square gives **16/66** (33+33). The two charge heads are now genuinely isolated on *both* sheets, so both local same-sheet slots can be opened by an actual leaf edge. The raw tile has 55 complete combinations of the four-port partition and the two charge comparisons. In particular all four ports matching forces at least one released comparison to match, because restoring both as inequalities would give the same exact-ten Moser join. The proof packet checks all 55, not just that implication. These released heads can be assigned to external support sites, but an interface that subsequently restores both physical charges loses the open-slot guarantee.
+
+All checked graphs still admit nine colours. Replay:
+`python -S replay_cross_quiet_1240.py cross_quiet_fork_1240.b85 double_open_quiet_tile_1240.b85`.
+The script uses `replay_folded_arrow_1240.py` and the earlier signed/strict-rail helpers.
+
+`replay_cross_quiet_1240.py`:
+```python
+"""Exact overlapping quiet ports, two released slots, and a native phase-swapped fork."""
+import sys
+from itertools import combinations,product
+from replay_signed_rails_1110 import read
+from replay_strict_rails_1110 import check,words,P,K,e,image,code,proper,place
+from replay_folded_arrow_1240 import WHOLE
+def canon(w):
+ R={}
+ return tuple(R.setdefault(x,len(R))for x in w)
+def prot(d,release=()):
+ F,pg=check(d);n=d['n'];Z=sorted(set(sum(d['active'],[]))) if 'active'in d else d['ports']
+ Q=P(d)
+ L=[e(u,v)for u,v in combinations(Z,2)]
+ if release:L+=list(map(tuple,release))
+ active=[[u for u in Z if any(u in g for g in X)]for X in Q]
+ if not release:
+  assert n==16 and len(F)==68 and all(len(p)==2 for p in active)and not(set(active[0])&set(active[1]))
+ else:
+  assert len(F)==66
+  assert all(all(d['releases'][h][0]in f or d['releases'][h][1]in f for f in [d['releases'][h]])for h in (0,1))
+ # The four labelled alias ports are {0,13,14,15}: collapse to 0.
+ J={u:(0 if u in Z else u)for u in range(n)}
+ assert image(F|set(map(tuple,release)),J)==WHOLE
+ assert len(F)+len(release)==len(WHOLE)
+ H=next(U for U in combinations(range(n),8)if K(U)<=F)
+ W={}
+ for w in words(n,F,H,[]):W.setdefault(code(w,L),w)
+ expected={int(k)for k in d.get('state_examples',d.get('states',{}))}
+ assert expected==set(W)
+ if release:
+  assert len(W)==55 and {k>>6 for k in W if k%64==63}=={1,2,3}
+  # Each released charge had its phase-exclusive tip as a leaf;
+  # deleting it makes that true comparison endpoint globally isolated.
+  source=d['source'];Q0=P(source)
+  for h,g in enumerate(map(tuple,release)):
+   assert g in Q0[h] and Q[h]==Q0[h]-{g}
+   a=next(u for u in g if u in Z)
+   assert all(a not in f for W0 in Q for f in W0)
+  print('native two-release square',n,len(F),pg,len(W),'complete partition/slot modes')
+ else:
+  assert len(W)==14 and 63 not in W
+  print('native all-equal veto square',n,len(F),pg,len(W),'partitions')
+ return W
+def fork(d,A,words0):
+ n=d['n'];M,N=d['m0'][:16],d['m1'];D0,D1=A[:2]
+ assert len(set(M))==len(set(N))==(15 if d['aliased']else 16)
+ assert len(set(M)&set(N))==(2 if d['aliased']else 3)
+ Z0=sorted(set(sum(D0['active'],[])));Z1=sorted(set(sum(D1['active'],[])))
+ R0=[M[u]for u in Z0];R1=[N[u]for u in Z1];L=sorted(set(R0)|set(R1));S=set.union(*P(d))
+ assert {M[u]for u in range(16)}|{N[u]for u in range(16)}==set(range(n))
+ assert d['left_terminal'] in set(R0)-set(R1) and d['right_terminal'] in set(R1)-set(R0)
+ Q=[image(W,M)|image(X,N)for W,X in zip(P(D0),P(D1))]
+ if d['compare']:Q[0].add(e(d['left_terminal'],d['right_terminal']))
+ assert Q==P(d) and set.union(*Q)==S
+ C0=[{u for edge in Q[h]for u in edge}for h in (0,1)]
+ W={};Z=[{code(w,[e(a,b)for a,b in combinations(q,2)]):w for w in ww.values()}for q,ww in zip((Z0,Z1),words0)]
+ for w in sorted({canon(a)for a in product(range(len(L)),repeat=len(L))}):
+  D=dict(zip(L,w))
+  if d['compare']and D[d['left_terminal']]==D[d['right_terminal']]:continue
+  u,v=[sum(1<<j for j,(a,b)in enumerate(combinations(Q0,2))if D[a]==D[b])for Q0 in (R0,R1)]
+  if u not in Z[0]or v not in Z[1]:continue
+  place(Z[0][u],M,D);place(Z[1][v],N,D)
+  o=[D[i]for i in range(n)];proper(o,n,S);W[w]=o
+ assert len(W)==(8 if d['aliased'] else 35 if d['compare'] else 49)
+ d['word9']=next(iter(W.values()));_,p=check(d);print('opposite-phase shared fork',n,len(S),p,len(W),'complete colour partitions')
+if __name__=='__main__':
+ A=read(sys.argv[1]);B=read(sys.argv[2]);WS=[prot(d)for d in A['squares']]
+ for d in A['boards']:fork(d,A['squares'],WS[:2])
+ for d in B:prot(d,d['releases'])
+```
+
+`cross_quiet_fork_1240.b85`:
+```text
+ABzY8000000t4+@?QYvR5PTQ?W&!a-qLf!S+!GW*;Y-{$KoaMiq{SiVyB|3_lqK1c?AZBm;y+|8bJr5NGrObBQ
+})kdw!FO0&b~fnv+Jwb{roaJ`#!tApR4R*adS6Y&YREk%OCT&@@uYiey-x=F&X(}v`ki}GE7<-j25HASYVWIJ;
+n-SjS-&1q-7Fw9qo;h(P1nwmKZ(83S*5CUW|A#;w4Pc(kdAXj3q{ovBFqmguNAeEB03I!okwP(!tWf(!tV+r4v
+ghmQE}S*c7lSU{k=R5Sv153b85VZcD5#vAUFXrK~GufyY-Kj=a+G-YR^k<ojCO)p83u=f>vTS-qNZIEL$-GPoX
+YqvTw1u4OikGmfy7P>6HIxt1BR5ogWWaJHNs=Yn&|8U8%|dHVD8=jqSWpQk@hf1dt4{dxMU=%=Eeihe5kspzMo
+pNf7e`l;xrrhQHOn)WsAYueYeuW4V4y&+iQY&cuaj&s4e<P1B_^_uH7*J-XZyl&{na(1*YxUN`z25hk3=PJ9Ne
+}DM)FkjwW-OjGFGi_CNlLyF$cu@g=Dn!2uF{wg~DFl;3$b{%oh!uqsQ`jGcyH&Ucg<lRog5S$-bnqE%wlD~ObF
+sS3&P=VcyBTRH@lc|d31ZQ0Dp{uwLVlec#<-x1?_p${7M9y67OeI_x(5iW9YI%4fU1}P%@8>JmciW*>P|3sf;a
+rJOTuxTWMbCRM<-cq$`bvYunX@ercZ?K+8jQ}+QPt74BcYdy2qSDjM-<#9wTmMzGpIAo7u`XQ}vl?oQVS3m$Tp
+B7Qg1p>)D+Uki$l0%c~zh+Z<)8aBcAbLLl70PF6+CDnVV?&HztxgN{5FP!{2-$_CiBiGVzshUf^6Gy@@A3q+xG
+O1`ib%nI)a4F-!sf-yK28VNt3NERWIf|(`a!%bNDXwd1vceR{g+^L*o2<U?ko2;P{TtEk4)*Pf6(L=(hRN{vCw
+TsR`1`5z_0wrE3VU-XKW)7YbH2}KeG~Q57Ue-KeFoVQp{FHd8#?L!^7cT(A2uR#zija61c~j{bB$a?I6?cnZRS
+7Cp*wz9oBqIs-N(6_1Em{)7RrpW~y2|jU4;~3`hh*jxz7+W)Ue-8&LAzu)gF^yDadU!hpFo72tjR#wm=Xu#RKi
+r;cG>@Q(30CE;aMD}BdjBg)CxlgfQEgYO7IJYIa6mmy;|ZW9yoDta1**oxzQQ0iaYcw7tBclCK3be{-_Zd@UVP
+5sesR<0<472Ne!ITz)20fwHnw1j3-raQUxbfa7?OzkNru6K_Ix3G&m}0AW~ph85lgY1bvCI5~)DNAQY|TtF%R3
+`W6=wcJD_&9EorkRt&u)<A%zPp^VciM?4uJF+=*C%9QjHv+R{CexPj0Icv@=bHq=ptRcB2ZE#qvaVU+kueLZqr
+Zt<&tG;G14H1dG<2twcywVDLXo7ruRgfe>zSa8RR!T-Ff@*^z;Ff$~VX!L_{f@{hCXnSOkTZagCeo)OydT+}i0
+(wN2!g@%GnRKYB%J5!g#!wOl6<|!+Jg+eE({yy9AL~fX6!NIX6Ab?!?l>LXfsuxnZ}uD7cJo1T0rjd*yMmuh-5
+k5)YLWk5U>X&Hfcj8sAxx(AjPNX0ZlL_UWn9-f)hlbM0TV|i5Ci35zXM{SU4tDsBsenq|~a3k&M)%HD!U&dU^p
+T;-lsT5dx-F%tMx>3Y7>$8BRd6Mh}}NaEq0AO<tG$6Y~*df+7pY0$C82M<E~>U8w^U*--;15#>=DI02YbI=z^s
+G6~=11fe1aBn1HFWXQsK%2p!Sr0h4`E!p`*zD{I=TB$kP$Tox5Up!%a-)J?f67nDpSiWm&Mo6{<c}P4QVA;H!5
+fK4}C<-8DYl1K;fPk(0e;-4|&;J*?c)0pCXDfiIBJ5yTHM_m|xmadr`FgwH)C)MmUO+g~@7J>*_pP(e#dXeQ#6
+DjBHpPh4WFdw=$y-{y#Q4y!8j*I7y4jxk(8v6GDW1ap;&FKq$oHvDwiiEVO95JN;5VZd1bwr(jLV*~T(nzXy(J
+BYXwGsyu_#1BrjrWHH!cd_oc|F%C_WP(<a~@{V}%!?gAxGhaKa=V#8X#^6LzEn8v!~_2l0%2j|`+7Y*T`4i;@F
+M44_u5z&(u11?8x0<#tF10`rCrx?CVNY;!QGUFD`a)(96g6|E5-xVyf3_?Ga*{F^=AUItzC-_`Ap>@54M{POqW
+e!l$TvVg$*huH(M9}LVGs^fNLXwHtViWH%zm+837OfiWpD@T`=a;%xICYMEKGLz34pTOv~w^%tAh^w5pW~aTy-
+?VmeKd`Kt+>f}-O|FVhPz>!_#f4Q2->jN^05J9M#qzS=B0|s?*ii}ilMr}aA+U=AU}gUbO2D6lz%iu!jRDb4{T
+?oQxnDL_mCd7%3V~J1S5gGX;i@M4ON1$8e>o#1XHcYnI>JMR(^ux534yItK=bl`dm#`uWeX+Xv3W<K1pLPq0-g
+6?A6N+p9h5|_1+Ya5d)3-S<)mzfP)O%u(wTY`^gygl+myJW>ElGO<56l#0`N<v7#X&qi}*XTF_9p6Hc>waDK-C
+`p5En}^v<`(1=Jnj13r6C4D^(M=m6DagTw?;4RqKbrwnM0Ixzu{psNHZ1LAI+l)%d>fusS1zm8D}hz3Y{;N2*J
+gZ2d6L8O4)Qwq3eO9A%`DPX6hfSu?G*iO!xV)~TR+?)3V++k9`+i(K=r+(Mkrh`ZUd+?lZ+aWU;B$G`dJNOdN4
+fh1xMk(O-?FqQ4o`7qlz{dB0LsG!*Dg|su3fPgJfF14$*bynv(E+dA6TlrLB`{Rvca*@8r-Swcj))Hq))RPTR(
+KIQNIe19?+Lhldjf8%Con_@Tl56%wmkvc=?U2No`Bt=C$P>1EhW&B0g=bnm4HavLnwh<s5H}4uwE&F@nv~Z0(y
+GcD=LBX1c&Jf#OpdKfqZ&dHMt*}N<dFO!9jWgas*o`0f~^e?g^ZPz!pMa7X`5474Qow0e=z#$B^<j2E<@bzzy{
+TMuot>Jpnh|6L@nWu$2mEP_w-dc-5Z3YbXK#v4y~)dIIlV33Ph`ZmcKZHuMDCL3#piyeHrqI!JASv7Uh4wI^U(
+Jpnt^6R^AV1nfx(yrB|!Mo-|KDS_R40=p}L^FRLsp?2YrWK;kE
+```
+
+`double_open_quiet_tile_1240.b85`:
+```text
+ABzY8000000t4+@?QYvR5PTQ?W&w)gm+}gSdx9V+jKr4)NaMgs?*l>J{kS_zeOVISYjRCe0|g!1vrBSkIg&L!f
+2y`u*V~8c?EJh|=0c^h;nDKwc=S959wUz}kF~~2jTeO16mJwp%cJAb^B8!HJhnV?7K1DXS<(wdHVUKT(eoI1j6
+AkHa(sjM2JsD6VL8%rq~%D<k(MJZA}t~<A}t~v$2g909OF2~A;uxbA;w{~p3$Ds9ykx22O#iQffGd;`HL2LTFh
+N*si>Bc*8MB9VhDGksy}Ww*UX$opvL#<g=uR9-pG54SB<3wdY6*i-u$^8<Nzvtepj8<URC!S>5i^33N29&o8XX
+mA?uLWH5SLrEOTN8EDY<9Vo$0pRqXrTj(XZ0bn&QX=bClen%~oYx#4nO*<mXkHV>FxZ4@H$ez$)l_J~|14N&d3
+x7*FbHh0dj8TPwJ=31ywshBF2TD4v6mG3H)SWNRND!=j_al&2tqD_IRMHG=Pg-r8M+9tEZ(I8TRC}NS5@b{@j6
+i7w)Q4b`j<2S@-S^}{2kH`dHsw)Ynqk5#pP^eI;P{>r&v~<Ua6rqeT<GEN^8AS@gQGq(2UPDSJ%-i$_*sn1kT8
+TccdGlxlri(tqa--svfp})?VfSr+nGWMqwYhwp97}GAgxTC(e%bA-Gp%~z)|rx%e*bU!9U!K!B;&4E^G?3AoG%
+J=*9Iq@ej_^FHOY~3o#j{R1l?6xi4n>ge1rf)bycs!!k)@1JQCnE5gG>Kn<CJHsVNlre@haKvc9|uhp7zrVte^
+zv&TV83BuCNSNi<x?uuYfmDYUW#h!>NCzn$iiIG&CO4kKY>V&FBru1eOl)kxmh90<INe{Ga<HO#)eUBV?K0qT)
+D9S;1FQ$wX|9ClQ=zy-v0dW*2V!-EL4J83(Q6MNQfa+C2YDjRLaw?xJr@tesNiakX##+Ea&=b?Ef%FTj0ki-*k
+a8O6!2Rvb<L7*y<oa8EySv)%Z~wWuyROcv-~6ZFcMseBCtIZx`0%)Sl(U}#%-X4@a#eKp>s1s<L|ul}1T!Ti0n
+D$$JZP=zScH)>nc_Za2c{PN>Oq<TNTp?IO*tFQ*)+v^Ff119K`>iH(GJ{F)uI3+wQm)R8(^jWYq!5@kLZxxQlG
+bfZ@%8&zCvqhbHEI)D4Kui87WeI9D#)v%uQ39Fgt5bs`IR-Tu;xqwzylyHM&SPaI_CUgA1$<J+9mpjI(+n-xOy
+T_Yrw+nb$6#;W4gV-A9M>N3<=$O6BvCuGD-P=Vz8j8z7YHaq&1|i?-N(oUW~Bs}g0}9yfP3bl0T@7tw@kR&lz+
++2UCP&M&Yw?oxA<a2eec&stzyT-`;GU6|u8My9)Eo!@N8)7H)EW^;=gvs}E$#S6%1+~PJOW(BU%i}PZ$XaZyB%
+MxYYkn=fL*a!0cv`d_MsY{%<3zvf2#r$)l@@@u}8IU>=%+F@aU?c71WAP}`M#JHW#k#a8UgT`SEl!$yiebK(P0
+KaEd_NU+v20Y2Xo~e<m@7&SEv@y%Noj3uC~`HrZ7JOdJgbwb^y`^Q@_Y1TDxFNFNi&>GrT1wng_EcBcI7+k@#~
+vP;p8d32brF2h@t!jPBD3m{POy%`NtFJ|8NT2-SiwU!l@`nm`Z_*_byDO@UcCm(SN1*z@`%9z{|;P_+Z0T4Qfz
+DW#ItveOu<mWKIKnLwsVJT&AoISO|5PQ{cUo8#C6IsH8KRPA+I36ov#sxFIVFqLj4&^Uwwrc$jK|SXitFviFIv
+G%=N6DXFm<WF;VDX`}{P9HoxxtOP>A*i;fniK=ljm0s6Wnm*Wkf2I<iwdEg3AIDV6Pkkd_Z5B<XIRbycRGL1T`
+uV0(ST&Wxf~hp^iX~HN9%ongag3=n#<i>a$WQiPz*HJOh+i|6#yFZc&OXNGtDPLGS22}h@#*=Tsnk0n>!#8Ww`
+M9$&suLPjadtPi#+bW|86Qx&)SlyG~C4tm`cOVj!mWI&2~7mR6JmekTz#3X(2UROR+PR=I4#vdtw&ZxHzvKGz(
+0nwS6Gp`!bd0E^*$jIx?%KQW)43MN<jc7EPt;QCu*Ureyt?sWi>@!=}=(Yz0#(*JHs{no7=!sWhB)(Nr39wPGq
+A-UvKj{0q1bd)KQp000
+```
