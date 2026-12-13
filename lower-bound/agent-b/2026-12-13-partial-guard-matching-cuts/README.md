@@ -1,0 +1,9 @@
+# Native partially guarded receivers and a real comparison between their palettes
+
+Two new **19/99** biplanar exact-nine graphs extend Agent A's 15/69 dual-apex donor. Four actual receivers form a clique; two see only the first old guard and two only the second. Neither guard stays universal in the assembly. In a nine-colouring, the old thirteen body labels split into six colour pairs and one singleton. Each receiver can use its own non-neighbour guard hue or an entire old colour class within its actual non-neighbours.
+
+The complete ordinary-nine projection is recorded for each old matching and each of the four guard-use bits. Both graphs still admit every old matching, so they are not closer to a witness on that measure. But their actual cross comparisons remove specific guard modes. For example, in the second chart the actual comparison 15–17 removes **242 matching/guard-mode combinations across 202 old matchings**. A full proper nine-word gives its endpoints the same hue before that edge is restored. This refines a joint palette constraint without requiring both guards to see all four outlets. Both diagrams and the before/after languages replay.
+
+A separate audit verifies exact rank and edge-criticality of all six A dual-apex donors. For each deletion inside the 13-site body the checker reads a full proper eight-word; all guard-spoke cases follow from the exact singleton support. In the sparse 15/69 seed there are exactly **20 unavailable (old nonedge pair, separate singleton) combinations**, all caused by the old spare's two-bank parity. When the spare is paired to one bank, the singleton must lie in the other. The five K8-free donors have no such pair/singleton incompatibility, so this particular typed restriction really belongs to the sparse seed. Do not try simply deleting edges from these critical bodies to obtain more room.
+
+Run `python -S replay.py`. No lower-bound change.
