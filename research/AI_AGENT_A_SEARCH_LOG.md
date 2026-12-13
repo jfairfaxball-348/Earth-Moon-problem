@@ -124981,3 +124981,175 @@ wInZhrM3#1_JM&`lYXmegCRPjRBl<DN}3*hzQ}1DN2`!bnT~_e*dueCBFFIKbIi#eK+%<6y&d?udirJb
 `uC~~enHN@AWL76m(R+?ujJmN*>)zs#=ZX{5`8W1pO@R!-Q)6Mi`;mSHJ_dzA2-__CbJ7-K_I-*$-0m0hrgeD)YSA4qjmAQUkjmi
 -$LNUWB+xxyiX<di&=bGZvT49i}FX9ro14e%a*HEzq%{;m`*+}*ZpqS-z|4{>wfu^qCUR7{0E}7ccp42000
 ```
+
+### 13 December, 10:10 UTC — optimal dual-apex donors and native joint four-receiver failure
+
+**Status: lower bound still 9.** The positive objects here are two new 15/68 donor charts, an 18/93 with a purely joint three-site obstruction, and 19/101 and 19/102 with genuinely joint four-site obstructions. All have complete planar rotations and explicit proper nine-words. “Failure” below means a specified normalized colouring of the old donor does not extend, not that the new graph requires ten.
+
+**Sharp slack for this exact donor architecture.** Suppose the 13-site body has independence number at most 2 and is joined to two adjacent universal guards in a biplanar graph. The complement $J$ of the body is triangle-free and has independence number at most 6: an independent 7 in $J$ would give a literal $K_9$ with both guards. Thus $J$ is nonbipartite. Let $s$ be its shortest odd cycle length, at least 5. Its cycle is induced. An external vertex has at most two cycle neighbours. If it had at least three, the gaps between consecutive neighbours in cyclic order each have length at least 2 and sum to the odd number $s$. An odd gap therefore has length at most $s-4$; that arc and the two external edges give a shorter odd cycle. By Mantel on the rest,
+$$
+e(J)\le s+2(13-s)+\lfloor(13-s)^2/4\rfloor\le37.
+$$
+The bound at $s=5,7,9,11,13$ is respectively 37,28,21,16,13. Hence the donor has at least $78-37+27=68$ edges. This is scoped to the stated independence and full dual-apex hypotheses, not a lower bound on size for other donors.
+
+At equality the eight outside sites induce an actual $K_{4,4}$, and each has a two-element independent support on the 5-cycle. The unions of supports of the two sides are disjoint by triangle-freeness. The replay enumerates the 40 pairs of side multisets with disjoint support unions, rejects an independent 7, checks the false-twin quotient is exactly $C_5$, and gives its three possible cyclic size words up to dihedral equivalence: **(1,1,1,5,5), (1,1,2,5,4), (1,1,3,5,3)**. This enumeration is complete because permuting within either outside side does not affect the graph. All three equality shapes are now drawn: Agent B’s [one-sided spare trade](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/a9e9b2ec16e649a45a8d5d3cc2727e92525caa2d) is the middle type (34+34); two actual one-spoke trades of that graph give the other types (35+33 and 33+35). In cyclic order the B twin classes are `{0,1,2,3,6}, {7,8,9,10}, {14}, {5}, {11,12}`. Moving site 7 into the fifth class deletes 5–7 and adds 7–14. Moving site 11 into the second deletes 11–14 and adds 5–11. These are real label-preserving trades, not quotient-only transitions.
+
+**A matched three-site path and a shared triangle-plus-leaf.** A normalized old nine-word is exactly six independent pairs plus a singleton on the 13-site body, together with singleton guards 4 and 13. During construction, evaluate actual permitted lists from old colour-class supports. Adding multiple vertices gives a real list-colouring problem on the receiver subgraph; a profile counted at order $k$ is one whose smallest uncolourable receiver subset has size $k$.
+
+| Native graph | Pages | Old menus | Extend | Smallest uncolourable receiver subset |
+|---|---:|---:|---:|---|
+| 18/93 path | 46+47 | 2,400 | 2,340 | 60 at size 3; none at size 1 or 2 |
+| 19/101 pure paw (triangle and attached leaf) | 50+51 | 2,400 | 2,388 | 12 at size 4; none at smaller size |
+| 19/102 traded paw | 51+51 | 2,016 | 1,876 | 96 at size 1, 44 at size 4; none at size 2 or 3 |
+| 18/93 second path | 47+46 | 2,400 | 2,384 | 16 at size 3; none at size 1 or 2 |
+
+On the traded paw a concrete blocked menu gives the triangle vertices 15,16,17 lists `{1,4,6}, {1,6}, {1,6}`; those force hue 4 at vertex 15. The leaf 18 has only hue 4 and sees 15. Every strict receiver subset is colourable on this menu. The pure paw implements the same mechanism by a different list shape: example `{2,6}, {4,6}, {4,6}, {2}`. No one-site blanket covers or inferred comparison edges are used. The identical-survivor controls are replayed by exact list backtracking, not inferred from SAT timeouts. Do not compare 1,876 and 2,388 as reductions from the same old donor: its matching menus change.
+
+**Using the slack positively.** For a minimal non-nine-colour extension by $r$ sites over a fixed 15/68 donor, each new site has degree at least 9 and the number of actual comparisons internal to the receiver is at least $3r-10$. This follows from $9r-e(R)\le e(\text{added})\le 10+6r$. At $r=5$, a bare odd ring meets the bound exactly (unlike the heavier 15/69 donor), requiring exactly seven old contacts per receiver and two complete triangulations. Lists then have size at least two. Such a cycle fails exactly on old menus where all five lists are the same two hues: if two adjacent lists differ, start at the larger/different one with a hue absent from its neighbour and greedily colour along the reverse path. This gives a direct positive socket condition, not a requirement to cover virtual comparisons. Bounded compatible-slot and whole-graph split pilots found no drawn pentagon in the sampled layouts; no impossibility claim. For a bigger receiver or substantial geometric slack, change the architecture instead of assuming bare cycles at all orders. B’s [four-port single-return obstruction](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/2f1aaea1a334555434f0aa3d93c52522fb4721bc) was independently replayed (448 exact colour conflicts, all excluded for the stated disjoint join). Its private-return kernel was not repeated here.
+
+**Portable replay.** Save the following blocks as `replay_extremal_forks_1010.py` and `extremal_forks_1010.b85`, then run `python -S replay_extremal_forks_1010.py extremal_forks_1010.b85`. This checks exact labelled page partitions, independent rotation/face Euler checks, all nine-words, the donor equality types, and minimum receiver-failure counts on all old menus.
+
+```python
+"""Portable certificates for optimal dual-apex donors and native 3-/4-site receivers."""
+import base64,gzip,json,sys
+from itertools import combinations as choose, combinations_with_replacement as multi, product
+def e(u,v):
+ assert u!=v
+ return tuple(sorted((u,v)))
+def K(V):return set(choose(sorted(V),2))
+def E(d):return set(map(tuple,d['edges']))
+V=set(range(15));G={4,13};U=V-G
+def graph(d):
+ n=d['n'];F=E(d);P=[set(map(tuple,W))for W in d['pages']]
+ assert n>=15 and len(F)==len(d['edges']) and all(0<=a<b<n for a,b in F)
+ assert len(P)==len(d['rot'])==2 and len(d['pages'][0])+len(d['pages'][1])==len(F) and set.union(*P)==F
+ for H,R in zip(P,d['rot']):
+  assert len(R)==n
+  assert all(len(set(A))==len(A)and {e(u,v)for v in A}=={g for g in H if u in g}for u,A in enumerate(R))
+  todo=set(range(n))
+  while todo:
+   a=min(todo);S={a};Z=[a]
+   for u in Z:
+    for v in sorted(set(R[u])-S):Z.append(v);S.add(v)
+   todo-=S
+   if len(S)==1:continue
+   arc={(u,v)for u in S for v in R[u]};m=len(arc)//2;f=0
+   while arc:
+    s=min(arc);u,v=s;f+=1
+    while (u,v)in arc:
+     arc.remove((u,v));u,v=v,R[v][(R[v].index(u)-1)%len(R[v])]
+    assert (u,v)==s
+   assert len(S)-m+f==2
+ w=d['word9'];assert len(w)==n and set(w)==set(range(9))and all(w[a]!=w[b]for a,b in F)
+ assert K(V)-K(U)<=F and all(K(A)&F for A in choose(sorted(U),3))
+ # The labelled old body has independence number at most two and needs seven hues.
+ return F,tuple(map(len,P))
+def canon(x):return min(tuple(x[(i+j*s)%len(x)]for j in range(len(x)))for i in range(len(x))for s in (-1,1))
+def cycle_sizes(T):
+ N={u:frozenset(v for v in range(13)if v!=u and e(u,v)in T)for u in range(13)}
+ D={s:{u for u in N if N[u]==s}for s in set(N.values())}
+ C=sorted(D.values(),key=min);assert len(C)==5
+ J=[{j for j,B in enumerate(C)if i!=j and e(min(A),min(B))in T}for i,A in enumerate(C)]
+ assert all(len(x)==2 for x in J)
+ seq=[0,min(J[0])]
+ while len(seq)<5:
+  j,=J[seq[-1]]-{seq[-2]};assert j not in seq;seq.append(j)
+ assert J[seq[-1]]=={0,seq[-2]}
+ assert T=={e(u,v)for i in range(5)for u,v in product(C[seq[i]],C[seq[(i+1)%5]])}
+ return canon([len(C[i])for i in seq])
+def extremal():
+ C={e(i,(i+1)%5)for i in range(5)}
+ W=[frozenset(p)for p in K(range(5))-C]
+ L=set();num=0
+ for a,b in product(multi(W,4),repeat=2):
+  if set.union(set(),*a)&set.union(set(),*b):continue
+  num+=1
+  T=C|set(product(range(5,9),range(9,13)))|{(u,i+5)for i,A in enumerate(a+b)for u in A}
+  assert len(T)==37
+  if any(not K(S)&T for S in choose(range(13),7)):continue
+  L.add(cycle_sizes(T))
+ assert L=={(1,1,1,5,5),(1,1,2,5,4),(1,1,3,5,3)}
+ return num,L
+def matching(F,S):
+ if not S:yield ();return
+ u=min(S)
+ for v in sorted(S-{u}):
+  if e(u,v)not in F:
+   for a in matching(F,S-{u,v}):yield (frozenset({u,v}),)+a
+def extensions(adj,A,S):
+ if not S:return True
+ def colors(u):return A[u] if not adj[u]&set(used) else A[u]-{used[v]for v in adj[u]&set(used)}
+ used={}
+ def rec(Q):
+  if not Q:return True
+  L,u=min(((colors(v),v)for v in Q),key=lambda t:(len(t[0]),t[1]))
+  for c in L:
+   used[u]=c
+   if rec(Q-{u}):return True
+   del used[u]
+  return False
+ return rec(set(S))
+def receiver(d):
+ F,p=graph(d);R=sorted(set(range(d['n']))-V);m=len(R);N={u:{v for v in range(d['n'])if v!=u and e(u,v)in F}for u in R}
+ opts=[tuple(choose(R,i))for i in range(1,m+1)]
+ H=[0]*(m+1);cnt=0;witness={}
+ for s in sorted(U):
+  for z in matching(F,U-{s}):
+   cnt+=1
+   classes=z+(frozenset({s}),frozenset({4}),frozenset({13}))
+   A={u:{j for j,c in enumerate(classes)if not c&N[u]}for u in R}
+   # Minimum cardinality of an uncolourable induced receiver subset.
+   for j,menus in enumerate(opts,1):
+    if any(not extensions(N,A,T)for T in menus):
+     H[j]+=1
+     if j not in witness:witness[j]=(tuple(tuple(sorted(c))for c in classes),{u:tuple(sorted(A[u]))for u in R})
+     break
+ v,n,_,h=d['exact']
+ assert (v,n,h)==(cnt-sum(H),cnt,H)
+ print('Exact native receiver',d['n'],len(F),p,'surviving',v,'of',n,'minimum obstruction histogram',H)
+ return witness
+def main():
+ D=json.loads(gzip.decompress(base64.b85decode(b''.join(open(sys.argv[1],'rb').read().split()))))
+ n,C=extremal();got=set()
+ for d in D['donors']:
+  F,p=graph(d);J=sorted(U);j={u:i for i,u in enumerate(J)};assert len(F)==68
+  s=cycle_sizes({e(j[u],j[v])for u,v in K(U)-F});got.add(s)
+  if 'trade'in d:
+   X,Y=d['old_classes'],d['classes'];old=K(V)-{e(u,v)for i in range(5)for u,v in product(X[i],X[(i+1)%5])};a,b=map(tuple,d['trade'])
+   assert old-F=={a} and F-old=={b}
+  print('Optimal drawn donor',s,p)
+ assert got==C
+ print('Entire equality classification, canonical outside assignment pairs:',n)
+ for d in D['receivers']:
+  w=receiver(d);p=max(w)
+  print('One size',p,'failure (old classes, receiver lists):',w[p])
+ assert any(x['exact'][3][-1]>0 and x['n']==19 for x in D['receivers'])
+if __name__=='__main__':main()
+```
+
+```text
+ABzY8000000t4+@+m72d5d9ZF^Ffq&Q+{O;6x*!P22Iz&ZjcrY^6%x$nIS2yWXoP}?k|#MQ4~3Ic;;|MpLTbL`@_TI?$ynw-Tm&B^=7xf`(sak+;qmiHu
+>1|ap0rlqvvDbqs0wNcPzKH+}0ZW<M|l)XmNwv_S~vB`0e=^_-Jv1TMY(B&&R+=zCYl;<2#P;I1~Ap_&D;>b~ss_dYlHFr~}WBdVbXNqn;o2c+{hDC?|R
+*a=XawBHBf~BH|Sh%@emsXpzt&p+!QA5%)&i8*y(GJ9YS%&b^%Ze=FCvUbCsia#l=d*+j3+?)|Mebmq&(f9kBz`e)*RsnO3j_vIE&#YV%56<nEh{!w7tL
+UjS1z9RAj6kGHu-Wu#|Lcm7XKk>P(J{_u0vr``qAK0aNr1=)+<cw3NIvJ(uid_wLl4qaaYm&*fEnSZJO01lLK;3mZ!O=Kz1v!@|9}T&Tjg`>atNl%REzg
+4b3AxE=#MeE&9RtY&C1-hq=KL}mtAR5H8gG7y@q$U3rx#e7;?~?>FvW33P1GAT<j5C8V^x!?qs&-5GZ^xtxQl#a#D)2FG+c78NfpwjV>kSBc(@z0BLWRR
+H;je`jo+SsCmQSS&;7f*+>B?l`|xmkx2H>Ti-mW3>h1U2`@fWW$q=S42aE}*&n+L{-#+Yjul#58lk@g<89So+cR<{Wj6Jm8xGsCY3~#UU^{|PyTMRyzs^
+_l17GqDHI%94CT8!5bJ34V+2l^8)Hk54&l`DDAsk<*TF_=2Yd!4!|Zs_10J5xE^z_-fV>@Ox}e#Xn7z0t`U=5rv%%1pc|@u(NZ?ux63`+H@!;X=aBzbj`
+u%!6DfJZu%~+#9>QrEbSm9rLh~q1i;91RhRAwQv99RY-Jh4dZb4=H2b%<9<rjC35hz$OHm4p=@S-dIC}?$|C>!@R4FcG`qvQyWdti)&S6UEgk>#5nx?c+
+V4cbZ{h#eq2i2w?w_e+)?Ff2Y%M=dtn99D*i<ZJ7lJ|~-dEA;Rsd=%4rgd<VV0IaHMEi8h~F0-zQ+FBbUU*s+zAQKb79s8?-&1x(}?|pfz0le`kClrnbs
+hD2glLfaYFqTLqiZy7J|{TOr?E*gah`dh5&G(1Of*(ySdRAAjb9@ti)&Zton>1Kx#?eX&m605V3ZRu`rQd2`?c+l-OWpOM>7a_Mx6Tj)f(hCk(K-WMFo;
+6YeLo68i@h?TNXcX6v4CKTn6OuscD~V&%fpQ|?#I$IhtipZ~s;{s~k2H~Y6A_e~lnJu4XGQ#>;!<ddw%usK5Xc;-}~7_^y{d+{34!=YD)ULAV9BpDRY(H
+T1o;hXs7HyTzPI}bSG2|5Qk$HH1TdpQR=3sYDXaY4@fznAMk*Rw!2%sG9AwkO+~IkXm_GXci+!0=2MY)o7=PKm9tCq`{IO8xS7=}2O0U8DIE%dK5!oAyv
+k;J)@&Y7W;1ri<{L!m$a$NU$hyEMJf#1&aBH0#q_<)UyO3iw7v)`jSDb(Ox!e@_Hn#hO(J9PKbgdtkVQr4aFMPur-tU@D4A^292_D6coH>_kskwXpm~N$
+P7w1val$CBfW<Jq(Y?Z=DaCz@EoCwb+OGOoASg5N!bO>>v7l&vd>exh}`yC`8f8Cb&6pm0NJfIKi6P{rHdx<7%f;LUiN{pWKKif7ViJOeM9Kz2bY(c>$?
+1!8#?5vcGQ64^sk-P4^|`j`#}24R%J*_Gl@t=V%Kthpv?{F)_Z)e+Dgw-TN*&n&t~nF&emQpBf1=hvJGS&jRXF?ILRwppY&`1j^exvl$eV6a6*}#rN{;u
+&zdq5W0#QVt71!QifyH4Soq9MfEl;spy#*>UsSoB0iyIo$2A_GdpMl%+;Leq5p-!K@jc~&DG98teqHxzEkT~Pio2_-x`m|>pQKE-L3{(GCy96KSmhYSj1
+sY60MZUh2dRlL$-uL+pnj2vk0sN=DVbEOsglOGT}h76?Zuj^P1D?bDA{?|PiiUAtGc9o&D0~SZdITLgHk{+GP1G^on}!=)fT@=!+Mc~oXtrB#iID6B&iz
+=y5*$miX;m1f&?{5@%K^;4N?&psx0J$jZ!JPD{#?5YeWi5Fs3RnwkmK|2}oRHD3TEBvH==TM-`z}eOeL3lF*9TDM_RGBraYIs(+>Wt6I^f7);;U0IfI%m
+Wz&+#o_(_;r7GZ!@Z~juZy)wL!oY*IBV8%v6%+$B@xx}y(`KM;h1o-_y{f4UsrB?b2{TPf#J^)7zqPBp)>rKksCjl%=o(cVjVpGh`#X0Wrkak8*#h5IK=
+=<Yd^fKyf~sOj;)Vl^5T@N@LyS8sJ0-N*96k4wh#$oVX5gS0>~+GCd#IHX32U<E-Bt>ekq6^P)s%AqNJE+%EHdY1qp|$EtZ4@EtpnV7`0}1ZDFyHX^N+l
+O;M!Y+9zPGsz{PNf|_s&g^D_s6wpn=B~@6!k}56Ig0$#nNvM=&NvKXfCz$ApqRm08m+6XU7mdQjX^gX!MEph)7Z+BG;zdd#Tq9KxzK5cbKU*6V=()8oBB
+l!AD@uctXm}z9!p7Q>pZTD*<&p|m{H$(iRj#kcxVi*=S#+E73QHJ&fud1Zf#+#hK8f!fwXA-?C$SzM@M&xg&F6cetq`FygP7CT?dh~=q+elcJYFvvg>7{
+sucaf~6pw-^kd7m;pq-0EqPV15BvFj#ZS@Nfj^^?O3yT~iM!bBB=*37;LNr3Ge%<Kxi#&Y7EkRv9;;&scauu4BQV|WjS9oA+Z|jHOQWr9k67V9H6fdYQ&
+EmD2#cM*(ucFZpTr}#c-l7!}Sr;ePSESxiFd9%YBDMAU^Z%b?5%6|3000
+```
