@@ -48,7 +48,13 @@ def target(s,d):
  assert len(X)==243 and V==set(range(43))and X=={tuple(x)for x in d['edges']}
  assert all(e(a,b)in X for a,b in combinations(range(4),2))
  word(d,X,10)
- print('Abstract exact ten with common real K4 and a probe triangle',d['n'],len(X))
+ V=set(range(43));E=set(X)
+ while True:
+  L={v for v in V if sum(v in f for f in E)<=8}
+  if not L:break
+  V-=L;E={f for f in E if set(f).isdisjoint(L)}
+ assert (len(V),len(E))==(28,168) and len(E)>6*len(V)-12
+ print('Exact ten overlap ruled out by hereditary Euler',d['n'],len(X),'core',len(V),len(E))
 if __name__=='__main__':
  rows=json.loads((P/'readers.json').read_text())
  for q in rows:verify(q)
