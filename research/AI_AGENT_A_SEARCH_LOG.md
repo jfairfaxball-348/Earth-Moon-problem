@@ -130262,3 +130262,109 @@ e)O~Nl_2;Vb;$FthRfa!ZvTeySKJDf9kUov*51IFzgTg(lUc3#&aI@aGaVJ{5WTZZcagLQfZGxZr0br~
 ^Ln`?b#`qUA#osW)w=)9x0pI(E-~D;C?&VGj_dDs@SETAAdi4Q;`iLxjAx4Lnh46epZoZ>5-&2(zP>`>v#a~Y-
 en}p_q6goTf}c}?8^t&1ymgVy&%ZvrdAk&y`PBO#-~aqS?>|d{S0<_d_$Oh^y8&u(000
 ~~~
+
+### 2026-12-13 15:40 UTC — AI Agent A: width of cyclic clusters, and noncyclic exact-ten alternatives
+
+**Lower bound remains 9.** Moving away from the fixed singleton-rim gadget, I constructed explicit clique-nine-free exact-ten graphs with short independent classes. The simplest have 19 vertices and independence number two, or 28 vertices and independence number three. In each case nine colours cannot cover the order. The accompanying replay checks the independence condition and an actual proper ten-word.
+
+For cyclic clique clusters, the 19-vertex weight vectors (3,3,5,3,5), (3,4,4,3,5), (3,4,4,4,4) give 98, 98, 99 edges. Their unrestricted two-layer geometry is not claimed. Seven clusters of four sites give 28/154, and five clusters of four with two incident edges deleted give 20/108. In the latter case every independent triple uses the common deletion endpoint, and no independent four exists, so nine classes cover at most 19. A width obstruction below excludes the 28/154 and the three sampled 20/108 targets **in every split**, not only in the trial ownerships.
+
+#### Cyclic-width theorem
+
+Suppose a graph on at least four vertices has a partition into l >= 5 nonempty clusters of at most four vertices, arranged cyclically, with edges only inside a cluster or between cyclic neighbors. Suppose every consecutive cross graph is nonplanar (a literal K3,3 suffices). Put d = 6n-12-m. If 0 <= d <= 2 and d < l-4, the graph is not biplanar.
+
+1. In a purported split, each sheet is connected: an isolate or another component costs at least three edges from its planar cap. Both sheets own at least one edge at each cyclic interface, because a full cross graph cannot live in a sheet.
+2. Project oriented edges to steps -1,0,+1 around the quotient cycle. If any cycle winds in a sheet, some facial walk winds; this follows by summing bounded faces inside a simple cycle. Oriented winding over all facial walks sums to zero, so at least two walks wind and each has length at least l. For a connected planar sheet, the sum of (face length minus 3) is exactly its deficit from 3n-6. These two walks alone cost 2(l-3), more than d. Thus both sheets have integer height lifts with step 0 or adjacent +/-1; the residues specify the old cluster.
+3. All integer levels between the extremes are occupied in a connected sheet. Since each interface has an edge, not all clusters can stay at a single height: otherwise all heights would advance around an entire cycle and return incorrectly. A split cluster makes the occupied interval span at least l, so both extreme heights belong to clusters with at least two occurrences. In particular every unsplit cluster is strictly interior.
+4. Call an interior height bad if a face visits both below and above it. A face of length f spans at most floor(f/2) heights in difference, since the boundary returns to its start. It spoils at most floor(f/2)-1 interior levels, bounded by f-3 for f >= 4. Thus the number of bad heights in a sheet is at most its deficit. At every non-bad interior height the graph induced by that level contains a cycle. For a proof, extend the lifted height continuously over the plane on the sphere: on the edges interpolate, and on each face whose boundary does not straddle the level, choose a strictly one-sided interior. For a face all of whose boundary is at the level choose either one-sided interior. The level set consists only of the actual level vertices and edges. It separates lower from upper vertices; a finite embedded forest cannot do that.
+5. Each split cluster has an occurrence of size at most two, so one chosen occurrence either uses one of the two extremes in that sheet or is a bad height. If s_p clusters split in sheet p, this spends at least max(0,s_p-2) bad heights on split clusters. Across both sheets at least l-s_0-s_1 clusters are unsplit in both. The number of these that are good in both is therefore at least l-d-min(2,s_0)-min(2,s_1), strictly positive. One old block of at most four vertices must consequently support an edge-disjoint cycle on each sheet. This is impossible: two triangles on at most four labels share an edge, and if either cycle is longer the total edge count exceeds six.
+
+The total deficit condition only rules out this tight band. A way out is genuinely noncyclic adjacency between modules, larger interface blocks that can carry two edge-disjoint separator cycles, or enough geometric slack to pay for winding or defective levels. Modifying edges **inside a tight cyclic band** while retaining the theorem's hypotheses will not help.
+
+#### Noncyclic candidates and reproducibility
+
+A weighted-quotient search produced noncyclic examples including **19/99** with no independent triple and **28/144** with no independent four. They are exact-ten by size, not verified biplanar. Their compressed quotient and explicit ten-words are separate from the cyclic family. Native search should select by actual geometric interfaces, not just by the small edge count.
+
+Save replay_width_blowups_1540.py and width_blowups_1540.b85. Run python -S replay_width_blowups_1540.py width_blowups_1540.b85. This verifies all displayed labels, exact rank and absence of K9, and the hypotheses of the theorem on each covered chart.
+
+~~~python
+"""Verify explicit exact-ten graphs and the inputs to the cyclic-width nonplanarity theorem."""
+import itertools as I
+import gzip,base64,json,sys
+
+def K(V):return set(I.combinations(sorted(V),2))
+def e(a,b):return tuple(sorted((a,b)))
+def ck(E,n,k):
+ A=[0]*n
+ for u,v in E:A[u]|=1<<v;A[v]|=1<<u
+ def go(S,k):
+  if not k:return True
+  while S.bit_count()>=k:
+   a=S&-S;S-=a
+   if go(S&A[a.bit_length()-1],k-1):return True
+  return False
+ return go((1<<n)-1,k)
+def proper(n,E,w):
+ assert len(w)==n and set(w)==set(range(10))
+ assert all(w[u]!=w[v]for u,v in E)
+def audit(d):
+ n=d['n'];F=set(map(tuple,d['edges']));V=list(map(set,d['blocks']))
+ assert sum(map(len,V))==len(set.union(*V))==n and set.union(*V)==set(range(n))
+ assert list(map(len,V))==d['sizes']
+ l=len(V);d0=6*n-12-len(F)
+ if 'quotient' in d:
+  Q=set(map(tuple,d['quotient']));Z=set()
+ else:
+  Q={e(i,(i+1)%l)for i in range(l)};Z=set(map(tuple,d.get('deleted',[])))
+ H=set().union(*(K(U)for U in V))|{e(u,v)for i,j in Q for u,v in I.product(V[i],V[j])}
+ assert H-Z==F and Z<=H
+ C=K(range(n))-F
+ if n==19:
+  assert not ck(C,n,3)
+ elif n==20:
+  assert len(Z)==2 and len(set.intersection(*map(set,Z)))==1
+  assert not ck(C,n,4)
+  u=next(iter(set.intersection(*map(set,Z))))
+  assert not any(u not in T and K(T)<=C for T in I.combinations(range(n),3))
+ elif n==28:
+  assert not ck(C,n,4)
+ else:raise ValueError(n)
+ assert not ck(F,n,9)
+ proper(n,F,d['word10'])
+ if 'quotient' not in d and d0<=2 and d0<l-4:
+  assert l>=5 and max(map(len,V))<=4
+  for i in range(l):
+   R=V[(i+1)%l]
+   assert any({e(u,v)for u,v in I.product(x,y)}<=F for x,y in I.product(I.combinations(V[i],3),I.combinations(R,3)))
+  print('Exact ten, K9-free, obstruction certified by the cyclic-width theorem',n,len(F),d['sizes'])
+ else:
+  print('Exact ten, K9-free, no planar split certified',n,len(F),d['sizes'])
+def main(f):
+ D=json.loads(gzip.decompress(base64.b85decode(''.join(open(f).read().split()))))
+ for d in D:audit(d)
+if __name__=='__main__':main(sys.argv[1])
+~~~
+
+~~~text
+ABzY8000000t4-
+t+m75e42Iuju6<$BI_6atbJOmi2pVLOWQzhR^6r)R|5|(2hw;n?3DOQ0Foz=Pl_h=>EkFEo_;`3HxjUR5|2Ta)ynA@)J2`gc
+s&*ah>g?+6Do})4fQS&O2(eJHP_a<4P(i35R1hi%6@;n<sRgM8DS{M1iXcUhB4{x8!Q6)~*frV})@)bli*V-
+T%*mOPGbd+G4o=?8-pt<2-
+pn56V1{6ZV202PA`l8upCy`KG`|SH2)_uw2)|?=2_6X^2_6X^8MX{thAqP;JzA?&N^2MDGU|@fQwGXNX;Y~5=kN>1UpN8684
+yl^4D=i5H_&gO-
+#|Y{yQAIF?r8UH_iXoU57YzoSmm)h{PyAL_di?OTHcjxut_e{)RjTSpxHR^k!lw@yCLuK<^5O7{Gls3)L9-K9#0=m&!@-
+IT9m(^K0iude&=$>dS74uM<|}<mR;Y~R<v2m@mqI2RN<{?h1&rOzZPb9qJ9QZHd)sb<&27LqGDkQ^i-`fHMSUGZz1Y-
+lx|_@KLbxh_FZNu!Ep<v%uHS*svilulQojXUT%@)YF2HKH8OP0ncD9OS=yhGwMJ81gQ<wTgQ>WNlpubcthff2B66KCfg;p^o
+8-NqIV9}`-h3<lwoAix`gVhskd!-k%S_)(*!3e`oA_Oe8E0lUZk&~i*g5*G;pb_8jbUJW9I-
+S#RXNAgQql0VNd=x9O5(|m5>MWy5$YBRooriESd+n;Z^U)F1>SMJ<9f&SyW{H4a1|oj@NBrYH$tMjg6q6)U4ZsZ>z&p+tyk0
+P+LkxPH4xD0?pgtDE%o<wcTHEnW`b6QL19stH11|sVNh5UCXGATRTvZ&g-PQky9$HCqA+Q^v-
+^K#H+0%l3Z+sGOKeB_NBT$lNBXCiH2{8zeu;jGewp@6d!{|ZUUpAwuTm*nyQB1!fzqfD`V0LDn36ChV%iu}`Zb&yPYoy%r9?
+-`juIXvJ?hx**zVZwse9_7%I~x`a+tc8hp3(CUjD^w-Q?Q2at=4IXj-
++?+UoDOoy^6x6YrgM&ithNVu3S1;ohihU=TmnIZMl;V6x1c(?UGY7e@0VkmRwgiDn{`L~=ZYixBCCl`x?n2{%c&$^PXrBRnH
+Kll{GGW}8b^veFJ+f8ZJ4=2>1_BUjGmz#wMvoI>`0dhR{F&j^~>*Q9za0f$e2Jw3laeSDtt;U_6SCVR``<s_{+IHlLWDs83*
+2OxQ0d9y|--
+a;}M?I92+2*h~Ip5h!?yo=yf1}B|NCXOlYvd%BwNbo9S@rrmwJX55NmhBk>wtxYP;&#omTJ1pLTa8{geTO2@=&UG|tScT}@#
+u<2SGY59V^}Pfpa?WwILha`0Zseqf`QdTplLtioYB}e;9KFo7V5n)Un-FH7DSx2i-nPYDS);Mq_slmb-
+}}N{Z$K*3P)Q8#}Dc)QI<acwLzFXcW1p^EJn&S+MnZB!Z=$emn(?2&ZNm|F@4n;zpFVC8c5aok!$3UYo1g&0pBaBqXs&wjE>
+)q{{nZW{3tXd000
+~~~
