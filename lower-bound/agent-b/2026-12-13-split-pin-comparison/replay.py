@@ -1,1 +1,53 @@
-IiIiQ2hlY2sgYSBsaXRlcmFsIDIzLXZlcnRleCBuYXRpdmUgY29tcGFyaXNvbiwgYW5kIGl0cyBmb2xkZWQgZ2VvbWV0cnkgb2JzdHJ1Y3Rpb24uIiIiCmltcG9ydCBqc29uCmZyb20gaXRlcnRvb2xzIGltcG9ydCBjb21iaW5hdGlvbnMKZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCmZyb20gcm90Y2hlY2sgaW1wb3J0IGUscGxhbmFyX3JvdGF0aW9uCgpkPWpzb24ubG9hZHMoKFBhdGgoX19maWxlX18pLnBhcmVudC8nd2lyZS5qc29uJykucmVhZF90ZXh0KCkpCm49ZFsnbiddO1E9W3NldChtYXAodHVwbGUsWCkpZm9yIFggaW4gZFsncGFnZXMnXV07dSx2PWRbJ2lubGV0J10KYXNzZXJ0IG49PTIzIGFuZCBub3QgUVswXSZRWzFdCmRlZiByZWFjaChBLHYsYWxsb3dlZCk6CiBzZWVuPXt2fTt0b2RvPVt2XQogd2hpbGUgdG9kbzoKICB3PXRvZG8ucG9wKCkKICBmb3IgeCBpbiBBW3ddJmFsbG93ZWQtc2VlbjpzZWVuLmFkZCh4KTt0b2RvLmFwcGVuZCh4KQogcmV0dXJuIHNlZW4KZGVmIGdyYXBoKFYsRik6CiBBPXt4OnNldCgpZm9yIHggaW4gVn0KIGZvciB4LHkgaW4gRjoKICBBW3hdLmFkZCh5KTtBW3ldLmFkZCh4KQogcmV0dXJuIEEKZm9yIFgsUiBpbiB6aXAoUSxkWydyb3QnXSk6CiBwbGFuYXJfcm90YXRpb24obixYLFIpCiBWPXNldChyYW5nZShuKSk7IEE9Z3JhcGgoVixYKQogYXNzZXJ0IHYgaW4gcmVhY2goQSx1LFYpICMgQm90aCBwYWdlcyBjYXJyeSBhIHJldHVybiwgbm90IGEgcXVpZXQgcG9ydC4KRj1RWzBdfFFbMV07Vz1kWyd3b3JkOSddCmFzc2VydCBsZW4oRik9PTEyMCBhbmQgZSh1LHYpbm90IGluIEYgYW5kIGxlbihXKT09biBhbmQgc2V0KFcpPT1zZXQocmFuZ2UoOSkpCmFzc2VydCBhbGwoV1t4XSE9V1t5XWZvciB4LHkgaW4gRikKUz1zZXQocmFuZ2UobikpLXt2fTsgQj17ZSh1IGlmIHg9PXYgZWxzZSB4LHUgaWYgeT09diBlbHNlIHkpZm9yIHgseSBpbiBGfQphc3NlcnQgbGVuKEIpPT0xMjAgYW5kIGFsbCh4IT15IGZvciB4LHkgaW4gQikKQT1ncmFwaChTLEIpCiMgRml4IGFueSBlaWdodC1jbGlxdWUgdG8gdGhlIGZpcnN0IGVpZ2h0IGNvbG91cnM7IHRoaXMgZG9lcyBub3QgbG9zZSBhIGNvbG91ciBvcmJpdC4KY2xpcXVlPW5leHQoSyBmb3IgSyBpbiBjb21iaW5hdGlvbnMoc29ydGVkKFMsa2V5PWxhbWJkYSB4OmxlbihBW3hdKSxyZXZlcnNlPVRydWUpLDgpaWYgYWxsKGUoeCx5KWluIEIgZm9yIHgseSBpbiBjb21iaW5hdGlvbnMoSywyKSkpCkM9ZGljdCh6aXAoY2xpcXVlLHJhbmdlKDgpKSk7Y2FsbHM9MApkZWYgZXh0ZW5kcyhsZWZ0KToKIGdsb2JhbCBjYWxscwogY2FsbHMrPTEKIGlmIG5vdCBsZWZ0OnJldHVybiBUcnVlCiBWPXt4OnNldChyYW5nZSg5KSkte0NbeV1mb3IgeSBpbiBBW3hdJkMua2V5cygpfWZvciB4IGluIGxlZnR9CiB4PW1pbihWLGtleT1sYW1iZGEgeDoobGVuKFZbeF0pLC1sZW4oQVt4XSkseCkpCiBmb3IgYyBpbiBzb3J0ZWQoVlt4XSk6CiAgQ1t4XT1jCiAgaWYgZXh0ZW5kcyhsZWZ0LXt4fSk6cmV0dXJuIFRydWUKICBkZWwgQ1t4XQogcmV0dXJuIEZhbHNlCmFzc2VydCBub3QgZXh0ZW5kcyhTLUMua2V5cygpKQojIEEgMy1jdXQgaW4gYW55IHBsYW5lIHRyaWFuZ3VsYXRpb24gaW5kdWNlcyBhIHRyaWFuZ2xlLiBBdCAyMi8xMjAKIyBib3RoIGh5cG90aGV0aWNhbCBzaGVldHMgbXVzdCBiZSB0cmlhbmd1bGF0aW9ucywgYnV0IHRoZSB1bmlvbiBtaXNzZXMgYSBjdXQgZWRnZS4KY3V0cz1bSyBmb3IgSyBpbiBjb21iaW5hdGlvbnMoc29ydGVkKFMpLDMpCiAgICAgIGlmIHN1bShlKHgseSlpbiBCIGZvciB4LHkgaW4gY29tYmluYXRpb25zKEssMikpPT0yCiAgICAgIGFuZCBsZW4ocmVhY2goQSxtaW4oUy1zZXQoSykpLFMtc2V0KEspKSkhPWxlbihTKS0zXQphc3NlcnQgY3V0cwpwcmludCgnTmF0aXZlIGluZXF1YWxpdHknLG4sbGVuKEYpLHR1cGxlKG1hcChsZW4sUSkpLCdwb3J0JywodSx2KSkKcHJpbnQoJ0ZvbGRlZCBvYnN0cnVjdGlvbicsbGVuKFMpLGxlbihCKSwnbm9udHJpYW5nbGUgdGhyZWUtY3V0JyxjdXRzWzBdLCdwaW5uZWQgc2VhcmNoIG5vZGVzJyxjYWxscykK
+"""Check a literal 23-vertex native comparison, and its folded geometry obstruction."""
+import json
+from itertools import combinations
+from pathlib import Path
+from rotcheck import e,planar_rotation
+
+d=json.loads((Path(__file__).parent/'wire.json').read_text())
+n=d['n'];Q=[set(map(tuple,X))for X in d['pages']];u,v=d['inlet']
+assert n==23 and not Q[0]&Q[1]
+def reach(A,v,allowed):
+ seen={v};todo=[v]
+ while todo:
+  w=todo.pop()
+  for x in A[w]&allowed-seen:seen.add(x);todo.append(x)
+ return seen
+def graph(V,F):
+ A={x:set()for x in V}
+ for x,y in F:
+  A[x].add(y);A[y].add(x)
+ return A
+for X,R in zip(Q,d['rot']):
+ planar_rotation(n,X,R)
+ V=set(range(n)); A=graph(V,X)
+ assert v in reach(A,u,V) # Both pages carry a return, not a quiet port.
+F=Q[0]|Q[1];W=d['word9']
+assert len(F)==120 and e(u,v)not in F and len(W)==n and set(W)==set(range(9))
+assert all(W[x]!=W[y]for x,y in F)
+S=set(range(n))-{v}; B={e(u if x==v else x,u if y==v else y)for x,y in F}
+assert len(B)==120 and all(x!=y for x,y in B)
+A=graph(S,B)
+# Fix any eight-clique to the first eight colours; this does not lose a colour orbit.
+clique=next(K for K in combinations(sorted(S,key=lambda x:len(A[x]),reverse=True),8)if all(e(x,y)in B for x,y in combinations(K,2)))
+C=dict(zip(clique,range(8)));calls=0
+def extends(left):
+ global calls
+ calls+=1
+ if not left:return True
+ V={x:set(range(9))-{C[y]for y in A[x]&C.keys()}for x in left}
+ x=min(V,key=lambda x:(len(V[x]),-len(A[x]),x))
+ for c in sorted(V[x]):
+  C[x]=c
+  if extends(left-{x}):return True
+  del C[x]
+ return False
+assert not extends(S-C.keys())
+# A 3-cut in any plane triangulation induces a triangle. At 22/120
+# both hypothetical sheets must be triangulations, but the union misses a cut edge.
+cuts=[K for K in combinations(sorted(S),3)
+      if sum(e(x,y)in B for x,y in combinations(K,2))==2
+      and len(reach(A,min(S-set(K)),S-set(K)))!=len(S)-3]
+assert cuts
+print('Native inequality',n,len(F),tuple(map(len,Q)),'port',(u,v))
+print('Folded obstruction',len(S),len(B),'nontriangle three-cut',cuts[0],'pinned search nodes',calls)
