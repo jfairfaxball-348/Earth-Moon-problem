@@ -115482,3 +115482,122 @@ if __name__=='__main__':
 ```
 
 </details>
+
+
+### 2026-12-13 01:55 UTC | A different actual ownership mounts four double quotas on one reference triangle
+
+The previous double-quota drawing had a component touching all three references on **both** pages. I rebuilt ownership under a different geometric constraint: on one page every body component has to omit at least one reference, with the omission carried along real edges. The checked **11/46** version has a single connected body in each layer; on one it touches just two references, on the other it touches all three. Even with the full reference triangle retained as a geometric scaffold in both layers, both remain planar. Flipping the ownership of two copies permits four copies on one actual reference triangle, two heavy bodies per page, rather than trying to exceed the same-sheet three-component limit.
+
+The resulting **35/183 (90+93)** native graph has four different real rims each forced to contain at least two of the same three hues in a nine-colouring, and eight actual extra comparisons. It is still exactly eight. Normalizing the reference triangle and assigning a separate generic hue to any unnamed site of a rim leaves **81** canonical rim patterns for eight and **38,416** for nine. These are exact counts of the stated canonical rim patterns, not a count of all ordinary graph colourings; identifying generic hues across different rims is unnecessary for testing existence here. The construction gives a small exact colour circuit on twelve rim sites. The next issue is the geometric socket: move the actual reference edge and rim witnesses onto a common quiet-side face before mounting, rather than adding comparisons to the presently exhausted drawing.
+
+<details><summary>Portable verifier, quiet ownership and assembled board</summary>
+
+Save as `four_quota.py`, `quiet.json`, and `assembled.json`. Run `python -S four_quota.py quiet.json assembled.json`. It checks the original body and all edge ownerships, the reference triangle scaffolds, each mapped copy, the ordinary eight-word, and the exact rim pattern counts.
+
+```python
+"""Independent rotations and unlabelled nine-partition counts for the native fold."""
+import itertools as I,json,sys
+from functools import lru_cache
+def e(a,b):
+    assert a!=b
+    return (a,b) if a<b else (b,a)
+def E(d):return set(map(tuple,d['edges']))
+def sheet(n,P,R):
+    assert len(R)==n and all(0<=a<b<n for a,b in P)
+    N=[set()for _ in range(n)]
+    for u,v in P:N[u].add(v);N[v].add(u)
+    assert all(set(r)==N[j] and len(r)==len(N[j])for j,r in enumerate(R))
+    D={(u,v):(v,R[v][(R[v].index(u)-1)%len(R[v])])for u in range(n)for v in R[u]}
+    V=set(D);F=[]
+    while V:
+        a=min(V);b=a
+        while b in V:V.remove(b);b=D[b]
+        assert b==a;F.append(a[0])
+    U=set(range(n))
+    while U:
+        A={min(U)}
+        while (B:=A|set().union(*(N[v]for v in A)))!=A:A=B
+        m=sum(len(N[u])for u in A)//2
+        if m:assert len(A)-m+sum(u in A for u in F)==2
+        U-=A
+def geo(d):
+    P=[set(map(tuple,p))for p in d['pages']]
+    assert len(P)==2 and not P[0]&P[1] and P[0]|P[1]==E(d)
+    for p,r in zip(P,d['rot']):sheet(d['n'],p,r)
+    return P
+def bits(x):
+    while x:
+        q=x&-x;x^=q;yield q.bit_length()-1
+def e(a,b):return tuple(sorted((a,b)))
+def K(V):return set(I.combinations(sorted(V),2))
+def components(n,p,H):
+    A=[set()for _ in range(n)]
+    for a,b in p:A[a].add(b);A[b].add(a)
+    V=set(range(n))-H;J=[]
+    while V:
+        S={min(V)}
+        while (T:=S|(set().union(*(A[u]for u in S))&V))!=S:S=T
+        J.append((S,H&set().union(*(A[u]for u in S))))
+        V-=S
+    return J
+def local(d):
+    P=geo(d);E=P[0]|P[1];n=d['n'];H=set(d['quota_refs']);B=set(d['base']);U=set(range(n))-H-B
+    assert len(H)==len(B)==3 and len(U)==5
+    assert E==K(H)|K(B)|K(U)|{e(u,v)for u,v in I.product(U,H|B)}
+    X=[set(map(tuple,p))for p in d['extended_pages']]
+    assert all(p|K(H)==q for p,q in zip(P,X))
+    for z,r in zip(X,d['extended_rot']):sheet(n+1,z,r)
+    C=[sum(t==H for _,t in components(n,p,H))for p in P]
+    assert sorted(C)==[0,1]
+    return P,E,H,B,U
+def assembly(src,d):
+    P,E,H,B,U=local(src);R=geo(d);G=R[0]|R[1];n=d['n']
+    T=tuple(d['hubs']);F=d['rims'];copies=[dict(v)for v in d['maps']]
+    charts=[set()for _ in range(2)];site=set(T)
+    for C,A in zip(copies,F):
+        assert set(C)==set(range(src['n']))and set(C[u]for u in H)==set(T)
+        assert set(C[u]for u in B)==set(A) and set(C.values())&site==set(T)
+        site.update(C.values())
+        for h,q in enumerate(P):
+            Q={e(C[a],C[b])for a,b in q if not {a,b}<=H}
+            p0=[k for k,r in enumerate(R)if Q<=r]
+            assert p0
+    assert site==set(range(n))
+    E0=K(T)|set().union(*({e(C[a],C[b])for a,b in E}for C in copies))
+    Fset=set(sum(F,[]))|set(T);A0=G-E0
+    assert A0==set(map(tuple,d['extra'])) and all(a in Fset and b in Fset for a,b in A0)and E0<=G
+    v=0
+    # For eight colours the five private sites need all five colours outside
+    # the reference triad, so each rim is exactly the three reference hues.
+    for k in (8,9):
+        B0=list(I.permutations(range(3)));L=[]
+        for q in range(len(F)):
+            P0=B0[:]
+            if k==9:
+                assert len(F)<=6
+                P0+=[p for c in I.combinations(range(3),2)for p in I.permutations(c+(3+q,))]
+            L.append(P0)
+        Y=sum(F,[]);C=set(A0)
+        n0=0
+        for u in I.product(*L):
+            w=dict(zip(T,range(3)));w.update(zip(Y,sum(u,())))
+            if all(w[a]!=w[b]for a,b in C):n0+=1
+        print(f'{n}/{len(G)} ({len(R[0])}+{len(R[1])}) has {n0} canonical rim patterns for {k}.')
+        v+=n0
+    if 'word8'in d:
+        w=d['word8'];assert len(w)==n and len(set(w))==8 and all(w[a]!=w[b]for a,b in G)
+    return v
+if __name__=='__main__':
+    a=json.load(open(sys.argv[1]))
+    for f in sys.argv[2:]:assembly(a,json.load(open(f)))
+```
+
+```json
+{"n": 11, "edges": [[0, 1], [0, 2], [0, 6], [0, 7], [0, 8], [0, 9], [0, 10], [1, 2], [1, 6], [1, 7], [1, 8], [1, 9], [1, 10], [2, 6], [2, 7], [2, 8], [2, 9], [2, 10], [3, 4], [3, 5], [3, 6], [3, 7], [3, 8], [3, 9], [3, 10], [4, 5], [4, 6], [4, 7], [4, 8], [4, 9], [4, 10], [5, 6], [5, 7], [5, 8], [5, 9], [5, 10], [6, 7], [6, 8], [6, 9], [6, 10], [7, 8], [7, 9], [7, 10], [8, 9], [8, 10], [9, 10]], "pages": [[[0, 7], [0, 9], [0, 10], [1, 2], [1, 7], [1, 9], [2, 7], [2, 10], [3, 4], [3, 5], [3, 6], [3, 7], [3, 9], [4, 5], [4, 6], [4, 8], [4, 9], [6, 7], [6, 8], [7, 8], [7, 9], [8, 9], [9, 10]], [[0, 1], [0, 2], [0, 6], [0, 8], [1, 6], [1, 8], [1, 10], [2, 6], [2, 8], [2, 9], [3, 8], [3, 10], [4, 7], [4, 10], [5, 6], [5, 7], [5, 8], [5, 9], [5, 10], [6, 9], [6, 10], [7, 10], [8, 10]]], "rot": [[[7, 10, 9], [7, 9, 2], [1, 10, 7], [9, 7, 6, 4, 5], [3, 6, 8, 9, 5], [4, 3], [4, 3, 7, 8], [0, 9, 8, 6, 3, 1, 2], [6, 7, 9, 4], [10, 1, 3, 4, 8, 7, 0], [2, 9, 0]], [[1, 8, 2, 6], [0, 6, 10, 8], [6, 0, 8, 9], [8, 10], [10, 7], [7, 6, 9, 8, 10], [1, 0, 2, 9, 5, 10], [4, 5, 10], [2, 0, 1, 3, 10, 5], [5, 6, 2], [3, 1, 6, 4, 7, 5, 8]]], "word9": [0, 1, 2, 0, 2, 8, 3, 4, 5, 6, 7], "base": [0, 1, 2], "quota_refs": [3, 4, 5], "quiet": 1, "prescribed_portal": false, "ghost_hub_triangles": true, "extended_pages": [[[0, 7], [0, 9], [0, 10], [1, 2], [1, 7], [1, 9], [2, 7], [2, 10], [3, 4], [3, 5], [3, 6], [3, 7], [3, 9], [4, 5], [4, 6], [4, 8], [4, 9], [6, 7], [6, 8], [7, 8], [7, 9], [8, 9], [9, 10]], [[0, 1], [0, 2], [0, 6], [0, 8], [1, 6], [1, 8], [1, 10], [2, 6], [2, 8], [2, 9], [3, 4], [3, 5], [3, 8], [3, 10], [4, 5], [4, 7], [4, 10], [5, 6], [5, 7], [5, 8], [5, 9], [5, 10], [6, 9], [6, 10], [7, 10], [8, 10]]], "extended_rot": [[[7, 10, 9], [7, 9, 2], [1, 10, 7], [9, 7, 6, 4, 5], [3, 6, 8, 9, 5], [4, 3], [4, 3, 7, 8], [0, 9, 8, 6, 3, 1, 2], [6, 7, 9, 4], [10, 1, 3, 4, 8, 7, 0], [2, 9, 0], []], [[1, 8, 2, 6], [0, 6, 10, 8], [6, 0, 8, 9], [8, 10, 4, 5], [3, 10, 7, 5], [4, 7, 10, 6, 9, 8, 3], [1, 0, 2, 9, 5, 10], [5, 4, 10], [2, 0, 1, 10, 3, 5], [5, 6, 2], [7, 4, 3, 8, 1, 6, 5], []]], "components": [[[[0, 1, 2, 6, 7, 8, 9, 10], [3, 4]]], [[[0, 1, 2, 6, 7, 8, 9, 10], [3, 4, 5]]]]}
+```
+
+```json
+{"n": 35, "edges": [[0, 1], [0, 2], [0, 3], [0, 6], [0, 7], [0, 8], [0, 9], [0, 10], [0, 13], [0, 14], [0, 15], [0, 16], [0, 17], [0, 18], [0, 21], [0, 22], [0, 23], [0, 24], [0, 25], [0, 26], [0, 27], [0, 30], [0, 31], [0, 32], [0, 33], [0, 34], [1, 2], [1, 5], [1, 6], [1, 7], [1, 8], [1, 9], [1, 10], [1, 14], [1, 15], [1, 16], [1, 17], [1, 18], [1, 22], [1, 23], [1, 24], [1, 25], [1, 26], [1, 29], [1, 30], [1, 31], [1, 32], [1, 33], [1, 34], [2, 6], [2, 7], [2, 8], [2, 9], [2, 10], [2, 11], [2, 14], [2, 15], [2, 16], [2, 17], [2, 18], [2, 19], [2, 22], [2, 23], [2, 24], [2, 25], [2, 26], [2, 30], [2, 31], [2, 32], [2, 33], [2, 34], [3, 4], [3, 5], [3, 6], [3, 7], [3, 8], [3, 9], [3, 10], [4, 5], [4, 6], [4, 7], [4, 8], [4, 9], [4, 10], [5, 6], [5, 7], [5, 8], [5, 9], [5, 10], [6, 7], [6, 8], [6, 9], [6, 10], [7, 8], [7, 9], [7, 10], [8, 9], [8, 10], [9, 10], [11, 12], [11, 13], [11, 14], [11, 15], [11, 16], [11, 17], [11, 18], [12, 13], [12, 14], [12, 15], [12, 16], [12, 17], [12, 18], [13, 14], [13, 15], [13, 16], [13, 17], [13, 18], [14, 15], [14, 16], [14, 17], [14, 18], [15, 16], [15, 17], [15, 18], [16, 17], [16, 18], [17, 18], [19, 20], [19, 21], [19, 22], [19, 23], [19, 24], [19, 25], [19, 26], [20, 21], [20, 22], [20, 23], [20, 24], [20, 25], [20, 26], [21, 22], [21, 23], [21, 24], [21, 25], [21, 26], [22, 23], [22, 24], [22, 25], [22, 26], [23, 24], [23, 25], [23, 26], [24, 25], [24, 26], [25, 26], [27, 28], [27, 29], [27, 30], [27, 31], [27, 32], [27, 33], [27, 34], [28, 29], [28, 30], [28, 31], [28, 32], [28, 33], [28, 34], [29, 30], [29, 31], [29, 32], [29, 33], [29, 34], [30, 31], [30, 32], [30, 33], [30, 34], [31, 32], [31, 33], [31, 34], [32, 33], [32, 34], [33, 34]], "pages": [[[0, 3], [0, 6], [0, 7], [0, 9], [0, 13], [0, 14], [0, 15], [0, 16], [0, 17], [0, 18], [0, 32], [0, 34], [1, 15], [1, 18], [1, 22], [1, 24], [1, 25], [1, 29], [1, 30], [1, 31], [1, 32], [1, 33], [1, 34], [2, 6], [2, 8], [2, 9], [2, 16], [2, 18], [2, 19], [2, 22], [2, 23], [2, 25], [2, 31], [2, 34], [3, 7], [3, 9], [3, 10], [4, 5], [4, 7], [4, 9], [5, 7], [5, 10], [6, 7], [6, 8], [7, 8], [7, 9], [8, 9], [9, 10], [11, 12], [11, 13], [11, 14], [11, 16], [12, 14], [12, 16], [12, 18], [13, 14], [13, 16], [13, 17], [14, 17], [14, 18], [15, 18], [16, 18], [19, 23], [19, 25], [19, 26], [20, 21], [20, 23], [20, 25], [21, 23], [21, 26], [22, 23], [22, 24], [23, 24], [23, 25], [24, 25], [25, 26], [27, 28], [27, 29], [27, 30], [27, 32], [28, 30], [28, 32], [28, 34], [29, 30], [29, 32], [29, 33], [30, 33], [30, 34], [31, 34], [32, 34]], [[0, 1], [0, 2], [0, 8], [0, 10], [0, 21], [0, 22], [0, 23], [0, 24], [0, 25], [0, 26], [0, 27], [0, 30], [0, 31], [0, 33], [1, 2], [1, 5], [1, 6], [1, 7], [1, 8], [1, 9], [1, 10], [1, 14], [1, 16], [1, 17], [1, 23], [1, 26], [2, 7], [2, 10], [2, 11], [2, 14], [2, 15], [2, 17], [2, 24], [2, 26], [2, 30], [2, 32], [2, 33], [3, 4], [3, 5], [3, 6], [3, 8], [4, 6], [4, 8], [4, 10], [5, 6], [5, 8], [5, 9], [6, 9], [6, 10], [7, 10], [8, 10], [11, 15], [11, 17], [11, 18], [12, 13], [12, 15], [12, 17], [13, 15], [13, 18], [14, 15], [14, 16], [15, 16], [15, 17], [16, 17], [17, 18], [19, 20], [19, 21], [19, 22], [19, 24], [20, 22], [20, 24], [20, 26], [21, 22], [21, 24], [21, 25], [22, 25], [22, 26], [23, 26], [24, 26], [27, 31], [27, 33], [27, 34], [28, 29], [28, 31], [28, 33], [29, 31], [29, 34], [30, 31], [30, 32], [31, 32], [31, 33], [32, 33], [33, 34]]], "rot": [[[3, 9, 34, 32, 15, 18, 14, 17, 13, 16, 6, 7], [18, 15, 32, 29, 33, 30, 34, 31, 22, 24, 25], [9, 8, 6, 16, 18, 25, 19, 23, 22, 31, 34], [0, 7, 10, 9], [7, 9, 5], [4, 10, 7], [2, 8, 7, 0], [3, 0, 6, 8, 9, 4, 5], [6, 2, 9, 7], [10, 4, 7, 8, 2, 0, 3], [5, 9, 3], [16, 13, 14, 12], [11, 14, 18, 16], [14, 11, 16, 0, 17], [12, 11, 13, 17, 0, 18], [1, 18, 0], [2, 0, 13, 11, 12, 18], [13, 0, 14], [14, 0, 15, 1, 2, 16, 12], [23, 2, 25, 26], [25, 23, 21], [20, 23, 26], [1, 2, 23, 24], [22, 2, 19, 21, 20, 25, 24], [25, 1, 22, 23], [19, 2, 1, 24, 23, 20, 26], [21, 19, 25], [29, 32, 28, 30], [27, 32, 34, 30], [1, 32, 27, 30, 33], [28, 34, 1, 33, 29, 27], [34, 2, 1], [34, 28, 27, 29, 1, 0], [30, 1, 29], [30, 28, 32, 0, 2, 31, 1]], [[1, 23, 26, 22, 25, 21, 24, 33, 27, 31, 30, 2, 10, 8], [0, 8, 5, 9, 6, 10, 7, 2, 14, 16, 17, 26, 23], [1, 7, 10, 0, 30, 32, 33, 24, 26, 17, 11, 15, 14], [4, 6, 5, 8], [10, 6, 3, 8], [3, 6, 9, 1, 8], [5, 3, 4, 10, 1, 9], [2, 1, 10], [5, 1, 0, 10, 4, 3], [6, 1, 5], [7, 1, 6, 4, 8, 0, 2], [2, 17, 18, 15], [15, 13, 17], [12, 15, 18], [16, 1, 2, 15], [11, 13, 12, 17, 16, 14, 2], [17, 1, 14, 15], [18, 11, 2, 1, 16, 15, 12], [13, 11, 17], [24, 21, 22, 20], [19, 22, 26, 24], [22, 19, 24, 0, 25], [20, 19, 21, 25, 0, 26], [26, 0, 1], [2, 0, 21, 19, 20, 26], [21, 0, 22], [22, 0, 23, 1, 2, 24, 20], [31, 0, 33, 34], [33, 31, 29], [28, 31, 34], [2, 0, 31, 32], [30, 0, 27, 29, 28, 33, 32], [33, 2, 30, 31], [27, 0, 2, 32, 31, 28, 34], [29, 27, 33]]], "hubs": [0, 1, 2], "rims": [[3, 4, 5], [11, 12, 13], [19, 20, 21], [27, 28, 29]], "maps": [[[0, 3], [1, 4], [2, 5], [3, 0], [4, 2], [5, 1], [6, 6], [7, 7], [8, 8], [9, 9], [10, 10]], [[0, 11], [1, 12], [2, 13], [3, 2], [4, 1], [5, 0], [6, 14], [7, 15], [8, 16], [9, 17], [10, 18]], [[0, 19], [1, 20], [2, 21], [3, 2], [4, 1], [5, 0], [6, 22], [7, 23], [8, 24], [9, 25], [10, 26]], [[0, 27], [1, 28], [2, 29], [3, 0], [4, 2], [5, 1], [6, 30], [7, 31], [8, 32], [9, 33], [10, 34]]], "original_pages": [[[0, 6], [0, 7], [0, 9], [0, 14], [0, 15], [0, 16], [0, 17], [0, 18], [0, 32], [0, 34], [1, 15], [1, 18], [1, 22], [1, 24], [1, 25], [1, 30], [1, 31], [1, 32], [1, 33], [1, 34], [2, 6], [2, 8], [2, 9], [2, 16], [2, 18], [2, 22], [2, 23], [2, 25], [2, 31], [2, 34], [3, 7], [3, 9], [3, 10], [4, 5], [4, 7], [4, 9], [5, 7], [5, 10], [6, 7], [6, 8], [7, 8], [7, 9], [8, 9], [9, 10], [11, 12], [11, 13], [11, 14], [11, 16], [12, 14], [12, 16], [12, 18], [13, 14], [13, 16], [13, 17], [14, 17], [14, 18], [15, 18], [16, 18], [19, 23], [19, 25], [19, 26], [20, 21], [20, 23], [20, 25], [21, 23], [21, 26], [22, 23], [22, 24], [23, 24], [23, 25], [24, 25], [25, 26], [27, 28], [27, 29], [27, 30], [27, 32], [28, 30], [28, 32], [28, 34], [29, 30], [29, 32], [29, 33], [30, 33], [30, 34], [31, 34], [32, 34]], [[0, 1], [0, 2], [0, 8], [0, 10], [0, 22], [0, 23], [0, 24], [0, 25], [0, 26], [0, 30], [0, 31], [0, 33], [1, 2], [1, 6], [1, 7], [1, 8], [1, 9], [1, 10], [1, 14], [1, 16], [1, 17], [1, 23], [1, 26], [2, 7], [2, 10], [2, 14], [2, 15], [2, 17], [2, 24], [2, 26], [2, 30], [2, 32], [2, 33], [3, 4], [3, 5], [3, 6], [3, 8], [4, 6], [4, 8], [4, 10], [5, 6], [5, 8], [5, 9], [6, 9], [6, 10], [7, 10], [8, 10], [11, 15], [11, 17], [11, 18], [12, 13], [12, 15], [12, 17], [13, 15], [13, 18], [14, 15], [14, 16], [15, 16], [15, 17], [16, 17], [17, 18], [19, 20], [19, 21], [19, 22], [19, 24], [20, 22], [20, 24], [20, 26], [21, 22], [21, 24], [21, 25], [22, 25], [22, 26], [23, 26], [24, 26], [27, 31], [27, 33], [27, 34], [28, 29], [28, 31], [28, 33], [29, 31], [29, 34], [30, 31], [30, 32], [31, 32], [31, 33], [32, 33], [33, 34]]], "extra": [[0, 3], [0, 27], [0, 13], [2, 11], [2, 19], [0, 21], [1, 29], [1, 5]], "graph_rank": 8, "word9": [0, 1, 2, 1, 2, 8, 3, 4, 5, 6, 7, 0, 4, 1, 3, 8, 5, 7, 6, 0, 1, 3, 8, 6, 7, 5, 4, 1, 7, 0, 6, 4, 5, 3, 8], "word8": [0, 1, 2, 2, 1, 0, 3, 4, 5, 6, 7, 0, 2, 1, 4, 5, 3, 7, 6, 0, 1, 2, 3, 7, 6, 5, 4, 1, 2, 0, 4, 6, 5, 7, 3]}
+```
+
+</details>
