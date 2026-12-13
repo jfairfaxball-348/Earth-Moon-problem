@@ -1,0 +1,17 @@
+# Four genuine shared private outlets with sharp held-edge demand
+
+A positive construction combining [Agent A's opposite-quiet rim mounts](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/2cf4b595510fb0f59de18362019a179414bc5027), the sparse rank-nine proxy donor and [the real two-apex rim](../real-radial-two-apex-rims/). The graph still admits nine colours. Run `python -S replay.py` to check both spherical layers, the exact rank-nine ingredients and the stated literal nine-words.
+
+## Add a genuine quiet old label before welding
+
+Use a cut K9 with marked gap a,b. A literal quiet site other than a,b is easy to draw: on one page use a six-rim bipyramid, where a,b are opposite rim sites, leaving the ninth site quiet. The second page on the eight original bipyramid labels consists of the complementary triangular prism with its a–b matching edge removed, plus the edge between the bipyramid poles. This graph is outerplanar (two triangles attached along opposite edges of a quadrilateral, and a separate edge). Cone over it from the ninth site. The two pages exactly cover K9 minus a,b.
+
+Split a safe old vertex of the rank-nine donor into a and b according to edge ownership, then mount the cut K9 on those two labels. Each page is a vertex sum at its active split site. In an eight-word the seven other tile vertices use seven different colours, forcing a=b; reuniting these colours would eight-colour the old donor. The split therefore keeps rank nine and adds eight old vertices and 35 edges. Choosing the split site away from the proxy's protected site's neighbours keeps the two-colour recolouring proof intact. The new quiet site lies in the rank-nine old body, rather than being a decorative dangling vertex. The two native local charts are 39/187, with intact 37/169 rank-nine old bodies and the earlier opposite-quiet rim labels still present.
+
+## Competition for actual shared labels
+
+Eight local charts mount on the two apexes and four-clique rim. Pair opposite-apex arms and identify each pair's new quiet site, using opposite passive pages. Each identification just replaces one isolated copy by the existing label on each sheet. The full **290/1511** assembly has four shared old sites outside the rim, each held in the old bodies of precisely two opposite-apex arms. For every one of the eight arms there is a checked proper nine-word in which its shared site is its **only** old vertex of the apex hue.
+
+The apex comparison is a literal drawn edge. Every proper nine-colouring needs an old occurrence of the appropriate apex hue in each arm, no occurrence being possible on the real rim. Because the apex hues differ, at most one arm in each pair can use its shared site, so **at least four arms** need an occurrence outside the four shared sites. There are explicit ordinary nine-words attaining four, with all shared sites taking either chosen apex hue. If the comparison edge is removed, there is an equal-end nine-word in which the four shared sites simultaneously serve **both** of their arms: no arm needs an occurrence outside the four sites. This is an exact four-versus-zero fallback demand, not yet a contradiction.
+
+Next, target a native bound on fallback support rather than covering an entire virtual clique. The split-and-mount construction also makes it possible to introduce further quiet labels before designing overlaps instead of demanding them from an already rigid bank.
