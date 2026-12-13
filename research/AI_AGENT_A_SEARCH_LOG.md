@@ -134727,3 +134727,94 @@ d~_W>5J<J$9l54ZVRcYmgF$yPr7h1+O{w)*~bY+DQ~6?15}3V-sd5)-
 @2C@eoqmjgE!tXD?%x`9O919y5_Qjk_uD~k32(I=yt)In4?%4ur;?xI8+P<xj{^bi)H|%T&)(tir|}MxS6IU<Y~U5P@CG~HEI{62
 &)#7*a}MLHhEMoxjXhgq&(_$pHFnb)J9QLmmC`W%m5P<0n2eqD-RBP<KL3Bc<3DwFAOQd
 ```
+
+### Same wake, follow-through: one selector absorbed by the cap
+
+Combine the native A/B **14/63** complementary plate from [#1258](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1258) with the new K8-free cap in §1. Identify the first plate's **actual pole** with a named old vertex in the second cap. The first plate's special output already chooses between its own old name and this pole, so it pays for one of the three flag couplings with no separate selector body. Ordinary compact selectors handle only the two remaining outputs. This genuinely reuses a name vertex in both cap bodies rather than closing a third fixed socket.
+
+The resulting **48/274** and **48/275** graphs have independently replayed exact ten-colour proofs. They lack a literal K9 and pass the particular literal-K8 linking screen used on the stock target. No planar split is certified. Use this integrated shell rather than putting back the third stock cone; it retains the new K8-free cap on the hard sides of the two selectors.
+
+Save the next blocks as `replay_integrated_flag_aux_0180.py` and `integrated_flag_0180.b85` alongside the earlier replay script. Run `python -S replay_integrated_flag_aux_0180.py integrated_flag_0180.b85`.
+
+
+```python
+from replay_singleton_network_0128 import *
+def integrated(d):
+ n=d['n'];E=set(map(tuple,d['edges']));assert n==48 and not clique(n,E,9)
+ A=geom(d['cap0']);B0=geom(d['cap1']);flagsA=list(map(tuple,d['flags0']));p=5;R=set(range(5))
+ T=set(range(11));C=A&pairs(R)
+ assert len(C)==5 and all(sum(u in e for e in C)==2 for u in R)
+ assert pairs(T)-pairs(R)<=A
+ for y,a in flagsA:
+  assert y>=11 and a in R and edge(a,y)not in A
+  assert all(edge(a,b)in A or edge(y,b)in A for b in R if b!=a)
+ assert d['integrated']==[13,1,p]
+ assert {u for u in T if edge(13,u)not in A}=={1,p}
+ assert edge(1,p)in A
+ f=d['cap1']['flags'];X=set(range(17))|{f[j][0]for j in d['kept']};L={u:i for i,u in enumerate(sorted(X))}
+ J={u:d['Bmap'][str(v)]for u,v in L.items()}
+ assert len(set(J.values()))==20
+ assert all(len(v[2])<=6 for v in f)
+ old={g for g in B0 if g[1]<17};alpha2(old,17)
+ assert not clique(d['cap1']['n'],B0,8)
+ raw={(L[f[j][0]],L[f[j][1]]):j for j in d['kept']}
+ F=set(A)|{edge(J[a],J[b])for a,b in B0 if a in J and b in J}
+ assert len(set(range(14))&set(J.values()))==4
+ for (v,a),(v1,b)in zip(flagsA,map(tuple,d['order'])):
+  j=raw[(v1,b)];q,t,S=f[j]
+  assert J[q]==v and J[t]==d['Bmap'][str(b)]
+  assert set(S)=={u for u in range(17)if u!=t and edge(u,t)not in old}
+  assert all(edge(J[u],v)in E for u in S)
+ assert d['Bmap'][str(d['order'][2][1])]==p
+ for (v,a,b),Js in zip(d['anchors'],d['selectors']):
+  S=set(Js.values())-{v,a,b};assert len(S)==9
+  compact(E,S,None,v,a,b)
+  F|=E&pairs(S|{v,a,b})
+ assert F==E
+ # One complementary pair uses only the actual A cap: 13 chooses
+ # label 1 of A or shared pole 5, now also a name in B. The two
+ # independent transplanted selectors spend their own flags. Three
+ # spent flags cannot fit two at-most-one caps.
+ word(E,d['word10'],n,10)
+ return n,len(E)
+
+if __name__=='__main__':
+ D=json.loads(gzip.decompress(base64.b85decode(''.join(open(sys.argv[1]).read().split()))))
+ for d in D:print('exact ten integrated flag link (no split claimed)',integrated(d))
+```
+
+```text
+ABzY8000000t4+?+j1N?4*i#Y?n)ZGHuad_P^nZ}d*bXy@u(zi_QB<U4{&feH}y!PShnNZaU32G34j+|2sSQ14IhV#G>^mT{fE`V
+aB+D#jdC?=o6u&o1#Lw;qitwqatIDlLB@bKqb+DF+8J#_3q}Q-DvS|rMqAKUv@_a<7962-
+h_i@~MTg`h$;VQ1aIwkdCKDX7w}=TNCXA!^&uAN3Oc;Hp1lk1J1lk1J1lr`Z$<HBmmXH9^$D%l})8$1M7+qpCkr|U@Op-_MX=pKt
+LUPCsP9aVboFs@taEK1h7o0EnEWxJ<CZ%A`GWx$8TFhB|M-?L#Bh^Q$kId+sy>Iru=D!-PqFaafiWRX|#n@4Zfk=9sm|-
+RsVkJUe@B>lAb`9AN;}BYhp%4R+^spD9!3ZrzXfmRPP>B2;AUAQ|<SJ0~eI-
+|dVIW3gBF;qcQFlV+3AHCwpHP27T^WL}a6N_RTDXovzCym@iZ?7o^0}N!{!0Ez{!0Ez{!0Ez{!0Ftd^7hklYb`POum_XjdYFsZQO
+6;e2sjKd~M6u93wGNPNJMdIj+}6y*BE#QLoMQ8YZ9LFc4=Vf{L(Td|ie!5#xdVv^PWaNA^eGhhZUBBIpyx6UP(B({{W$!cPJNiD4
+i{Vj@yrq`XLZ@RLB#4|M%NI|#GS6DOBvn24EJh?R(7Nq>#>(?~y!^wUT`jr7wPC_j)skUo$;kUo$;k}i@ik}i@il8*b1+;`-
+@BljIM`!oA9`wM>;{;ovYQKTJ3+EJt(McPrM9i_?b&oB}bF%t_B^y2ajBQX&(u@FJeIF%Tu65~{2oJx#SDRMk=JaRm8Jh4BqKe0d
+acjoV6cr_0HTi?HzN%I1|7DqMOQE#TPjG6|F8uIj)-p|^q8rY|)f%Z40u`#{%l|JBqJt|On-
+$V|hYnE~h?{4mNA|xal7JtNq<eMZGFC++G{}xwO-
+Q7?(&nRbC75((*qi4NzvT^4a_YUyz<oc03&0_X<ess5eW0%WDwQEMZ2Gow233j$`40Wsell5Gm>b4zda6wI`pZoPAw4>fU+99aVi
+6?`m7xg-<aK?zauA7M-$;e|j4|in>d^GtXsh-tc=h1X9_Pl7~ndm<Pf<)n-XB=6u>6B9y!;>_*ATU*1IKjzVP-tCKdY;{OwLANI?
+U+VC7TdQ`TNJ6jHw!XYjXQLpv3L|}9-
+XMp(N!R}9kDQ^BDiV`Wv&#c0*9)q8Yey1&*Sjx?ahY=3x}3@GGPonhbxa^!WgD0!qXUbTJ+*Nsep1);7SheXXKH2$HUT&u`Wiiu=
+lbm+XvRZCGQ6@w{-
+Bv?y=%7EA2^uqp{1vYe}3=>X8uFUqAk|p*7P{`dg@MA3+CUAUR}*;@}iv+VQC#A(BIOC~lL}UU*Cn*`WZ!wC9ZC5VjGtIbU<W#-
+w|4Qt8oh+J;*?p6j(61HIX>KdSg>k+}O9irdFY$3i@OEKG-CJ#TGr$@muRt((|O#?{Sf*LL<y<9U_m1-
++JCO)lv0h}OEg!fTY!5C8D67Z2C36nTx;mj&mZpJXNb{+W-Y7ti_PsqWW(Y{9v@Kh<3i+IN<+<Pgt#LRqrxLrZpx-
+Mi_!qAfv%GTdqr@5QsvP2lNfX}6WQcKkAwaidR@AQt-jgWlG%u}S@_10zVJe_6m)P%&uMVK<N9z7$%#rO&t~`!@~VxR^VS{R_q>Z
+Sm{RZ|we=!*8pZ7qsAlcm3igPKPdH)`xpp3UY3&){V{%yqiiMdn7R3_>I}n$IaU58}sI-jed#Rl^&=v(+qCX+yg6CZHgK_jBadu!
+l7lHcJw>DyUc{UnqNG`O*(Z$K=R>zVvhztBwXQQY;^9)(*ir|Fws(JY8y9_f<&UfaGKf>lB6-
+<{x{x&=Ss#V)wpru`0t8o0I~pR2R`LrH!_^pmf~L-
+bfJD;AP9Ewmo5{|VGDS8ym_>+`)Qc;&ns6l30MSKPQaTgJ;P$}ES*I5SP}`R4ND@6a2A;kW^qjvy!VbQY?5Oveg73E(pfaSdRYJW
+{@rT082%MR^0kCqe*SQObNAa%|9Mz{9L8aN`~G`nQ(urq{jL1zb&1oLWK1unN-rlz&t*lYr$gU154wUmUH`FuZ_X!EYe7x$_to7a
+T~I|2zx;7?XPzllNi?CCSurST#89z=<l!Q#vHK?rbu0DvAt;n_hzfNalEOR=N~qyrDEcs%#-
+aNAK&1throw^=Q!&BBsGOj3L<I#EBq}MWBvDa8MTrS%x>$`|tNTqDVgTxK2cczkyL$JyzPDKQ339QC;UZx{Hkr;DC#*RN)*J)Y93
+vJR6BZjY78?r|8>=ri&Ywq$4G<eP`?S#pv1x+XBoLbd#HI+bDM4(?5SxmNP4%;`{pRDl-
++bkGYw^1<Zb!?jhJSy2TxoE4Tv<pk73<b*Ip=!Txt?{dXMKlyRyo(T&ULMGUF%%eI@h(%b**z<>s;45*R{@dt)=MoX63E=<CVAOZ
+&%)${{iK#`kl&K^~Ca4cy*O)V|IVP*tM~pMSGcl><ZXhRJ^{R)OAqfI{Jz9gsRs37FDhKnyS{a;qF(t!cw7YJI`XRtAAHAMWf>7n
+?ucMTle~QMX$79_L`n6d>vH1@;Gg(Uc7TL%}EunO}VRWRLG0;u-0`-
+m1};n%2l5fx{g=5jup97$V+uDY1>j4x7)vkylts#zqmE;mA<}ysq0A*>J3X>a=f7Sl}lZB>)X}!`p?z<?akeFh#_B3*K*yaY5t<3
+S2)+c&b6--YhPw;+tQc0!d~fXX4R<vGfQ9nsayZgOJ7%i0h7mhk<2v!00
+```
