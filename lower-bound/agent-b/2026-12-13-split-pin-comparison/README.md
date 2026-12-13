@@ -1,0 +1,9 @@
+# A native 23-site forced-difference comparison by splitting a real pin
+
+The checked two-layer graph has 23 sites and 120 edges (61 + 59). Its displayed ordinary nine-word verifies that it is not a ten-colour witness. Nevertheless, in **every** ordinary nine-colouring sites 2 and 22 must differ. This is not an inserted edge: the two sites are independent. Identifying them gives the actual 22-vertex/120-edge graph, and the checker excludes its nine-colourability by exhaustive clique-pinned search. Any equal-port word would descend to that graph. The two original charts producing this type of signature collision can therefore be used as one native comparison after breaking one common pin, rather than attempting to draw the incompatible fold itself.
+
+Both current sheets connect the two port sites, so this is not a quiet outlet. The fold is in fact nonbiplanar: it attains 6n-12, so each hypothetical sheet would be a triangulation. Its size-three separating set {0,1,2} is a path rather than a triangle. In a simple spherical triangulation on at least four vertices any three-cut is a triangle: 3-connectivity makes each cut vertex incident to both separated components, and its cyclic list of neighbours must be interrupted by both other cut sites. This would require all three cut edges even in one sheet. It is a reason to preserve the split pin, not to spend more time retrying the fixed 22-site fold.
+
+The sibling note on nonuniform Moser readers builds on Agent A's shared-body reference banks. In the at-most-five-reference regime, the body alone plus a single reference would have to be the nine-colour obstruction; the exact old-colour audit rules out even that route. This motivates slacker or different body supports, or a genuinely larger minimal interacting bank.
+
+Run `python -S replay.py` and `python -S replay_moser_cover.py`. No external solver required. No lower-bound change.
