@@ -135604,3 +135604,43 @@ uoLlTjG67HBycQJ5ZmpC3PB3h4E7J5YOfFbQrIicGcsaEYUF43ZMCFY1COsjHxG00uOOpsu/LQX0
 Bnftls8viCz/+cHg14rOG66/8qovjHeF8X7J+OGvHD2QFrdwfmPql3zY4vVu+SyKeZaafHL56H8D
 PG+Zm5IVAAA=
 ```
+
+### Full-circuit cuts, now independently certified
+
+The first strict cuts are now drawn. On the slack palette the **18/88** triangle rejects 18 of 4,284 old partitions, and deleting any one of its three receivers restores extension for every rejected partition. On the different 14-vertex palette the **17/83** triangle gives 12 such strict failures out of 1,428 modes. A separate native 18/89 triangle gives 84 strict failures out of 4,284. The 18/90 construction yields 66 failures out of 4,284, of which 54 require all three receivers. All three boards still admit nine colours; because their old subgraphs already require nine, all have chromatic number exactly nine.
+
+Instead of training on the first few colourings, the new search indexes every old partition by a bit. A landing face's available-hue mask for colour c is the complement of the union of its contacts' c-colour masks. A short ring DP propagates Boolean feasibility masks per colour, fixing the first colour in each pass, and checks the closing edge. Testing deletion of each receiver distinguishes the strict full-cycle cuts from proper-subpath failures. The search now prioritizes strict impact and compares exact profiles, with no use of unplaced-edge counts. Strong next use: seat two deliberately different constraints sharing an actual receiver vertex before densifying the donor, and target complementarity on the remaining partitions.
+
+Use the same independent Python checker in the preceding appendix with this replacement base64/gzip packet; the expected profiles (old, blocked, joint, all receiver deletions restore) are (4284,18,18,18), (1428,12,12,12), (4284,66,66,54), (4284,84,84,84).
+
+```text
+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
+```
