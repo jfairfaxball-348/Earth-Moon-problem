@@ -122572,3 +122572,268 @@ if __name__=='__main__':
     print('exact ten (planarity split not asserted)',target(Z['target']))
     print('new named vertex and two comparisons in true K8 scaffold',mounted_quotient(Z['quotient'],F))
 ```
+
+### 13 December, 06:10 UTC — exact closure of the dense three-hit graph, then release its hinge geometry
+
+**The labelled 29/160 three-hit target cannot be biplanar.** This closes the exact graph from the preceding checkpoint, not all three-hit variants. Write (N,Y) for the layers without and with the single real outlet edge (qr), and (m_N(i),m_Y(i)) for the edge counts of tile (i) in these layers. Each 11-vertex tile has 50 edges, so each count is between 23 and 27.
+
+1. In (N), if an apex (a) of a tile cannot reach (q) after (r) is deleted from that tile sheet, split the vertices other than (r) into the component of (q) and its complement containing (a). Add (r) back on both sides. If both sides before adding (r) have at least two vertices, their planar caps sum to 24. A singleton can only be (q) or (a); neither has an edge to (r) on (N), so the cap is again 24. The same applies to (r) with (q) deleted. Thus (m_N(i)ge25) gives both outlet routes from either apex. In (Y), (m_Y(i)ge26) gives 2-connectivity of the tile and hence both routes. The cap with a cut vertex on eleven vertices is 25 (sum the planar bounds over the two pieces).
+2. A comparison on a sheet from an apex with both routes in one tile to an apex of another tile is impossible. Contract the comparison and the connected non-outlet parts of the two routes onto the receiving apex, retaining both outlets and every label of the receiving tile. This adds both missing outlet contacts in that tile's sheet. Dropping one end of its cut (K_9) leaves a literal (K_9) with the receiving apex. Delete the contracted external labels in the other sheet. This would make (K_9) biplanar.
+3. Consequently tiles with (m_Nge25) can only participate in comparisons on (Y), and tiles with (m_Nle24) have (m_Yge26) and can only participate on (N). Every pair of tiles has comparisons, so all three tiles have the same type.
+4. In the high-(N) type, (N) has no cross comparisons, so its at least 79 edges are the sum of the tile counts. One of them is 27. Each other tile is connected on (N): a disconnected 11-vertex planar graph has at most 24 edges. An outside (q)-to-(r) path contracts to the missing outlet edge in the 27-edge tile, exceeding its planar cap.
+5. In the low-(N) type, all 12 cross comparisons belong to (N), so its cap of 81 forces (m_N=23) in every tile and (N) itself to be a triangulation. Its anchor graph is exactly the octahedral (K_{2,2,2}); no within-pair apex edge can also fit there. If both outlets have routes from anchors (each route avoiding the other outlet) in any tiles on (N), choose a third tile, not supplying either route. The octahedral anchor chart remains connected after removing the partner of a chosen apex in that tile. Join the supplied routes through the anchor chart and contract as in step 2. This is impossible. So one outlet has no route to any local apex in any tile after deletion of the other outlet. In the whole (N) sheet, any route from that outlet to the anchor graph would have to reach its first anchor in one of those tiles. The deletion therefore disconnects (N), impossible for a simple plane triangulation on 29 vertices.
+
+**Constructive repair of the colour rule.** Drop one, or both, apex spokes to the *same old hinge end* in each tile. If the hinge colours coincide, the other end is still a true guard. If they differ, all nine hues occur on the old tile, and at most one of the two different apex hues can escape through that one old vertex. The two guarded hues must still hit at least one shared outlet. This gives exact-ten **29/157** and **29/154** with explicit proper ten-words. Delete that hinge vertex entirely and rely on the remaining literal old (K_8): at most one of the two apex hues is absent, so some hue still hits the slots. This gives a **26/133** exact-ten target using actual 10/41 tiles, and a **31/171** target with four apex pairs hitting a common triangle of slots. None has a certified planar split. The 29/160 ownership-forcing proof does not apply to those released densities and roles.
+
+**A different anchor graph rather than a denser clique.** Arrange the two-hit tablets in an odd ring and use all four comparisons only between consecutive apex pairs. Selecting an apex whose colour hits the outlet in each tablet now gives an odd cycle that would have only the two outlet colours. Exact-ten controls include **42/221** and **44/235**, with explicit ten-words and no verified split. An open even-length chain would instead transmit equality of the selected outlet hue; with only one missing final comparison, its two actual endpoints would be forced equal. Bounded planar trials did not yet produce that native wire. Initial compact local-return search is incomplete: several non-singleton separation cases are excluded, but a remaining singleton case reached the clause limit. Do not infer that the compact tile always returns from those trials.
+
+**A native tile whose returns do not automatically recreate (K_9).** Replace the literal old (K_8) by the eight-chromatic old (K_5 ee C_5). The new **12/57 (29+28)** tile still has the two real apexes and the pair-hit property; all but the two adjacent old slots are covered and the old body uses at least eight hues. Here adding both slot contacts to a guard no longer automatically creates a literal (K_9). Several complete native layouts are available. Mixed literal/soft tiles, rather than a repeated full compact clique, are the next ring and interface test. Their layout cannot be inferred just from the lower edge counts.
+
+**Agent B cross-check and actual fallback language.** Replayed the compact and short legacy controls through the [two actual named aliases on 79/397](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/e9d65db8aba98512d869062baab5ccbac5d302f3). Using the three required fallback arms and distinguishing legacy-only, tile-only, or both (the two reunion sites may belong to both), all **27 joint location states** have explicitly checked nine-words on the 79/397 graph. A native **79/422** comparison-enriched chart also realizes all 27 states. This is concrete evidence against simply adding more comparisons to that fixed interface; genuinely alter the shared legacy/tile attachment.
+
+**Certified Earth–Moon lower bound: 9.** Run `python -S replay_released_hit_1645.py released_hit_1645.b85` to replay the exact labelled targets and ten-words, the soft tile's planar layers, and all 54 joint fallback words. The unrestricted 29/160 closure is the short argument above.
+
+```text
+ABzY8000000t4+`ZExK+()};~%m)zPss5EBDBQ%|E!K^*Ns7f{(f|I4a}Fs=SGv-
+*oiu6r#q^a(iW&~j3`aA=|J}WPeERh8?(T;l|9AKP?gulfyN7rGc=$A3_;FDBjhg-
+%`D^8`lfPd62KgK1Z<4<n4K!M4G|_0I(MY3}Ml&;@;DgZ4pq)WGgLWpj(=rw<W6?4eEo0FNccc7G@>j;9F&2%nXpBW;EE;3c7>mY
+OG{&Ma7LBoJj74KC8e=i?d?U{{3Rj~1P4ah?zdCnnrK**xR;pU5YNe``suoq9RB}?uNhK$hoK$kC<mI-P+g@&ax$SW~$c-
+R3g4_tW5#>^pOA(in{7CpQ)*_)8r7#hN&~?DgT#hK^b}r?5A$6g3A$Fm5A-85fn*A8IGi+zr&aj<fJHvK{?JVnC*0-
+#0S>Lk0Wqrqbj`bYtIo5Nm=Xu}rzUO_<`+?U3uLoX_{2lo_)e>|{q!Y=iNmoPeH)MZ9{x@6zhAY63-
+iGux<WxgeHRM%8W;KOdHQQ;nGpuh|->|-
+6eZ%^O^)2gJ*0Zc<S<kYb<9)~bj`tn!dtUdv?s+}%ci``s%Qx!o!~Oe*$4>>HCU$A@={z!xK%L=65E%gwgREtHxazMj^gn-
+X3q47_6|tU0rb}wHZ@qk#o#9`Mcq%q$_F!7}CgBFc&%|EPbV0z0f*+qg3;m|oQ`3M;>!_x8SB8`d%FBOKPaGOW<MblarNTNBd8gm
+w)X%{2PDIX?MyW6=Oi!H3#Q(e+ghtaVD<>~s2Qd+Bs)ol+WK*8>$j_XbqhF9BKhgrXopj+8h(0|%*PF<s4Cj7&lR^R~@2rIm_wV2
+S^XX&eB|QG_pTE8bZ;9e?_v!KJbN(gW+&z8x{Oi;E`^TSt`}NbOsp8!a?|*-
+MRCoV*`uJ{~YDJY_GE>IN$b&*JPal8&^)ndum;1+054fDCW}|wh3u<Y_3C#a()cXAK_qnUM(-kY3S}E;SDvyiT9;a(hdcP-AdrJE
+~nL6-vIq)}ssE(Ddj+HI>W?~hZ?7sWuo5m~eg;&`eUOTWKH>YrS+O{X`a$d?TwDe!l`8<UM$Q!IQ8JA=@t_3T{kxVa=(G2v-
+6=Zz?@1zmI$7b|Xsmx+tAFjM{Myx`ssf#Fd%6F%A0o3yu^QK>s)QK6TiP7MEUzG4c08((e%xV;{&R8obj)qu>Ky5&Fk|74UD;V6d
+vSa1n3@hCk0)+;N?8Te5NE9wm^30GgA+w#;^?WWTEM88M+kwm$)O|AnSBZY9^fp-
+O1mI{C$m$lTmI$9gxR}J9et}9A`7(QtqGnd&WHmDgItn6Lx#84M2qd~?1}f1iv*v2+O9&i;SP=_{%5DY43<sVg97PKrsvhi#2v*>
+ciX~Ppdd=!=;sVW6(6RDc#>$CozukXmH6qQW3oDlvroqHRK0<^?;Z4|-
+Xf&#evNh8!`w@GPhj}N!Y7=3UNwB?)ttpC2ys_aedo$SF7;wMXG9pYB2^NX5HDt|v_|x0RU;q941G!O&Jx9Sh0VdPKbWfCuN-
+!!3YLLI>ijk#JI3i!kh(Q6=4X>|ec<m<FeUoc9wcciG?IzZ)3U?E0H?ejTYgdK4*`S+PyNR`%SUXmBtn4P%Zer~w){d3k#QGhWSk
+>LTk53;yh?grJGmHBn-
+07woZ=c?On&#(i=JdNC?*8%n{l|CzC#&MFTWDX`LfcKVm!{cnl09dV?WWkSGIvvKH^p{SY*(4Pd7+zPyD7GtVmnrLtn8-PZi?-
+u*p8Lm6#LzoV(GBC4hUZcIv-eQ<@RqM?%#f{i44Lst+mwF&X{Xy*c}hdwdW)yWyTrPERDG1fob-Ps5J!MV~gx{vAYNTTNaR6!dB7
+Ruz3QvCUEPBdt+Gw2D&kf&1E@pnl$H0bD}h7O4G8ghuII-
+d<o<1kui49__{W>&c;>P)&t)+@;6s<Yg`>zYL<qjW$9RY8eIpLnx$cBSvr=*_^QtsX^)Jvdq&u`u~m$!E&5^wEfEfI3A6-
+Qf{DN<L`nc<)oK=atAV!$cx!>TU_ITi9=L|xq|0u={RS$Ufj|*5kotv~LZmIA6?;~maz$(M8tG8e++6_h8h+Q{yBTO;^%n%jcnpk
+}U#<xB<&(*)p=CTq%gaw!{BTgd8yr9=`AS0oQ>tsU(P*Suld35so<TbbZg4-
+DzkET1@WU|vbbR(LOt;)U6{upl`&fXs)Ew(N!1pt$c{6sO#q1-j-oxlMHqV$0Y@{xgOMW23dj#GOydQW!@c#OPSR@NZ@*u$?m-
+ZG+Kfv%^%wA)3gUKUG8F$9w5hZ>feduzm?^u8D!x!miNWY5@VWgiS{iu3MIikdMGM*vl8R4s?%(&Fm%?o7)zZhtU3~WO*mVtIN|A
+T4SOWf-POHO0W8Ej}}&dOBEl%W?Q#APprhB@p!3>By}ueYfeJM7Dy%;rj%K!Joi(#N*aCsr9#_e)j!goW%0a&6ugX1K}9`o~FauU
+|Qx`DRr0O^Gysk^?wxD$vg22^LSVXlK#RqMaT8MD>4DplNai(FyOO@h%$gqVX;o@1pT88t?MGZYdm=m(v?t3de7Kx^F4|;#&%cC&
+SWG3>lX8j5rEdF}XA>?KLqKSwFIVWc{`HO01VyFR|V@i#N^Eu*~-
+@(I}UOrCitit@+#3QrJD0($4a?<!=WJ$Yo#|StgbvO0;uq=ULygzGr>U`kwVY>j%~gtQS}>uwG!j$orA^BkxDvPrS}0Zn?%Sm$l`
+(c0(>(6V_6K#gz=h?g~<?+|MTDxqiL}xrX0@chy)6qid0J1f{YF3p18Use`-
+!_#1?xcmdu0(7)AmAE537)O~>Zx0>Vc+Ii!bN%j&`VYZNU=<T1$`)Bh0nY=^qGobh7pIJHtcdyRw)!Dr|I|M%$f?xcJx<ha`Ky(8
+{H$Zd<ey#x`Tz;&@dNf#r2FuT4`B{9Fvi#m;ZHM4)i0FohZiwg*{A>uem;N#qyC;iXjl~|-
+Vkz2j_5{%Q8YkZWPwyV?ez^NQ&2UKq;@p?_RSBnkRorP`6%NrJ_^J$`!9Z__*Y;cqr#)BPY0ni7(H?lNXwEL)>^t&ffdh*MqdM%`
+oNXOgn4ZMJ+0xlB;a0gmweQw^C1>-L9OWn3%S*D(M>4xzRzH`}`l~Ps=2pLzT!vfxS8mN)a+IfJFE7d3J#%)y1QdGUU-nmVEd7`8
+S4r$YvHt`Am0UWO{+d4v-R&&>?JoRV2>F&iY>mGQt{Yyr{B37H7nZVoa%t(OVp!T+{8a+m1-3i#Ux}<AS%1%;g-
+hRZ?XUe?ESJCK`gg<Z_hMMeb<N+JzfCTW{bG(iV_xbT!v$Lyw@geOVE2vbrm1e4>ZYl_FY3NA-
+6YjbQr#rgO;X<x^bQL%$?E$o1ufW2BUeKka><=Ol8tsG?k+OjMW(yRbR>SZi_CcWeHQF*5ZP-mrV`-
+3OgUmghv069=yr&1hv*ReY-M<vV`YKFKoyH+Y0;s@XD^G-
+UY1|7Y<E`dW{GZ==w^wI#4qraxpY>v;Bt%gXu;vj3>uEk1^L@t<0<p=<HP%Rl8y1x(=Rm@qu$EzavF_m&P;O_h^vvs9(s2yGkD!_
+FpWivQ;1!IpsoUU%`0@uD}*Sa7su4h8BA6<u6Kw%Ueb4qj(&Z(`Yye;=+XMX?7eT?kVI<%#4+tzIqbzWkEbRuZA{cWMVAv%r$Ap2
+y}|xWJAVBhiST*vSZFPR!I#H5@|qXir3yYMSVCmcVyICJC<XRMMRzrThJ%K#3n*vVqBOBP&u+DoB$_W`vAj^NH-L-
+$I1W0$WubfhBt)2kmBkP<2H7!q5l~~{4y{EX(ZMLo6Ktg|<OlN3K0Uts=^5y71`p04z@O>g#ka2+xxg>NV7T$$w~r4Hm%#8wXiD#
+mh-
+K!YMqI*ILv~3DTd+*s49=4TeEj+T?Y{(|f4=|pK;=2U@PxDT9*e&9Jap`wz2lxo{~izUwA<kc0Z$0$eH7^l=y)F$JnpfZnBLst7r
+2-EF>EA#Y*RUwJbUzuqFWTbqUaPw-zkjRl+0U>`YReZG=MkIE)QE4;AKmO2mU!iIP^Mp6j{(lOQo1yqO-
+WSRk64sM4k#%aH!!>#j&kH0Y%uOL7-a9U+f>v1Fh-YM_^G#q9PhZD(xH*8pO0(pn=)BTLGFdd1;Z#?;`1Clc4V+1?DngaU+dKbUm
+W$agil(orkPFW$xK|$c8zI_BY|z+4ys&Eq~4RIdR`h9<k@<30wPL1}fn6FT6RASY&^(`g5Yc=lW|Vw!hJDGne6v|7PR28R(Z8uKQ
+)yd}5*X!~9Zym5B(L2!V+hm<WQ2D3|~(uj_|7l?5;hViw4p$`Pd>SZbDrCEIzn^K9qYF0h@5JLmZv&*ykP$MZR!&+&YY=W{$k+Y_
+}tgsBVcC$OKueggXm>?g3Fz<vVziEJ0yF0x%@yU2Et?IPPH)=#XTSU<6TV*SMWBkPT<H?rP{dVaw5T#DU8voySK@xI=%^q_k#Bg@
+2cL@9L7rSuzEFR)%<y}){b^&;;_-jBQ=c|Y-
+b;`PMqBY%(h9jGM*1M!+m$I`P5EF;Urazq&imh2}QmeQYPf0q4O_Gj6jWq+3aS@vhypJjg(_<<5XP~-
+>7{6L{Um1s}tpG#@)+0L__XFJb!p6xu_dA19zA6P%IeqjB`>yh;n%aQj-
+^cRP@loTf#^&;sMsZvGiRFO(mq*fKFRz>PDk%~;DCKIX3M9=G<*FCQX{to;dbGc~+Fc&&}T4?C6ubTTyMckiLt;5UI=cV4<YRXiI
+&uhCyw_U2S3;ng#JYPrU)W=F@SSf>RCD83CcYc**_9msRQPRvx39~Du>qyz!RI+B}swz!>sT@@$Xh-
+>}%FbGuF^%$avr^J18w(}l1xmx7vT&dzRAHZP6ykfrdrxSa9pStwlp7&zt_a;NA$nGLrdC)MAxR<F3cHg+t_rucP+JSJaYsm96;6
+#X8cztHGeRV_!a;-p45e$Agad1gyReyrg@NRpWn^XgSlB#hyJ)Qy*9;U#mWeHU!=|BuriE8BCZxsQ-
+<;mqKW|6B7m>M_LENo&=9@e6jUBc=*ioBy2VHi~WoO*%fY0uH-Of&TZ-
+=`Vad;GIs8>7GQ#;f1JI%Voyfsp9u>*X;4lkbD(Ul!m*^$+q*J{UAcUbG4lx}xUx9*V2j;Pt`jH{i^(T-
++wC)4a;#&$=tu>(m5JB_%rb4cw@;ki43BTc{2@b@(PD;oXE(Mwb&m02x+Ajl+~s5KF8ngb>3fy(su^*fNypLLbtH@Ey<z~#vQ+&-
+(F_)3*m?zC7`UV>S*Qdt3FVu37rl#F?jNlG*wYP=IrXFXx!hFm4TZP`TV`cX^#f3Y*5Pj0@JV?MPUer5UfNi<L;`f62i%^dli<m>
+o2$HrI4OR72XAgQY1YN>>;GoseYgA5O8lrLp=#??X2<0|OvWjG5fqnA?=E!EzvzUC46SuOUBh6}d<C+|2EwU{5_2I(cA2gSaks@i
+4_T~?y|=Cc-
+4g(V{{a3x#69K%TM)>KF|swlB}!z9z#;Bt1|DB;k8!{{OZlHZ{y+p4O@8N~o#nGwaY#0nG0Y)g1BH(N^7;;O;gJglO=3W(OoXwhq
+dqHcgM!zfLO2g7Vzal%<s)2u?OR^c?NRWD7hmp5jrD!o#Bx*nuGRp0z?kUN_CL)Lv&)u5xQN_13JKlZ}nRGO1?=BYjnve2?3nit@
+-4D*nSzMVghhM_9AL$&P;vPgs6q$W%&5W1m490tV-ndn)oRT+-
+5+Ni41IjX8pW<7JdszlLM1<A4+sg)?J(%cZ$tXxaHV5NT1oP*pexJii3om*A4?5tkpQB_^q%5%5_5-
+t%<8+eIJbz3A_Wpv`8Qa0s+QN&Q$s%I596JB%?St~iIq2h)<3&u>Xm{idZ^C=V3iNvY{2dFnOnxJy3Rp4#;bWQmx;p<Txv@*O2+G
+Q5XB31|zg<c+{mA9pGOxG?;TMNt$1vW&L6QFT2A~{=iR_5f6u3r$1fY2aUeE~ZyPPMK;6fG={CpndG^#W~FO|@06lR{Nn$LfqQ<_
+bpf6tb+fssTq4s=9-B05K|p++0XK05@<Cy$v!$rhYKd+%sp`NrFp*NS8)2!{Jj^eUlnS0jlcO-b(YVo~ebBDVGJvN)Muo(uR=a-
+}+5NwFii06|Xt(L~fT;OEL^X<cTJir*e=M)Mo*0`35iz1Qab$mCO&qf7}k`+Atyw3c|W5mt`AP5NQxlN(y)eGzm1f0m#bc-
+73+(1eJIYu@jV|j+yUT!8KPjI^pA@|2cV*E7}}@u5PQGjKC5fN4eFQ@3lM$Dqhj+09rt-jDcC_Q{@q3V*<}F1pOowC3oZ-
+<^g0+#Hfnu7yu~TVmtXEfFe2@U`5a=n!2F|qS=a#0I30rn^TSUC(Aj`+GWgBQMEoVs5eqa90m2Tsxt@x6RY}`@vJI;5r9;8l5)Q&
+hf)6Z^M2l{s_2D$L*kr7MSRmZbu7IQBON<{Sb>POtN|y;`F9YP5F`Hl0}f;pWeT-CuLPd%tXKWaNk4F~o1-
+_Q)Ob_83Wtj^j76_A1^zsbJOu~>GITkJ4%h=tCqX@dCL-
+A22m)L@vJ3~PCwV<ON1%o}D%yc?s}c5hB2@#$HI`P;oL9&)k)y&tqlhgn(#^_z)M?JI`{C*1=i+ES6a&U|{o&ug-
+#`8|Puh|o^TFAgq=c8|a?;FV(jcF#IQ#nALQ7nnXRuqDN_#PBb3ayU>$#W0Tt9vK=l#bIn=GbREVliWuft-
+0)I=~cP&qC2kWB!<am6TasJ9X74p@dDwZS^*M+*cUGZDbxf|oMaeENL<`JtR$sj~*5)x~spCfq?#j}}K^iJ@U=j4TMUOd`8bc=MV
+>VAg4}Bry7k2oMryu{n7U()k$Hax#iRT-SNTWfpxKV+FfLGDA}E1_TRWtbrpL$li&64dQvEEuP09rj4=UopV`S))4_UAbLq5qH`X
+r-5G0SY*N5>kYkzY>KnS|e)s5#g>s#)Sc+@9`tpA{^mB&?;At78E&6v{RB-xqq}(9?Ar{uc6O+#_^BC(Pok>zSCFvK74s?wSBPee
+2GY^CX513sZz?`@`R^8AEoEtdSLUD-
+}QwSuRX<IlJ+z)p~jLmRNu8tM@yQy!qrmNlMS0uD5V=d6?$P=FL4e&19>UZhtnHuYou7O;=rt5mFc9#dr+-
+T|Fao#b~$W<_K1!+>u)pafYyd3L#Z9SI<><$kEuJeKegYZOI4^bhkW#C!|4<rhWKuWh`_2i~ulLrv;2p$OJfq1dD>@E*5UYso*`K
+@4pmbZBwx|Szi=K-@T3knYm>=9f^yyLSXWreQ@>=#rWPGZ(M9x%JIpx|X}R)FPvLn;`dRaqIDV@-
+8k`8w7!vcQwK2Cise$eOP93)9t-D{iOjng{k|0VIK4$pS<9l1P<8L&#oFp7p}(2pWr&N#-
+hM`AvRZ^T56=7^v2nI=h~|q9?=m!7t3DWvwz+cS;r*(gkx7DXTAeU{4kVu5erFI@D)qqL!;;wH5Odd0;u#>vTPf14ptzSIjCLYMS
+vNt41P%A;8R$%Zr44i7fC79@vuwntGJuSfS@RQYqDK2F5x|G*b^6zeN^o>jUwEuKPGJr?Z^t>Z|U$Pgh^Z8eUNr*h5*c9P1jh+5_
+1KYBYwJ6;5N;-dLA7V6W~AG{aK{;()Cv5UMU8h*1N_nrfY)?i{SV!R1&jk$dKWL3-
+WR3GJaQcpbWix}n{o>p7j!?#cpRWvW?G%vEeEk}YxL?Z~k}vP;ZLFOmgzR~BGa2I8o$vJ0!r)}%aT7Xu_OZ?qok(Z0YmvcOk;;F7
+NPDqV+WAM5MLZ=>sT_gm|+?#TjOX9hel?*?7n0|xH<lhA+QJI(s*u+U%qE@qwO0lSL>exVNx)ZQZZ;GVkpdcRfp;ucw8s)T9x?s0
+>zc89LErazwP8Wy{l*P`nQ9+12j-$3M^ez}+MfUkkiisRb~=ksIhyB1I-x-
+T8$$D~sDT=sW~_|tF+G4563|Mb@m1EgPZz>p(m?XMpjILrr~*d8nR{l*INEP}sd%%D3NI~ZEePDdR4da;Dw^_apxFQ$+lr{8jHq5
+Uhx80y(Wx5pa3DAo|yd(7dBcN1Hohs#aF_;(9Lq&D#aZTF>Ni5vQ74^w<zn4)`LxZ;cTk{-
+6$!xpO?qrCdc;fwW*%9BxyCoMtOVj7n=p05z$xU{cajd#?q9rj48NRNK}BGHe{-
+u+vPg1m9h{MU+#ocD~c79DB7W|ZW{9;`=8!liaEHZn&m;v-
+CsqGUiN1r5H)rs6g}(r0*%m8{{Dp$(K=1W*<oN+RW)Li}72hT`|%#!eQk3(gL)IW~m{SZf67h35oMN+e5;W080wRW)Yuy-
+e3bC_S@*QbkXy#8DoFP)fFFiK1))HY?exz%YX+RZ+1ILn!4lU<tlt_+<XVwhW<+C2&$T!IVXV7Ps;JAWG4yWd@5XUZW_L*^Z;MW*
+JHu=3q)jQewl<1XE^aLO`u$NUdl^s_f<FXi8NxE-OY=7WkD*RpFL6qe!(oA9{^!;oOAIQI(?os*Bjl%c#m4OsPtMWzogeBDS)iD?
+%!(>MYtlL3k84uev*<hrD87WgAtgOAKI%qr8l;)HjD#Dt#DSIh0^XxbGL0H`XXhhB9jL@kh*MD$28j5gAntI2Li12-
+75L8fjuHTvn~W1`b5%&JuV@&E6x-
+llpWGzw|UAln_g93?%&85(aImF^N&oWuO^B;w%|tnd{*Dw|Hi`62X_x%Bi|4!+rC(Bs|N_(Uy#K%M6!cMKioHLlRGwzl@eE@h?2f
+!w49-
+;v(ppfJ?1P1enlHg1!)a#VCrj4!$g^GBy?h5Jh>Em`lJKA};GED;YQS#|(N5s<Z{nsPQI+U{VBUx;d~?f;3$Xxuo$3L7ig_%WPsU
+X`~V`#(GA0XJlNZ&-BO`LySaJrm0bu#8JV<VFpg1thmhpMok-snKt7vsg;fbQ$zFpNutl^n9QPT)*wvPepS+{3CM(YiSTkm-Lt68
+`Cmq3Lb*gVCg83ZLqxZ2)KLUv5^!Z~5=!ZWe*v?M>qTH^3GFRG$HfR@T?q{a7Q=bA#%3lSFe3q+%z>{NvIrGoGftD*<E)nk3F%x!
+X)^F!0xgS)K{Q$_g+}hBsxmqNYyn1z?L?SnF^J4znrsn>-PQ8JNX-
+(a$>8)zPz(%Xl90=)Q5Fp}AV5<Ut=eO_<)aLOHWNdlbPbHOs;GBCBhr%L(g;b9y2MXP)Fo2~h~|iJO8g!f;pvL{n7eW{CR1WPm8*
+y>F`w0bA#vHzfF<_R&Oz)5%CbeN6!FV5@C4x)npu=lMsYeSo3;f1{aC^|XN42qs!&ZOpzG=Pk8gW!?Vek^=hp7IwY$Ge&#m2aYj;
+1Go?E-;*6#i;J-2qxt=)5L_uSe&w{~|@>AAIgZtd<}(sOI~+}b_2cF(Qdb8Gk9+C8^+&#m2aYxmsRJ-
+2qxt=)5L_uSe&w|391{Z(>n|8oEM`1AeSfBp37;q#42wqKN8`=wd6x6*09fA|mHfFZ&8RT%qQqC5nRs7=tGDjCTlA0Ba~2C7z1J=
+xr$A?@c{xndQpDTo*_Ch6B4yA0^ExCjrbL~+7*5?^pi)QzqVkQfB6g<?r8!5$heqF1nNoz)gu(QM6D8klh}F(agBb}GZn+=*F`W0
+U7<&SF<Gcp-n|ekMcaPwPqCy@-~Q-g-`q9hfLEF-=^2X0mbLB>XE$+AtYyk~SnqKT6^rYO-
+b^jjrhpOY+|GCWAc1FVeJWY313QWm4~XtVlFznY7x~q-
+}$+TB^yL3+r4@;tsk7rj$;6)7PVGXcE%S3u{T&^;q|kH3rUrT_tg!(?OQxcV(HnCbjJ{*?6ewv@yC=6UrSW>_m#}<0S5mF-
+Xfq{w2k%UnFt2lxuSm_ZdQBJpjNk0b(KtX!d04Sljst8+5hbEM3EDtacX%d_8zzK6D^5`KqnDz?}3HbhzZ#Em-
+yqET6{#dzi?7=7UrdyXz*I^+3&Ii34S<ej^!fB9--xIAC{iprxx`tlyW@bz9tB$AR-
+n+<i^hIVXKID<N#_aSvw_%wA&FbsR8P68Cy0RL5A08WEcVEatJ=-
+LamP1+gaXHJqQgT3hFnxci!Pcx$Xjblpmb+$JaAOWeC0>%J_|>|r2H6O)yeB<+T}dpQszG1aT9?>HZlafw-ak!0BKVwOLV#C?_qS
+o2A)Y4%;Py~WAI_2CvNytfjg&tol#{L5Ga_bJ;vurCXibOjFD$_+>e?He9WwarXdcZ#m(WWlv0?n6D$!_)+`wn;R7mS3N*qOWnlU
+eyQMu|^(C^Bf$AhqB-d4(um!U((faGvvMiUC-gbwIuGENK=k28EU%pGS-
+3%@#;41{J!8i57?`+AU0!#w4V>aFq936bR3un+g#9f??8_t3-
+)xvxItHY6J1+=eF<I9$k_E*&29qkp&o)V%UI13*m@vIshPOOhQ$#HGiDWh+tOe6_;t+#<_Zr4>RF(Lt!c5#-
+T+pr8DBNuY%RAu^_N)|l*7pk`L!Id(ei-bpsRg0UFQP_X1Vnoy6z|NUXImX!GUw;nm}26i@9cdUvR_&*OIumhdDSNo8dTC-
+<XzK9Jo9np(JrPD||iL8^#T~+85IGYnZ{_y!qqJAO8<04QbneEdc-
+```
+
+```python
+"""Standard-library replay: sparse nine-rank proxies, opposite-page isolated seams and actual rings."""
+import itertools as I,json,sys,gzip,base64
+from fractions import Fraction
+def e(u,v):
+    assert u!=v
+    return tuple(sorted((u,v)))
+def K(U):return set(I.combinations(sorted(U),2))
+def sphere(n,Q,R):
+    N=[set()for _ in range(n)]
+    for u,v in Q:
+        assert 0<=u<v<n
+        N[u].add(v);N[v].add(u)
+    assert len(R)==n
+    assert all(set(R[u])==N[u] and len(R[u])==len(N[u])for u in range(n))
+    U=set(range(n))
+    while U:
+        t=min(U);C={t};W=[t]
+        for u in W:
+            for v in N[u]-C:C.add(v);W.append(v)
+        U-=C
+        if len(C)==1:continue
+        D={(u,v)for u in C for v in R[u]};m=len(D)//2;f=0
+        while D:
+            a,b=s=min(D);f+=1
+            while (a,b)in D:
+                D.remove((a,b));a,b=b,R[b][(R[b].index(a)-1)%len(R[b])]
+            assert (a,b)==s
+        assert len(C)-m+f==2
+def E(d):return set(map(tuple,d['edges']))
+def geom(d):
+    P=[set(map(tuple,p))for p in d['pages']]
+    assert len(P)==2 and not P[0]&P[1] and (P[0]|P[1])==E(d)
+    assert all(len(p)==len(q)for p,q in zip(P,d['pages']))
+    for p,r in zip(P,d['rot'],strict=True):sphere(d['n'],p,r)
+    return tuple(map(len,P))
+def checkword(d,k):
+    w=d[f'word{k}'];assert len(w)==d['n'] and all(0<=o<k for o in w)
+    assert all(w[a]!=w[b]for a,b in E(d))
+def et(s):return set(map(tuple,s))
+def mapped(F,M):return {e(M[u],M[v])for u,v in F}
+def show_fold(d):
+    X=E(d);w=d['word10'];checkword(d,10)
+    return X
+def n29(d):
+    assert d['n']==29
+    G=show_fold(d);V=[];A=[];H=set();M=[dict(m)for m in d['maps']]
+    for m in M:
+        assert set(m)==set(range(11))and len(set(m.values()))==11 and {m[2],m[3]}=={0,1}
+        assert all(set(m.values())&v=={0,1}for v in V)
+        V.append(set(m.values()));A.extend((m[9],m[10]))
+        I=set(range(9));Q=K(I)-{(0,1)}|{(9,10)}|{e(u,v)for u,v in __import__('itertools').product((9,10),I-{2,3})}
+        H|=mapped(Q,m)
+    assert sorted(A)==d['anchor_clique'] and set(A)==set().union(*({m[9],m[10]}for m in M))
+    assert H|K(A)==G|et(d.get('dropped',[]))
+    D=et(d.get('dropped',[]));assert D<={e(m[0],m[u])for m in M for u in (9,10)}
+    assert len(G)==160-len(D)
+    return d['n'],len(G)
+def soft(d):
+    X=E(d);n=d['n'];U=set(d['old_clique']);C=set(d['old_cycle']);V=set(range(10));assert U|C==V and not U&C and len(U)==len(C)==5
+    S=set(d['slots']);Q=d['anchors'];F=et(d['old_edges']);L=F&K(C)
+    assert len(L)==5 and all(sum(u in g for g in L)==2 for u in C)
+    assert F==K(U)|L|{e(u,v)for u,v in I.product(U,C)} and S<=U
+    assert set(Q)=={10,11} and X==F|{e(*Q)}|{e(u,v)for u,v in I.product(Q,V-S)}
+    return geom(d)
+def target_clique(d):
+    G=show_fold(d);A={};H=set();common=None;M=[dict(m)for m in d['maps']]
+    c=d['construction'];k=int(c[-1]);assert k in (2,3)and len(M)==k+1
+    for m in M:
+        U=set(range(1,9));S=set(range(2,2+k));assert set(m)==U|{9,10} and len(set(m.values()))==10
+        P={m[u]for u in S};B=set(m.values())-P
+        if common is None:common=P
+        assert common==P and not set(A)&B
+        A.update(dict.fromkeys(B,True))
+        H|=mapped(K(U)|{(9,10)}|{e(u,v)for u,v in I.product((9,10),U-S)},m)
+    anchors=[m[u]for m in M for u in (9,10)]
+    assert len(set(anchors))==2*(k+1) and sorted(anchors)==d['anchor_clique']
+    assert H|K(anchors)==G
+    assert common|set(A)==set(range(d['n']))
+    return d['n'],len(G)
+def odd(d):
+    G=show_fold(d);U=d['groups']if 'groups'in d else d['rings'];k=len(U);assert k>=5 and k%2==1
+    H=set();C=set(d['slots']);D=set()
+    for i,o in enumerate(d['arms']):
+        p=o['panel'];m=dict(o['map']);S=set(m)
+        assert len(set(m.values()))==len(S) and {m[2],m[3]}==C
+        assert set(m.values())&D<=C;D|=set(m.values())
+        assert U[i]==[m[9],m[10]]
+        Q=K(range(9))-{(0,1)}|{(9,10)}|{e(u,v)for u,v in I.product((9,10),set(range(9))-{2,3})}
+        assert E(p)==Q
+        if 0 in S:Q-={(0,9),(0,10)}
+        H|=mapped({(u,v)for u,v in Q if u in S and v in S},m)
+    for i in range(k):H|={e(u,v)for u,v in I.product(U[i],U[i-1])}
+    assert H==G
+    # In any proper nine-colouring each tile has at least one apex with a slot
+    # hue. Pick one such apex in each tile: the chosen vertices form an odd
+    # cycle that would use only the two slot hues.
+    return d['n'],len(G)
+def locations(dd):
+    d=dd['base'];n=d['n'];G=E(d);assert K(range(8))<=G
+    geom(d);words=dd['states']
+    assert {tuple(v)for v,z,w in words}==set(I.product((1,2,3),repeat=3))
+    for v,z,w in words:
+        assert z==1 and w[:8]==list(range(8))
+        checkword(dict(n=n,edges=G,word9=w),9)
+        assert [int(any(w[u]==i for u in A))+2*int(any(w[u]==i for u in B))for i,j,A,B in dd['arms']]==v
+    return (n,len(G)),len(words)
+if __name__=='__main__':
+    Z=json.loads(gzip.decompress(base64.b85decode(''.join(open(sys.argv[1]).read().split()))))
+    for d in Z['closed']: print('exact-ten original (ruled out by proof) and released targets, respectively',n29(d))
+    for d in Z['compact']:print('exact-ten literal clique variants, geometry open',target_clique(d))
+    for d in Z['rings']:print('exact-ten odd comparator ring, geometry open',odd(d))
+    for d in Z['soft']:print('actual two-layer soft tile',soft(d))
+    for d in Z['fallback']:print('all joint fallback-location words',locations(d))
+```
