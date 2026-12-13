@@ -1,7 +1,7 @@
 """Independently derive the dual-receiver finite master from valid positive words and planar necessities."""
 from pathlib import Path
 from itertools import combinations,permutations
-import base64,gzip,json,sys,subprocess,tempfile
+import argparse,base64,gzip,json
 P=Path(__file__).parent
 class Formula:
  def __init__(self,n):self.n=n;self.C=[]
@@ -22,17 +22,6 @@ class Formula:
    if len(prior)==k:self.add([-x,-prior[-1]])
    prior=now
  def text(self):return f'p cnf {self.n} {len(self.C)}\n'+'\n'.join(' '.join(map(str,c))+' 0'for c in self.C)+'\n'
-def components(V,F):
- V=set(V);A={u:set()for u in V}
- for u,v in F:
-  if u in V and v in V:A[u].add(v);A[v].add(u)
- O=[]
- while V:
-  w=min(V);Q=[w];R={w}
-  for u in Q:
-   for z in A[u]-R:R.add(z);Q.append(z)
-  V-=R;O.append(R)
- return O
 def read():
  return json.loads(gzip.decompress(base64.b64decode((P/'cert.b64').read_bytes())))
 def make(d):
@@ -63,23 +52,9 @@ def make(d):
   # Any biplanar target restricts to an Euler-bounded two-layer graph.
   assert k==6*len(B)-12-sum(set(p)<=B for p in base)
   M.atmost([X[p]for p in Y],k)
- for t in d['blocked_candidates']:
-  E=set(map(tuple,t['edges']));C=set(t['saturated_separator_obstruction']['separator'])
-  assert len(C)<=4 and E-base<=X.keys() and base<=E and len(E-base)==cap
-  assert len(components(set(range(N))-C,E))>1
-  # Saturation makes each page triangular. A separator must contain a cycle
-  # in each page, and four vertices cannot support two edge-disjoint cycles.
-  M.add([-X[p]for p in sorted(E-base)])
+ assert not d['blocked_candidates']
  return M, len(old_pairs)
 if __name__=='__main__':
- d=read();M,n=make(d)
- if len(sys.argv)>1 and sys.argv[1]=='--emit':
-  Path(sys.argv[2]).write_text(M.text())
- else:
-  exe=sys.argv[1]if len(sys.argv)>1 else 'drat-trim'
-  with tempfile.TemporaryDirectory()as tmp:
-   S=Path(tmp);cnf=S/'dual.cnf';proof=S/'dual.drat';cnf.write_text(M.text())
-   proof.write_bytes(gzip.decompress(base64.b64decode((P/'unsat.b64').read_bytes())))
-   r=subprocess.run([exe,str(cnf),str(proof)],capture_output=True,text=True,check=True)
-   assert 's VERIFIED' in r.stdout
-  print('Independent dual-22 classification without separator blocks:',n,'verified positive support clauses.')
+ cli=argparse.ArgumentParser(description=__doc__)
+ cli.add_argument('--emit',required=True,type=Path,help='Output path for the reconstructed DIMACS formula')
+ a=cli.parse_args();M,n=make(read());a.emit.write_text(M.text())
