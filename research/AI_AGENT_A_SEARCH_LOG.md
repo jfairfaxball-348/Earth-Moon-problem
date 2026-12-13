@@ -124809,3 +124809,175 @@ gcmy4fS5y}_p*b_?LDs@ocqt~aU5pc+u)h<{OLmcNMnp!q-II~c93deb7>1%Zu{)H=d^?Q_NtTVtGpe|
 _uTp_XBX53^wm;7pIcug?d5#Sr(0xu4x_+H*qRdrDZ@lb>1KTA%S<7&bZB)izu`R9B)=IK&cljX#TkiIhbp-X?@bu0gXZ?=I}c;|
 quM-d|9$hkz5Ubgk^JNT0}lKmK4Q=T00
 ```
+
+### 13 December, 09:40 UTC — Two native receivers block 432 old matchings jointly
+
+**A genuine Hall obstruction on a native graph.** Starting from the 15/69 dual-apex matching donor and Agent B's [partial-guard controls](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/96cb8da70d6df61be4ba9d9bac2a3de3fc184f77), I drew a **17/86** exact-nine graph with two *actually adjacent* receivers, each seeing both apex vertices and the same six old body vertices. Each receiver alone extends **every** one of the 2,208 old matching menus. Its seven body non-neighbours must contain a whole old colour class: at most six other body sites could meet classes that leave those seven sites. The two receivers together reject **432** menus, all because both lists consist of the same one hue. The other 1,776 menus extend. The checked planar layers have 42 and 44 edges.
+
+A different **17/88** chart preserves 1,628 menus and rejects 580: 336 fail at one receiver alone, and **244** fail only at the adjacent pair. A genuinely drawn **18/94** triangle assembly with a retuned old matching body has 996 old menus, of which 742 extend. It rejects 254, all already rejected by some pair. Thus the three-site chart does not yet supply a three-way Hall obstruction. These counts describe literal labelled graphs, and the replay checks both rotations, proper nine-words and all old matching cases. None changes the lower bound.
+
+**Short structural screen for the fixed eight-mark frame.** Agent B previously [closed one- and two-site extensions](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/de2411c07dd61995309eed6f8eeeb0731d4ec8ef) of the particular 19/96 frame. Using that result, a hypothetical minimal three-site extension must have new degree at least nine at each site. Euler leaves at most 24 added edges, so the new vertices must form a triangle, each with exactly seven old neighbours.
+
+Every list for the new triangle has at least two hues. Hall fails only if all three lists are the *same* two hues; in a ten-chromatic extension this must hold in **every** old nine-word. Thus each neighbourhood must always see seven distinct hues, and their visible-palette functions must be identical. The portable replay computes 46 seven-rainbow sets from the complete old language and finds **46 distinct functions**. The three masks therefore coincide. After excluding literal K9s the only four possibilities are the four original marks plus three of the four late clique marks. Those three late marks and the new triangle form a six-clique joined to the four early marks, producing B's [forbidden 21/113 subgraph](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/edc0e127386f5e220061d46d4ab690affd509441). Its four separating marks induce only two edges, so neither planar layer could triangulate; the combined bound is 112. This closes **add-three on that fixed frame**, not rearrangements or substitutions.
+
+**Next construction.** The working two-receiver circuit exposes a real list conflict without requiring a complete donor cover. Use overlapping partial receivers to combine genuinely different conflicts on the same old matching language. Do not keep stacking bare vertices on the fixed eight-mark frame or count removed old menus alone as geometric progress. The Earth–Moon lower bound remains **9**.
+
+Replay with `python -S replay_hall_and_triangle_0940.py hall_and_triangle_0940.b85`.
+
+```python
+"""Portable replay for the two-apex donors and the exact-ten Hajós target."""
+import base64,gzip,itertools as I,json,sys
+from functools import lru_cache
+def e(u,v):
+ assert u!=v
+ return (u,v)if u<v else(v,u)
+def K(a):return set(I.combinations(sorted(a),2))
+def edges(d):return set(map(tuple,d['edges']))
+def replay_pages(d):
+ n=d['n'];P=[set(map(tuple,p))for p in d['pages']];E=edges(d)
+ assert len(P)==2 and len(E)==len(d['edges']) and P[0].isdisjoint(P[1])and set.union(*P)==E
+ for p,R in zip(P,d['rot'],strict=True):
+  assert len(R)==n
+  for u,r in enumerate(R):
+   assert len(r)==len(set(r)) and set(r)=={v for v in range(n)if v!=u and e(u,v)in p}
+  todo=set(range(n))
+  while todo:
+   u=min(todo);Q={u};W=[u]
+   for a in W:
+    for v in set(R[a])-Q:Q.add(v);W.append(v)
+   todo-=Q
+   if len(Q)==1:continue
+   A={(u,v)for u in Q for v in R[u]};m=len(A)//2;f=0
+   while A:
+    s=min(A);u,v=s;f+=1
+    while (u,v)in A:
+     A.remove((u,v));u,v=v,R[v][(R[v].index(u)-1)%len(R[v])]
+    assert (u,v)==s
+   assert len(Q)-m+f==2
+ return tuple(map(len,P))
+def checkcol(d,k,w=None):
+ if w is None:w=d[f'word{k}']
+ assert len(w)==d['n']and set(w)==set(range(k)) and all(w[u]!=w[v]for u,v in edges(d))
+def match(S,H):
+ if not S:yield ();return
+ u=min(S)
+ for v in sorted(S-{u}):
+  if e(u,v)not in H:
+   for x in match(S-{u,v},H):yield ((u,v),)+x
+def norm(w):
+ M={};return tuple(M.setdefault(x,len(M))for x in w)
+def hprofile(d):
+ E=edges(d);P=replay_pages(d);checkcol(d,9)
+ n=d['n'];A={4,13};U=set(range(15))-A;G=E&K(U);R=set(range(15,n));H=E&K(R)
+ assert K(range(15))-K(U)<=E and all(K(S)&G for S in I.combinations(U,3))
+ proper=0;old=0;count=[0]*(len(R)+1)
+ for u in sorted(U):
+  for a in match(U-{u},G):
+   C=(*a,(u,),(4,),(13,))
+   L={v:[i for i,s in enumerate(C)if all(e(w,v)not in E for w in s)]for v in R}
+   old+=1
+   def f(S):
+    v=sorted(S)
+    return any(all(c[i]!=c[j]for i,a in enumerate(v)for j,b in enumerate(v[:i])if (b,a)in H)for c in I.product(*(L[v0]for v0 in v)))
+   if f(R):proper+=1
+   else:
+    for k in range(1,len(R)+1):
+     if any(not f(S)for S in I.combinations(sorted(R),k)):
+      count[k]+=1;break
+ aggregate=[old,proper,count]
+ assert aggregate==d['projection']
+ if d.get('pigeonhole'):
+  assert n==17 and (15,16)in H
+  N=[{u for u in range(15)if (u,v)in E}for v in (15,16)]
+  assert N[0]==N[1] and A<=N[0] and len(N[0]-A)==6
+  # A size-seven non-neighbour set must contain one entire
+  # old class: six other vertices cannot meet seven distinct classes.
+  assert count==[0,0,432] and old==2208
+ print('Native matching receiver chart',n,len(E),P,aggregate)
+def frame_words(d):
+ F=d['source'];C,B=map(set,F['supports']);roots=set(range(11))
+ Ea=edges(d);assert Ea&K(roots)==K(range(5,11))|{e(u,v)for u in range(5)for v in range(5,11)}|{e(u,(u+1)%5)for u in range(5)}
+ assert C&B==set() and C|B==roots
+ assert Ea&{(u,v)for u in roots for v in range(11,19)}=={(u,v)for u in C for v in (11,12)}|{(u,v)for u in B for v in (13,14)}
+ assert Ea&K(range(11,19))=={(11,12),(13,14)}|K(range(15,19))|{(u,v)for u in range(11,15)for v in range(15,19)}
+ H=sorted({norm(w)for w in I.product(range(3),repeat=5)if len(set(w))==3 and all(w[i]!=w[(i+1)%5]for i in range(5))})
+ for a in H:
+  W=tuple(6+x for x in a)+tuple(range(6))
+  first=[i for i in range(9)if not any(W[u]==i for u in C)]
+  second=[i for i in range(9)if not any(W[u]==i for u in B)]
+  for s,t in I.product(I.permutations(first,2),I.permutations(second,2)):
+   tails=[c for c in range(9)if c not in set(s+t)]
+   for q in I.permutations(tails,4):yield W+s+t+q
+def clique_words(E,k,n):
+ A=[{v for v in range(u+1,n)if (u,v)in E}for u in range(n)]
+ def rec(S,j):
+  if not j:yield ();return
+  if len(S)<j:return
+  for u in sorted(S):
+   for x in rec(S&A[u],j-1):yield u,*x
+ yield from rec(set(range(n)),k)
+def late(frame):
+ E=edges(frame)
+ replay_pages(frame)
+ W=list(frame_words(frame));assert len(E)==96 and len(W)==60480
+ assert all(all(w[u]!=w[v]for u,v in E) for w in W)
+ B0=K(range(19));single=set()
+ for w in W:
+  P={}
+  for u,v in enumerate(w):P.setdefault(v,[]).append(u)
+  single.update(p[0]for p in P.values()if len(p)==1)
+  for p in P.values():B0-=K(p)
+ assert single==set(range(11))and len(B0)==100 and len(B0-E)==4
+ T=list(clique_words(B0,7,19));assert len(T)==46
+ # A minimum three-site extension has degree >=9 at each
+ # new vertex, by the prior one/two-site closure. Euler then permits
+ # only 24 added edges, forcing a triangle and exactly 7 old spokes each.
+ # Each corresponding list has >=2 colours. Hall fails precisely when
+ # all three lists equal the same size-two list in every old nine-word.
+ signatures={tuple(sum(1<<w[u]for u in S)for w in W)for S in T}
+ assert len(signatures)==46
+ old=[set(s)for s in clique_words(E,6,19)]
+ live=[set(s)for s in T if all(not t<=set(s)for t in old)]
+ assert set(map(frozenset,live))=={frozenset(range(11,19))-{u}for u in range(15,19)}
+ # Every surviving mask is repeated identically at all three receivers.
+ # It includes the first four marks and three of the late clique marks.
+ # Those three late marks and the receiver triangle give a six-clique
+ # touching all four early marks. Delete the four early marks and the
+ # old 11 separate from this external six. Their induced graph is two
+ # edges, hence a forest on either page. Neither page can triangulate:
+ # an embedded forest does not separate the sphere, and a curve
+ # traversing triangular faces avoiding the forest gives a walk on the
+ # remaining vertices. Thus 21/113 > 2*(3*21-7) is impossible.
+ assert E&K(range(11,15))=={(11,12),(13,14)}
+ assert E&K(range(15,19))==K(range(15,19)) 
+ print('Eight-mark frame: 46 distinct seven-rainbow palettes; four K9-free identical masks, each carries the forbidden 21/113 subgraph.')
+if __name__=='__main__':
+ D=json.loads(gzip.decompress(base64.b85decode(b''.join(open(sys.argv[1],'rb').read().split()))))
+ for x in D['hall']:hprofile(x)
+ late(D['frame'])
+```
+
+```text
+ABzY8000000t4-t(Qex~5JmsR&wLOmN~HQLK@fOrHO;PDXB`KNMUj7B&b>oQvSr6M+Mw+Q1<07BC~@Y_9F6*I@p-vkFFxFSTYO!7
+u)!?))qVez25u^2Z%t|)+8V7#+n{aHT25G*u~=)d)*6m9Xj`<F6Iko8${GIMpl#7wPUtGjDJyd|R@Ycv8;)Rg&DAwm*Iezf&Kv$6
+&_=W!T3fNR>>RtAooB}#uw8>K8f?*Ei-ub?yr|_)Eq7|mpl8>xlbr(g2-qWVkHCuqFAlso@T$P8BGyN)k6a(QK5~7>xsG!k=Q_1|
+#Zl><_87PN+YZ0sIQ4^d!|z6WI8#k-)#g@>Zq;a3t!5kPZ_VOysj@1%@~@~U>!2Qa{*<?`^7B;=_Ipl@#qjkJ)A~JA&YIBER5yDu
+*PM>2SAuCSiiY^fF_Kj}mF`5d7why)fgUK+4$7;?%G*~Mm6fEm-RvN&WF8~l$!c;X;ndmO=@R1y-5A+CS<<9?S0<X|PLth{9Bkmq
+EF-bCp_Zb_0tv<sA~BR-lrdTvcgud4=d*2giKyMkz0zoB8r&<ZL&od0qAjYeDFE!2E`v;xrw!vl_OM=Ksg}#cdotuz4VBzMCDRyJ
+5}c9SI5nrk;oCG_muG3PSB>Lm=iztpory&a)^yq7;%gHIDaqee8jU45L@x#|V6^gPJSB`EDl-}>qA?@C#Nq#JwyQ3=yiL2w;nSq4
+a1xjv2b4Za-q~*c>_6@vHVJPx&Q<CDA+%zrl!0o8)bw!QZ@zxstoy}>-S)YEF>eh+n*;QniEqfnP7}#H8s7?yBa6Q=AzzQMcTk=Q
+%6i1gYe5O>UBgNxr9a9_0Gu)L3N6!aza=m^bOf1VCvghiRnk8PpGF*3cB$r(*}4cz)#<F>-`-|K#>){|v9p&0v$~{+tbS&0rY`&h
+_zZlEU%9emFQ<^G3;Q^Ahd6yze`B3Zh4dDvy-XT=eh)vS7_~n|G3tLA)E;PZgkDE_wMxnIB3E>o{wi7_Dzn}tP1`WksAdXgK2B$d
+V?H#cFVqxSsa8abhQ?vhs&Y@igvLrY52X5X{sG5(HLD?>d3)eZvCI+O9~{oFhaSSR3S<RvM(>!<!aF=&Wr#8;%GjJ!9cZiw6g0aG
+-%(PjGJsV*UFLT2u!)0&OjlG=D}q&qW?*zfn?&VptMM*=5a!bJ4kfuP(a5xNPC`52is8*H<GDd48?i1Jc>s7FCc)_rYuc_$xA%?}
+t!w1X>-Hrr`m|ksNd+xA-OX_Nkj(*YMB7cW<xH9!$2|^%3oR}@3F~o22xuePZjx^;J9h-t0c}LvQIr)s%g$X#ZN3wp%D$EzlT$z&
+(W*|WgRC_VXU$UnG=RJP`pF+jPq|lVGG$m5Uh3l<YMstIoj-=&x(Jx-_ED_Rl0MF*!A8g1AuZx}kbbrTJ{06sgNN#yRoqx>-4Q8G
+L}W)IIa3!CLBs<Q(EITRd1?kYQL#Oa?@=`8_#L7(2j(~!XTvZ|0_|9Yjbf|GmI&hr@s~%#d13G!WIK^5<vF5v#HU7ZTlLUt=?h-+
+l#M=rOGMiI(r9z#Mq~@CK@Stu7Y%q8bB(Rwi#bK3X0yV-pd8d3LqmsLdd6J!=3+eN>Q;bHfuf+ch1q&o($fybty*81-l%OL3(;7^
+3f03UG3$zzuPmctfJ~ReNG?F7O0xK@0C}OvuNT$ueL{@HClL5`Ic4kjdep>q{`4(;u7FBGXS#pUZ_J`qVcQljN^m%REd%g7MrdLi
+O^Gu+%b=#=tt{xvSX!1rjxt+ZXW`HkBRFxyU;4^o5EF~1&GYtSp>*?3>Hh<zp{eghy_2rH2zT9#na2j6HSKZUb^Fx2kV-a->`e8Y
+2PZv5TO@NSo35ggKct9M3uB7Z%*i}OizjCpK!ngF4mC(!PF|57S_G;Tsu4zJ7}AX?B421312mNsU+Q{%nYEb~+(@%N${=4dYc^M|
+wInZhrM3#1_JM&`lYXmegCRPjRBl<DN}3*hzQ}1DN2`!bnT~_e*dueCBFFIKbIi#eK+%<6y&d?udirJbM9NO<{^&n#w*AqC&9HE@
+`uC~~enHN@AWL76m(R+?ujJmN*>)zs#=ZX{5`8W1pO@R!-Q)6Mi`;mSHJ_dzA2-__CbJ7-K_I-*$-0m0hrgeD)YSA4qjmAQUkjmi
+-$LNUWB+xxyiX<di&=bGZvT49i}FX9ro14e%a*HEzq%{;m`*+}*ZpqS-z|4{>wfu^qCUR7{0E}7ccp42000
+```
