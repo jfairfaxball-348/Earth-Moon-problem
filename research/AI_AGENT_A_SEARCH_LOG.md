@@ -130563,3 +130563,455 @@ t@JtjM~bmO+dfn1v97V>+mL7U!my$`uea520u8~*M}OqSJ5QeTJw5!&7!V5?Y-C6ecl-
 L^=ST^GL#*J9dsRJ9aJ4e9W)&z9U>tDVIK!8+lz7mne8tlvrSf;tlrCN|4TN%E3ZvfU(sZ4djW0Uxx)9Zp01|nVBu>_9fO)a
 Y=XfL-dEF|l4eoU`?YF%K~1MVck#4%`U%At<ouz8000
 ~~~
+
+## Agent A — 2026-12-13 16:53 UTC: a sparser native nine-colour body and a compact complement sieve
+
+**Construction first.** I independently ran Agent B's [canonical packing and full-core replay (#1225)](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/af233a699687ae6a27785e4a8d15b7a68b554e8f). Taking B's triangular faces as the geometric seeds, the two-sheet walks produced native **24/128** and **25/130** with no independent four and minimum degree at least 9. The 24-site chart is eight-colourable; the 25-site chart requires exactly nine. Deleting seven edges without allowing an independent four yields **25 vertices, 123 edges, pages 66+57, minimum degree 9**, and a replayed nine-word. The independent-four prohibition makes eight impossible by 25 > 3×8. This gives a genuinely sparse native rank-nine body, rather than a dense candidate requiring subsequent edge placement. The replay below verifies the actual rotations face by face and enumerates independent fours directly. All 25 named vertices can be a singleton in some proper nine-colouring of this specific 25/123 body: deleting each singleton leaves eight independent triples, as witnessed by the 25 explicit singleton words in the replay. A lone receiver would need every spoke, violating the 26-vertex Euler budget; use constraints that couple several receivers instead.
+
+**The relevant larger-order construction test.** With independence at most 3, the order-27 target needs a perfect packing of nine disjoint independent triples to admit nine colours. The order-26 case needs eight triples and one independent pair; equivalently add a dummy site to the complement which may form a triple with the endpoints of any complement edge. At order 28, the absence of an independent four suffices. These are construction objectives on *already drawn* boards. In particular a site belonging to no independent triple guarantees ten at order 27 if all independent sets have size at most three; this puts the design emphasis on constrained local sites rather than the raw number of triples.
+
+**Separate palette graft.** Twelve previously screened physical noncanonical supports have now been independently replayed from graph data. Each covers all four old quartet colours although it omits both canonical rail options at references 12 and 13. Replacing one of six canonical exterior contacts by this support gives **five 31/173 and seven 31/174 abstract exact-ten graphs**. The support verifier rechecks required colour avoidance by independent-set branching and each full graph directly; the supplied ten-words are explicit. None has a verified planar split. Merely missing a canonical footprint does not rule out a different geometric contraction, so these are not ranked by unplaced edges.
+
+### Independent reconstruction of the four known order-18 independence-two targets
+
+This is a compact independent classification of the **abstract** cone filters, not a new 18-vertex exclusion. [Stefan Szeider, *Biplanar graphs with independence number two are 9-colorable*, Lemmas 3 and 7 and §§3–4](https://arxiv.org/abs/2609.28102) already obtains four such filters and rules out their actual planar splits with Lean-checked certificates. Rechecking their structure is useful; do not spend more constructive search on them. The same paper closes independence two at all orders, which is why the native construction above keeps independence **three**.
+
+1. If an order-18 biplanar graph with independence at most two has no nine-colouring, its triangle-free complement has no perfect matching. Tutte supplies a set of size s with at least s+2 odd components. For component orders m_i and their independence numbers r_i, their sum is at most 8 (a larger set would yield a biplanar K9). Each component has at most min(floor(m_i²/4), floor(m_i r_i/2)) complement edges, by Mantel and because each triangle-free neighbourhood is independent. Compare the resulting lower bound for the edges of the original induced graph to 6(18-s)-12. The portable partition sieve has the sole survivor s=0, component orders (1,17), rank bounds (1,7), and at least 94 edges. Thus the original graph is a cone.
+2. Write H for the 17-site triangle-free complement below the apex. Its independence number and maximum degree are at most 7, and its edge count is 57–59. Let L be the vertices of degree at most 6, k=|L|. Total deficiency from 7 is at most 5, so k≤5. No shortest odd cycle in H can have length at least 7: a vertex outside a shortest odd cycle of length l sees at most two cycle vertices, since three have consecutive gaps at least two and an odd gap of length at most l−4. Thus the sum of the degrees on that cycle is at most 34, whereas it is at least 7l−5. It follows that every odd cycle of length 5 meets L, since five degree-seven sites would have degree sum 35. On 17−k sites the induced graph H−L therefore is bipartite: otherwise its shortest odd cycle has length l≥7, and Mantel outside that cycle plus the two-contact rule bounds its edges by floor((17−k−l)²/4)+2(17−k)−l, strictly below 57−6k already at l=7. Every side has at most seven vertices, so k≥3 and 59 edges are impossible.
+3. For **58 edges** there are three degree-six sites, and the two high sides have sizes 7+7. Each low site has a neighbour in each side, or with that full side it is an independent eight. Its two high supports force a rectangular gap in the high bipartite block. Every high vertex's missing cross-degree equals its number of low neighbours, at most three. If there is an isolated low site, its supports are 3+3 and force nine gaps. The total number of gaps is 9−e(H[L]), so H[L] then has no edge, all three 3×3 gaps coincide, and the graph is the full five-cycle blow-up with cyclic independent bag sizes 3,3,3,4,4. The only other triangle-free low shape without an isolate is the three-site path: an endpoint's support rectangle has area at least 6 and the centre's at least 3. Those rectangles are disjoint because adjacent low sites cannot share a high neighbour. This would require at least nine gaps when only seven are available.
+4. For **57 edges** the high-side sizes are 7+7, 6+7, 5+7 or 6+6. A non-edge between low sites with no common neighbour can be added, retaining triangle-freeness, degree ≤7 and independence ≤7. The included finite support replay shows such a pair always exists. A high site is specified by its independent neighbour mask in the low graph. The two high-side mask multisets are exhaustively built in sorted order, with exact low degrees and exact row and column gap quotas, |mask|+|opposite high side|−7. Intersecting masks force a missing cross edge; an addable-low-pair-free board must also cover every nonadjacent low pair without a common low neighbour in some high mask. The four replays retain **zero** mask pairs after those constraints, over 18, 28, 14, and 14 degree-labelled branches, respectively. Thus each 57-edge complement comes from the unique 58-edge type by removing one complement edge. Its three orbit choices are complements of adding an original-graph edge across a 3–3, 3–4 or 4–4 complement interface. The two standard-library programmes below verify this classification and the positive ten-colour words for the four abstract candidates.
+
+No lower-bound increase. Prioritise the sparse 25-site native body, genuine shared support, and the order-26–28 native packing construction rather than the already settled cones.
+
+### Replays
+
+Copy the following blocks to the named files. Run `python -S replay_native_packing_1653.py native_packing_1653.b85`, `python -S replay_alternate_graft_1640.py alternate_graft_1640.b85`, `python -S prove_cone18_filter_1640.py`, and `g++ -O3 -std=c++17 replay_cone18_switches_1640.cpp -o cone-check && ./cone-check`.
+
+<details>
+<summary><code>replay_native_packing_1653.py</code></summary>
+
+```python
+"""Check sparse packing boards using only Python's standard library."""
+import json,sys,gzip,base64
+from itertools import combinations as comb
+def K(L):return set(comb(sorted(L),2))
+def plane(n,P,R):
+ assert len(R)==n and all(len(set(X))==len(X)for X in R)
+ D={(a,b)for a,L in enumerate(R)for b in L}
+ assert D=={x for u,v in P for x in ((u,v),(v,u))}
+ U=set(range(n))
+ while U:
+  a=min(U);U.remove(a);Q=[a]
+  for u in Q:
+   for v in R[u]:
+    if v in U:U.remove(v);Q.append(v)
+  if len(Q)==1:continue
+  W={(a,b)for a,b in D if a in Q};m=len(W)//2;f=0
+  while W:
+   x=y=min(W);f+=1
+   while y in W:
+    W.remove(y);u,v=y;L=R[v];y=(v,L[(L.index(u)-1)%len(L)])
+   assert x==y
+  assert len(Q)-m+f==2
+def verify(d):
+ n=d['n'];F=set(map(tuple,d['edges']));P=[set(map(tuple,p))for p in d['pages']]
+ assert len(P)==len(d['rot'])==2 and not P[0]&P[1] and F==set.union(*P)
+ assert all(0<=a<b<n for a,b in F)
+ for p,r in zip(P,d['rot']):plane(n,p,r)
+ w=d.get('word',d.get('word9'));k=max(w)+1
+ assert len(w)==n and set(w)==set(range(k)) and all(w[u]!=w[v]for u,v in F)
+ assert all(K(A)&F for A in comb(range(n),4))
+ assert any(not K(A)&F for A in comb(range(n),3))
+ assert k==(n+2)//3
+ if 'singleton_words'in d:
+  assert len(d['singleton_words'])==n
+  for a,z in enumerate(d['singleton_words']):
+   assert len(z)==n and set(z)==set(range(9)) and z[a]==8 and z.count(8)==1
+   assert all(z[u]!=z[v]for u,v in F)
+  print('Every site has an explicit singleton word',n)
+ print(n,len(F),[len(p)for p in P],f'chi={k}, alpha=3, min degree {min(sum(u in a for a in F)for u in range(n))}')
+if __name__=='__main__':
+ D=json.loads(gzip.decompress(base64.b85decode(''.join(open(sys.argv[1]).read().split()))))
+ for d in D:verify(d)
+```
+
+</details>
+
+<details>
+<summary><code>native_packing_1653.b85</code></summary>
+
+```text
+ABzY8000000t4+?U2ohr5d1IqOcdgmNcpwsbAi4FhG8U!G-zrEj*}E9^54syS@J}kPIniis0#!JL`%mdm&=*mq4etS-NWw21+&|~
+dAt9(yLt6$F#gt*Yrxf7HhLG?BsLQo$1cv5#u{EnTobMt*9lh)R~r6q`ID0gor$=PxMo}@T<yTdv0-
+Pp;Ea>sJbd*W+|yT2Up+f|`s(Scr>}uS1`Zi$7ibq~5I8}gU7%frj}fbj@HEoLNDm^%jT|@9gUH234j8%S5o3(B9%(kxY^2#pvyo
+;Avn9kOak9i%CiY7lH={@9xS1U@htFJQrdj4Jnbw)s6AdOBOzb(a=fs{9{h4TB2X>XV-Un@ywprVWEzGTA$6D=Qfl-
+m6(6GAeR<~W+i7m&`T`q0C=eW9=(vI3rY}qfgegtpO`E<{uo!GK})c#TX>+Y1c-qSv5|D?~e-
+fMuZhEH0nEx@hua8~atHJr4!X7}M<IeMUHN66Dm%pLpk3BIi`t#PYk(>j0RRgCGVvPFkWF<((@52)Qj<|!neL*N2=4M82E4hZUzQ
+xQ{<p-AA)mw#IJUF6+qmQSa73f0^>tt7=oI-DiIL#~^;>~%6<EtAqL8!dCq<w?d}kXE|%QPYHLbnj`uLH8xSr=G^^^j)ECN7r?l7
+M?ymK7*x#1_LZ;Pa`NTt1%UvWeJ6d@)(cAQ|Ya=E;quw;)VeNIe(!^nMejIjw!xn%w!_E4MsU956hy261sxY&ye`SAtFQur=w+jF
+;a|A=pmkEBLr3U!jAx#CYftgI$&OlY$0O}4TZ_z2gj6ET$qe9x2#N3i5VFDB$I27a+sh|M?AEg(Qz1$d-@TLj-
+8CSHgFnAH^L|nv!DaZ9*YNxwkBn44Z<`>PC`%ygh6@QP*-a)0+!%T#=e9Gd)x|&47;c-
+$R^iBTJuri5_lxkGBtTvSr@#Iz{O}VLB*n@EntUT;;oDze3fAadCKfyW!&<UkPEJtKuP#528!y3Y;`dm0a<1hY*Cr7Q3p02=un$U
+_Dxu%Tb03rFON@e3JsExZ5hkJ0?B~?N~p`<fb9}YN+1%jS)#oAV|SCy?&IU9r`P-4&F<m;`Q7LJ-
+RsAv{oR*$Z}xX~48xrZcR&C7+b=&o|Mk54YA9o4Cu6l3;;OqmY-rld?(E{2g<Y6c(k}ZBT|o_}Rc)_fZC7BqUzUYftFoI{T^8L;A
+~`m`OXtIpto8Id7?$JQmFSbAHqdHOqqQJRopNR2*1`^}TDYeTH5=KCD`mtEU2P9+Vpr)CD?NKUtuDSRGOR<6b;wckI+i0COq}R4d
+0PvR)pqQ4Y)hwMO)Xdj&P+Ab`>5@>(6d>yUd?`9lUz-
+9QQNUEd`weSh4@zJS|Lo@=7mbBY#!Itif)il+Aa#>mVT8ssG6yI)@vIU1+!+Zu++6{d_5*=<>Z`zC%85vSrfD0nMxgBwvfMt?o)W
+SrxARF(u>eJL*+O}-8r<KLRCf45;ZfFbm&;@{vlOsUS3VXYsq&l-PY9FCDTJ1-
+AsDlnCCWfS)Z?JYI0}NPs=y6JhIFm%e>*Y^T84CJHDrNp}WoFxzKegf65H0)w9qFZN!a%_T%P3DY&50!a?VFrJ+2b4k7Clt`Ul(f
+;T`=jSzp>AP6N#4X50*)G5p<lWOMT<xrDHps=GPRMHB1jX!V^^9b}QjYY9U#!A(+jnsr?<wF(L&|ea6qo>3SzaX!pNsTBRy0KX9k
+i2Bo(6+vDCs2Sv0|uixOk|m2WH6c*9Hb!hp$EMX1?*kj5UN$2401~f(5fw&Io%<}FQqXLB=y8<A$|v?CcsLGsnmdQtjEWMt;@z9l
+7$F<E|!s-c=AEq<S0T8Q=h65ZRc+2X+133c2E$hYm|zrij`-
+O!%Y*2r$g21IG)K?#C8C~ks)%Gs)+SyV|nD#lLr%*tXddvkh*5dSI%__de=4WD_bW|rFFzlxyM030x8;eI<I}>%hSHsir#Z-
+_g|K||0{v}a+K{4Mf)Es*(PCMsCNA!TF;2q@1Ry+oKAfK`t*!0MTHJaUAhpZ{z#ObRiuz4^=&hi?pR--
+&lTx6%TZ53%P5XjN<(Bqit@`&6Qj^}cx$OF<tp(;Z`4<_Dppm|DhZ&4(o%@dRH$OQ3Q=lMNaB1-h&sMsL{``kqL-
+;q+8t!5;<l>LnFhUDfnF^?^?iIgWVZ{&XRkL+)1t@9b0#|v;8*22mz|yFoW4<XULiLNxAuQNe%_0|t!MD|c12%sr^9OuJKH^c!n}
+X~;rDyLyLo>4v@a9CdwBbP|NQuHC+?$gR`11Eud9%QRKROw@qEB5V>x7r0#8cGq&7H%m=S&BrcDB;ud$(L)k?lzq!r&BY~=r;*+d
+-ZuC)o+rORx>EN)p>B0U2lLmR(XPwZlyFN*cSH||fq(l^FBpN)0z8)wK@*bwU;b4B&>6b^ddqFRmJJUHJQe(%B;IJFwlKf*fbx@r
+uNW;F)KzD2Cb1Bd6=<FJCL|0V3#x%I?mXVqWfJ#jE!Pagw|k273VLJaX4X=9$sQw#f~^U-
+PxJ8l&_xx>!bJ|BhVRlsTzeDxY@Mq_(V)6t&h7K6)t<9hN6u202aXfenw27YCpQy9&+w_k7n0b#)XZKovw00
+```
+
+</details>
+
+<details>
+<summary><code>replay_alternate_graft_1640.py</code></summary>
+
+```python
+"""Replay physical quartet avoidance, without any SAT or planarity dependencies."""
+import base64,gzip,json,itertools as I,sys
+from functools import lru_cache
+def e(a,b):return tuple(sorted((a,b)))
+def K(V):return set(I.combinations(sorted(V),2))
+def yes(n,F,k):
+ A=[0]*n;allv=(1<<n)-1
+ for u,v in F:A[u]|=1<<v;A[v]|=1<<u
+ C=[allv^(A[u]|1<<u)for u in range(n)]
+ def bits(m):
+  while m:
+   x=m&-m;m^=x;yield x,x.bit_length()-1
+ @lru_cache(None)
+ def clique(M,j):
+  if not j:return True
+  while M.bit_count()>=j:
+   x,u=next(bits(M));M^=x
+   if clique(M&A[u],j-1):return True
+  return False
+ @lru_cache(None)
+ def rec(M,j):
+  if not M:return True
+  if M.bit_count()<=j:return True
+  if j<=0 or clique(M,j+1):return False
+  x,u=max(bits(M),key=lambda xu:(M&A[xu[1]]).bit_count())
+  # Enumerate every maximal independent set containing u (Bron–Kerbosch in complement).
+  def grow(P,X,I):
+   if not P|X:return rec(M^I,j-1)
+   _,q=max(bits(P|X),key=lambda xu:(P&C[xu[1]]).bit_count())
+   for z,v in bits(P&~C[q]):
+    if grow(P&C[v],X&C[v],I|z):return True
+    P^=z;X|=z
+   return False
+  return grow(M&C[u],0,x)
+ return rec(allv,k)
+def main(file):
+ D=json.loads(gzip.decompress(base64.b85decode(''.join(open(file).read().split()))))
+ for d in D:
+  I0=d['base'];F=set(map(tuple,I0['edges']));n=I0['n'];Q=set(I0['quartet']);S=set(d['support'])
+  assert n==25 and len(Q)==4 and sorted(Q)==d['canonical']
+  N=d['n'];H=set(map(tuple,d['edges']))
+  assert N==n+6 and H==F|K(range(n,N))|{(a,b)for a,b in I.product(Q,range(n,N-1))}|{(a,N-1)for a in S}
+  aliases=dict(I0['alias_guards']);assert set(aliases)<=Q
+  live={q for q in Q if q in S or (q in aliases and set(aliases[q])<=S)}
+  assert live!=Q
+  for a,b in K(Q):
+   if (a,b)not in F: # Contraction-free semantic check; make a,b equal by merging.
+    U=[u for u in range(n)if u!=b];J={u:i for i,u in enumerate(U)};J[b]=J[a]
+    assert not yes(n-1,{e(J[u],J[v])for u,v in F},9)
+  for a in Q-S:assert not yes(n,F|{e(a,s)for s in S},9)
+  w=d['word10'];assert len(w)==N and set(w)==set(range(10)) and all(w[a]!=w[b]for a,b in H)
+  assert not yes(N,H,9)
+  # Native support comparison here concerns which contacts are physically
+  # present, not a claim that no other topological contraction exists.
+  print(N,len(H),len(S),sorted(Q-live),'exact ten; geometry unverified')
+if __name__=='__main__': main(sys.argv[1])
+```
+
+</details>
+
+<details>
+<summary><code>alternate_graft_1640.b85</code></summary>
+
+```text
+ABzY8000000t4-x>2lmS4uIc9zv(RzyrjH}D>c=Ly|doRy0bo#A5-)0LjoXmwA603+kF|8s-
+`6oltcm``Gufv|EeCVFGj2C{_fBF=jzMtZLRcI6@LML4gOmEb@=P?H{frBzb*dini7&W=}2QC8Vk`_h{i%R7NW5bjfH3|L{lM}3W
+*7cYm(F?q)AGXm?k;k+mQg!4T0o<ZV4m~Bn~7FNgVJ20Ur?X0RbNn@BslI5ESLa2LyVum?S}if(8W*3K|qNC}>d7kf5PAGgLhmMJ
+$R~6tO5`QN)snB@s&^4l_H<>@c&#%#JcU%Iqk!#|$1bc)H^0O2Bi0gaW-yptou0WJCEI%HPsa%gxHItaCHxI?k1xYdKdl*K<rMKU
+Z8#Ne);JSPobYST0tZqZBl!`Pg$BIBhsZIm>dEb;q*uSk@lP>SI}dESGOtkt}PHWmV!v(2mP<T%P0d9GB;~JjdlZF3)j!j?3eA(w
+@ulT#n~*JeT9S9M9!=F2{2@f#m|r1(pje7g#Q^TqtsM|AyrnmTOq9VY!Co8kTE0U(5Mg&ew9jmhwSO=TnLnrn}TqiuVWLV@K_o(!
+goMX-
+g^P_k7*+b<fvXyCLxTz~}irq2XiJYCwJds;b}Xr#oFo=NA=QMGv5&NvoiI{MW=ZdInW1x|Xg)BaCN5ycP@Mqb6BY^=<WhUwuKJ8X
+xwsKJ^@&>Crvq5*N9fZ=7(7JA1>n_&rLq9~=9pL;IaW`I}SunN#@}^efRUf3DaLCk@f}%x>P`W{nKCSdiJU4OVW~)BP!}_kA7LJ+
+;>LruOPy7rjjv_tL=$ow8Fp)YAnsYIFTY8^fqgr`qs#<S|3>l0#oO@_AFvF8j6Z4y~Q_UcPv&?4A04N%x0o11HpZpW<+4J<W!T>0
+HTTmtcmbzqhH6P27%58b&5-`X-
+9TkZkd3{eqSl4I*}^Nr#omeMRi2RU6OM=~{gAq(dreL^95pgRC!Vd;B|@gQ|1Qww*n&&9*98k7CPG$@*AL$OG7Pe`Sh=#T+DRV(J
+wcpzd2i(qe_Wj*k{g<SP*GluS+)18S)TQ%+ktQG*9b`I3BT(loX}i%J)YxWzjemB+jmYa|=A!#~@uz36f=E3`aCcAM-
+c>S26Ci*K6LG}R2yEdXy$+KulKE5B8w#7#VtZNj8>Nzdw3wm_SnJhn-
+!u52?d4U4dL>(nM$gOhE>?9qO(4MM!?xD}GpE4J9w_H?~BOCT4D_wreb@oj@DokF^ryhV-gOl=X0vq1yFH^rCsMV--7SV;|L3#F~
+m%8J6HjgUE{n<UjKX5#QUI!}YQh!&SL{{OG5r<ePr^;lJ0A=UHix968Xo?n0dTtCspWB~c<`p4biT2JtQtDletnQ_1x?^EfR#Ia^
+P6>nLYm;_bXm^7+#F=<uh<8ZWARftKP={GR}RkblOQ9Kp{shCvG-
+!v9(_ZbSuC;RpA^zyp;K@XfBb@k(6_58=5u>$U}|BY{f{UKHoTUDx}=k@E;_c(ICtsYk|55Mkj{vA);Jgpuczpa1Yy!>9@{Ac~+{
+swOJzyABYeyr5?eEO!Qd|&@g^_*+5E|1(K#Y780bINUAeP2DUA0NKwSLo_|^=tibcYl{oLoD=6sR<87NRXyDdkolh*X03u1t7f!>
+O+7X8=C?-9AFd5V;=5Zfo@6DI-
+a%h<c#KG0#EjbCpyCuy$q(D2A*6CG&vVo0(^WX&?LLo+#jSdmcgE)>n8w_NhrtX3{85z^t4X&TA|6<e+e`>UuXi04XgkED$8tT(k
+wRVVc!I%*h$k<>vlBro|t6Msp6$G6TQfJ4jtm8E9^VLNxzm|SRa<O8?a>F6EzdwXA^f#dYtz9p^4VnY+9b2`OHS5O{8fJPH!}_2B
+H*6t!O@;ChmbSh}P`VQ~ykskq`+3wO9g>t;G_7N1;eW3^fZ+$qf>dY)mzF@T`ewL3vi)p$H~AIuA`Pp0lL_GBZI^lIu2em2|sefx
+r{_RCs3>%x842XNyxf$Er%yh0Pl>P6@r9AVa6jOd14DQC}75a;iGyBZ*%$8K!g$g<2RP7CW~nirlJL9ySgk81BK-
+8HWO?>>B6T#qMh5Iy;HdM$rMHFf7v}=ptxRrhjZ8Tz^?Bv3i)EP}^iog3n$63Y##264m1;Sv|3mT~<<6Ov>Z6h8-
+vq6Ta3c;wI3UUk{ovGKtSRgeI^rG=bwl6WD+z3x>i2XhOJo5}Ig&Ca?!I(KqluXriaE3EE0hhXFHzi)JPQO9Ymj2`ss`l_uu`O^i
+SjfhGb?1eypm5ojXNM4*X46M-
+fIO$3@88k)?lG~toMPSnJlFEx?)oKsN~o?%Luj;u71up9}?k+2*I%aO1g3CoeN90|*jup9}?k+2*I%emOFoG@NtvSUcj`GXQO==Y
+p}lB-)@;y+_7&U<Gr+={ZS<YSkW0JC)H(e!-HUJfZafD;u`GPkV6%d(PBN=k-
+iHL#}>0+ZcUvZx?zSGnyfHlaFpW~OasX4+=d<eT7RZ(!mE?(ITJ$=G%1A<)`z3A>uS8Jc!6X_x_C@CNYOBqYTYmyi<rpZh`!P6|u
+1c4y63w8SCR8ZQ?kexemGM(CRrPPjq!Mn5!_C#qtLS{g2jmY(DeLouCkdC^$L1GZ3uV%!Z+-d$-#-
+7Tk>#U(t=@0Nbj9Px0h#4t`?$V$@i9q)nABx{{6xI$-k)MmwFctX`!XZ8eKskDB?GtNSKk}ZhWryxivrsOk4YPo@J*Zt8dA63-
+f^CF+@95pRTxp-2tU?@B$CGa*W@gGD=V8OByKe?vl0(UPFR3fP4`Xg~pjZ9?ES3xF%Oaz$-
+G7)4V$V8BdAQM3*f=mRNd?sX4qNc8AfeBm!HQ_BQB_L-ZL)jw`$6r$*&Xq1R(X1Dj$V>po1H)B_`Wgdrgqa*PAjeBU&gTxuIWuOm
+yGjZ(5oU6Z%mhZ*<kT@azNh)inTa_FGcm$Ugqa+RnJgR%?-7u5bY=n*Avs=gr*kFiOhDF|$hU>BkChy1(-
+L7O!c2sj2s068BFsdXi7*pkCc;dFnFuoxX0rP_6StI_T<At7UZ~0SMCSzA$mDplmvf88xtNVi40adS6qVzJmK-E1CrDJz=Z?y8Q-
+(B{mmfPSXRMNM&9>WV6)CC#JF0*={4Dz*JH8It)#Xr<cT%qGDt2}e?Z_33T)^y>uRGALWl=f3Y5a+!azZaEXE<YTmF_0cy^q@%4#
+Y{X;fw0oyuE5DbM|h+9;PPj^ckLF%O>ya8U{dsX6}q)0?pjXdQ#r`9baoE1?RurD{qS1?NQtNXibJ{#6zHSZTWjQ^j#dt-
+xVU>#Us!14ISM9DE?|nQEE5XqBoR}6!BEMe4~fAeI=lUg<Wq{&c;x9kEopRLA1mype5lmY-Dn7s6;|?-
+W!r5z~nOn69FXxN(7V$C=pO1phQ54fD!>E0!jpw2q-xiD47byxu%^<Xj*gp^&ad$G|6bnt|`AJ0U!aOuet-
+>i5Ic~$pPIA_`B{T4y`ODdCx|#vU$lhek13MNr~oFhuO~>`p*2tkdjMtpO?AAt3={_R%EgV2<a?jU>eyb%z?Lhm5`hroZ&8<q;qN
+Qz<XH<$@$2ToHt0xX1LCW@B3Q58as^1F-!J-
+)n*iyWBOq^W+p7hY}@|TOhx9H<&intqH!pGrF`@F<dHdT{%&xSRZ*GZXSl9dF&Q8EUYDy%unmEfV%UmcR0pVBiM9b|(H!=ZDNNIS
+W4d_34vFPY8JiJ8G20MIs@yq*Vvd7Q%uWbpW{f;QC?<Qb?HtAI6`o_>7oMZ1znn9|DCSaEn+Qe`j3O9CzMCUBMR1DX6u~KiQv|07
+P7$0UI7M)Z;1t0rN5Lsm3scPe!j!N705*Euo_@{%00
+```
+
+</details>
+
+<details>
+<summary><code>prove_cone18_filter_1640.py</code></summary>
+
+```python
+"""Finite arithmetic sieve and the four abstract order-18 cones (not drawings)."""
+from itertools import combinations,product
+from functools import lru_cache
+def parts(n,k=1):
+ if n==0:yield ();return
+ for j in range(k,n+1):
+  for x in parts(n-j,j):yield(j,*x)
+def reductions():
+ Q=[]
+ for s in range(9):
+  n=18-s
+  for X in parts(n):
+   if sum(x&1 for x in X)<s+2:continue
+   # Graph has no K9; independent numbers of complement components add.
+   for R in product(*(range(2 if m>=3 else 1,min(m,8)+1)for m in X)):
+    if sum(R)>8:continue
+    e=n*(n-1)//2-sum(min(m*m//4,m*r//2)for m,r in zip(X,R))
+    if e<=6*n-12:Q.append((s,X,R,e))
+ assert Q==[(0,(1,17),(1,7),94)]
+ print('Tutte arithmetic retains only an apex and a 17-site body')
+ # Shortest induced odd cycle in the high-degree subgraph has length at
+ # least seven. Each outsider has at most two contacts, by minimality.
+ for k in range(6):
+  n=17-k
+  assert 57-6*k>((n-7)**2)//4+2*n-7
+ print('All degree-seven vertices induce a bipartite complement')
+def K(U):return set(combinations(sorted(U),2))
+def e(u,v):return tuple(sorted((u,v)))
+def explicit():
+ T=[range(0,3),range(3,6),range(6,9),range(9,13),range(13,17)]
+ H={e(u,v)for j in range(5)for u,v in product(T[j],T[(j+1)%5])}
+ for f in (None,(0,3),(6,9),(9,13)):
+  P=H if f is None else H-{f}
+  assert len(P)==58-(f is not None)
+  assert not any(K(S)<=P for S in combinations(range(17),3))
+  assert all(K(S)&P for S in combinations(range(17),8))
+  @lru_cache(None)
+  def match(V,k):
+   if not k:return ()
+   if len(V)<2*k:return None
+   a,*B=V
+   for j,b in enumerate(B):
+    if e(a,b)not in P:continue
+    W=match(tuple(B[:j]+B[j+1:]),k-1)
+    if W is not None:return ((a,b),*W)
+   return match(tuple(B),k)
+  p=match(tuple(range(17)),8);assert p is not None
+  # The apex and the unmatched old site are two singletons, alongside 8 pairs.
+  print('exact ten as abstract graph only',18,153-len(P),'matching',p)
+if __name__=='__main__':reductions();explicit()
+```
+
+</details>
+
+<details>
+<summary><code>replay_cone18_switches_1640.cpp</code></summary>
+
+```cpp
+// Complete finite replay for one-edge extendibility of a 57-edge complement.
+// g++ -std=c++17 -O3 replay_cone18_switches_1640.cpp -o cone-check; ./cone-check
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cstdint>
+#include <functional>
+#include <iostream>
+#include <numeric>
+#include <set>
+#include <vector>
+using namespace std;
+int pc(int a){return __builtin_popcount((unsigned)a);}
+struct Work{
+ int a,b,k,sa,sb,Q=0,mask=0;
+ vector<int> X,Y,L,target,indep,opts,left,use,forced;
+ uint64_t apart=0, bpart=0, both=0, holes=0;
+ vector<pair<int,int>> pairs;
+ int bitpair[6][6]={};
+ vector<int> cover;
+ bool complete_missing(vector<int> r,vector<int> c){
+  function<bool(int)> go=[&](int i){
+   if(i==a)return all_of(c.begin(),c.end(),[](int z){return z==0;});
+   vector<int> opt;
+   for(int j=0;j<b;j++)if(c[j]>0 && !(X[i]&Y[j]))opt.push_back(j);
+   if((int)opt.size()<r[i])return false;
+   for(int z=0;z<(1<<(int)opt.size());z++)if(pc(z)==r[i]){
+    for(int j=0;j<(int)opt.size();j++)if(z>>j&1)c[opt[j]]--;
+    bool ok=go(i+1);
+    for(int j=0;j<(int)opt.size();j++)if(z>>j&1)c[opt[j]]++;
+    if(ok)return true;
+   }
+   return false;
+  };
+  return go(0);
+ }
+ bool searchB(int start,int inc,int witnesses){
+  int rem=b-(int)Y.size();
+  if(inc<rem*(7-a)||inc>rem*k)return false;
+  for(int u=0;u<k;u++)if(left[u]<0||left[u]>rem)return false;
+  if(!rem){
+   ++both;
+   if((witnesses&Q)!=Q)return false;
+   vector<int> r,c;
+   for(int i=0;i<a;i++)r.push_back(pc(X[i])-(7-b)-forced[i]);
+   for(int y:Y){int t=pc(y)-(7-a);for(int x:X)if(x&y)t--;c.push_back(t);}
+   if(!complete_missing(r,c))return false;
+   ++holes;return true;
+  }
+  for(int j=start;j<(int)opts.size();j++){
+   int y=opts[j],m=pc(y);
+   if(m>inc)continue;
+   bool ok=true;
+   for(int i=0;i<a;i++)if((X[i]&y) && forced[i]>=pc(X[i])-(7-b))ok=false;
+   for(int i=0;i<k;i++)if((y>>i&1)&&left[i]<=0)ok=false;
+   if(!ok)continue;
+   Y.push_back(y);
+   for(int i=0;i<a;i++)if(X[i]&y)forced[i]++;
+   for(int i=0;i<k;i++)if(y>>i&1)left[i]--;
+   bool hit=searchB(j,inc-m,witnesses|cover[y]);
+   for(int i=0;i<k;i++)if(y>>i&1)left[i]++;
+   for(int i=0;i<a;i++)if(X[i]&y)forced[i]--;
+   if(hit)return true;
+   Y.pop_back();
+  }
+  return false;
+ }
+ bool searchA(int start,int inc,int witnesses){
+  int rem=a-(int)X.size();
+  if(inc<rem*(7-b)||inc>rem*k)return false;
+  for(int u=0;u<k;u++)
+   if(use[u]>target[u]||target[u]-use[u]>b+rem||(a==7&&!use[u]&&!rem))return false;
+  if(!rem){
+   ++apart;opts.clear();left.resize(k);
+   for(int u=0;u<k;u++)left[u]=target[u]-use[u];
+   if(b==7&&find(left.begin(),left.end(),0)!=left.end())return false;
+   int avail=witnesses;
+   for(int y:indep){
+    int t=pc(y)-(7-a);
+    if(t<0)continue;
+    for(int x:X)if(x&y)t--;
+    if(t<0)continue;
+    bool ok=true;for(int i=0;i<k;i++)if((y>>i&1)&&left[i]<=0)ok=false;
+    if(!ok)continue;
+    opts.push_back(y);avail|=cover[y];
+   }
+   if((avail&Q)!=Q||opts.empty())return false;
+   ++bpart;forced.assign(a,0);Y.clear();
+   return searchB(0,sb,witnesses);
+  }
+  for(int j=start;j<(int)indep.size();j++){
+   int x=indep[j],m=pc(x);
+   if(m<7-b||m>inc)continue;
+   X.push_back(x);
+   for(int u=0;u<k;u++)if(x>>u&1)use[u]++;
+   bool hit=searchA(j,inc-m,witnesses|cover[x]);
+   for(int u=0;u<k;u++)if(x>>u&1)use[u]--;
+   if(hit)return true;
+   X.pop_back();
+  }
+  return false;
+ }
+ bool run(int a0,int b0,vector<int> Y0,vector<int> deg){
+  a=a0;b=b0;L=Y0;k=L.size();
+  int idx=0;
+  for(int i=0;i<k;i++)for(int j=i+1;j<k;j++){
+   int f=1<<idx++;bitpair[i][j]=f;
+   if(!(L[i]>>j&1)&&!(L[i]&L[j]))Q|=f;
+  }
+  cover.assign(1<<k,0);target.resize(k);
+  for(int i=0;i<k;i++){target[i]=deg[i]-pc(L[i]);if(target[i]<0)return false;}
+  int total=accumulate(target.begin(),target.end(),0);int balance=7*(a-b);
+  if((total+balance)%2||total+balance<0)return false;
+  sa=(total+balance)/2;sb=total-sa;
+  for(int x=0;x<1<<k;x++){
+   bool ok=true;for(int i=0;i<k;i++)if((x>>i&1)&&(x&L[i]))ok=false;
+   if(!ok)continue;
+   indep.push_back(x);
+   for(int i=0;i<k;i++)for(int j=i+1;j<k;j++)
+    if((x>>i&1)&&(x>>j&1))cover[x]|=bitpair[i][j];
+  }
+  use.assign(k,0);return searchA(0,sa,0);
+ }
+};
+int main(){
+ for(auto [a,b]:vector<pair<int,int>>{{7,7},{6,7},{5,7},{6,6}}){
+  int k=17-a-b;vector<pair<int,int>> E;
+  for(int i=0;i<k;i++)for(int j=i+1;j<k;j++)E.push_back({i,j});
+  set<int> seen;
+  int graphs=0,branches=0;
+  uint64_t A=0,B=0,C=0;
+  for(int z=0;z<(1<<(int)E.size());z++)if(!seen.count(z)){
+   vector<int>L(k,0),P(k);iota(P.begin(),P.end(),0);
+   for(int f=0;f<(int)E.size();f++)if(z>>f&1){
+    auto [i,j]=E[f];L[i]|=1<<j;L[j]|=1<<i;
+   }
+   bool bad=false;for(auto [i,j]:E)if((L[i]>>j&1)&&(L[i]&L[j]))bad=true;
+   if(bad)continue;
+   do{
+    int m=0;for(int f=0;f<(int)E.size();f++){auto [i,j]=E[f];if(L[P[i]]>>P[j]&1)m|=1<<f;}
+    seen.insert(m);
+   }while(next_permutation(P.begin(),P.end()));
+   graphs++;
+   vector<vector<int>> D;
+   if(k==3)D={{4,6,6},{5,5,6}};
+   if(k==4)D={{5,6,6,6}};
+   if(k==5)D={{6,6,6,6,6}};
+   for(auto T:D)do{
+    Work W;bool hit=W.run(a,b,L,T);++branches;
+    A+=W.apart;B+=W.bpart;C+=W.both;
+    if(hit){
+     cerr<<"EXCEPTION "<<a<<" "<<b<<" "<<z<<"; ";for(int x:W.X)cerr<<x<<" ";cerr<<"; ";for(int y:W.Y)cerr<<y<<" ";cerr<<endl;return 1;
+    }
+   }while(next_permutation(T.begin(),T.end()));
+  }
+  cout<<a<<"+"<<b<<": "<<graphs<<" low graphs, "<<branches<<" degree-labelled branches; "<<A<<" A rows, "<<B<<" passed masks, "<<C<<" pairs; no exception"<<endl;
+ }
+}
+```
+
+</details>
+
