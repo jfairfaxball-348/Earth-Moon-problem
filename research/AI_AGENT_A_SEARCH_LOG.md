@@ -136593,3 +136593,339 @@ WVPqmjWnrlnL9t57g6wxNci6pQZZ965ZQ+qadU1ds0bqmnX7/c+uWXVKc49W/+ya9f+K9qGuWX96
 1n961rZnXZsQpKHXb6d//POn04dVg//8+h/fTx9WPf3tP//+j/W7VeH/7ef//O9/vm5vyazv7/cm
 YKvw/h9rvebCYxMCAA==
 ```
+
+### One missing spoke, supported by two real names
+
+[Agent B's native two-hole plate](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1278) led to a direct asymmetric relaxation of the shared donor footprint. Two rank-six wedges can force the partial-probe hue at distinct actual holes; their edge then forbids it. The full 34/183 and asymmetric 34/185 two-hole versions are exact ten with checked words but no planar split. Reverse construction has already drawn a 32/162 partial board, still exactly nine.
+
+A different version needs **one deliberately missing probe-to-rim spoke**. Instead of that spoke, join the actual hole to both open names of that same probe. In a hypothetical nine-word, the two probes copy different hues outside the bank. The odd rim must use the partial probe's hue at the single hole, but whichever real name the partial probe copies is adjacent to the hole. This excludes that hue without putting the spoke back. The asymmetric rank-six 34/186 and rank-five 34/190 variants are exact ten, pass the tested linking and rational triangle-cover filters and the full induced Euler screen (maximum −13), and remain unembedded as whole graphs. A reverse native asymmetric build draws 31/157 with part of that donor, still exactly nine.
+
+The rank-six **symmetric** 34/184 support version has now been closed by the quiet-core test with an extra necessary head–hole separation and independently replayed topology clauses. So the useful next directions are the genuinely four-open opposite head, or a differently routed native donor; not further repaints of its fully protected symmetric mate. Identifying the two holes with the original triangle plate's names also introduces literal linking or K9, so the positive construction keeps the supporting comparisons real and separate.
+
+Save the checker as `replay.py` and decode the base64 gzip packet to `packet.json`; run `python replay.py packet.json`. It verifies the four exact-ten targets' actual edge sets and ten-words, or both complete planar layers and proper nine-words on the two partial assemblies.
+
+```python
+"""Independent exact replay: shared-palette quiet selectors (stdlib only).
+Provide a JSON array of certificates on the command line.
+"""
+import json,sys,itertools
+def geom(d):
+ n=d['n']; E=list(map(tuple,d['edges'])); P=[set(map(tuple,p)) for p in d['pages']]
+ assert len(E)==len(set(E)) and all(0<=a<b<n for a,b in E)
+ assert len(P)==2 and not(P[0]&P[1]) and P[0]|P[1]==set(E)
+ for Q,R in zip(P,d['rot']):
+  assert len(R)==n and all(len(a)==len(set(a)) for a in R)
+  D={(a,b) for u,v in Q for a,b in [(u,v),(v,u)]}
+  assert {(u,v) for u,row in enumerate(R) for v in row}==D
+  left=set(range(n))
+  while left:
+   x=left.pop(); C=[x]
+   for u in C:
+    for v in R[u]:
+     if v in left:left.remove(v);C.append(v)
+   U={x for x in D if x[0] in C}; m=len(U)//2; f=0
+   while U:
+    s=z=next(iter(U));f+=1
+    while z in U:
+     U.remove(z);u,v=z;z=v,R[v][R[v].index(u)-1]
+    assert z==s
+   if m: assert len(C)-m+f==2
+ return set(E)
+def partitions(E,n,k):
+ A=[set() for _ in range(n)]
+ for a,b in E:
+  if b<n:A[a].add(b);A[b].add(a)
+ order=sorted(range(n),key=lambda u:(-len(A[u]),u))
+ W=[-1]*n
+ def dfs(i,t):
+  if i==n:
+   yield tuple(W)
+   return
+  u=order[i];F={W[v] for v in A[u]}
+  for c in range(min(t+1,k)):
+   if c not in F:
+    W[u]=c
+    yield from dfs(i+1,max(t,c+1))
+  W[u]=-1
+ yield from dfs(0,0)
+def proper(E,W,n,k):
+ assert len(W)==n and set(W)==set(range(k))
+ assert all(W[a]!=W[b] for a,b in E)
+def check(d):
+ E=geom(d);n=d['n'];proper(E,d['word9'],n,9)
+ if 'body' in d:
+  b=d['body']; assert n==b+2 and not next(partitions(E,b,8),None)
+  cp=d['compare_page']; P=[set(map(tuple,p)) for p in d['pages']]
+  assert ((b,b+1) in E)==(cp is not None)
+  if cp is not None:assert (b,b+1) in P[cp]
+  for j in range(2):
+   q=b+j
+   assert not any(q in e and e!=(b,b+1) for e in P[1-j])
+   assert set(d['names'][j])=={a for a in range(b) if (a,q) not in E}
+  names=set()
+  for w in partitions(E,n,9):
+   p=[[a for a in range(b) if w[a]==w[b+j]] for j in range(2)]
+   assert all(p);names.update(itertools.product(*p))
+  for s,w in d['choices'].items():
+   a,c=map(int,s.split(','));proper(E,w,n,9)
+   assert (a,c) in names and w[a]==w[b] and w[c]==w[b+1]
+  return n,len(E),len(names),len(d['choices'])
+ q=d['probe'];S=set(d['names']);assert q==n-1
+ assert not d['rot'][d['quiet']][q]
+ assert set(d['face'])=={u for u,v in E if v==q}
+ assert S and all(0<=a<q for a in S)
+ assert not next(partitions(E,n,8),None)
+ eligible=set()
+ for w in partitions(E,n,9):
+  C=frozenset(i for i in range(q) if w[i]==w[q]);assert C&S
+  eligible.add(C)
+ assert len(eligible)==d['eligible']
+ assert set(map(int,d['states']))==S
+ for a,w in d['states'].items():
+  proper(E,w,n,9);assert {v for v in S if w[v]==w[q]}=={int(a)}
+ assert not any(all(C&set(T) for C in eligible) for T in itertools.combinations(range(q),len(S)-1))
+ return n,len(E),len(S),len(eligible)
+
+"""Independent exact colour and geometric checks of shared-palette loops."""
+import itertools as I,json,sys
+def check_loop(d):
+ E=geom(d);n=d['n'];b=d['body'];t=n-b;P=list(range(b,n))
+ assert t==d['loop'] and t%2==1
+ F={tuple(sorted((P[i],P[(i+1)%t]))) for i in range(t)}
+ assert F=={(u,v)for u,v in E if b<=u}
+ H=[{i for i in range(b) if (i,v) in E}for v in P]
+ assert list(map(sorted,H))==d['contacts']
+ O={(a,c)for a,c in E if c<b};assert not next(partitions(O,b,8),None)
+ proper(E,d['word9'],n,9)
+ def can(L,J):
+  old={}
+  def dfs():
+   if not J:return True
+   j=min(J,key=lambda k:len(L[k]));J.remove(j)
+   for c in L[j]:
+    if any(c==old.get(p) for p in ((j-1)%t,(j+1)%t)):continue
+    old[j]=c
+    if dfs():old.pop(j);J.add(j);return True
+    old.pop(j)
+   J.add(j);return False
+  return dfs()
+ counts=[0]*4
+ for w in partitions(O,b,9):
+  counts[0]+=1
+  L=[set(range(9))-{w[a]for a in D}for D in H]
+  if can(L,set(range(t))):continue
+  counts[1]+=1
+  if not all(L):continue
+  counts[2]+=1
+  if all(can(L,set(range(t))-{j})for j in range(t)):counts[3]+=1
+ return n,len(E),counts
+
+
+"""Independent rank, selector and edge-set checks of narrow two-head targets."""
+import json,itertools as I,sys
+
+
+def e(a,b):return tuple(sorted((a,b)))
+def K(V):return set(I.combinations(sorted(V),2))
+def join(A,B):return {e(a,b)for a,b in I.product(A,B)}
+def verify(d):
+ n=d['n'];E=set(map(tuple,d['edges']));assert len(E)==len(d['edges']) and all(0<=a<b<n for a,b in E)
+ proper(E,d['word10'],n,10)
+ Z,B,H=d['donor'],d['bank'],d['heads'];N=d['name_ports'];S=d['open_arms'];O=d['selector_maps']
+ X=set(map(tuple,d['donor_edges']))
+ if d['steps']:
+  F=K(range(6));W=set(range(6));rank=6
+  for a in d['steps']:
+   c=a['hub'];u=a['left'];v=a['right'];A=set(a['clique'])
+   assert len(A)==6 and A&W=={c} and u in W-{c} and v in A-{c}
+   F.remove(e(c,u));F|=K(A)-{e(c,v)};F.add(e(u,v));W|=A
+  assert W==set(Z)
+ else:
+  Q,R=d['Q'],d['R'];assert Q+R==Z and len(R)==5
+  F=K(Q)|join(Q,R)|{e(a,b)for a,b in zip(R,R[1:]+R[:1])};rank=len(Q)+3
+ assert F==X and rank+len(B)==8 and len(H)==2
+ X|=K(B)|K(H)|join(Z,B+H)
+ for L in N:X|=K(L)|join(L,B)
+ assert X==set(map(tuple,d['palette_body']))
+ L=set(Z+B+H+sum(N,[]));assert len(L)==len(Z+B+H+sum(N,[]))
+ for i,s in enumerate(S):
+  J={int(a):b for a,b in O[i].items()}
+  assert set(s)<={0,1,5,6} and 2<=len(s)<=4 and N[i]==[J[a]for a in s]
+  assert set(J)==set(range(12)) and len(set(J.values()))==12 and J[11]==H[i]
+  assert set(J.values())&L==set(N[i]+[H[i]]);L|=set(J.values())
+  A={(a,b)for a,b in K(range(12))if b>=5 or (a-b)%5 in (1,4)}-{(a,11)for a in s}
+  X|={e(J[a],J[b])for a,b in A}
+  # Rank: restoring all omitted comparisons gives K7 joined to C5.
+  # Each head must copy one name, and both therefore avoid the bank.
+  J0=[set(map(tuple,p))for p in d['selector_pages'][i]]
+  assert J0[0]|J0[1]==A and not(J0[0]&J0[1])
+ assert X==E and L==set(range(n))
+ # Z joined to both bank and probes; distinct probes both avoid the bank.
+ # This would consume rank(Z)+|B|+2=10 colours.
+ if 'pages'in d:geom(d)
+ return n,len(E),rank,tuple(map(len,S))
+
+"""Verify odd-hole and cloned-Hajós capacity constructions without trusting a colouring solver."""
+import itertools as I,json,sys
+
+def e(a,b):return tuple(sorted((a,b)))
+def K(V):return set(I.combinations(sorted(V),2))
+def join(A,B):return {e(a,b)for a,b in I.product(A,B)}
+def ring(R):return {e(a,b)for a,b in zip(R,R[1:]+R[:1])}
+def hole_verify(d):
+ n=d['n'];E=set(map(tuple,d['edges']));assert len(E)==len(d['edges']) and all(0<=a<b<n for a,b in E);proper(E,d['word10'],n,10)
+ B=d['bank'];H=d['heads'];Z=d['donor'];x,y=d['holes'];p=d['partial'];assert set(B+H+Z)==set(B)|set(H)|set(Z) and len(set(B+H+Z))==len(B+H+Z)
+ assert len(H)==2 and p in H and x!=y and {x,y}<=set(Z)
+ O=set(map(tuple,d['donor_edges']))
+ if 'hajos'in d:
+  U=d['hajos'];Q=U['Q'];R=U['R'];c=U['hinge'];a=U['first'];b=U['second'];v=U['twin']
+  assert len(Q)==3 and len(R)==5 and not set(Q)&set(R)
+  W=U['B'];assert len(W)==6 and set(W)&set(Q+R)=={c}
+  G=(K(Q)|ring(R)|join(Q,R))-{e(c,a)};G|=(K(W)-{e(c,b)})|{e(a,b)}
+  A={j if i==a else i for i,j in G if a in (i,j)}
+  assert {a,v}=={x,y}and v not in set(Q+R+W)
+  assert G|{e(v,i)for i in A|{a}}==O and set(Z)==set(Q+R+W+[v])
+  rank=6
+  # Z-v is rank-six by the Hajós sum. Z-a is isomorphic under swapping twins.
+  D=[(q['mapping'],q['open'],q['named'])for q in d['selector']]
+ else:
+  Q=d['Q'];R=d['R'];A,C=d['odd'];rank=len(Q)+3
+  assert set(Q+R)==set(Z)and len(Q+R)==len(Z)
+  assert len(A)>=3 and len(A)%2==1 and len(C)>=3 and len(C)%2==1
+  assert x in A and y not in A and y in C and x not in C and set(A+C)<=set(R)
+  assert O==K(Q)|join(Q,R)|ring(A)|ring(C)|{e(x,y)}
+  # Each of Z-x and Z-y contains the fixed clique joined to an odd cycle.
+  D=list(zip(d['selector_maps'],d['open_arms'],d['name_ports']))
+ assert rank+len(B)==8 and e(x,y)in O
+ E0=O|K(B)|K(H)|(join(Z,B+H)-{e(x,p),e(y,p)})
+ for i,(f,L,N)in enumerate(D):
+  J={int(a):b for a,b in f.items()}
+  assert set(J)==set(range(12)) and len(set(J.values()))==12 and J[11]==H[i]
+  assert sorted(N)==sorted(J[v]for v in L) and set(L)<={0,1,5,6}
+  assert (set(J.values())&set(H+B+Z))=={H[i]}|(set(N)&{x,y})
+  F={(a,b)for a,b in K(range(12))if b>=5 or (a-b)%5 in (1,4)}-{(a,11)for a in L}
+  E0|={e(J[a],J[b])for a,b in F}|join(N,B)
+ assert E0==E and (set(a for g in E for a in g)==set(range(n)))
+ # Both heads must match an open name, hence both outside B and distinct.
+ # Z-{x,y} avoids both. Deleting x or y leaves rank at least r in Z, so
+ # each of x,y must use the partial head's colour. Their real edge forbids it.
+ if 'pages'in d:geom(d)
+ return n,len(E),rank,tuple(len(q[1])for q in D),len(set(Z)&set(d.get('name_ports',[[],[]])[H.index(p)]))
+
+"""Portable structural replay of single-name support, two-hole candidates, and native partial boards."""
+import json,sys
+
+
+
+
+def support(d):
+ n=d['n'];E=set(map(tuple,d['edges']));proper(E,d['word10'],n,10)
+ q=d['partial'];a=d['hole'];Y=d['supported_names'];H=d['heads'];R=d['R']
+ assert a in R and q in H and len(Y)==2
+ i=H.index(q);assert Y==d['name_ports'][i] and all(e(a,v)in E for v in Y)
+ assert e(a,q)not in E
+ # Reconstruct a literal original capacity target to verify all other edges.
+ F=(E-{e(a,v)for v in Y})|{e(a,q)}
+ U=(set(map(tuple,d['palette_body']))-{e(a,v)for v in Y})|{e(a,q)}
+ # Test the reconstructed edge structure without transferring the original
+ # new graph's word: a deterministic known naming extension suffices.
+ Z=d['donor'];B=d['bank'];Q=d['Q'];W=[-1]*n
+ for j,v in enumerate(Q):W[v]=j
+ s=len(Q)
+ for v,c in zip(R,[s,s+1,s,s+1,s+2]):W[v]=c
+ for j,v in enumerate(B):W[v]=s+3+j
+ for j,u in enumerate(H):W[u]=8+j
+ C5=[2,3,2,3,4];K6=list(range(5,11))
+ for j,M0 in enumerate(d['selector_maps']):
+  M={int(a):b for a,b in M0.items()};L=d['open_arms'][j]
+  # Each of the four selector names has a one-hot proper nine word.
+  # Use direct search only on 12 labels, then relabel the five shared sites.
+  F0={(a,b)for a,b in K(range(12))if b>=5 or (a-b)%5 in (1,4)}-{(a,11)for a in L}
+  A=[set()for _ in range(12)]
+  for a0,b0 in F0:A[a0].add(b0);A[b0].add(a0)
+  w=[-1]*12;w[11]=w[L[0]]=0
+  for z0,l0 in enumerate(L[1:],1):w[l0]=z0
+  P=sorted([v for v in range(11)if v not in L],key=lambda u:-len(A[u]))
+  def rec(k):
+   if k==len(P):return True
+   u=P[k];Q0={w[z]for z in A[u]}
+   for z in sorted(set(range(9))-Q0):
+    w[u]=z
+    if rec(k+1):return True
+   w[u]=-1;return False
+  assert rec(0)
+  f={0:8+j};f.update({k:k-1 for k in range(1,len(L))})
+  f.update(dict(zip([k for k in range(9)if k not in f],[k for k in range(10)if k not in f.values()])))
+  for v in range(12):
+   assert W[M[v]] in [-1,f[w[v]]]
+   W[M[v]]=f[w[v]]
+ if len(set(W))!=10 or any(W[u]==W[v]for u,v in F):
+  # The only issue can be a missing label in a valid nine-word on a
+  # selector. A replacement unused hue at a private vertex makes it exact.
+  assert all(W[u]!=W[v]for u,v in F)
+  X=set(range(10))-set(W)
+  V=set(range(n))-{v for v in Z+B+H+sum(d['name_ports'],[])}
+  for c in X:
+   u=next(v for v in V if W.count(W[v])>=2);W[u]=c;V.remove(u)
+ verify(dict(d,edges=sorted(F),palette_body=sorted(U),word10=W))
+ # Under 9, outside the K5 formed by bank + fixed donors, the two
+ # named head hues leave 2 hues for the rim excluding the hole.
+ # The hole must take q's hue, but it sees BOTH names q may copy.
+ return n,len(E),s+3,(2,len(d['open_arms'][1]))
+def partial(d):
+ E=geom(d);proper(E,d['word9'],d['n'],9)
+ assert K(range(5,11))|join(range(5),range(5,11))|{e(a,(a+1)%5) for a in range(5)}<=E
+ return d['n'],len(E),len(d['donor'])
+
+if __name__=='__main__':
+ for d in json.load(open(sys.argv[1])):
+  print(partial(d) if 'pages' in d else support(d) if 'supported_names' in d else hole_verify(d),flush=True)
+```
+
+```text
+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
+qCyvb1je4+P2bzIQ55eVTwAA
+```
