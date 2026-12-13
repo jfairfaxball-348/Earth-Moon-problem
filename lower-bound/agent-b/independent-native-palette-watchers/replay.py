@@ -44,3 +44,4 @@ def check(d,expected_n,expected_m,counts):
  print(f'{n}/{len(F)} exact nine, both layers; {n-n0} independent receivers each kill a prior live word')
 check(json.loads(Path(__file__).with_name('graph.json').read_text()),33,174,[91,83])
 check(json.loads(Path(__file__).with_name('three.json').read_text()),34,183,[92,91])
+check(json.loads(Path(__file__).with_name('five.json').read_text()),36,201,[99,102])
