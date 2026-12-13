@@ -50,17 +50,23 @@ def proxy(d,E):
  print('Native full recolouring proxy with nonuniversal apex',d['n'],len(X),'old aperture',len(C))
 def seam(d,E):
  a,b=d['sources'];proxy(a,E);proxy(b,E)
- n=d['n'];z=d['shared_apex'];M=dict(d['second_map'])
- assert n==a['n']+b['n']-1
+ n=d['n'];z=a['apex'];M=dict(d['second_map'])
+ if 'shared_edge'in d:
+  shared=set(d['shared_edge']);assert shared=={a['proxy'],a['apex']} and M[b['proxy']]==a['proxy']
+  extra=d['extra']
+ else:
+  shared={d['shared_apex']};assert shared=={z}
+  extra=d['cross']
+ assert n==a['n']+b['n']-len(shared)
  assert set(M)==set(range(b['n'])) and len(set(M.values()))==b['n']
- assert set(M.values())&set(range(a['n']))=={z}
+ assert set(M.values())&set(range(a['n']))==shared
  assert a['apex']==z==M[b['apex']]
  B=edges(a['edges'],a['n'])|{edge(M[u],M[v])for u,v in edges(b['edges'],b['n'])}
- X=edges(d['cross'],n);assert X and not B&X
+ X=edges(extra,n);assert X and not B&X
  assert all(u<a['source']['n'] and v in {M[z]for z in range(b['source']['n'])}for u,v in X)
  H=geom(d);assert H==B|X
  word(d,H,9)
- print('Two genuine proxy donors sharing one actual apex with cross comparisons',n,len(H),len(X))
+ print('Two genuine proxy donors sharing actual labels',len(shared),n,len(H),len(X))
 def get(n):
  return json.loads(decompress(b85decode(''.join((P/n).read_text().split()))))
 if __name__=='__main__':
@@ -69,3 +75,5 @@ if __name__=='__main__':
  for d in get('proxy.b85'):proxy(d,E)
  if (P/'seam.b85').exists():
   for d in get('seam.b85'):seam(d,E)
+ if (P/'coupled.b85').exists():
+  for d in get('coupled.b85'):seam(d,E)
