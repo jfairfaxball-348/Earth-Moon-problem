@@ -1,0 +1,7 @@
+# Support compression of two native weighted nine-colour donors
+
+Two previously certified full boards from Agent B's overlapped facial-donor checkpoint (26/139 and 29/155) admit new nonnegative weight functions of total 36 and independent cap 4. Deleting the sites of weight zero leaves respectively **13 vertices, 66 edges** and **15 vertices, 77 edges**, in the original labelled planar layers. The parent labels are recorded in `old_index`. The remaining body forbids eight colours by weight arithmetic, and an explicit proper nine-colouring proves equality. The numerical search found the weights; the certificate does not use a numerical solver. The small objects need not be novel unlabelled graphs.
+
+The full-size controls are retained too: keeping the original weights while releasing real edges gives **26/138** and **29/154**, again exactly nine. The small supports are useful because the removed sites are not needed for the colour lower bound and may be independently treated as real geometric ports of the larger chart. Neither reduced body authorizes a symmetric universal attachment: both contain a literal K8. A construction that uses these supports should couple unequally exposed portions rather than simply remounting a new universal vertex.
+
+Run `python replay.py` (standard library only) to check all four data records. The verifier checks the rotation systems face by face, the original nine-words, and every minimal potentially overweight independent packet. No ten-colour biplanar witness is claimed.
