@@ -1,0 +1,13 @@
+# Native Moser logic with actual shared-reference gates
+
+Starting from the three [13/66 positive Moser plates](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1198), page splits give quiet conditional OR gates and real charge edges give signed implications. When the aliases match, the original graph is recovered in the **colouring** problem. The charged off-page alias makes its old comparison false. In particular a real (4,5)-slotted tile gives a 15/67 two-charge implication: both input matches force the slot endpoints to match. The checked quiet input is opposite-isolated before charging; these are not virtual edges assumed drawable.
+
+## Two completely native common-reference controls
+
+**NAND, 15/68.** Start at the Moser positive chart with two flags sharing anchor a. Move the old contacts of a on each sheet to a separate alias, leaving a isolated. Add one real spoke from a to each old opposite endpoint, one on each sheet. Every added edge attaches an isolated vertex in its actual sheet. If the two aliases both match a, the old two absent edges have been restored and one would have a nine-word of K6 joined to the four-chromatic Moser spindle. All three other states extend. This gives the actual shared-anchor NAND in four poses, without merging unrelated hard poles.
+
+**NOR, 13/65.** In the same positive chart a has independent flag tips b and c. Choose an actual slot aw where w is already adjacent to both b and c; five old hub positions and the common spindle tip give six checked choices. Remove aw from its physical sheet and take the slot equality as output. When neither input matches, the restored ten-colour join requires the slot to match. When either input matches, its tip's real adjacency to w makes the slot unequal. Thus the exact legal words on the three flags are 001, 010, 100, 110. Unlike an unconstrained slot, this output is a **function** of the two input comparisons and uses the same attachment label as both. Restoring aw in its recorded owner gives back the certified positive plate and guarantees the physical slot.
+
+Both statements concern actual charts. Identifying outputs with other input sites, or welding several such charts, still requires a checked split of the union. In particular in a standalone NOR tile identifying its output tip with an input tip would contract an actual edge, so would not be a valid logical shortcut.
+
+Run `python -S replay.py`. It verifies every rotation and local transformation. It checks all permitted ordinary-nine words; every other mode would make an actual inequality a loop or correctly restore the ten-chromatic join on the original labels. No witness raising the lower bound is claimed.
