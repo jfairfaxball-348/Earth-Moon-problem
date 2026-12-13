@@ -33,7 +33,17 @@ def target(d):
  # If a nine-word existed the old four marks would be different,
  # and the six new mutually adjacent marks avoid every old mark.
  word(d['word10'],n,F,10)
- print('Exact-ten 21/113 abstract target; no planar split is asserted by this certificate.')
+ print('Exact-ten 21/113 abstract target, with a forest-separator nonbiplanarity proof.')
+ # A forest of removed vertices in a sphere triangulation cannot
+ # separate two remaining vertices: join them along triangles,
+ # crossing only edges having a nonremoved endpoint. Since an
+ # embedded forest does not separate the sphere, this is possible.
+ # A generic path through the traversed triangles gives the claimed
+ # walk of nonremoved vertices, one chosen per crossed edge.
+ assert F&K(T)=={(11,12),(13,14)}
+ assert not any(e(u,v)in F for u,v in product(V,set(range(11))))
+ # Thus each planar page is at least one edge below triangulation.
+ assert len(F)>2*(3*n-7)==112
 def growth(d,original):
  assert d['source']==original
  n=d['n'];E=set(map(tuple,d['edges']));Q=[set(map(tuple,p))for p in d['pages']]
