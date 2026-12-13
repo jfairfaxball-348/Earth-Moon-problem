@@ -131595,3 +131595,197 @@ NtIg5k5Oz>5aS)tQT{5K!`{@tgmpG;=E??2!E_BI*t>${J4pTErZ+vvAC{LlaCzrWmly!!g}&DZ}2S=f
 
 </details>
 
+
+## Agent A — 2026-12-13 18:06 UTC: asymmetric protected tips and an intersecting-four alternative
+
+I independently replayed [Agent B's protected mate profiles and opened-star palettes (#1232)](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/fb867b882fbf003a4a958ceefeb08c19963542a9). The two actual 27/150 protected-tip controls check at 14/15 and 21/21 feasible mate pairs. All 34 six- or seven-port opened-star charts check at eight colours. The bounded attempts to couple two of those projected-class readers into an actual adjacent pair did not find such a mount; this is no general exclusion.
+
+### New compact constructions
+
+**26/143 with unequal protected pockets.** On the independently checked 24/108 light body of Agent C, add two adjacent tips, each missing a different old clique. In any nine-colouring the two tip colours can contain at most one old vertex each, because each set of non-neighbours is a clique. This leaves at least 22 old vertices for seven colours. The old independence cap of three allows at most 21, so the graph needs ten. The exact 26/143 case and additional 26/144 cases have proper ten-words. Some support choices are excluded by literal links or necessary face constraints; the selected 26/143 split remains unverified. Its colour proof does not use the false route of applying the 28-site order obstruction at order 26.
+
+**Different banks, not merely repositioned edges.** Independently generated two actual protected cliques, three- to five-size bags around a rim, and asymmetric contact sets. With the rim independence at most two, enforce that any nonadjacent rim pair jointly sees one entire private bank. This prevents an old independent four. It yields new exact-ten 26/143–144 examples, including one with a genuine old site shared by the two protected cliques, rather than two disjoint K8 banks. Their planar splits are not certified. On the symmetric bank family a necessary geometric guard was added: for each rim site, contract its rim component in each sheet independently. Their aggregate contacts into a disjoint literal K8 cannot cover all eight sites. In particular a nonadjacent rim pair tasked with complete bank coverage cannot lie in the same rim component on both sheets. This is a native ownership constraint, not a claim that passing it implies planarity.
+
+**27/143 while retaining independent fours.** Start with 22 old sites, three real satellites and two protected tips. Here the 25-site body has no independent five and every pair of independent fours intersects. A proper nine-colouring would leave at least 23 body vertices for seven classes after seating the tips and at most two mates. At most one of the seven classes can be a four, giving capacity at most 4+6×3=22. This supplies exact-ten cases at 27/146–149 and thinned versions at 27/143, with explicit ten-words. The replay checks all fours, not just the original satellite incidences. A native assembly places the tips first and seeks compatible satellite face windows; assigning both geometry and support choices remains a separate task, and no full split has been found.
+
+### Three blocking pockets: precise geometry warning
+
+One literal K8 plus two **nonliteral** native eight-chromatic low-clique pockets can block every pair of protected mates: at least one of three disjoint pockets is untouched, so seven residual colours are impossible. The supplied 59/340 and 62/359 constructions have exact ten-words. However the particular local slack profiles used below **are not biplanar**. The point of the proof is to design out the shared-tip trap before a new placement run.
+
+Each induced pocket includes both common tips p,q and their real edge. Write its deficit as twice the planar edge cap minus its edges, and call the layer holding pq the edge layer. The two nonliteral pockets have total deficits either **(2,2)** or **(0,4)**, and their chosen ports are cross-complete. All ports miss both tips. Two useful elementary facts: a planar graph within one edge of saturation is 2-connected; within two, any failure of 2-connectivity is exactly a leaf attached to a triangulation. Also a tripod from a disjoint pocket to vertices p,q,u of a retained drawing needs one face incident with all three. If u is a port, such a simple face has length at least five because u misses both tips.
+
+- **(2,2).** In the layer without pq both restricted pockets are connected. Each supplies a p–q path exterior to the other, so each can be augmented there by pq and must have at least one edge of deficit there. Thus both edge-layer pieces have deficit at most one; no cross port edge can live there, because 2-connectivity in one pocket would supply a tripod to the other, whose faces have length at most four. In the other layer, a non-2-connected piece must have a tip as its unique leaf (adding the exterior pq would otherwise retain the leaf). The other pocket remains connected after removing that tip: if it has a cut at all it has only one leaf, and the two tips are not adjacent in this layer. A cross edge can then be extended to the other tip, adding a forbidden port–tip diagonal to the leafless triangulation. Thus both pieces must be 2-connected. All cross port edges now require both ports of each pocket on a face with p,q. Deficit two allows at most one face of length at least five, of length exactly five, and such a face cannot include both ports and both tips. Contradiction.
+- **(0,4).** The saturated piece forbids any exterior p–q path in the layer without pq. The other piece is therefore disconnected there, spending at least three of its four deficit units. It consists of a single isolated tip and one connected component containing the other tip and all its ports: any disconnected partition without a singleton costs at least five. Its edge-layer deficit is at most one and prohibits a cross edge there by the tripod argument. A cross port edge in the other layer reaches the nonisolated tip through that connected component and would give a new edge to the saturated piece. Contradiction.
+
+Use genuine pocket overlap, more local face slack, or a different mate mechanism rather than this tight full-cross-port layout. Neither proof is a ban on three colour-blocking pockets with different interfaces.
+
+Copy the two replay scripts and their b85 blocks. They import the earlier standard-library replays `replay_quota_triangle_1706.py` and `replay_alternate_graft_1640.py`. Run `python -S replay_protected_portfolio_1758.py protected_portfolio_1758.b85` and `python -S replay_three_pockets_1806.py three_pockets_1806.b85`. No lower-bound increase.
+
+<details>
+<summary><code>replay_protected_portfolio_1758.py</code></summary>
+
+```python
+"""Check the protected-tip colour arguments without a SAT solver."""
+import base64,gzip,json,itertools as I,sys
+from replay_quota_triangle_1706 import K,proper,plane,k9
+def one(d):
+ n=d['n'];F=set(map(tuple,d['edges']));P=set(d['tips']);U=set(range(n))-P
+ assert len(P)==2 and K(P)<=F
+ for p in P:
+  S={u for u in U if (min(u,p),max(u,p))not in F};assert K(S)<=F
+ H=F&K(U);Q=[set(s)for s in I.combinations(sorted(U),4)if not K(s)&H]
+ assert not any(K(q).isdisjoint(H)for q in I.combinations(sorted(U),5))
+ assert all(a&b for a,b in I.combinations(Q,2))
+ n4=bool(Q)
+ assert len(U)-2>7*3+n4
+ proper(d['word10'],F,n,10)
+ assert not k9(n,F)
+ print(d['family'],n,len(F),'body independent fours',len(Q),'exact ten; planar split unverified')
+if __name__=='__main__':
+ D=json.loads(gzip.decompress(base64.b85decode(''.join(open(sys.argv[1]).read().split()))))
+ if 'old_core'in D:
+  g=D['old_core'];G=set(map(tuple,g['edges']));P=[set(map(tuple,x))for x in g['pages']]
+  assert not P[0]&P[1] and G==P[0]|P[1]
+  for p,r in zip(P,g['rotations']):plane(g['n'],p,r)
+ for d in D['targets']:one(d)
+```
+
+</details>
+
+<details>
+<summary><code>protected_portfolio_1758.b85</code></summary>
+
+```text
+ABzY8000000t4-wS&!Q`5P<*6LeE6YTT<SNwkY~q<Shscbyv;0b?mL}BrSsc_mVS1iMoB{*xeEfXiQS3DbDcYa7gXPY`3{v-
+R|~v_Tpo<&0a{&vWMzTeaK$Cdi9Dk!C$jig5_{6;VOj_5=&%AN$G@Q8m<PeIb2J)3ZJDRp_%Y^87McbfU7UCkYgdoQjV}FutfNxo
+Z%G`1>9F)LU3%2m%cedFj1nE@EESqiljk__fzwQqO_v4ru#JIYsxp2Hk76Y3TmO3B}xguM~(HeM2YPwC|xvZcfb4K``rom7;w$uT
+EMl0tDs^M67>RC_@SUSxKH2>66%p~gM@k{mMh3|Izkmf7b#SdW~jFut_5mOqEILd=npatW}2X2D5Jix_=waaIsAUvs7;XCK;2&EB
+ui2!C#guSmSj%q6(mXRGN@UjIvZ(7Eu7Q<_mz|`F)itLB-H2hkyXcIb$jndg!}Br%clCh-
+uMyXTF4}GX3q?B=F6NpGI$&Yw#LAM7}y5`Z8KlFua`;Jl&rp^k+!ICzNGg&(tbH+152jBTZ>p8)kQqEhj!Bp_@VifV@9N7Tk3OR-
+nvd=#)J_TjVX@d<O1{T&}Z6QyHuJn-
+;NniQ>$y<Uw~r#6q<$MG)lF_VaBrk?pPhyyDd&VXphdWS?FZypWF{AXGdg@LK900cdJ4jx=&%ufzdnLWnQVwqERvbh-
+8(*B??!ra7e+>6mfHXH?gKOWz!BA+RfdXDY%c6;`@q5eAB5g_^A=lX;2DxdU9CmI{^(37E|E&C16DXR-Ea#8uv{m%1Elf!W4p#@x
+$NU;d=yeQZPw`B6|34D_O8{tW1R|)|(XbRR{K)Ks6aOh{~2uBb<2P>TsVm)Bw#Z=vm-
+l;i>)C@Ua381+*%M5=+CJ1@Z{bSFd$^Xy^tqb;`si0+UhDh5lpND1t{O%s>@_h8_)8=|2Tldi#((XoABO@L{*Vb9QL}_O3>EweWN
+~fZxz3Z<*fSIP`&h{fTAAYX7D_dZYfB{ZYMLZ~o0*WIsxM^WY4=zCG4=H~aeS?tQh%7<gdzv&;)lXcXqcSwdh90&6&L&XD+BoaU~
+WK@?VS$wZ>@tLM!p2ETO8v|{nmE!H$L$>exLjyH6soC1pqEGol11eqmi^4jT$4CCTyDVW8n(-
+Yai;xt97o}8{opMz<ORCe<8MfzEs#z;+*(^=7!<L~#TH$iG^ra9{OFnvhTreS=AAw&J;K!s^|ZbzWw`oSXs(+DKNU552D4-
+g(f<N*Y8A%WNcs(cE|N^g<bVfSu->lS@kL!ni*dAP6CO5~ca?CRwYzy0#_%kTa??6%n_)<f63ZT<JVY7-
+&sp<3?~zsC5bFXxxOgkSpk^UGYxFLNfp^ojh^3;fa({L+{3ixhMU$IO)+Gd+%(GdX5X=UCC<Sa}J@Za3?{-
+_@(*zPhVD&Gd@9zr?e|v&6H<$uo0~KbCmrXeJWR63-IPo;c6GHOKU$;hCJ~*-
+z`kpS$(;7{ToKYWvq=k!BdtMMxRAT7(&Ki;po)O`;7t9ixpHe8h+?SzQP<3)&;)W4Hr7F}xzakbD*~hgkv%NMTjU$JnO^(6b%1Q3
+^>&n>h3(sfS@T+kqRUkcAZLmZ~LQ6Iinyyip2iC=iFDY?;@D)`UKpcVb95jsi;rZ3rmZ7l?VsQ3w<g1#S=sq8~>gP)HOCMW2PlI6
+;gPfpKA@Ic)Wqv5jWcFsG50WKOamSrUu*1fx{Usx~Hu^-
+=!|Qh*>0c!u!_wyBtLC&bd0)}Bi~n&`1i5W9kugRLQyirA$tU>Ws$%d(;g*0-^<HdRESd>;4~v+Vd`y<K?-
+tv=k>^~OWY&Mz_(#J(lO1npjx31SIi&k|x{5@HS>a74v#1D^sh@#G;kjjjHQ^M432jzT1eC5SyPh{*+rp&zDBg4oP*@`uB}Z{OC(
+{rdL%!+o{)p|PuJCNN77)i8`EFpeh5DaK9X3{93Si40)bHyh)bz${^6piPr(F02-
+!XJ!m+(?pBUi4GQ*W2?##H8Tq^8;zkMtpwpswv;=CU3w8(dWKed0#mw&Cp~vGl{!{X&w5#qEGdY^CxTll4ss0-
+Q+#R6orkYJuBPx*P&;~<@>0&>inoU^%ox5#f@2rq4E5LItZaf~igg#61;es7ST?e-
+Y=dOG_w{~LJv3M|d}Y2m)?`b!8Cc1dS)&M&Es1(WiNf*?E~0pQH;{hbc(>tvaO}X?_HgD>Abk=L<lN8^%{&|>9u2uqGNcF|5>!GF
+-$8JG5;JAvH(3;U9L*15`f(ER)}iW$_lr2p-
+zS!69j$&?zlg*8PoHSlkt_=H3zG6V5iX`0x@%zrpoDYO9P<2uU7xSdB3wDQ`uqxx+w~rsi5<5S*PJ~c&0gb<(VINwq5~E!CZ}Aki
++!yx0^R&nu;$C~%ohNePXI9Q?MLRxg?pYZoFS+UUAP>O7U!Pl!trkdIP;kTZJ(WUaf~eiE&(n9?yCS!&j8L`1-Kax?$_<H-
+XGj|*V{KY^*^`ugMZzx+T8r%>JD_v&pDme_0+mNBjnln(`nskT6eF2P-v%4r*-
+!Qx?wbgoV2s2(_jp%@D_IWlv)U>*{RpCISMgyOsyAJvx8%50=EI+%l+eOl7t;#vAeJy-8JX|F-
+BlmFU!ud*>;w}va=etV=La_QkTXZ4LcfjbV{lu1DM%97=6V&I>grBR_GsMn>w^s(&04v&jaC|-
+sWYfJ}cFEOzgkQJGJew^o}o<+ors~ozP#!PBKr998MF||6}ayFmH-&G=v6>gMkqpR>SYNj8oBeLIEUe52|^x<-
+j%z?``^Zt0!WIa&PKwy{|T_b;PXIp*q%^&H7j$Jna_VD@e3UwCmGOC+H>UeFf+lLfSm^%!SZPE?$CO2YME(N}gVV-m~@eRDxcD-
+r3Mg4qsy5(|7n}Vqaoka`+xM^rp8n{*R8I1}G}{6dXTu5&X<F{9fL#x7+&eW}P57`r7>x3TIxsUn1e?Yxhe8Y<70fhMpbn<qnzG?
+A{KM*BsT03HI#KMf21-2(zC9VKn&+P(~Ba)kve!7w_2GFNrw(*TUevjrez_K^(lAA0zH?U%jta?T&4qZen%^BjN3-
+;jKt`OL$9oi|{5A-kuNM@`Sg9w}iI{Z!+O6Md;G0yR;wC|Cex2YY%pbbZMEIK$i~OCEh(c-d(uwy6D;UdH4F$e`Nx60jh5R00
+```
+
+</details>
+
+<details>
+<summary><code>replay_three_pockets_1806.py</code></summary>
+
+```python
+"""Verify the labelled three-pocket colour proof and its stated geometric deficit cases."""
+import base64,gzip,json,sys
+from functools import lru_cache
+from replay_alternate_graft_1640 import yes
+from replay_quota_triangle_1706 import K,proper
+@lru_cache(None)
+def rank(n,E):
+ assert not yes(n,set(E),7)
+def one(d):
+ Off=0;L=[];P=set();E=set()
+ for H,S in zip(d['bodies'],d['ports']):
+  n=H['n'];F=set(map(tuple,H['edges']))
+  proper(H['word8'],F,n,8)
+  rank(n,tuple(sorted(F)))
+  assert K(S)<=F
+  P|={u+Off for u in S}
+  E|={(u+Off,v+Off)for u,v in F}
+  L.append(4*n-len(F)+2*len(S)-1) # local deficit of pocket plus both real tips
+  Off+=n
+ Q={(u,v)for u in set(range(Off))-P for v in (Off,Off+1)}
+ assert d['n']==Off+2
+ F=set(map(tuple,d['edges']))
+ assert F==E|K(P)|Q|{(Off,Off+1)}
+ proper(d['word10'],F,Off+2,10)
+ assert sorted(L[1:])in ([2,2],[0,4])
+ print('Three rank-eight pockets, exact abstract ten; low-clique deficits',L[1:],'order and size',d['n'],len(F))
+if __name__=='__main__':
+ D=json.loads(gzip.decompress(base64.b85decode(''.join(open(sys.argv[1]).read().split()))))
+ for d in D:one(d)
+```
+
+</details>
+
+<details>
+<summary><code>three_pockets_1806.b85</code></summary>
+
+```text
+ABzY8000000t4-v>yF$w4uxMO=-
+(b}iMrUzs{}!iNqQFzWIMB+WEP9Xy!%=_pKRB~)!oSq28(F~U8ii3x{wq_k(D?9y}7@6o$GLO`|%&QUv6H%d2<-
+T+hP7R|BU{b{4@J!@y}6jfN6%{9Kkt)a|GuI&Jmm=h$D!@oYtJyoYtJyoYsaQNC!a>v{9n-MCXal6P+ij|ET_xw<m8;-
+k#K+)SkU1drQ`6S)*l*mNi;&iXz@3-
+ce7Zo~EJtXD~q&BtaGw!RU~I#$AVS5JW)|WI+*(4jFKX&#DSw1QVFS0*=Dm(fNZW+%SR(%wPdWVeaVs2A{!a@ELrlaK_xx`6BcY`
+Uri59yJE^7!vJ?_8F_t4qyOjH~2Eo>L=3=%5KPeGcbY)%piPLh4CQF^rQX@{bDKsTM47As$l?qyoq&8tYcyw6Z4sv&%}H%n}FSf3
+SWh<!dKy|@L@IqyRn1l8b&aI87yF@uR>q9VMm4?S)ji_e}Vpj^kLYI^?h&98Fbi(VILNGj~y6xVCd7(r=gdIBiP?pq2`O83_V$az
+Cd4~FVLeuLw`0xH$pc;hZ8WofK9Ydw4*OWUsidKJ`8<C<Qb7?oSmqF5lmnP3pj%CWuDcK!Ef*z{06_lZ}6jsh#q2uK0+U%kI>Ipg
+>K&s4UEDJz4}Y^m*_9iU!uRH{Snb~M9(opm!Zpyi?@!r>xjQ@7{LO<pLw4X*x!4<g>eew6vioxQy8Z(PGOuG6PQ8x6Z{$e41b0{L
+!S%C_?pkiJg~Efoki>_Vpp*;zsme7^Q+7cdyCjxI*6{JfsHN&o&(PYqQ}(F)ueScEZ_+C_A2ysr+)0B&xBqQdTH3-
+SE2aOPeMNlxhCYAkZVG&3Ar{*U<L~~g5J+ae<S^k^f$^*5^_(-
+Jx$O}(4mKf9#Z8!@=nM*v%fR@I|t3PVFVMH!2*t;^BMF8y+Lo#vwt)DH%I6qbP+oAnbBuXv?topSMG6A<~{nz=p!S~j6Ac;>Fsdy
+@6Qh(!(k34XU8(k#x=|b?J!4C^Y`F?(cjJS*I+!iH~mT98uc6y%>U+N!s!q2m8E5U(zkK&NbKh4&mZqRn)UE@`mX5qDe>&}2zD<@
+J&#Mbk!XuHk>NDY_}~Iq7WnqJ!PhjOi8sHzXHgf|P&aE>=Y2fOX)`l@ubY|G&CC=pSD)YHpZe|rXi*$l6b=?eHATURLgQ_yYTMBC
+LI_%}hmwKNQ=yL$`WT_lCbaA!W!;95Bm5)p$2H^%S3)X<IP;gqfOPYjHdh;cuN$+FiPSSw*cySpPmB7;LD!4wpMEhIwWd)b8MTs8
+0%1KYV?+vj7lP9O-%bMY1m;CrM&N3D0c#H=!xC6F>wWnA)eW=RY&Rqs-
+E19$%xSiaL3f+QWasT`L*HPtdCqn}pJ8+RJfXRv8OhL9Bx9c27Xx+|A>(zsSxv54=CD|)PjjB}(AG10>tR@A(#*Hfh7(KbW_s|cb
+UUm5g!Qy8M+~~%Wd=8!HeOk17b_gxW+l+Z=wF+KO|u&dE}z-
+TTy}NFsN3eeK3#zGAWNBJC$}4!n)}zuorNaA<b2x6mnt98e5cHI^bVVGt*gple>iCEqj!^+EiBmu@0p8}Y;tqM7?(x%jVHk`?Xsh
+Bkg+x6`SSVO!-v~<pWgp``{~Px3v>_Prr|a>-xCJE1q>de4<2C;9%l|jbL}knPj{qiPyOW3=@OTxh@0)RxOsi^>+Qqc-
+|ucezWVg-{{6$NIQ=cu`0D=s*SlYDU(H_n_Ti^Ey}G}<zy0aM!`;`r5AQ$S%+C4lo<UoOI+o5(p}oAybj5@3yPNY2%CzHvwi%PH-
+#^cnOlK#-_+#h6@8RF}&y=fakf)|Q9#3aH`3%ZCXHnjsNqPTlI&9CVD_;00ZLoKS9eL^XOgjoSp1wnRAX1J4k-
+hM0+=Nl%CTKb}*JDF<``EL{Bz+=Iq?xq1q!dHObc3>bL0P@9X7$L~RW;SsLiRLCVk%76G`dMtO~;9*Kmtjc*-
+JRBi6qe%G>c`NX|gA7Hi?*gInko`&1(|Ptj^~+;5`o+<!XY`u))rPT6Bes&z(h(LR_Ltx;4;7h#)nYx-d~%-
+ey=8Q+90~F8P7DYM~yd`?N30y3eM~emYBsou;$av{aMcCdz4-m3E-|rEyrCxL;(tY+7)Fy?M;iw$kVq9k&8MB}vv+KU0k(-
+`F&V7C^CSf?l?0AfOWM7!NUUW-
+W4>h91vV4^7f)xH`PiKyrfUVM*$zD(iP^ZtZFDFO9RG`ALyOH`}3a7KK={w@l2{Bdp{r4*oVTw#hD<-
+}H>E4td`mJ^t>NHJ|SNXhd8(WE4AjphloG`DL;wy7BNaX=ZKs#RxpejEf)@5oWB;x^a8(v222-
+;ckK^J0{S}TmKywJIjj%^02shf6exnDfHy0zV!`0Z1SoSXoPMjYTDe1mk4)2Ns|jAo(52!GQ1K%=_rU?$HU1Xu|B2WKa8@zo&LDX
+e0nsDI`w~hLDggD*2Yyn=@h#hdR;u%e$dhOWAWVGu1DqJ{KP!<!B<Yu@*^kdxlcbkSr5-
+VVW*vw_9zyc_D|l6C6p^Ak*g>3(HXOz)F<hn=WW8@X8vD3KYaB)Bm1r>vT1E@z5n*lcb`9fym_6+nRGtZZa;jz{rK*~r@McByY)P
+t`zuczw;VCCU$O738yETJ5}sT)c8(y9$LhvK1>+K~Zc(R-
+qPleRDQw~MaHeSUl(4A{bJJl9MP)jY?ks_WT(_I3+f54Bx7kh=xrnlay`8vIMJ}Q&&$=+Jb>qN=%Q)>y$MD3974_yqCZUAqU9>d*
+=E7wl^=G4>NPDFJ!n4MEt}}|u0dDXcd<LJvXYd((5$EUiw?O@D#uSd7T%mqla8?E9rROV7ia@q>4A(D^rDM2!fh-
++QlAxs{POnh^E#WCnE>NFc>%ijg`*_a@8hi#{-
+_q!DagON0(1W1|Lk}}X=v^O%K8($8?0z{}VF9T#t6qzq3_V?_J4c@NBbBwjT&O3D4?P%qxKJ;Syw`ju=8Jv|{cP&Uu|FFag@tzcz
+=P--8W@Fgg6Q)?-
+C6DEYg13w`|e}AGew?HsPn3>ny6c@b>G5sp`IJd^Xk8a=MuiNj@#?E<+%PTetyRh@!k!Su<%~vPS8!zO^h=!&II4YcoXAMUyRfj8
+<yjGZ{d9jPpkWCoXR+raVqujN}ak=m#);MD|PZpoxD<~u1mc+S7BlN5{~Q2Iy|wfrH*WxPs0orq3E%v6rqdIMd+}z)KBg6I&`7lt
+oF6eT&O1(>coY*v7WEgfoWG=d94c<+QomNF3fxJP4J<=g#Hq8PslwX_k`RNazCvnC*+@ye?tDPzTDBk2o|A27xZ$W4y|_f`=;Kk_
+vk01hm0N`tsf`NH>022qpH2Sa)!Q#TIlVp-dvzVpBa7Taji#Jq1w?`o_LQwGWy8KGb7L9ayqSN_gi((mbOf3&ycS9(cW^FH~lW2z
+f4v8N-{ZZW}i06$@Ju^$L^)PU%=CkXOrvEMftI-@ZOcTK617F-lTE*!DMmVv8ip!c-&acezLeeD`ouLT=9i0aa|J>7n8-
+OcYq5i{BfIDxROM^m>_sYGC2(rTQ6oG`1MT7<E15?OfCK3`zW+zq-
+wZc<?YHm$tHW%cfg`4zWaDag?{R~;yxyECgoV`no915?5W^o%aBj>WF`6JZQh20bg!GM_Ju5y^2Yq;TN&W36}B}gXY0ezG*e;Ho-
+tkwJ19T8O&U`s&y><h8dCwM0ODoxD!X=>yFj$esi#Vnl9netbk9O|pR94$5%!l{tlOk<Jxv=c89yCg;(AptaEZ)azx~I}UC4dsE8
+DO1a9n=VOs=@^{xzM<&!&}W4%c$Y%~_x2l5Nc;Uo6J^b>bzL{O9D7(;t&ke#s^O)pN-
+&RsWZ&|4Y^XrRx7u^?#}QzeH*;RsWYr?f;?bU$+0r*_4Z0ivHzrvFPt!wasWy!Q{8M{{srhFDWiQ000
+```
+
+</details>
+
