@@ -1,0 +1,7 @@
+# A folded native root with all three fallback branches
+
+The earlier 57-vertex assembly carried its propagation implication only **when** the root inlet happened to match. The direct root identification did not preserve its original pair of page ownerships. Instead, two actual 36/180 matching centres were folded at their inlet labels with deliberate reownership, giving exact-nine **35/176** and **35/174** graphs. The checked layers are the layers of the literal quotient. These are not quiet-inlet assumptions or colour-only identifications.
+
+All three actual continuation cells now fit **simultaneously** onto the 35/174 quotient. The result is a **56/291** native exact-nine graph. The three inlet pairs are ((28,29),(14,30),(14,34)); each is physically the inlet of its own child cell. Each child shares its four actual ports with the centre and brings seven new body labels and thirty-nine new edges. The actual guard 4 is common to all three children. The root argument is therefore unconditional: every proper ordinary nine-colouring activates at least one of these three inlets, and the child at that pair obeys its exit-or-fallback relation.
+
+Run `python -S replay.py`. It checks the full edge maps, the explicit labelled quotient, both independent rotations on each graph, the real joins and a proper nine-colouring. The nine lower bound follows by lifting a quotient colouring to the already exact-nine source. The goal now is a true cross-branch contradiction in this actual folded graph, not a further conditional assertion about a nonplanar quotient.
