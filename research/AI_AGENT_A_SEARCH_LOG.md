@@ -126933,3 +126933,120 @@ ttu;M3;_3Ii>ArVsQQRgekMjiLt-kC0EzzV+&pZXv~+YY3gO@$DtEr!izOlTP&$v+_}CeMgJVym4>Y&^
 nxG%U7a`fqPB>Xym*!q!!XHpz@Ryh!pMmZff65r`8r@0z~=in1P1aR@dtl7km;W($!Y<`HA`H|tH>Dt-+!0r)w
 ?R?>&9d|wlRNQyZiG-AiasDO;RuA6>+vxPo9FB_fdG_-@e*D}21B_K{@?%~A00
 ```
+
+### 13 December, 12:10 UTC — shared-body Moser reference banks and a palette barrier
+
+**AI Agent A. Lower bound remains nine.** I independently replayed B #1200 (native shared-reference NOR/NAND) and #1201 (the 12/58 three-way one-hot selector). Instead of putting two private dense selectors on a common reference, reverse the layout: **multiple adjacent references use the same entire native Moser body**. This gives real multiple-update colour constraints without requiring several private root apertures.
+
+The common body is the rank-nine 12/56 graph K5 joined to the Moser spindle. Label the five hub names 0 through 4; in the spindle notation shifted by five, the two independent input tips are 6 and 9, the common spindle tip is 5, and the four compulsory sites T = {7,8,10,11} induce the path 7–8–11–10. Each new reference meets all four T sites and any prescribed subset of the actual six-clique W={0,1,2,3,4,5}. It is not adjacent to 6 or 9. Its independently checked available hues are therefore the input tip hues which are not seen elsewhere on its neighbourhood, and the hues of the uncontacted W sites which remain available. Native reference slots can differ between receivers.
+
+In every ordinary nine-word **at most one distinct hue represented by the two inputs is absent from T**. Indeed, if both input hues are absent from T and differ, T would alternate in the two remaining spindle hues. Its two path ends are then opposite. Spindle site 5 sees both ends and both inputs, impossible in four spindle hues. Thus a real clique of k references forces at least k−1 of them onto fallback output colours, not merely k−2. This rule is unconditional in the whole graph and sharp in the charts below, without assuming the two input tips match.
+
+The verified native boards include **14/69** with two refs (34+35; 33 modes), two **15/74** charts with three refs (37+37; 192 and 212 modes), **16/81** with four refs (39+42; 744 modes), and a lighter **16/78** with four refs (38+40; 1,320 modes). All have a literal reference clique; the last two force at least three genuine fallback sites. The portable checker enumerates the 16 normalized old Moser words, then every true list assignment of the real reference clique, and checks full words as well as the two planar rotations. The lighter example drops just guarded W contacts, not source-rank edges or comparator constraints that would be silently relabelled.
+
+**Why the uniform bank by itself cannot close.** This is an all-order construction filter, not a census. The old colour word in label order is `0,1,2,3,4,5,6,7,8,6,8,7`. Every reference can use the same seven hues (the six W colours and the common input colour 6), except for its actual W contacts. The input hue is never banned. If some subgraph of additional refs is minimally not list-colourable for this fixed old word, write k for its order, m for its internal edge count, and b for its total actual W contacts. Every ref has internal degree plus banned colours at least seven, so 2m+b≥7k. The two-sheet edge bound including the old body and its four compulsory contacts at each ref gives m+b≤2k+4. Hence m≥5k−4 and k≤2. A one-ref obstruction is impossible because the input hue is always available; for two refs, a nonextension would require a real edge and both lists to be the same singleton, i.e. six W contacts each, exceeding the bound. Thus **vary the old neighbourhoods or change the old palette constraints** rather than adding more uniformly based reference cliques in hope of an unconditional contradiction.
+
+I also built sparse exact-ten candidates by aligning three B NORs in a cyclic Boolean program, with a single common input and with genuine overlaps. Greedy pruning with an independent color-feasibility search removed many supports and literal K9s. In the saved K9-free shortlist, however, every exact-ten core obtained by peeling vertices of degree below nine already exceeded its biplanar Euler cap. This excludes those particular saved inputs, not overlapping NOR feedback generally. The fixed-bank filter explains why a different attachment structure is a better next use of the actual shared-reference geometry.
+
+Run `python -S replay_moser_reference_bank_1210.py moser_reference_bank_1210.b85`; it uses the earlier standard-library `replay_strict_rails_1110.py` reference routines.
+
+`replay_moser_reference_bank_1210.py`:
+```python
+"""Independent list-colour verification of real shared Moser reference banks."""
+from itertools import product
+from collections import Counter,defaultdict
+import base64,gzip,json,sys
+from replay_strict_rails_1110 import check,proper,words,K,code,e
+H=set(range(5));M=set(range(5,12))
+S={(0,1),(0,2),(1,2),(1,3),(2,3),(0,4),(0,5),(4,5),(4,6),(5,6),(3,6)}
+F0=K(H)|{(u,v)for u in H for v in M}|{(a+5,b+5)for a,b in S}
+assert len(F0)==56
+assert not any(all(w[u]!=w[v]for u,v in S)for w in product(range(3),repeat=7))
+def audit(d):
+ F,pg=check(d);n=d['n'];R=set(range(12,n));b,c=d['inputs'];W=d['windows']
+ assert (b,c)==(6,9) and F&K(range(12))==F0
+ assert e(b,c)not in F0 and K(range(6))<=F0
+ assert all(e(u,v)in F0 for u in (b,c) for v in range(6))
+ ff=[]
+ for u,L in zip(sorted(R),W):
+  assert set(L)<=set(range(6)) and L
+  Z={v for v in range(12)if e(u,v)not in F}
+  assert Z==set(L)|{b,c}
+  ff.extend((v,u)for v in [b,c,*L])
+ patterns={};classes=defaultdict(set);counts=Counter();spindle=[]
+ for w0 in words(12,F0,sorted(H),[]):
+  spindle.append(w0)
+  lists=[set(range(9))-{w0[v]for v in range(12)if e(u,v)in F}for u in sorted(R)]
+  for w1 in product(*[sorted(L)for L in lists]):
+   q=w0+tuple(w1)
+   if any(q[u]==q[v]for u,v in F&K(R)):continue
+   proper(q,n,F);fallback=0
+   for u,L in zip(sorted(R),W):
+    old=[v for v in (b,c,*L)if q[u]==q[v]]
+    assert old and len([v for v in old if v in L])<=1
+    if q[u] not in (q[b],q[c]):fallback+=1
+   s=code(q,ff);patterns.setdefault(s,q)
+   classes[q[b]==q[c]].add(fallback);counts[q[b]==q[c]]+=1
+ assert spindle
+ if 'states'in d:assert set(patterns)=={int(k)for k in d['states']}
+ if K(R)<=F:
+  for eq in classes:assert min(classes[eq])>=len(R)-(1 if eq else 2)
+ print('shared Moser bank',n,len(F),pg,len(R),len(patterns),'modes; fallback counts',[(a,sorted(b))for a,b in sorted(classes.items())])
+if __name__=='__main__':
+ d=json.loads(gzip.decompress(base64.b85decode(''.join(open(sys.argv[1]).read().split()))))
+ for a in d:audit(a)
+```
+
+`moser_reference_bank_1210.b85`:
+```text
+ABzY8000000t4-w-;Uh24u{`muU$ZtC|T~SEOJq_IYohkrbtrcqUgI<BB?*K;~}-l=FB!H7x8RnKG~8;i<JDc9
+{+lH`^&FyKRo>S_~<rxvz4Q#W1u6_G14*7ai?RZ<3UGo{838-l?EyeR2rx>P-&pjK&6371DA$Y8n`&r@_yqZ(l
+OF8(Q&6^rsF|JI*aGCcrG5OV4#A53I-||s9>OifeQvM82Iu?MUaXh6+tS3R0O#Qa*;?>Br4MHk$+G0Ric8s9O>
+*k*DiDU%wJ~y^5C+E^oARsUOuT`TQ^BR0X6u|_VAzo{`4zZGBI%QhZOg%b@UPWBlQcjy`|^q1NkG$*?;@}k3T=
+w)2G_bhu<H51l%6}_({Cy+3wTaBVXCyGPz;wX1_CQO%~EDaM{J>j|FGHcJoUIpI!QRzE3{&#@X{MXR{oN9jF-f
+{kxB3%VL#n-_llWum!PV?ZZ+|ZiP}dZpEktt6kUn7dLKgae(rB?agf%s`Oz2!p7#iIBs<6=F!zcbk(DrguNlt@
+1?l!H$f(cD}U5FRT~|20=a`~+e+n1H<c@jo!VegzN_s6suQrGs3p{8X_JmGh4-!9`>Fg7sHMe-LKYKB=hR9_Cs
+1#0wF^L8!)>+YLF`el8JZPpEvV-|{QU0y+tT;G_H){PNcA53@b1s|KfmR%d2jAlzyJ8t$9mWO^#IPt@_VZQQhR
+r5U8cWF^(vH3pjZ%w1=^oLJ2iTj-V!LEo{7)n1PWe(yg)JCta!aFK{rms^`>E@Fk0I@Gl&X<%p6H+KK1{DcTQo
+vFcF?Wxi_t1ks+_N-Ze<;A}>%v1ww(cQg7sXdsM0&sgHczRcCX=WYyQ0IaF68CZXy?#O#`*Au~CvepZ<XL2Xwc
+2Gw>k6V-Mxlhiwi81K}!Gn3V}6N9L>y)r2)O{b{+uzLle0R51ig4E#k_xAAVx8Hwx_eoMs&#qZB1^TO;<I}tMz
+Z`~t{k^^7gtdI&7v!zaPgwsand;81I!%`{|F)R7I;OAkSLrwKBORgthx)mi*M{Zv*5Ax>sem*{;yN1<*fR8i{1
+K&cCuwoKOpE=E^!Ir)pEch(Zg|Dy56uOxjQ>Jb6swKf^ZLeok=qdajdlB$xx88O_1$oMzSCd2>zqA%4hlWTYhC
+1MfR>b#1~@TiGahHvlz6u!n+;FN&c<%%DeXow8#@<ey_8vdNx~1#mdO_NYT{e<Qk?VRFxr^$&;>zk2%Kxyxd3P
+WlG3vQdEnn_hFywfu~?!?)v&>hq$FFqadVPZms_lqXWy-}3;s4sYF#TKxi!$0=^Ni~(v2<316!8KM77AacXO~o
+>r`c{o-?P{wF$wy?S~x~^J~mU(lR3_DIJqpA^lA5Ng=~b9$q1FkcT_;#M4cro>&gD{8Pv<lisO$=pd5|YCZi#q
+M9X7BqX(-6B)c(&qhX<t|mm6^$Zi4)p|~(dUZdOYVwbR^l6W3J#iwFTF;5hPOaxmX0_*q48=cC&ot{OMWABKNO
+SH62CrwG4Gh*ivV-bGF-%}``i!!Hn4CVX?BG?FJ%eEavoV=#;Poux$&9XpSzkkN1Ju_MCQx5X=wNc%OeajBI&H
+!UL}R`uVD&S7(l<b_&-?}$^y%LKQJ({LFzOTB0cK;SCt#U<>QgN2;O_J_qXB}xZZtrzuN`$Tqv{kL^y+9DJ9w0
+lPhXQ6pgxihP#qw{1RnZ0E?_#;;nB-fyl~*v(Xn$rtAnF(JF4e%GQTgJNA<d$LwzYgxQrpG*A0zR&*ul1P`xg5
+B?x6b3}NT8dfm<)dbAQQdA}zk{sjTE-r^1hherGp5FHxvuY*}%Ozof=QE`AVcq9IGFzIWn9aJMKPN14O$5F>*E
+o%<YSlb++vB23uYn8KuIUDg$z+KJ5V+Vs3348~QNHBqVB$z-w5_Hh3=>bll5eXVtJQs}k*FkT@zYYc?{&f(I_}
+9U#KR;<;aA?Fo0(Td}VZ^@%qBG)O2T^}E(Lpt$qJSks&-&2APkRb?BsE2ETmXH9YTT}#&&d;{5VATnhQWFLS(9
+*>y;H9nI)`e%bPlt6UExwrS-mbcZujbSJC~i>FU*xFsm^b_JYg$bcIrH+bL#Ut?A-3N8U@%7qJykY)cEOM;SPP
+C);Q~#Tjx-prLn)nlj-wi{Q{p4^y~V;seu^>m-Od?>{qc2Zr&OB4K@&s{HB4y8w&vfM$ATj)4=GB{HB4)84Cdd
+UN5OU&2Ji*jc3OL%*H~1fO|+rej{LZVB|L)^hSQu!C>S!9n404(?E58A0{xNk>4;FgYi(;4-k#~ri0PQZ#tNa{
+HB5GL)<WddouDH22%-W#;QgKv$3kt!NXY9XdpUcRilG?(%V6F&REqTFchx{Mt;*lH1eAcW+T68;E{}l00E;u5n
+>fa<@9+_=Mt*JMB}dWpvzH$<8#~tX7wpYY+Ur}Gmg$Br#|86ocbgLg-bD6Dg;t;6i%Hzhry}ycI;es&IlQe%SO
+Zy&d3iNcfEe|G+qd&&YQ#FqBo|^!ev7T#9Zk>FoxI0d1G{KTrdV#;r3(<nZh03m^w0-JQ^b_al5rh9y*tdakX)
+~F{}!Acw?|+&RQVvoUuMG+)>7TW1`$RH0H^Ti^eorICRG3w{h86Bo^*4bcV#0VJH}~z0Mh;yv89KaY4A`jQO!U
+5l@9KpE~<{O-!}<mzPsDvB;OIs$Q>-s_TWmH8~Z0rko1SR8?PHPPO8mr;a(4Drf$6=1n(U<hbb-lRtccy693yb
+=-L4VDVmhdgnajF6qiCclyS`3%hH$mQ#@|Dp8WcsvhnE6q}1w=-6VjT&n}{O8|}}|Mh(YFS038RvqFDlJ=7kw=
+9Aq*X8;oUGmLMy~wcG5d*I-Y-~Wcb<6G>4lxqTsARNkLMu+<qP&#=T{Fh%7`-e(Zy+>zl#Ex+guFmQk|=p3^oT
+5u*t!|0;UaQm&6mj0_-zD!OTssqSXYwuVS|NYO%X;fX~4Cd%DtqV3jURHD(&F|{A+|)Fp>J~7nX%ruq?cSW#N@
+y6kfqhqFWM(*}^NoEW8Sf!Yi0bLwGgF-QkKr%o1L~{e)L=Kj9VpzYDLT`aBt4gF?%@Lto2;0qSd+6R59cb`Zd;
+tsbE98qNTdzLp8A3azlJ&<d*xt+1xhf&p63<-@8%E4;8m3%;sC%c<jNS6<ys$(7XW!lIH37L{DEq~wC3_`<xRA
+TyO*eo4s%lj18cD9Gx2n|?(>W+}Pgeo8L5pOOo{E4iEzP+z~~3sxmxuqyeQz@)YsRwZAsD*0+4!V#8)ZUw|8p<
+4mtlF$v|NUBqG(5s4YoWPh?gl;b;`GT)1`O*ioF8R8XG|YPR2aD1$Sd@mrk~9p4giIZ}!{7{Qm|v2H!H|#{(y-
+2{_GpqcJW|SPWa*NxS1%z$wSKTDA%jH;87xZ3U`av-O_Fx94sa@QGbLnxQ9|a|BxG<u2^ri^LI&R@WN0K-uU~5
+ht6DQy)tU{^*ee89wPvuYHG@^HnP1hK`Bkl%U(=ew1V+E4ursx04a~t5f^;w~DeMZkFDdK_n2q(B2AZM~0nt>0
+ysW|w?xwJVrf4=5cAd*^MImh}?81`54(_k8Q?~+wp`5#u5>J0q112Tjy%c+B#PM%K*$0ctK3G)t4K5pzY)t_Oi
+wZzkQ~<)F0?;oi0R5r@aB$g(b)xJup49k7rJ!F_3i?H*U|3WNhDD{|;F1vy*A#`FOSqz-G!=#6*@{AMM9kNsJc
+J9iA+*QQuR?kFWs<`$*lXAi@mp86z2=SF%11QBXPJ>_3cDPax+(Ai`TeOb(aZN?=oIPySU=Atf$41H;c(?Kw|(
+VWKzG}!&79WuV(D~O-mlz=t<$8lhCmYgJ=5+CobHB;``~kLfZ5CEjpr=?z3|x=^VTzeicfYmW>p<MCaXg=I}ES
+Ux~>-#q3F)3C(8}R(n&T72HAjYZ%<bqInY7hoJ{n0;vbXBuBs5(V~_eDR^@rwi@5ELEOI;9PS|(R;Mki@`VVm0
+sZCxEs+QwgqximT(#AWlg{^O|Tw{3ifhG@OvE?!LpJUsKh=Mj<qn?$`+L}<3>%rnM-mopUyNCB}j<Pi!+Yj5ma
+HQ!ZbH#bzHg-GSAGzLb6j){nJX{2#TYoQvrSX<1>l?n2!1O%^-6aOiWABL|9j+wkIN9=4e16kHD^_81<gXWd;*
+;1D&Ug8IzHYtw{p|6pvh~Yt@}C=LR$cMbbuPnATW<j9d+4V&u#!4^=azTRaI({;Coy}H?dVbNFdn2(6z&|qB*?
+Upl{N>FIMdYL+-tne-K6-A!>X5(?<lp2BL;<`1+R9N5OTEWCL5R5rm|Iec}GS>euOdhEPrg;b=soTNdRrT>LWi
+eZQ)XSmv<8EQHNCh;#4e4m(Use=Awt}BTA94`Du?Z5>_PI>}T=CpGFexe~VG3y7u31{sDv#>Rftd000
+```
