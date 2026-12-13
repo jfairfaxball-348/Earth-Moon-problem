@@ -64,17 +64,23 @@ def patterns(k):
    for i in range(2+max(W,default=-1)):yield W+(i,)
 
 from pathlib import Path
-x=json.loads(Path(__file__).with_name('graph.json').read_text());E,P=geom(x)
-n=x['n'];R=x['roots'];a,c,b,d=R
-assert n==24 and len(E)==127 and list(map(len,P))==[62,65]
-assert {f for f in E if set(f)<=set(R)}=={edge(a,c),edge(a,b),edge(b,d),edge(c,d)}
-valid={(0,1,1,2),(0,1,2,0),(0,1,2,3)}
-assert {tuple(w)for w in x['allowed']}==valid
-for p,w in x['words']:
- proper(E,w,n,9)
- assert p==[w[v]for v in R]
-for p in patterns(4):
- w=find(n,E,9,fixed=tuple(zip(R,p))) if all(p[R.index(u)]!=p[R.index(v)]for u,v in E if set((u,v))<=set(R)) else None
- assert (w is not None)==(p in valid),(p,w)
- if w is not None:proper(E,w,n,9)
-print('24/127; page counts 62+65; exactly the two single-diagonal matches and the all-distinct boundary')
+
+def main(x,expected_n,expected_edges,counts):
+ E,P=geom(x);n=x['n'];R=x['roots'];a,c,b,d=R
+ assert n==expected_n and len(E)==expected_edges and list(map(len,P))==counts
+ assert {f for f in E if set(f)<=set(R)}=={edge(a,c),edge(a,b),edge(b,d),edge(c,d)}
+ valid={(0,1,1,2),(0,1,2,0),(0,1,2,3)}
+ W=x.get('words',x.get('patterns'))
+ assert {tuple(p)for p,w in W}==valid
+ for p,w in W:
+  assert len(w)==n and set(w)<=set(range(9)) and all(w[u]!=w[v]for u,v in E)
+  assert p==[w[v] for v in R]
+ for p in patterns(4):
+  w=find(n,E,9,fixed=tuple(zip(R,p))) if all(p[R.index(u)]!=p[R.index(v)]for u,v in E if {u,v}<=set(R)) else None
+  assert (w is not None)==(p in valid),(p,w)
+  if w is not None:
+   assert len(w)==n and all(w[u]!=w[v]for u,v in E)
+ print(f'{n}/{len(E)}, pages {len(P[0])}+{len(P[1])}: two single-diagonal matches and all-distinct')
+path=Path(__file__)
+main(json.loads(path.with_name('graph.json').read_text()),24,127,[62,65])
+main(json.loads(path.with_name('thin.json').read_text()),14,64,[33,31])
