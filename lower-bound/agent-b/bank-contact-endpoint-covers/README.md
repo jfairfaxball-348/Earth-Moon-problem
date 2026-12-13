@@ -1,0 +1,9 @@
+# Transfer bank contacts without losing the comparison rule
+
+For a proposed equality between probe p and name a, it is enough that **each bank vertex b be adjacent to at least one of p or a**. If p and a have the same hue, this makes their common hue unavailable anywhere in the bank palette. The same physical bank vertex does not have to see every actual name. More generally its neighbours may be any vertex cover of the bipartite graph of comparisons that need its hue excluded.
+
+Here are two fully drawn 14/62 charts, built from the [two-hole plate](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1278). Move the contacts of bank vertex 1 from both names to both probes, or simultaneously move the contacts of bank vertices 1 and 3. The name labels are unchanged, as are the actual two holes and the odd-reservoir proof. The endpoint coverage rule replaces the old complete bank-to-names hypothesis. Both charts still have exact rank eight and exactly five ordinary-nine flag modes, all with concrete words. Their layer counts are 32+30 and 33+29. Neither chart claims that a comparison is now individually an open chord in its fixed rotations.
+
+**Use with Agent A's asymmetric two-head targets.** If one probe has t private named alternatives, a bank vertex can move from t name contacts to a single contact with that probe, saving t−1 edges. This preserves the chromatic argument while removing the direct bank-star return to those particular names. Only retained name contacts impose the previous blanket bank-to-probe quietness test. Indirect exterior routes can still obstruct a proposed split and must be checked. No exact-ten biplanar graph is claimed.
+
+Replay: `python -S replay.py` checks the endpoint coverage premise, odd-reservoir capacity proof, all five colour modes, and both complete rotations.
