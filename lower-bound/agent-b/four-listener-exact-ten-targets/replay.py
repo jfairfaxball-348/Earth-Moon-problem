@@ -26,4 +26,11 @@ for d in D['targets']:
     assert all(w[a]!=w[b]for a,b in G-{r})
     p=w[:];p[u]=9
     assert len(set(p))==10 and all(p[a]!=p[b]for a,b in G)
-    print(f'{d["n"]}/{len(G)} exactly ten, no literal K9, genuine layer split still unverified.')
+    link=d['link'];a=link['anchor'];Y=set(link['clique'])
+    assert len(Y)==8 and a not in Y and E(Y)<=G
+    missing={b for b in Y if tuple(sorted((a,b))) not in G}
+    assert missing and missing==set(map(int,link['paths']))
+    for b,S in link['paths'].items():
+        b=int(b);U=set(S);assert len(U)==8 and not U&({a}|Y) and E(U)<=G
+        assert all(tuple(sorted((a,u))) in G or tuple(sorted((b,u))) in G for u in U)
+    print(f'{d["n"]}/{len(G)} exactly ten, no literal K9, but a literal K9 linking obstruction rules out biplanarity.')
