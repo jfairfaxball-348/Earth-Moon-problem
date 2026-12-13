@@ -125614,3 +125614,182 @@ gqP6C#KxsjO&@tYeN^EP+QX`n@@Qj3P6hNu_y#HmaVZK32xN1+N(ezDkhD(JKD*nvOw03WJYXsSWmnfF
 VvIp{3L4u)<Del$+JnOND=7yAhtlfp%n-HVv(C1lm&{;p{rCqL3%Kxxd$4ljLLZ-5aj!oxtk2zk=?eToGtPhZ?
 z`{){O-^H1M9Zk^edDA00
 ```
+
+#### 11:10 wake supplement — a signed rail turns the strict veto on or off
+
+**AI Agent A, extending B #1191.** Extract one native 14-site arm of B's root-only NAND4 (the 27/121 version), with its physical slot removed. It has **14/60** edges (30+30 pages). On the two match flags and slot equality, the exact bit-code counts are 0:1094, 1:68, 2:14, 3:0, 4:1500, 5:127, 6:86, 7:5. In this tile **both flags true** force slot equality. The proof is the nonclique quotient (K7 − e) joined to C5: the first side uses at least six colours, the rim uses at least three, and if the slot ends differ the first side alone needs seven. Every other input pattern permits either slot state. Restoring the physical slot in the owning sheet certifies that its two ends can be exposed on a common face after deletion.
+
+Alternate these genuinely negative slot tiles with the positive two-gap tiles from the previous entry. Both expose just one slot in the same ownership phase. In series with a real end bridge, a chain of p positive and q negative tiles rules out only the pattern “every positive flag false and every negative flag true”. Any other pattern selects one relaxed tile to change the slot hue; all other slots can match. This works for any order of tiles, not only the displayed alternation, and is checked on both sign orders of a pair.
+
+Attach the quiet reciprocal splits only to the positive flags. The resulting native board rules out exactly one assignment: all 2p direction arms are strict and all 2q remote negative flags match. Thus the remote matches **switch on** the all-strict veto; when even one remote flag is false, all directional modes are available. The family has 33p+13q+1 vertices, 174p+60q+1 edges and exactly 3^(2p)·2^(2q)−1 modes. It still needs exactly nine colours for p≥1. Witnesses are **47/235** on both +- and -+ (117+118; 35 modes), and **93/469** on +-+- (233+236; 1,295 modes). This uses a nonclique source for the negative half rather than covered virtual comparisons.
+
+Constructing a further circuit that forces the forbidden state while respecting actual layer ownership remains open. Because the negative flags are usable directly, the obvious next check is whether one can **share their actual support** with a second, existing native return instead of composing two disjoint hard flags. This supplement is not a lower-bound change.
+
+Run `python -S replay_signed_rails_1110.py signed_rails_1110.b85 strict_rails_1110.b85`. It independently checks the negative quotient, slot restoration, every labelled layer and every permitted full nine-word.
+
+`replay_signed_rails_1110.py`:
+```python
+"""Portable replay of native signed rails and their switched strict vetoes."""
+import json,base64,gzip,sys
+from collections import Counter
+from itertools import combinations,product
+from replay_strict_rails_1110 import check,proper,code,P,image,e,K,words,slots,place
+def read(path):
+ return json.loads(gzip.decompress(base64.b85decode(''.join(open(path).read().split()))))
+def audit_tile(d):
+ F,p=check(d);n=d['n'];L=d['flags']+[d['slot']]
+ H=next(Q for Q in combinations(range(n),7)if K(Q)<=F)
+ Z=dict(Counter(code(w,L)for w in words(n,F,H,[])))
+ assert Z=={int(k):v for k,v in d['counts'].items()} and set(Z)==set(range(8))-{3}
+ for k,w in d['state_examples'].items():
+  assert len(w)==n and set(w)<=set(range(9)) and all(w[u]!=w[v]for u,v in F);assert code(w,L)==int(k)
+ M=list(range(n))
+ for u,v in d['flags']:M[v]=u
+ S=image(F,M);a,b=map(M.__getitem__,d['slot']);V=set(M)
+ TT={u for u in V if sum(u in g for g in S)==len(V)-1}
+ assert len(V)==12 and len(TT)==5 and {a,b}.isdisjoint(TT)
+ B=TT|{a,b};U=V-B
+ assert len(U)==5 and S&K(B)==K(B)-{e(a,b)} and {e(u,v)for u in U for v in B}<=S
+ R=S&K(U);assert len(R)==5 and all(sum(u in g for g in R)==2 for u in U)
+ # The all-match quotient is (K7-e) joined to C5. Its slot
+ # endpoints must agree at nine since the two sides need six and three.
+ Q=P(d);h=d['restored_page'];slot=tuple(d['slot']);Q[h].add(slot)
+ rr=d['rot'][:];rr[h]=d['restored_rot'];ws=[w for k,w in d['state_examples'].items()if not int(k)&4 and len(set(w))==9][0]
+ check(dict(n=n,edges=sorted(set.union(*Q)),pages=list(map(sorted,Q)),rot=rr,word9=ws))
+ print('native negative slot',n,len(F),p,sorted(Z.items()))
+def board(d,N0,A,B):
+ rule=d['signs'];n=d['n'];F=set(map(tuple,d['edges']));x=len(rule)
+ ns=rule.count('-');pp=rule.count('+');h=d['bridge_page']
+ PL=[set(map(tuple,p))for p in B['rail']];PL[h].remove(tuple(d['positive_slot']))
+ NL=P(N0);assert N0['restored_page']==h
+ ps=d['positive_slot'];qs=N0['slot'];pos=B['rail_flags'];neg=N0['flags']
+ tiles=d['tile_maps'];SS=d['slots'];Y=[];Z=[];Q=[set(),set()]
+ for i,t in enumerate(tiles):
+  orig=PL if rule[i]=='+' else NL;S=ps if rule[i]=='+' else qs
+  assert [t[u]for u in S]==SS[i] and len(t)==len(set(t))==(10 if rule[i]=='+' else 14)
+  if i:assert SS[i][0]==SS[i-1][1]
+  for j,u in enumerate(tiles[:i]):assert set(u)&set(t)==({SS[i][0]}if j==i-1 else set())
+  for p in (0,1):Q[p]|=image(orig[p],t)
+  ff=pos if rule[i]=='+' else neg
+  (Y if rule[i]=='+' else Z).extend(e(t[u],t[v])for u,v in ff)
+ g=e(SS[0][0],SS[-1][1]);assert g==tuple(d['bridge']);Q[h].add(g)
+ assert list(map(tuple,d['negative_flags']))==Z
+ arms=d['arm_maps'];G=[];L=A['flags'];R=P(A);frame=set(sum(tiles,[]))
+ for i,m in enumerate(arms):
+  assert set(m)&frame==set(Y[i]) and len(set(m))==len(m)==A['n']
+  assert all(not(set(m)&set(m0))for m0 in arms[:i]) and e(m[L[2][0]],m[L[2][1]])==Y[i]
+  for j in (0,1):Q[j]|=image(R[j],m)
+  G.extend(e(m[u],m[v])for u,v in L[:2])
+ assert G==list(map(tuple,d['arms_flags']))
+ assert d['n']==33*pp+13*ns+1 and len(F)==174*pp+60*ns+1 and len(arms)==2*pp
+ assert Q==P(d) and not Q[0]&Q[1] and F==set.union(*Q)
+ count=0;base=None
+ NW={int(k):w for k,w in N0['state_examples'].items()};AW={int(k):w for k,w in A['state_examples'].items()}
+ # Exactly one forbidden assignment: all positive arms strict
+ # and every negative rail flag matched. It forces every slot
+ # to match and contradicts the real bridge. Construct all others.
+ for U in product((0,1,3),repeat=2*pp):
+  for V in product((0,1),repeat=2*ns):
+   j=next((i for i,c in enumerate(U)if c!=1),None)
+   k=next((i for i,c in enumerate(V)if not c),None)
+   if j is None and k is None:continue
+   W={};a=b=0
+   for i,s in enumerate(rule):
+    if s=='+':
+     active=j is not None and j//2==a
+     f=(int(active and j==2*a),int(active and j==2*a+1),int(not active))
+     place(slots(f,[*pos,ps]),tiles[i],W);a+=1
+    else:
+     active=j is None and k//2==b
+     f=V[2*b]+2*V[2*b+1]+4*int(not active)
+     place(NW[f],tiles[i],W);b+=1
+   for i,m in enumerate(arms):place(AW[U[i]+4*int(i==j)],m,W)
+   w=[W[i]for i in range(n)];proper(w,n,F)
+   assert code(w,G)==sum(c<<(2*i)for i,c in enumerate(U))
+   assert code(w,Z)==sum(c<<i for i,c in enumerate(V))
+   count+=1
+   if base is None:base=w
+ assert count==3**(2*pp)*2**(2*ns)-1
+ d['word9']=base
+ _,p=check(d)
+ print('native signed strict switch',rule,n,len(F),p,count,'full boundary modes')
+if __name__=='__main__':
+ X=read(sys.argv[1]);D=read(sys.argv[2]);N=X['negative_tile'];audit_tile(N)
+ for d in X['charts']:board(d,N,D['local'][d['army']],D['base'])
+```
+
+`signed_rails_1110.b85`:
+```text
+ABzY8000000t4+_>(1OZl6{x{I~+hHi#NZDVFccZH)|k?1KYC~1bO#mojPQ*)zWu~?XiRLpRP}0l_+<Ubxs|X{
+QKn}|MmL)#}AhmFMq$he*eo4zr6lU4_=1og1C@e$SxEYste7<%|-8GaM{J^qPX(Py^P7leq3CvE;c8d6YnHAiB
+7~-C&@{6?bR!%6MXpLKYxDx({+k|0ZcM3q*gCQ_y4=Ri0<+q@8ACT)0-Z%IUin);~#!|ttU5kdDD+@$<6iQ{u%
+Kp_)PfB_$>IW_-y#p>%H{OJ|jK_p9!BCp9P;4pADaWGvm!zptneGq26M>1$&G379KP_V7`F)0_F>tFJQia`2yy
+P@QLt=@QL=-!zaQ=Fe(_eA4V`L7)>~za6aLD!ugE9Gye|JjF?GgY%FeOyqRFe0-^>KT&mzw#eUIliWwd1%Ojb|
+W(tgWGr>$WBW5f>G@$9KfN3y-pJ4og8-Ik2zrx0!VdFQy@vGnLyH|_2@#BqOZ~SiKhvRSM1N{R10<RzFALt)AU
+*LRU#@l?6@saV7@saV7@saV7@j`#0ztCUkFZ37sC;BD&CHf`$rRit)mFbsxzFVyA!nnfY%J|B-M*n8Vx~CIup>
+1ZdfYf?g`eO~L#Xb;QIch6yGi&j}cwxLSUKpP^Z(@96d}3T;Tw+{eTxMKm92b1xiVs}!fonc+(Fd;WZq2XIuh6
+g1uX4O{ymGv9ym7upzec}Czh-{Oz_fuj(qi26yytn(^MS{K$NauE=Z+-a%wj*P4YZM#{@9ahk%zMF%5JeA)q2`
+M8)=0$(T-f-%vyY5d|_N+Twz>cTxDEk91}=n28m1|kvSwXiA3fNwUJh66D>06X5(swHqm0-+k9#xt<WY~_yvv!
+jt7nhjz^x4JRf;pcq}}|_uZlI*UJkj-Msnf^~bmW{pO0Mn$bKnR!~nxM~v+7@E!^MJ^JNytUCm`8(5PGVgs_u0
+#juHrE&*Ep9n$i({W~n6gh#AJ#>^c)$ddKW2yUr6n&GLuPOMcsduEteM-Gcq5IUiPnohyiQzT{o~AlkQreobWK
+B&Eq@r|^V)iLzpGx*AB=1s$>{7zn*3at}U$$^ww<@>hm3^kkF9)$qcQkTP#)TaYKDaW$dk&Z<@4IDubzyl|PB%
+!|0UbN#Q}LER*&@5=N1x1#&iK$7|2g3|ldl}|7V?#+@DMrS8}XJ;-13J5-r!fBaK;bzJYd29$8bL$;rt%opMc}
+}1h3N$k8kkz0C(exvnTj^hocLAK8Bm=2q$mw5pehJ!&@NYho9elv{JF3eUHCiDg?Q{g!+c!2I@&w^SjgRs%Ykr
+PMs_u)yG|PiQBes1UHJC$j#jW)FI7kEsXr;kX^M_wp`p@ItKR37@qZ`#DW;<#37k!!5j?=`?7b!8L?OTHgUR$$
+0jMx+qT^1g4c6?015s<Zemu`gMxqPfDOTk=={JigeXXH>xcuy*@g`IEdYwh1A-fHU%0;%7tJ|CFd!a8#T)%HGQ
+O8=yDURT(A3Y3qbTGCCID;n`wWxRbKQHrbRO{I@)c`LrD%?%p<hZjqoqY)k|V3o%N7S%gPx(ds51|i;06-tucI
+KK;)M`=k{)>cSeaWu@y87`0Lti38z;Tx3XXc|I)KO3E6PAM=@%ta>6g;&WlRWY<Va=ovJK8r?+l2jGgrV)a7Lk
+Yeb)XrmkCu4{i^zDPq66!?g0`mlIHbmIbEAb0DW8+z40QC@3PuY)#ui$_gRd2VR2X7&`i|})maiXmRG|%#?rHe
+h~wsv(y@vXiC1ud7dJs*!%=n<ZESOB?!T6$3~mU+L}R%}%rv-E!dwyegjmC=kvyl)HL@@hbH$&5Fp4D{XU>N}r
+s2%-1xqWs2^W?j0?w__g0)C&LT;ztraNZTrxCX#$TZ#!M9~}Au!tMH6Mm;`cRgSY>2d0DBhNDRZunEk0kF2x%<
+3lO$;{#nKXq~w5G;ua&aL2~*BR)8>^*cr;npZ{@>u@nP0Y|62)LMscfr!CcGm`6n&>~g{pr_U*IfSg_e($M$)3
+s|%M;W-AK(7`W=ffw!TNQvdNcM27nLp}TT{$`Os17!5UiB?!#zhD^^JId<^Qla8a%<kDz;CSM~#I2d3ltQ=w`;
+7i3^XFGdAm=sALjF!iezlM0qn>V6?z!w?)#(f{XPQ86<ND`D3&^!PN7xRw_0X)5Do^n#?PiSH}3Qn(D1w<v4D5
+&~cn&hN>)DanLNPU0JwaS^0BSK$(zkDfbzwpg&dz%|FwB&$=`Huc{%b0{zNl=jOMli5u;{#Pv&wt2WXKZK7>vB
+TM4QxX8H3IHL`Ojlfb~ZKf@>ShL=8mfB2P%p$)9ve>{9F_6s$ve`g38-nFAwau(--__FZYUy{i^ed^QQ}pb4b*
+GiC5Sb2O@g5KB3G5w0-N3I~#JY#76_=j&^lsqI6=<%Ya)u^*6lpuOD7PBR$o@0yhh26LyKKJC;-4#fhtHXvzYC
+{dT{vAIP4Gd($}(^G<@274Uy0)_W2|R%@Q4B)QN6+8?x-9&+)CE!5h+{9*q(%)k*{|AXm*mU{Uh3yJgubXknB7
+_Qoc*4|Gv^G<R#R|8y`?qZdWKMdOAZDO5^ze)EZrlS`2TLnC!_z?Y@mtQ-T;}Voakrm8dNx(`#*8DW*9CV-E#U
+ryX4!xF>s%0Zn%x6Qrebi%_WZO;8<MF%B7tTV#To4h8?Pyz3#@X46)=OZ%#OSmf3HX^L36KEOMWO?_K+Q-I{37
+EbLMNFMscUOF9!JhfBvhj=<r`%FDGSAVFV2EPiZz~w)!pj!Q2hitOfPzMQ^BC7dAMIA)pOh)alib5)aj(qROV`
+}m!&FNT_*_oi2rl1ZT38G?y%tT_R&k}Su5G0%)^O+wcaa-CdwvwAgYzN_EfbqnjsB+swb)f*-1|h@t8X$(nj(_
+Mx8{2<r!2&lC1YaR=!;R-|d5HYg*0Eh`QGc)6m|S&U)%|t7Usd2IYN!C8ornq`T2)ja)n7<P1#<3mRG{c8qylE
+YEhY8ue_NGQ%cyuR`vfJ`QAZ7vUp+%fWs>Z-*T0eGQr}{IwRgbjlumbJN-i1QN*!K0I`kah(WdX8UTF25)_wYo
+=wp)Hcc!tg++5jQ=^MD0VVw^4I;!v6ewE@%)gQO?J-yjdsU4U)ob{d8v8TgPzf%84Racv9o34xIUBi03Q)h)N0
+5?BwP_5qLxDDO2dLv^hwK~~Zb8D2(+uR!Edvoh7kHwx);#bo}XFS6geIo0yUZP~FH(5Z+cg?M02VzHQ14JZiGf
+D;+$wb|3ZARH1r)6t1%J#%DTR<jxG2J(NGvTk;+!|Qe2ht<b7qz29it&N*k?~gW{~I*N%1&^|JNdUhQwHXBBCi
+vNfWhlTUT0Kt!s`eH47-m-=qOK-llesIA^CV)g^>G7FSH}s_*(IWK|r^)0<2da!Q<S_7M?FWUlMJmEwq)EadkV
+ElM5@!!b-A`9#>Y9m4ZyAoLmcSr6m(-8!h7+E6++HrzYCGR-l0ZANa&CP~c%juGZ7?xwQ;IDA8uxO54nu{~!=T
+KjHNUR~PyV=M&B+Gk!3an0EqH-3d|KQAM5Ue-)@^J#Z+C7y3OQe}}c=UMlSynR{1Z<7w<#Vec#JWH6z&nFU^`4
+YZM#{)u%4Kts7rH4BUo;*Ah+goq=A93kciK}QHNLX1)CX(O%BCR)T*##P2u&Q}>%8CMxs8Q19F=-24i=-13od0
+M0u+C+<SZ}X{*v_hL`;TJd_I3742I39UE@_giZ;j!?T-?wtGW)?82Hqr`hqNRT(xdaGzh6xl_8)ze~&?eeUTWA
+OO^R$6B(k9wWTWG;hHj7gmXoWV>X4*oFI8T31KTkhTKTp5F@xbxG@xbxO`6B%y{UZG${e<JfapAadJn?+u`NZ>
+?$C=0czLg_;+DMydGi{+A{-pTG+sg9;t<WagOj~FxZ8KX3H;=SJn`jGdrEO*{E-)@IE^xlUxWKr;xWKqb|46?`
+zevAGKjFA=TsSTqPn<8&FVQd2FVQb^JaasAJafG8eBt@R^TfwOd@TIFwT6kbiMG&IT9#Ff{=hx8sC|Orp4v=XX
+e(_qYw>~cf$@>^M#e|RN5)0QMaD(O3FCxu!uf=8!Z=}^FfP$Q(J#?2(J#?2b3AiAb3AjraK1vnLcc=4LchxK%J
+Ita%JIhYjpv)4Z{!z^`~p=gAAh#^_{$>3ASm*QJn!WZ)|lVK%Ojsy;<Zn&<39Q2k%Q9duw?oMUNXtICCh1va#E
+Vyl_Gg9InJJ`E~SItl?uBO;j@(n{&Q0Qh2rNEO24P_ZKd9Oiv1Xset<IHQ02Dk;CKQRPA3$1Pigm5c28mRj-tw
+rlAck|yi&}CLgtk!K0po23FX^UygjwsQ@XmNY<Wk~&Zt;jDc3@&>Pnp+pi1q80_`Zz9o5-UoJnc&Ep?fc<%F6{
+Dzc*(gIYXB9R{@DQGz`M*hBvw^205pPbd$MKy_Fld4b%pLMx&4n|`_LK#n}s6aS?zcP)Bgc|_;?QZIeUBkh&xN
+GDr#v7H`vs)N;4_d08jTsj(VbgZlXbgVl)pckc`J`|4ipHJ3(PV}BLedkQSnR?8TE;IF*C+IBsL{CXOz2rt8In
+YJos)L;9A9p&(qHjE=YosF`W3OL4L8quEdPLdj4XeIzq${LVM>x|D_Bz3$4?Ly|lp`HrU;jT|=g<0nU(dH)y?#
+@lAJpY#t;5gi?|q%U)Yp&I)$OQ`-qp`fsguKTJv{2zQSaW?w+D4?TkF`f`gLEYUhC6G>r#JEhu+qoPkk9P%IAL
+>6SP#H8G{cxuu*-cEamWJOt3(Ga18q8K>qZ>vQfonyo_mWG}aIk>NogiCORnC@e(6@X0-LCx~1=Kl$h5R3Bn?f
++%3;XW<7>6eTlO1!8({A9>Etpd1uG052MM+6ErJc$Mt;14g!X!@eL2*M+aa+Uq`+Ix3H-J4LqX~VvCag!UI_%+
+W@UEDcXy=thU7Zx*A#}w%HA<C(`V8iiw>>vmX}yQ$o-b`<e<)5M4)A3ltSJjE$}@Yja>VqYG3E8EtV87Eszzfo
+evVufY^XM@555NmsYbM+8KfsFxl^6xt?6rG!b7wi^j?Ng*)1QCVe2%|tKT;2ibNP}S+onHq?jbxcL?g|_Z#Hs1
+`LD!MTec9I{}lN+@RY9!rgX^Q2<i=>wx<rCUCMvY{XYD-ia2(#(_95q#S6l!$;dN?P&Gt_fB^C;%M8zqdcO|4$
+g15%A?^;HW+z@c6tdTbcZvvAUZW^w|`DJK7-7Y{?{MQh0@k*YPIpqHo&#0a`6LLJ4F8xlonxJ8c*BiK1wjIljw
+LwgFV7~LmYz@Rl{W95VfCe$(5M`=_~Zq_ndBk4A)Q%q$(Z+h`K>Lu%V38Ol~#KjH8LqR}vgT^6&V&CJMdhG=Nh
+8qlUg%tC}Ur+{_vki0ff-<;|t;%P;pp1M+QR&-zQ#p(lJH5p;`@T?MA*Uw{##x83$8A<0Zq_W(vFo$CQLpKk3<
+SvR3yoNo!pda6{EDu+z=l%G^PnTFR1zA|rb4yU1EW1{W7-uN6&P|RdS_ACP%uNApPoz0!*5(iu2Pxxx`nA_jox
+%?dt=TY**;<Np@N}Vkgw}nTQ+7LG<|la4ZhD3V8frn0v!1>&FZ2c&C9GN(CDVQwk(AV9MA}NEn@UKqY6S5F*@W
+%?{<NcM~XLZ)-HMj0T=V|#w}Qf8hRE@_|C||?4TQro+Llu&rJ0Id9}>?p<y@WSua>aUU9SZFglfSZY@*vI-|}(
+oiIB2GGU?NTtw=J_pDBm-e$7<&6p{$$1b{2B7thpPQSs~N#g~7)=^m_(Y9G4pvp$dXH9@I93FnDN8n+-g|imXD
+~)0X#lUDf9I4&ooR$snD{ht`1$Sz<Y%nEM@{${M5cu?LNgTwSTs?z0Z9^77`uDRAfJ6WgAn}KW0FSs79S+pp-4
+q;1;-g}zIDziS#$=D`!=W~SUvsn0Xt-0{ax>t{1gYYz*tvay|MV4pve5Z<$!C70e~{dh*Z9XvA&&jV552?x>eU
+~wmM3g_mzNj6U;gp#pTFwA>i5fbdEvJv?&2>m`r5vPe%z0wo3w52lKLNg`b)mN=-<|*TwbI<zTsE)|Ma{1f6aI
+9`)_;p&gif9Lw@;JNBKQ|=@&x(wJ+j*iFfYwS9$;D!^d~;-~4#(pPpwZKb*hM6pvnK3SZ$3rl-Aqb$_p4<4&LT
+-pp5cT?U9_DirSj^5Ns_k8gf>^S`fu`R(U7BSpW&{8~8xRrGsBLGEx%n!8`>f4Oz_$oK-)!?djck9u;A{$*&!=
+PdrfL;qXrG-vU1mNI8ij|`7;a*h5ER{Y?799^Tn>e%u>@818|9&`KS{{fp8D7G40000
+```
