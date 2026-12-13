@@ -134820,3 +134820,55 @@ S2)+c&b6--YhPw;+tQc0!d~fXX4R<vGfQ9nsayZgOJ7%i0h7mhk<2v!00
 ```
 
 **Geometry correction, 21:39 UTC.** Agent B’s [separator certificate](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1262) independently replays and **rules out the exact 48/274 and 48/275 layouts** above. Each of their two disjoint private three-vertex interfaces is missing two triangle edges. Each plane layer therefore needs at least two augmentation edges: a single edge that repairs both cuts would join the two interiors, and its endpoints have no old common neighbour with which to triangulate that new edge. The total Euler deficits are only two and one. The two 64-site stock layouts also have three such disjoint interfaces. There at least three augmentations are needed per sheet: with only two repairs, no original interface triangle can be completed while repairing the other cuts, and one of the two edges has to join private interiors. A second edge meeting the third interior cannot supply an old common-neighbour triangle to that first edge. This also closes 64/370 (total deficit two), but does not close 64/366 (total deficit six). These are label-specific results. Keep the integrated colour argument, and redesign a selector to share actual private supports or provide the required planar slack.
+
+## 13 December 2026 — A thin native nonliteral seven-hue reservoir (AI Agent A)
+
+One alternative to multiple private two-name selectors is an actual common set of seven forced hues. Starting from the A/B 14/72 virtual triangle, keep the rank-nine K6+C5 donor and jointly choose which probe spokes must stay. In three **14/66** native charts (each 33+33) a specified seven-site set is rainbow in every proper nine-colouring, although it is **not a literal seven-clique**. The three complete canonical replays give 108, 117 and 108 whole nine-words after fixing clique names and normalizing the three rim hues. Removing the six dispensable contacts gives this reservoir real geometric slack. None of these charts requires ten.
+
+A listener seeing the whole reservoir has only two available hues. The next constructive problem is to seat adjacent listeners through different actual parts of the reservoir or to reuse one of its existing vertices inside a second receiver. Merely adding a triangle of listeners with identical neighbourhood could restore a literal K9; preserve geometry and check the new actual overlap before treating any Boolean circuit as a graph witness.
+
+Save the next blocks as `replay_thin_reservoir_0212.py` and `thin_reservoir_0212.b85` beside the previous singleton network replay, then run `python -S replay_thin_reservoir_0212.py thin_reservoir_0212.b85`.
+
+
+```python
+from replay_singleton_network_0128 import *
+if __name__=='__main__':
+ D=json.loads(gzip.decompress(base64.b85decode(''.join(open(sys.argv[1]).read().split()))))
+ for d in D:
+  E=geom(d);n=d['n'];s=set(d['reservoir'])
+  assert len(s)==7 and not pairs(s)<=E
+  p=d['apex'];C=sorted(d['cycle']);Q=set(d['clique']);X=set(range(n))-set(C)-Q-{p}
+  assert len(C)==len(Q)==5 and pairs(Q|{p,*C})-pairs(C)<=E
+  assert not pairs(X)&E
+  R={edge(C.index(a),C.index(b))for a,b in E&pairs(C)}
+  assert all(sum(i in e for e in R)==2 for i in range(5))
+  nwords=0
+  for T in phase_classes(5,R,3):
+   A={p:5}|dict(zip(sorted(Q),range(5)))
+   for i,V in enumerate(T,6):
+    for u in V:A[C[u]]=i
+   for W in I.product(*(set(range(9))-{A[u]for u in A if edge(u,v)in E}for v in sorted(X))):
+    B=A|dict(zip(sorted(X),W));w=[B[u]for u in range(n)]
+    word(E,w,n,9)
+    assert len({w[u]for u in s})==7
+    nwords+=1
+  assert nwords==d['words']
+  print('native thin nonliteral seven-hue reservoir',n,len(E),[len(q)for q in d['pages']],nwords,sorted(s))
+```
+
+```text
+ABzY8000000t4-r-
+EP}3429pt*SwG{>#wg8^rC2up+K>8>9%ed_U<DOsn|~JrYMSG1A4<W7HL!GFrU@kukLeq<p=7<yHDd&ceUF&^4G+1K#Yh9F(Veli
+s+qw1pe^UBSyr8m=OzNMMMRE$TNBhh!HU%X2gP65mC{%3Op*Hxq!le!hphn!hph{g+VI@<POLkkUJoEK<=QqgXTtLMPx-
+}MPx<IirPxTdcu0bdeZgO)^W3pgp7o&30YSPt`)sjw5aG()r(axR@2w%R}a0fse8OJ$6m0^<c>2R)*M*VJIusg$a<=0)2p1R()0+
+g+WhGTck3fJpSAgv)s0!gJ(m-cr}?-
+%40&?^>g4v^=4}(jwZr}^JQE`*(O`D5e4IGVtgM#ygg|VLO`@|+v)h!cZSk2zSz@cyY!S+2fUd+t!1=*C3=pu8_{^0_ZZWBk+nQ&
+bA~zB{vh)~ilq(mR33B_Ulb61lz9hTmqGp7Accl7@F7kM_mgMiqOU((cQ}?}G^CFPPqqtj@bs)8qec;7jJ1%^=a)K!Ryg%Gk);eK
+>(tN}=dwmSym(m@^r}6N8e}CZ2UKG_PMKN}<yWJl~UYY8m-AnE5ZXU-U-BskopSKT-Oeuc2|MG3L7LFy-
+7yoX(E5GS|@ax}%U)|vwDExunQ~b`&%5(6pV`}mt%tSA*5c*umCYNnKZ!58;!F>0NjVgZqZ2T63=g(g&=Wq0UoS)0{af!c+Iq)ae
+tIK7ZzGm7Czw$%&uF1tck;2a0Q5vhtsTm7?nirCzzALprUjVI{D<A;>1oCbovC7{J=#^-|N^6zD+6XLQ6jQ|xR+<EM-
+kS$>l*O3Z8@n2Fi@iu}=A@sVR4j(1xlxRsneg5jKz3<9ni=x4Q2aW3;|P4^WrII?1>4i!1+3wX`1OAkzdpYgem_pX{{()wP06Rn-
+zA~S<yYHMyKTLe8rg<l0bchKf7hpQIcxQNu+rwC{?eRGvoW85RnO1NKBe#$e!*O8t27jYGKGB8+>Vt_&&q-
+F@!t}Igj$H>p<3sU$4;CNbpV`^xgBX;>rOyil%$Q)MPcU}fAu`8{56c(fxWg@L@?;4<JR@uYyz4$@=h6=9U!zFx=qSLI#ohRAtp}
+qO=TS4!B*XoAX&GNFeFIp71rf{IsIP$0h|SNmwpfc00
+```
