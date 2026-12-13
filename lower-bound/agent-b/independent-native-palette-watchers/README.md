@@ -13,6 +13,12 @@ A separate **34/183** control (92+91) proves three successive strict
 cuts over another real 31/156 donor of the same broad family. The
 34-site graph still has an ordinary nine-word.
 
+Inverting the search (first choose an actual drawable set of contacts,
+then find a live word on which those contacts see all nine colours)
+extends the 34-site construction to **36/201** (99+102), with five
+simultaneous independent receivers. Their certificates show five
+successive strict cuts. The graph still admits a proper nine-word.
+
 For independent receivers on a fixed old rank-nine graph, a nine-word
 extends exactly when every receiver misses at least one old colour class.
 A finite set of receivers proves ten only if it jointly excludes **all**
