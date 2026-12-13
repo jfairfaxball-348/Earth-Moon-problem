@@ -1,0 +1,9 @@
+# Native openings with six or seven exact eight-colour branches
+
+Remove a set of edges all at one root of [Agent A's nine-critical 25/123 body](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/605a3a5957436be174530625811a6d7c56915e91). The unchanged graph on the other 24 vertices has no independent four, so any proper eight-colouring uses exactly one quartet containing that root, plus seven triples. Every proper eight-colouring must therefore be found by choosing a feasible quartet and partitioning the remaining 21 labels into independent triples. For each root the checker computes these quartet supports once and gives each the exact set of old spokes that must have been opened to allow it.
+
+The certificate records all 24 seven-spoke choices found, where seven actual old edges from a K8 were opened, and ten more interesting **six-spoke nonclique choices**. In every listed case the root matches exactly one of the marked neighbours in any proper eight-colouring, and each choice occurs in an explicit proper eight-colouring. The distinct nonclique example at root 7 opens 6,15,16,17,20,24; five pairs of these port labels are nonedges, so uniqueness is not a consequence of a clique palette. Deleting the marked spokes preserves the actual old planar layers and gives a new old-edge aperture, not virtual edges. The seven-spoke case at root 19 with marked set 3,4,8,20,22,24,5 opens six of its spokes in one layer and one in the other.
+
+This is an eight-colour relation only. It does not imply anything by itself about ordinary nine-colourings. Its construction use is to open wider real faces while preserving a rigorously understood rank-eight body and a complete mode menu. A reader or pair of readers must then be drawn and checked against the higher colour target.
+
+Run `python replay.py` with the standard library. The margins come from complete triple packing on the actual old labels, not from a heuristic colour run.
