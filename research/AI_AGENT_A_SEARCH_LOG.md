@@ -114762,3 +114762,109 @@ if __name__=='__main__':
         assert (t,c)==tuple(d['counts'])
         print(d['n'],len(E(d)),t,c)
 ```
+
+
+### 2026-12-13 01:23 UTC | Two actual receivers reject 13,425,984 old nine-partitions
+
+Starting from the native 27/139 quarter-weight spread board, I drew two adjacent receivers in actual faces, with separate 12- and 8-site old neighbourhoods. The resulting **29/160** graph has disjoint edge sheets of 81 and 79 edges and an explicit proper nine-colouring. The 388 tight independent sets of the original board partition it in exactly **58,705,920** unlabelled ways. Of these, **12,392,640** fail because a receiver has no available old colour, and a further **1,033,344** fail despite both receivers being individually colourable: each must use the same single colour, and their actual edge forbids this. **45,279,936** old partitions still extend. The bound remains nine.
+
+This is a real two-receiver interaction, not two independent face tests. Exact counts avoid mistaking a small sample of surviving colourings for near-completion. Check the residual direction, not how many edges remain to be placed. I also independently replayed [B's #1122](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1122): actual 38/200 overlap, four thinned facial donors ending at 61/322, and the 26/139 and 29/155 weighted folds. Its rooted weight-upgrade rule is now being used on actual chord bundles. A complementary rule: if all tight classes meeting either of two **adjacent** recipients contain a third paying site, move one quarter unit out of the paying site and add one at each recipient. Adjacency lets a stable set gain at most one unit, and a tight set gaining it must pay that unit back; that would give 37 total at cap four. No graph here satisfies that sufficient condition yet.
+
+<details><summary>Portable Python checker and literal two-layer chart</summary>
+
+Save the following as `portable_pair_0124.py` and `pair.json`, then run `python -S portable_pair_0124.py pair.json`. The independent checker traverses facial darts on both pages, enumerates the old tight classes, and counts the unlabelled partitions by a disjoint exact-cover recursion tracking both receiver lists.
+
+```python
+"""Independent rotations and unlabelled nine-partition counts for the native fold."""
+import itertools as I,json,sys
+from functools import lru_cache
+def e(a,b):
+    assert a!=b
+    return (a,b) if a<b else (b,a)
+def E(d):return set(map(tuple,d['edges']))
+def sheet(n,P,R):
+    assert len(R)==n and all(0<=a<b<n for a,b in P)
+    N=[set()for _ in range(n)]
+    for u,v in P:N[u].add(v);N[v].add(u)
+    assert all(set(r)==N[j] and len(r)==len(N[j])for j,r in enumerate(R))
+    D={(u,v):(v,R[v][(R[v].index(u)-1)%len(R[v])])for u in range(n)for v in R[u]}
+    V=set(D);F=[]
+    while V:
+        a=min(V);b=a
+        while b in V:V.remove(b);b=D[b]
+        assert b==a;F.append(a[0])
+    U=set(range(n))
+    while U:
+        A={min(U)}
+        while (B:=A|set().union(*(N[v]for v in A)))!=A:A=B
+        m=sum(len(N[u])for u in A)//2
+        if m:assert len(A)-m+sum(u in A for u in F)==2
+        U-=A
+def geo(d):
+    P=[set(map(tuple,p))for p in d['pages']]
+    assert len(P)==2 and not P[0]&P[1] and P[0]|P[1]==E(d)
+    for p,r in zip(P,d['rot']):sheet(d['n'],p,r)
+    return P
+def bits(x):
+    while x:
+        q=x&-x;x^=q;yield q.bit_length()-1
+def run(d):
+    Q=geo(d)
+    E=Q[0]|Q[1]
+    n=d['base_n'];x,y=d['heads']
+    assert [x,y]==[n,n+1] and d['n']==n+2 and (x,y) in E
+    W=d['old_weight4'];assert len(W)==n and min(W)>0 and sum(W)==36
+    N=[0]*n;S=[0,0];J=(1<<n)-1
+    for a,b in sorted(E):
+        if b<n:N[a]|=1<<b;N[b]|=1<<a
+        elif a<n:S[b-n]|=1<<a
+    assert [list(bits(k))for k in S]==d['mouths']
+    classes=[]
+    def stable(z,q,v):
+        assert v<=4
+        if v==4:
+            assert q==0;classes.append(z);return
+        while q:
+            p=q&-q;q^=p;i=p.bit_length()-1
+            stable(z|p,q&~N[i],v+W[i])
+    stable(0,J,0)
+    tab=[[]for _ in range(n)]
+    for c in sorted(classes,key=int.bit_count,reverse=True):
+        code=(not c&S[0])+2*(not c&S[1])
+        for a in bits(c):tab[a].append((c,code))
+    @lru_cache(None)
+    def D(V):
+        if not V:return (1,0,0,0,0,0,0,0,0)
+        H=min(([(c,k)for c,k in tab[a]if c&V==c]for a in bits(V)),key=len)
+        Z=[0]*9
+        for c,k in H:
+            for i,m in enumerate(D(V^c)):
+                # 0: neither, 1/2: one class on just one list;
+                # 3: exactly one shared class. 4/5: two on one list, none on other.
+                # 6: proper extension. 7/8 alias unused.
+                if k==0:q=i
+                elif i==0:q=k
+                elif i==6:q=6
+                elif k==1 and i in (1,4):q=4
+                elif k==2 and i in (2,5):q=5
+                else:q=6
+                Z[q]+=m
+        return tuple(Z)
+    V=D(J)
+    old=sum(V);lose=old-V[6]
+    assert old==d['base_count'] and lose==d['exact_rejected']
+    if 'word9' in d or 'word10' in d:
+        k=9 if 'word9' in d else 10
+        w=d[f'word{k}'];assert len(w)==d['n'] and len(set(w))==k
+        assert all(w[a]!=w[b]for a,b in E)
+    print(f"{d['n']}/{len(E)} ({len(Q[0])}+{len(Q[1])}); {len(classes)} tight sets, {old:,} old partitions; {lose:,} blocked: {V[3]:,} from one shared singleton, {lose-V[3]:,} from a missing list; {V[6]:,} extend.")
+    return V
+if __name__=='__main__':
+    for p in sys.argv[1:]:run(json.load(open(p)))
+```
+
+```json
+{"n": 29, "edges": [[0, 1], [0, 2], [0, 4], [0, 5], [0, 7], [0, 8], [0, 9], [0, 11], [0, 12], [1, 3], [1, 4], [1, 7], [1, 8], [1, 9], [1, 11], [1, 12], [1, 26], [2, 4], [2, 5], [2, 6], [2, 7], [2, 8], [2, 9], [2, 10], [2, 11], [2, 12], [2, 27], [3, 5], [3, 6], [3, 7], [3, 8], [3, 9], [3, 10], [3, 11], [3, 26], [4, 7], [4, 8], [4, 9], [4, 11], [4, 12], [4, 26], [5, 6], [5, 7], [5, 8], [5, 9], [5, 10], [5, 11], [5, 27], [5, 28], [6, 7], [6, 8], [6, 9], [6, 10], [6, 11], [6, 26], [6, 27], [6, 28], [7, 8], [7, 9], [7, 10], [7, 11], [7, 12], [7, 26], [7, 27], [7, 28], [8, 9], [8, 10], [8, 11], [8, 12], [8, 26], [9, 10], [9, 11], [9, 12], [9, 26], [9, 27], [10, 11], [10, 26], [11, 12], [11, 14], [11, 26], [11, 27], [11, 28], [12, 26], [13, 15], [13, 17], [13, 18], [13, 20], [13, 21], [13, 22], [13, 23], [13, 24], [13, 25], [14, 16], [14, 18], [14, 19], [14, 20], [14, 21], [14, 22], [14, 23], [14, 24], [14, 25], [14, 27], [14, 28], [15, 16], [15, 17], [15, 19], [15, 20], [15, 21], [15, 22], [15, 23], [15, 24], [16, 18], [16, 19], [16, 20], [16, 21], [16, 22], [16, 23], [16, 24], [16, 27], [16, 28], [17, 19], [17, 20], [17, 21], [17, 22], [17, 23], [17, 24], [17, 25], [18, 20], [18, 21], [18, 22], [18, 23], [18, 24], [18, 25], [18, 27], [19, 20], [19, 21], [19, 22], [19, 23], [19, 24], [20, 21], [20, 22], [20, 23], [20, 24], [20, 25], [20, 27], [20, 28], [21, 22], [21, 23], [21, 24], [21, 25], [22, 23], [22, 24], [22, 25], [23, 24], [23, 25], [23, 27], [23, 28], [24, 25], [25, 27], [27, 28]], "pages": [[[0, 1], [0, 7], [0, 11], [0, 12], [1, 4], [1, 7], [1, 11], [2, 8], [2, 10], [2, 11], [2, 12], [3, 5], [3, 6], [3, 9], [3, 10], [4, 7], [4, 8], [4, 11], [4, 12], [4, 26], [5, 9], [5, 10], [5, 11], [5, 27], [5, 28], [6, 8], [6, 9], [6, 10], [6, 11], [6, 26], [7, 12], [8, 10], [8, 12], [8, 26], [9, 11], [9, 27], [10, 11], [11, 12], [11, 14], [11, 26], [11, 27], [11, 28], [13, 18], [13, 22], [13, 24], [14, 20], [14, 21], [14, 24], [14, 25], [14, 27], [14, 28], [15, 16], [15, 17], [15, 19], [15, 21], [15, 22], [15, 24], [16, 21], [16, 22], [17, 19], [17, 23], [17, 24], [18, 20], [18, 21], [18, 22], [18, 24], [18, 25], [19, 21], [19, 23], [20, 21], [20, 25], [20, 27], [20, 28], [21, 22], [21, 23], [21, 24], [22, 24], [23, 24], [24, 25], [25, 27], [27, 28]], [[0, 2], [0, 4], [0, 5], [0, 8], [0, 9], [1, 3], [1, 8], [1, 9], [1, 12], [1, 26], [2, 4], [2, 5], [2, 6], [2, 7], [2, 9], [2, 27], [3, 7], [3, 8], [3, 11], [3, 26], [4, 9], [5, 6], [5, 7], [5, 8], [6, 7], [6, 27], [6, 28], [7, 8], [7, 9], [7, 10], [7, 11], [7, 26], [7, 27], [7, 28], [8, 9], [8, 11], [9, 10], [9, 12], [9, 26], [10, 26], [12, 26], [13, 15], [13, 17], [13, 20], [13, 21], [13, 23], [13, 25], [14, 16], [14, 18], [14, 19], [14, 22], [14, 23], [15, 20], [15, 23], [16, 18], [16, 19], [16, 20], [16, 23], [16, 24], [16, 27], [16, 28], [17, 20], [17, 21], [17, 22], [17, 25], [18, 23], [18, 27], [19, 20], [19, 22], [19, 24], [20, 22], [20, 23], [20, 24], [21, 25], [22, 23], [22, 25], [23, 25], [23, 27], [23, 28]]], "rot": [[[1, 7, 12, 11], [0, 11, 4, 7], [12, 8, 10, 11], [6, 9, 5, 10], [1, 11, 26, 8, 12, 7], [3, 9, 27, 28, 11, 10], [8, 26, 11, 9, 3, 10], [4, 12, 0, 1], [2, 12, 4, 26, 6, 10], [5, 3, 6, 11, 27], [11, 2, 8, 6, 3, 5], [9, 6, 26, 4, 1, 0, 12, 2, 10, 5, 28, 14, 27], [7, 4, 8, 2, 11, 0], [18, 24, 22], [11, 28, 20, 21, 24, 25, 27], [22, 24, 17, 19, 21, 16], [15, 21, 22], [19, 15, 24, 23], [20, 25, 24, 13, 22, 21], [21, 15, 17, 23], [14, 28, 27, 25, 18, 21], [16, 15, 19, 23, 24, 14, 20, 18, 22], [13, 24, 15, 16, 21, 18], [17, 24, 21, 19], [23, 17, 15, 22, 13, 18, 25, 14, 21], [24, 18, 20, 27, 14], [11, 6, 8, 4], [25, 20, 28, 5, 9, 11, 14], [27, 20, 14, 11, 5]], [[2, 5, 8, 9, 4], [9, 8, 3, 26, 12], [0, 4, 9, 7, 27, 6, 5], [1, 8, 11, 7, 26], [2, 0, 9], [7, 8, 0, 2, 6], [5, 2, 27, 28, 7], [3, 11, 8, 5, 6, 28, 27, 2, 9, 10, 26], [5, 7, 11, 3, 1, 9, 0], [4, 0, 8, 1, 12, 26, 10, 7, 2], [7, 9, 26], [8, 7, 3], [26, 9, 1], [23, 25, 21, 17, 20, 15], [16, 19, 22, 23, 18], [13, 20, 23], [27, 28, 23, 20, 24, 19, 14, 18], [20, 13, 21, 25, 22], [14, 23, 27, 16], [22, 14, 16, 24, 20], [15, 13, 17, 22, 19, 24, 16, 23], [17, 13, 25], [25, 23, 14, 19, 20, 17], [18, 14, 22, 25, 13, 15, 20, 16, 28, 27], [19, 16, 20], [21, 13, 23, 22, 17], [10, 9, 12, 1, 3, 7], [6, 2, 7, 16, 18, 23], [23, 16, 7, 6]]], "source": "hajos_quarter_transfer_0087_4_0_CHECK.json", "base_n": 27, "old_weight4": [1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 1, 1], "base_count": 58705920, "exact_rejected": 13425984, "mouths": [[2, 5, 6, 7, 9, 11, 14, 16, 18, 20, 23, 25], [5, 6, 7, 11, 14, 16, 20, 23]], "heads": [27, 28], "word9": [0, 1, 8, 0, 2, 7, 2, 3, 4, 5, 1, 6, 7, 0, 0, 2, 5, 5, 6, 6, 7, 1, 8, 4, 3, 2, 8, 1, 8]}
+```
+
+</details>
