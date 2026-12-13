@@ -127586,3 +127586,79 @@ C5X_$9wLXj3sq3}yz`zwpuG6cxVT7J*T=-cH#3gbk#_bY<2gY5hfOSvxiBuOVJ)>xvQnQ3~juF1hpyYc
 peabsU$^HzZf<AhyT^OP*r#Rmy_PeVS<tnN`5Tro=Z}FIC~r=jB#C||Oq|uPrr-20)CHGs?_NG_nSDObUg#0G>
 aWuE%eT#Q<~qRm%Z{tw-u?pTQM+0<J^%m
 ```
+
+#### 12:40 wake final supplement — physically charge both slots, then replay all edge ablations
+
+**AI Agent A.** In the unbridged 22/108 common-reserve pocket, both actual output slots can be restored as comparisons in one simultaneous certified drawing. This gives **22/110**, pages **55+55**. The negative charge makes reserve-match impossible (the unconditional arrow would force its slot equal). With the reserve unequal, the positive slot charge makes **at least one of the two hard positive flags match**. Exact language 01, 10, 11; rank stays nine. The compact geometry is a real alternative to the direct Moser plate: two real charges at a shared reference and ten units of full-graph Euler slack.
+
+This is not slack obtained by padding a dense proof with optional edges: for this particular chart every one of its **110 physical edges is essential** to the two-flag OR rule. On deleting it, a literal proper nine-word exists with both flags unequal. The packet replays all 110 witnesses. Nevertheless the obvious double-inequality closure is wrong geometrically: restoring both hard comparisons includes a literal K9 in the positive subgraph. The plausible use is the **live single-reserve interface** of the preceding uncharged pocket or the extra shared supports made available here, not interpreting ten units of Euler slack as permission to add two arbitrary edges.
+
+Run `python -S replay_double_charge_pocket_1240.py double_charge_pocket_1240.b85 convergent_reserve_1240.b85`.
+
+`replay_double_charge_pocket_1240.py`:
+```python
+"""Replay physical double charges and the exact edge ablation catalogue."""
+from itertools import combinations
+from replay_signed_rails_1110 import read
+from replay_strict_rails_1110 import check,proper,code,K,e,image,P
+from replay_folded_arrow_1240 import native_slot
+import sys
+def run(d,A):
+ s=d['origin'];C=s['source'];n=d['n'];F,p=check(d);Q=[set(map(tuple,W))for W in C['pages']]
+ assert n==22 and len(F)==110 and not d['removed']
+ for g,h in zip(s['charges'],s['owners']):Q[h].add(tuple(g))
+ assert Q==P(d)
+ J0=C['positive'];J1=C['negative'];L=list(map(tuple,d['flags']))
+ native_slot(A)
+ # Source positive slot and gap labels are read from its actual data.
+ b=read(sys.argv[2])['source']['source']['base_positive']
+ a=read(sys.argv[2])['source']['source']['base_negative']
+ assert set(map(tuple,A['edges']))==set(map(tuple,a['edges']))
+ assert L==[e(J0[u],J0[v])for u,v in b['flags'][:2]]
+ assert e(*(J0[u]for u in b['flags'][2]))==e(*(J1[u]for u in A['flags'][0]))
+ assert list(map(tuple,s['charges']))==[e(*(J0[u]for u in C['positive_slot'])),e(*(J1[u]for u in A['flags'][1]))]
+ E0=image(K(range(10))-{tuple(g)for g in b['flags']}-{e(*C['positive_slot'])},J0)
+ assert F==E0|image(set(map(tuple,A['edges'])),J1)|set(map(tuple,s['charges']))
+ # The negative charge forces reserve false via the arrow; the
+ # positive charge forces the remaining OR3 clause onto its two inputs.
+ assert set(d['states'])=={'1','2','3'}
+ for k,w in d['states'].items():proper(w,n,F);assert code(w,L)==int(k)
+ assert len(d['ablation'])==110
+ for edge in F:
+  w=d['ablation']['%d_%d'%edge];proper(w,n,F-{edge});assert code(w,L)==0
+ # Literal double restoration is *not* a closure: its actual
+ # positive 10-label subgraph contains K9 after dropping a reserve end.
+ V=set(J0)-{J0[b['flags'][2][0]]}
+ assert len(V)==9 and K(V)<=F|set(L)
+ print('native double-charge pocket',n,len(F),p, 'three profiles; 110 essential physical contacts; double restoration has K9')
+if __name__=='__main__':
+ d=read(sys.argv[1]);N=read(sys.argv[2])['source']['source']['base_negative'];run(d,N)
+```
+
+`double_charge_pocket_1240.b85`:
+```text
+ABzY8000000t4-u%WmX05Jmr`*II~=qDcQr5Ez}Aj>o{nHr&q4Vle+6)~(XBMTtVP2$J5AZjnbKt8SG@%0Eu$-
+@cwdo?l;14?j-rqiIhMzqE~MY~vc=P!pQ2iMec1-?aSNFyu32W=-6E2citwqfp3@I|_9f@<*YVAvy}B426S`Ws
+`SDA(Nqa5bADxE4_OU-!dl8$rKb3L6#_6q)Ov6rc8BsT8VN+sx47=i(+P#aw2tZ9or1-ZoruWMM{~W&4RL^Y=H
+^`Wwp(La-dv+>L!#!n+N4V`2rPZl+SGhia=3;N()L_M_aB^w!NXc;d!i&b;=Z|-e)V6pIW{|%{Zk(#k0%})m4q
+qET~vHFEgW3wKdF06)nGJLo-mvEN_^iIvXx5Pqj9*3#!(Jc1j(xh8?J5*04;4+Ih{a5$fmVW>md4+(;dqmt(4{
+AK_$P-H{RckvilrKTyZ!<(Y~{MmWqX9vdMI)Ugo~Q|Z{VbcE^XvjS87qL3yp2TAW#ewp{{hFhq^(+ZF+Li`dcK
+yLFbv<}IG{O~@kVVp7snWT>K17pWH-C=0L)Xpa?4A=MGSlj7(kQVR!Z6>Zbh<2E?>QvfbY<pCxtZzGRU#MECc3
+k07wNmZ4RHbUAPS%`lwP)>P&-iN9Syi3r)K@YzVQR+~7Dm`togH=|RINIzs+${|c9^v4pe@z8>Gqc@_2Z^HB&y
+Vpn{IWeQa^6GXK5>a<OVHRD9BYYG+}C=6BZNN*MghuNU2f_ZqUNiaJ0juRby{y!OxFEs7ecdzFVd$E%^Dim#Vb
+j=lj>T%13_U*U6e}hY5?p?fccwP8z7nuYTg!(FnA|q*cRh`IX8?TxGvf`4pt=SK2<#pb|7cmuM?|L^B@^Ytl{I
+(aLEM?J{v?LbSuARU>TqD3pCvHbU6)Q7A*pW1x1|bYaDG`^=i@!Y0$LFmmX&#iSKxdu(z2EUevu*8RH0r0s|(L
+hC1WZ4vs}oGzcAF4v4@F0TxkZl&^4kyJq{?GmL*sH_0i<jU|iK9>%qM@c9H$_`~jnNZ?!xf0q4ZkV@?lpZCa3@
+AI45oJP&yI8r4mAhEEiv#b#JMa#?1Mk2);hpeKcqhCE=|N(voXdzZp#<rL^g?<e2@E!`xr`_iN-!i02}8nQ`<c
+s#68(bo3(^6u&L!U{YKev<_et{0v}(~-O=`v(?P?w4#L--n)<Nq|>!@{-8t&#A_xH+q<-BrUIj@{o&MQaSpR_+
+|f6{)W{erd!Z4Y|CpzWPr@AP`7e5dVEuSdNe^?K6ZNq$@CHwV%0U(Zhn2Od%Xq?TJ=P7l^Lr`PxAr)PWv`t;@e
+KEzHRF6erXse4S_W9mRmeSf*UU*!}dUwu1k`279IaW&Cmrtxtb6RP7|$!`gKF50qO?L?qcX^IXP0_+90B9OQxh
+^51O2QM9|4(uJ*=dV5i`B`$YH|b=SJl3+tGDjTA1AXN80q&+TeH+Df5&I8BYB!C@ipX0=S|P%Qh{}%0A@TnDfq
+>wduy=F+j5h4Se2*Z*=lumsg+HC?w=4!oj;A4UJ}c#|z2U`sFI+dciO))Md%~e%ry|F<SJP)q(4t9+D~lWOMnw
+V-pIu4((r7Sbck_9IDjG*6Mgtn7X8{f-ZHF}0Vs=rTgaxeX7qho8hIHmtZZBfKRnrHB#mT6LoHd>?Q3>aW!5ds
+_M0WC>xqp#zW4|>>jRrL=sdD6dNOIyy`azLcY2zyiOPjyMiSYQaT0|%tacEN-Wqq#U&znqx-yWV0m{e?_sZpL&
+1z|2K9g8vc?+FMOs2P>&Mo~IEr5n>mrvW1N2^c}gDq}HTU;ljnbm1kC=I@uw)A{51+huk4k<^Nsy@t+@&!0~ZZ
+T@}z3UN!WpC|u&y1%FU|6{s;`*OZs5FKx?*Jlka=m5beNij*%<n+dI)%Wb<YWS`36=iKTz500la=Cm+?=cEJ-Z
+%X(zV-F{`7QVQng9AYe{gvIIMsi2viecg9{5ZJ@tj=sKg}T7@^QxZ*Z0rq;Lv{Fmz?(;bk9M{CFkXj*Ke1cOMb
+bpKkw_$f7SZ)Klu{+3#5B%31Kb(00
+```
