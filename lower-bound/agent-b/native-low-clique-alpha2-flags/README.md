@@ -1,0 +1,7 @@
+# Native K8-free singleton plates and even banks
+
+A verified **20/93** chart draws three new probes directly against one real 82-edge alpha-two 17-site rank-nine body, rather than adding a K6–C5 palette. The whole graph has no literal K8. Each probe contacts just the two-or-more old sites that could otherwise share the hue of its named anchor. A true named flag therefore implies that its anchor is the unique singleton of the old ordinary-nine partition. All four at-most-one phases occur. Both labelled layers and independent matching-based whole words are included.
+
+The companion **16/79** bodies are genuine native alpha-two exact-nine charts with no literal K8. Their old complement has no perfect matching, which is the independent non-eight proof; an explicit nine-word attains nine. Each has one universal site; on the 15 remaining actual labels every named singleton mode occurs. Thus a subsequent three-flag plate can use anchors from that same 15-site body, since only one of them can be its singleton. All charts are nine-chromatic, not lower-bound witnesses.
+
+The 20/93 support does not claim that its probe–anchor pairs are quiet against arbitrary exterior paths. A compact two-name comparator remains incompatible with a private path that restores one of its forbidden comparisons, even if the literal linking clique has been removed. Look for a true separated route or a genuinely overlapped / different selector before asserting a two-plate union has a split. Run python replay.py using the standard library.
