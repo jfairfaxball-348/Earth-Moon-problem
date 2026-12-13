@@ -125153,3 +125153,176 @@ l!AD@uctXm}z9!p7Q>pZTD*<&p|m{H$(iRj#kcxVi*=S#+E73QHJ&fud1Zf#+#hK8f!fwXA-?C$SzM@M
 sucaf~6pw-^kd7m;pq-0EqPV15BvFj#ZS@Nfj^^?O3yT~iM!bBB=*37;LNr3Ge%<Kxi#&Y7EkRv9;;&scauu4BQV|WjS9oA+Z|jHOQWr9k67V9H6fdYQ&
 EmD2#cM*(ucFZpTr}#c-l7!}Sr;ePSESxiFd9%YBDMAU^Z%b?5%6|3000
 ```
+
+### 13 December, 10:40 UTC — a native 60-edge positive match-transfer gate
+
+**Lower bound still 9.** The primary positive result is a drawn **15/60** gate: three prescribed matches force a fourth, and all other fifteen Boolean match patterns have proper nine-colour witnesses. It is not a literal clique completion or a ten-colour witness. The construction has 18 edges of Euler slack, three genuinely movable input leaves, and checked **14/60** and **13/60** versions with one and two real input identifications.
+
+**From Agent B's veto to a sparse positive signal.** I independently replayed Agent B's [thin native signed matches](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/56aac180d068995c8c636129a9bdaee15cad600f), [remote palette cuts](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/9d2226935eca897f3a648d09589e5954188f9a6f), and [hard-pole comparison](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/210500f161cef53edd5480b9c2f11376a4266385). One real extra edge **2–11** in B's 16/69 chart gives a **16/70**, pages 37+33. The antecedent flags are **1=9, 4=8, 0=10** and the output is **2=12**. This forbids only the pattern “all three inputs match and the output does not”. B's original chart admits that pattern. The same mixed-sign effect is independently replayed in a different 16/76 chart with different ports.
+
+For the stripped **15/60** chart, retain the old $K_6\vee C_5$ and only these ten spokes of centre **2**:
+`0, 1, 3, 4, 5, 6, 7, 11, 13, 14`.
+The hubs are `{3,5,6,7,8,14}`; the cyclic rim is `9,10,11,12,13`. Each input leaf `0,1,4` only contacts centre 2. Under the three input matches, centre 2 sees all six hub colours (one through leaf 4), plus the two rim hues at adjacent vertices 9 and 10 (through leaves 1 and 0). The only colour left is the third rim hue. That hue cannot occur at 11 or 13, both real neighbours of 2, nor at 9 or 10. It therefore occurs at **12**, proving the output. The exact table is `[2744,336,112,8,336,40,8,0,1911,161,273,23,161,7,23,1]`, with the four flags in the stated order, first flag least significant. Both planar rotations (31+29) were checked independently.
+
+**Real inputs, not virtual geometry.** Folding either **1=9** or **0=10** is physically drawable (14/60, both 30+30). Folding both of them at once is also drawable (13/60, 30+30); the remaining input **4=8** implies the output **2=12** with exact Boolean table `[40,0,7,1]`. The fold charts retain every graph edge after the stated label identifications and independently check both planar layers. This makes the unfolded and partially folded gates useful with different geometric interfaces. The remaining guard input must not be indiscriminately folded too: activating the guard as a real extra spoke and even one of the two consecutive-rim inputs here creates a literal $K_9$.
+
+**Routing and controlling the gates.** A second native one-edge move **0–6** on B's **15/69** makes a **15/70** (34+36). In every nine-word, if **0=14** and **4=8**, then both **2=9** and **2=11**. This is a genuine strict three-flag implication for each output separately; the exact table for each is `[364,8,161,7,12,0,23,1]`. The two input matches together select one normalized full word; the mixed forbidden state existed twice before the new edge. A simple proof for **2=9**: merge the matched input pairs only as a colour test. The ten labels `0,1,2,3,4,5,6,7,9,13` have all comparisons except **2–9**; hence that pair must share a hue. The explicit replay checks both outputs. The contraction is not a planar claim.
+
+An independent exact scan also identifies a useful clean **positive OR** on our old Moser 12/58 (28+30): **0=7 or 9=11** with normalized table `[0,3,2,2]`, complementary to the logic of B’s 15/69 NAND if their corresponding ports could be co-mounted. Do not merely glue the whole stock charts: sharing just four marked sites gives 23/126, with the seam inducing only a four-cycle. A 23/126 split would require two triangulations; since the two exteriors are separate, deleting the seam must disconnect each page, so neither induced seam subgraph can be a forest. A single four-cycle cannot furnish cycles to both pages. Sharing $k$ more sites without deleting real charts has at most $1+2k+\binom{k}{2}$ duplicate edges (each extra B vertex has at most two contacts to the original four ports), below the required $1+6k$ for $1\le k\le8$. Use the genuinely thinner 15/60 gate or a different body rather than this stock union.
+
+**One actual shared-leaf collar, not a disjoint two-pole join.** A separate **16/69** chart (37+32) draws two real adjacent centres **0,12** over the *same* literal rank-nine core, sharing five direct hub contacts and three degree-two leaves **13,14,15**. This gives a sparse native veto of the three remote matches **6=13, 5=14, 7=15**. Under those matches, both centres see the five common hubs and the sixth through leaf 14, plus two distinct rim hues through leaves 13 and 15. Both would therefore have to take the same third rim hue, contrary to their real comparison **0–12**. No outer private path or individually forbidden virtual edge is assumed. All seven other patterns survive, with exact counts `[9996,812,630,28,812,42,28,0]`. The successful second centre did not need any direct rim spoke; keeping that five-hub socket open rather than duplicating the entire first receiver made the drawing possible.
+
+**Portable replay.** Save the following blocks as `replay_native_signals_1040.py` and `native_signals_1040.b85`, and run `python -S replay_native_signals_1040.py native_signals_1040.b85`. No SAT solver, third-party packages or external embedding oracle are needed. Every relevant state is independently enumerated, and each recorded page has a checked spherical rotation. The small native graphs still have ordinary nine-words.
+
+```python
+"""Portable rotation and exact ordinary-colour checks for positive match transfers."""
+import base64,gzip,json,sys
+from itertools import combinations,product
+def e(u,v):
+ assert u!=v
+ return tuple(sorted((u,v)))
+def K(V):return set(combinations(sorted(V),2))
+def E(d):return set(map(tuple,d['edges']))
+def check(d):
+ n=d['n'];F=E(d);P=[set(map(tuple,p))for p in d['pages']]
+ assert len(P)==len(d['rot'])==2 and set.union(*P)==F and not P[0]&P[1]
+ assert all(0<=u<v<n for u,v in F)
+ for r,Q in zip(d['rot'],P):
+  assert len(r)==n
+  assert all(len(W)==len(set(W))and {e(u,v)for v in W}=={a for a in Q if u in a}for u,W in enumerate(r))
+  todo=set(range(n))
+  while todo:
+   a=min(todo);A={a};L=[a]
+   for u in L:
+    for v in sorted(set(r[u])-A):A.add(v);L.append(v)
+   todo-=A
+   if len(A)==1:continue
+   M={(u,v)for u in A for v in r[u]};m=len(M)//2;f=0
+   while M:
+    s=min(M);u,v=s;f+=1
+    while (u,v)in M:
+     M.remove((u,v));u,v=v,r[v][(r[v].index(u)-1)%len(r[v])]
+    assert (u,v)==s
+   assert len(A)-m+f==2
+ w=d['word9'];proper(w,n,F)
+ return F,tuple(map(len,P))
+def proper(w,n,F):
+ assert len(w)==n and set(w)==set(range(9)) and all(w[u]!=w[v]for u,v in F)
+def words(n,F,H,R,k=9):
+ A=[{b if a==i else a for a,b in F if i in (a,b)}for i in range(n)]
+ W={u:j for j,u in enumerate(H)}
+ assert all(W[a]!=W[b]for a,b in K(H))
+ T=list(R)+sorted(set(range(n))-set(H)-set(R))
+ def go(i,cap):
+  if i==len(T):yield tuple(W[x]for x in range(n));return
+  u=T[i];bad={W[v]for v in A[u]if v in W}
+  for c in range(min(k,cap+1)):
+   if c in bad:continue
+   W[u]=c
+   yield from go(i+1,max(cap,c+1))
+   W.pop(u)
+ yield from go(0,len(H))
+def rank(F,H,R):
+ assert len(H)==6 and len(R)==5
+ assert K(H)|{e(u,v)for u,v in product(H,R)}|{e(u,v)for u,v in zip(R,R[1:]+R[:1])}<=F
+def code(w,P):return sum((1<<i)for i,(x,y)in enumerate(P)if w[x]==w[y])
+def count(W,P):
+ t=[0]*(1<<len(P))
+ for w in W:t[code(w,P)]+=1
+ return t
+def signed(d):
+ F,p=check(d);H,R=d['core'];rank(F,H,R);n=d['n']
+ W=list(words(n,F,H,R))
+ for Q,y,M in d['clauses']:
+  assert len(set(sum(Q,[])))==2*len(Q) and all(e(*g)not in F for g in Q)
+  assert count(W,Q)==M and M[y]==0 and all(M[y^(1<<i)]>0 for i in range(len(Q)))
+  if 'added' in d:
+   x=tuple(d['added']);assert x in F
+   B=count(words(n,F-{x},H,R),Q);assert B[y]>0
+  print('Native,',n,len(F),p,'ports',Q,'forbidden',y,'table',M)
+def star(d):
+ F,p=check(d);H,R=d['core'];rank(F,H,R);C=K(H)|{e(a,b)for a,b in product(H,R)}|{e(a,b)for a,b in zip(R,R[1:]+R[:1])}
+ assert F-C=={e(2,u)for u in (0,1,3,4,5,6,7,11,13,14)}
+ assert set(H)=={3,5,6,7,8,14} and R==[9,10,11,12,13] and d['flags']==[[1,9],[4,8],[0,10],[2,12]]
+ # With all three input matches: the hub six colours are seen at 2,
+ # and 0,1 take the two distinct hues at 10,9. The only remaining hue
+ # is the third rim hue, absent at 9,10,11,13, so it must occur at 12.
+ t=count(words(d['n'],F,H,R),d['flags']);assert t==d['counts'] and not t[7] and min(t[:7]+t[8:])>0
+ print('Thin three-input star',p,t)
+ return F
+def folded(d,s):
+ F,p=check(d);H,R=d['core'];rank(F,H,R);Q=s['flags'];J={int(u):v for u,v in d['map'].items()}
+ for i in range(15):
+  for j in range(i+1,15):
+   assert (J[i]==J[j])==any((i,j)==tuple(Q[k])and (d['folded']>>k)&1 for k in range(3))
+ assert F=={e(J[u],J[v])for u,v in E(s)}
+ L=[i for i in range(4)if not d['folded']>>i&1]
+ assert [e(J[u],J[v])for i,(u,v)in enumerate(Q)if i in L]==list(map(tuple,d['flags']))
+ # The folded truth language is exactly the restriction of the old table,
+ # because a colouring of a literal quotient is exactly an old colouring
+ # satisfying the contracted equalities.
+ t=count(words(d['n'],F,H,R),d['flags'])
+ ref=[0]*(1<<len(L))
+ for i,n in enumerate(s['counts']):
+  if i&d['folded']==d['folded']:
+   ref[sum((i>>k&1)<<j for j,k in enumerate(L))]+=n
+ assert t==ref
+ print('Real-input chart',d['folded'],d['n'],len(F),p,t)
+def moser(d):
+ F,p=check(d);H=d['clique'];R=sorted(set(range(12))-set(H));assert len(H)==5
+ assert K(range(12))-K(R)<=F
+ assert not list(words(12,F,H,R,k=8))
+ t=count(words(12,F,H,R),[[0,7],[9,11]]);assert t==[0,3,2,2]
+ print('Moser positive two-match OR',p,t)
+def twins(d):
+ F,p=check(d);H,R=d['oldcore'];rank(F,H,R);a,b=d['roots'];P=d['flags'];n=d['n']
+ K0=K(H)|{e(u,v)for u,v in product(H,R)}|{e(u,v)for u,v in zip(R,R[1:]+R[:1])}
+ assert (a,b)==(0,12) and P==[[6,13],[5,14],[7,15]]
+ assert F-K0=={e(a,b)}|{e(v,u)for v,u in product((a,b),(1,2,3,4,11,13,14,15))}|{e(a,8),e(a,10)}
+ # Under the three matches, both centres see five hub hues and the
+ # sixth via leaf 14, and two distinct rim hues via leaves 13 and 15.
+ # Their common set leaves only the same third rim hue, impossible.
+ t=count(words(n,F,H,R),P)
+ assert t==[9996,812,630,28,812,42,28,0]
+ print('Native shared-leaf veto',n,len(F),p,t)
+def main():
+ Z=json.loads(gzip.decompress(base64.b85decode(b''.join(open(sys.argv[1],'rb').read().split()))))
+ moser(Z['moser'])
+ for d in Z['signed']:signed(d)
+ s=Z['star'];star(s)
+ for d in Z['folded']:folded(d,s)
+ twins(Z['twins'])
+if __name__=='__main__':main()
+```
+
+```text
+ABzY8000000t4+@%W@pI4*i#2bJ2YDV}3=Yg(}i@xyrE;$*wF?{`U(U0Bo`!^N<ufi&WV&qiL{*JV2iVfc(4r{rUCjr91uIeeF&@xbErk)6;8ry1VOLxO
+em#@tW|O@jBpj#;fn;&C{F52#*mSBRocUjPP#6>x5Sf2rvyW4KNKb4KNKb4fvrTKNMtK#E6Iy5hEf-M2v_S5oJV_5ec>lwh6Wgwh6XLY?Ih#SY=pcSY=p
+cvC3jK;QD~;1FjEpeUR%Tu8g=c%9T;BO!#h=?>w-(cikTkiu(%qyu~+Fm`-N_Y(Z-Q880t&&^2sUvYPx|36M=_STy7+0vg{hKEB4Qtsjp)*tlrVImHu<{
+mb(=AkRp-XgIpbqMkkz>W&w$p6Ffi$q26yNMsfG>s}$8oH&f;Nw;9g@aI5((47=zOmU{K*e@>Vg2|HS%gFM|+@JvQyfMAmMP2<wrZXAPC5@GtzN1C3>0n
+OqJb!qCCrnt%M3X||yn2Itpm0UHF9F~LH8G`o(&&LcGirZ5zdX)_TMu|-Y$nSIv!U5_zkT`q=l3Tvv5Uj~57)hZ{`B?fk-inq$qnatEFqL&YB}YIO=el7
+n0m4G=?aFykRU^D;gcvMqmA_GYU0Q;G|SK|Locz(AcF=Obj&TI*o|g~n+xGgVmMjo!*CMANet)mbVqqh<sp~%sP9Q4NdPy*6>_g|dZ4nyZ05%K&|CS?H;
+UP?MYzJ$VB7(4h1?l*T38w&)(c-PcnRZe0PhH4r~-5e&0E7TRgt%fwzQ?fcp-2!I@);H3xL$}r#OVZ7R#PljpwKyRsUed>|by!ncI)D8^K2Ms|r7PODMR
+<HC-%45gClOJg<0yjMyRaCsSZ{p*SiCGx7}8)qFqt0S*jyomUA9eCq%v6`wJu=}+;{AYAN|@x7wg<0}!ko@tfWXKv()IbJpYXz$cTo+nkFFuE!+&aQCG^
+Rir`Z~7|ZS0c|q{lkPTW21;eP0d;8nrU2?f^`89A?W89re}Vl7y%dUahwh9a1S1T`2MQT@Lg}u>Z}@kPdB`a0}vg&;6?!Qni$b#fF>U2N6^nbJU&7ndgz
+6y#BiVz@_1dOdB0Fekm<ae?ddJQkMy(L;Wq9c?4h_x0!I0%tCe69`&~hp<yx%^Mvr+#k46)@rpd7AL@u<62&cbSda-r%*2U)B+N<WhbR-x3js#y;+6Kcb
+P|Mfgv&KbnxGPaT);f3?ue*VoYguRm@lxoeYm<vQm=02hDg+jn*UI5F<r7c$k}NudC=1Uj%Q8+51PX~zf)0{D=Q4q;uJbY)njr3nC%|_aEQ~mdjJlt{Q0
+FGiqN676)8ac82agn<?;FH(tVpw^?k06(A)bg-eZs;ZcB9yU0ev<nLO~%Wn#i!8Lc4sB#9q>R4@#HMScYhaB;e-mEOH^02K~h=H~&FjROzEBi5DG?jgpY
+~@!jc8J<6E@^-#e7LoKnKQj~;ISc{1-DpD%OAfhwUr!f<_kq~8A`9tCl6eT_BfuCj<CMth;AuNNTU+D*^;W`1?=4TfrrO}d)R1~XjRW9FKTKuOnH>-?SP
+w!~Wk;oLMy;pHo$p2)?vFD(E0vh>AZxo@@nYmqyZm4rVREm@gSd6?hFB&CsgL!c+NU~fNBP(edXRTDJXwse{f!57^C>^HaMM#p+y6F&jTJ=ebCn-uM(<F
+1;XvuyhOsSP7?@cNed74nujD@TlRpL%nDgSDH8nhHl>gCZYHdUy!t5J|AEApUF^Pxgz?r=eSddM)}Ga!+8mqPV|eX?>rYwZJt@-eb+$Yy5er3_Uh6f#Yb
+B?>7*NaB=I4(;3!eN?_<2F?^zLvzP8lDB!9t2^HRpb5WzdnhgZylLV8x)SN9HN@T~S0C3GOV^O>aX;)=S2kz#rRwxwUgSp<Eqe;_v&xjX*U%C*@E=f;Oq
+O-8ijk%gc~co;HOS?vV^wl|e7#W>8|N#Hwz?4UiRhUH<?#VLo^N38|9yG*gh%VRuAqB;|N4!M!kFk6nZTvdN1sxU0>{sM(}89(Mzp2Sq(Xn{2mQ$Nm&a=
+VB5ewbOZ%Wo{QYLr;`W`;wo87?E@v_sYFg^IF!evPXR*gc+dg!&A+g(!Z-~}BVwl%px1h#1KzA)RH4NJ&ue<CAt6GBWLU@I<p;Sjt9X1ztgm*Vp_BOe99
+H{%n6~P)onPWKFp35#laMBW2;&K9%<<ttGo7GXmss(c=Zk!}%7H@k=3e8_`NmR4YlCa7kE$J-VrXHLm<&kb`NJ_4>Ep#l}fc#Z=C$u2M4y~r)D(gYzq>A
+KO@>Flz6xnt~K+9Qqe|F`W2}@=jbUR>Laq2ln{r%w&&KUdd)VnSajkzv%r{KEOoucb<cOqUJx)Y_7V|N-{H+84cb#&v&b)JUJ^yX<C4fi~rZs4OFA@Ot%
+LbIdGQ^l9Q;%7+)dfNl^_Z7*D(2lliGc}tL*3P+|b?5(B_ZP8l?UBk0hI<3z4t($DT7OKr{UzqD8Mh9nHiB-BozgG5{@~GN?rr^7JSLvmux<~IROjdrE$
+L_3S}nP2vMz?gY8)-ZoZPe|r=y-AK`%l1dk~O|4})8hb7o3S!lhdGa>it?2shiN?uu=ZJI|sO!@{O|CT3hQZWej5C}uVd72V2wvL4xyQ#zqo2ON7TY%3e
+Ke8PuGsbbyX8rJpyB<r$O#k#3t-Cm2Y@vW>I56|jsPYDXaPxXN?8Q`x!CD?MdUmm<Scii7V);F>AmGrzvO$`Sx)D%|aTMED9F1ER2sx&rk!P~;tB6TGe&
+AJcQx?bIOS@k)>I)vJ=xiw%cMyiN79|QY`Jr{qrPMb?<tVFQ1k>wm-uyZi@pdIB2tRUH?_CACw70OcJ_i`d}bVc$8J^43+WM(^DgR)iK=G~G6^h)tF8nt
+?uFl#ed=~kNpNskwbGRTtcK#!dA9g)or)|h5%N!X)BYtmE{M+%cGD@sm%A*pi-Za(-}4i@q$5Ui|}3C5~daB2XjMsR8Zr)F^K016zzsS`ML2B$KcPQs?M
+l4-AG>Xl3bQrHocS|_r(qST=0g|OvY$TV8Fs5}8ir_!+f_SfgHuhy|0t|HZGbKF|N?d`0U7em?Ba34UjZ#|wJ{;eFnM^X(F7n1S~1^d0zf4duvXAW{t*L
+rT}kn~{{-<<Eh2&iIFLv;kwQpWE<aRGuQj8lCO{F<iNwn$sGX)XuWnYd{JW;zIkshkn<tHa^t+(y!Uy|@6?J3Z1@ZEfKMAoAw9AZ###!q9-|wNq+m!$GS
+m@)AMOXc^NF*ni8~WSFH%+e??hnzX&{wb@o@zj~9c-c;zMhpc4K6tZP4)?6vS(4%&?F+S@K+aMB9@`_1m-fQldbiXiZYj~9Qj+O_~h+&po@_<qoVdeU-m
+V)S{_kkub^dyVW&^Hsd`Cgu%(chJ)Y@zC**%TS|aV1VS*0xjXzB~xZ+eF$w{tpXLm=P*7000
+```
