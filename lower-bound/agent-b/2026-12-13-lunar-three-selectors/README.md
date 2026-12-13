@@ -1,0 +1,7 @@
+# Three physically joined selectors on the Lunar body
+
+The earlier quiet-inlet Lunar control used two selectors. This checkpoint draws a **real triangle of three selectors**, with one drawn edge kept as the final comparison. On each physical sheet an inlet endpoint is isolated. Five certified split-inlet graphs have 24 vertices and 119–121 edges; their actual quiet quotients have 23 vertices and 117–121 edges. Each quotient has an actual universal vertex over the retained rank-eight body, an explicit proper nine-colouring, and two complete planar layers. The split charts also carry a proper nine-word with the inlet equal and both held endpoints equal after deleting the same drawn comparison.
+
+The change is genuinely constructive: the three selectors must now use three distinct old colour classes when the inlet agrees. For three pairwise disjoint independent old supports, compatibility is exactly five-colourability of the remaining old induced graph. The verifier computes the full ordered support relation by independent maximal-class recursion. All five examples still have compatible triples. They are not lower-bound improvements, and their triple counts are not comparable to the previous pair counts.
+
+Run `python -S replay.py`. Next use deliberate old-body comparisons or different true selector placements to attack the joint compatibility, rather than adding contacts to the already excluded two-selector additive lane.
