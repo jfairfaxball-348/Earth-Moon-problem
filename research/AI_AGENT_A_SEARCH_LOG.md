@@ -135249,3 +135249,58 @@ r}){2B&N&FpC6_dLvQ|G3SOvn641|C%D{Cr^(*{8;4G=(`0NoQ(AGz32@C0|6ZNc?zlEu^nr3;pyg^f%
 ;u~4B{DNhb;)A7gFoF;9{M~%PtvS(vrmkie+6ovZ30hQ>I&f3O%rRBifi2)n5~7u}vJ;T9&H2vUgV&;mR78mhO>%D>cv-
 U@hB!4X@-13q@2^UN$hOZm|~9O)d2Cum1yxsN@DHK>z>
 ```
+
+### Close of the wake: a different four-name donor
+
+Starting from the native shared-clique Hajós donors rather than the seven-clique joined to a cycle, an extra probe can see every donor label except four actual mutually adjacent names. The donor already needs nine colours, so the probe must choose exactly one of those names. There are native **13/64** and **14/70** examples, with explicit nine-words for all four alternatives. Two different single restorations on the displayed **14/70** example have complete **14/71** plane splits. This is another flexible selector family; it is not assumed that either pair of restorations can coexist, or that every comparison is open.
+
+Save the next blocks as `replay_slack_fourway_3001.py` and `slack_fourway_3001.b85` beside the earlier `replay_native_rank8_2719.py`; run `python -S replay_slack_fourway_3001.py slack_fourway_3001.b85`.
+
+
+```python
+from replay_native_rank8_2719 import *
+def chassis(d):
+ n=d["n"];E=geom(d);A=d["description"];r=A["hajos_size"];s=A["common"];B=set(range(r));C={0}|set(range(r,2*r-1));T=set(range(2*r-1,n));assert r+s==9 and E==((pairs(B)|pairs(C))-{(0,1),(0,r)}|{(1,r)}|pairs(T)|{edge(x,y)for x in T for y in B|C});word(E,d["word9"],n,9)
+if __name__=='__main__':
+ A=json.loads(gzip.decompress(base64.b85decode(''.join(open(sys.argv[1]).read().split()))))
+ for base,d,rets in A:
+  chassis(base);n=d['n'];E=geom(d);u=d['probe'];S=d['names'];F=set(map(tuple,base['edges']))
+  assert len(S)==4 and pairs(S)<=F and u==n-1
+  assert E==F|{(v,u)for v in range(u)if v not in S}
+  for v,w in zip(S,d['word9']):
+   word(E,w,n,9);assert w[u]==w[v]
+  out=[]
+  for z in rets:
+   G=geom(z);N=set(map(tuple,z['added']))
+   assert N<={(v,u)for v in S}and G==E|N and 1<=len(N)<=2
+   word(G,z['word9'],n,9)
+   out.append(sorted(v for v,w in N))
+  print('native slack four-name selector',n,len(E),S,'restorations',out)
+```
+
+```text
+ABzY8000000t4-t-EQMH5QX2x*F+)yiBw+22m&{DyV)jjV5eBLi@bX|XE>B(QMQ|S*IRTiB0C}_k>?D*8PUt-
+*TwVVMjN%*tbgC^7dOjgqs*;JM~kD!vBfdq7;)@y)D3^=^r3N`#&udb90QIK#|}qaq4^4fz6QMvdKvUG+{<t;i*}24i+0QHmfIc1
+=rBfyz7BmI`a16GxUWYqk6s?VJbHQV<+)dj_7?3e+FNdKxjmpIpe1li;FgGUk<Udw*YST{Rtaj|s>RDH>wO^jSkgF<X(EtlazchY
+wb0LVJi+nQ^3bRAkdZG>M8$j@)FL2EjUHHBJRF)gvP~C{4qQ2uo;2TWU!geZm(F2`Jn-
+~X6(#J@7BTarl=3o`;<cl`T7*rS_W_x{lj15Fr8pu?R#(x<m|EG2)F&B`9^63FG_7?14pXFIr-
+q<N7*VkJLyb^U=SR?uIvKK8jf4m$)u<>}vTbep49Y?Q8mh+G^nVsEDNCo*ut~8`o5yvMEPea3-L1Ry)zbLW6K(pVxkD~`^kTi)-
+|rq?ULUpzDPI?#R-d=~yZyu8o5hV&i~H@<6E*l`!^6`t&`bk}SHLjBDHdQTIoc$8J+EmoQTMku#Za?Xfm-
+@7XS2<4=Sw2a@h#6Io#)P{fY)-jk8rQ!Tj-{TiQynlpGR<5v&0Py7$uTfLUuzf+e0?im8<GhlS3vwVWmv-
+7&FHKR^y~O<m5rn<SF<;Y;;xYXI&mKldY_q$7YQ{+9_L57*$r13<KNPipcciX+@C7sDYMB<RS-
+@FVeAhXbxafP7@p<<cT6EM`lpIh{zd%wicSCQ=XulDNE>L+ek*ms4avoK^hd>-
+icM9Vt^JA1eN?mS21kcLf9@nvSGmjfFF?}l$J0O+!`<+Cp(4vaH0~}rU!5)uy`gBm!1`|1S}>N4oRHDqDtv<U9Ao4@Okxwb;yq;t
+iSBGzizlj+;9Kf-ERQgMBW5(^QM+0>?z>7vw<sIsBqVxM_hM`wQh#8mOK0~Pz~In#@1M3=0k{`+A{WFsQw7FH9^N39#OASzlEVjX
+O`H9HL0z~l|+)CMXQ@;jY$bQDxZtN<NDbQJrlQ%+B65%47Rpts<Ty8v&yjPLgmCNFj#@CHZ!OcejS*~MB>_(3Qg4r;Y3*AB-
+@5B5u5{hEilpMG()AVh3=M7pK}K2-
+DJgaB|Fi{O6>9&R2E7bDZBd=3m!F@^pFQ=bY(Rw&j};~jve17M@p`QnYVtXhV{f}kk8`A4LEwTiuHXJ>t?E0cSe%$X*NU_FQX}8h
+8Uq$QLTD?U-
+i1nK{$Qb_pw;>m1iQ^aPO03w%qRspdI)4(KsD>SXB;mS>!`%i}<=M6m1VFKJ+!rzPq>+z8p!CRrN)8TV?t?Hcu)@?<d?xaXXFKQI
+y)Fky+x;9^GUpxhfoa2{0A&hrmD6@2StjGyv=~f3q>Er}$!+{bjw99dy=|WoS_|W*8$KNM+lhAeCgwq#Wh~2u)?R&#y{N&P9sn)~
+H;R<7M3f&N(tT{g7!GEHG>&IcQD}Rx*N>EYa^~h$4CFIq=1U{sd-QHfs#;W9YoAVe@_lvIJRCb~ZHcZR9FX@eT}L5K0crJ2%a^44
++LHiWdR5+DWS^t)|lI2G>sStcT?|SNb%@Qjgod9@oQq{AU{YmT92nTmLt*LHwWOgzIO65*FVhDa0$Jh32A(;WBAK!mX?d=D)doUT
+8~RpbGq)Hwl{033{*A>kYk_aPZvrIA81^SNDJ1{g(dyvij?8zj@r;zixMTrt{66zYA^r<?}whh5Rh}uUzs6e)g4F-
+(I!;{};Q=vA)+l|1+cct`+~;+x`*>qY(HQ<BQEB)&u2&j-
+?Tt%brl)nh{O38fF8{C?+Q7)Kpj>ndoJ!I?C>l7w(t+AM6xEBqRGO@@of}*W{lptm3t3l^&M=@1}e!ri|pt_9CU7Rs9E{d|RVDaz
+Ie|7lN{|)y!MKMOYu+%lb5we*nk>JTa~z000
+```
