@@ -127122,3 +127122,78 @@ g!wc!b}q6~40TlW4}U(tkFD(-2DZUv5>Q7*fr-*@Ua8Ok<akb0;COVL<Wb<`Go(X!jU8hwx#UAYkv!*Q
 }!Z`C;7O`*Be2Vs{#wkIaob7pWI*vtrC%UeqoxYL^$a%Zu9OMeXOlsIg)9vIBF{C)tiM?nrNp`+9qf>wb2SHSD
 -m>0vqLmT{AY#TS%M_Dn901zX<X_aRU-N1p<&4L?E6-{$`TDY{7(<Q4z`
 ```
+
+#### 12:10 wake final supplement — the native Hall router supplies a real cold-state slot
+
+Remove the physical edge 0–12 of the 14/72 shared Sulanke triangle, on its actual owner sheet. In the **14/71** released tile keep the exact three-bit rim-traffic profile on the three reference sites. With all three references off the rim (000), both real comparisons to reference 13 force the two slot endpoints into the same one of the remaining default hues. The slot must therefore match. Profile 001 permits either slot state; 010, 011, 100 and 101 force the slot ends unequal because exactly one of the first two references uses a rim hue. The genuine shared old core still excludes both of the first two references using a rim hue together.
+
+Put two such tiles on a common actual slot root, and draw a real end bridge on the slot owner sheet. The resulting **27/143** graph (71+72) excludes exactly the single case in which **both** tiles have all three references off the rim. All 35 other pairs of local rim-traffic profiles have full nine-colourings, independently replayed through a single true shared hue. This is a small native slot device in which local functional information is transmitted through a real edge, not a demand to weld two rigid remote flags. It is exactly nine-chromatic and does not change the lower bound.
+
+Run `python -S replay_rim_slot_1210.py rim_slot_1210.b85`.
+
+`replay_rim_slot_1210.py`:
+```python
+"""A real held-slot splice over two independently enumerated Sulanke routers."""
+from itertools import product
+from replay_strict_rails_1110 import check,proper,words,place,K,e,P,image
+from replay_signed_rails_1110 import read
+import sys
+def audit(d):
+ A=d['parent'];F,p=check(A);L=A['parent'];H=L['hubs'];R=L['rim'];U=sorted(H+R);G=F&K(U);T=G&K(R);J=d['second'];g=tuple(d['slot'])
+ assert len(T)==5 and len(R)==5 and all(sum(u in q for q in T)==2 for u in R)
+ assert len(H)==6 and G==K(H)|T|{e(a,b)for a in H for b in R}
+ C=A['refs'];h=d['slot_page'];B=P(A);B[h].remove(g)
+ Q=[F0|image(F0,J)for F0 in B]
+ t=e(g[1],J[g[1]]);assert tuple(d['bridge'])==t and J[g[0]]==g[0] and set(J)&set(range(14))=={g[0]}
+ Q[h].add(t);assert P(d)==Q and not Q[0]&Q[1]
+ X=F-{g};old={u:i for i,u in enumerate(U)}
+ W = {}
+ for w in words(11,{e(old[a],old[b])for a,b in G},[old[u]for u in H],[]):
+  t0=dict(zip(U,w));Ls=[set(range(9))-{t0[v]for v in U if e(u,v)in X}for u in C]
+  for ww in product(*[sorted(V)for V in Ls]):
+   z=t0|dict(zip(C,ww));v=[z[i]for i in range(14)]
+   if any(v[a]==v[b]for a,b in X):continue
+   proper(v,14,X)
+   s=tuple(int(v[u]>=6)for u in C)
+   W.setdefault(s,{}).setdefault(int(v[g[0]]==v[g[1]]),v)
+ assert tuple(sorted(W[(0,0,0)]))==(1,)
+ R={};names=list(range(14))
+ for a,b in product(W,repeat=2):
+  for x,y in product(W[a],W[b]):
+   if x==y==1:continue
+   p={};A0=W[a][x];place(A0,names,p)
+   B0=W[b][y]
+   if not y:
+    p[J[g[1]]]=next(col for col in range(9)if col not in {p[g[0]],p[g[1]]})
+   place(B0,J,p)
+   w=[p[u]for u in range(d['n'])]
+   proper(w,d['n'],set.union(*Q))
+   R[a,b]=w;break
+ assert len(W)==6 and len(R)==35
+ d['word9']=next(iter(R.values()));_,p=check(d)
+ print('native rim slot splice',d['n'],len(d['edges']),p,len(R),'complete profiles')
+ print('local released slot states',[(k,sorted(v))for k,v in W.items()])
+if __name__=='__main__':audit(read(sys.argv[1]))
+```
+
+`rim_slot_1210.b85`:
+```text
+ABzY8000000t4+>*>2k~5d0TE^Fh3&{E86-In*?0V;6GTJ{0};?#_;6Td|wF7m6SxL~=$HXLqdCx5dS9b9LP>P
+L@8nkWbyBm&=V@FB|7iowNaMM4QkSv@KfSSZ8a!E%Ua{XX|Xeuhw<ON^%1P0|Z^^aYv6kdfd^wjMio=+7@kx7J
+Klv2k8ustpsOnLYvVRv=wcOwnGb+U@XB{g0V#4Bk&RU2z&%S0v`<@4Id334WEEaKqep)kO|0S$YjW5$YjV2Oa>
++clYz;G$%ZMIFPJGdQ?a;Ws2XL9i`F2mjdixV<JnP1KOQ2VpP{kz$t2aju&?Y}_MP>iVei=o_K|&JPd-yVlQ)w
+$lQ)w$lQ)w$lQ)w$lQ)w$ledtskgt%hkgt%hkgt%hkgt%hkgt-blBbfVlBbfVlBbfVlBbfVCB7xTCB7xTCB7xT
+<GPOXoy`ZPllFl<V%_uF8(w>i2jT+9BYWx*aBkuStHnvEZt>}ymN4^#wCe*uGl066@&|H#H@}Z%_L$50SpFVL+
+&U%betzvH)^7S(#ymeQ=4tTL@ZSmd_JQy|64q1rhC^XC53gDHOyTm#a9B=117*+p%bu^td*)pa*mByjVjAatk8
+NMcSK|Zjx#yTiz4CzTO)fWgu{v|D_<#%fH*%fwNLQJ=$Z_{jTljQ7^sBqY$+yMj`u29cI=emJe9%`2CpoG*zVI
+a?Y^~(~%fO%YGGIRn66#O-Q8*yzU+DNp9Pl4ByLpli{WiOu9HbMx(<1}s6|((R()@+_{p`ekMn?b6R2ISBeLTO
+WV0H%+q2cuV&lj6L!8@jXl&-(Iet)qZ03TNr35V$>9Mceyfzziu#amg#TX@4$J>jKh@TgdOmGmF_O~1Od#Mi$D
+|MDl3Lx0)deCda?9^Ve`hR?kW-rUM!^M=tGhV>nU7Xh8B;L@bD>L?ykB)kIU6#*o4I?M&vP)HNOV+R4-7A6WNA
+wf|Ce91(&Fe}d6J`j-A6x?bkt5kg#cyf&k7OzWHVLE%gf8x<j3OhYceN5d+8a)c0sOK$A#R5R@(IF8Sr(TcH6m
+RwZWBhf<7_U2}4jGH&-47WU_1tCD!bDa&4H6aV>w38A<d8KBWmb<(nSj&nwWr@zuy>k)jbrUH7bZSY8v*=sd3<
+!tX9Pz$EY<j9c}y)Ij|#>YlsDE)Hz$BS?HV__W`lFe*qf$OhI(_cf;_Yqi4LWtlofxrc2Ypz6OU!DLow=5a=Nh
+q(Rx=$QQ%^cR??2&40MQ<F)CEoj5Rn`PZcj1Sl}o}c2l8@aAIxc?QYSbY`2mMm9T+zX90_}taJRdp~qOUCQn5l
+%BF2hI@EVoTK#pw$?6jaTBq_;4{5CO9m+?Cq7eFMb-VNV4>JL)BF?^ZV<D>p6{>q2VHt~LXNOj;*i^bSeaQ%R;
+tg(BrixUBt<)F-=|I7==`2faeT?L$Lc3xjAq6-6<$85xIhYtEr0KSgVex4nLIm>>328}#t22GaS)4TAe*i3^X>
+3s!000
+```
