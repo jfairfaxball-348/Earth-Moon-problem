@@ -132584,3 +132584,378 @@ u@}Z^0C-X2cye%CBID+2<J9aiPEY*y4&#(co)1)Oe4rxW!(5GfF0wsPG3)`=tq0Vs9*Tvw&p@?$d$uwP
 *Y1tDBZE6)gO;jUEDcn@Na&qJ1$e7}^j81qt^Uzl{iC<~M{o6y-s&H{1y0`rr*DDNx4`LJ;PfqUdbj#VI2>uf(L)0c02=rJ9XdK^
 z@at+j;a}O0L@VBwBK+!r1^~Wm&YHU+Cz4Zpa1Rg<-_Bj__0%c*gCP$&p-V9{{b{CpZepH0RR
 ```
+
+## 2026-12-13 19:10 wake: sparse one-hot rings and a geometric leak constraint
+
+**The certified lower bound remains 9.** I drew new clique-eight-free, exact-nine graphs by two different mechanisms, including a 73/354 odd-selector ring. No ten-colour candidate has a verified two-page split.
+
+### Two-gap arms, actual 8-colour equality and native rank nine
+
+Take two copies of K9 with two independent edges absent. They share real labels u, v, a, with missing pairs `uv, ab` in the first and `uv, ac` in the second. Connect the two actual private labels b and c by an edge. More old labels can be identified, provided that neither missing pair gets inadvertently restored. In eight colours a tile needs a missing pair to match. If u and v differ, both tiles would force b and c to match a, contradicted by the real bridge. With seven colours both missing pairs must match and the same bridge also contradicts that. I independently checked legitimate eight-colour words and both diagrams for equality arms from **11/49** (seven shared labels) through **15/67** (three shared labels). No literal K8 is present.
+
+Joining two drawable arms at u and physically comparing their other terminals now demands nine colours. Reserving the terminal pair in a real page and stitching across its face gives actual **29/135** and **28/132** low-clique nine-colour donors, not just edge lists. Also verified a **21/99** donor. These are exact: any eight-colouring forces the two compared terminals to equal the common label, and the stored nine-word checks. Their small-arm universal cones should not be tried: an induced cone over one of the original 11–15-site arms would itself be a 9-colour equality gadget on at most 16 sites, excluded by [Paper 97 v3](https://rstation.ai/problems/earth_moon/papers/97). Use their drawings and rank mechanism without simply cloning the universal pole.
+
+### A new sparse native odd ring
+
+In an exact-nine graph, open two actual edges from a common centre and join their other ends. The ordinary eight-colour relation is then one-hot if each opened edge individually admits eight: at least one is a match, because restoring both would contradict rank nine; both cannot match, because the two other ends are now adjacent. The words after opening each edge independently prove both modes.
+
+I used this on more than one geometry, including an actual **26/118** module obtained from Agent B's sparse exact-nine body. Three such modules with a common actual centre and with terminal ends shared cyclically give an **actual 73/354** biplanar ring. Eight colours would alternate the Boolean label “matches the centre” around a triangle, impossible. A checked global nine-word gives the exact upper bound. The verified expanded graph has no K8.
+
+This assembly even passes the hereditary cone Euler inequality: maximizing `e(S)-5|S|` over sets containing an edge by forced-endpoint maximum closure gave **−6**. Nevertheless its full cone is **closed**, not pending placement: an induced old **11/49** subgraph retains an exact-eight equality pair, and its cone would be a forbidden 12-site nine-colour equality gadget. The independent replay locates this literal subgraph and checks its equality. I stopped the redundant full-cone remounts after the structural discovery. The useful next design goal is a sparse one-hot ring that does not retain such old equality cores, or a partially shared apex architecture where those specific local cones never arise. Margins by themselves are insufficient.
+
+### A compact three-arm trap and a useful slack rule
+
+The verified **13/66** near-apex arm is 9-colourable. It consists of an eight-equality arm on terminals u,v and a real apex p adjacent to all old sites except one leakage site z. If z does not have p's hue, the old arm uses only eight colours, so u=v. There is also an explicit nine-word with z=p and u different from v. This is a conditional genuine geometry result, not an unconditional nine-colour equality gadget.
+
+Three near-apex arms with common p,u, a true triangle across their visible ends and a true triangle across their leakage sites form exact-ten examples (e.g. **36/203**): at most one leak can use p's hue, and the other two arms would make adjacent visible ends equal. A proper ten-word is supplied. The **stock compact** version is nonbiplanar, by this page-specific argument, which also explains why adding sheer compute is not the next step.
+
+* In a compact near-arm on at most 16 sites, restoring p–z makes an unconditional nine-colour equality gadget on u,v, and restoring u–v makes one on p,z (the latter follows because any nine-word of that augmented graph must leak). Neither restoration is biplanar: use Paper 97 v3, and the standard bound on orders at most 20 if the augmented graph is not nine-colourable. Thus an exterior path restoring either pair, without internal vertices in that arm, is impossible in either page.
+* In the triangle of visible ends, two of its edges lie in one page, meeting all three ends. Each visible end must be disconnected from u on that page **after removing p**; a connection in the neighbouring arm plus the comparison edge would otherwise restore an unavailable u–v edge by contraction. Similarly all leakage sites must be disconnected from p on one page **after removing u**. In each compact arm the combined two-page deficit is at most three. Opposite witness pages would each require deficit at least two. On the same page, if connected, both u and p would be distinct cut vertices, costing at least four deficit units by the planar block bound. If disconnected with deficit at most three, there can only be one isolated vertex beside a triangulated component, which cannot separate both pairs of distinct roles. This excludes these exact compact arms regardless of ownership. It does not exclude sparser arms, larger differently attached bodies, or genuine overlap of more interior sites.
+* I tested sparse near-apex openings of Agent B's 26/119 and 27/120 donors, which do not inherit that compact deficit argument. They gave explicit active-leak words and new underlying targets but no native combined witness in the bounded pilot. A four-local-apex variant using a literal seven-clique to limit escape hues was blocked by literal linking in the tested constructions. These don't change the scope of the compact proof.
+
+I read Agent B's [strict factor-guard atlas](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1240): factor-support, rather than all independent triples, is the right necessary target for a receiver. I did not claim independent replay of its 35 DRAT certificates. On the monitored 24/108 light body, all **331** independent triples actually occur in a complete eight-colour factor, and the sampled component-face selectors did not reveal a supported-triple reader. That body does not offer a hidden gain by merely dropping nonrealizable triples.
+
+### Portable replay
+
+Copy these two blocks to `replay_or_equal_ring_1934.py` and `or_equal_ring_1934.b85`; run `python -S replay_or_equal_ring_1934.py or_equal_ring_1934.b85`. The verifier reconstructs labelled arms and stitched donors, checks face walks and component Euler equations, checks the one-hot words and sparse odd ring, verifies its small equality subgraph, and checks the abstract exact-ten three-arm witnesses. It makes no global planarity claim for the abstract targets.
+
+```python
+"""Portable checks for shared two-gap arms and the sparse one-hot ring."""
+import json,gzip,base64,itertools as I,sys
+from functools import lru_cache
+def E(a,b):return min(a,b),max(a,b)
+def K(S):return set(I.combinations(sorted(set(S)),2))
+def wcheck(n,F,w,k):
+ assert len(w)==n and set(w)<=set(range(k)) and all(w[u]!=w[v]for u,v in F)
+def draw(d):
+ n=d['n'];F=set(map(tuple,d['edges']));P=[set(map(tuple,q))for q in d['pages']]
+ assert len(P)==len(d['rot'])==2 and not P[0]&P[1] and F==P[0]|P[1]
+ for W,R in zip(P,d['rot']):
+  assert len(R)==n and all(len(x)==len(set(x))for x in R)
+  assert {(u,v)for u,z in enumerate(R)for v in z}=={x for a,b in W for x in ((a,b),(b,a))}
+  left=set(range(n))
+  while left:
+   q=min(left);left.remove(q);Z=[q]
+   for u in Z:
+    for v in R[u]:
+     if v in left:left.remove(v);Z.append(v)
+   if len(Z)==1:continue
+   D={(u,v)for u in Z for v in R[u]};m=len(D)//2;f=0
+   while D:
+    x=y=min(D);f+=1
+    while y in D:
+     D.remove(y);u,v=y;A=R[v];y=(v,A[(A.index(u)-1)%len(A)])
+    assert y==x
+   assert len(Z)-m+f==2
+ return F
+def yes(n,F,k):
+ A=[0]*n;allv=(1<<n)-1
+ for u,v in F:A[u]|=1<<v;A[v]|=1<<u
+ C=[allv^(A[u]|1<<u)for u in range(n)]
+ def bits(m):
+  while m:
+   x=m&-m;m^=x;yield x,x.bit_length()-1
+ @lru_cache(None)
+ def clique(M,j):
+  if not j:return True
+  while M.bit_count()>=j:
+   x,u=next(bits(M));M^=x
+   if clique(M&A[u],j-1):return True
+  return False
+ @lru_cache(None)
+ def rec(M,j):
+  if not M:return True
+  if M.bit_count()<=j:return True
+  if j<=0 or clique(M,j+1):return False
+  x,u=max(bits(M),key=lambda xu:(M&A[xu[1]]).bit_count())
+  # Enumerate every maximal independent set containing u (Bron–Kerbosch in complement).
+  def grow(P,X,I):
+   if not P|X:return rec(M^I,j-1)
+   _,q=max(bits(P|X),key=lambda xu:(P&C[xu[1]]).bit_count())
+   for z,v in bits(P&~C[q]):
+    if grow(P&C[v],X&C[v],I|z):return True
+    P^=z;X|=z
+   return False
+  return grow(M&C[u],0,x)
+ return rec(allv,k)
+def palette(d,k,key):
+ F=draw(d);n=d['n'];wcheck(n,F,d[key],k);assert not yes(n,F,k-1)
+ return F
+def reach(n,F,roots):
+ A=[set()for _ in range(n)]
+ for x,y in F:A[x].add(y);A[y].add(x)
+ Q=list(roots);T=set(Q)
+ for u in Q:
+  for v in A[u]-T:T.add(v);Q.append(v)
+ return T
+def clique(n,F,k):
+ A=[{v for v in range(n)if E(u,v)in F}for u in range(n)]
+ def f(U,q):
+  if not q:return True
+  while len(U)>=q:
+   a=min(U);U.remove(a)
+   if f(U&A[a],q-1):return True
+  return False
+ return f(set(range(n)),k)
+def equal8(d):
+ n=d['n'];F=draw(d);s=d['shared'];assert 3<=s<=7 and n==18-s
+ J=[0,1,2]+list(range(4,s+1))+list(range(9,n))
+ X=K(range(9))-{(0,1),(2,3)};Y=K(J)-{(0,1),(2,9)}
+ assert len(J)==9 and F==X|Y|{(3,9)} and d['port']==[0,1]
+ assert not clique(n,F,8)
+ wcheck(n,F,d['word8'],8)
+ # Each 9-site tile can save a colour only by matching one of its two gaps.
+ # Under eight, a difference on 0,1 would force 3=2=9, contradicted by 3-9.
+ # Under seven, both gaps of each tile must match, yielding the same contradiction.
+ return F
+def join9(d):
+ a,b=d['body_a'],d['body_b'];A=equal8(a);B=equal8(b);n=d['n'];F=draw(d)
+ u,w=d['glue'];M=d['map']
+ assert M[w]==u and len(set(M))==len(M)
+ x,y=d['contrast']
+ assert E(x,y)==E(a['port'][1],M[b['port'][1]])
+ assert F==A|{E(M[v],M[z])for v,z in B}|{E(x,y)}
+ assert not clique(n,F,8)
+ wcheck(n,F,d['word9'],9)
+ print('Native joined eight-equality arms, exact nine and K8-free:',n,len(F))
+ return F
+def arm(d,strict=True):
+ old=d['arm']
+ F=equal8(old);m=old['n'];z=d['leak'];p=d['apex'];u,v=old['port']
+ assert p==m and d['port']==[u,v] and z not in (u,v)
+ H=set(map(tuple,d['edges']));assert H==F|{(x,p)for x in range(m)if x!=z}
+ if strict:assert H==draw(d)
+ if 'witness_active' in d:
+  w=d['witness_active'];wcheck(d['n'],H,w,9);assert w[p]==w[z] and w[u]!=w[v]
+ # If the only omitted vertex does not take the apex hue, the whole old arm
+ # has eight colours; its two ports must match.
+ return H
+def triple(d):
+ n=d['n'];F=set(map(tuple,d['edges']));T=d['arms'];assert len(T)==3
+ H=set();S=[];V=[];U=set();P=set();Z=[]
+ for x in T:
+  a=x['old'];A=arm(a,strict=False);M=x['map'];assert len(set(M))==a['n']
+  u,v=a['port'];z=a['leak'];p=a['apex'];U.add(M[u]);P.add(M[p]);S.append(M[z]);V.append(M[v])
+  H|={E(M[u],M[v])for u,v in A};Z.append(set(M))
+ assert len(U)==len(P)==1 and U!=P and all(a&b==U|P for a,b in I.combinations(Z,2))
+ assert len(set(S+V))==6 and set(S+V).isdisjoint(U|P)
+ assert set(S)==set(d['leak_clique']) and set(V)==set(d['end_clique'])
+ assert F==H|K(S)|K(V)
+ wcheck(n,F,d['word10'],10)
+ # Only one leak can share the one global apex colour (clique on S).
+ # At least two actual v sites match the same u by the previous arm proof.
+ print('Exact ten three-arm target (no split claimed):',n,len(F))
+def triad(d):
+ F=draw(d);n=d['n'];u,a,b=d['terminals'];H=set(map(tuple,d['old']))
+ assert F==H-{E(u,a),E(u,b)}|{E(a,b)} and E(u,a)in H and E(u,b)in H
+ wcheck(n,F,d['word_left'],8);wcheck(n,F,d['word_right'],8)
+ assert d['word_left'][u]==d['word_left'][a] and d['word_right'][u]==d['word_right'][b]
+ assert not yes(n,H,8)
+ print('Native eight-colour one-hot triad:',n,len(F))
+def literal_merge(n,F):
+ # A clique of eight blocks seven names at an outside vertex with one
+ # missing contact. Their equality follows in every proper eight-colouring.
+ base=set(F)
+ while True:
+  A=[{v for v in range(n)if E(u,v)in base}for u in range(n)]
+  def qs(V,L):
+   if len(L)==8:yield L;return
+   while len(V)+len(L)>=8:
+    a=min(V);V.remove(a);yield from qs(V&A[a],L+[a])
+  move=None
+  for Q in qs(set(range(n)),[]):
+   for b in sorted(set(range(n))-set(Q)):
+    C=set(Q)-A[b]
+    if not C:return True
+    if len(C)==1:move=(next(iter(C)),b);break
+   if move:break
+  if not move:return False
+  a,b=move;J={u:i for i,u in enumerate(v for v in range(n)if v!=b)};J[b]=J[a]
+  base={E(J[u],J[v])for u,v in base};n-=1
+
+def norm8(n,F):
+ if literal_merge(n,F):return False
+ A=[{v for v in range(n)if E(u,v)in F}for u in range(n)]
+ def cl(V,p):
+  if len(p)==8:return p
+  while len(V)+len(p)>=8:
+   v=min(V);V.remove(v)
+   R=cl(V&A[v],p+[v])
+   if R:return R
+ C=cl(set(range(n)),[])
+ if not C:return yes(n,F,8)
+ W=dict(zip(C,range(8)))
+ def dfs(Q):
+  if not Q:return True
+  L={v:255^sum(1<<c for c in {W[u]for u in A[v]if u in W})for v in Q}
+  v=min(Q,key=lambda x:(L[x].bit_count(),-len(A[x]&Q)))
+  for c in range(8):
+   if L[v]>>c&1:
+    W[v]=c
+    if dfs(Q-{v}):return True
+    W.pop(v)
+  return False
+ return dfs(set(range(n))-set(C))
+def odd(d,triads):
+ n=d['n'];F=draw(d);T=d['tiles'];Q=d['cycle'];u=d['hub'];G=set()
+ assert len(Q)==len(T) and len(Q)%2==1 and u not in Q
+ roles=[]
+ for i,t in enumerate(T):
+  name=t['source'];local=t['module'];M=t['map'];a,b,c=t['terminals']
+  V=set(map(tuple,local['edges']));assert len(set(M))==local['n'] and M[a]==u and {M[b],M[c]}=={Q[i],Q[(i+1)%len(Q)]}
+  if isinstance(local['source'],dict):H=join9(local['source'])
+  else:
+   H=set(map(tuple,local['old']))
+   if name not in triads:assert not norm8(local['n'],H)
+  assert V==H-{E(a,b),E(a,c)}|{E(b,c)}
+  if 'word_left'in local:LW=[('word_left',b),('word_right',c)]
+  else:LW=[('word_mode_left',b),('word_mode_right',c)]
+  for key,x in LW:
+   wcheck(local['n'],V,local[key],8);assert local[key][a]==local[key][x]
+  assert E(a,b)in H and E(a,c)in H;triads.add(name)
+  G|={E(M[a],M[b])for a,b in V}
+  roles.append(set(M)-set(Q)-{u})
+ assert all(not a&b for a,b in I.combinations(roles,2))
+ assert G==F
+ assert not clique(n,F,8)
+ wcheck(n,F,d['word9'],9)
+ # In eight colours, each tile makes the truth of 'equals the shared hub'
+ # alternate across its end edge. An odd cycle is impossible.
+ print('Native sparse odd-selector rank-nine ring:',n,len(F))
+ if 'cone_core' in d:
+  V,a,b=d['cone_core'];J={u:i for i,u in enumerate(V)}
+  H={E(J[a],J[b])for a,b in F if a in J and b in J}
+  assert len(V)==11 and len(H)==49 and E(J[a],J[b])not in H
+  assert yes(11,H,8) and not yes(11,H|{E(J[a],J[b])},8)
+  print('An induced eight-equality core obstructs the full cone:',len(V),len(H),a,b)
+
+def main(f):
+ D=json.loads(gzip.decompress(base64.b85decode(''.join(open(f).read().split()))))
+ for d in D['eq']:print('Native eight-colour equality arm:',d['n'],len(equal8(d)))
+ for d in D['nine']:join9(d)
+ for d in D['arm']:arm(d);print('Native one-leak arm:',d['n'],len(d['edges']))
+ for d in D['ten']:triple(d)
+ for d in D['triad']:triad(d)
+ for d in D['odd']:odd(d,set())
+if __name__=='__main__':main(sys.argv[1])
+```
+
+```text
+ABzY8000000t4+`TW=gkcK$DXE(cxrYQ1GQ3nU1TAV3fxSQvyXacyN~(o4zNEEfLn={n~-)zz2k=@|}fQff$;;`F7ayXxGpf4{l=
+%gviV{{80u=8g91=I;IXcb|p>f9#a`Rt=w)J{^5}`V90L=`+!1PoKKuLG!@3YrbFS2{cWqX-cj5h^Nm$pOHQjefIQ8Q)-@4^OTyW
+)I6n8{ORd4&}XF2M4vQ);Ry^+V0Z$<6IjKco<0M8M*2+jnV-YaSx09bopp59(-BWcJRJ%2cc8x`efInaJwHOvkI?fY^jH?GnZ}}N
+teTc(lQ)-F$GdC1iN>pFo5yd}%};N!hqF!e)yD1KGFLX}<XTs&Yq3mzv1G9<)3_$Ke(POtJN!|gG89Oh0+_!XsAgc(0+bp=LIn`1
+2?S<)+pBFH_VMxIGwou2p5XyiUa;ZZaJd@Rw*tyxYt^v6YFJk#>l78ggU`qCEKV84FCS^8!f?c^0X*oNQ&@M|3CkDf1sIO?f;SyK
+gBBRhP^1j~u9p29Zp=G0JRR0(Scl=4=+*MIn%>CBhBzgQk>6t2C*|>87NjA+o8`3~e$dh1!<F<7!@R@%cvyP4;b#goy8Pfq>2a|Y
+HUWU(6rhmaBEMB$`@cRszE8vI$6@NA0xhtm3&y{?jB5{%d6T+4$<5~vA6F4?i+b)Sire_NO~@`MVT@_!5;}h=x-F^nuTMpX-TdzH
+!@vylc4izO4t)CI?c?41n>Y3s#r)De6TiGBqr99$K7}<poTb^F;I?KmqwN)#XLG;j`%G_hk}EbhX|gS{%%)n{^On>v7BJOoGG7f|
+hsC?$okkv5!_o!NqicBa)!v5%FRypHxyQV@;rvZ3^ta-D`DF*P-w#wbGqX@#-x148$`Nbnlq^spw$}5W$kHdpJTZa`W?nLEpW??i
+nWKV>fR|YCis1<ap%gI*epBLLnQMU8jXaEAV|d`qeTj2n%{_Q-RKR%+)|L4Svnd9h%s4eYA~Q1(crZNKt&xv{Mrz`Xf(|`hG8_P7
+<o(i_z3K^%WB!)cRyf;N%i-Kv^x2(7f!k!^G_|}UCEVg{PB@#rHfOsEOS^!VJrfgKLY1eBJzwnkV$T=vWNd51(9Ahkz5F{Ddk5{G
+F6qj`Ef=eAtb)A1sb6+{ts2>EgIu^KuWfDilu<4Badij#aii)Tnks8$Q+P8f&g7tv5fAW%!whS}8V)ZnsV9uco^>1OYZmM&5DQ2u
+llM-^-upZUKOewGD~p{3nP-8aE2KckeCAM|*4b3d#})3<5uImd333QkF>5+W-f04%juk9`K`4r3pkEX5+u#9dUHGsk?xgV3%zKoZ
+a34<^m7`y0uJcv%o}H*&zsgQ}xk4RlWZuS-B~?3zhHdd2FFeOwjpsa#*_^{=uFYQd@s%2i0-X<hKJfW9Cc`_kst46(w7y=&(SkN(
+5c&x!!Yb3yEjFovB1;Qq8n=CIzr(IQUhHd2Lz`^F+L~jvvCLBqCX+o^y>`cJfwwBiI<k#Tv&F6hb4bJ<3Q~$CP3(9~;2kszu?dPI
+0{dK6L)c`RH7K1KKmxyF(wu)aV3izkF<=vnalAaDigw^#WJ1&OsMuj*6HGa>@)62u(r^OZz>Aj8)O^5^)?tYc5c@m0KsZ6)mT$6;
+n$;9+`qXW7U86!xESS=qE$SbH`s=4t{|m|fE_#18LVtq7H%WU0wDc?ucCy$rif(5<o++r*L{Ugg1>N;))h{%8@Xd#9KjjvLPe}RF
+dDAa8DYiByZEV0413`U+N@u#$!#txi;WI*Cc_~%E-MSn71r96LlMf<`+mZbe`37-b7^2_-3qtyV1+~m1G24PzSl1m%)(NlDgPeD;
+%m`8{54enE63hOOAU>TeqAM#r0Jy3g2(oAm3=Jf^Pbjb@$=iSe=bt+0@0!E3O@8Bk+Jf!el$fSZzJhoY`mn&cExH?j8NS?qxW5zU
+ztL9_zn9*iVc=Ue->dm%4W#GWP50}F?Jt&$Z#bwlFJK-6#)vUtgkjfowIj>mK7;!V?lZX0;CeeczC6Z&F=9*@dpJxz#(*(mOc-$;
+&+l=a$8{dpd0gjlUBLN(^8x1r&PN=NI397l&*Lf^oNyPv1hksT0A2lp<jfuZOM$6&`=3VBw7T<qcf7UJVYZ|59qhMvY`Rn94pb}O
+B9d`06=<UWNySYs+-(zNt_7Bb)z438eLq9AG((gLf~+7$njt`cCSdn%0G<dVS+A4(p|Tk;`6QHB2{Y>jMitp4JC;R6;OHsH!@|a=
+S<K+G9l6xl5ER6W*>e~PBS(G&iqDATOzKAf5tz|*PF~H>pNWnEO4-dN@R$(5lBb0pL14)4EUb<jua^rbDkX>o*|7BGNe05rjvtSH
++8~r9u<i|NAVQQT*~*D`kaW&Y&{Onk10jrJYoM_@y28TN>Y(Yey)>2BnW$<=AW2NXDMLmHs)@7+Jw3UAR-X?G(DbrOM*NYTSZ4+P
+cz<XE1XKHbR>Zn~fTu(neXN35SR^&%{S+4?i+bNZy#L$n+nYCsPIh&jY#FBZBG}Jvvc65FuSK30Wbn5nfOAq)sLJz_ltU-`N_8@I
+^YGXEyT^g@4u5?dj^Nbo!{aUO@vZK)yLGqS?H~T*_V@q%hu{C}Km5<9hx?mfK)Js=DECz<_j2LZmrT|wHHi4qMCDh_QcZwrS=4-s
+KJUVS39()p|3ZsohiXyFa!!37k*H)AEmB#BOqa9sf{kPy+!mJn9#{`hdRVctbXO$cUWFoXjdYtxHOD{m(nQeh(N^6lc3<~+?n1I7
+oF43FiQ@Clj~S-^5w9dT*(!}tYQ6-%(rkn~DEC3R-*lUld-!jbr2G4iKi?5VWbpX$?N1CH8j+7I=0mYbtQ8E`y?eO-{P^}$1|`;z
+3-5qO#iZxU=Gke`8wS4J@a=|gH~jks78#z!#Fv&K^d-eVUtqR#ym@&v7%>m+Umh`^!F(p}v4(ie>oK3ld>-?8%;z!RDYIa}d;!nd
+G80BzmvB7cc*601w8juD0C<hz=ggzS=rIP21Wy*{EzVn<w>XdWGFUHz^)h&0gZDKdkE?P>jjA*Bv=fA!V&W<a#+5MD@RU$W!GSrC
+Sj2NoAoyI!otrK73^M)GAgcvQQwW+v$jVO7cevi!Kd#c@wWI@I(^sLWOXB%ts_9w|R=Xf{aVK$0b(-H=JY_|O=48jr$jn9LWyO2Y
+??C^H(OuA+fNT-}!|4fG6eQ>(E<S8qhM3U^EjEROsD3T^ZIt2wi8R1q5K350j{iv{QfHyKD{(@M&|*ZTyge%{L^AdS50Om(a?nXA
+k}h~Kyd7B^?TB+3tQ7&fP!%@(<`*-9S8OOQH;txBqh%1J?nVQyP<GkTj5!LP1jCkb+5|SWVjl?K3knj}=l3M+<lv{CqfsgGgI^%P
+Tx(bd(hkv80YO)!crZe7k_o6U^ahT<h0TeRIS|lK@lr@P5gj4G4==W!Y}aMmYd3~dNiZ#PI-I1ZFrKp!yr&g0y#6p7CtCMTb!9zG
+S5Ra8i;c>K&hegkS_LQQq1e6;0z?-GCeotWah(kvD2Twhp|tz?5=#$>{q_X+{65A=l3m+KJ?2?%XJAfE)<;U-t4_%~A>zCWiDfs3
+zh=C{Gc)WqLwm`*Yfkm?7%!B-A1Qf9O5RFJ-cF~0*0=hUSKz4c@`cuSaW&gqLk`<AtLihCe3@z2TBS=?W+lJfHll^6FzFhG<g}7X
+cqYuG21}h6d0E@m`F6JIyTsAl3&$|AEn-knP?Wf<$M(g-L<3UV6X2Jf&mP`pjr<SZqmst1CGA7XYnW;$l<+^WM>ST0kvzj5QOo32
+0n?Y|p@0>dKb7bhS7e5&Tuslb%n6W4KH*<V_;m30aFR<bsrh0U=U8k_oKdU=3h!Z56;EgITHR6K<*4s+vcAhsZ;s#Z%vtf_u$@G-
+X&5;cjvcq+*y*2_jX#HDXBg7+NC=3PJp_e0h@TO8UAbh;IR<o(UES-N379WnzJU2cG02;=$AuG%fu5hUWz$W#Zsyv_qp1z}fMYRS
+o^<6{e$J*#$Km|kwS)Bnrqh_%jA_zEg5BKZBUriSSv^Ap+=WxWq9iy0;iebSKLs?GUcxFidjoVX1r-5}g->XYq&t%4DNSA_#_6?*
+##6#ICs<}in8FhYON)@y1Y|)VRuFxT;1y!eM1A4)Bnf0V+z|e?f4TBMft5xadw$gn>i~1|<z(qbm+*Jb4hlGSMl|e3hY|UX;C~RW
+LoX5TWQq&$b`&;5OUd$668x)Bjhq<p=&^f<Ty7mUiJV5AxR2H}8hSlTPig3WfXFLQbHtlt*y-p-+zGr<#ec+}x1_}RDQN`b&UpCt
+;JgtZP7?PL_9ztwExVgBKs-r?oPWGe1o|5Lq{Fy@Bqr0wF_vvRiNb|$qQeq)Si%lV*kK7fEMbQw?68DAk0tEzJslkP;J63JJvi>c
+aSx9B+xeb$Ii5)Sp81~q=zHpNxuCa?KbBTOUsZu<JFS-bYt)Hum-UQN;{NO^tZUqRU!lQzQ|gVtqOXNvZm(@$FPoWFmkS$Vm|L$m
+54)Vy2{mWeN{n@_)3gT+rgan7s$x%edu@jod%J7|H1@}#igU!CN;ib0bgA^LVJhpf4a{n3VvD{99u-BUoU^U!O&h$S<tWIJ#&H1V
+*!)K}g~Jp}(N^O0QMs}NC;*Cj(q7O%$xCzUuhwHJ2Ez@F5(-ueP@?!AR?~3hY=c~4r^*6XftMZ`yIi~4Ba64A0(x97Wx{Pg-o5?v
+&6_aLyr1s=k82bE^~2};yHB5P-@g0&;eYSQ8X2izDKqd=urx0=lggv4@rx;Id}>LTm5!U0fomNkomUrg{n6LT8(&h(c%?S;_HOm3
+h?bsh!8$DpKygzFR&p|Z*<98a66&B>stlkzC<&1&SoWx3Y^%~OMs)>gJA`WcvC#>t%~PpO(3@E5@Cy-<mkbrL0X;+^7$YT@t*9ML
+h@g&EbjLGpQ+&4tWz<qp0Q80^!BN)uC~G`O<DVXWetdV=65!J^Tswoo-Mxs|HcS|Yewv7VQ9;gqVO~{y*D&zymT$LsYCtsKZuxfW
+cNBlPBos`l%^_k0UP>u7XaH%@IgmR5)e?_{q*_!YK#4+7FTULZ^I+lP+bsj*o)oXXt(%&#M;~D-kF-UTu2e7QEJi%3krDX}8&(n@
+OEtQzXv3!qluA)SDR*fwkCC=qn9pE7gZWH2r=Y3iv|7w-F)w0!v@Mkmu3PxDRoP%3rGk)yMYtLe(f}h(SAs9tm9EFA6^qef^joRU
+t<>gu*jixR7)FbL3c`*&8jKbr5_c`a0QkO$`y%d(xG&<qi0c!sPq;qe`h@Efu21-#9@q7_uE%vfuItC^2+KgHEC`harLrJZ7PQI&
+?Je-$0`V;{-x?e@IBsy<<q;x*?ug}68ywOaEL8-L(84sy5S9$CvHB~K*c3>5;9_)ygIUk`L=1yWMXyld*lB*zzoEjhPUqTk!M+B}
+so@)0DX6wA2f1uK9M^l4wCX*&bwO;&j+=5;yZy@v){_<sUn(v&)NoVOa6Qqik0N(hFLHN4=xGQYHDJzKj#6kea6<<4Si>@r@r-5>
+8(fEmYdvy+ITM=n%mf>jL5t8y6P=!%RetO?8U%#Ihyk5fx{RW8MPwrvYo1aB)s@<+sT3=PM(#?bJdg6Et~7gdN0Ga)xMhU8`SXYS
+?2`KV{{7wK$G?5J|Nb`9V|DYVVT;@4N>>t-#XDuVeHDb9l4t*I&ULC}n(*u?PyS`6CqY-*DK7bKH-&GtVe?DM=W816S@iK&a+`Kz
+pM%ZL7cIqcUZCG`5cf*)ZP#p7u;FQ52Y|(9*-iewMOrosWUZ7ASoJL<GH2bTw<M+44S_Q2kt+;)ei5fKEvHg}iJL{>xRxx~7g^9x
+WWgi6?28L8J23b4V(wVNe=K6Fr5JxKrGW|z$^LN*;vUZHuG9>Yip=CTrrWp^+Sp6YLUh($<(npv*N(w=T%Sx<pUg1Q#DsmwA_a3v
+p$;7YJf4FkevUWmQFf?!-ed8-J5;vT5TM5%1Kh5Sz1;?JW>PYUg=p-nD{G>i^qWI;8J!hBz8*v4^t^Sz5ngtLmo37}E|lSQx7Kr@
+gqSr8RnKG17J~f|9r2Qkm0JPN(@=?i*|jDtTXQa(a;`V5nb=txZE50mE1D&-Nvk%XRyg&fAI)k9hS~Bq1XOz%E1$oY(gC4+A#~bO
+u7`A2;%^WHBW=ljwJ(s5D9Kg;g(B^^|B``4(3T#-Bw%!Cpkzv0+bA|kM?S2G4Ra;zKEmFJAbF0(kuXFj8`Z-k%0^bl7E_AnL9mch
+(odZWTINTMhq3Z7R-Ps3^jmU{M9M32F)MNiD?5Ny_V8xerg{K?)7}01+jk#7{DlJZDH9~eCJ?U}k8^#2^eqZJy{O2aot2#~j{G@;
+nN7v;{SiOiTHw!C#83Kd0)Na^J>kD;sL!au82cQdKNp1dT+{^R+zMKIo0VMHq~z?TBnF{61|c*Cp)m%bF$SSA2wgD<T`>q<Ia$`o
+VqS~+EatPA&tg7{`A${La+uHIIa?L9d<i{T4@rt+0iM1JA$s;uAH1)%+o3<E3jA^8i#1g4S(kvHwUD3juP-9>=L~K7#YX^bXwxT}
+s+v~&*A=xat#(pvz3H;$Yb^(cMU2PkO`c{Nq(*c_SaPCfRzzP5bDQp-Lz{j!ZTf)Fy%0KT)4f7h;>rxn9VD@k+(||h>4-Ty4iS=W
+#vLArqi>X~jU=4s&>>rVA=F?}aokZr;15Ul1VDEvTD7F;Bh|)BV!D=|%;bnMMS<qbn;y?-ph|02`2#IM_GKK}^r20k<u<rR?9UO;
+{PJ7`aba{_W-0=t*Gch|2TtI3M<Qjb9dZjP)6z2QXDGOu``tCVH?MEmlxVbtnj@b1R}g9r2;B>zqfisE+GNd7($idmuvI9Y2Z=uD
+N+0YV0mcd4y*V$p^m-DB1kJj~uniBxJ_|M)G7Mg&FB!$$2}vj-1SLaa498Reydl!qB2^){!XeBeKk$ef+)(@wY7U|1OrhrDScoIA
+`I0Ec7ZcIkV>w?!U~?;N=gc6<a7M78-N>Yw#YN7#CfeO$Ov~(_CHeH1$K1}~u?2z4^rg@Wi|i)A(u(Jr#%FB`g-2lXS5Y_fz}(k}
+xzqAD7Oh69)u+^-ad>+!G#R*r6}=1U=fjyJ0WL;Ku`UDYo9uoF87?)qO4PC}ILGH$iJTcjhI_FmmdctGm)s$9Fkp=$X9Zfs6KiyC
+?Mno5Cw2-hn&a_aR&=NmYLkjwE!IRXtci!Ehod&A5_FDIWaDBhBMnl!Nz5}B6+7x?9)Zoz6xh5O*SuCG^J%d^W)b_tWW-pS;Pc~$
+x9_C@knu0N&)d<<Z7=BmroG$F?ag-W-fO8`$MZKDYUR;lbbE^3w2IqM@tUXgQrkiY^NM<@EqkaHkZ6IzDG)HTt+pq6q>Wp4evh-2
+2*ejqX8qj$Wfvjuh_qv4tQ~#IY9!l4rfuYz_bcnr{3&;Q;^thxeZR8Rg7KT3${fd)ac43;f-KFD3W!rLE7=7S0np$K3r&5g2!&MH
+4rxe6ZL>P`Ka&k7EL-a=Myt=ywO+X1if(bW!u6$UJxTm_Qng-}LiSR>-m=!f@WD$F#F}ZxevF9O%<m$0t$^Ndd8x!^me77pBT!L*
+pBI#yk8!o~3d#dr){TTEzX3O$(+EsN>oUsLqza0UKYqA>`|%TGD}K+LhoA25Ni>@Yqg3?#$DandEnhDee|&$)Tu1-hLk4@I3|1<j
+KHh!0d;H(K+fM_ceY(pknC^|f)j6;9-~RDG|K-2_(6jQzO8)J~yFYy<ML$qjY*FqhsfP<BE&Khk@=y0ae)#@}tqGWGtW6+2wh!Iw
+paTaTXw!i<{$Hby^?F}p_eJ%wUVxBZ2bq()*<2?xGu_NQK?ehQs#USq+e^A2sX2j+rh#lN-K&L6=j&jL)?D1Uw}XJJ`&Zm6S~MmF
+RX~eECXmnCn7}tFW~S=jY@`kJsEA?zpkIvomvoOdRPiO8=<TduOFw5(!Yai}3EXk1jZt+K?Q2xMG#XipuF9o35T?=>{c2RjNErrf
+iYCV2xZ87&Q&|C9=w4`=?IyZcksw7v9Cfd9@u7PiGS?w<J-_bNom9RyysVU$h;}DX$X1lEeG{-cmYddP7udu5;sA@&CUeixyJC{a
+Zh02VvpAl`@hlE<Ea(x>;*jdYvpAl`p}qyr;(3<9vjk)|@hkzc5}<25OW;`oGJ1HH$g@PAB`*8rA@O~GbBll&6231m*$ODUhIj;?
+ESg1fJE)dMY%iiYL994bnK=crb9rSAudLyfHN3KhSJv>#T0Urbfh{kv<ps99z?K)-@&a34V9N_^d4Vl2u;rJuyug+h_(TclY4<*q
+igQeooJ1jN2v3MT<l9ZRS~q63^_%AjPo-;w(#Op5z&DxgR1Wlzi+tBwmi|`jz!yT*Pvy~{a#0C&j)kf-_(#D1oND()wApT%p~w9C
+&HVd$3k^HwyHE1pCBJ>lS3lVj!_}=Zh7tGMh*9Q29=yYR4)ZuWYpJo>N+XpP96bM-tu^u(Fyema&dI~?`2LIY@eS@b{QHaie2eoI
+=iQjMA28B!kMADe1IEPbJdCu?dDIvUMtZIu=X;#*alYsC4t&Oe(Kv7#r}15n-#x~FF=9*@i5!8RI*02Wu6MZJ;d+PbJ<fZa_c-ry
+KHzx3@qptI-y^;!9{s@hG)9ZjVe}XS#)vUt#QmYeh<S*zd+<&VuIa%x{UAvgj1Hs6DCZ-_#3Rpd@O%dM8Qf=ZpTT_w_Zd8&Dfbfx
+^%nPA+;4He#r+odTiow(ox^nw*EwA0aopp$ACLDu^6v+n4>%uiKHz-B@rdIQ#}mFMeD8S-n%6mx7Nf)HF;Z&)gYyRG4bB^!2k#AF
+z5(1fIDB{G_k^+Mk%W&tYK-(e9@j@)A8~!e^%2)cT%T}0;e5jRg!4U)_c-43@dz0!Ldc3F{y?zpIk1ZaUJE~jl;j9x4PZ+EC$yR>
+wUrcRx`U5#tSG9Op$G^cM=w@5C}ajr(UaseuC9*UY@$Rs{(Y4B-#y&tNVogDA09s6e!Ba3_wF;x{qEKb|9<!H|McG?^8fho{^uMX
+$8L|SR-T%w;7z%GUk^Aa!ROal>aVUKU!1Kt5yq<8!<#uGQrt>}e0^a_rFl+Ct8~)o5=jOzx<*0?3`Pkk5Sy0Y68YvLo``fi6l#aj
+pP^9a(Vx>r?W*0=W=@e=ZMF(ErU<YC`Zdt60lIG_u#RB8ZSh&jsH;Kq6iB)n1SjcBs~}ZC$!>v6wWaf|JZtMtZ5g)eDWuPwAaAjv
+U$IdHG*z^xqBN6ENvBB3TnqCjNJ5Jgqz0<HUkR0M!*w!NC#zj1S`5|NN~SVHwa$6Mecf2xmuzS08l3G?NlE7<E~ri^$PW3&4jrDn
+q&T47D5GXT76Zj|OBmA#@S)^!2#6bw4Wr=lapl=x;mE))T{ETsI_Rq4p@1-1_XUqs(J`$mfX=3W_OJj`P)8nNT7p&VK~M#QoH%8i
+M6qddE?Fwrff6{HJu}ky$_S{dgu1Vipw0F3J8^Y%QXU8O@U>)YTQVy~B#|R=I|&walr)|yg2Q2BNt`u>T}c8ikiy9O<}+fvm2!fq
+f?-wS#t4>!B*|!5Lrx8#te?>#g>@?sJVwTG%ppIbEI)9|__4|7xK%6u6n;H3i)GUV)66`UO)eIH$|20XNMWwjyZl;(Is2N0x}tIY
+PCMP*e*7???Awpu3~2b{!~Hj(Km7EK3EybljBblF|44^#0pw6hM2^XAi}<#v!pyb8f5+lzk#hkNZY{dPX-_K^nar3axF~8cZSkNL
+Oq!V`zy18-;r{mB$Gf+WH*fwl{M=oRuG^!eYJD3IE%hL5FNv^;W8oxWvxk=YBDK`#(oVy;m4}vkftI>LDt;Ah^@^zcs<qTj6%}Dz
+VEa2%)UxO;EftNR+!zUF##mRVsHz}Ew?|9uRHdlCNG&y8Pf=}Ysg;V#Sy5OP{Uj|_RMZhyPHL%44{I$oj9RLhX{mDYp`{+e+@Ynu
+8ZC8HDE)P{R4Be{S}I5dYpENxI4C$nQD}yuzzXGZV7JROodP11qrmJOyFlRzPt#SyZFi`u2X%Xi)UDY|#vH2Zm#V6^Kxh?o(wO+s
+QeEd;c&Mt^RaM<S6uuaB?G}paFG*Ep9SS{%S*`SE`&4ybR8&LhV6soXP@%GGeNki!_(KINNCT}@vdlPz4;g)5h^D&jOyy)TGv=>Z
+F(zOkD+RUU4<j5~Nl26Io6!R+qWXv&P+@CLm8+7hYpRT1wWd011V+y^Rk`@kR1aD1&{SWcrrJ>{kSl4bp-k~hldiC)O0n>YBFz=W
+eJhIERuqG+LXL1(6i=-vI$8y4j-V*iIY$TQP-Vq|$SqBEIPt^J-`%|F27>jscOQvdF%z8#$w>BE%NyHB7(=F5ofJ091`Frre^rTJ
+W2)Cij+Z2NRq0%-Sy=OwtCd`<X_nPmUR6IyrE29+ttL<HNtc>ef#}!Jd?T%CEq!S#O=&YNshy4_X++cXp_MeDR(jApEvS_SWM*kU
+o9RA#+itF;^@LfP&OAM5l76$1b`u+EHuH3vU1>CuJ~O7xlysL?n#(+`rIpSyPh)ANt@v4*%4T{>D=lS58cIJ)E19R0xLNv$KQmoq
+o+i?-r-huC27>gDuPFO?N7}KT<PonX5SvMwaGYfQPV;>IB#C#Ly?d>E-Idf_<kzM}vhBns06izIrp9grTenhPQzON7mfE_Wy4p%n
+or_rZ`YEOTiPTXyO9`!0K<iXbJ8QALnxa{yVD3%5)Uy=JR%)f4rB0@;6iG>mtWq7Xo!V#`sf%%zk~m30tWpg_om%J`DS~4P;O^8v
+H%syJvy{G2r|69-d6H^3NxkD#y4t2hB!h0xlC42mP&T;e2*K252M);{<i?>YGY<7fAzKm`$wG7H#^l*aN;s@RSx_B-u}WkzLy3A8
+HGo(g>`Ute4tVTghw`X>luGt~7W}y`D}_fI>2;>1c^a8me5r@TVkh@Js{}i)vLl6x=vm3eF%~CrQZ9)L;jl4=A}|rVVoLltNpEF(
+RfIT>vk<Y6EGb1S)RHNn%f(!B$)KJJxy*{ZWXPii>B>2Bx&=BAM@i49B4@EH4x-&~js!)zUXO|8k=%EIE@cm%&;?6}ML5ho<(Zb{
+E3FbKGyj>!e(%}A=fGwhYdIw6F@GfyOffL=r4Zx{L0PAYESQvtf0p11KS45@DiR>2ZzAQ|64<4Yj`ZYYjO1q&@sTdzCK)955bRn(
+R3)O*fJP*RDUzK=G0v-!!^_&E$ZdwS%S02nlI5IlH8f2WrBjGRpu-~h1v;leD1s^?WKcqxGQukoNkIt$Qv#AsS+*d-iS<<r9d@7_
+Ob;yGo9|K3<c14;QF~!JGo<M1l6G4}x=1rSB{Er7LG!hAW6W8yB+aQJ^Ci-wd&R;Zw>)9PAO{$g;F^3*qIntfvaKgWMxi<x6quy+
+w43BR&TnEBKOrcP$*+?)nG0nX4NM*j6mh^|VnU3<!}Y`hXjy{@b6oA%bB!`Ij*$Xy5O-jJ_b{9$2q@AXG0QP*VrM&(lh!j3Qqb4X
+v8<zl)R<-~AQ4$pBpk;D-5^|X6*^T(DjjUGko3B-U53a!T`8mu`%|{ah)iTqbIwRrG2@Ex)6t%YutWLKpnT{*$aZc^GZG~L<>({^
+fQgpKHck}@B}t%w7CA%}X{e_Yof7dWQz=M97NUB-oJg98NF0Jdf)D*<z;#4girnJpo1sVZqI7Z>Orky=(<(?=iXcja7$U@+Kn~T>
+qR==k6wxmzo*fe&^c}CInx5xmDn$$vq_Pv$lvh*{Sdu(K6v4t&1wti4O;klh(PGbXB8aFW1{wNBM1aUlo<c++2>$s3{y~wA*ix1y
+ANt82*Ad+)f=i@to=zv0RJuZ$K$|jlSr#`swycSeLpC*$a6qU^xAm@)Y4VL+!Z0NGS~5lxU4ru22`S<d<T+U6_T2-y4K~s#zNO}=
+zkK`4{{uf9`V)j90RR
+```
