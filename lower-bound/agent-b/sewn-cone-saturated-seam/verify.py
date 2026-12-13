@@ -54,10 +54,12 @@ def scope(kind,d,left_certificate,right_certificate):
  assert len(T)==8 and T<=B-{a,b}-X and K(T)<=F
  assert all(edge(v,a)in F or edge(v,b)in F for v in T)
  cap=6*d['n']-14+int(bool(X) and edge(z,next(iter(X)))in F)
+ m=sum(u in U|{z} and v in U|{z} for u,v in F);cap_local=4*len(U)
  if kind=='quot':
   assert len(F)==162>cap==161
+  print(kind,d['n'],len(F),'seam capacity',cap,'excluded')
  else:
-  assert len(F)==164 and cap==166
- print(kind,d['n'],len(F),'seam capacity',cap,'excluded' if len(F)>cap else 'split unresolved')
+  assert len(F)==164 and cap==166 and len(U)==13 and m==54>cap_local==52
+  print(kind,d['n'],len(F),'local old-plus-apex',m,'capacity',cap_local,'excluded')
 if __name__=='__main__':
  for item in json.loads((P/'cones.json').read_text()):scope(*item)
