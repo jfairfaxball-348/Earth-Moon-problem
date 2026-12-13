@@ -1,4 +1,4 @@
-"""Replay the sparse cone colour proof and the pin-seam geometric bounds."""
+"""Replay the sparse cone colour proof and the connected-seam lemma."""
 from itertools import combinations,product
 from pathlib import Path
 import json
@@ -45,21 +45,14 @@ def scope(kind,d,left_certificate,right_certificate):
  X=A&B-{a,b,z};U=A-B;V=B-A;F=E(d)
  assert A|B==set(range(d['n'])) and len(X)==(kind=='quot') and U and V
  assert not ({edge(u,v)for u,v in product(U,V)}&F)
- assert edge(a,b) not in F and {edge(u,i)for i,u in product((a,b),U)}<=F
- C={min(U)}
- while (N:={v for v in U-C if any(edge(u,v)in F for u in C)}):C|=N
- assert C==U
+ assert edge(a,b) not in F
  S=set(left_certificate);T=set(right_certificate)
  assert len(S)==9 and {a,b}<=S<=A-X and K(S)<=(F|{edge(a,b)})
- assert len(T)==8 and T<=B-{a,b}-X and K(T)<=F
+ assert len(T)==8 and z in T and T<=B-{a,b}-X and K(T)<=F
  assert all(edge(v,a)in F or edge(v,b)in F for v in T)
- cap=6*d['n']-14+int(bool(X) and edge(z,next(iter(X)))in F)
- m=sum(u in U|{z} and v in U|{z} for u,v in F);cap_local=4*len(U)
- if kind=='quot':
-  assert len(F)==162>cap==161
-  print(kind,d['n'],len(F),'seam capacity',cap,'excluded')
- else:
-  assert len(F)==164 and cap==166 and len(U)==13 and m==54>cap_local==52
-  print(kind,d['n'],len(F),'local old-plus-apex',m,'capacity',cap_local,'excluded')
+ m=sum(u in A and v in A for u,v in F);k=len(A)
+ assert k==16 and m==82>(3*k-6)+(3*(k-1)-6)==81
+ assert len(F)==(162 if kind=='quot' else 164)
+ print(kind,d['n'],len(F),'left connected on both pages by',m,'> 81; excluded')
 if __name__=='__main__':
  for item in json.loads((P/'cones.json').read_text()):scope(*item)
