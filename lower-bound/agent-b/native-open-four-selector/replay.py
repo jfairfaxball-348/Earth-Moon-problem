@@ -37,11 +37,19 @@ def main():
   assert all(w[u]!=w[v]for u,v in E)
  assert sorted(x['name']for x in d['restored'])==A
  for x in d['restored']:verify(n,E|{e(p,x['name'])},x)
- # The four actual drawings above prove no comparison is protected.
- # Every pair of additions instead gives a 59-edge graph whose
- # complement contains the same old 5-cycle, absent from Paper 124's list.
- for a,b in I.combinations(A,2):
-  F=E|{e(p,a),e(p,b)}
-  assert len(F)==59 and all(e(u,(u+2)%5)not in F for u in range(5))
- print('12/57, exactly one of four named colours, four individually drawn restorations')
+ assert sorted(x['names']for x in d['double_restored'])==[[0,5],[0,6],[1,5],[1,6]]
+ for x in d['double_restored']:verify(n,E|{e(p,a)for a in x['names']},x)
+ # Only T_5,2 in the known 12/59 list has a five-cycle.
+ for A0 in [[0,1],[5,6]]:
+  F=parent-{e(p,a)for a in A if a not in A0}
+  C=set(I.combinations(range(12),2))-F
+  assert len(F)==59 and {e(p,a)for a in A if a not in A0}<=C
+  assert all(e(u,(u+2)%5)in C for u in range(5))
+  # A rim+rim restoration leaves C5 disjoint P3 (8 active labels);
+  # a bank+bank restoration leaves two cycles on 6 active labels.
+  assert len({u for f in C for u in f})==(8 if A0==[0,1] else 6)
+ for A0 in I.combinations(A,3):
+  F=E|{e(p,a)for a in A0}
+  assert len(F)==60 and sum(7 in f for f in F)==11
+ print('12/57: exact one-of-four; four single restorations, four mixed double restorations')
 if __name__=='__main__':main()
