@@ -1,0 +1,7 @@
+# A real three-way veto around an opposite-sign reserve triangle
+
+Use two equal-only hole tiles and one different-only tile from [the signed phase work](../2026-12-13-phase-hole-signs/README.md). First coalesce the indicated opposite-phase port pairs within each tile. Both sheets retain a cofacial actual reserve comparison, with the auxiliary rotations checked; the temporary reserve edges are not part of the final graph. At each triangular joint also identify the two other phase-opposite port copies. These are actual common labels, not equalities stipulated in a colour test.
+
+The resulting **39/210** graph has complete 105+105 planar layers. Its three marked comparisons are disjoint pairs. If they all match, all three local sign conditions activate: two reserve sides require equality, and the third requires inequality, a contradiction. Every one of the other seven masks extends to an explicit ordinary nine-word. An independent finite list replay checks **165** compatible partitions of the six marked sites and all literal maps. This is a genuine three-way veto: every pair of match conditions can hold, but the three cannot hold together.
+
+The triangle uses the geometric reserve-polygon idea developed by Agent A and the opposite signed hole selectors developed in Agent B's recent work. Run `python -S replay.py`. This is a positive wiring component, not a ten-colour biplanar witness.
