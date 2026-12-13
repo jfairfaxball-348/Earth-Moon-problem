@@ -38,12 +38,13 @@ def one(d):
   r=tuple(d['reserved']);assert r in F
   w=d['before_word'];assert len(w)==n and set(w)==set(range(9)) and w[r[0]]==w[r[1]]
   assert all(w[u]!=w[v]for u,v in F-{r})
+ w8=d['word8'];assert len(w8)==n and set(w8)==set(range(8)) and n>7*3 and all(w8[u]!=w8[v]for u,v in F)
  assert all(any(f in F for f in combinations(S,2))for S in combinations(range(n),4))
  from collections import Counter
  sizes=Counter(d['word9']);t=sum(c==3 for c in sizes.values())
  assert t==d['minimum_triples']==n-18
  if d['full_nine_core']:assert min(sum(u in p for p in F)for u in range(n))>=9
- print(n,len(F),'minimum triples',t, 'full nine-core' if d['full_nine_core'] else '')
+ print(n,len(F),'exact rank 8; minimum triples in a nine-colouring',t, 'full nine-core' if d['full_nine_core'] else '')
 
 if __name__=='__main__':
  D=json.loads(gzip.decompress(base64.b64decode(Path(__file__).with_name('frames.b64').read_bytes())))
