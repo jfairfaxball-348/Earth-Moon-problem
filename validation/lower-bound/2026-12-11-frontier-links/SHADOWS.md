@@ -131,6 +131,14 @@ l + (13 − l) floor(l/2) + floor((13 − l)²/4)
 
 is at most 34. Thus l = 5. The eight remaining vertices have at least 15 internal edges and at least 15 edges to the pentagon. They induce a bipartite graph, since the same shortest-cycle bound on eight vertices gives at most 13 edges if nonbipartite. Its sides have sizes 4,4 or 5,3 with at most one cross edge missing. Take the larger side and a vertex on the other side that sees all of it and has two contacts on the pentagon. Such a vertex exists since at most one of the eight has fewer than two pentagon contacts. Its two contacts are nonadjacent and both avoid the whole larger side by triangle-freeness. They give at least six independent vertices there, and the two isolates finish the proof.
 
+### A single seed at order 16
+
+Even a single 16-site nine-critical parent has no biplanar lift with separate proxies. This statement does not cover join trees with multiple order-16 seeds.
+
+Write m for its edge count. Gallai gives m ≥ 70. The cone has slack 74 − m, and each shadow costs at least two. We may take m ≤ 74. In this range there must be an eight-clique. Otherwise the independent-triple argument above leaves 13 sites needing at least eight colours, with at most 50 edges and minimum degree at least five. For an eight-critical subgraph of order 10, 11, 12 or 13 the respective edge minima are 40, 45, 49 and 52. Counting five degrees at each remaining vertex, discounting possible edges among them once, raises the respective minima to 52, 54, 54 and 52. Thus the complement is triangle-free. Gallai's decomposition again makes it disconnected. With at least 46 edges it must have a component on 14 or 15 vertices, since floor((13² + 3²)/4) = 44. The others are isolates. The large component has a vertex of degree at least seven, whose independent neighbourhood together with an isolate contradicts the absence of K₈.
+
+Two shadows are required on that clique. Only m = 70 has the necessary slack. Gallai's equality case then gives a single hub joined to D₈. As before B and A ∪ {a} give two eight-cliques with only the hub in common. They require at least three shadows in total, which is too expensive.
+
 ### Labelled challenge to the proof
 
 The checker independently reads [Agent A's critical-bank packet](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/df42965e) at its recorded SHA-256. Pinning a literal eight-clique to eight distinct colours loses no possible eight-colouring. The checker searches all remaining choices, checks the nine-words and every deletion eight-word, and computes the minimum local proxy cost after each cut.

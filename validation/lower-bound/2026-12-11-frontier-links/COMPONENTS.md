@@ -57,6 +57,21 @@ For clarity, the replay enumerates every component partition of F compatible wit
 
 For 0930 they leave one pair. One layer is connected, the other has blocks {3,4} and the remaining ten vertices. Since F has 55 edges, the connected layer is a triangulation (30), and the second consists of a triangulation (24) and edge 3–4. In the first triangulation the neighbours of 3 are exactly U = {1,2,5,6,7}. They contain a five-cycle in the rotation about 3. They can have no additional chord there. Indeed 4 is also adjacent to all five on this layer since those edges cross the two blocks on the other layer. A chord would form a triangle in U together with two ring edges. The triangle plus 3,4 and a path from 3 to 4 through a remaining vertex of U would yield a planar K₅ minor, impossible. Thus on each layer U induces a pentagon, since the complement of a pentagon is a pentagon. Vertex 0, left outside F, sees all five sites of U. It could see at most two on each sheet, since its contacts to a triangulation must lie on a single triangular face and U contains no triangle there. This excludes the last pair.
 
+## Iterating the contraction
+
+For a set S with d(S) ≤ 2, remove up to 2 − d(S) vertices from the set to be contracted, keeping those vertices in the graph. The remaining set is connected on both sheets by the first lemma. Several such sets may be united when each new one meets their union so far. On both sheets contract this union to its least label. Suppress loops, keep one instance of any repeated edge, and renumber the remaining labels in order. Test for another contraction or a final obstruction on the new simple graph. This argument uses exactly the same vertex map on each layer, with no need for the same spanning tree.
+
+[The additional packet](projected.jsonl.gz) records every support and omission on the labels current at that step. The [checker](verify_projected.py) reconstructs all quotients. There are 40 one-step proofs, eight with two steps, four with three and one with four. The final contradictions are 36 connectivity, nine common-isolate, five Euler and three link obstructions.
+
+For example, consider [the original 97-site contact repairs](../../../research/ai-agent-b/2026-12-07-pay-the-private-rim-triangle-budget-with-real-contacts/README.md). In each row the two 12-site sets have 58 edges each. They are disjoint, an edge joins them, and each site of the indicated seven-clique has a neighbour in each set. Thus contracting them separately gives K₉. These arguments do not require an eight-clique in the input.
+
+| Input | First set | Second set | Seven-clique |
+| --- | --- | --- | --- |
+| 0919-97-554 | 9,13,17,18,33,…,40 | 10,14,21,22,49,…,56 | 1,2,3,7,8,11,12 |
+| 0921-97-563 | 9,13,17,18,33,…,40 | 11,15,25,26,65,…,72 | 0,4,5,7,8,10,12 |
+
+For 0918-97-569, the first set in the table and {9,13,19,20,41,…,48} each have 58 edges. They meet at 9 and 13. Contracting their union gives 76 vertices and 447 edges, three above capacity. The packet also excludes 0920-97-566 by Euler after contraction.
+
 ## Replay
 
 From this directory the following checks use the Python standard library except for the optional source comparison through the repository inventory reader, which imports NetworkX.
@@ -64,7 +79,8 @@ From this directory the following checks use the Python standard library except 
 ```text
 python -S verify_components.py
 python -S verify_contacts.py --tail
+python -S verify_projected.py
 python verify_components.py --sources
 ```
 
-Use the optional `--queue PATH` argument on either checker for the saved 1,025-input queue rooted at PATH. Together with the earlier link proofs, these checks cover **716 distinct labelled inputs**. Rows 0930 and 0937 already had link proofs. The crossed 65/371 and 91/521 conclusions are separate from this tally.
+Use the optional `--queue PATH` argument on each checker for the saved 1,025-input queue rooted at PATH. Together with the earlier link proofs, these checks cover **769 distinct labelled inputs**. Rows 0930 and 0937 already had link proofs. The crossed 65/371 and 91/521 conclusions are separate from this tally.
