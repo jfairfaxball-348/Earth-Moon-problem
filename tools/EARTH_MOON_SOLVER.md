@@ -47,7 +47,23 @@ For unattended work, use rounds. Every unresolved graph gets a short budget, the
 .\.venv\Scripts\python.exe tools/earth_moon_queue.py stop artifacts/tmp/earth-moon-queue
 ```
 
-`status` prints the verdict counts and `runner-state.json`: the round budget and the graphs running now. `stop` writes a `STOP` file; the runner kills its searches within a few seconds and exits. A restart skips any budget the current engine has already completed for a graph and resumes its saved cuts. Rounds end when no `PENDING` or `UNKNOWN` graph remains. They also stop when a graph yields independently checked lower-bound evidence, which is copied to `LOWER-BOUND-EVIDENCE.json` in the queue. `ERROR` entries are left for inspection rather than retried. Use `--budgets 60,600` to choose different round lengths. In each round the DRAT replay limit matches the search budget, or `--proof-seconds` if that is larger.
+`status` prints the verdict counts and `runner-state.json`: the round budget and the graphs running now. `stop` writes a `STOP` file; the runner kills its searches within a few seconds and exits. A restart skips any budget the current engine has already completed for a graph and resumes its saved cuts. Rounds end when no `PENDING` or `UNKNOWN` graph remains. They also stop when a graph yields independently checked lower-bound evidence, which is copied to `LOWER-BOUND-EVIDENCE.json` in the queue. An `ERROR` entry is tried again in the next round. Use `--budgets 60,600` to choose different round lengths. In each round the DRAT replay limit matches the search budget, or `--proof-seconds` if that is larger.
+
+### Cores
+
+Many queue graphs carry edges they do not need, and many are the same graph once those are gone. Before each round the runner strips every graph that has survived a search. It first drops vertices with fewer than nine neighbours and vertices whose neighbours all adjoin some other vertex, which never affect nine-colouring. It then removes vertices and edges while the rest still has no nine-colouring, for up to a minute per graph. What is left is the graph's core. Graphs with isomorphic cores are then searched once, on the core. A graph with nothing to strip and no twin is searched as it stands.
+
+- A refuted core settles every graph that contains it. Each of those graphs gets its own attempt directory with a `core.json`: the core's attempt, its graph hash, and a vertex map. `earth_moon_solver.py verify` checks that the map embeds the core in the graph and replays the core's proof, so keep both directories when sharing evidence. Large proofs need more than the default 30 seconds to replay; add `--proof-seconds 600`, or the check times out and reports `UNKNOWN`.
+- A biplanar core with a verified non-nine-colourability proof is itself the witness, and stops the queue like any other.
+- Stripping uses unproved solver answers to choose what to search, so it is never evidence. The search proves the core's colour bound afresh. If the core turns out to be nine-colourable it is rejected, and its graphs go back to being searched whole.
+
+A new core search starts from its graphs' saved cuts, translated to the core's labels (the shortest 50,000), and skips any budget one of those graphs has already had. `cores/cores.json` holds the groups. To strip ahead of a run, or while one is going:
+
+```powershell
+.\.venv\Scripts\python.exe tools/earth_moon_queue.py strip artifacts/tmp/earth-moon-queue --workers 4
+```
+
+A runner reads the groups when it starts.
 
 Without `--rounds`, `run` makes one pass over pending graphs with `--seconds` per graph (default five minutes). Add `--retry-unknown` to include unresolved graphs, or `--uncapped` to give every unresolved graph unlimited time. An uncapped pass can spend days on one graph, so prefer rounds.
 

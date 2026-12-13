@@ -15,9 +15,11 @@ import sys
 import threading
 
 if __package__:
-    from . import earth_moon_certificate as evidence, earth_moon_solver as solver
+    from . import earth_moon_certificate as evidence, earth_moon_cores as cores
+    from . import earth_moon_solver as solver
 else:
     import earth_moon_certificate as evidence
+    import earth_moon_cores as cores
     import earth_moon_solver as solver
 
 
@@ -116,8 +118,12 @@ def stamp():
 
 
 def already_tried(directory, entry, budget):
-    """Whether a completed attempt by the current engine already had this budget."""
-    for attempt in attempts(directory, entry):
+    """Whether a completed attempt by the current engine already had this budget.
+
+    A core inherits its members' searches: their saved cuts are carried over.
+    """
+    sources = [entry, *({"id": member} for member in entry.get("core", {}).get("members", ()))]
+    for attempt in (a for source in sources for a in attempts(directory, source)):
         receipt = attempt / "result.json"
         if not receipt.is_file():
             continue
@@ -147,6 +153,11 @@ def attempt_entry(directory, entry, args, budget, checker, stop):
         if cuts.is_file():
             os.replace(cuts, attempt / cuts.name)
             break
+    else:
+        if "core" in entry:
+            cores.Cores(directory).import_cuts(
+                entry["core"], lambda member: attempts(directory, {"id": member}),
+                attempt / solver.CUT_LOG)
     options.split_first = args.uncapped or (entry["documented_open"] and entry["has_ten_colouring"])
     for past in reversed(old):
         layers = past / "layers.json"
@@ -171,25 +182,99 @@ def attempt_entry(directory, entry, args, budget, checker, stop):
     return attempt, report
 
 
-def run_batch(directory, entries, work, budget, args, checker, stop):
+def settle(directory, by_id, core, attempt, report):
+    """Pass a refuted core's verdict to each unresolved graph that contains it.
+
+    Each graph gets its own attempt directory with the checked vertex map, so
+    `earth_moon_solver.py verify` can replay it. Returns the settled entry ids.
+    """
+    if report["verdict"] != "NOT_BIPLANAR":
+        raise ValueError("only a refuted core settles the graphs that contain it")
+    core_n, core_edges, _ = evidence.read_graph(attempt / "graph.json")
+    digest, settled = evidence.digest(attempt / "graph.json"), []
+    for member, record in core["members"].items():
+        entry = by_id[member]
+        if (latest(directory, entry) or {}).get("verdict", "PENDING") not in RETRYABLE:
+            continue
+        source = directory / entry["input"]
+        if evidence.digest(source) != entry["input_sha256"]:
+            raise ValueError(f"queue input changed: {source}")
+        n, edges, _ = evidence.read_graph(source)
+        evidence.check_embedding(n, edges, core_n, core_edges, record["map"])
+        home = directory / "attempts" / member / f"{len(attempts(directory, entry)) + 1:03d}"
+        home.mkdir(parents=True)
+        evidence.write_json(home / "graph.json", {"num_vertices": n, "edges": edges})
+        link = {"attempt": f"../../{core['id']}/{attempt.name}", "graph_sha256": digest}
+        evidence.write_json(home / "core.json", dict(link, map=record["map"]))
+        evidence.write_json(home / "result.json", {
+            "vertices": n, "edges": len(edges), "graph_sha256": evidence.digest(home / "graph.json"),
+            "proofs": {}, "core": dict(link, verdict=report["verdict"]), "verdict": report["verdict"],
+            "source": str(source.resolve()), "search": "CORE", "search_seconds": 0,
+            "budget_seconds": report.get("budget_seconds"), "engine": solver.ENGINE})
+        settled.append(member)
+    return settled
+
+
+def plan_round(directory, entries, by_id, store, budget):
+    """The searches for this round: one per shared core, otherwise one per graph."""
+    work, seen = [], set()
+    for entry in entries:
+        if (latest(directory, entry) or {}).get("verdict", "PENDING") not in RETRYABLE:
+            continue
+        core = store.shared(entry["id"])
+        if core is None:
+            unit = entry
+        elif core["id"] in seen:
+            continue
+        else:
+            seen.add(core["id"])
+            unit = store.unit(core, by_id)
+        if not already_tried(directory, unit, budget):
+            work.append(unit)
+    return sorted(work, key=lambda e: (not e["documented_open"], e["edges"], e["id"]))
+
+
+def recover(directory, by_id, store):
+    """Finish passing on core results that an interrupted run had already reached."""
+    for core in store.cores:
+        done = attempts(directory, core)
+        if not done or core["rejected"]:
+            continue
+        for attempt in reversed(done):
+            if (attempt / "result.json").is_file():
+                report = evidence.read_json(attempt / "result.json")
+                if report["verdict"] == "NOT_BIPLANAR":
+                    settled = settle(directory, by_id, core, attempt, report)
+                    if settled:
+                        print(f"{stamp()}  {core['id']} settles {len(settled)} graphs", flush=True)
+                elif report["verdict"] == "NINE_COLOURABLE":
+                    store.reject(core)
+                break
+
+
+def run_batch(directory, entries, work, budget, args, checker, stop, store=None):
     """Run `work` with up to args.workers searches at once. Return a lower-bound hit."""
     rows, _ = status(directory, entries)
-    by_id = {row["id"]: row for row in rows}
+    known = {entry["id"]: entry for entry in entries}
+    verdicts = {row["id"]: row["verdict"] for row in rows}
+    covered = sum(sum(verdicts[m] in RETRYABLE for m in unit["core"]["members"]) if "core" in unit else 1
+                  for unit in work)
     pending, running = list(work), {}
     label = "uncapped" if budget is None else f"{budget:g} s"
-    print(f"{stamp()}  round {label}: {len(work)} graphs, {args.workers} workers", flush=True)
+    note = "" if covered == len(work) else f" in {len(work)} searches"
+    print(f"{stamp()}  round {label}: {covered} graphs{note}, {args.workers} workers", flush=True)
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         try:
-            found = _drive(directory, rows, by_id, pending, running, pool, budget, args, checker, stop)
+            found = _drive(directory, rows, known, pending, running, pool, budget, args, checker, stop, store)
         except BaseException:
             stop.set()  # running searches see this within a second and kill their workers
             raise
     return found
 
 
-def _drive(directory, rows, by_id, pending, running, pool, budget, args, checker, stop):
+def _drive(directory, rows, known, pending, running, pool, budget, args, checker, stop, store):
     """Keep the pool full; record each result as it lands."""
-    found = None
+    found, by_id = None, {row["id"]: row for row in rows}
     while pending or running:
         if (directory / STOP_FILE).exists():
             stop.set()
@@ -206,12 +291,22 @@ def _drive(directory, rows, by_id, pending, running, pool, budget, args, checker
                 attempt, report = future.result()
             except (OSError, ValueError, RuntimeError) as exc:
                 attempt, report = None, {"verdict": "ERROR", "error": str(exc)}
-            by_id[entry["id"]]["verdict"] = report["verdict"]
+            note = ""
+            if "core" not in entry:
+                by_id[entry["id"]]["verdict"] = report["verdict"]
+            elif report["verdict"] == "NOT_BIPLANAR":
+                settled = settle(directory, known, entry["core"], attempt, report)
+                for member in settled:
+                    by_id[member]["verdict"] = report["verdict"]
+                note = f"  settles {len(settled)} graphs"
+            elif report["verdict"] == "NINE_COLOURABLE":
+                store.reject(entry["core"])
+                note = "  core rejected; its graphs go back to being searched whole"
             counts = dict(Counter(row["verdict"] for row in rows))
             evidence.write_json(directory / "queue-status.json", {"counts": counts, "entries": rows})
             seconds = report.get("search_seconds", 0)
             print(f"{stamp()}  {entry['id']}  {report['verdict']}  "
-                  f"({report.get('search', '-')}, {seconds:.0f} s)", flush=True)
+                  f"({report.get('search', '-')}, {seconds:.0f} s){note}", flush=True)
             if report["verdict"] in LOWER_BOUND and found is None:
                 found = {"found_utc": stamp(), "entry": entry["id"],
                          "attempt": str(attempt), "report": report}
@@ -225,6 +320,17 @@ def _drive(directory, rows, by_id, pending, running, pool, budget, args, checker
             "waiting_in_round": len(pending),
             "counts": dict(Counter(row["verdict"] for row in rows))})
     return found
+
+
+def strip_cores(directory, entries, store, processes, seconds=cores.STRIP_SECONDS):
+    """Strip and group every graph that has survived a search and is not yet grouped."""
+    survivors = [e for e in entries if (latest(directory, e) or {}).get("verdict") == "UNKNOWN"]
+    say = lambda text: print(f"{stamp()}  {text}", flush=True)  # noqa: E731
+    added = store.prepare(survivors, processes, seconds, stopped=(directory / STOP_FILE).exists, say=say)
+    if added:
+        shared = [c for c in store.cores if store.shared(next(iter(c["members"])))]
+        say(f"stripped {added} graphs; {len(shared)} cores stand in for "
+            f"{sum(len(c['members']) for c in shared)} graphs")
 
 
 def run(directory, entries, args):
@@ -244,7 +350,8 @@ def run(directory, entries, args):
                         or (args.retry_unknown and verdicts[e["id"]] in RETRYABLE | {"ERROR"})]
                 run_batch(directory, entries, work[:args.limit], args.seconds, args, checker, stop)
             else:
-                index = 0
+                index, by_id, store = 0, {entry["id"]: entry for entry in entries}, cores.Cores(directory)
+                recover(directory, by_id, store)
                 while not stop.is_set():
                     budget = (args.budgets[index] if index < len(args.budgets)
                               else args.budgets[-1] * 2 ** (index - len(args.budgets) + 1))
@@ -253,8 +360,12 @@ def run(directory, entries, args):
                     if not unresolved:
                         print(f"{stamp()}  no unresolved graphs remain", flush=True)
                         break
-                    work = [e for e in unresolved if not already_tried(directory, e, budget)]
-                    if work and run_batch(directory, entries, work, budget, args, checker, stop):
+                    strip_cores(directory, unresolved, store, args.workers)
+                    if (directory / STOP_FILE).exists():
+                        stop.set()
+                        break
+                    work = plan_round(directory, unresolved, by_id, store, budget)
+                    if work and run_batch(directory, entries, work, budget, args, checker, stop, store):
                         break
                     index += 1
         except KeyboardInterrupt:
@@ -290,9 +401,13 @@ DEFAULT_WORKERS = max(1, min(10, (os.cpu_count() or 2) - 4))
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("build", "run", "status", "stop"):
+    for name in ("build", "strip", "run", "status", "stop"):
         command = commands.add_parser(name)
         command.add_argument("directory", type=Path)
+        if name == "strip":
+            command.add_argument("--workers", type=positive_int, default=DEFAULT_WORKERS)
+            command.add_argument("--seconds", type=solver.positive_seconds, default=cores.STRIP_SECONDS,
+                                 help=f"time allowed per graph (default {cores.STRIP_SECONDS})")
         if name == "run":
             command.add_argument("--rounds", action="store_true",
                                  help="revisit every unresolved graph with growing budgets until "
@@ -328,6 +443,9 @@ def main():
                     args.seconds = args.proof_seconds = None
                     args.retry_unknown = True
                 run(args.directory, queue["entries"], args)
+            elif args.command == "strip":
+                strip_cores(args.directory, queue["entries"], cores.Cores(args.directory),
+                            args.workers, args.seconds)
             else:
                 _, counts = status(args.directory, queue["entries"])
                 print(json.dumps(counts, indent=2))

@@ -406,6 +406,37 @@ def check_proof(directory, name, formula, checker, seconds):
                 checker_exit=process.returncode)
 
 
+def check_embedding(n, edges, core_n, core_edges, mapping):
+    """Check that `mapping` places the core inside the graph as a subgraph.
+
+    Deleting edges and vertices keeps a planar split planar, so a graph that
+    contains a nonbiplanar core is nonbiplanar.
+    """
+    if (not isinstance(mapping, list) or len(mapping) != core_n
+            or any(type(v) is not int or not 0 <= v < n for v in mapping)
+            or len(set(mapping)) != core_n):
+        raise ValueError("invalid core vertex map")
+    image = {tuple(sorted((mapping[a], mapping[b]))) for a, b in core_edges}
+    if not set(edges).issuperset(image):
+        raise ValueError("the core is not a subgraph of this graph")
+
+
+def replay_core(directory, n, edges, checker, proof_seconds):
+    """Replay the core named in core.json and check that this graph contains it."""
+    record = read_json(directory / "core.json")
+    if not isinstance(record, dict) or set(record) != {"attempt", "graph_sha256", "map"}:
+        raise ValueError("invalid core record")
+    home = (directory / record["attempt"]).resolve()
+    if (home / "core.json").exists():
+        raise ValueError("a core may not rest on another core")
+    if digest(home / "graph.json") != record["graph_sha256"]:
+        raise ValueError("the core graph has changed")
+    core_n, core_edges, _ = read_graph(home / "graph.json")
+    check_embedding(n, edges, core_n, core_edges, record["map"])
+    return {"attempt": record["attempt"], "graph_sha256": record["graph_sha256"],
+            "verdict": replay(home, checker, proof_seconds)["verdict"]}
+
+
 def replay(directory, checker, proof_seconds):
     """Derive the verdict from evidence files. Never consult result.json."""
     n, edges, _ = read_graph(directory / "graph.json")
@@ -447,11 +478,14 @@ def replay(directory, checker, proof_seconds):
         result["proofs"]["nonbiplanar"] = check_proof(
             directory, "nonbiplanar", partition_formula(n, edges, obstructions), checker, proof_seconds)
 
+    if (directory / "core.json").is_file():
+        result["core"] = replay_core(directory, n, edges, checker, proof_seconds)
     verified = {name for name, proof in result["proofs"].items() if proof["status"] == "VERIFIED"}
     colours = result.get("colours_used", 11)
     split = "layer_edge_counts" in result
     nonbiplanar = ("nonbiplanar" in verified or "density_obstruction" in result
-                   or "clique9_obstruction" in result)
+                   or "clique9_obstruction" in result
+                   or result.get("core", {}).get("verdict") == "NOT_BIPLANAR")
     if (split and nonbiplanar or colours <= 9 and "non9" in verified
             or colours <= 10 and "non10" in verified):
         raise ValueError("contradictory evidence")

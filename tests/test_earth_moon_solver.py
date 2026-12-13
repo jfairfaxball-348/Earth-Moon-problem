@@ -206,6 +206,184 @@ class TestK9Contraction(unittest.TestCase):
                 solver.read_cut_log(path, n, edges)
 
 
+class TestCores(unittest.TestCase):
+    """K10 with spare parts attached: its core is K10, which is not biplanar."""
+
+    def setUp(self):
+        try:
+            import networkx  # noqa: F401
+            import pysat  # noqa: F401
+        except ImportError:
+            self.skipTest("requires the offline solver dependencies")
+
+    @staticmethod
+    def padded(order, extra):
+        """K10 on the first ten labels of `order`; `extra` edges use positions in `order`."""
+        pairs = [*itertools.combinations(range(10), 2), *extra]
+        return sorted(tuple(sorted((order[a], order[b]))) for a, b in pairs)
+
+    def queue(self, graphs):
+        scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        directory = Path(scratch.name)
+        entries = []
+        for i, (n, edges) in enumerate(graphs, 1):
+            key = f"{i:04d}-{n}-{len(edges)}"
+            path = directory / "inputs" / f"{key}.json"
+            path.parent.mkdir(exist_ok=True)
+            evidence.write_json(path, {"num_vertices": n, "edges": edges})
+            entries.append({"id": key, "input": f"inputs/{key}.json", "input_sha256": evidence.digest(path),
+                            "vertices": n, "edges": len(edges), "documented_open": False,
+                            "has_ten_colouring": False})
+            old = directory / "attempts" / key / "001"
+            old.mkdir(parents=True)
+            evidence.write_json(old / "result.json", {"verdict": "UNKNOWN", "search": "ERROR"})
+        return directory, entries
+
+    def pair(self):
+        rails = [(0, 10), (1, 10), (10, 11), (2, 11)]
+        return [(12, self.padded(list(range(12)), rails)),
+                (13, self.padded([12, 3, 7, 0, 9, 1, 11, 5, 2, 8, 4, 6, 10], [*rails, (11, 12)]))]
+
+    def test_strip_removes_exactly_the_spare_parts(self):
+        from tools import earth_moon_cores as cores
+
+        n, edges = self.pair()[1]
+        found = cores.strip(n, edges)
+        self.assertEqual(len(found["kept"]), 45)
+        self.assertEqual(found["essential"], 45)
+        self.assertTrue(found["needs_ten"])
+        self.assertEqual(len({v for e in found["kept"] for v in e}), 10)
+
+    def test_reduction_needs_no_solver(self):
+        from tools import earth_moon_cores as cores
+
+        k10 = list(itertools.combinations(range(10), 2))
+        copycat = [(v, 10) for v in range(9)]  # nine neighbours, all adjacent to vertex 9
+        tail = [(v, 11) for v in range(8)] + [(11, 12)]
+        kept = cores.reduce(13, sorted(k10 + copycat + tail))
+        self.assertEqual(len(kept), 45)  # vertices 9 and 10 are twins; either may go
+        self.assertEqual(len({v for e in kept for v in e} - {9, 10}), 9)
+        self.assertEqual(cores.reduce(9, list(itertools.combinations(range(9), 2))), [])
+        self.assertEqual(cores.reduce(10, k10), k10)
+
+    def test_strip_keeps_to_its_time_limit(self):
+        import time
+        from tools import earth_moon_cores as cores
+
+        data = frontier.load_candidate("A-65-368")  # has edges the solver cannot settle quickly
+        started = time.monotonic()
+        found = cores.strip(data["num_vertices"], data["edges"], 8)
+        self.assertLess(time.monotonic() - started, 20)
+        self.assertLessEqual(found["essential"], len(found["kept"]))
+
+    def test_strip_leaves_a_nine_colourable_graph_alone(self):
+        from tools import earth_moon_cores as cores
+
+        edges = list(itertools.combinations(range(9), 2))
+        self.assertEqual(cores.strip(9, edges),
+                         {"kept": tuple(edges), "essential": 0, "needs_ten": False})
+
+    def test_embedding_must_be_an_injective_subgraph_map(self):
+        edges = [(0, 1), (1, 2), (2, 3)]
+        evidence.check_embedding(4, edges, 3, [(0, 1), (1, 2)], [3, 2, 1])
+        for mapping in ([3, 2, 2], [3, 2], [3, 2, 4], [3, 2, 0], [3, 2, True], None):
+            with self.assertRaises(ValueError):
+                evidence.check_embedding(4, edges, 3, [(0, 1), (1, 2)], mapping)
+
+    def test_relabelled_copies_share_one_core(self):
+        from tools import earth_moon_cores as cores
+
+        directory, entries = self.queue(self.pair())
+        store = cores.Cores(directory)
+        self.assertEqual(store.prepare(entries, 2), 2)
+        self.assertEqual(len(store.cores), 1)
+        again = cores.Cores(directory)  # reloaded from disk
+        self.assertEqual(again.prepare(entries, 2), 0)
+        core = again.shared(entries[1]["id"])
+        self.assertIs(core, again.shared(entries[0]["id"]))
+        for entry in entries:
+            n, edges, _ = evidence.read_graph(directory / entry["input"])
+            evidence.check_embedding(n, edges, core["vertices"], core["edges"],
+                                     core["members"][entry["id"]]["map"])
+
+    def test_a_graph_that_cannot_be_stripped_is_searched_whole(self):
+        from tools import earth_moon_cores as cores
+
+        directory, entries = self.queue(self.pair())
+        (directory / entries[0]["input"]).write_text("broken", encoding="utf-8")
+        store, said = cores.Cores(directory), []
+        self.assertEqual(store.prepare(entries, 2, say=said.append), 1)
+        self.assertEqual(len(said), 1)
+        self.assertIsNone(store.shared(entries[0]["id"]))
+        self.assertIsNotNone(store.shared(entries[1]["id"]))
+
+    def test_a_nine_colourable_core_is_rejected(self):
+        from types import SimpleNamespace
+        from tools import earth_moon_cores as cores, earth_moon_queue as queue
+
+        checker = evidence.find_checker(None)
+        if checker is None:
+            self.skipTest("requires the local DRAT checker")
+        edges = list(itertools.combinations(range(9), 2))
+        directory, entries = self.queue([(9, edges), (9, edges)])
+        args = SimpleNamespace(drat_trim=None, rounds=True, budgets=[60], workers=2, uncapped=False,
+                               seconds=60, proof_seconds=60, limit=None, retry_unknown=False)
+        queue.run(directory, entries, args)
+        self.assertEqual(queue.status(directory, entries)[1], {"NINE_COLOURABLE": 2})
+        self.assertTrue(cores.Cores(directory).cores[0]["rejected"])
+
+    def test_imported_cuts_hold_in_the_core(self):
+        from tools import earth_moon_cores as cores, earth_moon_solver as solver
+
+        n, edges = b43()
+        order = list(range(n))
+        import random
+        random.Random(5).shuffle(order)
+        moved = sorted(tuple(sorted((order[a], order[b]))) for a, b in edges)
+        neighbors = evidence.adjacency(n, moved)
+        import networkx as nx
+        rows = solver.edge_contraction_rows(moved, neighbors, solver.clique_scan(nx, n, moved)[1])
+        self.assertTrue(rows)
+        directory, entries = self.queue([(n, moved)])
+        log = directory / "attempts" / entries[0]["id"] / "001" / solver.CUT_LOG
+        log.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+        lost = edges[0]
+        core = {"vertices": n, "edges": edges[1:], "members": {entries[0]["id"]: {"map": order}}}
+        target = directory / "imported.jsonl"
+        kept = cores.Cores(directory).import_cuts(
+            core, lambda m: sorted((directory / "attempts" / m).iterdir()), target)
+        resumed = solver.read_cut_log(target, n, tuple(edges[1:]))  # validates every row
+        self.assertEqual(len(resumed), kept)
+        self.assertGreater(kept, 0)
+        self.assertFalse(any(lost in side for row in resumed for side in evidence.obstruction_sides(row)))
+
+    def test_one_search_settles_every_copy_and_replays(self):
+        from types import SimpleNamespace
+        from tools import earth_moon_queue as queue
+
+        checker = evidence.find_checker(None)
+        if checker is None:
+            self.skipTest("requires the local DRAT checker")
+        directory, entries = self.queue(self.pair())
+        args = SimpleNamespace(drat_trim=None, rounds=True, budgets=[60], workers=2, uncapped=False,
+                               seconds=60, proof_seconds=60, limit=None, retry_unknown=False)
+        queue.run(directory, entries, args)
+        rows, counts = queue.status(directory, entries)
+        self.assertEqual(counts, {"NOT_BIPLANAR": 2})
+        searched = [p for p in (directory / "attempts").glob("*/*") if (p / "progress.json").is_file()]
+        self.assertEqual([p.parent.name for p in searched], ["core-0001-10-45"])
+        home = directory / "attempts" / entries[1]["id"] / "002"
+        self.assertEqual(evidence.replay(home, checker, 60)["verdict"], "NOT_BIPLANAR")
+        record = evidence.read_json(home / "core.json")
+        used = record["map"][0]
+        outside = next(v for v in range(13) if v not in record["map"])
+        evidence.write_json(home / "core.json",
+                            dict(record, map=[outside if v == used else v for v in record["map"]]))
+        with self.assertRaises(ValueError):
+            evidence.replay(home, checker, 60)
+
+
 class TestSolverRuns(unittest.TestCase):
     def setUp(self):
         try:
