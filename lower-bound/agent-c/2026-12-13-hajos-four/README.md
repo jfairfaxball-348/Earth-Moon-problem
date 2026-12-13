@@ -2,7 +2,9 @@
 
 **Computer-assisted theorem, 13 December 2026.** Build $H$ from five copies of $K_{10}$ with four ordinary binary Hajós joins and any number of identifications of nonadjacent vertices, in any order compatible with the construction tree. Suppose the two children of the last join use **one and two joins**. Then for every edge $e$, **$H-e$ is nonbiplanar**.
 
-The [three-join theorem](../2026-12-13-hajos-parents/README.md) left two possible splits below a fourth join. This resolves $1+2$ and [some $0+3$ constructions](#remaining-shapes). It leaves the general $0+3$ case open. The lower bounds of nine joins and sixteen pair identifications for a biplanar 10-constructible graph still stand. At exactly nine joins **both four-join parents must end with a leaf opposite a three-join parent**. Neither can admit the balanced split treated here. The Earth–Moon interval remains 9 to 12.
+**All orders.** A separate [counting proof](COST.md) raises the minimum number of elementary pair identifications in any biplanar construction from **16 to 22**. A parent admitting a biplanar single-edge deletion needs at least ten. This uses the earlier three-join result and holds independently of the four-join calculation.
+
+The [three-join theorem](../2026-12-13-hajos-parents/README.md) left two possible splits below a fourth join. This resolves $1+2$ and [some $0+3$ constructions](#remaining-shapes). It leaves the general $0+3$ case open. A biplanar 10-constructible graph still requires at least nine joins. At exactly nine joins **both four-join parents must end with a leaf opposite a three-join parent**. Neither can admit the balanced split treated here. The Earth–Moon interval remains 9 to 12.
 
 The proof also gives two restrictions on biplanar graphs of arbitrary order.
 
