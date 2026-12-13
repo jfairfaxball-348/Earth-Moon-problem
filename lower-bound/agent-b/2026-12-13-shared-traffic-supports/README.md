@@ -1,0 +1,9 @@
+# Real shared supports for the Sulanke readers
+
+Two constructive follow-ups to the four-reference Hall router, with ordinary nine-colourings and complete planar layers in every case.
+
+**A common K8 and Sulanke body.** Remount the actual four-reference clique onto the old K6-joined pentagon by sharing exactly four hub sites and their six real edges. The **15/72** chart has 35+37 edges. Its four references, a literal K4, avoid those four hub hues. There are only two remaining old hub hues and three rim hues, so exactly two or three of the four references use rim colours; all ten possible profiles of those weights are realised. Two **16/80** extensions attach a different actual fifth reader while keeping this whole body and clique. They have exactly 20 and 19 traffic profiles. In the latter, for example, the first four-site pattern `0101` forces the new reader warm; in the former that pattern permits both new-reader states. This is an actual option-sensitive fifth reader, not just a colour hypothesis on a quotient.
+
+**A real multi-site overlap of two released routers.** Start with two of the sparse 15/71 four-reference slots. The original one-site series splice has 195 profile pairs. In **28/141** and **28/140** drawings two sites are genuinely shared; they have 190 and 182 pairs, respectively. In two **27/139** drawings three sites are genuinely shared and only 169 pairs extend. The checker verifies all rotations, the true label maps to the two sources and the actual end bridge. For each pair of local ordinary colourings it checks the agreement of equality relations on all shared labels before aligning the two palettes. This is why a new shared site can remove actual options; counting edge placements is not the criterion.
+
+Run `python -S k8_replay.py` and `python -S overlap_replay.py`. A fourth simultaneous overlap was not found in the bounded fixed-page/one-trade pilot. Neither that pilot nor the positive certificates change the lower bound.
