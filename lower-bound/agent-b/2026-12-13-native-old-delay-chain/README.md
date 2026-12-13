@@ -1,0 +1,9 @@
+# Repeatable native rank-eight delay through actual two-site seams
+
+Insert an old-only cell between a core gap and its rank-seven wing in [Agent A's native 34/134 rank-eight body](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/f81e3936053ab6423efd1f476c700cf77b561df1). The added seven old vertices contain a K7 with one gap. Split the entry roots' contacts to cover that entire K7. In seven colours, if the two entry roots agree, the seven labels avoid that hue, forcing the exit gap to agree. The original terminal wing consequently remains an obstruction. An eight-word extends through each cell by keeping the entry and exit colours distinct and relabelling the terminal wing's palette.
+
+The local 9/27 cell is biplanar, and both temporary seam edges are drawable **simultaneously on each individual sheet**. Glue old graphs along the two literal seam endpoints via those temporary edges, then remove the temporary edges from each sheet. This is a planar edge sum, not an assumed matching of layers. The checked **41/161, 48/188, 55/215 and 62/242** old banks replay with actual labels, no increase of clique size above six, and the rank-eight obstruction. Every extra cell adds seven actual old vertices and 27 edges without adding an old K7.
+
+Joining two universal apices still has **unverified geometry**. However each additional cell adds only 41 edges to that target while allowing 42 from the whole-graph Euler bound. This is an actual repeatable old-bank construction with increasing nominal geometric slack, not a padded chromatic certificate. Each cell belongs to the equality implication that proves the old rank. The example banks passed the hereditary density screen as well; that finite check is not being extrapolated to every possible splice.
+
+Run python -S replay.py. The packed bank carries all four literal intermediate records and the cell's separate temporary-seam rotations.

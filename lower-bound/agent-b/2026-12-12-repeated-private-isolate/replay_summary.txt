@@ -1,0 +1,9 @@
+Sheet 0: checked 38109 Kuratowski clauses.
+Sheet 1: checked 41147 Kuratowski clauses.
+DIMACS: 1912 variables, 82916 clauses.
+Independent Glucose4 solver: UNSAT, 2071169 proof lines before normalization.
+drat-trim:
+  56880 of 82916 clauses in core
+  878680 of 1014166 lemmas in core using 25840314 resolution steps
+  0 RAT lemmas in core
+  s VERIFIED

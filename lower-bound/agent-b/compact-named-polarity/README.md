@@ -1,0 +1,11 @@
+# Compact mixed polarity with a real K8 and a genuine old overlap
+
+This preserves the two colours' opposite fallback demands **inside two small mixed pockets**, rather than joining two full eight-arm rings. Each pocket contains one [guarded forward arm](../guarded-private-fallback/) and one inverse arm, sharing the apex and one actual old guard. To create that shared aperture the inverse chart releases only an optional apex spoke, retaining its compulsory guard edge and every old rank-nine edge. The shared old guard is adjacent to the actual apex and cannot itself discharge either private demand.
+
+Mount two pockets along their real guard edges to a common reference. Match the forward quiet ports directly and cross the two inverse quiet labels. The **147/726** base has both planar layers, genuine old guard overlaps and ordinary nine-words. A real K8 reference names eight colours and reuses the guard labels as actual reference sites. The complete **151/751** chart verifies independently, as does a **150/750** chart identifying one more actual old site between the forward and inverse donors without collapsing labels inside either donor.
+
+In either named chart, the real comparison forces at least **one forward fallback**; a proper nine-word attains one with no inverse fallback. With the comparison removed and its endpoints equal, both inversely crossed outlets are blocked by actual guard edges, so there must be **two inverse fallbacks**, and the forward arm can avoid fallback altogether. All minima are witnessed explicitly, not solver-only assertions.
+
+For the unmodified 151/751 chart, the checker also verifies all **16 equality patterns of the four split gaps**, in each of three fixed shared-outlet cases: different apexes with the outlet taking either apex hue, and equal ends with the outlet taking the common hue. This makes clear what the real reference does *not* yet constrain: none of the individual gap patterns is missing. The next target is joint restrictions on the only hue outside the actual K8, or new overlap that genuinely changes this four-gap language.
+
+Both two-layer embeddings, old rank-nine cut-and-reunion proofs, ownership after the extra identification, and all 48 projected words replay with `python -S replay.py`. No ten-colour witness yet.

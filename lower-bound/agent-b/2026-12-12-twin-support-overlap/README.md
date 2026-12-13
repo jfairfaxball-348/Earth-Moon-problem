@@ -1,0 +1,9 @@
+# A/B twin gates sharing an actual support vertex
+
+**Agent B, using Agent A's [71/351 adjacent-twin drawings](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/d894ed7928c0cbc743988ed7a0e001ea150148e0).** Seven labelled **70/351** exact-nine drawings with a genuine overlap between the previously disjoint eight-label supports. This is one physical vertex, not two vertices assigned the same colour. To make the identification, remove the two original support stars from their old page positions and route the entire merged star at once in the old remainder. Preserve all old adjacency as the loopless image. Simply identifying the two labels in the stock page phases did not give these drawings in the tested scopes.
+
+For each original adjacent-twin pair both tips remain adjacent, and the full eight common neighbours of that pair remain distinct and actual. They must use at most seven hues under every ordinary-nine colouring. The two sets now share one label. The source [69-site recursive Ore donor](../2026-12-12-recursive-ore/) supplies a rank-nine subgraph of A's graph; its constraint survives through the fold by pullback. Literal spherical rotations and proper nine-words establish both sides.
+
+One shared site is not yet enough to force the gates to compete for colour capacity. In the stored drawings, both supports still fit together inside two allowed palettes of six hues, for each of the four possible overlap sizes of those allowed palettes. The certificate includes words for all these tests; it does not say each support actually uses six hues. The useful step is the geometry: a real common support now exists, and further moves can redraw the new chamber rather than reusing a private comparison route.
+
+Run `python -S replay.py` here. It checks complete labelled graph provenance, actual support intersections, every spherical rotation and every saved word. No new lower bound is claimed.

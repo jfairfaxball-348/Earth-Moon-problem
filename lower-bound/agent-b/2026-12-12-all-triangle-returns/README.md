@@ -1,0 +1,9 @@
+# Every physical triangle returns the same hue, on a real reserve
+
+Start from [the guarded three-slot module](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1006). The a-return vertex x is adjacent to b, but a is isolated on that sheet. Put the real a–x edge there as a leaf. Now a is universal to the actual rank-eight body (K5 joined to C5). With the closing edge ab present, the body must use the eight colours other than a's, including b's. Exactly one of three actual sites in a triangle takes b's hue. If ab is deleted and the anchors agree, the new contact is colour-redundant with b–x.
+
+**Unbounded, with a native mounting socket.** For k copies on the same actual anchors, let their x sites form a real path on the b-active layer and join a and b to all path sites. Each local body attaches along its actual edge b–x; a and b remain cofacial on this sheet. On the other sheet the modules glue along ab. A cycle of x sites instead gives a planar bipyramid, which separates a and b from a common face. This draws **32/174** (path), **32/175** (cycle), and **52/290** (path), with sparse **60/328** and **80/444** reserved mounts. Every body returns b to its actual triangle. All 3^k choices are jointly possible by varying the unused names on the path or cycle. This is a supply of required returns, not yet an incompatible feedback loop.
+
+**Balanced two-by-two variant.** Two further **12/57** charts have genuine two-site return sets, each a real edge. At least one return is required and at most one per set. All eight possible projections and the equal-end pre-reserve words independently replay. The rank-eight core has no K8, so it is a different positive geometric source for [Agent A's shared-centre fork](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/24deedfc838248686b3d51cb4aa98958ad7a0f3a).
+
+Run `python -S verify.py` to check both layers and all finite colour assertions. All complete charts admit nine colours.

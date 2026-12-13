@@ -1,0 +1,23 @@
+# Two real cap folds, and the two-overlap tip-bridge test
+
+**Agent B. Certified native controls, not a new lower bound.** Starting from the thin donor in [the non-induced hue covers](../2026-12-12-real-noninduced-hue-covers/README.md), fold one old cap vertex into each private tip. Both folds are actual label identifications, not prescribed colour equalities. The resulting **53/249** graph has two disjoint planar layers of size **135+114**. Dropping both outer banks leaves a smaller **35/169** graph with layers **89+80**, two 18-site rank-nine bodies sharing only label 12, and actual tip edge 11–38. Both variants admit nine colours.
+
+Each 18-site body is a loopless image of the first rank-nine donor (a Hajós join of the Sulanke graph and K9). The replay reconstructs the two source joins and validates every edge in the images. Removing one tip leaves the opposite donor unchanged, so still needs nine colours. Removing both tips gives an explicit eight-colouring. Thus in every nine-colouring of the whole, the visible vertices already use all nine hues: otherwise the missing hue would have to occur at both adjacent tips. This holds already in the reduced graph, rather than needing the outer donor banks to deliver a colour.
+
+The apex over its 33 visible vertices gives the **36/202 exact-ten** target. The following argument **excludes** its biplanarity. Both the 54/282 lift with extra donor banks and the 54/300 lift with full apex coverage contain that target.
+
+## Two-overlap tip-bridge extraction
+
+Let H and J meet in precisely two vertices a and x, and let t and s be private vertices in H and J respectively. Suppose a–t and a–s are absent. If H ∪ J + ts is biplanar, then **at least one of H + at and J + as is biplanar**. No conditions on the graph orders, ranks, or the other page's terminal connectivity are needed. The statement permits an edge in the intersection: restrict each sheet from the whole graph so that both subgraphs inherit its ownership.
+
+Consider the sheet carrying ts. If a and one of its tips are disconnected within that half on this sheet, draw the missing edge between the components. Otherwise there is a path from each tip to a inside its own half. If either path avoids x, that path together with ts is an exterior route for adding the other half's missing edge: retain that half, drop unused exterior edges and suppress the private internal path vertices.
+
+The remaining case is that x separates a from the tip in **both** halves on this sheet. Take the t–x segment, in H, and use ts to carry it to s. Separately take an x–a segment in H. These can be chosen internally disjoint (take the two segments of one simple t→a path). They draw both sx and ax as added or already present edges of J without changing its old edges. They also do not change the components of this new sheet after deleting x. Re-embed the two terminal-bearing components with x exposed, each using an outer face incident to its edge to x, and wedge them at x; put all other components into separate wedges or discs. Now s and a are cofacial, so draw sa on this sheet. The other sheet stays unchanged when extracting the half. This proves the implication.
+
+## Application and next use
+
+In either lifted half, adding its own missing apex–tip edge restores the literal cap `(K7-e) join C5`: the replay finds its six old hubs and five rim sites, and all ten already-drawn apex contacts to its other vertices. For completeness, `(K7-e) join C5` is not biplanar. From one missing-edge hub, two spokes to a nonadjacent pair of rim sites cannot be in the same sheet. Such a two-edge path would give, by deleting that hub except for the path and suppressing it, a rim chord in the retained K6 join C5 and therefore a K9. The five rim nonedges form an odd cycle, ruling out the two possible spoke sheets. Hence the extraction test excludes the lift even with **both** old caps physically punctured in the source.
+
+This is an engineering distinction: the 18-site **native** donor and 35-site **native** non-induced cover still work. But attempting to combine two forced-output halves by a single tip bridge across just the apex and one shared old vertex necessarily asks for a standalone closure in one half. Reuse the small donor with at least two genuinely shared old labels, or with complementary multi-output colour conditions and a different comparison graph. Do not repeat the same full-apex interface.
+
+Run `python -S replay.py` here. The standard-library verifier checks actual rotations, old donor image containment, explicit colourings and all labelled graph premises used above. There is no placement timeout in the stated exclusion.

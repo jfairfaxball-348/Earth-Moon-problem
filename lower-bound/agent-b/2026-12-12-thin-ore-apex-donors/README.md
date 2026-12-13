@@ -1,0 +1,7 @@
+# Native 15/68 rank-nine donors with two genuine named vertices
+
+These drawings join a true adjacent two-site reference to a rank-seven Ore body. The body starts with K7 minus 0–1 and attaches a fresh six-clique: two clique sites see 0, the other four see 1. A proper six-colouring of the first piece would identify 0 and 1. The fresh clique would then have to avoid that common colour at every site, impossible. The two universal reference vertices therefore raise the rank to at least nine; the explicit proper nine-colourings attain it.
+
+The **15-vertex, 68-edge** graph has four actual two-layer layouts here. In two, the first split root's private contacts are on one page and the second root's contacts are on the other. The real edge between the universal names is drawable on either page individually, and three further apex edges have the same individually checked aperture in each layout. Deleting one universal name leaves a native rank-eight **14/54** body, which is thinner than the 13/52 Ore/Sulanke return body reported by [Agent A](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/3fba47ecc79996f658916625795cb92509df5d00): they have respectively two and zero units of deficit from four edges per private site. This adds useful body slack; it does not by itself promise any particular new face or attaching contact.
+
+Run `python -S verify.py` for a standard-library replay of the exact rank argument, both labelled planar layers, the gated side contacts and every recorded aperture. All drawings still admit nine colours.

@@ -21,6 +21,15 @@ else:
     import earth_moon_frontier as frontier
 
 
+def flush_c_streams():
+    # PySAT's Windows wheel writes a proof trace through a duplicate C FILE
+    # handle. Flush it before Python closes the trace file: data left in the C
+    # buffer is written to a closed handle at exit, and the C runtime then
+    # fails the process with 0xC0000409, whatever Python's exit status.
+    if os.name == "nt":
+        ctypes.CDLL("ucrtbase").fflush(None)
+
+
 def write_proof(directory, name, n_vars, clauses, solver):
     path = directory / f"{name}.cnf"
     temporary = path.with_suffix(".cnf.tmp")
@@ -28,10 +37,7 @@ def write_proof(directory, name, n_vars, clauses, solver):
         handle.writelines(evidence.dimacs_lines(n_vars, clauses))
     temporary.replace(path)
 
-    # PySAT's Windows wheel writes through a duplicate C FILE handle.
-    # Flush before reading the Glucose ASCII trace from Python's handle.
-    if os.name == "nt":
-        ctypes.CDLL("ucrtbase").fflush(None)
+    flush_c_streams()  # The whole Glucose ASCII trace must be on disk before it is read.
     solver.prfile.seek(0)
     path = directory / f"{name}.drat"
     temporary = path.with_suffix(".drat.tmp")
@@ -56,17 +62,12 @@ def colour(directory, n, edges, k):
     nv, clauses, choices, peeled = evidence.colour_formula(n, edges, k)
     chosen = {}
     if choices:
-        # On this Windows PySAT build, a proof-logging solver that answers SAT
-        # leaves a C stream that fails the process at exit (0xC0000409). Log a
-        # trace only on a second run, once the formula is known to be UNSAT.
-        with Glucose4(bootstrap_with=clauses) as solver:
-            model = solver.get_model() if solver.solve() else None
-        if model is None:
-            with Glucose4(bootstrap_with=clauses, with_proof=True) as solver:
-                if solver.solve():
-                    raise RuntimeError("the colouring CNF changed its answer between runs")
+        with Glucose4(bootstrap_with=clauses, with_proof=True) as solver:
+            if not solver.solve():
                 write_proof(directory, f"non{k}", nv, clauses, solver)
-            return None
+                return None
+            model = solver.get_model()
+            flush_c_streams()  # The trace of a SAT answer is discarded, but must not stay buffered.
         model = {literal for literal in model if literal > 0}
         chosen = {v: next(c for c, var in enumerate(row) if var in model)
                   for v, row in choices.items()}
@@ -408,6 +409,7 @@ def search_split(nx, directory, n, edges, hint, seed, budget=None):
     # and learned clauses are deliberately absent from the evidence.
     with Glucose4(bootstrap_with=clauses, with_proof=True) as solver:
         if solver.solve():
+            flush_c_streams()
             raise RuntimeError("incremental partition UNSAT disagrees with the final CNF")
         write_proof(directory, "nonbiplanar", nv, clauses, solver)
     return "PARTITION_PROOF_EXPORTED"

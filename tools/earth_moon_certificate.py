@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import time
 
 if __package__:
     from .check_rotation import check as check_rotation
@@ -28,7 +29,16 @@ def read_json(path):
 def write_json(path, data):
     temporary = path.with_suffix(path.suffix + ".tmp")
     temporary.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8", newline="\n")
-    temporary.replace(path)
+    # On Windows a scanner can briefly hold a just-written file open, and the
+    # replace then fails with access denied. Retry for a few seconds first.
+    for delay in (0.05, 0.2, 0.5, 1.0, 2.0, 4.0, None):
+        try:
+            temporary.replace(path)
+            return
+        except PermissionError:
+            if delay is None:
+                raise
+            time.sleep(delay)
 
 
 def normalize_edges(raw, n=None):

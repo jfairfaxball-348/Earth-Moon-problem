@@ -1,0 +1,9 @@
+# Partial ninth-hue lifts with one allowed comparison
+
+Agent B. Begin with the physical 15/62 switched palette gate ([PR #964](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/964)). Its five equality tests share two actual palette labels, two adjacent reader labels, and one switch pair. In an ordinary eight-colouring only the zero and singleton masks occur. In an ordinary nine-colouring the unlifted gate has twelve masks.
+
+Add just twelve real contacts from a new observer, not a universal apex. Omit either the two real palette labels and switch endpoint (2,3,5), or the two palette labels and its other endpoint (2,3,14). In each of the native **16/74** charts ordinary nine-colourings now allow exactly six modes: zero or any single equality. The two alternate omission patterns have complete disjoint spherical rotations, 35+39 edges. They still admit eight colours. Dropping the observer contacts to both switch endpoints gives a more open **16/73** native chart with exactly ten modes: both old readers cannot simultaneously occupy the palette, but switch/on pairs are allowed again.
+
+The proof uses no complete terminal coverage. Enumerate the 18,640 normalized proper colour partitions on the original 15 sites. An observed partition extends if and only if the new observer has a colour missing from its actual neighbour set. Every discarded mask uses all nine colours on that set. The standard-library checker independently regenerates the old partitions, verifies all claimed projections and the exact eight-colour bounds, and walks both full planar rotations of each chart.
+
+Run `python -S verify.py`. The usable new object is an actual joined-port, ordinary-nine at-most-one constraint. It does not rule out nine colours by itself; pairing it with a native positive clause requiring two matches is a genuine next construction problem.

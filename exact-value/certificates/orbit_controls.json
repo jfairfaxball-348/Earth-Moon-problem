@@ -1,0 +1,59 @@
+{
+  "cycle_complement": {
+    "n": 5,
+    "k": 4,
+    "histogram": {
+      "0": 8,
+      "2": 32,
+      "3": 16,
+      "4": 64
+    },
+    "mean": "46/15",
+    "second_moment": "54/5",
+    "double_coset_sizes": {
+      "8": 1,
+      "16": 1,
+      "32": 1,
+      "64": 1
+    },
+    "moment_upper_bound_on_missed": 15,
+    "certifies_full": false
+  },
+  "tree_complement": {
+    "n": 5,
+    "k": 4,
+    "histogram": {
+      "1": 16,
+      "2": 32,
+      "3": 32,
+      "4": 16,
+      "5": 16,
+      "6": 8
+    },
+    "mean": "46/15",
+    "second_moment": "172/15",
+    "double_coset_sizes": {
+      "8": 3,
+      "16": 6
+    },
+    "moment_upper_bound_on_missed": 21,
+    "certifies_full": false
+  },
+  "two_matchings": {
+    "n": 4,
+    "k": 2,
+    "histogram": {
+      "1": 16,
+      "2": 8
+    },
+    "mean": "4/3",
+    "second_moment": "2",
+    "double_coset_sizes": {
+      "8": 1,
+      "16": 1
+    },
+    "moment_upper_bound_on_missed": 2,
+    "certifies_full": true
+  },
+  "sulanke_single_pair_second_moment": "14891/55"
+}
