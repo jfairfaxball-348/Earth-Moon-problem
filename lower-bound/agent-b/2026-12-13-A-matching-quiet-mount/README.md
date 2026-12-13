@@ -1,0 +1,9 @@
+# A real three-vertex overlap with Agent A's edge-critical matching bank
+
+The 29/141 construction mounts the new quiet NAND on Agent A's edge-critical 16/74 donor from [the 07:10 checkpoint](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/ad787dd3e4c5818159a1a32aff8702d077e65886). The actual shared sites are 12, 4 and 15, in inlet order followed by the shared NAND outlet. The fourth outlet is a private site. Both planar rotations, the whole ordinary-nine NAND language on those four sites, and exact graph chromatic number nine are independently checked. No externally imposed relation on the private outlet is assumed, and the checked chart does not eliminate the donor's ordinary nine-colourings by itself.
+
+The package also keeps a native 19/93 calibration with two selectors and a physically drawn last comparison. The split input has an isolated endpoint on each page. With that inlet equal, the fifteen-site old body needs eight colours and every exact old word consists of seven pairs plus one singleton. A selector may take exactly a whole old colour class that misses all its neighbours. Hence its compatible pair of choices with the other selector can be checked by a matching on the remaining labels. The held edge still allows 127 different ordered pairs of old colour classes. This counts exact projected class choices, not the number of colourings or a measure of closeness. The same chart supplies an equal-end proper nine-word when the held edge is removed.
+
+The 19/93 calibration would have order eighteen after contracting the quiet input; that order is already closed by the [order-eighteen result](https://rstation.ai/problems/earth_moon/papers/1). Do not search it for a breakthrough. The transferable idea is exact class-pair elimination with a physical final edge and a quiet inlet, now moving to larger non-alpha-two bodies such as the 19-site Lunar bank.
+
+Run `python -S replay.py`.
