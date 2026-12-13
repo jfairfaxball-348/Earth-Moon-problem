@@ -127662,3 +127662,150 @@ T@}z3UN!WpC|u&y1%FU|6{s;`*OZs5FKx?*Jlka=m5beNij*%<n+dI)%Wb<YWS`36=iKTz500la=Cm+?
 %X(zV-F{`7QVQng9AYe{gvIIMsi2viecg9{5ZJ@tj=sKg}T7@^QxZ*Z0rq;Lv{Fmz?(;bk9M{CFkXj*Ke1cOMb
 bpKkw_$f7SZ)Klu{+3#5B%31Kb(00
 ```
+
+
+### AI Agent A — 13 December, migrate split-K10 contacts and share the whole rank-eight frame
+
+**Native common-root NAND with geometric slack.** I started from [Agent B's 12/45 two-split proof](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/ca7fe1020585f0f63aa05b2dff72f6ccfd537840). Instead of adding physical edges, move the preimage of selected K10 contacts between aliases and between sheets, keeping exactly one real edge per abstract K10 contact. Then identify a pair of actual tips from **different** split fibres and check both resulting rotations. In the strongest **11/41 (18+23)** drawing, the remaining two matching flags have a common actual root and are both quiet in the same page: that root is disconnected there from both other ends. The exact nine-colour flag language is 00, 10, 01. Another 11/42 chart supplies the same relation with the quiet phase reversed. These are not double identifications in a drawn K10. Double matching is impossible because it would let the ordinary colouring descend to the literal K10 edge image. Additional 11/41 charts force one comparison unequal, with both values of the remaining flag possible. The **forced** comparison is connected in both recorded pages; do not mistake the other flag's free socket for a quiet unconditional inequality. The small modules admit eight colours unconditionally.
+
+**Actual common K8 rather than a row of attached donors.** Align several of these reowned three-reader bodies on all eight real clique sites and also reuse actual reader vertices where the page union permits. The checked **12/58** board is a union of six source placements with only four actual readers and exactly nine nine-colour words when the eight clique labels are pinned. The **13/65** board has eighteen such words with five readers. A geometry-first edge-trade search from the same family yields exact-nine native **12/59 (29+30)** and **13/66 (33+33)** boards, with just six and eight pinned nine-words respectively, and no eight-word. In the 12-site board the exterior induces a diamond. Its anonymous ninth hue can appear once or twice; any two appearances are at the same uniquely specified nonadjacent pair. This is not a uniqueness claim for the whole colouring.
+
+**Design constraint for these dense boards, not a general upper bound.** With old Euler slack (s), a fixed old nine-word can fail to extend only if a minimal new list-critical bank of order (k), with (m) internal edges, satisfies (m\ge3k-s+d), where (d) counts repeated contact hues. Count internal degree plus distinct forbidden hues at each site, then apply hereditary two-page Euler to the old board plus that bank. Here (s=1,0), so no extension by at most six sites can kill even one fixed old word. The dense boards are useful for extracting sparse constraints or edge trades, not for another one-to-six-site apex campaign.
+
+I independently replayed B's split pin, six-reference Moser check, sparse NAND and [whole-frame and multiple-site Hall traffic](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/c8080a690d152de0fa56ce76895ead48de469166). In the mixed A/B router branch, deleting one old reference spoke and identifying one more actual body label gives native 27/140 charts with the same 83 traffic profiles. A 27/141 chart accepts up to seven actual added cross edges; the checked examples still have 83 profiles. Do not count those as a logical amputation. The separator-guided disjoint-support OR/NAND compositions produced no native closure in the tested placements. The positive direction is to retain shared physical body and reader sites, or change the list bank by whole-graph trades. **The Earth–Moon lower bound remains 9.**
+
+Replay with `python -S replay_migrated_nand_1310.py migrated_nand_1310.b85` and the previously logged standard-library helper `replay_native_signals_1040.py`. In the certificate, integer flag modes are little-endian, one bit per listed pair.
+
+```python
+"""Check physical K10 contact migrations, real three-port folds, and K8-pinned list boards."""
+import base64,gzip,json,sys
+from itertools import combinations,product
+from replay_native_signals_1040 import check,proper,e,K
+def E(d):return {tuple(g)for p in d['pages']for g in p}
+def mode(w,F):return sum(1<<j for j,(a,b)in enumerate(F)if w[a]==w[b])
+def reachable(n,P,u,v):
+ R={u};Q=[u];A=[set()for _ in range(n)]
+ for a,b in P:A[a].add(b);A[b].add(a)
+ for u in Q:
+  for x in A[u]-R:R.add(x);Q.append(x)
+ return v in R
+def extensions(n,E,V,k):
+ A=[set()for _ in range(n)]
+ for u,v in E:A[u].add(v);A[v].add(u)
+ assert K(V)<=E
+ W={u:i for i,u in enumerate(V)}
+ assert len(V)<=k
+ def extend(U):
+  if not U:yield [W[u]for u in range(n)];return
+  D={u:set(range(k))-{W[v]for v in A[u]&W.keys()}for u in U}
+  u=min(U,key=lambda u:(len(D[u]),-len(A[u]),u))
+  for c in sorted(D[u]):
+   W[u]=c;yield from extend(U-{u});del W[u]
+ yield from extend(set(range(n))-set(V))
+def exact_picture(d):
+ F=E(d);L=d['flags'];n=d['n']
+ q=next(Q for Q in combinations(range(n),8)if K(Q)<=F)
+ modes={mode(w,L)for w in extensions(n,F,q,9)}
+ words={int(a):w for a,w in d['modes'].items()}
+ assert set(words)==modes
+ for s,w in words.items():
+  assert all(w[u]!=w[v]for u,v in F)and max(w)<9 and mode(w,L)==s
+ return modes,any(extensions(n,F,q,8))
+def audit(d):
+ F=E(d);n=d['n'];S=d['parent'];G=E(S);L=S['flags'];J=list(range(12))
+ assert len(G)==45 and not set(map(tuple,L))&G and len(set(sum(L,[])))==4
+ for u,v in L:J[v]=u
+ assert len(set(J))==10
+ assert {e(J[u],J[v])for u,v in G}==K(set(J))
+ # The double match would colour an actual K10 image. Migrate a preimage,
+ # not the abstract K10 contact. A separate native fold aliases cross-pair tips.
+ x,y=sorted(d['fold']);I=list(range(12));I[y]=x
+ Z={u:i for i,u in enumerate(sorted(set(I)))};I=[Z[u]for u in I]
+ assert I==d['project'] and F=={e(I[u],I[v])for u,v in G}
+ assert [e(I[u],I[v])for u,v in L]==list(map(tuple,d['flags']))
+ assert len(set(sum(d['flags'],[])))==3
+ # Check parent rotations separately, using a full nine-colour word lifted
+ # from the folded graph. It must actually use nine colours for this checker.
+ words=[w for w in extensions(n,F,next(Q for Q in combinations(range(n),8)if K(Q)<=F),9)if len(set(w))==9]
+ assert words
+ s=dict(S,edges=sorted(G),word9=[words[0][i]for i in I]);check(s)
+ q=dict(d,edges=sorted(F),word9=words[0]);_,pc=check(q)
+ assert d['quiet']==[[not reachable(n,p,u,v)for u,v in d['flags']]for p in d['pages']]
+ modes,under=exact_picture(d)
+ print('Native common-root split K10',n,len(F),pc,sorted(modes),'quiet',d['quiet'],'rank',8 if under else 9)
+def bank(d,stock):
+ n=d['n'];F=E(d);J=tuple(range(8));assert K(J)<=F
+ _,pc=check(d)
+ Z={tuple(w)for w in extensions(n,F,J,9)};U={tuple(w)for w in extensions(n,F,J,8)}
+ assert len(Z)==d['exact_9'] and len(U)==d['exact_8']
+ for w in Z:assert all(w[u]!=w[v]for u,v in F)
+ if 'stock' in d:
+  I=[tuple(range(11)),*map(tuple,d['maps'])];assert len(I)==len(d['stock'])
+  assert len(set.intersection(*map(set,I)))>=8
+  for m,i in zip(I,d['stock']):
+   g=E(stock[i]);assert {e(m[u],m[v])for u,v in g}<=F
+  H=set().union(*({e(m[u],m[v])for u,v in E(stock[i])}for m,i in zip(I,d['stock'])))
+  assert H==F
+ S=sorted((u,v)for u,v in F if u>=8)
+ print('Actual K8 reader bank',n,len(F),pc,len(Z),'nine-words',len(U),'eight-words','bank edges',S)
+def main(name):
+ d=json.loads(gzip.decompress(base64.b85decode(''.join(open(name).read().split()))))
+ for a in d['nand']:audit(a)
+ for a in d['banks']:bank(a,d['stock'])
+if __name__=='__main__':main(sys.argv[1])
+```
+
+<details><summary>Native switch folds and actual K8 bank certificate: migrated_nand_1310.b85</summary>
+
+SHA-256 `d29efb1f9428b28ecff05985639deb29bf9193d54c355ce7e1337793c44c3356`.
+
+```text
+ABzY8000000t3}u+j87E4*i#Y)`KXDxA~P+D&>tmsoBZIStr@q+SL5}iU3IQ28!J+PqHtv-4}`kae#vh<?okI51$?{zr6W=`E>b3i0ShA;ltCH?S(gQ=
+1IJrwyS}w-L7I<;JU&UUvb-YnIv3SxGK2%*Co6n;rA6jzrybdt_H4lyKX<WJ1lUY6|M@#mT<-24UCFc3!^HyYPcG>;_G6D8!5ONxSfV8{_a1d>FVGLUo
+h~J^M7pfxja3R7=jea*|p>%6Y1=;K9bbFrd(>=`doXJxq!<RD_SeF?tL$U45rJ=^H<P=ZT_@YH*GVg)ocS!lGfqEK5w5ySva`DFF4QbCkWDR1ITR{HKA
+}|@BN=E%tC>DHrd9zh<Va9fo(l7n)Kh@#@U2V>$H=<IjqOe&<`$YscO5Kfl+C}e%c!L_}7mQAHp8ba9izP{`~Or^l4i<LSjiix6MU}^n*E6ICzLKv)fT
+(a0pA=1RGRh#vEd1!BINU5tUNGH(L4xZxjk8QXq-9nHC|6y#Dw-b=N782wEiCYP87*ZcFO4(u;{Y;SiuvBG;%O6jUlvX_bKK%{{$BvEil${rYQDoac|;
+wr)etUR_?E|M~RZOJnv6^b6lc(J(nj)42Tc{OEP+`(@rf=kFRmIn!siTU|skhM-aW088=SOz#Olp+BEr9$jbPe|`Jy3AXF&%eSY=U$zDP`tb3~(*#$)s
+-~xql@(0wUj_o)ZJp?$Ne!A#%yy<|CMsHKvJeWQX`1J-?>i_14*S;ECYV$eGEKy%Wj%)MPiWL-bgYLS@E-@BLo@!P^c(}*5Dinryu=wy9^5K!1l-f>pY
+W<jHVR(!fFpo!bD9wU+Jn-=j&2&oK53fe_9f5(f#5YH^EIs6-z6+=S~CA-gXx)Yk6=7BtAG(d%@riC5H4`*Id>oWe)lniAJNB;sI4{uNEEx3c@wvL6Ba
+_^DhNe4!y!p`@T9}`=I%q%8e!iSlFP12W>P^u0_W}(M4&Ji5(&5#IiWNh%*AU9X`J)sALX@ui}XqG`n3C`U8QtWsT_@)=#?n-3b7ouD{~(D(0S;F^AHU
+iFUfhN?}brR$9XKN^WX-K&LedgQ{qZE=b<a^q$}FICYt7ID&wMF1uZg>ouK9?7An(u<W7#^PO`GLHqq>oK#kLJkHf-gtYjJX>2MxG4~G_d1fRV)<H${L
+VMZza%1hK?h9+C@kz)zoCQwC33lcO>N4U2H+GPrN+n^9a0pO8-1WClq3&HRDN}dprjYN-D2ySH|yXT#b$2x9@0qz=vD(SldNFoWHFzrd@3T*UbHzC9!R
+0=<FfEf5}^zh<`A*UI7903R%SrKJ`fCQ+KCd%Oda=|U^iUc18mqKJ_Lb)OP*Q9$CZHO5Ro+3|SDew{yxb{^_h#R%a&x}(n|EtXXgc$G><V-R@F;~7oK_
+DTT?|DCw_yX?BJzvm^B*rx<=ens4)?LdKlOCwVG6|sVRemT1(m^^VXU&Wy%)J3Ouk*dZDd9rj4|LN_j61+Nh4}#Oqm=?&Rv1zeVi90Cm33Mo{f%r7SQf
+G^|3%n*KkSMt0SdJQJR%DYUPM8jNkF*2%gf)<k>f#>I-qoOh?4~7IV9yGAeV5mKR5#{Y<edP`eFoe3uubS-?V+vfd{A|RHnp4E9*3%MPkm>2=a}Nh&j1
+OPLD8a+14g8lTf_lNp(sL=oC&OS1Ylrm56HPV{4J9*9mb$YSI__>~La<`*PtAuE;E9*^)X>LaL<_vs{|9mhB?7H(Y)ra`bLooN^z|^wuEM6~|63sV(v=
+wvH5f)A_s8OSgm#h4^i66S$1u&iH1;@Ctb*S|hP26WC@zHYMGCz>2BfkZQtPNy;t=!ZjeiAbOZ<uq5md?n}gLkZWXnA((;OEJPqO{)I&m1#^?rLRoF^P
+<$?WewFy)E->kvAeAunkk>gKR7+s<w)Q6_xYD4eu2S^1DTp8>FLhg=BwnL7QB+dt)9zC_t-=_9ViE{!MN_kuL#+a*L24B=@s#+Xl@3~7E6=nH#unSh{_
+*hX_b;)sJ+mcUSrv9Qqm$<{@Oy3PNb-fXo~cntA?O(Upo?sDUccn>U^<y>T6{Ozq*8NGZ;4J=rmPasYa!NLpss2GD2w31y9WGw#2N}CbSyy#$`+d`eAn
+aG#?s<S1xvIHfwgIh^eKL#YT*Le>X}e)!BecX;;`*2lqFH-GchSrDM~3rqM4G(mS(q7(Nt5ZT|ov!!uoc8mctQj$>r1Y%O4LPfBWy#<Gc3{pWnTI{^mW
+4^g#dj)Ap^)!{g&67^}<Ee;(d{edpi<_`BTzme995fp$n?YP=0mm@8ACLy_-6099kL5eBzv`x!vj3ZO&MP>iwZ_R4T!eVk-bELy5kr|y+HTexlXB)CN6
+St)B+s3ovh0yecDm?<tU?g0gGGk9|g5DzK3WeRB}LHRflf_v&6m<jj`W$1iBW@24Zf^&~S;Y>VGV2RP28X0p5ir}lKC>n>geW+GB=z9RNK@Aw8S;QAnC
+z6Bjd?5KPU`qN%Ky=K2Ix+)_F#~lc8E4&H1$0)a)BKxdj64%WL@kMMLq+Dgxm4xK6-Pe%Hl<-l+C}z2P5V7)uSHm{js(v!rfwtwb%6MW0o}XTFs5?5k3
+}FFBH%NLW+p<7y)kCL33lfg>_rn8AE4J3gicL>^`NIH2r5-xzf^2B+PQ?rJ_j45J0U$FX=?K4Gldmy3Y>o>MlZogSem{Hh5~3lm9>`x$4^1;g+Q)1kUx
+9|WdmzO!&0E*0&j!+Vs0mS19PqtN^jUtMQ_a1p{1c)D})e!T3^0CzyE!^+xG4@*G)3p)ucv6w~Wei7PlxWX;&g7me_{)hPVzQMIN+EJ7WDVMGyJQs+gA
+nN9Ro;C4OSd9px)ArSP_8)8+kqju&m3iRc#{LV7e=T+-gMub^z2Bt0niJ7*{dJ9*6>=KFS#?%F9=D^&rIQfSNq-a?C{h?#1UL>^`etuBJ@fY}M+4bU1%
+yaJmmakAu2uoucsLBvpKpMyPAM0Oz4K&cH<h!sp4iA10Qw0k;k#@vKLqpSm;qHZH7uZNCKfoXG1<sX4XT1m+}At);^V_$%y?7`AChUy>^(j^5_WX782Y
+EH}*hnK#kYTzYH(}@U<L5k6+?>jCEDSC@t-2tZikrxwljRHti7O!RN(k}i$>#_>a4|5bZxQO}3cnaI={WuC&_k`|lopR$u&6vP$hzy9`8VSm%h&iS!Lg
+fvctsSxtK_<x1eCAMBjq%w`#{vwrNrVio4JK{3N<ki!#lbwQo+#Z*8wM%X6(T4dQm_Wwh(s(Cgq^0Q5F0F8Fh46bDuH2Jg2kLLLt}sqxkIb8ge+4aX)Y
+yc$i=X)L}F2pv|=VY3EfgCEmEzSxG;3hr+xTn?IGzDTuA6u!F&}`R6B)z4*bo_YXO-q+cacq5?zbI$&-P({aEfMasmf=RX!*29@l_%#jmhuF9tcD#$l4
+!5`HWd$#W#jdFOmfkMj-qu;%utv27^1pKJ<h8DWCS*{))lL!RzNT6lvJgnomA(06I=WU^<4A+|eDB#HTt9WX^Z#bDP<j4bRCUyMPi47QebH4?@(r;JEO
+XDY5PJ5RLK-an%~-q((mw>22_C9p?}hAPlU8wsRXG7hOJaK~_dfv9y2mVTyAJWQaGXffcWX-n`PeY=hQ;XI$TJD>dU^8DuoD}vAkp2Wz}lG+xzl&=L$(
+?H~HR8xhmKW3cZD#6^m9`jsqI(HJ#!sc*1)Fik(osQn%^=|ifV-h@%qjuaLuUl6zR+HJ!U^q$p61yp|?N$e-6w-$Xa3R7T5RDC;f6!uvHF?O^L+=(CDM
+8hFLwwNDc|tH&WL;(|wgl2Ff$x%I!&Wb_*z+i_70VH|-99nOZo|%8L2%J&tOG<>r&L$ipM>k8XPa@sn57j{q(%%4o`g;9x3C!%PQKTvm8?x`a6?fv<x!
+dKu1{VaX9Ln~AJ>*MR2pzx|By~lEsBG7E-Bq~3r(f)T4MYA1!m)Ry^h$@_KI3~c2sz>qknm2sn$FaVb<fz$Z$k@s@gT%bzJTq;kh$3Pxe!K9Byq}5z?c
+_L29N`1mhm0u~Z%6>tLr}US;hnp2`aE*XUi%d|Z8WyY6zYyQy3+>weU0lp6_M9r{q!DJI2qKh^D7%n@pPrlL8H%GZ^1t})6S7Rx!^S}UQ+E755?VTGZP
+>wZtrOtG)W)~wkobDu*9d*u#I+Es4he1}lW@F$R7-V=C&3~gJ6cYB0%vg2K&hB=wVHd7>1Za-LwbL*~Z(OQ{im(ZWU?4fO(9=**I*u!#hE~XwJ_9H_he
+Ws~MbmDM&RHN4F<EQ3SEp=C_)>8NYURsv%W9>7!tu|wO@W_?5|C|$D`R&FDFjl$CO8>54_mf-ICK<IIsk@4s2CX^)q1%sZ>IZdot98wD(vujvq8yezg8
+zEal=^`&)lV8tmCyeP0yBrtf#c_z&5~@1W0AQuJ1r00ceZo76l9B|X|~1xT8&c`l{MYCFGWS&L98n6GHml;r?Hs>KrK4Q*jDBdS50>ja+&wgjdZT&xVJ
+Nhh^<@z>%p3l=e1|oZKeM0lV&P$=(;#Mf4wK*9_W}w>h1WCefUh%@w-G`E;~W3nG@8Cah&xzms(Jz=gx`~cgLG+k^kcpYc*hPVnR&ul*5WQGVU@w#4iz
+zszlQ^o=w(l8S|C6A9ruyG;*?vb(WROY?-sdWpch!cb(9X-*m?Y>>gFq-Q%f^x?j!6yBv)do;@)Bic3!Iq%D8Ifn`uy>s{znm~YIUrBhZ+QCD}FN1dK&
+2gYTOYW*|_E?>M>hCZ>Nt@B3%$EwWjB3mm4-WQhQu+e6dRpuanyzs#BsRl!{?T2XQMvpzu#Xs=Cy<%*jIRes8JXbtPml@o4HL960c1;`C$~wA^>rNvnc
+V1y?ysCF~45f?X_lMa?*KeyhGom^x4>|Ne)f6S&r-irUP)=Oq=e^6kH-G-AQ6RVvnEmr%#{oQ-d?=GKU5JYKBpgOe4W$}61@GE5JaaeK9eK)ojnB5ER#
+sk)RWRLta51N6W0I@2EpY?4=-I;PneFgh{y_+?3iggjnyfM_b?Ph?)z~S`E(y_hE7(Z=%yg<~eKg=)E0%FwE3CQeP`!lnleO<TmtEYKb8I&)Uf1}-A7{
+V9PqK|K_T2WD!GhiYyY%YJw>~3wA4_+SiOsOW>jmvWXeV@B^_1;C%O*#PK?{=`a^wHe#Wws{9a8CQx2(*q<^PGmTyb2}o!UCo(mqpFK+_C^VQaEn3rC%
+dy`qM0yAO8P?WZ=nbK27smycNw`9MmS>YAP7Yj$b#8~=QSMwVdwdD=G17~kkYmwOJH)^t-B2<`uarDnOMXeAO!fUtHe?uMzS*h1-&%oM9yZ~yuq=R3DA
+^lAVA
+```
+
+</details>
