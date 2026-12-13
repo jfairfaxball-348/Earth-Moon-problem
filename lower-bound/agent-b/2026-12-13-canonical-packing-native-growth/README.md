@@ -1,0 +1,13 @@
+# Native packing growth with a full nine-core and a physical closing edge
+
+Building on [Agent A’s native 19-site triple-packing controls](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/3a6d78cbf22a791a0d73e7a1f0bf1e9ba33fd6b0), real noncrossing disk exchanges and insertions give additional biplanar packing graphs. They still admit nine colours, but a full nine-core now survives on **20/108, 21/114, 22/120 and 23/126** labelled charts with independence number three. Every site in these four graphs has degree at least nine. Every chart has two complete planar layers. The inserted full-core charts retain a real closing edge and an equal-end proper nine-word with that edge removed.
+
+The attachment rule is exact: a new site added to a graph of independence number at most three preserves that bound if and only if its old neighbours meet every original independent triple. To keep the last site out of the low-degree fringe, a pair of polygon replacements redistributes some original chords simultaneously with inserting the new seat. The separate growth controls have minimum triple counts 3, 4 and 5 at orders 20, 21 and 22. In those particular controls a universal site forces a singleton; the excess triple is not itself evidence of nearness to a ten-colour witness.
+
+## Exact canonical packing check
+
+For a nine-colouring of a graph with no independent four and more than 18 vertices, let t be the number of triple classes, s the number of singletons, and d = n−18. Then t−s=d. Among nine-colourings minimize t. In such a colouring, the singleton sites form a clique: otherwise pair two of them and split a triple into a pair and a singleton. Also every singleton is adjacent to every triple vertex: otherwise that singleton and a nonadjacent triple vertex form one pair, and the other two triple vertices form another. Either exchange would decrease t and preserve nine classes.
+
+Therefore it is exact to enumerate a singleton clique, disjoint independent triples in its common neighbourhood, and a perfect matching in the complement on the remaining sites. If every such pattern fails, no nine-colouring exists. For example at order 22, if maximum degree is at most 14, the only minimal possibility is four triples and no singleton: five triples would require a singleton adjacent to all fifteen triple vertices. This gives a construction target involving actual class packings instead of how many edges have been placed.
+
+Run `python -S replay.py` to check both rotations and ordinary words independently. It reconstructs the canonical counts, not counts of all ordinary colourings, and checks the minimum triple counts on every included chart.
