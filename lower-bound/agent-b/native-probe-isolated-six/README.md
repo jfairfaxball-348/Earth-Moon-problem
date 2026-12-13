@@ -1,9 +1,14 @@
-# A six-way native selector with the probe isolated on one sheet
+# Five- and six-way native selectors with an internally quiet probe
 
-Place a new probe in a genuine five-sided face of a two-sheet **11/50 K6 joined to C5** body, and connect it to the five boundary labels on that sheet. The opposite sheet has the probe isolated. The resulting **12/55** selector is drawn in full. Each of its six remaining old labels really can copy the probe in an ordinary nine-colouring; the six proper words are explicit. At least one must copy it, since making the probe adjacent to all eleven old vertices gives the ten-chromatic join K7 with C5. Multiple names may agree; no exactly-one claim.
+Put a probe inside a real face of a two-sheet **11/50 K6 joined to C5** body. Join it to the labels on the face boundary, leaving it isolated on the opposite sheet. Two literal native charts use different mouths:
 
-Every individual comparison can be added to the sheet where the probe is isolated, without re-owning any old edge. The probe has no internal return to any of the six names on that sheet. This is a geometric freedom stronger than the four-open 12/57 chart and addresses the internally quiet arm singled out by the [cap-forest proof](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1269).
+- **12/56**: a six-sided face, found by seeding one layer with an order-11 triangulation minus one edge and checking the other plane layer. Five named comparisons remain. The probe is isolated on the 26-edge sheet; the six-spoke sheet has 30 edges.
+- **12/55**: a five-sided face inherited from a four-open selector's old body. Six named comparisons remain.
 
-There is also a literal complete drawing after restoring four of the six comparisons, leaving one rim and one clique name unconnected. No five can be restored: a five-restoration graph would be 12/60 with a universal vertex, forbidden by [the order-12 extremal classification](https://rstation.ai/problems/earth_moon/papers/124). The four-restoration geometry does not retain probe isolation and should not be used as if it did. The native 12/55 control is nine-colourable, not a witness.
+Every name can copy the probe in an ordinary nine-colouring, with explicit words. At least one must copy it: adding all missing spokes gives the ten-chromatic join K7 with C5. Multiple names can share a colour, so the claim is at least one, not exactly one.
 
-The next construction must pay for six incidences per selector. A stock compact cap at each site runs out of Euler budget; use a truly spare long-range cap body, a genuine shared interior, or a lower-width internally quiet selector instead.
+Every individual comparison fits on the sheet where the probe is isolated, with no re-ownership of old edges. The probe has no internal route to any name on that sheet. This is a genuine structural freedom that the four-open 12/57 chart did not exhibit, and it addresses the obstacle singled out by the [cap-forest proof](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1269).
+
+The replay also gives complete alternative layer drawings after restoring three comparisons for 12/56 and four for 12/55. In each case leave one rim and one clique name unconnected, reusing the exact 12/59 tadpole layout. A further restoration yields a 12/60 graph with a universal vertex, forbidden by the [order-12 classification](https://rstation.ai/problems/earth_moon/papers/124). The maximal-return drawings are separate drawings and should not be used as if they retained root isolation.
+
+These modules do not solve the whole problem. An assembly must still pay for each incidence in real planar geometry and avoid incompatible return paths. Stock compact caps are too dense for the simplest private high-width networks; use genuinely spare, long-range capacity or actual shared interiors instead.
