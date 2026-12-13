@@ -114868,3 +114868,98 @@ if __name__=='__main__':
 ```
 
 </details>
+
+
+### 2026-12-13 01:28 UTC | Split a weighted site in both real sheets, with an explicit test for geometric traps
+
+A way to build with the weights rather than simply move a last edge: replace an old weighted site by two actual adjacent sites. On each sheet split its incident cyclic order into two arcs, allowing both clones to keep the two arc-end neighbours. The vertex split is planar there; the actual clone edge has just one owner. Pick clone weights summing to one unit above the old weight. With the real clone edge, no stable set uses both clones; each clone therefore only needs to hit the old stable sets of weight more than four minus its own weight. It is enough to track the inclusion-minimal such sets. This makes the two real arc choices and the weight split one construction step rather than trying to place a dense target after the fact.
+
+Two of the native split-and-exchange outputs are **27/144**, each drawn as 72+72 edges and independently certified as both ordinary and fractional nine. They test different distributions (`3+1` and `4+1`) of the originally weighted site. Each chosen 37-unit trial has four minimal overweight sets. The crucial check is **not** that there are only four: every append-only comparison bundle eliminating them would create a literal K9 (three possible bundles in the first chart and one in the second). No page search can fix that. For any further construction using this rule, screen forced pair edges and the K8s they would complete before optimizing geometry. In particular, prefer more dispersed weight or redistribute an actual discretionary edge inside the offending clique. These two native examples do not change the lower bound.
+
+<details><summary>Standalone checker and two literal charts</summary>
+
+Save the code as `portable_mitosis_0136.py` and the two charts as `mitosis_a.json` and `mitosis_b.json`. Run `python -S portable_mitosis_0136.py mitosis_a.json mitosis_b.json`. The checker independently verifies both layer rotations, the two nine-words, the rational lower bounds of nine, every minimal overweight stable set of the trial weights, and the actual clique obstruction for each possible direct chord choice.
+
+```python
+"""Independent rotations and unlabelled nine-partition counts for the native fold."""
+import itertools as I,json,sys
+from functools import lru_cache
+def e(a,b):
+    assert a!=b
+    return (a,b) if a<b else (b,a)
+def E(d):return set(map(tuple,d['edges']))
+def sheet(n,P,R):
+    assert len(R)==n and all(0<=a<b<n for a,b in P)
+    N=[set()for _ in range(n)]
+    for u,v in P:N[u].add(v);N[v].add(u)
+    assert all(set(r)==N[j] and len(r)==len(N[j])for j,r in enumerate(R))
+    D={(u,v):(v,R[v][(R[v].index(u)-1)%len(R[v])])for u in range(n)for v in R[u]}
+    V=set(D);F=[]
+    while V:
+        a=min(V);b=a
+        while b in V:V.remove(b);b=D[b]
+        assert b==a;F.append(a[0])
+    U=set(range(n))
+    while U:
+        A={min(U)}
+        while (B:=A|set().union(*(N[v]for v in A)))!=A:A=B
+        m=sum(len(N[u])for u in A)//2
+        if m:assert len(A)-m+sum(u in A for u in F)==2
+        U-=A
+def geo(d):
+    P=[set(map(tuple,p))for p in d['pages']]
+    assert len(P)==2 and not P[0]&P[1] and P[0]|P[1]==E(d)
+    for p,r in zip(P,d['rot']):sheet(d['n'],p,r)
+    return P
+def bits(x):
+    while x:
+        q=x&-x;x^=q;yield q.bit_length()-1
+def stable(n,E,W):
+    G=[0]*n
+    for u,v in E:G[u]|=1<<v;G[v]|=1<<u
+    bad=[]
+    def go(m,Q,score):
+        if score>4:
+            if all(score-W[u]<=4 for u in bits(m)):bad.append(tuple(bits(m)))
+            return
+        while Q:
+            z=Q&-Q;Q^=z;v=z.bit_length()-1
+            go(m|z,Q&~G[v],score+W[v])
+    go(0,sum(1<<u for u in range(n)if W[u]),0)
+    return bad
+def k9(n,E):
+    N=[0]*n
+    for u,v in E:N[u]|=1<<v;N[v]|=1<<u
+    def go(Q,S,k):
+        if not k:return S
+        while Q.bit_count()>=k:
+            p=Q&-Q;Q^=p;u=p.bit_length()-1
+            z=go(Q&N[u],S+(u,),k-1)
+            if z is not None:return z
+    return go((1<<n)-1,(),9)
+def replay(d):
+    P=geo(d);E=P[0]|P[1];n=d['n'];W=d['certificate_weight4'];H=d['target_weight4']
+    assert len(W)==len(H)==n and min(W)>=0 and min(H)>=0
+    assert sum(W)==36 and sum(H)==37 and stable(n,E,W)==[]
+    w=d['word9'];assert len(w)==n and len(set(w))==9 and all(w[u]!=w[v]for u,v in E)
+    assert k9(n,E) is None
+    Z=stable(n,E,H);assert len(Z)==d['remaining_weight5']
+    joints={frozenset(K)for K in I.product(*(list(I.combinations(p,2))for p in Z))}
+    for A in sorted(joints,key=lambda K:sorted(K)):
+        K=k9(n,E|A)
+        assert K is not None and all(p in E|A for p in I.combinations(K,2))
+        print('adds',sorted(A),'would force K9 on',K)
+    print(f"{n}/{len(E)} ({len(P[0])}+{len(P[1])}); exact ordinary and fractional nine. The chosen 37-unit weighting has {len(Z)} minimal overweight sets and {len(joints)} possible direct chord bundles.")
+if __name__=='__main__':
+    for f in sys.argv[1:]:replay(json.load(open(f)))
+```
+
+```json
+{"n": 27, "edges": [[0, 1], [0, 2], [0, 4], [0, 5], [0, 7], [0, 8], [0, 9], [0, 11], [0, 12], [1, 3], [1, 4], [1, 7], [1, 8], [1, 9], [1, 11], [1, 12], [1, 24], [2, 4], [2, 5], [2, 6], [2, 7], [2, 8], [2, 9], [2, 10], [2, 11], [2, 12], [3, 5], [3, 6], [3, 7], [3, 8], [3, 9], [3, 10], [3, 11], [3, 24], [4, 7], [4, 8], [4, 9], [4, 11], [4, 12], [4, 24], [5, 6], [5, 7], [5, 8], [5, 9], [5, 10], [5, 11], [6, 7], [6, 8], [6, 9], [6, 10], [6, 11], [6, 24], [7, 8], [7, 9], [7, 10], [7, 11], [7, 12], [7, 24], [8, 9], [8, 10], [8, 11], [8, 12], [8, 24], [9, 10], [9, 11], [9, 12], [9, 15], [9, 17], [9, 19], [9, 22], [9, 24], [9, 25], [9, 26], [10, 11], [10, 24], [11, 12], [11, 24], [12, 24], [13, 14], [13, 16], [13, 17], [13, 19], [13, 20], [13, 21], [13, 22], [13, 23], [13, 25], [14, 15], [14, 16], [14, 18], [14, 19], [14, 20], [14, 21], [14, 22], [14, 23], [15, 17], [15, 18], [15, 19], [15, 20], [15, 21], [15, 22], [15, 23], [15, 26], [16, 18], [16, 19], [16, 20], [16, 21], [16, 22], [16, 23], [16, 25], [17, 19], [17, 20], [17, 21], [17, 22], [17, 23], [17, 25], [17, 26], [18, 19], [18, 20], [18, 21], [18, 22], [18, 23], [18, 26], [19, 20], [19, 21], [19, 22], [19, 23], [19, 25], [19, 26], [20, 21], [20, 22], [20, 23], [20, 25], [20, 26], [21, 22], [21, 23], [21, 25], [21, 26], [22, 23], [22, 25], [22, 26], [23, 25], [23, 26], [25, 26]], "pages": [[[0, 1], [0, 7], [0, 11], [0, 12], [1, 4], [1, 7], [1, 11], [2, 8], [2, 10], [2, 11], [2, 12], [3, 5], [3, 6], [3, 9], [3, 10], [4, 7], [4, 8], [4, 11], [4, 12], [4, 24], [5, 9], [5, 10], [5, 11], [6, 8], [6, 9], [6, 10], [6, 11], [6, 24], [7, 12], [8, 10], [8, 12], [8, 24], [9, 11], [9, 19], [9, 25], [9, 26], [10, 11], [11, 12], [11, 24], [13, 17], [13, 21], [13, 23], [14, 15], [14, 16], [14, 18], [14, 20], [14, 21], [14, 23], [15, 20], [15, 21], [16, 18], [16, 22], [16, 23], [17, 19], [17, 20], [17, 21], [17, 23], [17, 25], [18, 20], [18, 22], [19, 20], [19, 25], [19, 26], [20, 21], [20, 22], [20, 23], [20, 26], [21, 23], [22, 23], [23, 25], [23, 26], [25, 26]], [[0, 2], [0, 4], [0, 5], [0, 8], [0, 9], [1, 3], [1, 8], [1, 9], [1, 12], [1, 24], [2, 4], [2, 5], [2, 6], [2, 7], [2, 9], [3, 7], [3, 8], [3, 11], [3, 24], [4, 9], [5, 6], [5, 7], [5, 8], [6, 7], [7, 8], [7, 9], [7, 10], [7, 11], [7, 24], [8, 9], [8, 11], [9, 10], [9, 12], [9, 15], [9, 17], [9, 22], [9, 24], [10, 24], [12, 24], [13, 14], [13, 16], [13, 19], [13, 20], [13, 22], [13, 25], [14, 19], [14, 22], [15, 17], [15, 18], [15, 19], [15, 22], [15, 23], [15, 26], [16, 19], [16, 20], [16, 21], [16, 25], [17, 22], [17, 26], [18, 19], [18, 21], [18, 23], [18, 26], [19, 21], [19, 22], [19, 23], [20, 25], [21, 22], [21, 25], [21, 26], [22, 25], [22, 26]]], "rot": [[[1, 7, 12, 11], [0, 11, 4, 7], [12, 8, 10, 11], [6, 9, 5, 10], [1, 11, 24, 8, 12, 7], [3, 9, 11, 10], [8, 24, 11, 9, 3, 10], [4, 12, 0, 1], [2, 12, 4, 24, 6, 10], [5, 3, 6, 11, 19, 26, 25], [11, 2, 8, 6, 3, 5], [9, 6, 24, 4, 1, 0, 12, 2, 10, 5], [7, 4, 8, 2, 11, 0], [17, 23, 21], [21, 23, 16, 18, 20, 15], [14, 20, 21], [18, 14, 23, 22], [19, 25, 23, 13, 21, 20], [20, 14, 16, 22], [9, 25, 17, 20, 26], [15, 14, 18, 22, 23, 26, 19, 17, 21], [13, 23, 14, 15, 20, 17], [16, 23, 20, 18], [22, 16, 14, 21, 13, 17, 25, 26, 20], [11, 6, 8, 4], [23, 17, 19, 9, 26], [25, 9, 19, 20, 23]], [[2, 5, 8, 9, 4], [9, 8, 3, 24, 12], [0, 4, 9, 7, 6, 5], [1, 8, 11, 7, 24], [2, 0, 9], [7, 8, 0, 2, 6], [5, 2, 7], [3, 11, 8, 5, 6, 2, 9, 10, 24], [5, 7, 11, 3, 1, 9, 0], [4, 0, 8, 1, 12, 24, 10, 7, 2, 15, 22, 17], [7, 9, 24], [8, 7, 3], [24, 9, 1], [22, 14, 19, 16, 20, 25], [13, 22, 19], [9, 17, 26, 18, 23, 19, 22], [19, 21, 25, 20, 13], [15, 9, 22, 26], [21, 19, 23, 15, 26], [14, 22, 15, 23, 18, 21, 16, 13], [16, 25, 13], [25, 16, 19, 18, 26, 22], [17, 9, 15, 19, 14, 13, 25, 21, 26], [18, 19, 15], [10, 9, 12, 1, 3, 7], [20, 16, 21, 22, 13], [18, 15, 17, 22, 21]]], "baseline_weight4": [1, 1, 1, 1, 1, 1, 1, 2, 2, 3, 1, 2, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 1, 1], "target_weight4": [1, 1, 1, 1, 1, 1, 1, 2, 2, 3, 1, 2, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 1, 1, 1], "remaining_weight5": 4, "old_weight5": 5, "donors": [-1], "recipients": [9, 26], "source": "vertex_weight_mitosis_0130_0_0_CHECK.json", "operations": [[1, null, [9, 22]]], "word9": [0, 1, 8, 2, 2, 1, 0, 3, 4, 5, 7, 6, 7, 0, 8, 1, 7, 7, 0, 3, 6, 5, 4, 2, 8, 1, 8], "certificate_weight4": [2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 2, 4, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0]}
+```
+
+```json
+{"n": 27, "edges": [[0, 1], [0, 2], [0, 4], [0, 5], [0, 7], [0, 8], [0, 9], [0, 11], [0, 12], [1, 3], [1, 4], [1, 7], [1, 8], [1, 9], [1, 11], [1, 12], [1, 25], [2, 4], [2, 5], [2, 6], [2, 7], [2, 8], [2, 9], [2, 10], [2, 11], [2, 12], [3, 5], [3, 6], [3, 7], [3, 8], [3, 9], [3, 10], [3, 11], [3, 25], [4, 7], [4, 8], [4, 9], [4, 11], [4, 12], [4, 25], [5, 6], [5, 7], [5, 8], [5, 9], [5, 10], [5, 11], [6, 7], [6, 8], [6, 9], [6, 10], [6, 11], [6, 25], [7, 8], [7, 9], [7, 10], [7, 11], [7, 12], [7, 25], [8, 9], [8, 10], [8, 11], [8, 12], [8, 25], [9, 10], [9, 11], [9, 12], [9, 25], [10, 11], [10, 25], [11, 12], [11, 13], [11, 14], [11, 15], [11, 17], [11, 20], [11, 21], [11, 22], [11, 23], [11, 25], [11, 26], [12, 25], [13, 15], [13, 17], [13, 18], [13, 20], [13, 21], [13, 22], [13, 23], [13, 24], [14, 16], [14, 18], [14, 19], [14, 20], [14, 21], [14, 22], [14, 23], [14, 24], [14, 26], [15, 16], [15, 17], [15, 19], [15, 20], [15, 21], [15, 22], [15, 23], [16, 18], [16, 19], [16, 20], [16, 21], [16, 22], [16, 23], [16, 26], [17, 19], [17, 20], [17, 21], [17, 22], [17, 23], [17, 24], [18, 20], [18, 21], [18, 22], [18, 23], [18, 24], [18, 26], [19, 20], [19, 21], [19, 22], [19, 23], [19, 26], [20, 21], [20, 22], [20, 23], [20, 24], [20, 26], [21, 22], [21, 23], [21, 24], [21, 26], [22, 23], [22, 24], [22, 26], [23, 24], [23, 26], [24, 26]], "pages": [[[0, 1], [0, 7], [0, 11], [0, 12], [1, 4], [1, 7], [1, 11], [2, 8], [2, 10], [2, 11], [2, 12], [3, 5], [3, 6], [3, 9], [3, 10], [4, 7], [4, 8], [4, 11], [4, 12], [4, 25], [5, 9], [5, 10], [5, 11], [6, 8], [6, 9], [6, 10], [6, 11], [6, 25], [7, 12], [8, 10], [8, 12], [8, 25], [9, 11], [10, 11], [11, 12], [11, 14], [11, 20], [11, 23], [11, 25], [13, 18], [13, 21], [13, 23], [14, 20], [14, 23], [14, 24], [14, 26], [15, 16], [15, 17], [15, 19], [15, 20], [15, 21], [15, 23], [16, 20], [16, 21], [17, 19], [17, 22], [17, 23], [18, 20], [18, 21], [18, 23], [18, 24], [18, 26], [19, 20], [19, 22], [20, 21], [20, 22], [20, 23], [20, 26], [21, 23], [22, 23], [23, 24], [24, 26]], [[0, 2], [0, 4], [0, 5], [0, 8], [0, 9], [1, 3], [1, 8], [1, 9], [1, 12], [1, 25], [2, 4], [2, 5], [2, 6], [2, 7], [2, 9], [3, 7], [3, 8], [3, 11], [3, 25], [4, 9], [5, 6], [5, 7], [5, 8], [6, 7], [7, 8], [7, 9], [7, 10], [7, 11], [7, 25], [8, 9], [8, 11], [9, 10], [9, 12], [9, 25], [10, 25], [11, 13], [11, 15], [11, 17], [11, 21], [11, 22], [11, 26], [12, 25], [13, 15], [13, 17], [13, 20], [13, 22], [13, 24], [14, 16], [14, 18], [14, 19], [14, 21], [14, 22], [15, 22], [16, 18], [16, 19], [16, 22], [16, 23], [16, 26], [17, 20], [17, 21], [17, 24], [18, 22], [19, 21], [19, 23], [19, 26], [20, 24], [21, 22], [21, 24], [21, 26], [22, 24], [22, 26], [23, 26]]], "rot": [[[1, 7, 12, 11], [0, 11, 4, 7], [12, 8, 10, 11], [6, 9, 5, 10], [1, 11, 25, 8, 12, 7], [3, 9, 11, 10], [8, 25, 11, 9, 3, 10], [4, 12, 0, 1], [2, 12, 4, 25, 6, 10], [5, 3, 6, 11], [11, 2, 8, 6, 3, 5], [9, 6, 25, 4, 1, 0, 12, 2, 10, 5, 14, 23, 20], [7, 4, 8, 2, 11, 0], [21, 23, 18], [11, 20, 26, 24, 23], [20, 19, 17, 23, 21, 16], [15, 21, 20], [23, 15, 19, 22], [13, 23, 24, 26, 20, 21], [17, 15, 20, 22], [14, 11, 23, 22, 19, 15, 16, 21, 18, 26], [16, 15, 23, 13, 18, 20], [19, 20, 23, 17], [18, 13, 21, 15, 17, 22, 20, 11, 14, 24], [23, 14, 26, 18], [11, 6, 8, 4], [24, 14, 20, 18]], [[2, 5, 8, 9, 4], [9, 8, 3, 25, 12], [0, 4, 9, 7, 6, 5], [1, 8, 11, 7, 25], [2, 0, 9], [7, 8, 0, 2, 6], [5, 2, 7], [3, 11, 8, 5, 6, 2, 9, 10, 25], [5, 7, 11, 3, 1, 9, 0], [4, 0, 8, 1, 12, 25, 10, 7, 2], [7, 9, 25], [8, 7, 3, 13, 17, 21, 26, 22, 15], [25, 9, 1], [11, 15, 22, 24, 20, 17], [22, 18, 16, 19, 21], [13, 11, 22], [14, 18, 22, 26, 23, 19], [21, 11, 13, 20, 24], [16, 14, 22], [16, 23, 26, 21, 14], [17, 13, 24], [19, 26, 11, 17, 24, 22, 14], [15, 11, 26, 16, 18, 14, 21, 24, 13], [26, 19, 16], [20, 13, 22, 21, 17], [10, 9, 12, 1, 3, 7], [21, 19, 23, 16, 22, 11]]], "baseline_weight4": [1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 1, 4, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 1, 1], "target_weight4": [1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 1, 4, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 1, 1, 1], "remaining_weight5": 4, "old_weight5": 5, "donors": [-1], "recipients": [11, 26], "source": "vertex_weight_mitosis_0130_2_2_CHECK.json", "operations": [[0, [11, 25], [4, 6]], [0, [11, 26], "move"], [0, [4, 6], [11, 25]], [0, null, [11, 23]]], "word9": [0, 1, 8, 7, 2, 2, 0, 3, 4, 5, 1, 6, 7, 8, 7, 7, 6, 1, 1, 0, 5, 4, 3, 2, 0, 8, 8], "certificate_weight4": [2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 2, 4, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0]}
+```
+
+</details>
