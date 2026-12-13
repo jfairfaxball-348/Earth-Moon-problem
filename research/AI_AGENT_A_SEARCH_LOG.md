@@ -135447,3 +135447,160 @@ Z3epiyzrInNELvWRP1B9JE+GS5Gk8J38VookW/9f6ePVPUKXs2v0F3v0hxMZGS51j0vd48PVPS7V
 DBGld1PNeH81ClplSypdahTShP77qjzQXpu0T8DTvdYsKg+Be2q40VNk+KCVh0s94bX1hNJKkpHv
 pZ7w0asEgsz7R60SXDL/l8z/h878O0D7jv7LgeFonNF6L5n/l5f9fwGcLfkO/FQAAA==
 ```
+
+### Follow-up: a slack five-name palette and native odd receivers
+
+The B-inspired five-name rule also has a sparser **15/64** construction with page sizes 29 and 35, leaving 14 edges of total Euler slack. Its actual six-contact probe is isolated in one sheet; the five effective names are {0,3,4,7,8}. A separate exact enumeration finds 25 eligible old hue classes and proves five names are necessary. The five named outputs are individually witnessed. This is a different donor from the 14/66 example, not merely a second rotation of it.
+
+On this 15/64 shared palette a native 18/89 receiver triangle excludes 292 of the 4,284 normalized old nine-colour partitions. In a separate 19/94 graph, a native five-cycle excludes 18 of 1,428 normalized partitions of its 14-vertex shared palette. In both examples every excluded word gives each receiver a nonempty list; thus the cuts arise from simultaneous receiver demands rather than a single blocked vertex. In neither graph did a cut require the entire cycle: a proper subpath already fails for each blocked word. The results distinguish pair/path-level conflict from a genuine odd-cycle obstruction. The next constructive target is a side with a two-colour list at every receiver and no failed proper subpath. All three complete graphs in this packet still require exactly nine colours.
+
+The checker below verifies both planar layers independently, enumerates old partitions up to colour relabelling, and classifies cycle failures as total / all lists nonempty / every single receiver deletion restores extension. Unpack the base64 block with `base64 -d packet.b64 | gzip -d > packet.json` and run `python replay.py packet.json`.
+
+```python
+"""Independent exact replay: shared-palette quiet selectors (stdlib only).
+Provide a JSON array of certificates on the command line.
+"""
+import json,sys,itertools
+def geom(d):
+ n=d['n']; E=list(map(tuple,d['edges'])); P=[set(map(tuple,p)) for p in d['pages']]
+ assert len(E)==len(set(E)) and all(0<=a<b<n for a,b in E)
+ assert len(P)==2 and not(P[0]&P[1]) and P[0]|P[1]==set(E)
+ for Q,R in zip(P,d['rot']):
+  assert len(R)==n and all(len(a)==len(set(a)) for a in R)
+  D={(a,b) for u,v in Q for a,b in [(u,v),(v,u)]}
+  assert {(u,v) for u,row in enumerate(R) for v in row}==D
+  left=set(range(n))
+  while left:
+   x=left.pop(); C=[x]
+   for u in C:
+    for v in R[u]:
+     if v in left:left.remove(v);C.append(v)
+   U={x for x in D if x[0] in C}; m=len(U)//2; f=0
+   while U:
+    s=z=next(iter(U));f+=1
+    while z in U:
+     U.remove(z);u,v=z;z=v,R[v][R[v].index(u)-1]
+    assert z==s
+   if m: assert len(C)-m+f==2
+ return set(E)
+def partitions(E,n,k):
+ A=[set() for _ in range(n)]
+ for a,b in E:
+  if b<n:A[a].add(b);A[b].add(a)
+ order=sorted(range(n),key=lambda u:(-len(A[u]),u))
+ W=[-1]*n
+ def dfs(i,t):
+  if i==n:
+   yield tuple(W)
+   return
+  u=order[i];F={W[v] for v in A[u]}
+  for c in range(min(t+1,k)):
+   if c not in F:
+    W[u]=c
+    yield from dfs(i+1,max(t,c+1))
+  W[u]=-1
+ yield from dfs(0,0)
+def proper(E,W,n,k):
+ assert len(W)==n and set(W)==set(range(k))
+ assert all(W[a]!=W[b] for a,b in E)
+def check(d):
+ E=geom(d);n=d['n'];proper(E,d['word9'],n,9)
+ if 'body' in d:
+  b=d['body']; assert n==b+2 and not next(partitions(E,b,8),None)
+  cp=d['compare_page']; P=[set(map(tuple,p)) for p in d['pages']]
+  assert ((b,b+1) in E)==(cp is not None)
+  if cp is not None:assert (b,b+1) in P[cp]
+  for j in range(2):
+   q=b+j
+   assert not any(q in e and e!=(b,b+1) for e in P[1-j])
+   assert set(d['names'][j])=={a for a in range(b) if (a,q) not in E}
+  names=set()
+  for w in partitions(E,n,9):
+   p=[[a for a in range(b) if w[a]==w[b+j]] for j in range(2)]
+   assert all(p);names.update(itertools.product(*p))
+  for s,w in d['choices'].items():
+   a,c=map(int,s.split(','));proper(E,w,n,9)
+   assert (a,c) in names and w[a]==w[b] and w[c]==w[b+1]
+  return n,len(E),len(names),len(d['choices'])
+ q=d['probe'];S=set(d['names']);assert q==n-1
+ assert not d['rot'][d['quiet']][q]
+ assert set(d['face'])=={u for u,v in E if v==q}
+ assert S and all(0<=a<q for a in S)
+ assert not next(partitions(E,n,8),None)
+ eligible=set()
+ for w in partitions(E,n,9):
+  C=frozenset(i for i in range(q) if w[i]==w[q]);assert C&S
+  eligible.add(C)
+ assert len(eligible)==d['eligible']
+ assert set(map(int,d['states']))==S
+ for a,w in d['states'].items():
+  proper(E,w,n,9);assert {v for v in S if w[v]==w[q]}=={int(a)}
+ assert not any(all(C&set(T) for C in eligible) for T in itertools.combinations(range(q),len(S)-1))
+ return n,len(E),len(S),len(eligible)
+
+"""Independent exact colour and geometric checks of shared-palette loops."""
+import itertools as I,json,sys
+def check_loop(d):
+ E=geom(d);n=d['n'];b=d['body'];t=n-b;P=list(range(b,n))
+ assert t==d['loop'] and t%2==1
+ F={tuple(sorted((P[i],P[(i+1)%t]))) for i in range(t)}
+ assert F=={(u,v)for u,v in E if b<=u}
+ H=[{i for i in range(b) if (i,v) in E}for v in P]
+ assert list(map(sorted,H))==d['contacts']
+ O={(a,c)for a,c in E if c<b};assert not next(partitions(O,b,8),None)
+ proper(E,d['word9'],n,9)
+ def can(L,J):
+  old={}
+  def dfs():
+   if not J:return True
+   j=min(J,key=lambda k:len(L[k]));J.remove(j)
+   for c in L[j]:
+    if any(c==old.get(p) for p in ((j-1)%t,(j+1)%t)):continue
+    old[j]=c
+    if dfs():old.pop(j);J.add(j);return True
+    old.pop(j)
+   J.add(j);return False
+  return dfs()
+ counts=[0]*4
+ for w in partitions(O,b,9):
+  counts[0]+=1
+  L=[set(range(9))-{w[a]for a in D}for D in H]
+  if can(L,set(range(t))):continue
+  counts[1]+=1
+  if not all(L):continue
+  counts[2]+=1
+  if all(can(L,set(range(t))-{j})for j in range(t)):counts[3]+=1
+ return n,len(E),counts
+
+if __name__=='__main__':
+ for d in json.load(open(sys.argv[1])):
+  print(check_loop(d) if 'loop' in d else check(d),flush=True)
+```
+
+```text
+H4sIAAAAAAAAA82Y3W7jOAyF38XXwsL6l/sqhRGkTVp00W06TbqLwaDvPuIhZct20iSdvegNFVuU
+LPFQ+qTc/mpemhvtVbPdPG73zc3tbat0r7J1sB42wEbYBNvB6pYLbqFtLrQysB42wEbYBNvBoqHm
+hrmgbxllYT1sgI2wCbaDRUPDDXNhuKD2VrH1sAE2wibYDhbtLTd08HXwdfB18HXwdezrii9m5+Hs
+4ezh7OHs2dnzUALqA+oD6gPXB66PqImoiVyT8JD4oRsK8tYtlb1qXtci0aBRrc5RLWoVUhXksAys
+WcStitg0SGWu7WKueHVySrkcEmueTCVv4rks8VVmzLJhmQZpqfZE4cukdbWOcwGnKmWZ3nYHiJTj
+ngeocnvNX6DfSSKcA6Y6/n72ifnZyAdimXZbppf1UBR0eiPDD8oOGUU1HaJHsc4VBqPOeZFbxfzc
+cZipLymhRA6CipIDkQaDbyCWnkaBcbc8uxw2mohh0ejjWQhqYznM2Z/inz/ZIf6dkrBlWTHrVpLd
+57ZOcZbkVMjPAR8mV0d9DKnAQnLoPdXQ7DtE+L/d26bLMc7zRUxaZdAtdUYDMRyn5mX9DxZMi1rM
+tXl9291t85bnVPPj/WmbpWpVs9+9v93nt81m9373vF3dvb9scvHwvH7cr0xyfmVX+q+/97uXRjUP
+a3KVmdGESYhmf1gf6GO/mvaCkVmMiurJc+6Dldm4wSe3OdFPHHyi9JPEa+wnLXxYzdHnI2//z0+P
+T3nqzY3xH4qpkL4BFXLBbXTo/5wRhnsz3Nv1xMhF7L8EDsctL+OH52F6Hqbnpn8KlcSdJu40cafH
+SMOllxJaFRVEhrz40VpbeW/lvZNnNz7DT2aiZSo6UHkV0ZYoG/PE9/8z2NJEkUqKC2H3WaiviVkd
+q9PknC2xYwB19RI6A9DP1kiF09lSOEXVo3lfYXVI7kvoekVmQrApjXUBMidabkg05rkTjAnKslmQ
+VgTlfgFk2q8Df3OKZcWTHsDsBcsKhKZpyghBaJkh2KyE1fyNnik9LJmAlpJONGqrhhSxQCvVu5JB
+CrnXA+/aHie8SEHjCoC8n3M+zlCvY037mvUlt0/g/gzsPUbA05WE0xRUzhze3Cr2I3pGDWJrcLDk
+hKfR0D5QHxGc4M6qlj+P0beKVQME+4r/OBKstg8P2/vD07/bFU4QK2O1W+l25VfepnIMuNttfvLV
+6Xm3e21urGrudy+H9f0BO1qJBI5UrFoVn+lbJntCpPMZsvC3+3b81Sz3N8AwN5F1KN1obqVT/yVE
+n2HzOf6GggjZ0HTqL4Ky6wdgTGncjVtdlC3OHdvy9FifZAv0UgbeJbhdBZ7UT8GT5jsOL8T8/iyk
+4+mU81WClatMlSUlP8yYEUX+L0o+QXktaVroN1NuIllR5qhAx5SZR7xE1g9bGiI5Inx57a2XpCzG
+86twuf66/gjOl4tsXF5H+V2tjRmy2zr5wyzBUyF2e026fpKeaUjHGclxlSFe+5JyvKlK2gCCPH4S
+FTwDOAzDW3XloBFKrhKBecm3uCpCW2oL3CZWOwjNBEgFZ7KKbME0XbF0xE1NVkxJBrmccy8Jh4Wu
+ZJbF2HAhk4gAkLaXM4Pmvw40QTUMF/gR7kHJWYGBzocrQN4xMVUQfem2zkuYpicHFVllREecfjjt
+uoLlTjG67HBycQJ5ZmpC3PB3h4E7J5YOfFbQrIicGcsaEYUF43ZMCFY1COsjHxG00uOOpsu/LQX0
+Bnftls8viCz/+cHg14rOG66/8qovjHeF8X7J+OGvHD2QFrdwfmPql3zY4vVu+SyKeZaafHL56H8D
+PG+Zm5IVAAA=
+```
