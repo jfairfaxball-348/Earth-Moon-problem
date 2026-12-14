@@ -140495,3 +140495,114 @@ qx^atd<h{9{gy(P7BBG~*HPN?4am<Mr=b<pNlIOmgmIq|R=<d^9qyuzAd(#}X7f=CQ$FYE}UtiU^>Y(l
 c=&2jA?@X0+!xb7wuw!{2A1QfmA4(x8|9qQ{(3G8nDy#5K0*$33c761S
 
 ```
+
+### Same wake, sparse-geometry design from an actual Hajós graft
+
+Starting from the independently replayed 12/59 ordinary binary drivers, delete one genuine old edge in each, identify one tail of both deleted edges and also identify the two actual sources. Install the genuine Hajós comparison between the other old endpoints. A pair of native 58-edge sheets survived, giving **22/116**. The old graph without the source cannot be eight-coloured: each old restored side is K6 joined to C5 (rank nine), so each removed edge would have equal ends in an eight-colouring; their actual common endpoint would force the new bridge to have equal ends. The one real source touches all old sites except four, so at least one of these four real gates must bear its hue in nine colours. All four singleton possibilities have explicit proper ordinary nine-words. These gates are **not** asserted to form a clique; the result is an unconditional at-least-one relation with a genuinely shared source and an actual old contrast. The available bounded native samples did not add real cross-gate edges.
+
+For two labelled grafts where both old removed edges lie within their universal K6, closing all four source omissions gives a **22/120 exact-ten** graph. It is not biplanar, for a structural reason stronger than the literal K9-link screen. The restriction to either piece would be the 60-edge graph K7 joined to C5 minus one K7 edge. Both individual restricted pages would be 30-edge planar triangulations on 12 vertices. Removing the common source from the second piece cannot disconnect that page: a cut vertex in a simple planar graph on 12 vertices prevents 30 edges. On the page carrying the old bridge, follow the bridge into the second piece, then an outside path to the shared old endpoint avoiding the common source. Contract the outside path to restore the first piece's missing K7 edge. The piece would then contain a biplanar K9, impossible. This is why a more spacious Hajós attachment must be a real geometric redesign rather than a different compact ownership.
+
+There is a useful constructive interface criterion for a sparse version. In the bridge page, if either module already permits the absent old comparison in any planar drawing, that module would itself certify ten; otherwise each module's bridge end must be separated from the shared old endpoint after deleting the common source, or an outside bridge path restores the other's absent comparison. They cannot have been in separate components before deletion (the absent comparison would already be drawable). Each bridge end must therefore be cofacial with the source in its own module, as witnessed by an outside path from it to the source through the other module. The shared old endpoint cannot be cofacial with the source in its component: rotating the two source-attached components with such a coface would make the absent comparison drawable. In particular the real source-to-shared-old edge must be owned by the **other** sheet. This describes an asymmetric, sparse geometric hinge to seek, not a universal exclusion. A geometry-first probe now refines sparse native rank-nine cones, adding only real face chords which kill an incompatible old eight-word and preserve a checked old eight-word.
+
+Independent replay of Agent B's [#1312 two-driver boards](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1312) passed. B's [#1311](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1311) records a checked opening exclusion on the *compact* earlier ring; it is not an exclusion of the larger layouts. Only the positive #1312 configurations were independently replayed here.
+
+Portable replay: `python -S replay_native_hajos_binary_0684.py native_hajos_binary_0684.b85`, with the independent binary driver and old rotation replays above. No ten-colour biplanar graph is claimed.
+
+#### `replay_native_hajos_binary_0684.py`
+
+```py
+"""Check the exact old Hajós rank certificate and actual labelled sheet drawings."""
+from replay_native_binary_driver_0656 import check as binary
+from probe_one_hot_replay_0305 import draw,wcheck,pair
+from pathlib import Path
+import sys,json,base64,gzip
+def check(d):
+ E=draw(d);a,b=d['boards'];A=binary(a);B=binary(b);M={int(k):v for k,v in d['map'].items()}
+ x,y=a['common'],b['common'];e0,f0=map(tuple,d['removed']);bridge=tuple(d['bridge'])
+ assert set(M)==set(range(b['n'])) and len(set(M.values()))==b['n'] and M[y]==x==d['source']
+ z,=set(M.values())&set(range(a['n']))-{x}
+ t,=set(e0)-{z};v,=set(f0)-{k for k in f0 if M[k]==z}
+ assert e0 in A and x not in e0 and f0 in B and y not in f0 and bridge==pair(t,M[v])
+ assert E==A-{e0}|{pair(M[u],M[v])for u,v in B-{f0}}|{bridge}
+ assert d['n']==22 and len(E)==116
+ W=set(d['gates']);assert W==set(a['gates'])|{M[u]for u in b['gates']} and len(W)==4
+ assert {u for u in range(d['n'])if u!=x and pair(u,x)not in E}==W
+ # Without x, each of the two restored old graphs is K6 join C5,
+ # rank nine. In any eight-word on the Hajós result, the ends of
+ # each removed edge must match. They share z, so the real bridge
+ # would have equal ends, a contradiction. Hence in any nine-word
+ # x's hue must occur in the old graph at some gate in W.
+ modes=set()
+ for g,w in d['modes']:
+  wcheck(d['n'],E,w,9);assert [v for v in W if w[v]==w[x]]==[g];modes.add(g)
+ assert modes==W
+ print('Native Hajós old rank nine and four actual one-hot possibilities',d['n'],len(E),sorted(W),flush=True)
+ return E
+def target(d):
+ b=d['old'];E=check(b);x=b['source'];A={pair(x,w)for w in b['gates']}
+ assert A==set(map(tuple,d['added'])) and not A&E
+ F=E|A;assert F==set(map(tuple,d['edges'])) and d['n']==22 and len(F)==120
+ wcheck(d['n'],F,d['word10'],10)
+ # Full apex raises the old rank to ten. For these targets both cut
+ # edges lie in the old K6, so the two restrictions are K7 join C5
+ # minus one K7 edge, with 60 edges on 12 vertices apiece. Each layer
+ # of each restricted graph must be a 30-edge planar triangulation.
+ # In the bridge layer the second side stays connected after x is
+ # removed, so the bridge extends to z outside the first side and
+ # restores its missing edge by a planar contraction, giving K9.
+ for q,p in zip(b['boards'],b['removed']):
+  assert set(p)<=set(range(4))|set(q['guards'])
+  assert len([e for e in q['edges'] if q['common']not in e])==50
+ print('Exact-ten full apex target; saturated two-piece architecture obstructed',d['n'],len(F),flush=True)
+if __name__=='__main__':
+ Q=json.loads(gzip.decompress(base64.b85decode(''.join(Path(sys.argv[1]).read_text().split()))))
+ for d in Q['drawn']:check(d)
+ for d in Q['targets']:target(d)
+
+```
+
+#### `native_hajos_binary_0684.b85`
+
+```b85
+ABzY8000000t4+`+iu%95d9ZD^Fh2z{gp+q@YX?5U|TPow);@@-<Lcyq$pW(?8ND&%{)Y`EsZYZnKR=v6#Ko~A9w$L?%w_Jy-QnT
+RCmAsaQ~3L_@h_)PNl8E)?(|h_1Fe%Beny!BeuGyCR=M*YglVoYglVoYglVoYglWt)?{s9XJBVwXJBVwXJBVwXUNWworQ&kg@uKM
+g@uKsV=W!)aFoLyhjTgF?`Xe=y~iG3zB0K9IA@@v1MP}9PsGuY_C(q<;Jbmo8|b@{K8^L0p~h0<s0q|WYDP4M>~J5t^mR`s$gSnp
+aqGDa+(vE(ZbxcyT5Z_gu)Se>!}f;l4ci;GH`Si*%d)*?d&~Bg?Je6|wzq6=+1|08V>`!oj_n-VIkt0b=lOWg$9q2B^YNaK=W*15
+j|=>L;O`^bMgBan{lK4j7&MQA>2rIhx_@@;L91@_n8Tbn!`uso3GHhzXXp+Ma<yK8X#>z1GEYF*;O!cqJqEBPpdJI#xDJRikjnut
+155i)2NDCdq_}V~VKF<MGSb+R(2R0gu32N5aY-zNN|-
+&?31f{SDk+2wXO7o7=ZRBpIiWu1Y>ku6oN3*Ok{2BhU*JOt<tjl`WwfT}Mi*wVqQ^4e(_Z#3l~Jy$rzmp2psbpZo7`pUOGQIqaO!
+jojy)M~3Mfoh?RgwbM!5pURK9zIgVLetLdiw*wKY!Q^VJwl*#pu8!7QUujrFm4Ec2coCl3YkxB^|R!dz9S@i>Cr6_Cb0b{M*)(&G
+;O#NImKygq-**iVRN+$SKbjKlO0kzt;0KX-WU6I?VuWK@JyI;B?R19{xCHT97qk4mV|N0{6x*ijt-xWtWQz@!VCG8(SHIQddC&mC
+I;>Kg2zFFZQHsWuc@e23d%SID0&jxX#(V@vFp%tzdd<^FN_XNy}H6rhjTXDdwMG3fzDMLv)*`|shn9}{Xbnk@J0fWQ1uLFMD~=e(
+beN%z@(I_xQ4Sap>pu$?JgWt?U|@x0C84>-
+<Y&wxLSdwPg83>IV4<D@;tHa%PV#sLGSUS_zXeuNV_?3kP6(^$T*SWMD0eb{}$Gr=#26S{}P*W>&9?%k-mzYe?O{-
+LCuTGGx(($2n(<hM;bDXKp^ZHdoHUe?l<{@U#2X%YRhSRS4h(Ju|<JP4PBy|@<mR>B@)9ZX9aSV5lR9^dgS@*&nSVV9_uV=8rh3T
+xYO<6P7T95+UOk`gx@hl(j|1XTjZJZMmqm^w^xwmFX#Ede{+2}OGYwj*j%-N(=SkKaD-zwZA2^Zo8&#=8{7BmM?rQs&sQH-
+dv{n{k>i`Tp?f)8R8%?Za1QHO`c~<Na=be|!q7UCv;au+@2HYPpEKZ-VWd%I|(CA#5RRA#5RRA?#m+u=DSW-
+9O#C@7;(;)_tPyUUfaOxK52#ok@*TolT8bol8wnoli|vT}aKKx|o_|KXmWXkDpE_L!*D>9{Y6ocE8VE#uQNb>96C*6eH3e=o%b4L
+}I>7V%Fgom6*>ee?6a1BxaGAMPmM6BxW6MCoyk2vq;P$G2c*P*5NvdnRVMp3T-
+1X8@(YhN5X10BzfA9@~bMk41{Bxdc+P}FowRf%mS8V?LsDob>i}wRpbI=mcb`{s_HF0i__4r^Ko;D+2i&NegOn*4KiI1!8bHg@vx
+AXudyr=^JEcui+q}YaV#u~#2i-
+i;zuNAgL5rSj7ZF)ScqaFiiIc^A~6eL3t<ak3t<akzg>yhk!!aKvksy#&m#xzFh4hP$RuV_m_=cJLkjbZWg32wNz9@!zhZ@%W(hY
+6bAN@x+{(+kZx!aOH=kFS*W~4?j`FC&jGl<9Me>s+=1Ez`<m+tH=F0}TvV#H}p}jgNvspFHookS#=Wg)}h4~swN~USLbC3Ozw}#c
+|LHTCdbDhL&FzeaV&jb9C<{UT|*AS2M*z`qVj{M_=lx+B19y+Mtmepp5ttiYQScqUDf`tecqA&|#3t<ak3t<akzXgTaZB1f!GKqO
+ZV%FielbB@^vq;P$F~2H_S%(*rm}L^PNX#!Xi8(w&Vs017m`lt?Z%WLJxwS<ynnKEB>tsYlGo{%fp0i8_^{T51cD{=?VUE1k#WWS
+!SJ}8s240`Ue2pb#(~%`<n($0p&zU!^nsG9TnU>HXiP^DQjIoE$7|fXVNX>PTm<>-
+;_PDPB=cYSz_#F8ZP^Cp;7R5po3sEdYu@H$_2wMnS2wMnS2>Y!_%qNqWolIhWUgQ`z<Ht)V%)_d}eCg!nv&yn=mbDax`8Eo(*>Ia
+}S8->ls0BV_eTniG%Ps#@aL)0#3dA`A8|Xb5WGmqEYv5_XvIP>|f?yi#%|X@eAY#zk)W)8K3cEp5YXlXR6jZopn`u^;$C&X-
+!zeQ<IjI7Kb7W8zW_R9sPn<Qh&UnTNx14X)>6U8$iZiV%%vn_{xlUj&m@+j>8PdRdWI*~uLzmM%azIL00>O}`W74>Uk{vl@BwAOe
+;OVZcW#$ZzeSzlB+9EDOaP5nLS=P<1NN(2w)&tF=Wx?6h4q&yMWKv!WqHo|#igR6xI2}~dT+2%I$n$FZNianctBbl!lZG)tmy%AT
+WQ2dD!|9Z`YAo7&NkIozkafwDeY4_4I<hzdCBF2e11F$Jwk^x<tPclB_ngJ%NwFlVd(5M4WNc-pw3Nm2s47~Vs(>=niWNME*-
+rv<R28U}Rq1gmOHrMmtiWN40?$E$W$=MIek^*krM@Oe8kV)STTz$;Pxd9X*z=TR%j;8|Q<yKaL=OYpG<kVoow-Lk9a#l7iox9~%(
+SwGs~5@AvEN)KV?->fYIRvAgVu+3_4h!JY1hk1%(YKNVSbfq=c-
+_FzVp{Q+%3BF2Fc61G_#t$v=1^tXzTaiO3C=PK|P!e?He(@UkiJX7XrQQke~WA@Nox|T0q^8GSN^1AKIQHXh{SWjSs|yTqP<&a42
+<BL|Xz<V2PtF=8o7(eH%$C0Y{bI1!ad4B8CzoJOzW&4<)Qr{lY6<G#Sk|4S9xtqIlLxs+It`f}>KVp&0=O5Ma;C$3IW7h;zXrGHt
+#=!6J&nEQBqDErczE{mT&cPgI!83`D<_m`VJ}xAJ9o{BZx};f?*zf8$S$Cbyj3?6)Q8jk(TCCHku6Ga4n@i4y&MB|5WfcK9s6K;b
+FB_vt@q()iBugf^pis$h5cd!GqI3PQh6K}g(C3PLYl5V{IvE8voXkQ9VoZ$YS5e&VbkR7xwnt_f;JeVM|(EC_MYsQ3fDH^3#Hv35
+lHeT;V;Xi4rmF`nu=aRPNuZxxh5qY_om1tBxNaNx^J5q(`VoP0$JLN8wsGW?Q2-
+&9<vI79EhI9@j9v><eiCH?kwD+M94C@ZbgiZiz<2u)X!f{^HoqA!ZRDEgulgoLn#u!XRNu!XRtAjCenEC{(2JG$L|PlsCet8rF$8
+1HWTW&)X!t|678|G83hQ>j`c>ffSL^y(e-
+_p20%8~&P=q7_$p{gop99FR$+NGe57sT8@NT`B5kZx7W<kzRRqs388S?+!iX)uCQq9g<2>{!vUdA-
+AX$g>#i6`fq&0qEckeRf=N$e|#OkIuy9P)K-duREk7+6yZ^XM-d*SQY3^ege`<Ege`>qMk+;pCD(bOsK2~Ubob*wgXlrRSEK*{
+
+```
