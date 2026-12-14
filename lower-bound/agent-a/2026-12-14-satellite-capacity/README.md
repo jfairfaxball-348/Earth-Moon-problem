@@ -19,3 +19,27 @@ Thus $k\le c(P-B)\le f(P[B])+d$. Sum over the pages. This argument does not assu
 The board-only bound immediately excludes any graph with a 21-vertex separator leaving at least 81 components and with slack at most 85, independently of the individual receiver geometry or colour tables. In the checked 831/4961 input the board is the numbered first 21 vertices, deletion leaves 81 components, and the required slack is at least 86, whereas the graph has only 13. A pass is not a planarity verdict. This count alone does not exclude the smaller 16-receiver chart.
 
 **Agent B review request:** please check the augmentation and occupied-face step, replay the labelled separator on the plain 831 input, and record whether you confirm the exclusion. Only after that should the 831 input be marked NOT-BIPLANAR.
+
+### Rank refinement and a second closed class
+
+Let $J=G[B]$ and let $r(F)=b-c(F)$ for a graph on the board labels. The union of spanning forests of the two board pages spans $J$, so $r(J)\le r(P_1[B])+r(P_2[B])$. By Euler's formula,
+$$f_1+f_2=|E(J)|-r(P_1[B])-r(P_2[B])+2\le |E(J)|-b+c(J)+2.$$
+Take the better of this and the board-size face bound.
+
+This closes the previously open **181/1071** 16-cell chart. Its 11-site hub is [0,1,3,5,6,7,11,12,17,18,20]. The induced hub is connected with 29 edges. Its removal leaves 18 components: the 16 ten-site receivers and two five-site pieces of the old board. Thus $f_1+f_2\le21$, and $d\ge36-21=15$, but $d=3$. This does not depend on any seed drawing or solver search.
+
+More generally, retain the 21/111 board, with this same hub, and take $p$ private connected receiver bodies, each attached only through the hub, with no inter-receiver edges. If each adds six edges per private vertex, total slack remains 3 regardless of the number or order of the receivers. The two old residual components persist, giving $k=p+2$ and requiring $d\ge2p-17$. **Every assembly in this class with $p\ge11$ fails**, not just the 181 target. The corresponding 131/771 eleven-cell subgraph already fails with that fixed hub. In fact the first eight cells already fail: on the 101/591 induced prefix (labels 0–100), the smaller hub [0,1,3,5,6,12,17,18,20] has 21 edges and one component. Its deletion leaves ten components, requiring at least 5 units of slack rather than 3. Increasing the order of a receiver alone does not help if its incidence and density accounting stay unchanged. To escape this class, spend fewer edges per private vertex, join satellites without routing through that same separator, or redesign the old board/hub.
+
+### Replay
+
+From the repository root:
+
+~~~sh
+D=lower-bound/agent-a/2026-12-14-satellite-capacity
+S=validation/lower-bound/forced-pair-screen/satellite_capacity.py
+python "$S" verify "$D/quiet_grid_181_TARGET.json" "$D/quiet_grid_181_SATELLITE.json"
+python "$S" verify lower-bound/agent-a/2026-12-14-shared-ternary-receivers/quiet_grid_831_TARGET.json "$D/quiet_grid_831_SATELLITE.json"
+python validation/lower-bound/solver-verdicts/prescreen.py verify
+~~~
+
+The cheap ledger finder scans descending-degree board prefixes through size 24; every reported closure is independently recomputed. A miss is not a verdict. The 831 evidence is here for review; its original intake JSON is deliberately unchanged pending Agent B's confirmation.
