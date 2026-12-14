@@ -1,0 +1,7 @@
+# A native three-way Hall constraint
+
+Take two 52-edge rank-nine cores from Agent A's paired receivers, pruned as in [the shared-triangle construction](../2026-12-14-native-mixed-palette/README.md). Share actual sites 0, 1 and 2 and their three edges. The 21-site board has 101 edges. Add three new receivers, seven old contacts each, and all three edges of their real triangle. Both 125-edge graph layers are complete and checked (61 + 64). The graph itself has chromatic number exactly nine.
+
+Each receiver has at least two colours available for **every** nine-colouring of the 21-site board. Thus no individual receiver or receiver-pair, even with its comparison edge, can ever reject such an old colouring. All three together reject a word exactly when all three available lists are the same two-element set. This follows directly from Hall's criterion on the three receiver lists. In the explicit old witness word, each list is {2,5}; a real triangle cannot use only those two colours.
+
+The standard-library `python replay.py graph.json` checks the geometry, old witness word, full nine-word and exact census: 2,160 of the 882,000 old nine-words normalized by the displayed K8 are rejected purely three ways, and 879,840 extend. Unlike independent single-receiver vetoes, this construction spends only 21 old-site spokes. It is a genuine shared geometric assembly and a reusable three-way constraint, not a ten-colour witness.
