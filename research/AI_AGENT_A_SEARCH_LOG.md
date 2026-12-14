@@ -146545,3 +146545,199 @@ N4_!#eva=h*)n0QbXjNWtXoI1=+OXiO4ZANkyz;e%otGNeO4LG{^<QiFUN#BK_F&l_JQ^BhWAOBi!HI3
 FY@|}<n<z~FE6auU3W&Ci#R@t44#nxh#(&1y{twVR?zECR3|n?f_slm5wdZ>*1Qd9giu+gd#KSb1X6x!jjE_qMV&fDohrK23
 cA!RRq8C7)aCPk`?VUB>S_Q0
 ```
+
+## 2026-12-14 13:10 UTC — Agent A: actual four-way Hall receivers and looser odd-ring targets
+
+**Native fourth receiver.** I independently replayed Agent B's three-receiver result (ccce423b). His 21-site, 101-edge board has 882,000 normalized nine-colourings, including 2,160 that a real three-receiver clique rejects only jointly. I replaced the seven old contacts per original receiver by six, choosing the removed colour in a known old word; I then reseated some spokes within their same colour classes and drew a fourth receiver with six old contacts and all three new comparisons. The receiver subgraph is an actual K4, not a virtual comparison chart. Two 25/131 constructions have full rotations (67+64 and 68+63) and proper nine-colourings.
+
+Every receiver in either new graph has at least three available colours for **every** old nine-colouring. Hall's criterion therefore guarantees that any subset of at most three receivers extends. The whole K4 fails precisely when all four lists are the same three colours. The independent census on B's pinned old board counts 1,440 and 2,400 genuine four-way failures, respectively, out of 882,000. Exactly 880,560 and 879,600 old words extend. These are reusable four-way constraints, not graphs requiring ten colours. A design lesson is to spread the competing receivers while keeping a six-colour cover in each region, instead of maximizing degree or making the comparison clause larger than the space it can read.
+
+**A looser colour-first circuit.** For separate experimental targets, use larger binary switches: the complement away from the output consists of five independent parts with complete cross edges only around a five-cycle, and possibly isolates. The output has exactly two nonneighbours, the named anchors. In the selected shapes the complement is triangle-free, and deleting the output leaves matching number one below the number of colour pairs needed for nine colours. Consequently every nine-colouring assigns the output the hue of one of those two anchors. Both options have literal nine-colour witnesses. Share the two actual anchors across all copies and join the outputs in an odd cycle. This rules out nine colours, and alternating the two anchor hues then using a fresh tenth colour on the final output gives a checked ten-word. Unlike the earlier 12-vertex plates, these colour modules are below the planar density limit by multiple edges. The six resulting **exact-ten** targets include 47/253, 50/262, 50/265, 77/421 and 82/436. Neither the individual looser modules nor the whole rings are certified biplanar; the bounded native search did not establish a full drawing.
+
+**Why the old binary plates cannot connect that way.** Two 12/59 plates meeting exactly in the shared anchor edge and its ends cannot support a real edge between their outputs. Each page restricted to a plate is connected, with 29 or 30 edges. On the page missing the anchor edge, the other plate supplies an exterior path between the anchors, so the two anchors must be cofacial in each restricted drawing. Thus both restrictions on that page have 29 edges, and the anchors must be opposite on the sole quadrilateral (all other faces are triangles). The output is adjacent to neither anchor, so cannot lie on that quadrilateral, nor share any triangle with an anchor. On the anchor-edge page both restrictions are triangulated, similarly excluding either output–anchor cofaciality. But an output bridge together with a path in the other connected plate to the first common anchor would require exactly such a face. This excludes the dense direct bridge, independent of the tested embeddings. It is not a proof against the larger switch shapes or the native mixed Hall receiver boards.
+
+The lower bound remains **9**. Portable replay: save the following blocks as replay_hall_and_rings_2409.py and hall_and_rings_2409.b85 and pass the latter filename as the only argument. The old-board enumeration routine is adapted from Agent B's standard-library checker. It verifies the rotations and exact four-way counts, then independently replays the binary matching and odd-ring colour certificates.
+
+```python
+"""Verify the two drawn rank-nine cores and the genuine joint cut."""
+from collections import Counter
+from itertools import combinations
+from pathlib import Path
+import json
+def e(a,b):return tuple(sorted((a,b)))
+def rotations(P,R,n):
+ assert len(R)==n and { (u,v) for u,N in enumerate(R) for v in N} == {(a,b) for x,y in P for a,b in ((x,y),(y,x))}
+ assert all(len(set(r))==len(r) for r in R)
+ U=set(range(n));D={(a,b) for a,N in enumerate(R) for b in N}
+ while U:
+  S={min(U)};Q=list(S);f=0
+  for v in Q:
+   for u in R[v]:
+    if u not in S:S.add(u);Q.append(u)
+  U-=S
+  if len(S)==1:continue
+  for a in S:
+   for b in R[a]:
+    if (a,b) not in D:continue
+    f+=1;t=(a,b);x,y=t
+    while (x,y) in D:
+     D.remove((x,y));x,y=y,R[y][(R[y].index(x)-1)%len(R[y])]
+    assert (x,y)==t
+  assert len(S)-sum(len(R[v])for v in S)//2+f==2
+ assert not D
+def words(V,E,k,K):
+ I={v:i for i,v in enumerate(V)};n=len(V);nei=[[]for v in V]
+ for u,v in E:nei[I[u]].append(I[v]);nei[I[v]].append(I[u])
+ yes=(1<<k)-1;allow=[yes]*n;w=[-1]*n;assigned=0
+ K=list(K);assert len(K)<=k and all(e(*uv) in E for uv in combinations(K,2))
+ for c,v in enumerate(K):
+  i=I[v];w[i]=c;assigned|=1<<i
+  for j in nei[i]:allow[j]&=~(1<<c)
+ def dfs(S):
+  U=((1<<n)-1)^S
+  if not U:yield tuple(w);return
+  i=-1;T=U;hit=10000
+  while T:
+   b=T&-T;T-=b;j=b.bit_length()-1
+   h=allow[j].bit_count()*n - len(nei[j])
+   if h<hit:i=j;hit=h
+  A=allow[i]
+  while A:
+   b=A&-A;A-=b;w[i]=b.bit_length()-1
+   L=[j for j in nei[i] if not(S>>j&1) and allow[j]&b]
+   for j in L:allow[j]^=b
+   yield from dfs(S|(1<<i))
+   for j in L:allow[j]^=b
+  w[i]=-1
+ yield from dfs(assigned)
+def clique(V,E):
+ for k in reversed(range(1,min(9,len(V))+1)):
+  for s in combinations(V,k):
+   if all(e(*uv) in E for uv in combinations(s,2)):return s
+
+def main():
+ import gzip,base64,sys
+ bundle=json.loads(gzip.decompress(base64.b85decode(''.join(Path(sys.argv[1]).read_text().split()))))
+ D=bundle["hall"]; rings(bundle);
+ roots=21;P=[]
+ for d in D:
+  n=d['n'];assert n==25
+  E=set(map(tuple,d['edges']));A=[set(map(tuple,p))for p in d['pages']]
+  assert len(E)==len(d['edges']) and len(A)==2 and not A[0]&A[1] and A[0]|A[1]==E
+  assert all(0<=a<b<n for a,b in E)
+  for q,r in zip(A,d['rot']):rotations(q,r,n)
+  w=d['word9'];assert len(w)==n and set(w)==set(range(9)) and all(w[u]!=w[v]for u,v in E)
+  F={t for t in E if t[1]<roots};assert len(F)==101
+  if P:assert F==P[0][0]
+  assert set(combinations(range(roots,n),2))<=E
+  Z=[tuple(u for u in range(roots) if (u,v)in E)for v in range(roots,n)]
+  assert all(len(z)==6 for z in Z)
+  old=d['old_word'];assert len(old)==roots and all(0<=a<9 for a in old) and all(old[u]!=old[v]for u,v in F)
+  L=[set(range(9))-{old[u]for u in z}for z in Z]
+  assert all(len(x)==3 and x==L[0] for x in L)
+  P.append((F,Z,tuple(map(len,A)),sorted(L[0])))
+ K=clique(list(range(roots)),F)
+ assert len(K)==8 and next(words(list(range(roots)),F,8,K),None) is None
+ count=0;cut=[0]*len(P)
+ for w in words(list(range(roots)),F,9,K):
+  count+=1
+  for i,(_,Z,_,_)in enumerate(P):
+   X={w[u]for u in Z[0]}
+   if len(X)==6 and all(all(w[u]in X for u in z)and len({w[u]for u in z})==6 for z in Z[1:]):cut[i]+=1
+ print('normalized old board:',count)
+ for (F,Z,pages,palette),c in zip(P,cut):
+  assert 0<c<count
+  print('exact nine: 25 vertices, 131 edges, pages',pages,'old cut',c,'extending',count-c,'witness list',palette)
+
+def rings(D):
+ from functools import lru_cache
+ sources=D['switches']
+ for d in sources.values():
+  n=d['n'];x=d['center'];V=set(range(n));p,q=d['anchors']
+  assert len({p,q,x})==3
+  C=set(combinations(range(n),2))-set(map(tuple,d['edges']))
+  F={a for a in C if x not in a}
+  assert C==F|{e(p,x),e(q,x)} and e(p,q)not in F
+  assert all(not set(combinations(T,2))<=F for T in combinations(sorted(V-{x}),3))
+  @lru_cache(None)
+  def m(S):
+   if not S:return 0
+   a=min(S);L=S-{a}
+   return max([m(L),*(1+m(L-{b})for b in L if e(a,b)in F)])
+  assert m(frozenset(V-{x}))==n-10
+  E=set(map(tuple,d['edges']))
+  for a,w in zip((p,q),d['words']):
+   assert len(w)==n and w[a]==w[x] and set(w)==set(range(9)) and all(w[u]!=w[v]for u,v in E)
+  # A nine-colouring needs n-9 disjoint complement edges. If x were singleton, at most n-10.
+ for d in D['rings']:
+  E=set();U=set(d['anchors']);X=d['outputs'];A=U.copy();m=d['n']
+  assert len(X)%2==1 and len(X)>=3 and len(X)==len(d['maps'])==len(d['sources'])
+  for src,R,x in zip(d['sources'],d['maps'],X):
+   g=sources[src];assert len(R)==len(set(R))==g['n'] and set(R)&U==A and R[g['center']]==x
+   assert {R[u]for u in g['anchors']}==A
+   E|={e(R[u],R[v])for u,v in g['edges']};U.update(R)
+  E|={e(a,b)for a,b in zip(X,X[1:]+X[:1])}
+  assert E==set(map(tuple,d['edges'])) and U==set(range(m))
+  w=d['word10'];assert len(w)==m and set(w)==set(range(10)) and all(w[a]!=w[b]for a,b in E)
+  print('exact ten by an odd cycle of binary lists, no certified split:',m,len(E))
+
+if __name__=='__main__':main()
+```
+
+```text
+ABzY8000000t4-xO^@6*5{CauFnbji&2KWdEU?)7BDcUWyv`u;!fPA$7&!#~?<-b4R7)DEC3)Oq8<|78Mr0L573(Em7G>qno
+8Mo&etq-fFMr;=x%ttC?&kK_-)=wj1;3m+^Q`NCt^7Lq_3|6!H_C64-z>jHe$7dRS{pStYHzdwqb(S1!e|>t8!_67)mAKh&{
+nLrVrwf#I%cF}rqhxjzfpdZ{AT$r@+%!P+A*UYGuknu9W&Z7qa8EaF{2$b+A*UYGuknu9W&Z7qaCxI{s#Gt@|)y0%Wsii>5S
+FRSZ&5>qi(pWje2RpOAB6F@X~@;(;(GBs)JMqsSbLBC>2pEqEy6IA?8VHlGG%vNm`SoENfYAWzw_4Q!~cK;zWxVEpD{<(c(y
+pCoQhD_|l>8(0AxN^c{L0J&&G8&!gvQ*E1ZRKndsv^aJ_<{XqMHK@Hdk>?3v&yNF%HE>WH+PeZx3muN51UPczxvqZTink?aD
+TRd5=E!VEfXWh-a7a(<jYFWa}eXxvSvJH?aG9CnpRWPigpoM=KV!eg*D46GwyA`Dy(RnW_^DO%EMwCsWYb{#lQLs4r{U3*B;
+4eG(j;Gc%nJwdJhLd{^v(<Q>Vuo6soAUBRv^4dMCzrB3SqziJd~zsL@E-&FPEZdZUIuHA*7tAk1gkyRx>^e~DnR>Nb@fIy^!
+nR%wX-$6s#3*4*T+ilhTb7vj{(41!@O^*2S`WY_t${1Rw!1CqNlH@Uhg$6u&M1?Ix1SRZ>mDD)5#?D?Y61lRNL*^+!>{p(&2
+o@RMx=iJ8h)@ExdibF4am9cwPc3KJaOlI!4n<%i@&=xhUEw*Jo+qtv3@7cc%gLy<@~{rUO=O3ajOHl<H;0RgK(UxdvdTLlEV
+bR{EQ28+8tlr**yOf=)3t@EQtP#a*Wppg1)%zg1_KZWP6$6sl5xyF4u7eFsiDvPCR&7m$5t<)%GQdW#m_Ww=@GSR&k`{8?)6
+hcK-QC-qN5N`1hSJS(pB^3)YP;+cwqu02mwVMQx-18k%n)u~+oS;KwmBg(x74Cs&w(kc@Ec>Dg>(qo}_X|Gsg+e#QqRQ1<&O
+f(w%n@H)Y4p5yTZr;BB^?9}L&6^{w7}Taxjne+ViU?2RvRw2_<?GwKyIZVWUn>*N&4;%i-@ojOZ+`mi_RZZ7|M=l=#(8t|se
+7Ws-zFU<$i5|3T!yK~e+^cQn+~(%uf>YXSz4q+`Y+3d!+^r?lK#3y`WuMXO%l8_HXq1^@5RzQhSp+dF;+&g;SY1-YqQ}CQ}1
+4iY{xU$22(!3k$02h(OhwHj+m3>EmAzg@)0r|SSE`wz9OW?Hgef`u+TYSsu>;}LGgqGE2vD@!ewB=1yWm?aAlH<OxTE_0<Cf
+3+NbWcK!@{)5WB|TrStL3Z}XWD4^%jJklZLw>$?`*Blh3es!l;p*{^I68fYNM0Tve<ftD@6KwLeH*t9vtD5oY0Dw8fs`<4iC
+l+FqvR*o%O5#`28i>s*<H!SnwN`gVigc_$+T3o=xz=>P5&l&L|A2zF$c!=9diN|EvWI|&`hAWHJ8;pijX>ixVT3{mjW+1~*=
+OP@~GC#`xq=Cf2$?c2_OT_h#sr6B!wEi9I6H8f^O_-6|FUW-zJD0d{h3l&~zkO&)VxJaR@vh{AUzlXAYFkyeT4$-#slhSV>y
+_8(*z0}0)_Lx)cktnAg!my$*yzI=eORLpYxH4_KCID)?S<MowR39c)Xu4$Q#&6%lVr;S!UR}A-~&$dU0b#clZQsHQ5r7#@B-
+h36;5t+sS~XwQZDsD>!++-YNFP(g-^<omSw#n?NGF@rLi8PtVjA<RI^R2r}He{@`Dc9I8tCWXsd!ldStl7?{Uq*nc6hnLl8d
+g<0al4iJ(XbMPeup+{v9b5>s|5>zs(bMEE7*FA;!=2u!q}(a-2-^fUSy{fz#IyO|68zL##2^@dW})0sQ44{)bT`v61zoMTwZ
+-M~5Y+9QKLPn8LokwvBIMd~B<k$U`Z@tehO7Qb2iV)2XRdEH6J-GOZfxE<(rz}tau2f(W=DrM%Y(jYC8_B`$BeJpksJByvg&
+SGb=vpSPhDfW*3Ir``5pQC?{{yFR%b{>6?zDM7q@6q?@2lN7Z0lk18cyW>XNPVO}QlBVKlqbqF*O}{rKMMXR_@m&Df<KDtdz
+Ko{TH{%4JgbdoTs`CA84u5Rc*euyZ;!t{e)f)Q{O9qDm*<8dm=mjY>XNMQLdHgaWg!T)_Ow{v5^HDcaXYd;+`M@6^7pszKj@
+t*z4&<d?&Dp(mbpv1b@RU$?^yS(q|t)Xhnis)ibs-nlDkzdUto;Zo>R6Ji=7~;2Tcc}UFA46d}{=D5+9w6ZYN{ciKjd9Tjej
+!PfA~E=WhP<`t2Vd-#v%uJntXt)yv!G))n*IrRP8Y^zVQD^XI?+_ru#aH{B&&b2{x;w#HACpOHh{WJ`N?r_=rDC90(4$Z0Fi
+e@&_su1=LspU0S-ntL_(+6k|%czobLms{zvgt938TV^fMJ<6-t#*-fKs_9j8%B|SYZ{$5m(_Bh_#?|y^Tu6V$3H6H5r?`hcn
+e(>lVw!YLr`$PpF-doZVb|xNPd+}3CTTl)IHR)d+9KWf822b$%Cuk5FX$Ka3;JcCSI+FCP127_pUh?Yq<RLu`!q`HE%j$QWj
+W{5a?iErIv}^`6XUc>qwxPdI)&dFt+M#V@w{XD1Fdn;8rRAbGOy62xR3Uzox{#SCmeLbK_^(=7if~|d-Of}9{v3^N&6A#$2w
+h7y@=j@+NAY~`ZImf@=W;xjfy*IP}rbDVTBfj89fS{G$})dmZ;DcQMzQiL6d4sPifKuNgC56Pin8tR7*6;*4)^bCOJ96gv+m
+yq$y4E^)5$f(jn^eAmzrB!fBN!9Z%!$CrW0LVG0{Wi6HNVw(0Xx-V{HN1~raznAPMjo*d$g=rD`nEMh%ZRL(qxbBPOdMk`EO
+qcgnylJ3(PWjH2{>5Ot4DJui3Nk_6pq&4@@p0q)G(hBWKGuo5JCpGPaCc%UI>AO4zeaYPKAdRV#?2vN@X$|$x?W8x<JGVh|c
+pFOf7U+&ex*6@UNC*9~NOyz=MfA7m5aYW_ix`hNJ+k<Dph>557Rt4i1bR{~XKx(!y8IudF<z(6DjRLFNQd-G*`I)2&?&9TvX
+kZ*WXl?r4ccRnEt^zUXpli>WLe2BWn`IUlQObEi!!q8p+{EzQDwPAmmGSG>pl9!czDLchcm58NGXq8<3EpIygc`ueqGKrorH
+p|*FP{<RS_bc8<DWnrCilO!k9uchjsU8*o=g^+R*_xHJ^1kS0%pf-B_tubK5>PHqR|}S5v+w8w(F3Wjl}k9-pG=f_8+WX`N3
+`6zz$kU6rCWY8D=cqO}awUW(Q-R9h6SWvJFDTFX$)DO$@=%_-Wx1Hc0mZi~9DQMNf%b2DmYADN=fGfC#k6pc)kPdh0Z87tMl
+K+)R4Us|DPErXRdDB9YAUzkz1t&G<erCXzLbIMj$C|RCSv;2iA+O*cq?8mkG*8aCb(dra)kfIq#+I1;fIHDXEDO&mt4i=$bA
+m!8ry+hDD1g#5N7xfNNTZ!6A(mN!*L(;lL-P6(K*3spZWHJ%;4pQ@==0VK^FUR9UH4oZ}psfULC1@*ATZw8O)jX<sWDL|is(
+DoNsOCw{lXfC$D@j{Pyiomg{QCVKzow_-*Qevxr{mYZ!ttw+&uGS^GwC8zCFQcrROyf&8C0r$#x7%*vCG(H>@s#)m#8WeG9w
+|sk@mFxf__22pkL50=oi%wC+$a-7U_^48C0r1%V}Ue4J@dE6}6YDXQ{W;Tk0+Kj&eu2qug`txemyv&r@Ya7M1cmf$<56`b2%
+A9{&gY7VulZZvnpq{1SQIXmp;BR#*Ni1G1GTWJVU1vi?^odJa2>ox{#y=dg3wIVBENTBJjIB<*SY9(|9#N8h9G(f8;F`Vr_y
+pdW#L1o{!skLX48B6<-$*29>nPt+&s6ZM($OnIifa9#8|oscl61a(Sqrv!OQj8C%ETk0+K_&?#dgx?Z=OZX+>mn6^oSg%`L|
+5c5S0RC2A*kC)~)%mGTMV(9>olFB=-A{Fb=uYt2F}YNb^?2#0h#JM6#9Sv4R6j~kBc_w_?uWKBjOVxZTFCWZILY>Vec^;PX>
+9|ob<r+tr(?Refo3A<1$EkH(l+zydw9X+Gq$pApL%p>nom!sHGk35nrxn4sCjy!=IMo+rx$9j{z8pzK*PR`rz~uNta^YI1ZY
+8k7YrLzm_dLVRLRCv?MUwi^1H)^l|*kK(;HYq1G(M{8(Qt3rGIP`0~^JKjjrlD^d0(a5Jwwe)${0i^gMcj`apf4K2U$&Fl%|
+FJaL`4UfU37{E_iTMt`<ZuF@hMGK@FSj7MZVBI6P9cf{Y(oHy2PywPqOXP&#K{IX76+K5uG8{x=CII<CrY=q;mu}y4j6YVA1
+)B7as5_W0W=&D`9E@79HLPgfor429T+P_TyGIkle(T2EPTclH&sTcjkSyJLKDRG*V;J8(q<qfsg8|u#+X)U*uJFXqq^Nq7te
+^i-~MWyP8^9DO1GqR{uJ;oz39*OZtj7P%X34bU2oHEz=FX5Lg&;7VB@IB58fE`fy=3fJpN%-F8ezvuj`Jis=O*cTjek5hQxu
+0$AB~&^Y`0CI$(BIlChu3_Wu|Dn}ukK#{UZ3~RBUyqUB}ZVUXY2>Q!#YY2T=AQHpRv`{ouj{aOgcUNT>ZAk#>poi{a85j<Z~
+aB(@sA0(RPku>4fu(ecR)!oRZ3?ci!J=EY;FFAUYatPU30Dv(mH4WTy{$^XkLf*DvmF_21?*c}u%dCdzY$^dw*ZX@9rRD8)$
+@^)%B@<L?sfXz=Fc?VG#X_dQzTr$hJzV|jwHFZ*H5G<rqkF%dT8boK*nGo3TW+l7427<P*ZoiX}m8J#f*hm_73i|3rq4oL3J
+_iW{P*77^^yiS_safYve-G^Sc19+{G2>{JK0FL38x;eO}$T{KXbU{l#<uUy<*p5ceAWWYQy?b^|5RTFJpj9qk5sAk#s|#=aE
+Mjr|VXI{@jz4fUN8|WIS1TFT$^Vu?yuin}_d#?En`@YyV==AdQsdGmX7^xGpK*-E*76b-{eCRYL1PxNI7gznjK#%94`4A~AB
+$rUegVRnt_aA3XC3P=;>{o_ikC4dDwjdI_DyKM%ef1nmyo#z$vG6$#<51c^fl<?kkn@%L9*R;1(I$rB&XQ1E0CN5(r!U=rP1
+AxoP8e(M8?D0z%dWK#s=_nKkT@=3hw)=;{xPn>z-TvuHyp4k`~Ut?6_lz`?kOR==GDj8~eT4Qul10)|w%S*2kN@>CS8%`5EA
+@X++VOZ1gr7J3}aZ`t<4l=32D&IBWm_
+```
