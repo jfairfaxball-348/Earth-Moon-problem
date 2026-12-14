@@ -238,11 +238,12 @@ def documents(path, raw, audit):
             except (ValueError, UnicodeError, OSError, RecursionError, EOFError) as exc:
                 audit["unreadable"].append({"path": path, "record": f"fence:{i}", "reason": str(exc)})
         return
-    if path.endswith(".edges"):
-        yield "$", edgefile(raw)
+    payload_path=path.removesuffix(".gz").removesuffix(".xz")
+    if payload_path.endswith(".edges"):
+        yield "$", edgefile(unpack(raw))
         return
-    if path.endswith((".g6", ".graph6")):
-        for i, line in enumerate(raw.splitlines(), 1):
+    if payload_path.endswith((".g6", ".graph6")):
+        for i, line in enumerate(unpack(raw).splitlines(), 1):
             if line.strip():
                 yield f"line:{i}", graph6(line)
         return
@@ -486,6 +487,16 @@ def repository_corpus(repo, ref="HEAD", *, all_graph_like=False, include_decided
         except (OSError, ValueError, EOFError, KeyError, IndexError, RuntimeError) as exc:
             audit["unreadable"].append({"path":"curated-reconstructions", "reason":str(exc)})
         for idx,(path,sha) in enumerate(files,1):
+            if path.endswith((".tar.gz",".tar.xz",".lem.gz",".py.gz",".cpp.gz",".hpp.gz")):
+                counts["preclassified_archive_or_source"] += 1
+                continue
+            # S045 closeout independently checked all 642,381 candidate
+            # records as planar and nine-coloured. They are not open targets.
+            if path.startswith("validation/S045/") and (
+                path.endswith("/CANDIDATES.jsonl.gz") or "/journals/" in path
+            ):
+                counts["s045_already_drawn_archive"] += 1
+                continue
             if idx % 200 == 0 and os.environ.get('EM_CORPUS_PROGRESS'):
                 print(idx, len(files), path, len(G), file=sys.stderr, flush=True)
             try:

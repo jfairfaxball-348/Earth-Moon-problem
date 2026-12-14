@@ -1,0 +1,382 @@
+{
+  "snapshot": "d9b3482abc59159c69fd128cf76b1629fc58aa75",
+  "selection": {
+    "examined_graph_rows": 344811,
+    "duplicate_labelled_graph": 54269,
+    "distinct_labelled_graphs": 290542,
+    "decided": 165045,
+    "no_target_signal": 122727,
+    "selected_explicit": 1987,
+    "selected_candidate_or_partial": 783
+  },
+  "screen": {
+    "certificate_rules": {
+      "K9": 13,
+      "euler": 53,
+      "forced-walk": 249
+    },
+    "status": {
+      "NO-CERTIFICATE": 2455,
+      "NOT-BIPLANAR": 315
+    }
+  },
+  "controls_preserved": true,
+  "audited_tracked_rows": 7188,
+  "entire_raw_blobs_read": 7187,
+  "per_graph_limits": {
+    "target_supports": 384,
+    "euler_cut_attempts": 8
+  },
+  "capped_no_certificate": {
+    "supports": 0,
+    "euler": 1615
+  },
+  "positive_rule_legs": {
+    "real": 213,
+    "K9": 258,
+    "euler": 14
+  },
+  "proofs_raw_sha256": "b218c69de900d3c7b4b035c354f2de0551fd112d1d2bb2fa2981b8b3e94039a5",
+  "ledger_raw_sha256": "ca499f205b7b5a143af0bd7b626952c2409673e06f26fa7770bd53d4ed8706b5",
+  "shard_audits": [
+    {
+      "commit": "d9b3482abc59159c69fd128cf76b1629fc58aa75",
+      "unreadable": [
+        {
+          "path": "lower-bound/agent-b/2026-12-13-reduced-three-hit-certificate/data-01.b85",
+          "blob": "e287ad71e5e5603542aa1ae86e1d20b98542efd7",
+          "reason": "base85 overflow in hunk starting at byte 25"
+        },
+        {
+          "path": "research/AI_AGENT_A_SEARCH_LOG.md",
+          "record": "fence:129",
+          "reason": "Extra data: line 1 column 555 (char 554)"
+        },
+        {
+          "path": "research/AI_AGENT_A_SEARCH_LOG.md",
+          "record": "fence:1105",
+          "reason": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+        },
+        {
+          "path": "research/AI_AGENT_A_SEARCH_LOG.md",
+          "record": "fence:1112",
+          "reason": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+        },
+        {
+          "path": "validation/S032/stopped/learned.lem.gz",
+          "blob": "2d252b0877ebc076bda94dd13b002b5ceb84aca4",
+          "reason": "unpacked file exceeds byte limit"
+        },
+        {
+          "path": "validation/S035/pause/dependencies.tar.xz",
+          "blob": "236dea767aca81a07286a2e816b89f424abb4e28",
+          "reason": "unpacked file exceeds byte limit"
+        },
+        {
+          "path": "validation/S045/final/PLANARITY.lem.gz",
+          "blob": "ae0f47bfb118b0b97bbad273223aa9a6968aad34",
+          "reason": "unpacked file exceeds byte limit"
+        },
+        {
+          "path": "validation/S045/final/journals/000030.jsonl.gz",
+          "blob": "c9fc191c7fc62efcd4d511b404273d97228c841c",
+          "reason": "unpacked file exceeds byte limit"
+        },
+        {
+          "path": "validation/S045/watchdog_repair/preserved/CANDIDATES.jsonl.gz",
+          "blob": "334cb6b00387d2c2c934883f4976581e9f30cb89",
+          "reason": "unpacked file exceeds byte limit"
+        }
+      ],
+      "counts": {
+        "files_considered": 1198,
+        "curated_reconstructions": 5,
+        "files_read": 1198,
+        "documents_decoded": 62230,
+        "graph_records": 106555,
+        "distinct_labelled_graphs": 95272,
+        "unreadable": 9,
+        "decided_or_reported_decided": 57336,
+        "output": 95272
+      },
+      "mode": "all_graph_like",
+      "shard": 0,
+      "shards": 6,
+      "total_tracked_blob_rows": 7188
+    },
+    {
+      "commit": "d9b3482abc59159c69fd128cf76b1629fc58aa75",
+      "unreadable": [
+        {
+          "path": "lower-bound/agent-b/2026-12-13-reduced-three-hit-certificate/data-02.b85",
+          "blob": "d34954929bc144c15468a39f4b28f09dd0511e5f",
+          "reason": "base85 overflow in hunk starting at byte 65"
+        },
+        {
+          "path": "research/ai-agent-b/2026-12-06-coupled-triangle-three-link/README.md",
+          "record": "fence:1",
+          "reason": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+        },
+        {
+          "path": "validation/S045/memory_recycle/preserved/000003.jsonl.gz",
+          "blob": "d1a181d051e07bcd98564dd455b320a1cee56617",
+          "reason": "unpacked file exceeds byte limit"
+        }
+      ],
+      "counts": {
+        "files_considered": 1198,
+        "files_read": 1198,
+        "documents_decoded": 11521,
+        "graph_records": 42411,
+        "distinct_labelled_graphs": 36050,
+        "unreadable": 3,
+        "decided_or_reported_decided": 4035,
+        "output": 36050
+      },
+      "mode": "all_graph_like",
+      "shard": 1,
+      "shards": 6,
+      "total_tracked_blob_rows": 7188
+    },
+    {
+      "commit": "d9b3482abc59159c69fd128cf76b1629fc58aa75",
+      "unreadable": [
+        {
+          "path": "lower-bound/agent-b/2026-12-13-reduced-three-hit-certificate/data-03.b85",
+          "blob": "d98c48bcf21a197bd410ce78254557926cc98444",
+          "reason": "base85 overflow in hunk starting at byte 60"
+        },
+        {
+          "path": "lower-bound/agent-b/certified-open-compact-rail-nonbiplanarity/new-00.b85",
+          "blob": "866e703388f9a52010b37eec53ac14dad24cb331",
+          "reason": "truncated or oversized zlib packet"
+        },
+        {
+          "path": "validation/S028/local/candidates/S028-P10-B10-0007/twobranch.checkpoint.json.gz",
+          "blob": "ad6c93c266e25cf28f32b9e151c468b6baa59c1c",
+          "reason": "unpacked file exceeds byte limit"
+        },
+        {
+          "path": "validation/S034/campaign.tar.xz",
+          "blob": "26f5b64e33b5ae22ce9ea108ca65c6053f6af536",
+          "reason": "unpacked file exceeds byte limit"
+        },
+        {
+          "path": "validation/S045/final/journals/000013.jsonl.gz",
+          "blob": "a386e24a69508f44abb675f7f7c407e3199d7f05",
+          "reason": "unpacked file exceeds byte limit"
+        },
+        {
+          "path": "validation/S045/final/journals/000019.jsonl.gz",
+          "blob": "d37d25c302808c223464ee10a8524839850937a8",
+          "reason": "unpacked file exceeds byte limit"
+        },
+        {
+          "path": "validation/S045/final/journals/000025.jsonl.gz",
+          "blob": "1bfe85262b33f0111d9b365de5d69a37d37195b6",
+          "reason": "unpacked file exceeds byte limit"
+        },
+        {
+          "path": "validation/S045/final/journals/000037.jsonl.gz",
+          "blob": "6797db7959d593f630b527420a1334e363f8b5c4",
+          "reason": "unpacked file exceeds byte limit"
+        },
+        {
+          "path": "validation/S045/memory_recycle/preserved/PLANARITY.lem.gz",
+          "blob": "63b66ac43d45c4709ed692c2760c07ca0d2cd122",
+          "reason": "unpacked file exceeds byte limit"
+        }
+      ],
+      "counts": {
+        "files_considered": 1198,
+        "files_read": 1198,
+        "documents_decoded": 62082,
+        "graph_records": 84496,
+        "distinct_labelled_graphs": 77822,
+        "unreadable": 9,
+        "decided_or_reported_decided": 55290,
+        "output": 77822
+      },
+      "mode": "all_graph_like",
+      "shard": 2,
+      "shards": 6,
+      "total_tracked_blob_rows": 7188
+    },
+    {
+      "commit": "d9b3482abc59159c69fd128cf76b1629fc58aa75",
+      "unreadable": [
+        {
+          "path": "lower-bound/agent-b/2026-12-13-reduced-three-hit-certificate/data-04.b85",
+          "blob": "e698d6a7025fed63cb9907adfeb9fd9689b0f2a6",
+          "reason": "base85 overflow in hunk starting at byte 130"
+        },
+        {
+          "path": "validation/S035/closeout/runtime-delta.tar.xz",
+          "blob": "83a9c068dff48b4b929f3ea08514ee7886e01766",
+          "reason": "unpacked file exceeds byte limit"
+        },
+        {
+          "path": "validation/S045/memory_recycle/preserved/000001.jsonl.gz",
+          "blob": "d4291ba3cd5d888b44b373bbfc26c5578e056679",
+          "reason": "unpacked file exceeds byte limit"
+        },
+        {
+          "path": "validation/S045/memory_recycle/preserved/000004.jsonl.gz",
+          "blob": "e81e70d945dc875eca6273fc64eeefe6770e8ea7",
+          "reason": "unpacked file exceeds byte limit"
+        },
+        {
+          "path": "validation/S045/watchdog_repair/preserved/PLANARITY.lem.gz",
+          "blob": "92b39ff0267bf886fbd728c757a533a82ed8a0dd",
+          "reason": "unpacked file exceeds byte limit"
+        }
+      ],
+      "counts": {
+        "files_considered": 1198,
+        "files_read": 1198,
+        "documents_decoded": 10435,
+        "graph_records": 24078,
+        "distinct_labelled_graphs": 22678,
+        "unreadable": 5,
+        "decided_or_reported_decided": 8251,
+        "output": 22678
+      },
+      "mode": "all_graph_like",
+      "shard": 3,
+      "shards": 6,
+      "total_tracked_blob_rows": 7188
+    },
+    {
+      "commit": "d9b3482abc59159c69fd128cf76b1629fc58aa75",
+      "unreadable": [
+        {
+          "path": "campaigns/CAM-0034.md",
+          "blob": "9daebb710ef1a4c4e7c4b74a0e272dcd40394b6c",
+          "reason": "'utf-8' codec can't decode byte 0x97 in position 11: invalid start byte"
+        },
+        {
+          "path": "validation/S032/rebuild/coverage.tar.gz",
+          "blob": "0f4d37cdaea42e3fbac15ee97439e74294210690",
+          "reason": "tracked blob exceeds byte limit"
+        },
+        {
+          "path": "validation/S045/final/journals/000008.jsonl.gz",
+          "blob": "635ad92ce8ce6e4cf4ae006b4786fb3931c646fb",
+          "reason": "unpacked file exceeds byte limit"
+        },
+        {
+          "path": "validation/S045/final/journals/000020.jsonl.gz",
+          "blob": "1ed35d36b7f6d5e008a82ad8158e3e546f9ec0a8",
+          "reason": "unpacked file exceeds byte limit"
+        },
+        {
+          "path": "validation/S045/final/journals/000023.jsonl.gz",
+          "blob": "82015301aae783e972098a706f076fbcaa7a0dc3",
+          "reason": "unpacked file exceeds byte limit"
+        },
+        {
+          "path": "validation/S045/final/journals/000029.jsonl.gz",
+          "blob": "88188898cf7e607cb84518a0b93385c51c9f08f4",
+          "reason": "unpacked file exceeds byte limit"
+        },
+        {
+          "path": "validation/S045/initial-slice/CANDIDATES.jsonl.gz",
+          "blob": "0f12232dfb2e2bc84f457e2bbab0cb745f71209c",
+          "reason": "unpacked file exceeds byte limit"
+        }
+      ],
+      "counts": {
+        "files_considered": 1198,
+        "files_read": 1197,
+        "documents_decoded": 41004,
+        "graph_records": 64311,
+        "distinct_labelled_graphs": 53947,
+        "unreadable": 7,
+        "decided_or_reported_decided": 33405,
+        "output": 53947
+      },
+      "mode": "all_graph_like",
+      "shard": 4,
+      "shards": 6,
+      "total_tracked_blob_rows": 7188
+    },
+    {
+      "commit": "d9b3482abc59159c69fd128cf76b1629fc58aa75",
+      "unreadable": [
+        {
+          "path": "campaigns/CAM-0035.md",
+          "blob": "c0a408db4f93813575c90054e420a5f851d8513a",
+          "reason": "'utf-8' codec can't decode byte 0x97 in position 11: invalid start byte"
+        },
+        {
+          "path": "lower-bound/agent-b/2026-12-13-reduced-three-hit-certificate/data-00.b85",
+          "blob": "0fd43540c8ff7120b0df829b873cb96ef71225bd",
+          "reason": "Compressed file ended before the end-of-stream marker was reached"
+        },
+        {
+          "path": "lower-bound/agent-b/certified-open-compact-rail-nonbiplanarity/reused-00.b85",
+          "blob": "4de0a69b6a11b86fc1fc12731153051c6692ba3b",
+          "reason": "truncated or oversized zlib packet"
+        },
+        {
+          "path": "validation/S032/monitor/2026-10-20T103117.631832_0000/checkpoint-prefix.lem.gz",
+          "blob": "4961159dc835922b41b4a3aed8556aaf2b42ee8a",
+          "reason": "unpacked file exceeds byte limit"
+        },
+        {
+          "path": "validation/S032/monitor/2026-10-20T123621.835247_0000/checkpoint-prefix.lem.gz",
+          "blob": "0a063fe1b03b06477c2cc773a6e1f555b810d2de",
+          "reason": "unpacked file exceeds byte limit"
+        },
+        {
+          "path": "validation/S032/monitor/2026-10-20T143126.544867_0000/checkpoint-prefix.lem.gz",
+          "blob": "36bdc4351615e2ef613e1ab071b840009c494049",
+          "reason": "unpacked file exceeds byte limit"
+        },
+        {
+          "path": "validation/S032/monitor/2026-10-20T163131.917923_0000/checkpoint-prefix.lem.gz",
+          "blob": "1d432d5c4d07b50d6992ff2458b8d85530ca316d",
+          "reason": "unpacked file exceeds byte limit"
+        },
+        {
+          "path": "validation/S032/monitor/2026-10-20T183139.065104_0000/checkpoint-prefix.lem.gz",
+          "blob": "eb2471439b90476bf6b7641a74d7cfb1ffa7e964",
+          "reason": "unpacked file exceeds byte limit"
+        },
+        {
+          "path": "validation/S032/monitor/2026-10-21T060604.387246_0000/checkpoint-prefix.lem.gz",
+          "blob": "ab8aa2c03e29c468d6839738bfd97fa5efd8d920",
+          "reason": "unpacked file exceeds byte limit"
+        },
+        {
+          "path": "validation/S045/memory_recycle/preserved/000002.jsonl.gz",
+          "blob": "2a1bad1f3fdf3e9a98fe8471e15f8c66cf953617",
+          "reason": "unpacked file exceeds byte limit"
+        },
+        {
+          "path": "validation/S045/memory_recycle/preserved/000005.jsonl.gz",
+          "blob": "ad776301c67e5792e77a909c762a986cc0b976c8",
+          "reason": "unpacked file exceeds byte limit"
+        }
+      ],
+      "counts": {
+        "files_considered": 1198,
+        "files_read": 1198,
+        "documents_decoded": 32088,
+        "graph_records": 62455,
+        "distinct_labelled_graphs": 58945,
+        "unreadable": 11,
+        "decided_or_reported_decided": 10684,
+        "output": 58945
+      },
+      "mode": "all_graph_like",
+      "shard": 5,
+      "shards": 6,
+      "total_tracked_blob_rows": 7188
+    }
+  ],
+  "compressed_edge_supplement": {
+    "graph_rows": 97,
+    "errors": []
+  }
+}

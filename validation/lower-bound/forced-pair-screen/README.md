@@ -21,3 +21,5 @@ The default checks up to 384 K9-minus-edge supports and 64 Euler cut attempts. E
 ## Solver handoff
 
 For the Claude Code exact split session: use this as a positive-only pre-filter before any split search. First respect existing certified metadata, including the ten NOT-BIPLANAR switch assemblies. The five CONTROL records were not changed. For a remaining graph call screen(n, edges); verify(n, edges, result) before accepting any NOT-BIPLANAR result. Record it as a structural verdict with its independent replayable certificate, not as SAT/UNSAT output. Send every NO-CERTIFICATE result, timeout, or unsupported input to the existing planarity pipeline. This code does not replace that pipeline or edit its queue.
+
+[Repository-wide survey, replay commands and machine audit](SNAPSHOT_RESULTS.md): 2,770 labelled targets and 315 independently replayable positives. [Priority pass](PRIORITY_RESULTS.md) and [individual switch controls](controls/README.md) are available separately.
