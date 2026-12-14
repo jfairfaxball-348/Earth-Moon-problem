@@ -17,11 +17,11 @@
 \raggedright How small could a twelve-chromatic\\biplanar graph be?\par}
 \vspace{2mm}
 \begingroup\setlength{\fboxsep}{10pt}
-\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt}{\color{navy}\textbf{Proposed answer.} If any such graph exists, it needs at least \textbf{101 vertices}. The argument awaits independent review. The general Earth--Moon interval remains $9\le\chi_{\rm EM}\le12$.}}
+\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt}{\color{navy}\textbf{Proposed answer.} If any such graph exists, it needs at least \textbf{102 vertices}. The argument awaits independent review. The general Earth--Moon interval remains $9\le\chi_{\rm EM}\le12$.}}
 \endgroup
 
-\sub{How to read the three notes}
-The notes appear in dependency order. Each keeps its original page numbers. The last note updates the conclusions of the preceding two. In its cross-references A means the middle note and B the first.
+\sub{How to read the four notes}
+The notes appear in dependency order. Each keeps its original page numbers. The fourth note updates the earlier conclusions. Its first five pages give an order-independent argument. The next six treat order 101.
 \begin{center}
 \begin{tabular}{cll}
 \toprule
@@ -29,21 +29,22 @@ PDF pages & Note & Role in the argument\\
 \midrule
 2--11 & B $\cdot$ Minimum order for twelve & Potential, identification and lifting\\
 12--23 & A $\cdot$ Through order 99 & Overlap, two cycles and small cuts\\
-24--29 & Excluding order 100 & Pairing equality and boundary cases\\
+24--29 & C $\cdot$ Excluding order 100 & Pairing equality and boundary cases\\
+30--43 & Cuts in two triangulations & Boundary colours and order 101\\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \sub{Where the new restrictions enter}
-For a graph requiring twelve colours, take a critical subgraph and delete a vertex of degree eleven. Identifying two of its nonadjacent neighbours must still leave an obstruction. If every resulting critical subgraph spans the quotient, the count in A requires at least 102 vertices in the triangulated case under study. Otherwise, A compares the omitted vertex sets from different identifications. This leads to a cut with at most eighteen edges. The two drawings then restrict which vertices can meet those edges.
+For a graph requiring twelve colours, take a critical subgraph and delete a vertex of degree eleven. Identifying two of its nonadjacent neighbours must still leave an obstruction. The notes compare the vertex sets omitted by different identifications. In the spanning case the final note gives a stronger count, valid under the common-neighbour restriction on page 12 of that note.
 
-At order 100 one of the earlier strict inequalities becomes an equality. The final note uses a triangle at a crossing edge to force two crossing edges at an independent boundary site. This makes it possible to demand the same edge twice in the pairing argument.
+For cuts near the density threshold, the final note forces all eleven colours to appear on the boundary of one side in a suitable colouring. This restricts which sites can meet crossing edges in the two drawings. Page 14 illustrates why the choice of colouring matters.
 
 \sub{What to check}
-The finite two-cycle inequality in A, page 9, has two implementations. They agree on all five minima. The general proof needs separate scrutiny, particularly B's one-label reduction, the intersection argument in A and the single extra edge and quadrilateral arguments in the addendum.
+The finite two-cycle inequality in A, page 9, has two implementations. They agree on all five minima. The general proof needs separate scrutiny, particularly B's one-label reduction, the intersection argument in A, the single extra edge in C and the face walk and small intersections in the final note.
 
 \sub{Why the general bound is still twelve}
-The cut lemma in the final note has no upper limit on the number of vertices. It does need a lower bound on the potential of every relevant subset of one side. A universal proof would have to force such a useful cut or give a different reduction when the hypotheses fail. Simply adding isolated vertices to a witness would preserve its chromatic number, so there is no general maximum order to meet.
+The cut theorem has no upper limit on the order, but its boundary conclusion uses a narrow range of cut values. The argument has yet to force a useful cut or give another reduction at every order. A smallest witness on 102 or 103 vertices would require two full triangulations. Both orders remain open.
 
 \href{https://github.com/jfairfaxball-348/Earth-Moon-problem/tree/main/upper-bound/two-ring-colouring}{Research directory, sources and finite checks}\quad
 {\small\sffamily Run \texttt{sh replay-all.sh} from that directory.}

@@ -2,15 +2,16 @@
 
 The target is to colour every finite simple union of two planar graphs with eleven colours. **The interval remains 9 through 12.** A graph that *requires* twelve colours has chromatic number twelve. A displayed twelve-colouring alone gives only an upper bound on that graph.
 
-**[Read the three proof notes in one PDF](earth-moon-proof.pdf)** with a one-page guide and bookmarks. To rebuild the review copy, run `python3 collect-proof.py` in this directory with pdfLaTeX and pypdf 6 installed. These optional tools are separate from the finite checks.
+**[Read the four proof notes in one PDF](earth-moon-proof.pdf)** with a one-page guide and bookmarks. To rebuild the review copy, run `python3 collect-proof.py` in this directory with pdfLaTeX and pypdf 6 installed. These optional tools are separate from the finite checks.
 
-The [latest addendum](through-100/README.md) proposes eleven-colourability through order 100, giving a **minimum of 101 vertices** for a hypothetical twelve-chromatic witness. The mathematical argument needs independent review. The proof uses three documents.
+The [latest cut theorem](critical-cuts/README.md) proposes eleven-colourability through order 101, giving a **minimum of 102 vertices** for a hypothetical twelve-chromatic witness. The mathematical argument needs independent review. Its first five pages give an order-independent restriction on cuts in two settings. The order application uses four documents.
 
 1. [Original potential and lifting arguments](twelve/report.pdf) on pages 2–9.
 2. [Eleven colours through order 99](through-99/report.pdf), including the two-cycle calculation and the exclusion of deficit one at order 100.
 3. [Excluding order 100](through-100/report.pdf), including an arbitrary-order cut lemma and the remaining zero-deficit argument.
+4. [Cuts in two triangulations](critical-cuts/report.pdf), including the order-101 argument, restrictions at 102 and 103, and a ten-site illustration of the recolouring step.
 
-For the all-order approach, start with [Moving the uncoloured vertex](moving-vertex/report.pdf). It gives sufficient conditions valid at arbitrary order. The 642-vertex example on pages 7 and 10 defeats two proof attempts even though it admits seven colours. One attempted proof freezes all vertices of degree thirteen. The other replaces the neighbours sharing a colour by a set chosen solely by size. The [three-slide proof](slides/README.md) now repairs every one-hole eleven-colouring on that example in at most seven slides.
+For the separate approach via reversible recolouring, start with [Moving the uncoloured vertex](moving-vertex/report.pdf). It gives sufficient conditions valid at arbitrary order. The 642-vertex example on pages 7 and 10 defeats two proof attempts even though it admits seven colours. One attempted proof freezes all vertices of degree thirteen. The other replaces the neighbours sharing a colour by a set chosen solely by size. The [three-slide proof](slides/README.md) now repairs every one-hole eleven-colouring on that example in at most seven slides.
 
 ## Results and evidence
 
