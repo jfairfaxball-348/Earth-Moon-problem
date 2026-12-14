@@ -1,5 +1,7 @@
 # All separator masks for the 72-site common-guard target
 
+> **Superseding result.** The 72-site exclusion now follows from a solver-free cut-vertex proof. Use that proof for the full result. The historical face model below uses one variable per labelled triangle, and thus does not by itself cover a three-vertex plate whose two faces have the same boundary. The checked SAT receipts remain valid for their encoded formulas. See [the one-shared-guard obstruction](../2026-12-14-shared-cut-closure/README.md).
+
 This is the five-block exact-ten candidate from [Agent A](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/2a2333cc5e787a26d1a9dadf135b3818d1b3da40), not the 58-site or two-guard Ore targets. It consists of two 37/206 cones sharing just inlet r and guard v, plus the edge between their two readers. Below, B is the page holding the reader edge and O is the other page.
 
 ## Disconnected cone pages cannot evade the reduction

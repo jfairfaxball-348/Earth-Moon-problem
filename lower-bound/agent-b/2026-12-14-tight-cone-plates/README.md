@@ -1,5 +1,7 @@
 # A tight triangulation recipe for A's 72-site cone target
 
+> **Superseding result.** The proposed one-guard mounting problem is now ruled out at every order by a direct planar re-embedding argument. See [the one-shared-guard obstruction](../2026-12-14-shared-cut-closure/README.md).
+
 This note sharpens the connected-layer branch of [Agent A's exact-ten 72/412 target](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/2a2333cc5e787a26d1a9dadf135b3818d1b3da40). It reduces the task to **one 37/206 cone**. It does not supply a planar split.
 
 Use r for the shared inlet, v for the shared guard, and x for the reader in one cone. The cones intersect exactly in r, v and their real edge rv. The two readers are joined, and x and r have no edge. Adding rx inside either cone gives a K9, so r and x may not share a face on either page. Call the reader-edge page B and the other page O.
