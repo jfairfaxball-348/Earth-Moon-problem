@@ -144185,3 +144185,136 @@ g0j{c4)w+FDElpL;rKoo4sYmrORV1RNsHq~6T+8Rwz65Z$^pu*Qr}PneN-sfA^>(n`ooiyJI=nL-qpC)
 %jACR-t*fu%)+qR+(s-5_xH25qb6!@!t^r_`_D>tJ3*%LjMSlEm{_p<*ArB`U&|Cok
 
 ```
+
+### A nine-colour conflict requiring all eight vertices of a native tree
+
+The same host supports a different four-site constraint: a centre with a three-colour list and three actual adjacent leaves, each demanding a different one of the centre's three colours. Three **72/413** examples use only four new cuts, each in a nine-sided mouth. Removing any of the four vertices repairs the checked old word.
+
+One Y and one earlier path can coexist on the same host. After one more cut, an actual bridge 69–73 joins their interiors. The resulting **76/441** graph has independently replayed planar pages **219+222**. The induced receiver is a tree on eight vertices, and there is a literal old nine-colouring that cannot extend unless at least one of these eight vertices is removed. Deleting *any* one of the eight permits an extension of that same old word. A different old word extends to a full proper nine-colouring; the construction does not yet raise the bound.
+
+**Exact tree design rule.** A list assignment on a tree is uncolourable but colourable on every proper vertex subset precisely when its edges can be labelled so the list at each vertex is exactly its distinct incident edge labels. For sufficiency, a colour at each vertex chooses one incident edge; a tree has one fewer edge than vertices, so one edge would be chosen at both ends, a conflict. After one vertex is removed, every remaining vertex can choose the label of the edge toward the removed vertex. For necessity, an isolated minimal obstruction has the empty list. In a larger minimal obstruction a leaf has a singleton list, since the rest is colourable and a leaf with two choices could always extend it. Remove the leaf and strike its singleton colour from the neighbour's list. The smaller instance is again minimally uncolourable, and that colour must have been present at its neighbour (otherwise the rest was already uncolourable before striking it). Induct and label the restored edge with that singleton colour.
+
+This reduces the search for a word exhibiting a whole-tree obstruction to an ordinary colouring problem with explicit permitted/missing colours at the receiver menus. The eight-site word was found this way, not by sampling: sampling only found a different conflict that needed three of the eight sites. The constructive next step is to vary placement and seating so competing receiver obstructions cover live old words, including words newly admitted by the cuts. Merely growing the tree is not a success metric.
+
+Replay: save the two blocks below and run `python -S replay_hall_tree_extension_1566.py hall_tree_extension_1566.b85 hall_seam_exchange_1548.b85 B1325` using the previous packet and Agent B's original verifier. Lower bound remains 9.
+
+```python
+"""Verify native Y and joined eight-vertex tree receivers and exact minimum failures."""
+import base64,gzip,itertools as I,json,runpy,sys
+from pathlib import Path
+
+def dec(p):
+    return json.loads(gzip.decompress(base64.b85decode(''.join(Path(p).read_text().split()))))
+S=dec(sys.argv[1]);B=dec(sys.argv[2])
+Q=runpy.run_path(str(Path(sys.argv[3])/'replay.py'))
+rank=set(json.loads((Path(sys.argv[3])/'graph.json').read_text())['rank_labels'])
+P0=[{tuple(sorted((v,u)))for v,L in enumerate(R)for u in L}for R in B['base']]
+for g in S:
+    n=g['n'];E,P=Q['draw'](g);F={f for f in E if f[1]<68}
+    C=[P0[k]-P[k]for k in (0,1)]
+    assert all((P0[k]-C[k])=={f for f in P[k]if f[1]<68} for k in (0,1))
+    assert all(f[1]<66 and not set(f)<=rank for f in set.union(*C))
+    assert len(rank)==25 and all(set(I.combinations(z,2))&E for z in I.combinations(sorted(rank),4))
+    w=g['all_essential_old_word'];Q['proper'](F,68,w,9)
+    Enew={f for f in E if f[0]>=68};J={tuple(f):c for f,c in g['edge_labels']}
+    assert set(J)==Enew and len(J)==len(g['edge_labels'])==n-69 and all(0<=c<9 for c in J.values())
+    A={v:[u for u in range(68,n)if tuple(sorted((u,v)))in J]for v in range(68,n)}
+    S0={68};T=[68]
+    for v in T:
+        for u in A[v]:
+            if u not in S0:S0.add(u);T.append(u)
+    assert len(S0)==n-68
+    for v in T:
+        q=[c for f,c in J.items()if v in f]
+        assert len(set(q))==len(q)
+        assert set(q)==set(range(9))-{w[a]for a,b in E if b==v and a<68}
+    # Independent positive checks: deleting any one receiver from the tree
+    # permits every other tree vertex to choose the edge towards that root.
+    for u in T:
+        V={u};t=[u];z=w+[-1]*(n-68)
+        for v in t:
+            for a in A[v]:
+                if a not in V:
+                    V.add(a);t.append(a);z[a]=J[tuple(sorted((a,v)))]
+        assert all(u in f or z[f[0]]!=z[f[1]] for f in E)
+    print(n,len(E),list(map(len,P)),"all-essential tree",n-68,"cuts",list(map(len,C)))
+
+```
+
+```text
+ABzY8000000t4+`+m72f68)Ec)&uXP@+(0QWRk{CusxGOlEL0E|GunKhq5e7w(Pdu?j8e4mnGgyWU;DvRC@ovhu<IGW!F7?|Mv6Y
+-TU|NZRlLzdDD5<dE2GfrOukJbnZj<-rCOA+g+C5p_ALz$Zxq_Z{U8-
+Uvtz;x$vDUT{c}U8R|dNrQG>mQcNvgYp*$K30HIUovqc?J1py^#()g9{(8gJ5@^o%QjL{+MQV|Z(mmX+ZPb<`8V%@|bjE9|wJy{q
+^#^G<VT8VmwQOxIb|H1KUb-
+&X&WFy&&eyWJOMT~J=UnG(=P;_8(o1DBXwy02QbOmW45u=qGD@1a(v?)ChFXu*mO5Xga+fQwg%?Fe@3h0UDH$s&^BtHNB|+{ca4B
+lK+%C8+zk11^bY!)E!uUFd%Gvr4_ad(9*nPdqRz@J1tR_oZ<(ZDH{!P5+Bvb8q?SCF+t$i2n*D+K!MX;>$PMGM0p>^WO^f5A((4$
+&5VIJUtJL!U#2_O$n_~+%>*37u56=3>lij@na7xEY*9!n7}*3uq%3fQW3x7icq9tJCEg?BNj>UcCEp<K|kD6<Do6o~;drQV7<@$0
+;jU$G7|bg@4E`iwD+>Q&_dYN)q*xe6Yc>THr}8D(5x5guusXGvyp#8V1Ue@eZTkH}w(W?UhyR#!_%LU3rf_R4A7HD_(ACf8=`z1n
+^(ay!Xmsg+Bc!l3$WoYt6I$Fj_EX<weS^w&z=(t?*<p>TBCafe1~+sIu|4|pw)-
+=Vgs4NGEe!E4WjBTku9GuLh;BjXn?c<oocin0c3Ew!{fJtXuPj8*PgOe&olMrx6vNudN5CYd2t(`D{Dtkj^BILd>okFQq&Ad@&^0
+tA_kPS{mvrbC^cb0-
+z7M3EvxhJuw*D~%uO9hr%BZ3m;1GK)y5!Z4_OlC>DI_B}+DWHxBjVnNHV+NoN=s}xJMdszxNh`C<pT;)jDt8@*rc%_Fb5CR6}Y8e
+sF`W&rR42}%V)I|Uu$ixm<a2{<KxvHZPS(VUz>5;EJs_l4XXD@3|<ZOXx%8)%WcjYP71r>y;wQZ*|p@^WhkT*`Mt_}2(N5pCp(NH
+H$oh<?4HlZgX^em)S!M@-`qE=3OVWRNb3De~<p_|~QbOL>{ltEU7qDLp?Y1L$h>ZR`@<dtL6UglN7PtVd#WMa}-
+&YKJYD?PxJS5f64biF1^k06S5>%)SRBG`IV#6?JaOaPg<by@Q9iP!;uh09h4>>-
+mqXN~+sm5DtR8CW1tk*ti;C&ICSdGas<WN=a;Cc-gesRq4Q)8samo)0QM<%vdJq|#&L&^jI3@!Za3ZVDs7PMzu&(p844dnu)<2oN
+tqNmjhqr7U6uf>Y!~FY*RrEvZ;@T+p(oXjc;U%~~X3>O>uF803Sb)XE^?61G?aQDh($9V8{@Kl&o#Pt&tDR)0!83Au~5F5QL<&Ye
+nnh+2q72pp_M6<8|F9A&nXYNa=ujUae!MD9k2$zJyhsnerv$9({61jAPGED{((SjJDWh{0oAx*0$#h)`Xmu%{d^=&wWHjSePZ_R7
+k$k~LrtK}x_T8ldONj+x{^>b@JWa;?r8EH`hsW;|wT(B&p=8|5FwTu_lFE5Sn=L=|DUs8geg&xgk^|9Jc%>ZYMIO88sw7b4WCTw#
+kw=af-($>@3!DW#-IG_6Y8Lq}Cws#=QL?Vzt(s;%rC#jIvmWfSW`l`)ic5XMexpxkSVwP~#S7yRoQN0eA4PKl>}3z9G`P%5Alw-I
+tOa7)~1tsp2BJKf_l{^}hRirN&V75A~Idtg*nMcp$*?a?}n?nJ6*>IF(u08!i}?SQDdN(vQI5U1tv5HjkbqMo%w6jj`4X+D%;qtu
+%zsbsNA9OaCX0D^(^I*?um((6EMo28sI*m;}nLh4C_Qr|ZfkJKvF`s`319BSLTb%RW7YCto2z$X|sq|{w?d-
+BRF>{z6h)RA(Pxn@GKKF9i+F6>yJV|||WdD~VgX<N0S>CmK2r)E8#^|bK>))SaNu>Ht-BkPSUmsl>bTw;1+yNUHA)|1$N>YEzHtv
+Zsnt(*3y@-L8of&6QFKp_7D`NoaBnHWM@-
+m$!AdGFe;Oxkv7miH|0S>E?e2_t3uf&C6F7g=9q{>1!=`4iKdR*+aOvAx9h63b_n&lIrAmq@-
+u@+Fclk^G39Pmz3yoKKPb;mWsM(Uwcva!p$<YN1xutEOgYdS-gzbs4U89KBvcGbi<=fix+__@VTX22!e7j_I0@>%(zfIIah1jHH%
+&WF$>W1NF<qYt2V~z)&VFq`gwDH!^=>zQp^9_i5CNDrHD{AM;Eo?V*jzMOvDjM4FUh9>IVk?VEl?+VmynOROL34N4;wO4AfeQb*b
+pPUh2b7mllNTs_P8EZ=K+&wbdN;Tn8_4?rpU0qtHX=7py`@{~t#jF7hULfX@ykEDsTG)09pQt3`j`6ew&u}-1*()ce*^?n-
+eYdw4(@cpQktogXlz|W*quPs$mj#rdjPa2x?OC#QpQYns1kFgo~N)z)n<G<;6S|62GXp+?ZOta-lnJ+dQpZT@EFzBONF0fpnb{tq
+fuwQ}Y!=Qhv?;z^@g#U*&y&<)vgRQUnVxZor<r2#!mZKs(=(K4lhj|ITxM}b7P#99zJQk#pG?C_}kkgCNs3oQ0qUFZk4yCP}_KWK
+TrU<Deb)<<jlQKW}H~2S<<{O+hhUv|zWO?5X_tmIz^s;dNM9v>LQkq3VT9m4R!TA(9Kj3>JO{AH$SGqAwns<t{C{=eB=LH;Dq`BE
+i>KoGQX6W!aG%HY?hlZ4XA020}&p(kbuqR2|{i3Fs-lv|CC=cLyRjL{;<XJUB{`f>AWUm!+*zVXeIP#8l(Ts;?HjGV#W)6gr0WhQ
+NZ*=-&mHG3i@lAo>)!YXqo%;Bofrsa5+=Heawl(QRO*w9B#0NFr{z%RCkVe~2G}k=QQ1e9dT&Zc!Yk-
+F|zckUvPSC*Of~HmWYgSW@YEhHg(xBFBOieRd)QF~<P+XzW44TVSV_B=Aj5L!n)-
+0Olu%t0;G=o7SnAHR}JO1|0zGnyD+PPQk)M30MAKFO|?Ub9HaA&7mwZn~ewlv<k4((XeovH0a)17Cu(@b}mFy28Hc8>Qu-YFGh^f
+qn#nGSiD`W<Id^CHdqkNntUH0LW?b_=<|y)!sw+#cu4oY!USZW;Mmntw#;#y_&?7dhk)2@C#?Lw=4j@4p!Q5);3};BQC^{)Iz+g|
+gsBxRQUM`2o&m=O3`|x9s{kJ3VdN<JpYu?Tvjs*vk{UdC?wD6MHwDV%IL)t!l5%*r)xry?Lsgx!=B|UAfPGEZg?tqFuOT4=&h$gP
+k|A>$dH-k-
+c^<JMDlScF@k+XI~BW)W}Yn+DB8n$nCdxcI=xiyJp6Yu?zOfmYsrmB!<YpzJ34FS3|^ia(d$NUyu@Vwp$kmPF4kVBPkJg%<xO_FM
+3snfgFz40o1Up{Bo>8{>vG$lutOS&ZsHle!+P<?3ssOp1ytl=i`^!w}4(r83ndv^e^M|x!`x*{?G$$OY%rw3tDi;vR5AYB!9tGM&
+ES|ei$);M;M*{#;@9^&wu`e)fTy}1d6?;jCwtyfB5y=kDnjK#(Q{Yx`$8SKY#r3^}jIqq=!K^*@tg`{PFF_*Po9wNuQpcK0f~V@%
+a1Cub-YietY`zQ6AGxaY9bfK0bZ=<?%_)Sn4anm8P?}_Pge<T=}cJ7T!zoPKu(qGVtrns4pU)PQ`x3+roXBUEJ4z%^E?!<Q~yqry
+{=YSg$+Q>q=NJAQPA1UW#8-P)-AP5$e^^%8LWMi(oInt$+!e1ACbjV6SW&*elx$fxWUFgT1m{3-
+&VS0(+SYfV~K_y)xKKgv1`Omvm|y>}57!FG;+Ez0LymnnQXC0BR2GwF>E#%5}kB(%I+Xy>1=s1@v6#_W``dIIvd$_A=K6du4kH*e
+ly(z+O~wRvZ&0%|fT)+eLt7`^@twdq;j<1o>4a2rzR;g3ThqjynHa?-5S@+d_Wn`Qpa&yoC7D^T06VTSS2M^N26K-
+#pl_AMusV9pQCHc)c{j>s-
+jL%oBs>BD_vSb_p$agxBU|gwNyINUtS?7f%r1AkyoZn*8g8f4w5uS2^$k!?|E!{f)rB%skv{Nu6qH)V1MWTk6am-gSp}&BD75Y#Y
+yjd71OTyyz>M^AasPgf0j3YEG1?GvwxBUgnj<yv}XZpBd(*#_%r8s~O2tWBCsAdJ8bGweYTGV{FmbI%H(MD9mfdn3;up-
+8{@oYcN|dFS%dXiwvNW1NcZmNrvqd!o)1<bEw?_{FHI8iUy=8MknA($CptyqOQWU1Zb2;?FK-nG=h1}<Gb3+2N%S7-
+3}`ja9(MI^D>vmdC8ggF4XH)BE0f8$m=L<SDwPVWCKJ1q4gjyK~9{A^U7u|)N6$E0!)FLp8{LvqI}_XqYVsZ3-cv-uvM_Hi(|e7>
+$3v(bt%l3#8kQz?5p2Jeo1q075tU$fd5LD3ipNGLpKbV(STy~bh}|uHd_JH%7-c5>p*0$4bt_wk-f565!_3$sK-
+Y4GB+94>jhw5`!HTR(YzEBJHWi|7_ZA=yiNyry{1rJHxBJmoGKy+0@+EZtOB_@qT58-
+Z5|s@7SJrbU^j{Mx<ouLyK|nya{xL*=x;hLo)?`xXGeP74ycPx*5_cmT2!wxe*5(K7_aHut9Ojoc`#mQ$8`CLn>N0!XkV9!^0gM@
+MK|rqST932?*%bmaRK{P)<pYSit;tWc9qu<)hn}KC%DI71;&f>|Lj<=JH~7K7@#R0uNCX{f*7xU4aST5$vv9akr*$k?eKxU&8S|3
+u74Wj>yGZaG`i~`n#)fV&}RnuIxe_ZQ`DwtuM-roctFuQpkSrF3e~02UireoyqY4?6pWWfdmXW1UlR2-
+w*elt@x3$(Y<7b=67_X@R4=>iH@aL@uZ{0z1?p?bz4GdUe7$z`mpzl2e^%7j6z#QaHs8@+e<!rpnNVIg8^mi1)wO7b+#uRZ14wNL
+^=df{dR72z!BO`Re#&-
+%@T7t~3Tg@fIC+Gl(jZm}j6x(82E($W&{u&_C&%Db0YS0~+5+lggZ3KUmNy$9v_g=#p<ec!P_NtJ!vfUHji6p>1oa9Vs8_n;@!Qt
+H+uVtp>JD8F&pdcr{|TM7id3`1M+SHpVlp@-
+wA<sWK8OQH4jjaVGY45Pr14C_zwZZeR}8k`b^Z%weK}tE!0t_cmWOggDC^1LC4)9lGq=>pPd(VP#N7}6C0c~5{Y=~y_8j;%e-
+!w(&kxmtJopn2{Q8Ap4vv&~upDpn;Lo2J<l!bh<3o9K%t4?d^~YFfk>yT27_2ng`vIZQ%=8@p&Ig6mm!5H8s2b(r1H&9&^MN7f%i
+_UdWcn2j5WV_$!Oz75#GaOWulY0gwak4;XdsPOJYa0w<?K1*GWu}G!m&4Z#5lH0?g1o@QOU1x6xpA66lwPzMINgvu04`GbQF2TBS
+?SYBglygw5{5_{E_6*D#BThCP!PdJ+S2-
+wbh>Mh;nyJoZkXh99hn8X_Ku?x3E1&nPuzrGMp(`#j?|_x!G3w*N!~W495qum^iAY4yT(x(u^k_X}<7L<^Xg#;3zq7po``JS$Xt1
+I69Uc7R^C1bwnHtfU)3Uxa<+>$nZbusB~noU*pJhFud<ar*He{wBHz5GltfOBSRO+iP$81fxa-
+y7zTX9Ee)@}ogBPCKOk{|zy<myF?R26MGynL*<QJIavTG^>o*Exa9j)ndwL85dwLjy!!ZmN0vPz42w;%W%e?t?jXb{>2xE}rRv3e
+PdL#oWIup#GHn0=SKpMSxFoW8kop=WMY9S5$5YnIy_A((2@IfO05QcYh+ZRcgiogbW^u;GcZV8*0e#79`7{VUVs_O<DYZNVE8WI6
+7)R*N?-<aXkHwM?3_BpH#ijeU}@!F5z82t#2%q_iK85AL&=NmYXz}X)a96?^3-
+ieQp?V*q1BnaUX0wpBf>1JakNE#h`GKx*agz;B#us`qnDo*xbLmYn<XK%O!iNJG-hzU~fC4(kpdykuNkDIU+Hvx8cH&~m{OY-
+K!IGb<b(A1V`gbA8e5UKbM9kl_Ni%??Rpdlc}LTNbyLd?L+Fa{c0d_B?*vB)BTXo1i)jV`8evqV^+<kom*3QN-nXPLl5iDu>ic2l
+^TCyY>QkhTILhJgS?1<nPORA?MdNVWin9x0YEyGVFlVoP!Owr0{8Ta31bodbZmfbltuA>k?lI;ki>hkhqQ_7rd#2+8vVT^4*h^S7
+_RfBo&#Q|%MJswutv{`HF>3!7o`@c8ea-#>l){HGWp#633z;?G~jF!6l1D{o%yf>zh^{YMdvVK-
+207+!9chqwosSop{?0>^oNV$_0V`j}wtaB!X>=Q44L(E7o?#$ZpRXdzSe!=w#Q+5*=pv-
+R;K7~L{5Q3KEQqmPX$_hh=avoz$PndjQ?(DJA=(|q{w*N6WDmCKhuj+y`f
+
+```
