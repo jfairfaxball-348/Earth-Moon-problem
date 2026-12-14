@@ -2,7 +2,7 @@
 import itertools as I, json,sys,time,gzip
 from pathlib import Path
 from pysat.card import CardEnc
-from pysat.solvers import Cadical195
+from pysat.solvers import Glucose4
 
 ROOT=Path(__file__).resolve().parent
 def edge(u,v):return tuple(sorted((u,v)))
@@ -76,7 +76,7 @@ def case(n,s,secs):
         # Keep the DIMACS empty clause in the proof input; add it outside bootstrap.
         clauses=[c for c in C if c]
     else:clauses=C
-    with Cadical195(bootstrap_with=clauses,with_proof=True) as sat:
+    with Glucose4(bootstrap_with=clauses,with_proof=True) as sat:
         if [] in C:sat.add_clause([])
         limit=time.monotonic()+secs
         while time.monotonic()<limit:
