@@ -80,6 +80,7 @@ def one(d):
  E,P,O,A,B,H,G=base(d);assert(d["n"],len(E),list(map(len,P)))==(51,221,[117,104])
  w=d["gate_extension"];g=d["forced_reader"];c=d["forced_hue"];assert w[g]==c
  proper(G,len(O+A),w,9)
+ reader(E,A,O,d["first_fixed"])
  reader(E,B,O+A,w)
  sector(d,E,O,A,B,w[:len(O)],[1,2,8])
  assert sum(e(g,v)in E for v in B)==1
