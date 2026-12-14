@@ -1,0 +1,7 @@
+# An old-anchor odd triangle becomes a conditional equality kite
+
+Keep two adjacent receivers from [A's opened path charts](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/c9ac57c9a842b764c845829f1b32e9caece59087), and release the other two receiver sites. Draw the contact 4–69. On a proper old word the two receivers each have {7,8} available before comparing to the old site 3, which already uses 7. The actual triangle 3–68–69–3 rejects that word, but removal of any one of its three edges permits it. This 70/397 control splits as 196+201.
+
+Now draw 16–69 (16–68 already exists). Old sites 3 and 16 are **not adjacent**. On a second old word, before their comparisons, each receiver has the very same available triple {6,7,8}. The two old sites use distinct hues 6,7, and the real receiver edge cannot be satisfied. All five comparisons are necessary on this word: removing any one allows an explicit colouring. The native 70/398 graph splits as 197+201.
+
+On the whole conditional slice where both receivers have that same triple and both old anchor hues belong to it, the attachment extends **if and only if old sites 3 and 16 use the same hue**. A proper full nine-word exhibits the equal case with both old sites at hue 6. The induced 25-site donor kept both times has independence at most 3, so both graphs need exactly nine. This is not a universal equality gadget; no claim is made outside the fixed list slice. Run `python -S replay.py` for the explicit rotations, conditional witnesses and independent check.
