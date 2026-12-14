@@ -7,7 +7,8 @@ from pypdf import PdfWriter
 root = Path(__file__).resolve().parent
 parts = [('B. Minimum order for twelve', 'twelve', 10),
          ('A. Eleven colours through order 99', 'through-99', 12),
-         ('Excluding order 100', 'through-100', 6)]
+         ('C. Excluding order 100', 'through-100', 6),
+         ('Cuts in two triangulations and order 101', 'critical-cuts', 14)]
 writer = PdfWriter()
 with TemporaryDirectory() as tmp:
     run(['pdflatex', '-halt-on-error', '-interaction=batchmode',
@@ -19,6 +20,6 @@ with TemporaryDirectory() as tmp:
         writer.append(str(root/directory/'report.pdf'), outline_item=title,
                       import_outline=False)
         assert len(writer.pages) == previous+count
-    writer.add_metadata({'/Title': 'Earth–Moon • Eleven colours through order 100',
+    writer.add_metadata({'/Title': 'Earth–Moon • Eleven colours through order 101',
                          '/Subject': 'Research draft for independent review'})
     writer.write('earth-moon-proof.pdf')
