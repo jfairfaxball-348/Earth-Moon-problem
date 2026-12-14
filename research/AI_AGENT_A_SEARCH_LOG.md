@@ -145080,3 +145080,158 @@ w6BR2j=e1$nW)KS0RwVf!V(c?&eFI-^Mrfe^Shqw~zml;_mvd+rMQ!PX9wwY~Gq-
 v|RV?vPO4Vqr0rpUDoI>Yjl@2x>vbI_wD~6UlnGpm;e9
 
 ```
+
+### Transfer the equality kite to Lunar, then copy and close its common hue
+
+I independently replayed [Agent B's native conditional equality kite (#1329)](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1329). The same rule now works on actual **29/161** Lunar drawings: for example, anchors 8 and 9 both touch the two adjacent receiver sites. On the slice where the two unguarded lists are the same triple and both anchor colours lie in that triple, the two receivers extend the old word **if and only if the anchors match**. Both a proper unequal old word vetoed by all five actual edges, and a genuine equal old word that extends, are checked. This is conditional, not a general equality gadget.
+
+With the two kite receivers kept, a third actual site can meet both, forming a triangle on the three receivers, without touching either anchor. In a native **30/167** graph, when both anchors agree and all three unguarded lists are the same triple containing that colour, the first two receivers must use the other two colours and the third must **copy the common anchor colour**. A full old-and-new nine-word realizes the slice. Exchanging old contact **6–9** for the actual return **9–29** produces a second **30/167** drawing that rejects that exact word. It also has a literal proper nine-word in which the anchors still agree outside the slice: the return is not unconditional.
+
+A separate real **29/161** K4 receiver uses anchors 5 and 13. The complete remaining-colour projection is **240** supports; all nine right-wing singleton placements stay excluded, but nine new left-wing singletons become possible. Thus it has ten singletons rather than one. This is an actual route with exact trade-offs, not a monotone restriction of the 195-support source.
+
+I also seated literal receivers across each full minimum contact wing of the earlier 27/148 graph. In the checked **28/154** charts, opening the mouths admits new words in which the receiver itself can take the spare hue. For each displayed geometry, five distinct original cut edges each have a full nine-word whose only cut tie is at that edge, with spare hue at the receiver. So any repair by restoring only old cuts needs at least five restorations; these 154-edge drawings have room for only two at 28 sites. A different architecture or a distributed receiver is necessary. The witnesses do not exclude a change of source, different mouths, or extra vertices.
+
+Replay: `python -S replay_lunar_kite_copy_1866.py lunar_kite_copy_1866.b85 B1325 B-LUNAR | ./lunarcheck1745`. The Python side verifies rotations, rank, and literal witnesses; the previous C++ checker independently checks the two exact support projections. No lower-bound change.
+
+```python
+"""Portable replay of Lunar conditional equality/copy and actual closure."""
+import base64,gzip,itertools as I,json,sys,runpy
+from pathlib import Path
+D=json.loads(gzip.decompress(base64.b85decode(''.join(Path(sys.argv[1]).read_text().split()))))
+Q=runpy.run_path(str(Path(sys.argv[2])/'replay.py'));p=Path(sys.argv[3]);sys.path.insert(0,str(p));V=runpy.run_path(str(p/'replay.py'))
+hub=19;U=list(range(19));T=list(range(20,27))
+def es(a,b):return tuple(sorted((a,b)))
+def rank(g):
+    E,P=Q['draw'](g)
+    assert all(es(hub,u)in E for u in U)
+    V['coverage'](U,{(a,b)for a,b in E if b<19})
+    return E
+def menus(E,w,N):
+    return [set(range(9))-{w[u]for u in q}for q in N]
+base=D['base'];E0=rank(base)
+for d in D['wings']:
+    H=rank(d);n=d['n'];R=sorted(E0-H)
+    assert n==28 and H-E0=={(u,27)for u in d['support']}
+    wing=set(range(10))if d['wings']==[0]else {5,*range(10,19)}
+    assert wing<=set(d['support'])
+    W={}
+    for s,w in d['single_cuts']:
+        Q['proper'](H,n,w,9)
+        assert w[27]==7 and {i for i,(a,b)in enumerate(R)if w[a]==w[b]}=={s}
+        W[s]=w
+    assert len(W)>=5
+    print('wing receiver',len(H),'needs at least',len(W),'individually necessary original restorations to exclude spare',file=sys.stderr)
+for d in D['kites']:
+    F=rank(d);a,b=d['anchors'];N=d['wing_neighbours'];J={es(u,v)for u in (a,b)for v in (27,28)}|{(27,28)}
+    assert J<=F and es(a,b)not in F and d['n']==29
+    L=[{u for u,v in F if v==r and u<27}-{a,b}for r in (27,28)]
+    assert list(map(set,N))==L
+    old={f for f in F if f[1]<27};x=d['unequal_word'];y=d['equal_word']
+    Q['proper'](old,27,x,9);Q['proper'](F,29,y,9)
+    assert x[a]!=x[b] and y[a]==y[b]
+    for w in (x,y):
+        A,B=menus(F,w,N);assert A==B and len(A)==3 and {w[a],w[b]}<=A
+    def fits(drop):
+        return any(all(e==drop or (x+[u,v])[e[0]]!=(x+[u,v])[e[1]]for e in J)for u,v in I.product(A0,B0))
+    A0,B0=menus(F,x,N)
+    assert not fits(None)and all(fits(e)for e in J)
+    print('conditional equality kite',len(F),[a,b],file=sys.stderr)
+d=D['copy'];E=rank(d);w=d['word9'];a,b=d['anchors'];N=d['lists']
+assert d['n']==30 and {(27,28),(27,29),(28,29)}<=E
+assert {es(u,v)for u in (a,b)for v in (27,28)}<=E and not any(es(u,29)in E for u in (a,b))
+L=[{u for u,v in E if v==r and u<27}-{a,b}for r in (27,28,29)]
+assert list(map(set,N))==L
+X=menus(E,w,N);assert X[0]==X[1]==X[2]and len(X[0])==3 and w[a]==w[b]==w[29]in X[0]
+z=D['closed'];H=rank(z);e=tuple(z['added']);cut=tuple(z['removed'])
+assert e in {(a,29),(b,29)}and E-{cut}|{e}==H
+Q['proper'](H-{e},30,w,9)
+assert w[e[0]]==w[e[1]]
+Q['proper'](H,30,z['matching_bypass'],9)
+assert z['matching_bypass'][a]==z['matching_bypass'][b]
+print('native conditional copy and return',len(E),len(H),'including a matching-anchor bypass',file=sys.stderr)
+q=D['literal4'];H=rank(q);a,b=q['anchors']
+assert set(I.combinations(sorted([a,b,27,28]),2))<=H
+C=[(27,E0,D['old_projection']),(29,H,D['literal4_projection'])]
+print(len(C))
+for n,E,P in C:
+    assert all(es(hub,u)in E for u in U+T) and set(I.combinations(T,2))<=E
+    print(n,len(E),len(P))
+    for a,b in sorted(E):print(a,b)
+    print(*T,hub);print(*U)
+    print(*(sum(1<<u for u in c)for c in P))
+
+```
+
+```text
+ABzY8000000t4+`+j84B6Mh$8<AMN40PL$|G8xCwH2&*YuI;qb>Ga)y>=6f%mSoGdlj_0-
+cmhFScZqMm75DFp&zBFIi(me}xV`wrMRRe#eZ2VP!-
+o&n1mm1ZAI*osBoobKLax*Qd}z!&Ml<IPpKA$gHlLRAUJr*|FgBm(jU9}&#yVr8v3YYc4jXY;9pGGV=6qqkT|U)J`B=(r+FZh2@>
+O|%J{a&ODVN@iaJzg?g0?5T4fbHbT@D+8yC%3RZscZ0xFc>rH=qkcZfwF{jo7_}y~UPhXf(GBU4_mkxHz9FjX8X(ff~vsbRob~J8
+K+17~Nvbw}2~id$^5b=O(&K%1?$j2yjAfWx@dsI4%=56>uNaMr?GZ(<j`vu$_10fr@zyxm5>^K_%vqO4zdDXUd~&BF<^v2w0u**+
+$qg;E?A^#7WMTJe9fK0ms|pL*P7HylBb?BJCOB;cetcnP9r$oXFD@aExc{v!{W80StKS8RZIU0S7elLt5P7a3CB{?uh4k9R3MsAk
+u@ukpVBTJi!6>O}Y2fT7p`Bnv|a@=0_iM=O>wW3mwj#gJwO9pu?HWU9}`8P<4DKiw`*A83WD{2s}^HfV(H`_ej?`>h7#t4pj^Kk2
+_F&;X?N@&*jD4<*%Cu)WHFDfFxvKRis{!6q4xRWLZ2+a!=~zdCpj(@IR?5_I1PqBVI;&ED9d+f1*hlsIXKxDm)bv6?B!Q%N!lUTd
+?v3Y>SjP&{Z&SR5-RKD69!Jg7iXX+;TaIdUH98+OeoO(Rh}vD0<7{FjjgGWn{6PSVTos6PGiU*ilqZD(QZK?Ly@9XFhKxfkETJ<-
+}!RK^nPKt>#j;0~rm+#v^Zoev<~0eHd7SXVzn!eiDnBwG*WP1sTtEEFEGTPz)mePpsG|1_A#^wgNbXtehk3C>1o7VkB_x=sz1ZEM
+_`=E|z)ZGH@Ar%EVX)E@eMk0TKn)OjLX^A6(8<IzEm=igrUR0hb~Qvsf%HMHCX3vsf(_0mtRUq9A52u?Vnz(f0-$3Y}`PAx>-
+wmw~6;aVeHZ%8|=SEE1cKk;_TU30skX_G9yf?T46;T5>`qKdF}@wJuNDm_;EgX6Ffk+qFlv2+l<iI}=q)WieMOp}SUV-fz3cbrV(
+#`HDe{Yi5l#W7WEKdQxc%TfAMRv7PcvOG<QrU0hSLbfmI1cJ%<|>+No+?eBt8PRA+d({_8G^6s<i3(DQwdDq$damDVh8G+_~ux1q
+2-V@I?7R~!bjfc6ozP;Jx^?&a7#lz-ibM?5r2UEh!97ii1TKnX)|J>exne*X@tLTX9L0JDgTxdmHY$0&S+px&bql=5KJd2<W7gyg
+O(NIl1ny_|;UfgfKZU5MOfkTc5j-La%olm&@@<k4d<@xxJx!B%(`E+-
+`{a^0)_4XE9CZj^uiz|avq8zZi3?|FPCus$XL`9I3L@=c?RtGEzJ=Lq7Ug}9IgI0JcNW1Xn18>t2+9h?VS*@jNpVzvtt||4{)VLX
+Lmz&adxDjoE#(*ymv|}!XbYbl3)lM&U9wsZpgq2AuNh+iCg(`NGzAz-AZ7v*D5*2}pnTjaWV(H~lCW$YxdY;t_wUbtFEwxb1bU9k
+;<q>^#+*fUudSb9hMU-*iojfjF%v9j5sKNysS+TXoSHtP)dKE#M1>VMDkb<`Z6|tJJGIXvQJ*`X4YHg@$<#^CqY-
+)Tdx5bz1wb}{pf!>~5lx<oq(Cfiy#j?kN)*ZZ)E0Kyo#Z1K@g_8=OovN!nwdUoxr{kWQ@hU>K%zG6LUkQv?(ef&SUIovqxOo*fuR
+`l9Ve%?&z7jXS=TK_8gNM^{U$rT2M;qZDaF@7`+-
+dF!6>N=MCGc#D)H<m_a;hJ$(g~;9$19>DVM&IJ)`7fjRd#Js`^Mu)c0`In$1<rU^Obq^YIMCCRj;<KOc>7sos;Bo7)vF2kW`s>Uz
+ujFrrB4f*~6Rd&+FS?;hjkSxO9Tmd@kal%Xv%Z?pxLK(%;2uS-)>VANMciM>^{bR`e6y`B@A5K-
+bFpp5d^ID+~NYhuU@i%yV>J?*A0aearLt?w9?nak~6JvFovMI_@g{s<xlP>!>PynDepG;>HJ=c6IZ=>xvYaIlv{U@16Dc%lbRzw7
+$vKCNDTAEBpIj^idvSuU^Mjc_`Z$m1}gdAsh4NkzAvTPtlDo{udcX7muVInWP+%`W=;lbTtVXg@w#DAtIkoLgq#~77}hyh{zv`gp
+BW<heV5RoKVLfD`%a$@YP2Tvrn9XGeQQz72mesAHU)?jj;4>n~R6<cX!)+uml5o4zseM*AP|Ru$8*F+TLuxqdQX0nn-vQG!2zc61
+<QOeUYHih`iAA81TPGA0?QY_KpL3A0Myp$-P)V)y`w{gXZVFzWsE+d3fC3^Wtguvg&+z-rV1t%_kXA2V(BgOG>>Qu-^fDlno2^E-
+v&I-@_wCV0e5=u%ky^J;Bw0KoQsCei)+zueOATgI?{Axq84=8lLB{=N|hWv5b5!w7zil$A8S}Ao7{;dOdjjHoTWCKC8v}J|G-
+V350ne`xGE<7J7`24hF;wp7sJ@p1Fg8FvFl7K+KD0T|f#b`cVNg&(G2P*v}T5b0kWBNr=vZN*;)hd(~JK{dky<M?`s5gwLTn2Z!#
+g!QuE4I9yrJXTsurZa}qiZvu<=S)Zff@$-Ul-Ra|TT|5FHyAB|`xPXyed<r1D(ozA)Zyk?ICRd<6VLSi+qI3zM3p$3aX946@Xzb!
+i<8$K?&=@7@)u3_l37{csz_Ge>8#gW@<l;mW>tsWRlb7VCx}Uf-TFg9EO6^&raGGh_@NOM=E<mb)XIp`10?8ADF@nky2k>|d=7D|
+tz;pk=)zE~6AzHxEw)2rMU%88@8P!Jovy37~#{VN4EQhFf5tlkrdCw@?Vml*y6D(d&gSd{zEe{)cF$9r2zH(f@+SAn&4zts%K^aI
+TEFWD%)Js=eMAR0an9g2A)Oj3#yMEjh`guMHwmyt^PJ4I(E8$;Qq$8N;vG7lxu54FJZ@@s?rS&*3($ir`yXCIJE)m^QA8Cz<PIPR
+M51HxMnU;P&E#0H>um_FX8oIm^Ep2&Te;D*FH1){+=5cf=*Dpoo3kGJ9zg{vUC+D&E8-^vIzQ-
+2yktgql&klzO|8wzqCA5u@E(lkugy{ghe%OnP-%+my)pv~gq8U$TT6@2}Td-
+@VvSV=(&nJS<RuHElyFmz3*i)Abg4G%2k!WiXSfarrvL-|l*90*`Up6}g))SGl>J1?Clh|Hb^eGSx%-
+kvl?2Ez@@Kzgu2xU^kz_5j7*r>{TeUBm^B$%2!00iO)Z?biEjQXcyij>UffhA<*6p-V9vC{-
+i0Z%>Ni=ZiaQ(@&TRvG&to)$!dxY`G(%&!5oI)v!O!{X>N>_@_d^Nb5=_CMf_2;~E&h4E9NB!^5c5ZkiSGA4&1XG~8wKm<*OBFY*
+Ty#TQK$HpAn7exMSgm9%lDNwhB=0yvfV#30WPyAyJI~VOHCxh6CK;8p!5)fiW1kZXliX*@hQZ}mTR=fnG5**;{U_ejryaACEIX~c
+G%v|{nMh5(7lQ{g>8`V?+==f^j7!WT|pTIqdD{BmUDaaW#s98go0Xag%z8Uc=h(Rdsjal6V=vqN14Kun0I1AF75N%<I0=hGZ-
+y9Kl_UOwabpCv^z4{HIGtG6xqr|NG{jKa$^fir;%-r$x2%9gz-DTMP$L4Vh3#c$?FES9n%P@R%`*`_y{l}(t9H@^$ehXyA46Sp2l
+Ns|IXM>h!HcxFHpKRE&rOJAeM+(FRg0&&Q8mtxgG@yh@hah#3AFy0tWk8TXoFTj#-
+e#a1FzTQzFkK+$prd(s2AEP11rPwxQ&4I!5LqmSJV^r>7?2E@eNYCNe-I?_i(KAbeWl+xq0(J^zuo-
+){qp7$Oy~<{qG^NxH&N>e8z7fNV#kC>8yz_`!SS|3p#bm9r`yf-uU|j2|K@{84JkI6I}V4494w*i_<YI$^4B2AJ1qakT>1C{cKj*
+m{#5XIdM-
+)+4uZyC%8{q%pmVS6kV~(O){o`R(^K3zFWBE4#SewmN^kaC(^H}M+Qh6{k`qzu2axHz7=548|GVG2=*jdabm1s6U1a+}uwFB(y^Q
+v<c~DULq2RrHm;H;Jdly4>AoYI2!1QAo__QZpDV-
+9@SGIE>qE8>+WuSUq#lDP;Po~(hfA6zc%$$$KPRQP4BGk!Sad@1%GW~!6$(!-2e7sBL2LWQEpw9zCH5)5>9>M%G7<%-
+tJfEa@@rbW!5%{lodY4`j$nMfBeo)J$w~u9?O%=@Gg|)9ydtj7jITl)?ngho$@6z2C-
+WVNfC*BynL8P=*#JSyv+FNcQ=qoylD?)d4!!E#f_cUrB8<<Ns>2dCWPaDu)d1Q<oKc%qcHALm@9_J<$hM=L~<lsR^Cu-
+Tqf!%Eg{wmIeS+nF?6qPkWTu`zTS?jCq-Cz6(Lq9Aa-lMSY{7y-
+0PhFE$$1ZC<(g{B_c^&8();a7*C!DG5GnHL~U?}IGhSH{z7cOpoLyB9C&Y9`{$(Zh48T;@gY(6FREpM%3xNm(k9Pmy!GvRxf@V(~
+poigI{nG}D|q_~@VUYyZ1QseyVeRk9lN$%#uSaLU;Af~7z$=%%X<Zk}yi1PeMKL=M%zx@sr98p8?iL^F9>%b5?q7>1Ozzcv596CK
+QEt@cgy=QT6t{)x`<x1%TTr|8CS}%Z{Ts7d}g^x>K-E1EK=bvHbdxV+q1z_@v^^7ymIP;7%e<Ymw5`?*+^k<-
+X2AXG}`3`~R3V}<2%S{Sw5Y51{o6VFwn0|FE3BkDX;W0Ktw30@;BPy9&QMug*$5389BHgG^urRvEe{ifNaS7J3$wXw0Aa?14V^jB
+&YQltes<E_jmF5=;m!Kq5u+!>C#}fUbv?6mmCfB$EwGns*Hns#y3*}9|0WYxD39e_PiBib;V<tRE76b8MOXvp0q(epLvhqt%H-
+gHUfLRc9i44A%^(%6@Nxo1fs-#GhapzS17I@!}uZ7HI^cogP-R7fY0xVO(ph1zIa=Av0h7s_M2n}&`N9acV1-
+1ZihJ~u!4ImsOVF3NqypX(Nx(Jsl5*5uCZa2~n!pwD0Mg?z2Wr69dYRb}&{QK7qY0786D275l6Gq_~iGR3D4yXaQiK+CQvOqEqkX
+@@X6`-g3;@jop)mNZ0KmT=i`GBbtOhQ2&nMocvN5a6r=A|E4PyCfExgGwz8c^rW_2cIL@@A9_ZRddA=b+AWK<_!A_Z-lB4(L4x^q
+vEHpBK>U&jG#XfZn$X=&cc;eob#52z2oY6j+$XiICfRK<^R`j4cifrg8-
+x7|@H*B2?d!J}RKMfWnG4J#|2@a%_n7;!6U0gHer&rXm_eg$l*!lD?OcM*7w~qXq&KB4e&mblU84jjGs$z&L3av#5wV$;v4p6CTm
+5h4`|uK-
+^bg8KFO4*gtQY;9Y+Gx;iwNS!>0SmXrQCZz_h76_=o*XL!x?#(~MM!FU7zU~}T{RMDq}6N4|}5Cw8kh^|$H_k#xXK0AQ6U|Mdee8
+LNzr4<NWNUo>Z+p3~Zqvq;FXs%@B^ZG3}UlJ#I&C%87u<NrXmE?3&Ny62nlxj1tRXMFR3zlp0qO}RK>Z8pSW63`@t|Ze+B?VbY-
+8PmifrYNLC3#tsRxg$8dZDBp44SB{O`{gNoOHg)Z56a|^&zJ@u0oTsi*x6tlG`fPClCEbll5z8vSy_|OIfND-
+r17(E>%evU6;#mFs@GeRV8M0b#K}PiLS16iMuqzU7LHYOX3&0tYDgxQS<J#8N;9`Ddwu2cui_NCrQCHg_yPwODew7>E;oe`?`h9f
+40l~7qxJj56!h{_ex&GsLAkB$?g{GlytsijBHY@4R!k^vt(>iu9Ylpw&dI_iP^@IrO!557fX6dTT%q-;X3DKsFPM&<J-
+KEecr`7N1LVw)$DY29=bZAW|dK}q_u1_Rd$&z(@ti~*rij{tcG>kOn%AFB`sgcvgw*+n{%Bo&o&t^XH6IxcA_t4owS`yg>#qo&b2
+8Zecjb+)2}4??9&r!=0q9fJ~f^WxTZjCHe8dv($?t{W0OUZvG-7ClC08r_6aH_?PHZ?we09}WL7)U6KP-T1fy-
+{*HEXgY}07g>0s*|u~T(slgD!>zih1AsrJ_i2Sb;QR8y)B#@Bfp>%_5|0#;K(4oy<s)a7*?+KC)Ym-
+NtA=eOx9KmPN7w`j4)nS=lU
+
+```
