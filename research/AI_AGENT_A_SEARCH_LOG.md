@@ -141160,3 +141160,252 @@ UN~)O6!i_vtS<+=?2^A(z+{o9z9zXq79K%vVv6MEPWWX1h>wMGyx_=ax^oy;@H*P6W7y$Pu!ihYEX?AA
 T)SkgEE#9vLCH@`Ub&Wz<fTmh`~RZe=%pH00RR
 
 ```
+
+### Same wake — conditional colours without complete support, and a native no-K8 donor
+
+On B's sparse 13-site old reader every independent set has size at most two. Consequently all of its proper seven-colour partitions consist of six pairs and **one singleton**. Verified the full table by independent near-perfect matching enumeration (2,040 partitions). A real backup vertex can be made to copy the hue of a specified old site **only when that site is the singleton**: its six independently certified old neighbours meet every class of every six-colouring after deleting the site, and two real guard contacts exclude the guard hues. There are native **16/76** drawings for these conditional backups. This is not an unconditional equality. For this exact old floor all 22 nonclique six-support options complete a K6 when the omitted site is restored to the support. Thus simply adding the backup-to-singleton veto creates K9; use the conditional signal in an actual different receiver instead of repeating the direct closure.
+
+Two adjacent readouts need not have the same old supports. Exact enumeration checks that the two sets of available non-guard hues, whenever both nonempty, are the same singleton. This gives native **17/82** charts, now with different real six- and seven-contact sets and a physical readout comparison. At least one readout uses one of the two guard hues. Neither readout opened on the guard faces in these sampled charts; they are exact colour modules, not a certified completed network.
+
+A nonclique conditional backup also gives a new **separate-array** exact-ten proof. A readout that avoids both guard hues must use the only missing old hue, and its real edge to a borrower forces that borrower to use one designated guard hue. The components producing this implication have **different actual old supports**; a nonclique backup support is crucial for breaking the stock K9 links. Compare the four readers as a K4 and the four borrowers as a separate K4: at most one borrower can use the designated guard, so three adjacent readers are left with two hues. Or use two receiver triangles and a complete bipartite graph between their three-borrower banks: both triangles would need an exception, but those two borrowers would be adjacent. The heterogeneous **62/356** and all-nonclique **92/538** variants have six checked labelled ten-words and pass the literal K9/link and Euler screens. None has a certified planar split.
+
+**Different old donor:** construct a 13-site graph as the complement of a 32-edge triangle-free graph with no independent six-set. Its old graph has no independent triple (hence seven colours required), a proper seven-word from a six-edge matching, and no K6. Its two real adjacent universal guards give a native **15/73 exact-nine** graph with no K8. Checked four actual rotations in 36+37 or 37+36 layers. This differs from the previously tested near-complete arm donors: neither a literal K8 argument nor complete virtual-reference coverage is needed. The donor can now seed genuine re-used names and sparse rank-seven joins.
+
+Independently replayed [B #1316](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1316) and [#1317](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1317). One of B's 10/41 charts really accepts the formal three-name triangle on both sheets and its non-global-root comparison targets really need ten. Reusing its quiet geometry preserved valid bare joins but did not draw a cross-box comparison in our bounded sample. The larger planted gate-face calculation and the new native no-K8 donor remain separate routes.
+
+Portable replay: save the next four blocks beside probe_one_hot_replay_0305.py, then run `python -S replay_conditional_borrower_arrays_0886.py conditional_borrower_arrays_0886.b85` and `python -S replay_native_ramsey_floor_0897.py native_ramsey_floor_0897.b85`. The established lower bound remains nine.
+
+#### `replay_conditional_borrower_arrays_0886.py`
+
+```py
+"""Portable literal and chromatic replay: borrowed guards, singleton backups, separate comparisons."""
+from itertools import combinations,product
+from functools import lru_cache
+from pathlib import Path
+import sys,json,base64,gzip
+from probe_one_hot_replay_0305 import draw,wcheck,pair
+def K(A):return set(combinations(sorted(A),2))
+def J(A,B):return {pair(a,b)for a,b in product(A,B)}
+def E(d):return set(map(tuple,d['edges']))
+V=set(range(13));G=[13,14]
+F=(K(range(7))-{(0,1)})|(K({0,*range(7,13)})-{(0,7)})|{(1,7)}
+B=F|K(G)|J(G,V)
+assert all(K(U)&F for U in combinations(range(13),3))
+NON=K(V)-F
+@lru_cache(None)
+def perfect(S):
+ if not S:return [()]
+ a=min(S);L=[]
+ for b in sorted(S-{a}):
+  if pair(a,b) not in NON:continue
+  for P in perfect(S-{a,b}):L.append((frozenset([a,b]),)+P)
+ return L
+M={v:perfect(frozenset(V-{v}))for v in V}
+assert sum(map(len,M.values()))==2040
+def hit(v,S):
+ assert S<=V-{v}
+ # Every six-word on the other twelve sites is a perfect matching of
+ # the complement, because the old floor has no independent triple.
+ assert M[v] and all(all(S&c for c in m)for m in M[v])
+def backup(d):
+ F0=draw(d);v=d['site'];u=d['backup'];S=set(d['support'])
+ assert d['n']==16 and d['guards']==G and E(d['base'])==B and len(S)==6 and u==15
+ assert F0==B|J([u],G+list(S));hit(v,S);wcheck(16,F0,d['word9'],9)
+ print('Native conditional singleton colour backup',d['n'],len(F0),v,'old six-word count',len(M[v]),flush=True)
+def pair_module(d):
+ F0=draw(d);S,T=map(set,d['supports']);u,v=d['ports'];assert [u,v]==[15,16]
+ assert d['guards']==G and F0==B|J([u],S)|J([v],T)|{pair(u,v)}
+ for x in V:
+  for p in M[x]:
+   Q=list(p)+[frozenset([x])]
+   a={j for j,q in enumerate(Q)if not q&S};b={j for j,q in enumerate(Q)if not q&T}
+   assert not a or not b or len(a)==len(b)==1 and a==b
+ # Without guards, both readouts could only use one and the same
+ # colour whenever both have an old hue available. Their edge forbids it.
+ wcheck(17,F0,d['word9'],9)
+ print('Native distinct-support guard list pair',d['n'],len(F0),list(map(len,d['supports'])),flush=True)
+def array(d):
+ assert E(d['base'])==B and d['guards']==[0,1]
+ n=d['n'];T=d['blocks'];Y=[];R=[];F0={tuple(d['guards'])};seen=set(d['guards'])
+ for P in T:
+  M0={int(v):u for v,u in P['map'].items()}
+  assert set(M0)==set(range(15)) and len(set(M0.values()))==15 and [M0[x]for x in G]==[0,1]
+  y,r=P['borrower'],P['readout'];Y.append(y);R.append(r);U=set(P['site']);S=set(P['backup_support'])
+  assert K(U)<=F and all(x not in seen for x in [y,r]+[M0[v]for v in V])
+  seen|={y,r}|{M0[v]for v in V}
+  for v in U:hit(v,S)
+  F0|={pair(M0[a],M0[b])for a,b in B}|J([y],[1]+[M0[v]for v in S])|J([r],[y]+[M0[v]for v in V-U])
+  # If r avoids the two guard hues, it must use the hue of the unique
+  # singleton in U. Its adjacent borrower avoids that hue and the
+  # opposite guard; by the six-class support it must use guard 0.
+ A=set(map(tuple,d['readout_comps']));C=set(map(tuple,d['borrower_comps']));k=len(T)
+ assert seen==set(range(n));F0|={pair(R[a],R[b])for a,b in A}|{pair(Y[a],Y[b])for a,b in C}
+ assert F0==E(d) and len(d['edges'])==len(F0)
+ if k==4:
+  assert A==C==K(range(4))
+  # At most one borrower can have guard 0; three adjacent readouts
+  # must consequently use the two guard hues, impossible.
+ else:
+  assert k==6 and A==K(range(3))|K(range(3,6)) and C==J(range(3),range(3,6))
+  # Both readout triangles would need an exception, so both borrower
+  # sides would include guard 0 despite complete cross comparison.
+ wcheck(n,F0,d['word10'],10)
+ print('Exact-ten separated non-clique borrower arrays',n,len(F0),'no split claimed',flush=True)
+if __name__=='__main__':
+ D=json.loads(gzip.decompress(base64.b85decode(''.join(Path(sys.argv[1]).read_text().split()))))
+ for d in D['backup']:backup(d)
+ for d in D['pairs']:pair_module(d)
+ for d in D['arrays']:array(d)
+
+```
+
+#### `conditional_borrower_arrays_0886.b85`
+
+```b85
+ABzY8000000t4+`+iv7G68)Ec)`NH_=U0MY;ACclAlZ1}$zZWq<lmR9b4aPxQeS*&w{1SSX-
+O=Ksw$Cns>ss+cE8;H`p1uNyH7v;Z}->klk&sv>zCiYe$OX<8VCLJkbjN*TKRSI>*Y7fZ<1d%qEIM6s6eR-sglN&G^Pfeaq{csH^
+{HTWm2e8K?{i%5<TFImtTboQrQgnb@J=wSFW3ST^h3ke!cuk1&az66`Wjhxa4rj;gZKmkCPrJgK!}T7Xr8tz=Z%V1W*M~1yDt)A5
+lM|enkC<`VsXLsw7lNsFF}6kxk^fBHI=Dt}5dd&sXkN_L6~$98_j1MKHpVpNHMIJL<zpg`n8%fhbpmR3&jt22bYtMXa6kbjGuZC;
+6YVwSHgSR}}pW)jq1nhiZC6#nPl2r&PrpQw^v@)`^GvzeOW*--
+j&E!A}(o6@wCW!$@_=wE4&kV^fB5#>@30Y^h>VJ^z<^Jct}9>(ZGbj;6&$@I&od622Be=kt>kqns{UQ|^{8Ky!5Ngdd7_l)3|-
+(dX`2k#dx#(P=G=%;G6GEdBSW?FwP0p_)5%ZGZ$l#9!{&gjsl{Di;T+OsYdbm563D`Q}hHJR^k2#|2I4UVi;@vpA=vl5jbc&W%GA
+V^NG!NhJ55`-
+d+n%P#kDD7UpD6O;chEGmr2)ytjp%<%o|?h~d3cRSO<^UMd^6T#XHus;Z0IOgB(V1MS|PC@w<QTRE>Ctjc8?&J7*f_JlFys>9x9J
+d_DFHzQQEe#tQNnNuCinlsuF9+*!PyS26pB}RJhiD_O_H2Nzvo&SmI0XCI2wX-
+(I}P0!B_`#;&^*@Bc{VoVjg`^aOcGoS%rdxQY%W762j;3&Wl&NE!*fx)l@Xb5bQ!Q5#|RnXpoDcK#(10iMgej3EKffv@nR63#@9L
+s&wFj!^knmCuuTTw(raM}C6~`(6c$<ha{uMO&oFeJGgxj7kB0-|{3XR}dGbX(GL)?jUI)XKypNe7zx}v-`0}|-
+DVZ&t!`sv}7G4Tlt<19ZKabg4Aj@a8kd^%I@89qLD$IQ|D$+)*rX@xc<sb6p`-
+~^|e|`~;EVv*Y8aTY|zW@Gr=A#}Om@D)3_aEQB-
+9MBuKuwh7^5<XgfBcm%DLwu(yl>!l#fkm}z+EC1J2mZ(thY7&lcfh{fadvU!+!hHoQrWyXfts&X`CwteUjt$eCDp&Q095S-
+=WHLo;w_(-
+FbRjl}@eLnsYs)f~{$fdyJN>z(0k7#SZL*tM9&P&<qp0uW#ijf^8tMK$r^ZA_nf#2zzc}X@qIK6&R*rKTI|qjfvC@5-
+}+%GD|Xe`ZjK7gJ&o=ibRl}sxcJ(rL|!Q4#_hM4CRRLl$cc1*m*y)h=*naf(aBhu%BvdnebV@#|So8%uBVD&Ix*>nvc?-
+iD9A6KdRh-+A|0kEVcML;#ibmi2$8U4W)&S06PNg2(Tl-jsQCX><I8}BEYzf0K<O$cLoA!puS`fut)#SM1cB)y>>)yev;91aQ!S;
+xZvd~4<7*lPbj+Ef_`TisB3DvRIwEtxEzu%RgI14pC8;5<(=O8p~n0mT`!Y*6ZlvIWYbV7n30_q=w%xETHwG?;a_`nVnDtip+?Tg
+?NNq5i2`crN`-
+!cb{wN~ViwKOA3~5?E(e4V{V*}U0zS7N0CY`Y<#~oSToItnqkl6_k5xp|``n^^n)6Ot1V9P=X2zWbJ~lO2+M<7USi^orBC$vRI`-
+?>uVcTC{W|vR*ze6^KevtjK-;5#w-x=1sQ(<({!K^!wncXw@-
+$p?B=~1m_`YgVt<9xsT5`9=l@|&7O?o}Yy&KxOrj}I)?GZ(D+g8yL?OD~DBk<4DG?>&!RAAhLLi2^41#?tYkforI`dGaNj-e_6Xp
+nB2g$F}j*2pEF2lGpq){!RYSTS1=4XdzF3(hGPM#5nbs9Ft;1@yEv#A&K@s~@90{R{>|u)c-^3-
++4=b)}pzA7Xe@JaDWwQiFW1!rBCs=bEhIFjjadW|*yOZ?PUVAbvOtYyv8e)i9h8VBtUz0cr_a1~C+6eQrm99RYR(*b!hyfE@vL1o
+%b}U^*84i#_`H>{|eP^zRS>QZD8aQPqIoD!*UGK-j{9YK<Syi2=ikj!)WsnWeg?ul}U29Yz5!+5@-
+>{{$Oh@#nPevm!9xW^>oVehmI`lN)u7@XyRfwIiGUOzY@u%O7HOd%ONzvnmE%V{S>JULMgts*B76MHkn1{vp7r2gcSYIyY?^Y{u|
+pLGf;K<F-n)Ee1tw)U8b{&3piZxCPKu%-6O6wxFTRCv_X5rAa0WSsRFi?bla+cI?-
+&U&nqO`*rNsvEO^ce*RSS&#gxPWD@xO;d@K}5?*SqAFIKm{M7)V#?8*eg$A`xn%frjj-
+W(`8mns;J+8eQGa{GrxR+zarAExPK$(rPOKqi&*~=NTDu5RSk*fv=8S_~1xD6OLOpXohU)6X&SMoizUf8~SN_)y+xy({&HraAVp(
+Tp+ErQtAmGTuWmq!Azh9~RBLeEvF9NtHcvg_u{ag3=q)5_qvEv*+%bZJ{+8Acx!^4m!2n{hL@3^TO&7IAf4Kr2t)a?Ehv$|tDaew
+emqHoH^#p&`&ZpKajGtyD9ZzNYtoHP1}$wcbxOGvQs!fayN!^kR+%#$QKaqXcLrIZwx(9d~xz*>PvbogH^}-
+1&;Qvp`2Vh8<neBq!n-Z={>kQ6YV}|JUz-
+ew9JM4*$CQ^ZVENuW;w^Y<bz%Yp<OxoxXjv>N{HPXw`pgwCbM=t-6~>s~*`+x6rEJMyqo52GFXiMwzMb`ZQYg`)HNGbAeWy`7Kb-
+FVQL??rWgcx~R9}){a&?TJ31Hqt%X9J6i2%^<ALVeXOds(W*Hgf4(=g`cbx8Mlk67w5y36J$L_QmB6Wen1n`~I}dfUte=Eg_hfy<
+207RISmYaZk7WKv#+{2exXP(Z!0To2%sH>gnklpXnU2-1tdo(mrJoxbxwLgwH47TFSiC#8dQ986IoqWvOLJY-
+k8!B4ecRs&=180}PI@5&xL+bwGpWPS<fgf(7WsRsCNRAZHBn*fCN_fZ**^&uP}7(}_D2RZEUHPvNH8{Mmc37U2#~e&PkPi`wiAH0
+%nvkS)L|a)oUhm&o9=NQ40XnBsjKS3-m=fM<@xdW---b^$#j|)rwygDMppx`<5n`kmMph>_*L`!9s&881m}+fvIF63ARWJU{Mzwr
+$FCi~cKq7$>y6^q<$B+r#{Clu6zeXExtfk*Ul+ytj$$uGv3r8Ek3g}j(lIOY*cZe(P*$CQw5Or$RUz!Dx1&bM)@&NRmV(Hfk6yP-
+T7Nore}G~o2J7Z1w(TqRM6(rz@>?X+mq$zsRx83*8D6VCOkdJqMxnTG163?rKeQ1Ef5Y^Iu0mN`p={y@M<Vj~R9sy@(oyX#hHa;e
+w7Mb5I$J5reVqK>B+%>Z%PSV3(d<E3Gfc3&LfFb{d||{iWZIDPED5b`lJ>(i?N1*oNzfFH)I}pU;DV!$;CagI>p6uY?~;U__fV|l
+&E-B-
+w%AMs;af+s9mRGO+fi&su^q*B6nmQ}_5j0%qbSy16pOtG#pXNRJv`j~w{3a#de3Bl79ZFC@F;N0_zK7r=rrgw?+Q8%It@CFJ8Les
+Mk^YvXtZM3T_#`wodKNzodKNzodKQ2-
+7W5J(Te3$qZJD}3pxur2Ra8j2Ra8jM|R=v4tIC7%F&8TXWLUUW+TW!P3C)A$C;Ha!V0WbV6_6P6<DpnY6Vs+uv&rD3anOOwF0XZS
+gpY7++DO{*m-
+{I1LOwe2IL0h2IL0h7UUM4uxQ1S2WZ8j70ZzT<QC+Pi%3E4K<+^9$U~4jexwksIJ82>`*FiA#jqSPzMzugsH4v^T!Z{Z`Au7k)G?
+XHnFWhvJyGWPAiuE<@^8=0VWzaXzU56q=^KcZ(r{-
+eMD8G%vKW}laji$`<v382164UtmjjhKP@4nwI8c!TH91g~19ds@{(<+4Y(KL7$o3=Kk8D5kb%~^pq)((vq)Vhrpwk@YG{-
+qTw)4_XDdjp}PR+Md^Q9}LT-
+Q9Wd0z9p;j!Vd1s_W3Sq7GoWkQMij`bYtIo5Nm=UC74y61Jz>y(=&pEdcc$zL6LOn&Kv(u}PXJ;<f#fl-iuE=B%EW1K0aW9eB2mJ
+y|lGNmM)j5DP)EZGj)H*D9iUBh+_+cj+0U=YitWj)Ya(pl13(pl0uo_9R&+Ih6&*pBCQ&+DGo`5u_S^MU6B&qp3d9w$D3;`1jyf8
+z5eK7S%z0-
+fbVXgL#FPKB0pVJW2^$8F1j+j8W#l$Rx+E%|K8XKQ#&zFEuCwNm76`M%qLQ9qY5?3a?~W#BKRVd+?UmVsqt$#y*3LHm*IN46i?eq
+{TR?MF;4x%8|D`b4@!x<tA}y2Sbk^&JfcM~lJHWN@6woNC8H=cxBi^StJH&GUxGhQ}6sD5Yl^SVoo!CF(oYbFAlB&#|6kJ<sc&*F
+CROPL6zb<g+7xUF0$O<;Vv=mXat!jk43A_y8qy-cX!{TK>|2l;y}&PH&}r$ykf$Yr38U@k-
+`4S?^K3WlGkMMA^Zh2BZ>qgC<3QGq8Kly7#Pm&${=ld(XP}tb5O{?L8YY1^;>f>mP7P{rm1)nT(a$eHw?IvUyS-cG*bK`C#|S3_H
+F1WQU!R?>$+``{s6^!m#u5_1_>_z+<M$)S1b-
+BfDZ_s6w9`$X(c}+=R0K)XZ`FdnA}e?(>vD?jYgZFZT}*_y76&0DIx#>)n_8A0?ffFDpd0`d^lfl>0|{f{Y2vBV@=|o*^T<@(>xw
+m8Zz~tvp7CW#u_C>MGBX!IeCR4tS0XqU1Srnw~?i^?nq~r#)QjdPZ4O*Nr;Xbwl2R`3BrKV7~$X4Fq5y0Rs_Oh`>?=mLjkefwd>P
+uBP{4uj_Wsb$gWS7F@UBx&_xAxbDDp2d+DC-GS>4TzBNUBi9|d?q*y!TU^&GT=#RXdsUpVJpBCY{lC9$xM1hwVHx*kO<qLC6-
+?dX+a12$;d{Bm_eg${6~C`L?fzY)CYijzEg{C_3|=H6;X<u*7s7R)@b!Gc=lFsZeV@mC!dt%Jr4Lv=(&sx~;`=?~^Bqt4e#Z?T@V
+M{=kGJ3xeuOXhNj~7E&$s$`U(ko^&h+KF6FyzH;oEf!AFq3(zTR_vyhnYzBd@Rcc$dCi^+;dtc%e^sJjb`Y;?o^Be7obq$2*?z^%
+k7!=${S1szZ_wH%4Ze!B-iT_-n^@-
+O=l7;5d<QcFcXfmcCwm!x5j297$`suebYpyRWzVdb_W;`+B>t_v89{!@8sKjd*zDy00;8_5QY;ypQ*@-
+<HQWZAl@n_r5!QyVJKjec!Ir*S(PM*PU<yyLC@+a{;?OPw>S%qt9I{e99lZ<p*B+fBh}`dtb=EyXn_m`g5xv_oe){<nK9aci)vCm
+;TACt?{Lw)6mcP>}!6Xu*UbJtnIz2HNDjHWB%XOHNH<+(|f5O_&RHQg8))HVCQ@Ryq=z2NedvJTI3<e&UPpN$L9Zqzt_{>>)IEat
+H0OJ{JqF6kM?5s_jZ48_xE;xZ}<0he{c8qepG+2-
+Cmt(4pwL0mb3Tq?$X<G`?_NyunQ5~mZ#UPM+?~T#j@m^aPy|_=6ww}Z{{WFJU@E{I!``>&V$Z_&Vw%C?g4iXOb&up0$K^63!n?2i
+=d03i%g6Ox(K?6yGPE;lrvh1-
+8udG&S?d$QP3I%tx?b#1+7ug8U?LU&>97;QP3I%tx?b#1+B>ijeC#>kOz=QkVlY5kVlY5kVlY5bRtp}&<d3&U3*pa^ZU}*zw-
+E0&$_!Q2fL?(J<!3PRvqj;xyE}>t^vpU2tCMU+H=JB<Qg9%xdz7p%W<G5*?7-
+MHgcKge2+58v4)jVO2^W(3@jr`u`x<XI<YcJX;`uyv~Sq1VY`Oy8n$cLu7L@Y%fNb|x1_VAv!t`6v#f7f-
+?5%!J;!>U$G#nd&XX?ieBk-O^O47q$BECM`22~_pZNTV&!0$_Ko@Ar2io$1#(bbPUrMP*t1ZxM3$)t;<rT>1Kt2cZIT#+3Z-
+M*>j-
+`j3Lx8Q9OELCJ$@60FmC~?uEIrG>GO}bliS3~M$o3=Kk8D4({mAws49Z+4)&qSaT_Rl~T_Rm#{e=3FP$v@WM1q~jd90Ljo#t$$Js
+Wi^QBSj;;j!Vd1s_W3Sq7GoWkQMij`bYtIo5Nm=UC74y61Jz>y%R@pCkDk$=?`xOnyc3A<1*@2iTm1%XAB@;V8+m<(3J}5So<)I!
+Xd(hN*DmgG&s$Nj7o$Z<Mq-Nqp#vLANvuzbUzzn7%v89W4J-LXo)jLba<?66+qE>%qAmoa@249-
+QmJxgMPRpust{7GBXCSzmgtot|swNx628blrpN9$fd}x~HCl>mFS9;JOFb1GpZ@^+2u%ay{4+U2h#<a6Qbq9*%N7fa?KV58!$P*C
+V(d!Sx8PM{qrY>yccK<a#96V|ru^J<YkEPDep8<;*9KGHq-
+`L6_6o;Y_uhoqAlf$3=Tww8ur?WL)&}jYqeUZR)}h=<DU0dbQB#HA132$JE(-
+ldc{bed^w%bN3{j+KaRm8eN7&{gpzXXXU1Psa#Z72#sDVB-
+(RQoytjdozSRzVu<wI(CE>SC_{s5q0wbX)L$tC>dp*>x?>^HSt!&kLZa@<q0wuFL{Ei6S3{uG?|CRxJu>t;UKj!$&kTi*$3mjBQ0
+TY_iH?s9jh62Oj}p+-$PFh~toVgXXjF42A$A|CBcah6-b}ObCW4>SRUF~&hJjNrJuwGYbq|g9&}a{h_Rwe#jrP!J4~>4*(CDR^-
+rhi-I`vla)Lok2?G0q7Q|D)=d)+W;dAGNipH_N*TanWB-mA^t_h4xcmiAz250>^|=?#9G=athl_D!T$-
+$beyAv`B?`lwB%eG}<zZX&(m?2UaB={v~kxZG6QH<8}<CQ|D6vB>FJn@am8(vKM_y;fwDn{wASjXo|?YW5<fO5&fM5zCSPEhD9oa
+a7eZw|Yi4ryQ>PvCwIos9tOn9cSA_i+6V!DOEjE+9RbsQraV>JyO~ur9D#GBc&U=)7sv&o8ClvQD)RPkkoZ6GwN*xNd0lHyBm&<`
+eR&oH@%7U(hu+5Txj&?fBp}l$)Hv%8UX+
+
+```
+
+#### `replay_native_ramsey_floor_0897.py`
+
+```py
+"""Independent alpha-two graph and no-K8 native donor certificate."""
+from itertools import combinations,product
+from pathlib import Path
+import gzip,base64,json,sys
+from probe_one_hot_replay_0305 import draw,wcheck,pair
+def K(L):return set(combinations(sorted(L),2))
+def J(A,B):return {pair(a,b)for a,b in product(A,B)}
+def get(d):
+ E=draw(d);F=set(map(tuple,d['old']));C=set(map(tuple,d['complement']));assert (d['n'],len(E),len(F),len(C))==(15,73,46,32)
+ assert F|C==K(range(13)) and not F&C
+ assert all(K(q)-C for q in combinations(range(13),3))
+ assert all(K(q)&C for q in combinations(range(13),6))
+ G=d['guards'];assert G==[13,14]
+ assert E==F|J(range(13),G)|K(G)
+ assert set(d['floorword'])==set(range(7));wcheck(13,F,d['floorword'],7)
+ assert set(d['word9'])==set(range(9));wcheck(15,E,d['word9'],9)
+ # Old independent sets have size <=2, so thirteen sites require
+ # seven colours. The two actual universal adjacent guards add two.
+ # Old clique size <=5; these guards cannot create K8.
+ print('Native no-K8 Ramsey floor',d['n'],len(E),list(map(len,d['pages'])),flush=True)
+ return E
+if __name__=='__main__':
+ for x in json.loads(gzip.decompress(base64.b85decode(''.join(Path(sys.argv[1]).read_text().split())))):
+  get(x)
+
+```
+
+#### `native_ramsey_floor_0897.b85`
+
+```b85
+ABzY8000000t4+?+iu)A4E>eD&w3bLY}xshAP+$^4GN^0V%ne&i~aYC=a9A>du~}Q&;o`5c`l-
+4k%#0ldH+xI+T8ipHT$RM{g3AE{(k4egDYc;vBTJ795DJFZ=B^LZ>ik8ix~MiW9%_PrrbPlfj7>EXux&>+XV;(Y!@gRC=)0XC=(s
+WjIqav*^wJX3PlP<3MFijAe11KD3mCaI6HB6i`gw^w|JnI(^{_Ga(2tv9oFkGuj8s6Cv=>U@mJ;&nM-
+8O$ehtrtmltCe;g<<P+;JHgX&yO;LQf6Uem8C*sJcmD$he753V`9Jl$&bo9uj@Wv{g5CF@<X*NTPKY@$|}>z$e{8vA_s_Wfo5ZU6
+d{iu2G6{UBk?)D^WrjkOp%j66P(Oz>xFf+uY;b{Geot;NXCio2eNBE~Y0<9Q>hdLD;p8h9wro1$o^u<?4w;eH*CPeVD^&Xr%v70M
+OMmCDtYt86AqH_va6$0vyw1d?mMyc`Zkkv=C}=KVOl9Y61zyXNQd>*MS5%l^x8zyDO})HUB9H584goFQ=~;>^((r%(|UB;5*NW`3
+S$SeZHXl^*;7pRIhg_R0HqemM8N+Uwp0)SDvdGK5|cJoD1mh70ah$F(|2#YI#S{2dSQDtYwslT*csW{Qg`4*X<vS+{(5Y923Ub$J
+TqX5R8iOkrmevpWc?9ix1cgIS#Mlf?>f^Ju87$}DIsp9Ldj?}Vq&!<V%LNag>6TSt3}-
+}s%aov~GzA``yLY^n}gDzo@Jqb0IagUdq2vj(%V$QHy<wn#-
+oZm<B+I)*juBxmiYRA_>FE4Xo@V%3Qk&sCH|`2o*aZ1k_&IK##nHqNkdhCiD#)TkU5;pYk@)-
+h(dA$6Vu+%iDSgTb)k|Aw+O^X_2&Ouo?1Jg$zcb>y78lsQwZ9cV55)lu%8i_D#4&W)-
+NHTg*V@6l++89cHgQZSXzMC!e1rd3kGXJg)07r<=NjI1dh#3EN5Lb86Dm=qvoxnyZlQn*tN(mAGR;~LZ@mK9bIG$$)R5|$vDUs5o
+vNm7$6MO%158t&AXJlb4Q0klI+3zG~ZebCe%oLZ?>Zjp^BL{cJ387WB<5M(}xkn#gz1idUOQ?uyByHr^aG=sL?IK##nHqNkdhCi7
+zEb*uqJM+37E7<i{(S-g~)VTC!-
+I{;TaFtGF*vX++>kaTx@`iANADu0*q{`FgB*J_teWdD=7V+#vAUheX7WIWHDy?${L0UigHu7Gy=dvP%!kH;9k7xCo(^*KEUdemDj
+hhDfo=soWEWWdX1zyd^XCw4vBjFYLys}Sp#93y#ZCNc~c$SCkV9lU)g<%4Li(^EMmij%*4OXlm@!2Vb@fIUMTt=qA;)$|BHHlVDf
+)RwkN(dfGOCy>=SkEwffbF1yLW@Nl*T<1zl>au)uyKZsGi;pUZ|hAgLrn#~5nO2nN$LOTQ{3K}NFVG>jD?l_fq1$SN#7M%Zs$zv-
+H0WVsCpCe%H9NW=Aia-$uKZAA*>zX`6|zvL~p$YKLzwLM{3Q&IuTK;30j88N<S<GyQ#A=)-
+&|wzq6Lbfc67^Z<+p+c2T4TQRdd22~{nLj22DC?nKn?gsM(+but!|FZLwJOF$|7yUv95C9Ervlq9L$*(=fRgk_UptO!&ACd%whJp
+2Y8`{b?BAOHX
+
+```
