@@ -95,7 +95,26 @@ def main():
     command.add_argument("queue", type=Path)
     command.add_argument("--workers", type=int, default=6)
     commands.add_parser("verify")
+    dock = commands.add_parser("dock", help="screen a fixed page chart, not the underlying graph")
+    dock.add_argument("chart", type=Path)
+    dock.add_argument("--prefix", type=int, required=True)
+    dock.add_argument("--limit", type=int, default=100000)
     args = parser.parse_args()
+    if args.command == "dock":
+        import docking
+        d = json.loads(args.chart.read_text())
+        B = set(range(args.prefix))
+        if not B <= set(range(d["n"])):
+            raise ValueError("board prefix is outside the graph")
+        for i, (E, R) in enumerate(zip(d["pages"], d.get("rot", d.get("rotations")), strict=True)):
+            E0 = {tuple(z) for z in E if set(z) <= B}
+            if len(B) < 3 or len(docking.components(B, E0)) != 1:
+                print(f"page {i}: NOT APPLICABLE (connected board on at least three sites required)")
+                continue
+            s, assignment = docking.check(d["n"], E, B, [[v for v in R[u] if v in B] for u in sorted(B)],
+                                          args.limit)
+            print(f"page {i}: {s}", assignment if assignment is not None else "")
+        return
     if args.command == "find":
         find(args.queue, args.workers)
     rows = saved()
