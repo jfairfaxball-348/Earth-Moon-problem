@@ -32,3 +32,7 @@ The certified lower bound is **9**. [Structural verdicts](structural-verdicts.js
 ### Generalized forced-pair class and replay
 
 A missing pair in a subgraph is connected on both pages whenever adding it creates a K9 or exceeds the two-page Euler edge bound. A K9-minus-edge support is forbidden in any graph with an exterior return of such forced pairs and at most one real edge; all supporting subgraphs must avoid the other seven shield vertices. [Proof and executable pre-filter](../../../validation/lower-bound/forced-pair-screen/README.md). [Four standalone control closures and independent replay](../../../validation/lower-bound/forced-pair-screen/controls/README.md). [Agent A priority sweep](../../../validation/lower-bound/forced-pair-screen/PRIORITY_RESULTS.md). A negative screen is not a split verdict.
+
+### Tight-board guard contact budget
+
+On boards of two-page Euler deficit at most one, the old board remains connected after deletion of the guard on either page. Any guarded receiver of deficit D then has at most D+4 distinct private sites with literal non-guard board contacts. This excludes a fully tapped 11/50 rank-eight cone on this entire tight-board class. [Proof and labelled checker](../2026-12-14-sparse-ore-receivers/).
