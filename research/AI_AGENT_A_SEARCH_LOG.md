@@ -145614,3 +145614,19 @@ assert all(w[u]<8 for u in U|V)
 print("exact-ten 58/330 target; guard on every donor K7; biplanarity not verified")
 
 ```
+
+### Four units of slack are needed at a single shared guard
+
+A stronger version of the preceding separator argument closes the **connected-layer branch** of the new **58/330** four-block target and gives a constructive geometry specification for a sparser wing.
+
+Let either cone have (N) vertices and share just the adjacent inlet (r) and old guard (v) with the other cone. Assume a cone cannot admit the extra inlet–reader edge (here adding it gives a literal K9). On the reader-bridge layer the inlet and reader must separate after deleting (v), as above. The tight exception to connectedness matters: a disconnected simple planar graph on (Nge 6) vertices has at most (3N-9) edges, and equality requires a full triangulation on (N-1) vertices and one isolated vertex. Such an isolated vertex would have all its cone edges on the other layer. The argument below does not assume this exception away.
+
+For the **30/165** four-block cone, if a layer is disconnected, it has exactly 81 edges. Its only isolated vertex would thus have the full degree of that vertex on the other page. The useful separator argument is scoped to connected cone layers, and therefore this equality case needs its own check before declaring the entire target closed. In the connected case, a pendant inlet or reader leads to the same contradiction as before. If neither is pendant, separation at (v) needs at least three units of slack on the bridge page. At equality the two sides at (v) triangulate; since the other cone supplies a path from (r) to (v), those two vertices must be cofacial. In the triangulated inlet side this requires the real edge (rv) on the bridge page. The opposite page is then fully triangulated, and its outside (r)-to-(v) path requires the very same edge there, an impossibility. Thus with connected layers, four units of slack are required per cone: at least three for non-pendant separation and at least one to seat the shared pair in the opposite page.
+
+The constructive response is a **five-block chain** using the same three operations as the preceding replay: disjoint cuts in each interior K8, then identify a nonedge between the two ends so that the common guard belongs to every surviving K7. The resulting **35/136** donor still requires eight colours. Its cone is **37/206**, leaving four units of slack. Two such actual-label cones with a shared inlet and guard give an independently generated exact-ten **72/412** target, still without verified planar layers. In a prospective connected drawing, put the inlet and reader in separate triangulated blocks at the old guard on the bridge page, and seat inlet and guard opposite each other on a quadrilateral in the other page. This is a geometry specification to construct and verify, not an assertion of a split. The 29/162 two-guard route remains separate. Lower bound remains 9.
+
+The literal 72-site ten-word (vertex order of the previous generator with five blocks, and one shared guard):
+
+```text
+5 3 1 7 2 6 0 4 1 2 6 5 4 3 0 2 5 7 4 0 3 1 5 7 3 4 2 1 0 1 6 5 4 0 3 5 3 1 7 6 0 4 1 2 6 5 4 3 0 2 5 7 4 0 3 1 5 7 3 4 2 1 0 1 6 5 4 0 3 8 8 9
+```
