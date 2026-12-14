@@ -265,9 +265,9 @@ def main():
         if found and row["verdict"] == "UNKNOWN":
             if found["method"] == "satellite-capacity":
                 row.pop("structural_exclusion", None)
-                row.update(verdict="NOT-BIPLANAR", core_vertices=list(range(row["n"])), evidence={
+                row.update(verdict="NOT-BIPLANAR", core_vertices=found["proof"].get("keep", list(range(row["n"]))), evidence={
                     "type": "structural", "proof": "satellite capacity", "board": found["proof"]["board"],
-                    "text": "validation/lower-bound/solver-verdicts/prescreen.py",
+                    "text": "lower-bound/SATELLITE_CAPACITY.md",
                     "replay": ["python validation/lower-bound/solver-verdicts/prescreen.py verify"]})
             else:
                 row["structural_exclusion"] = ("validation/lower-bound/solver-verdicts/prescreen.py "

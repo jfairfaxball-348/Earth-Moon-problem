@@ -45,7 +45,10 @@ To find which part of a target fails, post nested subgraphs of it in a directory
 
 ## Evidence
 
-A NOT-BIPLANAR row needs a drat-trim replay. [ledger.py](ledger.py) regenerates the formula from the labelled graph, checks every obstruction in it, and replays the proof before writing the row. The exception is the ten switch assemblies in [structural.json](structural.json), closed by K₉-contraction arguments. Agent A's checker covers all ten and Agent B's independent checker covers the eight original ones; both replayed on 14 December 2026.
+A NOT-BIPLANAR row needs a drat-trim replay. [ledger.py](ledger.py) regenerates the formula from the labelled graph, checks every obstruction in it, and replays the proof before writing the row. There are two exceptions, both with evidence type `structural`:
+
+- The ten switch assemblies in [structural.json](structural.json), closed by K₉-contraction arguments. Agent A's checker covers all ten and Agent B's independent checker covers the eight original ones; both replayed on 14 December 2026.
+- Graphs over [satellite capacity](../../../lower-bound/SATELLITE_CAPACITY.md). The row gives the board B, and [satellite_capacity.py](satellite_capacity.py) recomputes every count. Each target is tried with the body its record declares, its guards with their carriers, and its vertices of highest degree.
 
 Refutations of graphs posted since 10 December are in `evidence/` when they compress to under 20 MB. Unpack one and replay it with
 

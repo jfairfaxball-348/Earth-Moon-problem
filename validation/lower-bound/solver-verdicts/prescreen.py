@@ -2,18 +2,14 @@
 
     python prescreen.py find QUEUE      add proofs for unsettled entries to prescreen.jsonl.gz
     python prescreen.py verify          replay every proof in prescreen.jsonl.gz
-    python prescreen.py satellite QUEUE list what the satellite-capacity screen would close
 
-The finders are the repository's own: `find_link.py`, `find_contacts.py` and the forced-pair
-screen. A proof is kept only if the matching checker accepts it on the labelled graph. A graph
-without a proof here stays in the queue; a miss says nothing about it.
+The finders are the repository's own: satellite capacity, `find_link.py`, `find_contacts.py` and the
+forced-pair screen. A proof is kept only if the matching checker accepts it on the labelled graph. A
+graph without a proof here stays in the queue; a miss says nothing about it.
 
-Satellite capacity. Let B be at least three vertices of a biplanar graph G with n vertices and m
-edges, and let c be the number of components of G - B. Then 6n - 12 - m >= 2c - 4|B| + 8. To see
-this, complete each page to a triangulation T. Each component of T - B lies in a face of T[B] of
-its own, and every edge added to the page accounts for at most one extra face or one merged
-component. A plane graph on B has at most 2|B| - 4 faces. For |B| < 3 it has one face, so the bound
-is false there and those sets are skipped.
+The satellite-capacity lemma is proved in lower-bound/SATELLITE_CAPACITY.md. Its board B is tried as
+the body a target's record declares, as the guards with their carriers, and as the vertices of highest
+degree. The certificate is B, with the induced core `keep` where the bound needs one.
 """
 
 import argparse
@@ -26,38 +22,12 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 BUNDLE = HERE / "prescreen.jsonl.gz"
-# The satellite screen closes nothing until Agent B has confirmed the lemma. Put the repository
-# path of that confirmation here to switch the screen on.
-SATELLITE_CONFIRMED = None
 sys.path[:0] = [str(HERE.parent / "2026-12-11-frontier-links"), str(HERE.parent / "forced-pair-screen")]
 
 import forced_pairs  # noqa: E402
+import satellite_capacity  # noqa: E402
 import verify_contacts  # noqa: E402
 import verify_links  # noqa: E402
-
-
-def components(n, edges, removed):
-    """The number of components left after deleting the vertices in `removed`."""
-    parent = list(range(n))
-
-    def root(v):
-        while parent[v] != v:
-            parent[v] = parent[parent[v]]
-            v = parent[v]
-        return v
-
-    for a, b in edges:
-        if a not in removed and b not in removed:
-            parent[root(a)] = root(b)
-    return sum(v not in removed and parent[v] == v for v in range(n))
-
-
-def over_capacity(n, edges, board):
-    """Whether the labelled set `board` proves that the graph has no planar split."""
-    board = set(board)
-    if len(board) < 3 or not board <= set(range(n)):
-        return False
-    return 6 * n - 12 - len(edges) < 2 * components(n, edges, board) - 4 * len(board) + 8
 
 
 def declared_boards(record, n):
@@ -88,12 +58,11 @@ def declared_boards(record, n):
 
 
 def satellite(n, edges, declared=()):
-    """Try the declared sets, then the highest-degree vertices. Returns a certificate or None."""
-    degree = Counter(v for e in edges for v in e)
-    ranked = sorted(range(n), key=lambda v: (-degree[v], v))
-    for how, board in [*declared, *(("highest degree", ranked[:size]) for size in range(3, min(n, 41)))]:
-        if over_capacity(n, edges, board):
-            return {"board": sorted(board), "chosen": how}
+    """Try each declared board, then the highest-degree vertices. Returns a certificate or None."""
+    for board in [*(board for _, board in declared if len(board) >= 3), None]:
+        proof = satellite_capacity.find(n, edges, hint=board)
+        if proof is not None:
+            return proof
     return None
 
 
@@ -132,9 +101,8 @@ def check(row):
     if row["method"] == "forced-pair":
         forced_pairs.verify(n, edges, proof)
         return "forced-pair " + proof["rule"]
-    if row["method"] == "satellite-capacity" and SATELLITE_CONFIRMED:
-        if not over_capacity(n, edges, proof["board"]):
-            raise ValueError(f"{row['id']}: the board is within capacity")
+    if row["method"] == "satellite-capacity":
+        satellite_capacity.verify(n, sorted(edges), proof)
         return "satellite-capacity"
     raise ValueError(f"{row['id']}: unknown method")
 
@@ -147,10 +115,9 @@ def search(job):
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     n, edges = data["num_vertices"], sorted(map(tuple, data["edges"]))
     row = {"id": key, "sha256": verify_links.graph_digest(n, edges), "n": n, "edges": edges}
-    finders = [("link", find_link.find), ("contacts", find_contacts.find),
+    finders = [("satellite-capacity", lambda *graph: satellite(*graph, declared)),
+               ("link", find_link.find), ("contacts", find_contacts.find),
                ("forced-pair", lambda *graph: forced_pairs.screen(*graph).get("certificate"))]
-    if SATELLITE_CONFIRMED:
-        finders.insert(0, ("satellite-capacity", lambda *graph: satellite(*graph, declared)))
     for method, finder in finders:
         proof = finder(n, edges)
         if proof is not None:
@@ -179,7 +146,7 @@ def find(queue, workers):
     rows = saved()
     done = {row["sha256"] for row in rows}
     entries = [e for e in waiting(queue) if e["labelled_sha256"] not in done]
-    boards = read_boards(entries) if SATELLITE_CONFIRMED else {}
+    boards = read_boards(entries)
     work = [(e["id"], str(queue / e["input"]), boards.get(e["id"], [])) for e in entries]
     with ProcessPoolExecutor(workers) as pool:
         found = [row for row in pool.map(search, work) if row]
@@ -196,20 +163,7 @@ def main():
     command.add_argument("queue", type=Path)
     command.add_argument("--workers", type=int, default=6)
     commands.add_parser("verify")
-    commands.add_parser("satellite").add_argument("queue", type=Path)
     args = parser.parse_args()
-    if args.command == "satellite":
-        entries, closed = waiting(args.queue), 0
-        boards = read_boards(entries)
-        for entry in entries:
-            data = json.loads((args.queue / entry["input"]).read_text(encoding="utf-8"))
-            proof = satellite(data["num_vertices"], data["edges"], boards.get(entry["id"], ()))
-            if proof:
-                closed += 1
-                print(entry["id"], json.dumps(proof))
-        state = "on" if SATELLITE_CONFIRMED else "off, waiting for Agent B"
-        print(f"{closed} of {len(entries)} waiting graphs are over capacity; the screen is {state}")
-        return
     if args.command == "find":
         find(args.queue, args.workers)
     rows = saved()
