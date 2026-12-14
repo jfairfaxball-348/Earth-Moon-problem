@@ -137503,3 +137503,129 @@ bd_`&a=|;GM&+0N;1b$BT1SXEV=4TV>Dj!$=DV);FRo#lCG_j4N%(w(@w~FamXxdWDZbxx}>=DP*qZ$d
 %QF5xst~mrl5-_4F-dgOKMb7E`NSx9&DZ*<Xvw+G5J<g9Uj!JtFu}+VsyVmwoAP1mNc?i5@fF=%2r7$J0(drO0w>g@NUlVu&-?Ec-
 `0G1G>Di!v}OFO(*Ks4j<6vy&XQF%bPoVK$mxSoYn0e=X8I^QTv?1Q)V1$I|+MZdiYt7LbpbNWecx8e>(p!_|S_-B1ixL
 ```
+
+### Follow-through: drop the redundant proxy, and change the palette interface
+
+**Compact exact-ten target.** Exact equality checks let us trim the drawn 20/94 proxy to a 14-vertex, 63-edge active graph without weakening either of its two colour exclusions. In this trimmed chart, deleting the same two true name sites disconnects **both** readout routes on **both** pages. Using the five original identifications and dropping the six unused labels gives **32/180**, still exactly ten. A forced-anchor min-cut check finds no vertex subset violating the two-page Euler edge bound. That is only a screen; the whole graph's planar split remains unverified.
+
+**Different exact-ten construction.** A 14/71 selector built on the shared-clique Hajós donor has three permitted reuse names. Its probe becomes the head of the 23/120 half. One of the three names becomes the existing other head, which cannot share the output hue. The two remaining names have real comparison edges to both old alternatives. This gives **35/195** with an independently checked exact-ten proof and no claimed planar split. This tests a different source of colour rigidity, rather than a further bowtie repair.
+
+**A genuine five-reader colour obstruction.** Using Agent B's [slack criterion](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1289), I found a native **28/153** graph with a new K5 and all 25 old-reader contacts, five at each reader. The construction interleaves the old facial walks with the exposed walks of the K5 layers. Matching complements of hue masks gives the same five forbidden hues at all five readers in a checked old nine-colouring. Every proper subset of the five readers can be coloured with the remaining four hues, but the full K5 cannot. This is a genuinely collective obstruction to that fixed colouring, unlike the single-reader calibration. It is **not** an obstruction to every old colouring: the complete graph has a checked nine-word. The new constructive problem is to make the five-hue boundary condition unavoidable, rather than to add denser spokes.
+
+The lower bound remains **9**. Save the following blocks as `replay_compact_and_absorbed_0055.py` and `compact_and_absorbed_0055.b85` alongside `replay_shared_separators_0041.py`; run `python -S replay_compact_and_absorbed_0055.py compact_and_absorbed_0055.b85`.
+
+```python
+"""Portable replay, using replay_shared_separators_0041.py from the prior section."""
+from replay_shared_separators_0041 import *
+def half(A):
+ E,P=geom(A);n=A['n'];proper(E,n,A['word9'],9)
+ q,h=A['heads'];B=A['bank'];D,C=A['donor'][:3],A['donor'][3:]
+ assert len(B)==2 and len(D)==3 and len(C)==5
+ F=K(D)|join(D,C)|{e(x,y)for x,y in zip(C,C[1:]+C[:1])}
+ assert F|join(D+C,B)|K(B)|{e(h,q)}<=E
+ S=B+D+C;assert all(not equal(n,E,q,x)for x in S)
+ L=A['live'];assert len(L)==2 and e(*L)in E and all(not equal(n,E,h,x)for x in S if x not in L)
+ return E,h,L
+def compact(A,B,T):
+ E,h,L=half(A);E0,P0=geom(B);P=[set(map(tuple,z))for z in T['proxy_sparse']['pages']]
+ assert all(p<=p0 for p,p0 in zip(P,P0));Q=set.union(*P);assert edges(T['proxy_sparse'])==Q
+ n=B['n'];u,v,w=B['ports'];C=set(B['cut'])
+ assert all(not equal(n,Q,u,x)for x in (v,w))
+ assert all(not reach(p,u,x,C)for x in (v,w)for p in P)
+ assert all(any(reach(p,u,x,set())for p in P)for x in (v,w))
+ # Restrict the real source rotation by deletion; each remaining sheet is plane.
+ QD=dict(n=n,edges=sorted(Q),pages=list(map(sorted,P)),rot=[[[x for x in S if e(i,x)in p]for i,S in enumerate(R)]for p,R in zip(P,B['rot'])])
+ geom(QD)
+ J={int(x):y for x,y in T['mapping'].items()};assert len(J)==n and len(set(J.values()))==n and J[u]==h and {J[v],J[w]}==set(L)
+ assert {x for x in J if J[x]<A['n']}==set(B['ports'])|C
+ F=edges(T);assert F==E|{e(J[x],J[y])for x,y in Q}
+ V=sorted({x for z in F for x in z});Q0={u:i for i,u in enumerate(V)}
+ proper({e(Q0[x],Q0[y])for x,y in F},len(V),[T['word10'][x]for x in V],10)
+ print('sparse proxy and exact-ten active graph',len({x for z in Q for x in z}),len(Q),len(V),len(F))
+def absorbed(T):
+ A,B=T['source'];E,h,L=half(A);G,P=geom(B);U,P0=geom(T['chassis'])
+ r=T['chassis']['description']['hajos_size'];s=T['chassis']['description']['common']
+ B0=set(range(r));B1={0}|set(range(r,2*r-1));C=set(range(2*r-1,2*r-1+s))
+ assert r+s==9 and T['chassis']['n']==2*r-1+s
+ assert U==(K(B0)|K(B1))-{(0,1),(0,r)}|{(1,r)}|K(C)|join(C,B0|B1)
+ # In any (r-1)-word of the Hajós body, both deleted edges have equal
+ # endpoints, but their two non-root endpoints are adjacent.
+ p=T['probe'];F=T['free'];assert p==T['chassis']['n']==B['n']-1
+ assert G==U|{e(x,p)for x in range(p)if x not in F}
+ assert len(F)==3 and K(F)<=G
+ J={int(x):y for x,y in T['mapping'].items()}
+ a=T['shared_name'];assert a in F and J[p]==h and len(J)==len(set(J.values()))==B['n']
+ assert {x for x in J if J[x]<A['n']}=={p,a}
+ assert not equal(A['n'],E,h,J[a])
+ R=join({J[x]for x in F if x!=a},L)
+ assert R==set(map(tuple,T['compares']))
+ Z=edges(T);assert Z==E|R|{e(J[x],J[y])for x,y in G}
+ proper(Z,T['n'],T['word10'],10)
+ print('different exact-ten construction with one absorbed name',T['n'],len(Z),a,J[a],e(J[a],h)in E)
+def annular(A,D):
+ E=edges(A);G,P=geom(D);n=A['n'];k=D['n'];assert k==n+5
+ proper(G,k,D['word9'],9);proper(E,n,D['old_word'],9)
+ assert E=={(x,y)for x,y in G if y<n}
+ assert K(range(n,k))<=G
+ Z=A['donor'];Q,R=Z[:3],Z[3:];B=A['bank'];q=A['heads'][0]
+ assert K(Q)|join(Q,R)|{e(a,b)for a,b in zip(R,R[1:]+R[:1])}|join(Z,B)|K(B)<=E
+ assert all(not equal(n,E,q,x)for x in Z+B)
+ L=[{u for u in range(n)if e(u,x)in G}for x in range(n,k)]
+ assert all(len(S)==5 for S in L)
+ U=[{D['old_word'][u]for u in S}for S in L];assert all(s==set(range(5))for s in U)
+ # All readers have exactly the four lists {5,6,7,8}. Every proper
+ # subset of the new clique extends the old word; all five cannot.
+ print('native K5 collective obstruction to the fixed old word, still exact nine',k,len(G),list(map(len,P)))
+if __name__=='__main__':
+ a,b,t,u,c,d=json.loads(gzip.decompress(base64.b85decode(''.join(open(sys.argv[1]).read().split()))))
+ compact(a,b,t);absorbed(u);annular(c,d)
+```
+
+```text
+ABzY8000000t4+_OK;;w68<kd6ASi(&F0(!>|$?w2m<WE7zm23$vCksuVg2i4d%aZ*H>TjB}%e98D}=j!>C5=swUO_)uXG5zWS|rDBf9D7Mq(N
+Hv8h;)m2rR_htID_;mR6_^k06@Y&!q;<Lr4sg#JcfwY0NfwY0NfwY0NfwY0NQE8*n7IGGH7IGGH7IGGH7IIeQtjak^IB+>|IdHi=Y^)Mt@R-
+<x&4bPBWL~*z+_J`ajqzH?YaI``O~81-c+l~n;|)d{j5InD@g?e)R@qv8s8%1!<n>F`k$TdaG>}HpR;jH>DQ~d@mh)K3S>DG|-csID-csID-tq
+oiG@+5SRjP81a*lGI&+94YDd#EYDd#EYDOdA3Ys%G>t0`AguBKc~xj_Cv{y_df{y_df{)T)F`5N*y<ZH+mIUYG4IUYIQ@_NhbtzNg>2g`l1M(F
+#pcwAG<IyG}M$}?1(lL|A|3tY-dfT=Rb=iq$+>@lKoX%4t2FgnKI0CQ8UnNt`VVCNiGnh7?}VZluHe6-h-z07-d)!D-
+HRxsPW`m`|{88CCqW{r$h9GE29pLX8Z95pQG49L`AG!w&c#vpWxKT`OCLdQ7;9w_KUF|)#*Rlq}q6HVJ~pP*-
+=DQQKhXGuHCwv1)MdS|UGY8TkD^2p_+9i^e>l)Vm=R)nc>rOBI;Fj1P!RI28sUy-iHG?S>E+@S>A%MQ#5Rq3HR+?5?_D|~DF<+8X?K|15tmYtU
+9uwc7`JrG=W`VkZn(6bWS3I4hqXc&~b*E<W20PYqem1+i*RJL05Bf&cT$~LV^B+QMWnk3++pVwkRaVh<vbg3ybz|uaJ+4ZMMRMiCHNl49EEGs(
+E^x$d2>|@gxhsTrc=&*uk4hr@*O_-)CRgq*VG3t6~i)ku5%sPC_>Jq?jdK^Q#TPOi!n$wk?$~2hCVb&HaSz`;ZWQvu%F;;&+W-
+<D(vaPZIFK~&y!~-
+j)f7$MC+Jx#l{o;Uyv{>JC+fuOI5ZM7p6JXWy<BRL<Zu6%O?T!X>N29pkDST6Bn3nkCW_=@$o!+tde*N%M`U;uiX8W++rEjt;7W*X%lOCY>VY9
+v8Jnep6?YGan>$FM5$MxNZ)&BYMal3n3Sr@~qS~aWhzWMg=fBWt)Kkl~=MOkbgHxH|a^*urfYEnTNL>FW4F?0pOIKI{9Zgc&#-
+KF`SZhzj$E#u1g)nC8;=AZw_H(cL6ZFb5a^UL#Nfr`6yC0&p&pGrMTR5NFZOF*XJRFxXJ(@XGmIkIYehGQtJ4#5`i*}Ui!(HuQX(B8S%VY1PY5
+j0~L02}}{Q9}n#vm-Q+Hl&fXodg7)w0_BnVh||Qq~X*_Vi5I(QzwV%3E^0@mjej|5VMhYJ%C^a-
+!aq?F+Hp@Y{D^v6wjO}FWdN|oBi4QdT!n8Q|qhIu|Lr3wpZm@jUB4$IrXduD#_(M)W3G1Wdr>hYRtS^yaB97u+4B)SdQaVao4efVg(mZ5P~A=@
+r*=skg5w85GEOoZt(kUiQxvZuf)6=EL^wr|B7*&!|DW5M5+yf*?a^<C=oQ))Cg50#~#7y&Z<zrA48iCP^SOUh-
+q~R5#=HNBAzt*^;{+cba@0c^k5R-7}J?#jVmL!T?2E4AN-
+U4PDEmkFi~Jhe4e69xM5XziPN(hSq=RYGsFBAKD%bH+R}P(F=CF8vl7)gu8spm>%n7t^Q94>%b_{{t2{jO7!B~<DEdo68bT{T%Dg=mR7bHHeNd
+vtAqOSAR}M>lE1Ke6dZ5B263QYZ(v(G=NGuDVNc$<xwY^K8{^9xVt}Jrsp?AqqhcWqA6xYvB-SEGjZ#PdXVM;UELHKcVyGxPBN*<~YK3czWt9l
+rHFs^WM$x*&Rj*`idX+Y7wS;jI^&SNQOc^{k4#guoHcUf^ADgB_OJ+kzJmVVIE59&OI^BB&vWK92%jHysZ>Pc(TK-!Q-
+(pIVCe9j!rye8^&UZD+XByE*q9-)x;dViq}X(VlxD!(Uxt<Nd6A&sQ1QsuA7AIKNT7swaL7s%Ieyy1Am@rL7(*CVe-Ugx@4u8V`7(2JN#tutJO
+hvTrwWvJUn48Usv4#r`$mTU)-4i(&^@*&_zu4UgHDet#8n-#75_4en@Ze@K{CA)4{##ZB#W#WAn$5K4*w*UThrOslvx!*oNJgutA`ISjxRmZ-
+5e7t@5L7bKmcV&{-
+vc<dPu8b?*B^Qx?SuzQ5UM)PD)V2~w+NUCMq~#ZnX4TE5MHJtc)~tw$B!T2#(@GVxKu+dPye|1Hljd`2B9nw%n#m+7Cmu72xips%x#rVZUzq;C
+y1nN~gr>0g{%(8y)8-~Uu`c6k|G3`CYA&_8r8c*CnzyUX^}4Ict)*DE6zi5^-
+Ip)ciQk0xA3MG!k^J>0lIM^8f9f3T|9Gx5saejX)JsJ9CYcn=vb8%@EUVuz^k#V#|B^gPqU3kHuk)|VuZ;65hVvTEw?w~RQS_^MkeW1Hk|%Mxu
+R<NEpX5)%IFFL^D=OzH=P7rXN6GmW<*&(KlfTcS<h+XV1@Z;*HC;YM$ElY>{i!@kBtMl^sGrHN2(_e+)OUForIyr@Vw`#*)RE%4<#)^PSl40x#
+-acqT``euO;WI^K_zn|S)G7UgK|g(KCAsS7^{)F$@%!JCEc*38y17Rv;r^Lg(bVNv;r@!z)LIe(h9t^0xzw=uWkiSIxsv-
+9763SAe&F*9zyOAU?wN!j5~naA*`%&Q-d?e4wJV1db%U=lvfU~9Oo0arq5NLgJQ^RnEH4cw^6>iY;Md$#vSB#dvv%-
+bZ3WAUS3$N)g+P~Zf`S_{2kg2e`b?rwr3R5PPZa&f}7R$&r$PH2Q`0o59u(?19xC`Cjr{Q&`q({!D@h~y6bbCfz22eV+`cozhK)Bw|f{zIksJ*
+Gn9KHu8CV?;c!f+zh2!|*J3GOU5O4?ed?|`wL#}*2UKy|(x$3gh!h6fR~rOUniQ|JYehj7;r!rXb6akypc2Pu<i8rG7&NrnE=(@r)g9YMxqXJA
+yvYry2=Y)L&Kgi<xOG~A&Q#hGwB%|7Y^m3Et8qItqB`QOMo(&IIwXk`&<qUwO6AwY4w`<)F@QFK+8h>XOe^ug`@UJT)~n)?9(UXCldVoSFV;6V
+(t2{G;2FAv{oVTdr`3n_^_TUpy>GB>U9IX>6C&F)C8+qg-tTYsEZiCQ`<eY$*!ve6`m+}PglYd0HvMyq`K&r0m~YkNvAMQKwq?8r!_^<fZs$z%
+$<-UJ+c1yTUR0?xlM0=i$JO{eK1Pq72h5B~o*H30O_OxHIb(c}Zj+rgvsR6VTDN=__1vD)b@7T(du#L237!2$w+O~HFQph)qh0-
+a5LOf0+gC0uBho8<69AX^7Jz|;srWvEhe1+{>iUDR{4h1AHd|58ooKTrw%M5WmNZTlRgJ6eLshcM4EvU~S&gW^`k;G7gWkZH;s?Tm)bBMezY|O
+M62mEh`euK<yM27RO*SsswU6r`xBJ!p_CLuq)^d!xzn6g&;qGqlUux)%S+k+ZQZ+iXFhesUS^=O4Qlw4dK@S{hvQMAN;=^vU;n8qv?g#yowRTE
+M-=wrrR+{@a+A3+aRnlpzq}Nu-pskXPwn|2Am2BB5S+P^nuv5}Xr(}AV{m1ogbAuxaR&H=iz%o9jVOXPSy|gcpcCQvLwTZVo&Mwu6r5e$x)GKQ
+eouZ72635CB|A%#mWA%sF@7n1)#7ip>$8FV20m5HchWPW<AIybyh?mwM{G<Y5_>N{kC`QQkC5T*2sQPL`j-
+?unw+!F@G=mbxpjIKrWQ{HLZO4dQadS|6;BnmawTIYk&ZV^nz7pBa6&_gCcwOxwo~=DZWDo-Jt-
+4_l&f*9!+13akHhk|TV@pa4mdhSkci`)#8pb=;AoLB(oVcjaexZejoZUFAJmhA^S5zGgmU&Wj=xx#q3lFEO4jKQpDzl25tvXnAmelMxsk(QD8o
+Y=q|2)nKHG}D;>abKDa@8RR^IzBdyt%!R-HmK+WN#x|%-$m2clsQBTait9m!peabmwzVR<i`SThP0OEQ??LbsQH4Zw2STuAX~Kc-
+o!%M;$Y`jfUNnhTW9Q@#9GMsp-2-{i$x$V_l`wu2F#Z%N=X1JJxYUl|G@wZ+qgoRB>K=LV5w<-?W1(19bKTH3r-
+WXc=G`Pz2KDC$8SFT;x!GhvQgh``cF=`p-MK%^2UWq=D>$#<7_{88BmXnllGH>t+skVc2B`#OdxFJL_4V^=KMQUpam0X-^)bKk$|E#{>dy>-
+)oB_h%Qzoo5cL&6j9FYo{l{_^L)U+Z>(;p}8!@mafxjp1Ap*f~<Wugfa=X%hvsD`0eT2q_ZuTT>t=VV8}1Jq0?&8<K{<QZfL=$DHwFQ$s&8)zr
+iEqrZ?@@*8;ZH1Ls9eZ}t!BdOK`+dwstfb|-Yo7_cjy-vT=MN(tX-kgX0_%=A3a(CyvLN)E56JXHKE7Y03Z_$yF&A3|$wo+n$&v#W@HSYK-
+xVTeXM>?O@9hF5k}U2pG%3w4pF-SehDW;_0srwE`(VNTKHyJNN<zhh~6u+szgr}zH_!^wq(*j)es
+```
