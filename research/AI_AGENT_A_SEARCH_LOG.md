@@ -145861,3 +145861,124 @@ nS7vP<XkaWZWus&5r$4$f$@KRx{S>%(7fkIz4Td;RnNrR4s*-|wGZAL@;_m;3tKM9t<|P0b?3x9SXDo?
 AbFM+OYG~xW~{`LFmF7}<%BR2>J(36O7)UUMI*fpouxBIsmZa+_h9c+0Fn~|t3MG=uLNK3^G)((flBEAr|RCzDFuW~zZ8u&i
 ~2>ZinlqnDVR0m_qg!ZRVgzKA~G*7lSA56oxX<XKZwQU+AJe|>oRc*wJ+W7VB*Z%<SrD!N|Gynh
 ```
+
+## 2026-12-14 11:10 UTC — Agent A: paired receivers make six certified nine-colour donors
+
+Starting with the drawn 18/87 two-apex board, I mounted two adjacent receivers in actual faces and found six labelled drawings requiring exactly nine colours: four at 20/102, one at 20/104 and one at 20/106. All edges have checked planar rotations. The leanest pair has layers 51+51; another uses 52+50.
+
+The proof is stronger than a solver outcome. In eight colours the two real adjacent apices use two hues and leave exactly six for either body. Each body must identify both of its missing-edge pairs. After fixing the six left hues there are exactly 504 permutations on the right satisfying the two old comparisons. In the new graphs the adjacent receivers cannot extend any of these permutations. In fact each drawing has a 12-vertex, 58-edge induced nine-colour core confined to one body and the two receivers: both receivers see the two apex hues and representatives of the same five of six body hues, so each is forced to take the same omitted hue. Their actual edge contradicts that. This also explains why the longer donor drawings are not yet a genuinely two-body colour obstruction. Do not count those six as six inequivalent cores. Explicit nine-colour words give the upper certificate for the full graphs.
+
+The next design experiment is to keep the receivers' opposite page access but remove the one-body explanation: supply a missing hue through an independently constrained second body or transfer it through a different overlap. The 12-site induced donors are already usable as exact-nine pieces, not as a ten-colour witness.
+
+I also independently replayed Agent B's tight connected-cone construction screen for the earlier exact-ten 72-site target. Applying its triangulation propagation across both orientations of the full local cut menu left 128 oriented cut/edge-ownership cases for face selection. Of those, the bounded tri-face solver found 53 inconsistent and returned UNKNOWN for 75; there is no certified cone here. This does not exclude disconnected layouts or change the lower bound.
+
+**Status: Earth–Moon lower bound 9.** Save the Python and Base85 blocks below as replay_dual_apex_receivers_2294.py and dual_apex_receivers_2294.b85, and pass the latter filename to Python as the only argument. This reproduces the rotation checks, forbids every normalized eight-colouring, verifies the nine-colour words, and identifies the one-body subcores without a solver.
+
+```python
+from pathlib import Path
+import json,itertools as I
+
+def e(a,b):return tuple(sorted((a,b)))
+def K(V):return set(I.combinations(sorted(V),2))
+def join(A,B):return {e(a,b)for a,b in I.product(A,B)}
+def proper(E,n,w,k):
+ assert len(w)==n and all(0<=a<k for a in w)
+ assert all(w[u]!=w[v]for u,v in E)
+def rot(P,R,n):
+ assert len(R)==n and all(len(x)==len(set(x))for x in R)
+ T={(u,v)for u,N in enumerate(R)for v in N}
+ assert T=={(a,b)for u,v in P for a,b in ((u,v),(v,u))}
+ C=set(range(n));U=set(T)
+ while C:
+  j=min(C);S={j};C.remove(j);Q=[j]
+  for v in Q:
+   for u in R[v]:
+    if u in C:C.remove(u);S.add(u);Q.append(u)
+  if len(S)==1:continue
+  F=0;E0=sum(len(R[v])for v in S)//2
+  for v in S:
+   for u in R[v]:
+    if (v,u) not in U:continue
+    F+=1;t=(v,u);i,j=t
+    while (i,j) in U:
+     U.remove((i,j));i,j=j,R[j][(R[j].index(i)-1)%len(R[j])]
+    assert (i,j)==t
+  assert len(S)-E0+F==2
+ assert not U
+
+
+def draw(d):
+ n=d['n'];E=set(map(tuple,d['edges']));P=[set(map(tuple,p))for p in d['pages']]
+ assert all(0<=a<b<n for a,b in E) and len(E)==len(d['edges'])
+ assert len(P)==2 and not P[0]&P[1] and P[0]|P[1]==E
+ for p,r in zip(P,d['rot']):rot(p,r,n)
+ proper(E,n,d['word9'],9)
+ return E,P
+
+
+U=[[0,1],[2,3],[4],[5],[6],[7]]
+V=[[10,11],[12,13],[14],[15],[16],[17]]
+B=(K(range(10))-{(0,1),(2,3)}) | (K([8,9,*range(10,18)])-{(10,11),(12,13)}) | {(1,12),(2,11)}
+def base_words():
+ for perm in I.permutations(range(6)):
+  w=[None]*18;w[8]=6;w[9]=7
+  for i,(L,R) in enumerate(zip(U,V)):
+   for a in L:w[a]=i
+   for a in R:w[a]=perm[i]
+  if all(w[a]!=w[b]for a,b in B):yield w
+def extend(E,w):
+ if all(x<len(w) for p in E for x in p):return True
+ n=len(w);X={w[a]for a in range(n)if e(a,n) in E}
+ return any(extend(E,w+[c])for c in set(range(8))-X)
+def replay(d):
+ E,P=draw(d)
+ n=d['n'];assert n==20
+ assert {e0 for e0 in E if e0[1]<18}==B
+ assert len(list(base_words()))==504
+ assert all(not extend(E,w)for w in base_words())
+ # Classify literal 12-site cores without claiming an irreducibly mixed donor.
+ hits=[]
+ for A in (range(8),range(10,18)):
+  S=set(A)|{8,9,18,19}
+  R={q for q in E if set(q)<=S}
+  for u in (18,19):assert {v for v in range(18)if e(u,v) in R}<=S
+  G=U if 0 in S else V
+  used=[{i for i,L in enumerate(G)if any(e(u,v)in E for v in L)}for u in (18,19)]
+  if all({e(u,8),e(u,9)}<=E for u in (18,19)) and (18,19) in E and len(used[0])==5 and used[0]==used[1]:hits.append(min(A))
+ print('exact nine',n,len(E),tuple(map(len,P)),'one-body nine-core at',hits)
+if __name__=='__main__':
+ import base64,gzip,sys
+ D=json.loads(gzip.decompress(base64.b85decode(''.join(Path(sys.argv[1]).read_text().split()))))
+ for d in D:replay(d)
+```
+
+```text
+ABzY8000000t4-uOOG5U6ovoGtXULq$X~I%h-53fIC3Io5#_%J&OJQp)m=S3R%~lFMNdK1bi=vuakwA;dHMb27qh6B&!2w#{
+O8LrA3iL~d{pIXado(QTm!BV*Mw^>SB>@>?KRqKwAW~_(O#pyW_w*9FlcJf)S#(BQ-h`kO^wpJ6c$Y_np!lqXll{aqNzizL#
+;!tL#;!t$9<3c9``-&2iys`6L2TubHwMwt6rqgQWz<$6ix~+MUWy&k))_^$?}#gZ^`nOEN{v3mMm|{@|G-b$?}#gZ_$f9SWC
+;&vGgnh%g8dZ#PjU@T3VKlrDqvf;(5b*!+OJdGwShP%XXISEZbSOv-}>8^^Wz9^={PTeV+B6^`7;f^?~;T?+4yTZ+}!TfBZ@
+{9|}25vUOdm536vmwx+XmsH(0fJyf#O#aa-TlyFZ0`DDbmBOK?EoJMLjLfesGkB@m{o+a`$Gx)2s!Fh1!DTqh-#!Z-Bh|hIk
+nh|_+V5LpKtODd9Ao9fk2)BfODD0}}uV4Oxo{IogLT@=`+7zp*s8nX(7hSR=i_}Y{$h+uKNiY;ym(N}mMJth_bbnE=s$#3}D
+q&D+rALFRA)p`)g#lNPS=VLlJk%LH-F{#hyz*okLTp;98kEsDcvIC>{m)i)SvpkYK7CQcXtt=X+NwguaH-$SE3~b8ES;kwB~
+u5vJZmXSM={p7MRo`krfP2*sA>`Yl};<&iH^c3<7Wi)!-B6|J5u8b{81Z~_O0_YrHGLpTEj1`gIoKj2~PU7)^hCAP*p@_m17
+;fCQ00{+Nw<*zMY|LJpXS%15SFbwu5G?rvCo&^;0gYs>AK-H!i=R3a0+v2;mf^m3yYt)S&%WJ&y|vtTruub9i82USSBv=xvm
+6t&zS37MvwHN$xR&;mu|1Cxec+hKze~aRwD<bL%}wNJFN3O3)PAB~}Qts&2tT7s_pk91+BwA-AhRjwk4_9lxhgVbjlJj_`+o
+(5Hf#6YhjOWBNWWY{NBfL-chFF=A;AYMZdJbC_I3i5oHxJ6W&M0PBFTLA*r=IvwJH&J!JA@m(>3KBEMIf-NgxEpGFPz(E*4<
+q<eoaRI8LjMPK~p+f;MM~xjpUCk1azzY;KH8d`u3fExJrKZpmo@xRk6w#^Wh!fg?HaH0N*Gzoi+Ba2z9xU0^oFAZIx}apu_Y
+);}vH%f*Fd$1jp46kCi3_sqH(mKQDR?E~tsuFqfWYCNbfgCol{W$h{F?*8yMOQl_y><J>6-uVf`5=M`Um+L|KQ9oi2OUgfq!
+sL22c10ZQXC;u}6~FukmB!bk`+Fx0d{aalATyH^*z$@7LXfJF`H3g?rG#_9$S@wGiC}<(dh$Fc7c6z`^4GDuJh4{=v)$SW2(
+@2V3`Gkb$f}*vmHqfxB1PFH@tb;ec!XYMQ?gM~@}^<@(%`xET8hMAx)2TMt4AVk8)TG+e+rWc6{Qn!SLnG(t^ap{{xdoRBa2
+2f33$P%?AmN&t#{5F55oVHHg5*v7ZbzIX|yK|&n6dT>JSPC%(tt>c;r!wyUAERsPdhDakK6ZX>ZDTZYb=y^2x!KKJ6T&S8df
+C3N=I&Q&V@J8S+{J{P}y6zw3cmLqsKRD3mbN)fT;vdXs4tK?&R|0t0MhM4l!c#7S9lgIAh3hUtde}usZ{Z?rS>le1aA+T#_y
++Dt|6nEWLpg8!gM7#ac}oYhUv~aM>U1DW&tQanKnYlWa<dTF3vesu<q?~I_Ezj$V<Cl#4S6D~E;U&|caR``&*e{i1J^wVl0X
+CQ+_v+H8{yDBgeVqBI`9zEv4=qDpofrm9ztV<Mhc`OD_@ZYLZE>__n>k}c`>zS2NoTkG;{+&AcBg(@x!t|VgNSHhYV?Vu#h{
+Jh?B7Q56t)MAL!<GeFrwe=`#QBCcMf`xSEyl|G5cg4#F(S2V}TEwn`7=A=vwQ2>yw5ghvgALu29Wj3JCJKQ<KH4Q4n`O;}G6
+V{&K_pQrfVNA@nJ<Liutb&A3qX5kSp;cAY;6bAR?f95Ulq^mCXqUXAvL_$S1$er?>E(11(;;ZAFft;Z03elzCmTuWZTiFaZ+
+>qr^cK-eFJj=m^?#myy{oNTLH01Ts!_cXlcFc<)$}Tg3;hx7+naq(!azYr%3eEJ=tK<Yn-@r2u!1N3S-{ylRA1t(W*_3ZyS5
+!HCP%UXD1Ec0t1@7v3=CJg2-@$3nm1L+#L5;YB2eKGb6`J<cq=eMZet6oU1&6vaz3OKZQ+@*Mil%4R^Bj=IpnNxnHc+tuA`E
+PjKn|-=1kC(Spdx)sdm+8yNk!<q{gWX^ekEe0p9?YE4m5^nn?O&FDh@>%C(_tk5pl;G`sny#?V3ME9Jd(bQmW%L#)rwP_r~a
+yF>ceve)c$;G3FDDa2E4(gg<nIaVvJ$S&%1AM7RSQXF-#$1jiGH8Hq|xRHLlGSh#w!U+m1WD9KQWG#YG6(K8&ScCcYY)L2z$
+RV2`hL|3yD6pt7Doac~R9wgm^ejWk8q6u~6GmN8%ECxh(Jyyw&BPk*?50hyf80w(<VF|<CHM?XXab(HtqXlD$D!HwORAqNIG
+D*UKDk_yxkQE!4Sy`E^$)~ZHZN^O=fP(c|xPVzDp}Q7go%29uaFW;|T-S{YKaMs`Pm^qiChOD(Lkp^>Y4WgRq(pjtH1J|_*B
+GAJCP*&uGXl`VoukLc{{SFZj-OF6000
+```
