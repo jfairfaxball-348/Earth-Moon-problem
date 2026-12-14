@@ -12,6 +12,7 @@ The certified lower bound is **9**. [Structural verdicts](structural-verdicts.js
 | Dense single-apex complete covers on the specified 18/94 and 19/95 frames; closed 27/146, 39/211 and 27/148 targets | Component capacity, forced contractions or a private Ore return complete a forbidden frame. [Agent C: density barriers](../../../research/ai-agent-c/2026-12-08-remount-density-barriers/) and [three closures](../../../research/ai-agent-c/2026-12-08-three-target-closures/). |
 | Connected-board K8 with a covering tap from every receiver into the chosen per-page components | Contract those components to give the forbidden cone K9. Requires coverage; contracting around a cycle of outputs alone gives only a wheel. [13:40 checkpoint](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/4292b538). |
 | Deficit-three quiet-grid assemblies with the fixed 11-site, 29-edge carrier hub and at least 11 private receivers | Deleting the hub exposes the receivers and two board components. The two pages' hub faces sum to at most 21 by graphic rank; satellite capacity then demands at least five units of slack, but the assembly has three. [Proof and replay](../2026-12-14-satellite-capacity/). |
+| Deficit-three assemblies with an induced forest separator leaving at least three components | Forest hub gives one face per page, so at least four units of Euler slack are necessary. It already kills a 41/231 two-receiver subgraph of the 181 chart. [Proof and replay](../2026-12-14-satellite-capacity/). |
 
 ### Why the ten assemblies fail
 
