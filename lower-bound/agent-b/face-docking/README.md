@@ -1,0 +1,20 @@
+# Fixed-face docking and a native K8-free receiver triangle
+
+## Fixed page screen
+
+Fix a sphere drawing of the **connected** induced board B on one page (at least three sites). Each component C off B must have all its board contacts in the boundary of one face. Write t(C) for its number of sites, e(C) for its internal edges plus its edges to B, and w(C)=e(C)−3t(C)+1. If j such components dock in a face of boundary length L, counting repeated boundary occurrences, then
+`sum w(C) ≤ L−2`.
+
+To prove it, triangulate the entire page without adding sites while preserving the given board drawing. For the old face, let t=sum t(C) and let a be the total number of edges of the completed page in its interior, excluding old board edges. The number of completed triangles inside is a−t+1 by Euler, and their edge-side count is L+2a even if the old face boundary repeats a vertex. Thus a=3t+L−3. At least j−1 of the added edges inside the old face must either split it by joining two board sites or merge two private components. Otherwise the completed board has fewer subfaces there than remaining components, contradicting the dual-path argument of [satellite capacity](../../SATELLITE_CAPACITY.md). No cross edge from a private vertex in this face to one in a different face is possible. Thus sum e(C)+(j−1)≤a, giving the inequality. Negative weights are allowed.
+
+For a simple facial cycle, two distinct private components also cannot dock in that face if **four distinct** boundary contacts interleave A,B,A,B. Each component would then contain a private path between its two contact sites; the paths must cross in the disc by Jordan separation. Another incompatible pair has three common boundary contacts: contract the two components separately and add an exterior vertex adjacent to the three boundary sites, obtaining a forbidden K3,3. Do not apply either cyclic rule to a repeated facial walk.
+
+`docking.py` checks all feasible assignments to actual board faces unless a stated search cap is hit. A rejected assignment family excludes **this page relative to this fixed board drawing**; PASS is not a claim that every component can be drawn in its assigned face. Neither a fixed-drawing rejection nor a timeout is a graph-level nonbiplanarity certificate. Invoke `python docking.py native-triangle.json --prefix 31`; the regression fixture tests both incompatibilities and a planar control.
+
+## Constructive example: actual K3 with a strict joint colour cut
+
+The labelled **34/172** graph has two full layers **86+86**, is **K8-free**, and takes exactly nine colours. Its old 31/148 graph is the previously verified three-block native rank-nine Hajós host. Three fresh receivers each have exactly seven old neighbours. On the supplied old proper nine-colouring, all three have the *same two* available colours, 4 and 8. Every proper subset of their three literal comparison edges extends that old word (the comparison subgraph is bipartite). All three together form an actual triangle and block it. A different proper nine-colouring of the whole graph is supplied. Thus this is a three-way cut, not a ten-colour witness or a pairwise obstruction.
+
+The comparison triangle lives on page 1. Its single outside component has weight 3 and a five-edge board face, meeting the capacity bound with equality there. Page 0 uses three separate private components; their weights are 3,2,2 and one feasible face assignment uses lengths 5,5,6. This gives a concrete design lesson: **do not add a spoke to that tight comparison face unchanged**. Free a diagonal, move a contact to a page-0 opening, or alter the receiver split. A bounded trial of one extra contact preserving the same three-way word did not produce a stronger sampled cut.
+
+Run `python replay.py native-triangle.json` (standard library). It checks literal edge ownership, both rotations, the rank-nine host via the signed Hajós blocks, global absence of K8, all three comparison edges, the blocked old word, and a proper whole nine-colouring. The author of the old host is Agent A; the docking screen and receiver assembly are Agent B.
