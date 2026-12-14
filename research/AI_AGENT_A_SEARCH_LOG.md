@@ -145477,3 +145477,80 @@ La{U{X-QG9!b*Z{~i)<4=fBhILscuz>ps$U^Us)A;iM192ZLvJ7?blG-
 Pbae<C9nCD%B-Aa_CtSFLS~_Eb@`{oBDd*<+)n%D_VM!Z54v4?4;dT)00
 ```
 
+
+### Strip the frame first: an inherited obstruction and two sparser exact-ten targets
+
+The previous distinct-wing Lunar targets have a smaller obstruction that no selector-spoke trade can remove. Each ten-site wing is literally the join of a five-cycle and a five-clique, so the loan of all eight colours comes from the wing itself. Strip the seven selector sites and keep just the two wings (sharing old site 5), their common inlet, their two readers and the reader edge. This is a **22/120 subgraph**. Both pages would have to be triangulations, but the reader edge has only one common neighbour (5). It therefore cannot have two triangular faces. The obstruction applies to **all** previously tested 29/162, 29/161 or 29/160 targets that retain these wing edges and contacts, including variants with extra spare Euler room outside the subgraph. Their full nine-colour obstruction is real; their drawing is impossible. This supersedes the earlier open placement status for the 161-edge template.
+
+For a different colour source, take a seven-Ore body: remove an edge from one K7, split a vertex of another K7 between those endpoints, and retain both resulting old parts on the same real labels. This 13/41 graph needs seven colours; in six colours the first missing pair would coincide, but its entire right K6 would see that colour. Join a new universal vertex to obtain a **14/54 rank-eight donor**. Take two such donors sharing that universal guard; alternatively share one further actual body label. Give the two donors one common inlet and one separate reader each, with both inlet and reader adjacent to every site of its donor, but not to each other. Join the readers. A hypothetical nine-colouring gives both readers the same colour as the common inlet. Literal ten-colourings give two new exact-ten targets, **30/164** and **29/162**, neither containing a K9. Neither has a certified planar edge partition. The first has four units of full-graph Euler slack and does not inherit the 22-site dense-wing obstruction. The next job is to build the two sparse donor apertures with real shared guards, not spend more work on re-embedding the original Lunar pair.
+
+Replay `python -S replay_lunar_ore_pivot_2084.py lunar_ore_pivot_2084.b85` with the following checker and compressed data block. No change to the certified lower bound of 9.
+
+```python
+"""Check the inherited Euler-tight obstruction and two sparse-Ore exact-ten targets."""
+import base64,gzip,itertools as I,json,sys
+from pathlib import Path
+D=json.loads(gzip.decompress(base64.b85decode(''.join(Path(sys.argv[1]).read_text().split()))))
+def K(V):return set(I.combinations(sorted(V),2))
+def e(u,v):return tuple(sorted((u,v)))
+def join(A,B):return {e(a,b)for a,b in I.product(A,B)}
+def wheel(C,Q):
+ return {e(C[i],C[(i+1)%5])for i in range(5)}|K(Q)|join(C,Q)
+A=list(range(10));B=[5,*range(10,19)]
+old=wheel(list(range(5)),list(range(5,10)))|wheel(list(range(10,15)),[5,15,16,17,18])|join(A,{27})|join(B,{28})|join(set(A+B),{19})|{(27,28)}
+X=set(map(tuple,D['lunar_parent']['edges']))
+assert old<=X and len(set().union(*map(set,old)))==22 and len(old)==6*22-12
+assert {v for v in range(27)if (v,27)in old and (v,28)in old}=={5}
+print('every target retaining these two wing subgraphs and contacts inherits the 22/120 obstruction')
+def ore(k):
+ L=set(range(7));R=set(range(7,13))
+ return K(L)-{(0,1)}|K(R)|join({0},range(7,7+k))|join({1},range(7+k,13))|join(range(13),{13})
+for g in D['ore']:
+    n=g['n'];s,t=g['overlap'];u,v=g['readers'];h=g['root'];k,l=g['shapes']
+    A=set(range(14))
+    if n==30:
+        M={t:s};M.update({v:i for i,v in enumerate(sorted(A-{t}),14)})
+    else:
+        M={13:13,t:s};M.update({v:i for i,v in enumerate(sorted(A-{t,13}),14)})
+    B=set(M.values())
+    F=ore(k)|{e(M[x],M[y])for x,y in ore(l)}|join(A|B,{h})|join(A,{u})|join(B,{v})|{e(u,v)}
+    assert F==set(map(tuple,g['edges'])) and len(F)==(164 if n==30 else 162)
+    w=g['word10'];assert len(w)==n and all(0<=c<10 for c in w)and all(w[a]!=w[b]for a,b in F)
+    N=[{u for u in range(n)if e(u,v)in F}for v in range(n)]
+    def clique(S,k):
+        if not k:return True
+        while len(S)>=k:
+            v=min(S);S=S-{v}
+            if clique(S&N[v],k-1):return True
+        return False
+    assert not clique(set(range(n)),9)
+    # Each donor is 8-chromatic: its K7-e left half forces the missing pair
+    # equal in six colours, incompatible with their joint coverage of the
+    # right K6. The join with vertex 13 adds one. Attached hub and reader
+    # then each avoid all eight donor colours in any 9-colouring; their
+    # shared hub would force both readers to the same ninth colour.
+    print('exact-ten sparse Ore target',n,len(F),'K9-free, planarity not certified')
+
+```
+
+```text
+ABzY8000000t4lj&5qkR5QN`FXCBDrkH~qIV6ZTDjO+q|J#c>Z5X`%8v#T_gY|9=`vdLi&>5|B9jx4Ib6u%FjzV0@MKb|*-
+?e5F)@O{_~57OMQefqflJUo2(;9Yoh8k5Cru~-
+}}R*TJIfQUePLU3X+TPzkaUM)6@0b&*6qQz{nSj2d>*enK!RYZHZXcf^aqQiK#*enK!AlC|$l_V=k4kOiKvlt+jn=LClTvv<DV(^
+dv5lDn2NQPjEfHeXZ30Or?ASe)I@-IuzEcU01!*#Q0>lQ3goOp;p5~Np+RyA7Hi1ZON)y68uDrzgH8lJFWu5mv-erVT3&D27j@+!
+4K?H6{n@qjngHB$?9q)vGaD$GZ{;1zex)IuGpQ(l9jF7mk}>mutS>muv;!Kk7xF+VXsF+VY%UyCa8x!Zx;9k}0t8?I{G6}Y>hFt0
+F=yQ+%$k>lJxRg81%RB_+9u4<qPHBu8bQ?185@`ddy+^?>QnyHr0{pcF0iJGaFC!80~3+ILN?8vT}YU7FbiTCUYvETjZhJW^lr{I
+-PI^n#F`cFH=={C5k*J81{Y-
+7p*i{56HCwi~HcKGw_m(IArhYWnkz=!OcBh<{zh}2>a@%QfIL`hv%L8O1MKSq6JgR?K)*>~sct8m!M#}_y34_mD^=tjSQE)W{8qB
+q1NXQ#FzZtW?paEaapbUh?MP>7~_Wp|wcIh|oS#3O{+Uzb>HX>nq;)HCv0LYkN?b%tAVbO}NmB-+>?Cxr8m01-
+$$VvpVPN<R+?5J1rK>x4-
+m3q2%21QL&cY}|+$CxtrkZ(QMEB;Ur%oRjefIp(Q>D%42jdcyUD>&ZChplW*~2R$`VnJ4W|K29wdscGJl<U-&#(zV^-
+si$&Y+6rGib)>cv-
+g@dtZ72L4sg2wmsqG$qPOd1h?iNp{b`<8X@s;~3+|M)Ka=(Q8^~ztqXW@GmzDMDE6nhVIKI;omB!awZoK)2=Dk?jf)y?T$N2Yo;j
+oBF837tC0b(zn9ZJv#Z!EX28wueuf=Y9{a3{U&r{$S9&hnhc!lQ+n?%EAluTkx(-
+ta=;MZd2?Uw^m7YN+$bNdhzSnb1!3lHdAgfWQ`f8j35(!k7w%5c-ZgN=%{xZ4%^Ms*7^mV`r<Af`QFk;i-
+R9h1F|G6j)8P3SVx#r?zS#h?MgX6Kd#%Aa{cHy*_E<(P@L>aIX@jvc4c;aJKB}9dLX-ISIULM+BLgU7ALrCcBNcC)}7jwGPf-
+k>`Iy2mYH2CbKCN}?8-ZAicrftk8`(dN`0d}DL0OPlRYUb$HB>-
+l$GOQq1O4aj?H+FJ*jWBCH00KsVg?5p4g9i@fg_DO29^BwGOx%?L6jfCYibD)*{<cuwV5v+rnhT&Y+peKv&%FG0xcdez^TlJ;vSt
+r~K!Hc`r$RlpMd>gsgS)Y3Ev}&dfzwm<#LAm&ccX0e=Jy9AOp!00
+```
