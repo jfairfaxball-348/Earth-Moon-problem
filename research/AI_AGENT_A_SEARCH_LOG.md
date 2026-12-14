@@ -145554,3 +145554,63 @@ k>`Iy2mYH2CbKCN}?8-ZAicrftk8`(dN`0d}DL0OPlRYUb$HB>-
 l$GOQq1O4aj?H+FJ*jWBCH00KsVg?5p4g9i@fg_DO29^BwGOx%?L6jfCYibD)*{<cuwV5v+rnhT&Y+peKv&%FG0xcdez^TlJ;vSt
 r~K!Hc`r$RlpMd>gsgS)Y3Ev}&dfzwm<#LAm&ccX0e=Jy9AOp!00
 ```
+
+### The one-overlap Ore target needs a second real shared guard
+
+The preceding 30/164 target (donors sharing only guard (v)) also has a scoped geometric obstruction. Each individual donor together with its inlet (r) and reader (x) has 16 vertices and 82 edges, so each planar layer of that piece has at least 40 edges. No native drawing can put (r,x) on a common face in either layer: drawing their missing edge there would give a literal K9 using a K7 of the donor.
+
+Consider the layer carrying the reader-to-reader edge. In either piece, a path from inlet to reader avoiding (v) would extend along that edge to give an external path between the other piece's inlet and reader. Those two would then be cofacial in the other piece, a contradiction. Thus deleting (v) separates the inlet and reader in **each** piece in that layer.
+
+A 16-site planar graph with at least 40 edges is connected. If deleting one vertex separates it, the only possible split is a single pendant vertex: gluing two planar parts of at least three vertices at one vertex gives at most (3(16+1)-12=39) edges. A split with more components also gives at most 39 unless there is only one pendant vertex and one remaining component. Therefore in each piece one of inlet and reader is pendant at (v).
+
+- If the reader is pendant, the edge (rv) must be on the opposite layer; otherwise move the leaf into a face along (rv) and insert the prohibited inlet–reader edge. In fact (r,v) cannot be cofacial on the bridge layer for the same reason. The other connected piece supplies an external (r)-to-(v) path, a contradiction.
+- If the inlet is pendant, (rv) is on the bridge layer. The reader and (v) cannot be cofacial in that layer, since the inlet leaf could be moved into that face. The other piece, with its inlet leaf removed, supplies a path from (v) to its reader, then across the reader edge, making (v,x) cofacial, again a contradiction.
+
+The two pieces cannot choose different pendant types because they share the actual edge (rv), with the same page ownership. This closes the **one-shared-body-site** Ore target. It does not close the independently verified **29/162 two-shared-site** target: the external-path argument has to avoid both body guards, and the single-articulation density argument no longer applies. The constructive direction is to use that actual second shared site, or to design an even sparser cone whose bridge page can have a genuine non-pendant branch without losing the colour demand. Lower bound remains 9.
+
+### A more spacious common-guard donor
+
+To escape the pendant-vertex bound without giving up the shared guard, chain four K8 blocks by three Hajós joins. At each interior block the two cut edges are disjoint, so it no longer contributes a K7. Identify a nonterminal site from each outer block; this identifies a nonedge, preserves the lower rank and puts one real guard on each surviving K7. The resulting 28-site 109-edge donor is eight-chromatic (the literal upper word is inherited from the witness below), and the checker finds exactly four K7s, all through that guard.
+
+The induced donor-plus-inlet-plus-reader cone has **30 vertices and 165 edges**, hence **three** units of Euler slack rather than the Ore cone's two. This removes the specific pendant-vertex argument; it does not certify either cone's drawing. Two copies with the same guard and inlet produce a **58-vertex, 330-edge exact-ten target**. There is a literal ten-colouring, and the ordinary-colouring proof is the same distinct-wing loan: each donor sees every colour other than the inlet hue if limited to nine, so both adjacent readers would have to take that hue. No biplanar split is certified. Start further geometry with each actual cone before trying the full join.
+
+The standalone block below is `replay_hajos_guard_chain_2102.py`. Lower bound remains 9.
+
+```python
+"""Replay the sparse 58-site exact-ten graph; no planarity assumption."""
+import itertools as I
+def e(a,b):return tuple(sorted((a,b)))
+B=[list(range(8*i,8*i+8))for i in range(4)]
+F={q for S in B for q in I.combinations(S,2)};M=list(range(32))
+for j in range(3):
+    r,a=B[j][2:4];s,b=B[j+1][:2]
+    x,y=e(M[r],M[a]),e(M[s],M[b]);assert x in F and y in F
+    F-={x,y};F={e(M[r] if u==M[s]else u,M[r]if v==M[s]else v)for u,v in F}
+    M=[M[r]if x==M[s]else x for x in M];F.add(e(M[a],M[b]))
+a,b=M[B[0][4]],M[B[-1][4]];assert e(a,b)not in F
+F={e(a if u==b else u,a if v==b else v)for u,v in F}
+J={v:i for i,v in enumerate(sorted({a for e0 in F for a in e0}))};F={e(J[u],J[v])for u,v in F}
+n=len(J);x=J[a];assert (n,len(F),x)==(28,109,4)
+A=[{u for u in range(n)if e(u,v)in F}for v in range(n)]
+def cl(S,T,k):
+    if not k:
+        yield T;return
+    S=set(S)
+    while len(S)>=k:
+        v=min(S);S.remove(v)
+        yield from cl(S&A[v],T|{v},k-1)
+S=list(cl(set(range(n)),set(),7));assert len(S)==4 and all(x in s for s in S)
+U=set(range(n));M={x:x};M.update({v:i for i,v in enumerate(sorted(U-{x}),n)})
+V=set(M.values());r,a,b=2*n-1,2*n,2*n+1
+G=F|{e(M[u],M[v])for u,v in F}|{e(u,r)for u in U|V}|{e(u,a)for u in U}|{e(u,b)for u in V}|{e(a,b)}
+assert (len(G),b+1)==(330,58)
+# The graph rank proof does not need a solver: each Hajós splice preserves
+# lower rank 8, and proper nonedge identification preserves that lower rank.
+# Each donor then prevents its two apices from using any of its 8 hues;
+# the common inlet equates the two reader hues if only nine are available.
+w=[1, 7, 2, 3, 6, 5, 4, 0, 1, 6, 4, 3, 0, 7, 5, 6, 7, 3, 2, 1, 0, 4, 1, 5, 3, 4, 0, 2, 1, 7, 2, 3, 5, 4, 0, 1, 6, 4, 3, 0, 7, 5, 6, 7, 3, 2, 1, 0, 4, 1, 5, 3, 4, 0, 2, 8, 8, 9]
+assert len(w)==58 and all(0<=c<10 for c in w)and all(w[u]!=w[v]for u,v in G)
+assert all(w[u]<8 for u in U|V)
+print("exact-ten 58/330 target; guard on every donor K7; biplanarity not verified")
+
+```
