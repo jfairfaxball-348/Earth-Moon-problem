@@ -145235,3 +145235,245 @@ KEecr`7N1LVw)$DY29=bZAW|dK}q_u1_Rd$&z(@ti~*rij{tcG>kOn%AFB`sgcvgw*+n{%Bo&o&t^XH6
 NtA=eOx9KmPN7w`j4)nS=lU
 
 ```
+
+### An inlet-free odd receiver and a distinct-wing exact-ten family
+
+I independently replayed [Agent B's inlet-free receiver (#1331)](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1331). On its actual trimmed body, the two adjacent receivers have **207** realizable pairs of non-inlet hue masks; **206** permit an extension. All **223** leftover body supports permit at least one extension, so a support count alone cannot measure what the edge does.
+
+Keep both receivers, open old edges **3–4, 4–5, 5–8**, and seat a third real receiver adjacent to them both, still without touching the inlet. This gives a **30/166** biplanar graph with an actual receiver triangle and the rank-eight body retained. On a checked old word the three lists are `{0,8}, {8}, {0,8}`; every proper subpatch extends it but the full triangle does not. For a triangle using the common inlet hue, extension is exactly the ability to assign two *different* non-inlet hues to two *different* receivers. Complete independent enumeration gives **10,958** realizable triples of masks, **64** of which fail, and a literal nine-colouring of the full graph. Counts at different arities are not directly comparable.
+
+**Separate colour-first construction.** On the retuned 27/148 source, the two wing sets `{0,…,9}` and `{5,10,…,18}` do more than see the leftover hue: **each sees all eight non-inlet hues in every nine-colouring**. Independent list search verifies all sixteen absence queries. Add an inlet-free receiver to each wing and their actual connecting edge. Any nine-word would force both receivers to take the inlet hue; a literal ten-word attains ten. The initial K9-free exact-ten target has 29 vertices and 169 edges and is over Euler.
+
+The two loans survive particular deletions of **seven or eight selector spokes** while leaving the old body and selector K8 intact. The packet gives independently verified exact-ten targets at **29/162** and **29/161**. The 162-edge family is not biplanar: both sheets would have to be triangulations, but the receiver edge has just one common neighbour, old site 5. It would need two distinct facial triangles. In a 161-edge split one sheet must be a triangulation and the other must have a single quadrilateral. On the displayed 161-edge target the receiver edge must lie on that quadrilateral and its other face must be the triangle through 5. The only candidate quadrilaterals through the receiver edge use the opposite old contact (6–15) or (9–18). No split is certified; a timed-out partition search is not an exclusion. This points to buying further real geometric slack without weakening either loan, rather than retrying the closed 162-edge lane.
+
+Replay the first packet with `replay_lunar_inlet_profile_1937.py` and `replay_lunar_inlet_masks_1988.cpp`; the second with `replay_lunar_safe_wings_2038.py` and `replay_lunar_safe_wings_2038.cpp`. Compile either C++ verifier with `g++ -O3 -std=c++17`. Pipe the Python output into its corresponding verifier. The Python invocation is `python -S SCRIPT PACKET B1331`, where B1331 is Agent B's inlet-free Lunar folder. The only native graphs in this update still admit nine colours. Lower bound stays 9.
+
+**replay_lunar_inlet_profile_1937.py**
+
+```py
+import base64,gzip,json,sys,itertools as I,runpy
+from pathlib import Path
+D=json.loads(gzip.decompress(base64.b85decode(''.join(Path(sys.argv[1]).read_text().split()))));p=Path(sys.argv[2]);R=runpy.run_path(str(p/'replay.py'))
+U=set(range(19));T=list(range(20,27));root=19
+def e(a,b):return tuple(sorted((a,b)))
+print(len(D))
+for g in D:
+    F,P=R['draw'](g); n=g['n'];q=n-27;assert q in (2,3)
+    assert set(I.combinations([root,*T],2))<=F and all((u,root)in F for u in U)
+    assert {f for f in F if f[0]>=27}==set(I.combinations(range(27,n),2))
+    assert all((root,v)not in F for v in range(27,n))
+    if 'strict_word' in g:
+        w=g['strict_word'][:27];R['proper']({f for f in F if f[1]<27},27,w,9)
+        L=[set(range(9))-{w[a]for a,b in F if a<27 and b==v}for v in range(27,n)]
+        def test(K):return any(len(set(x))==len(K)for x in I.product(*(L[i]for i in K)))
+        assert not test(range(q)) and all(test(K)for K in I.combinations(range(q),q-1))
+    print(q)
+    for i in sorted(U):
+        print(sum(1<<u for u in U-{i}if e(u,i)in F),255-sum(1<<j for j,u in enumerate(T)if e(i,u)in F))
+    for v in range(27,n):
+        print(sum(1<<u for u in U if (u,v)in F),sum(1<<j for j,u in enumerate(T)if (u,v)in F))
+    print(g.get('exact_live_masks',-1))
+```
+
+**replay_lunar_inlet_masks_1988.cpp**
+
+```cpp
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cstdint>
+#include <iostream>
+#include <set>
+#include <vector>
+using namespace std;
+array<unsigned,19>A;array<int,19>B;array<unsigned,3>pins;array<int,3>named;
+int Z;
+bool can(unsigned M,array<int,19> L, vector<pair<unsigned,int>> R){
+    if(!M)return R.empty();
+    int best=100;
+    vector<pair<int,int>> opt;
+    for(unsigned P=M;P;P&=P-1){int v=__builtin_ctz(P),k=__builtin_popcount((unsigned)L[v]);if(!k)return false;if(k<best){best=k;opt.clear();for(int p=L[v];p;p&=p-1)opt.push_back({v,p&-p});}}
+    for(auto q:R){
+        unsigned W=0;
+        for(unsigned p=q.first&M;p;p&=p-1){int v=__builtin_ctz(p);if(L[v]&q.second)W|=1u<<v;}
+        int k=__builtin_popcount(W);if(!k)return false;
+        if(k<best){best=k;opt.clear();for(unsigned p=W;p;p&=p-1)opt.push_back({__builtin_ctz(p),q.second});}
+    }
+    for(auto p:opt){
+       int j=p.first,c=p.second;
+       auto N=L;
+       for(unsigned W=A[j]&M;W;W&=W-1)N[__builtin_ctz(W)]&=~c;
+       vector<pair<unsigned,int>> S;for(auto q:R)if(!(q.first&(1u<<j))||c!=q.second)S.push_back(q);
+       if(can(M^(1u<<j),N,S))return true;
+    }
+    return false;
+}
+bool assign(array<int,3>M,int i,int V){
+    if(i==Z)return true;
+    for(int k=M[i]&~V;k;k&=k-1)if(assign(M,i+1,V|(k&-k)))return true;return false;
+}
+int total,live,blocked; set<int> marginal,reference;
+void profiles(int j,array<int,3>M, array<int,19>L,vector<pair<unsigned,int>>R){
+    if(j==Z){
+        if(!can((1u<<19)-1,L,R))return;
+        total++;if(assign(M,0,0)){live++;marginal.insert((M[0]&255)|((M[1]&255)<<8));}else blocked++;
+        return;
+    }
+    int avail=255&~named[j];
+    for(int m=avail;;m=(m-1)&avail){
+        auto N=L; auto S=R;
+        for(unsigned W=pins[j];W;W&=W-1)N[__builtin_ctz(W)]&=~m;
+        for(int p=avail&~m;p;p&=p-1)S.push_back({pins[j],p&-p});
+        M[j]=256|m;profiles(j+1,M,N,S);
+        if(!m)break;
+    }
+}
+int main(){int n;cin>>n;while(n--){cin>>Z;assert(Z==2||Z==3);
+ for(int j=0;j<19;j++)cin>>A[j]>>B[j];for(int j=0;j<Z;j++)cin>>pins[j]>>named[j];int check;cin>>check;
+ total=live=blocked=0;marginal.clear();profiles(0,{},B,{});
+ if(check>=0)assert(live==check);
+ if(Z==2&&reference.empty())reference=marginal;
+ int lost=0,gained=0;for(auto a:reference)if(!marginal.count(a))lost++;for(auto a:marginal)if(!reference.count(a))gained++;
+ cout<<"receiver "<<Z<<" exact total/live/blocked profiles "<<total<<" "<<live<<" "<<blocked<<" | first-pair loss/gain against base "<<lost<<" "<<gained<<endl;
+}}
+```
+
+**lunar_inlet_profile_1937.b85**
+
+```text
+ABzY8000000t4+@+ioK_4E>eB&v_V8w^4s(5d>*sY=h0lf#Ylo6#MVB$U~0C_BeLzY>UDViO$FrsS9-
+|apue4v*+1wS5&UAX7h)y^VjvmmoMG*mAkpVs%1bKQ6`ibWskC;bP9+naBF}vqD&|=${uAwDH`bd%A?FEdzAXS36fL5HavRmVbjB
+=hbj+M9;&>mS_9IS#3BJI0#pR32v8BABB+W8!3e<!!3e>1={f~Y0V(hbf`X_()jHMdRIynmRY=;LSU90G37tvkOj7+xl_Xuaq%)A
+wCZkPO(H<3jQz31O_O0kouG7&n3WlPgWGEZz4Vf15hD6Tk^f8KtlA%GaH&hgnwS_*?RbUhiB}0Q;Z>T7enP((&-
+p1=qpErHp^m)@~?&yNG2-YH4i(oCx`<yw7Gf#2mDlWEiWO8J3vg9sV+hlFcMJf_UW8@7<i)<~-
+Q=GYoTYCg`hMXZX<P8Nw(Gd5UI@|KbGi1KOC>V-
+{q^+$vBX1}eiiV^GnVhXJ8P_lx<gy_lD`ON!(NHp!4M~e&a>3++$pw?M6(n0XvQ0~w(HhQP?v&J9R!<x3O$U+m$2j+WY8_GO9tJ&
+#Ij0G84?RxO;shHu<cFynGh94@!}>|4nc|YX!4}8t{g3YMsh#Zi?%MtPa&r&*k>Bsy6|LV_xa-7{cb-
+t1gUN9Rj~%B7S0>H~7MaUdTptJTCPKS16>bGgMAtAGN#Bo)r$od3kuU9yZAV8m%9HVFD%#LEp1cz~rlP~Ihy?ux*Y9F@@OmZo<zg
+kYUX9c-
+!~ND%(s4yrHs=khMk~#(C99s=BgphztK`j{U}veFsk~dst&&uo`05hX8CZ*BJL~2_w+*rV8cIZ{+VQO3Tz)w7^BS<C!YbmhxdN*-
+ca72&Vh<9{15-xy(Oe;-!)CJfdQ6ahpbqXp#JB>ad+01W@ez|Uu$-
+4x1nGu+QR_5j39YXG>M~U3tZR!=4Bi)IMaWoyYcOExA}PCR(Bj`ZtW&ZGD_VqU#dNg54J*UoI@I*&k+DjI5BMQ)h$x45CfvwNmwC
+OKZ3p@)vfA7r8;!9%f!>nTbjHqDgMPSL<>rFs#Crq#PJtTCkym2pCg^|PhPHuhc)l<`ArB)9k6LxPFrt=(wJk<F9cp_qI2dzSmga
+tf#vUCDXg=I|0;a&Yx`@^QBfg0$9nVAJ(Rw9;0@Yqj@xrPvW(^cVWg{x|Slyws1+6_C$w2~}8Z@PzjjgPX)KHvyFpZD9kRQUohi)
+1I4knS5u543ytPKen{<&B_luCy}J)OE8@x%zRB(0bKZGEo}<F=Y4an0Eu^QVVu02I8gxqF!}S8q!_UB|%_uwRrhqt1-%7%x6=n|-
+t%QO0xswz5nNA5{Gf_6MIu!{|wNqSNT>$B%J%l*t`E!rt#si~Dc$2N}t5VBl#<%H~Nu&I>CwGuBDC(W&cqPNodsRL8Tcwv%`MB<(
+adkk4y?nt4CJ_I|9r+tQv-
+(O%xu?sY&P@)@qO@RpVIk{XkahlUcn=6FI%kCO&k?MXX(Htk*0{rnjQ61d0fb)H28M2pT%sOTEPODq-
++uyBNSf0TAikPRVgqpX6EIAsWG<Ol<YkD?*b+xx}ab3L2am_2)aeE#}0UoD<1pSyZ)pTDjaOK@$+>NG3BT3%Pn$NSZ7jc8Tm+#Fo
+<{D0l84Lm*mnBRWCd;L~BMqT=OeI@S#eE0F&MSYL3<9bo6^*nd<<$}tAR|~>XY5ICmCG>tl<#NaP@82<yQfzLS<#O-
+1+&d=j9c6U)D9~}f`$yTjgA}`mSds@dNYnhf{QH4<ckcDXJ4~9&z<*NaJ*vqMq~No*-O9!H`b$x8$<AN0^Ox-WB|Cp|cHYQy<DG1
+ICu6Tj<b<F&Jp7NoxjFS)n>H{V_OZ>ri1qJ%ZPNy|^M7`;E9|-
+H__skuQxWm<Mb71moXZzEyT8a8bN(UU=IoCM>5$mazSBsW)rp!o44Uwfq(#u=!bV=GpLnOySw5#t{0Gf(InC^Kdc#Zl#)R~LZf?W
+VnI?OUp`Qn7LWn==;cVC4_m`*n?T`6t!EunbGhpZL*Uy`O02opjTlFdc00
+```
+
+**replay_lunar_safe_wings_2038.py**
+
+```py
+import base64,gzip,json,itertools as I,runpy,sys
+D=json.loads(gzip.decompress(base64.b85decode(''.join(Path(sys.argv[1]).read_text().split()))));R=runpy.run_path(sys.argv[2]);base=D['source'];B,_=R['draw'](base)
+assert base['n']==27 and len(B)==148
+T=list(range(20,27));U=set(range(19));root=19
+Q=[set(range(10)),{5,*range(10,19)}]
+adds={(v,27+i)for i,X in enumerate(Q)for v in X}|{(27,28)}
+print(len(D['cases']))
+for i,d in enumerate(D['cases']):
+    F=set(map(tuple,d['edges']));S={e for e in F if e[1]<27}
+    assert all((v,root)in S for v in U) and set(I.combinations(range(root,27),2))<=S
+    assert F==S|adds and S<=B
+    R['proper'](F,29,d['word10'],10)
+    A=[{v for v in range(29)if tuple(sorted((u,v)))in F}for u in range(29)]
+    def has9(S,k):
+        if not k:return True
+        while len(S)>=k:
+            v=min(S);S=S-{v}
+            if has9(S&A[v],k-1):return True
+        return False
+    assert not has9(set(range(29)),9)
+    assert A[27]&A[28]=={5}
+    print(i)
+    for u in range(19):
+        print(sum(1<<v for v in A[u]&U),255-sum(1<<c for c,v in enumerate(T)if(v,u)in S or(u,v)in S))
+```
+
+**replay_lunar_safe_wings_2038.cpp**
+
+```cpp
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cstdint>
+#include <iostream>
+#include <set>
+#include <vector>
+using namespace std;
+array<unsigned,19>A;array<int,19>B;array<unsigned,3>pins;array<int,3>named;
+int Z;
+bool can(unsigned M,array<int,19> L, vector<pair<unsigned,int>> R){
+    if(!M)return R.empty();
+    int best=100;
+    vector<pair<int,int>> opt;
+    for(unsigned P=M;P;P&=P-1){int v=__builtin_ctz(P),k=__builtin_popcount((unsigned)L[v]);if(!k)return false;if(k<best){best=k;opt.clear();for(int p=L[v];p;p&=p-1)opt.push_back({v,p&-p});}}
+    for(auto q:R){
+        unsigned W=0;
+        for(unsigned p=q.first&M;p;p&=p-1){int v=__builtin_ctz(p);if(L[v]&q.second)W|=1u<<v;}
+        int k=__builtin_popcount(W);if(!k)return false;
+        if(k<best){best=k;opt.clear();for(unsigned p=W;p;p&=p-1)opt.push_back({__builtin_ctz(p),q.second});}
+    }
+    for(auto p:opt){
+       int j=p.first,c=p.second;
+       auto N=L;
+       for(unsigned W=A[j]&M;W;W&=W-1)N[__builtin_ctz(W)]&=~c;
+       vector<pair<unsigned,int>> S;for(auto q:R)if(!(q.first&(1u<<j))||c!=q.second)S.push_back(q);
+       if(can(M^(1u<<j),N,S))return true;
+    }
+    return false;
+}
+bool assign(array<int,3>M,int i,int V){
+    if(i==Z)return true;
+    for(int k=M[i]&~V;k;k&=k-1)if(assign(M,i+1,V|(k&-k)))return true;return false;
+}
+int main(){
+ int q;cin>>q;while(q--){
+ int test;cin>>test;
+ for(int j=0;j<19;j++)cin>>A[j]>>B[j];
+ for(int W=0;W<2;W++){
+  unsigned wing=(W==0?1023u:((1u<<19)-1-1023u)|(1u<<5));
+  for(int c=0;c<8;c++){
+   array<int,19>L=B;
+   for(unsigned x=wing;x;x&=x-1)L[__builtin_ctz(x)]&=~(1<<c);
+   bool yes=can((1u<<19)-1,L,{});
+   cout<<"case "<<test<<" wing "<<W<<" omitted hue "<<c<<" feasible "<<yes<<endl;
+   assert(!yes);
+  }
+ }
+}}
+```
+
+**lunar_safe_wings_2038.b85**
+
+```text
+ABzY8000000t4+>%T6RY5d4=u`%q3li(eUWKnxnqWmv(E_JH{J$&3sa1ynap&q^TF7YAjh(~ryuck-
+~izx{o8eY3lG*!|jFNDI50?>}ztcNgEjO(9+eZ8O?}wxVrlJK7m-
+bP!R9!P|niqHSn9+8HfoNJwZ4+KRTJ?P%QwrV0B<FikK`FikK`!EI<NW}9J~VVhx_VVhx_-L_!3V7Oqo1n-
+ZNLv#>_<d7YTgS&|CBf1lM7oQ+LLCmsZv5Lhi7OU>5`lK3Uau5fb+hE>c-
+rTMSZ}|c1*_WTaGfuvJ!%Qs1N^HbV<UH&<MnAV<Ay#4|cH-
+>l86bX9hJ{#(jo68^qtG6QHN?EceJA=!^pof((GLS3Gwm|%GVL<$81%@PMFuT0YOyTi2!Wvx;kVMh(w-4h^!-
+<laBLiBq#}b9XZlr)L?I?(CKe({F}b~vVZ!(rW?~`2o^dct#7rzi*zw+l_b$A5LyVJ2hJ}d!%<s%^WcFp){c}a_Sj3~Qq(Tnq!de
+8jxV}N`Co*rb_#l6`h`UME4U+C<=OCn?bH%-
+KB**#|M>aUn*17&x4!@P78#$Tw<lwVh+m}<%azp=k@q)CMuf}*THlBsOPr+LF<NQkHslD?vtzOCUP~bSf)>Oc28O>X=c|aDAmBY8
+>ukMk#BjxR|d~L{+tYqkr>}<-+sdD1-
+q55%m`!Cc(<w0FjHhO4b5WJFe+L0*<%6I0DvQT?%5%m|4@BuUoAXNZ`!uXv5f|#vpOEA&~HARwk^%-
+4f)MpHK{7^~m8eE;gH}hSv%*c~&YmKDnwrb%`8(%|NF<Doywo<}agZcCn2|JmLH0d@urp1}yR8P`kTQFh=(9sSSNy3VmB(vb|q>N
+;DeTGDsH|j0!rNC7U3)kV4N>cERG&hDT@AMAKAg?-eN-
+0I*Iq*z+%jCa)I0<K*%@Q|E<nBUF3#Iy<_!`(Ds1Y`)=s@!x<HJ*GTh_y7$YRAE&)73l4-
+^a|@ja9k7upu?T8H2whMs5GC0u_A3*BdoOqdV{Z>>)yXknOLgJ!gzsp-
++PZoZ7T8;xvpLnpu&Y;~|NEyRT8U{fBZ7#3DVbX0^F{+yh?-Ff*EP%H9D6r`^++!*-Z?cMiTIoOb!4YzEp5^TTW2%w{W8+Ftfj-t
+C)x;}>8_0>Io0zCYEA)(OTS5HKr@s6@We8&5$i{ulJDl)R$en72J#>&!9tvsr`*eF1nk8IT;-
+G`pPqch|Aw^hmHr#ZPgiJbp`RVhM$@2yr6=N((MWZIuvy)X-
+ou3{?fUsf}X{e2NP>0iFOQN+2ak#RazB<=Tx3Z?(QWe#VVJj>*llgZC2hi}Q>S?&(WU4e`xs~S|^T+AkjoylK8pA}OXHqn3X+Yeu
+La{U{X-QG9!b*Z{~i)<4=fBhILscuz>ps$U^Us)A;iM192ZLvJ7?blG-
+Pbae<C9nCD%B-Aa_CtSFLS~_Eb@`{oBDd*<+)n%D_VM!Z54v4?4;dT)00
+```
+
