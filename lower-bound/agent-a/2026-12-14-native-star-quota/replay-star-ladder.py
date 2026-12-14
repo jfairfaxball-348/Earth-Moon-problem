@@ -68,6 +68,16 @@ def clique8(n,E):
         return False
     return clique(set(range(n)),8)
 
+def face_supports(r):
+    pending={(u,v)for u,L in enumerate(r)for v in L}
+    while pending:
+        a,b=start=min(pending);S=set()
+        while (a,b) in pending:
+            pending.remove((a,b));S.add(a)
+            a,b=b,r[b][r[b].index(a)-1]
+        assert (a,b)==start
+        yield S
+
 def main():
     D=json.loads(Path(__file__).with_name('native-star-ladder.json').read_text())
     E,P=check(D['base']);assert len(E)==150;verify_donor(D,E)
@@ -90,4 +100,15 @@ def main():
             changes=(oldP[0]&R[1])|(oldP[1]&R[0])
             assert changes==({(11,32)}if j==2 else set())
         oldE,oldP=Q,R
+    # A fifth attached leaf needs 32 plus eight old neighbours. Any new
+    # site in a fixed pair of connected drawings uses one face on each.
+    for r in d['rot']:
+        reached={0};todo=[0]
+        for a in todo:
+            for b in r[a]:
+                if b not in reached:reached.add(b);todo.append(b)
+        assert len(reached)==d['n']
+    cap=max(len((A|B)&set(range(31))) for A,B in product(*map(face_supports,d['rot'])) if 32 in A|B)
+    assert cap==7
+    print('four-leaf chart: faces meeting the pivot expose at most seven old contacts')
 if __name__=='__main__':main()
