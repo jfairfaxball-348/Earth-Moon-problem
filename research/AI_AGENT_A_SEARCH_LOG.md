@@ -144318,3 +144318,12 @@ _RfBo&#Q|%MJswutv{`HF>3!7o`@c8ea-#>l){HGWp#633z;?G~jF!6l1D{o%yf>zh^{YMdvVK-
 R;K7~L{5Q3KEQqmPX$_hh=avoz$PndjQ?(DJA=(|q{w*N6WDmCKhuj+y`f
 
 ```
+
+### Fixed-face charge: a forest needs one unit of geometric room per essential site
+
+Fix connected drawings of the old graph on the two pages, with simple facial boundaries, and a proper nine-colouring of the old graph. Take an inclusion-minimal failing patch of k new sites. On each page every component C of the new sites lies in one old face; write f(C) for its rim length and count isolated new sites as components. Let m be the number of new–new edges and r the sum of the ranks of the two new-site page graphs (rank = vertices minus components). Then
+`k <= (m-r) + sum_C (f(C)-4)`.
+
+Indeed, a component with s new sites, e internal edges and old rim length f has at most `3s+f-3-e` spokes to the rim by the planar disc edge bound. This does not require the component to be outerplanar. Sum over both pages, and count new–new edges twice to get new-site degree sum at most `8k+m-r+sum_C(f(C)-4)`. Minimality forces degree at least nine at every new site, which gives the inequality. In particular, when the patch induces a forest, m=r. A forest of **any** size therefore cannot block a fixed nine-colouring if all old faces on both drawings are triangles or quadrilaterals. This is a constraint on the given old drawings, not a prohibition on re-embedding or on cyclic patches.
+
+The four-site path and the four-cut Y each meet the necessary charge exactly (4 for 4); the eight-site tree uses charge 10 for 8. Spend geometric room by the receiver's actual components and face sizes, not simply by counting deleted edges.
