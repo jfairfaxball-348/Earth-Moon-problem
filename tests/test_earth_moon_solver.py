@@ -361,6 +361,42 @@ class TestRefresh(unittest.TestCase):
             self.queue.run(self.directory, [first], args)
         self.assertFalse((self.directory / "attempts").exists())
 
+    def test_a_ladder_stops_at_the_first_refuted_subgraph(self):
+        from types import SimpleNamespace
+
+        if evidence.find_checker(None) is None:
+            self.skipTest("requires the local DRAT checker")
+        # K10 minus an edge, with a tail, on shuffled labels. The middle step is a K9 inside it. The files
+        # are not in size order, and one gives its own label list.
+        order = [11, 4, 7, 0, 9, 2, 5, 10, 1, 8]
+        full = [(a, b) for a, b in itertools.combinations(order, 2) if {a, b} != {11, 8}] + [(3, 4), (6, 3)]
+        source = self.directory.parent / "subgraph-ladder"
+        source.mkdir()
+        evidence.write_json(source / "a-target.json", {"n": 12, "edges": full})
+        evidence.write_json(source / "b-small.json", {"n": 12, "edges": [e for e in full if not {11, 8, 3} & set(e)]})
+        evidence.write_json(source / "c-middle.json", {
+            "n": 9, "edges": list(itertools.combinations(range(9), 2)), "labels": order[:9]})
+        evidence.write_json(source / "notes.json", {"about": "not a graph"})
+        self.call(self.queue.build, self.item("other", 5, [(0, 1)]))
+        args = SimpleNamespace(drat_trim=None, seconds=60, proof_seconds=60)
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.queue.ladder(self.directory, source, args)
+        record = evidence.read_json(next((self.directory / "ladders").glob("*.json")))
+        self.assertEqual([step["graph"] for step in record["steps"]], ["b-small.json", "c-middle.json"])
+        self.assertEqual((record["verdict"], record["map"]), ("NOT_BIPLANAR", order[:9]))
+
+        # The next refresh gives the target an entry, if it has none, and passes the refutation on.
+        self.assertEqual(len(self.call(self.queue.refresh)), 1)
+        entries = evidence.read_json(self.directory / "queue.json")["entries"]
+        home = self.directory / "attempts" / entries[1]["id"] / "001"
+        self.assertEqual(evidence.replay(home, evidence.find_checker(None), 60)["verdict"], "NOT_BIPLANAR")
+        self.assertEqual(self.call(self.queue.refresh), [])
+        self.assertEqual(len(list(home.parent.iterdir())), 1)
+
+        evidence.write_json(source / "d-stray.json", {"n": 12, "edges": [(3, 5)]})
+        with self.assertRaisesRegex(ValueError, "d-stray.json is not a subgraph"):
+            self.queue.read_ladder(source)
+
     def test_refresh_refuses_while_a_runner_holds_the_queue(self):
         item = self.item("path", 3, [(0, 1), (1, 2)])
         self.call(self.queue.build, item)

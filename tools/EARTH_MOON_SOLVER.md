@@ -53,6 +53,16 @@ For unattended work, use rounds. Every unresolved graph gets a short budget, the
 
 `status` prints the verdict counts and `runner-state.json`: the round budget and the graphs running now. `stop` writes a `STOP` file; the runner kills its searches within a few seconds and exits. A restart skips any budget the current engine has already completed for a graph and resumes its saved cuts. Rounds end when no `PENDING` or `UNKNOWN` graph remains. They also stop when a graph yields independently checked lower-bound evidence, which is copied to `LOWER-BOUND-EVIDENCE.json` in the queue. An `ERROR` entry is tried again in the next round. Use `--budgets 60,600` to choose different round lengths. In each round the DRAT replay limit matches the search budget, or `--proof-seconds` if that is larger.
 
+### Subgraph ladders
+
+A ladder is a directory of nested subgraphs of one target, posted to find which part of a design already fails. Name it `…/subgraph-ladder` (or end its name that way) under `lower-bound/`, with one JSON graph per file. The largest graph is the target. Each smaller file either keeps the target's labels or lists them in `labels`, one for each of its own vertices. The daily upkeep picks these up; to run one by hand:
+
+```powershell
+.\.venv\Scripts\python.exe tools/earth_moon_queue.py ladder artifacts/tmp/earth-moon-queue PATH\TO\subgraph-ladder
+```
+
+Graphs are searched from the smallest up, an hour each by default. The ladder stops at the first subgraph that is NOT_BIPLANAR with a replayed proof. The next `refresh` gives the target a queue entry if it has none and passes the refutation on to it with a checked vertex map.
+
 ### Cores
 
 Many queue graphs carry edges they do not need, and many are the same graph once those are gone. Before each round the runner strips every graph that has survived a search. It first drops vertices with fewer than nine neighbours and vertices whose neighbours all adjoin some other vertex, which never affect nine-colouring. It then removes vertices and edges while the rest still has no nine-colouring, for up to a minute per graph. What is left is the graph's core. Graphs with isomorphic cores are then searched once, on the core. A graph with nothing to strip and no twin is searched as it stands.
@@ -83,7 +93,7 @@ To bring an existing queue up to date, pull, stop the runner, and refresh from t
 
 `refresh` refuses to run while a runner holds the queue. It scans the repository again and appends only graphs the queue does not hold, compared first by label hash and then by exact isomorphism. Existing entries keep their ids, inputs and attempts; a repeated graph only adds its source to the entry. An entry the repository has since closed with a replayed proof is marked `settled` and is not searched again. `queue.json` keeps a record of each refresh, and `inventory-audit-<commit>.json` holds its exclusions. Run it twice and the second run adds nothing.
 
-[Solver verdicts](../validation/lower-bound/solver-verdicts/README.md) lists what the queue has decided, with evidence. `prescreen.py find QUEUE` in that folder looks for short geometric proofs among the waiting graphs; the next `refresh` settles what it finds.
+[Solver verdicts](../validation/lower-bound/solver-verdicts/README.md) lists what the queue has decided, with evidence. `prescreen.py find QUEUE` in that folder looks for short geometric proofs among the waiting graphs; the next `refresh` settles what it finds. `weekly.py QUEUE` lists new targets, verdicts and which screens did the closing.
 
 ## Input
 

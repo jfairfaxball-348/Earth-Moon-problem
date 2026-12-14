@@ -7,6 +7,7 @@ from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from contextlib import contextmanager
 import copy
 from datetime import datetime, timezone
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -96,12 +97,16 @@ def refresh(directory):
     Existing entries keep their ids, inputs and attempts. A graph that is already queued,
     under these labels or others, only adds its source to that entry's origins. An entry
     whose graph the repository has since closed is marked `settled`, and is not searched again.
+    Finished subgraph ladders pass their refutation on to their target.
     """
     with runner_lock(directory):
         queue = read_queue(directory)
         inventory = inventory_module()
         items, audit = inventory.coverage()
-        return merge(directory, queue, items, audit, inventory)
+        items += ladder_targets(directory, inventory)
+        added = merge(directory, queue, items, audit, inventory)
+        settle_ladders(directory, read_queue(directory)["entries"])
+        return added
 
 
 def merge(directory, queue, items, audit, inventory):
@@ -137,16 +142,19 @@ def merge(directory, queue, items, audit, inventory):
             entry["origins"].extend(new)
             counts["origins_recorded"] += len(new)
         by_label.update(dict.fromkeys(labels, entry))
+    settled = {}
     for row in audit["excluded"]:
         if row["reason"] != "archived literal exclusion":
             continue
         for key in [row["id"], *(origin["labelled_sha256"] for origin in row["origins"])]:
-            if key in by_label and "settled" not in by_label[key]:
-                by_label[key]["settled"] = {"reason": row["reason"], "source": row["source"]}
-                counts["settled"] += 1
+            entry = by_label.get(key)
+            if entry is not None and "settled" not in entry:
+                settled[entry["id"]] = row["source"]
+                entry["settled"] = {"reason": row["reason"], "source": row["source"]}
+    counts["settled"] = len(settled)
     counts["added"] = len(added)
     record = {"refreshed_utc": stamp(), "snapshot": audit["snapshot"], "counts": dict(counts),
-              "added": [entry["id"] for entry in added]}
+              "added": [entry["id"] for entry in added], "settled": settled}
     evidence.write_json(directory / f"inventory-audit-{audit['snapshot'][:8]}.json", audit)
     entries.extend(added)
     # The queue file goes last: an interrupted refresh leaves only unlisted inputs behind.
@@ -156,6 +164,101 @@ def merge(directory, queue, items, audit, inventory):
     evidence.write_json(directory / "queue-status.json", {"counts": verdicts, "entries": rows})
     print(json.dumps(dict(record, queued=len(entries), verdicts=verdicts), indent=2))
     return added
+
+
+def read_ladder(source):
+    """A directory of nested subgraphs of one target: (name, n, edges, labels) from small to large.
+
+    The largest graph is the target. A step uses the target's labels, or lists them in `labels`,
+    one for each of its own vertices.
+    """
+    steps = []
+    for path in sorted(source.glob("*.json")):
+        data = evidence.read_json(path)
+        if isinstance(data, dict) and isinstance(data.get("edges"), list):
+            n, edges, _ = evidence.read_graph(path)
+            steps.append((path.name, n, edges, data.get("labels", list(range(n)))))
+    steps.sort(key=lambda step: (len(step[2]), step[1], step[0]))
+    if not steps:
+        raise ValueError(f"no graph files in {source}")
+    _, n, edges, _ = steps[-1]
+    for name, step_n, step_edges, labels in steps:
+        try:
+            evidence.check_embedding(n, edges, step_n, step_edges, labels)
+        except ValueError as exc:
+            raise ValueError(f"{name} is not a subgraph of the ladder's target: {exc}") from exc
+    return steps
+
+
+def ladder(directory, source, args):
+    """Search a ladder from its smallest graph up, until one is refuted and its proof replays."""
+    checker = evidence.find_checker(args.drat_trim)
+    if checker is None:
+        raise ValueError("set --drat-trim or install the local DRAT checker before running a ladder")
+    steps = read_ladder(source)
+    _, n, edges, _ = steps[-1]
+    text = json.dumps([[step_n, step_edges, labels] for _, step_n, step_edges, labels in steps])
+    key = f"ladder-{sha256(text.encode('ascii')).hexdigest()[:8]}-{n}-{len(edges)}"
+    (directory / "ladders").mkdir(exist_ok=True)
+    with runner_lock(directory / "ladders"):
+        record_path = directory / "ladders" / f"{key}.json"
+        if record_path.is_file() and evidence.read_json(record_path)["verdict"] == "NOT_BIPLANAR":
+            print(f"{key} is already refuted")
+            return
+        record = {"id": key, "source": source.as_posix(), "num_vertices": n, "edges": edges,
+                  "verdict": "UNKNOWN", "steps": []}
+        options = copy.copy(args)
+        options.split_first = True
+        options.proof_seconds = max(args.proof_seconds, args.seconds)
+        for index, (name, step_n, step_edges, labels) in enumerate(steps, 1):
+            home = directory / "attempts" / f"{key}-s{index:02d}"
+            old = attempts(directory, {"id": home.name})
+            attempt = home / f"{len(old) + 1:03d}"
+            attempt.mkdir(parents=True)
+            if old and (old[-1] / solver.CUT_LOG).is_file():
+                os.replace(old[-1] / solver.CUT_LOG, attempt / solver.CUT_LOG)
+            graph = home / "input.json"
+            evidence.write_json(graph, {"num_vertices": step_n, "edges": step_edges})
+            report = solver.check_one(graph, attempt, options, checker)
+            evidence.write_json(attempt / "result.json", report)
+            refuted = report["verdict"] == "NOT_BIPLANAR"  # check_one has already replayed the proof
+            record["steps"].append({"graph": name, "vertices": step_n, "edges": len(step_edges),
+                                    "verdict": report["verdict"], "attempt": f"{home.name}/{attempt.name}",
+                                    "search_seconds": report.get("search_seconds")})
+            print(f"{stamp()}  {key} step {index} of {len(steps)}, {name}: {report['verdict']}", flush=True)
+            if refuted:
+                record.update(verdict="NOT_BIPLANAR", refuted_by=index, map=labels, finished_utc=stamp())
+            evidence.write_json(record_path, record)
+            if report["verdict"] in LOWER_BOUND:
+                evidence.write_json(directory / "LOWER-BOUND-EVIDENCE.json", {
+                    "found_utc": stamp(), "entry": home.name, "attempt": str(attempt), "report": report})
+                print(f"Lower-bound evidence saved in {attempt}", flush=True)
+            if refuted or report["verdict"] in LOWER_BOUND:
+                break
+
+
+def ladder_targets(directory, inventory):
+    """Intake items for the targets of finished ladders, so that each has a queue entry."""
+    items = []
+    for path in sorted((directory / "ladders").glob("*.json")):
+        record = evidence.read_json(path)
+        n, edges = record["num_vertices"], evidence.normalize_edges(record["edges"], record["num_vertices"])
+        key = inventory.graph_id(n, edges)
+        items.append({"id": key, "data": {"num_vertices": n, "edges": edges}, "score": 0, "documented_open": False,
+                      "origins": [{"path": record["source"], "record": record["id"], "labelled_sha256": key}]})
+    return items
+
+
+def settle_ladders(directory, entries):
+    by_id = {entry["id"]: entry for entry in entries}
+    origins = {origin["record"]: entry["id"] for entry in entries for origin in entry["origins"]}
+    for path in sorted((directory / "ladders").glob("*.json")):
+        record = evidence.read_json(path)
+        if record["verdict"] == "NOT_BIPLANAR":
+            step, number = record["steps"][-1]["attempt"].split("/")
+            attempt = directory / "attempts" / step / number
+            settle(directory, by_id, {"id": step, "members": {origins[record["id"]]: {"map": record["map"]}}},
+                   attempt, evidence.read_json(attempt / "result.json"))
 
 
 def read_queue(directory):
@@ -169,7 +272,7 @@ def attempts(directory, entry):
     home = directory / "attempts" / entry["id"]
     if not home.is_dir():
         return []
-    return sorted(home.iterdir(), key=lambda path: int(path.name))
+    return sorted((path for path in home.iterdir() if path.is_dir()), key=lambda path: int(path.name))
 
 
 def latest(directory, entry):
@@ -492,13 +595,19 @@ DEFAULT_WORKERS = max(1, min(10, (os.cpu_count() or 2) - 4))
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("build", "refresh", "strip", "run", "status", "stop"):
+    for name in ("build", "refresh", "strip", "run", "ladder", "status", "stop"):
         command = commands.add_parser(name)
         command.add_argument("directory", type=Path)
         if name == "strip":
             command.add_argument("--workers", type=positive_int, default=DEFAULT_WORKERS)
             command.add_argument("--seconds", type=solver.positive_seconds, default=cores.STRIP_SECONDS,
                                  help=f"time allowed per graph (default {cores.STRIP_SECONDS})")
+        if name == "ladder":
+            command.add_argument("source", type=Path, help="directory of nested subgraphs of one target")
+            command.add_argument("--seconds", type=solver.positive_seconds, default=3600,
+                                 help="search time for each subgraph (default 3600)")
+            command.add_argument("--proof-seconds", type=solver.positive_seconds, default=3600)
+            command.add_argument("--drat-trim", type=Path)
         if name == "run":
             command.add_argument("--rounds", action="store_true",
                                  help="revisit every unresolved graph with growing budgets until "
@@ -521,6 +630,8 @@ def main():
             build(args.directory)
         elif args.command == "refresh":
             refresh(args.directory)
+        elif args.command == "ladder":
+            ladder(args.directory, args.source, args)
         elif args.command == "stop":
             (args.directory / STOP_FILE).write_text(stamp() + "\n", encoding="utf-8")
             print("Stop requested. The runner kills its searches within a few seconds; "

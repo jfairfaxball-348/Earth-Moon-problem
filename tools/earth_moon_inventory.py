@@ -36,6 +36,8 @@ PROOF_ARCHIVES = (
     ("2026-12-11-frontier-links/verify_components.py", (), ("component-inputs.json.gz",)),
     ("forced-pair-screen/verify_sweep.py", ("agent-a-priority-proofs.jsonl.gz.b64",),
      ("agent-a-priority-proofs.jsonl.gz.b64",)),
+    ("forced-pair-screen/verify_sweep.py", ("snapshot-positive-proofs.jsonl.gz.b64",),
+     ("snapshot-positive-proofs.jsonl.gz.b64",)),
     ("solver-verdicts/prescreen.py", ("verify",), ("prescreen.jsonl.gz",)),
 )
 MAX_RECORD_BYTES = 24 * 1024 * 1024
@@ -274,7 +276,8 @@ def archived_proofs():
             for row in json.loads(body) if name.endswith(".json.gz") else map(json.loads, body.splitlines()):
                 n, edges = (row["n"], row["edges"]) if "n" in row and "edges" in row and isinstance(
                     row["edges"], list) else (row["input_n"], row["input_edges"])
-                yield n, edges, f"validation/lower-bound/{checker} {name}"
+                screen = row.get("method") or row.get("certificate", {}).get("rule")
+                yield n, edges, f"validation/lower-bound/{checker} {name}" + (f" [{screen}]" if screen else "")
 
 
 def known_exclusions():
