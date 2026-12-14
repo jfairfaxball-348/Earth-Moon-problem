@@ -13,3 +13,5 @@ Latest cyclic-clause continuation: [native rings, fixed-ownership augmentation b
 [Twenty-two identifications are necessary](2026-12-13-hajos-four/COST.md). A constructible graph with a biplanar edge deletion needs at least ten elementary pair identifications. This strengthens the earlier counts of seven and sixteen without using the four-join census.
 
 [Only the chain remains at four joins](2026-12-13-hajos-leaf/README.md). A biplanar construction with nine joins would have to join two five-leaf chains. The [sharp deficit bound](2026-12-13-hajos-leaf/DEFICIT.md) gives at most 6n−14 edges when a frame has exterior contacts only at one gap and two other sites, or 6n−15 when only the four tips have contacts.
+
+[Two marks reach the two-join prefix](2026-12-14-hajos-chain/README.md). In a four-join chain with a biplanar one-edge deletion, that edge and the last inner mark must both occur in the projected two-join graph. The [all-order counting result](2026-12-14-hajos-chain/COST.md) raises the minimum identification costs to 11 for a parent with a biplanar one-edge deletion and 24 for a biplanar construction.
