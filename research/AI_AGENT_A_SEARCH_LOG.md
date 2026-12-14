@@ -144927,3 +144927,156 @@ I|kwer1pECJ2aaQ9X3|Q4Se6opxEKNj&6^y*&%i+qZrHY;u5(jhi-S`2xbulJ-0u`3(O+}%#m&1^C*Ql
 0*S_BW5q$cM@aZfVCf?5uVJT{v#RwlcHb3ca&Wddh^@j`eVp?{`WrB<ygJY05yR9geb<fA`P3fBp-D?_ksbl>h(
 
 ```
+
+### Two real body comparisons reduce ten singleton modes to one
+
+On the seven-selector Lunar body, either literal comparison 0–3 or 1–4 would reduce the projected support set to 167 and kill nine singleton modes. Neither is a valid direct addition: each creates a literal K9 with the universal inlet and its indicated old clique. The useful alternative is the pair **2–5 and 2–6**: it has the same singleton effect without either of those clique completions.
+
+I drew both comparisons on one page of a differently mounted seven-selector chart, trading away the old spokes **2–21, 2–24, 2–25** while retaining the full eight-chromatic body, all inlet edges and the real selector K7. The resulting **27/148** graph has an exact leftover-colour projection of **195** supports; only **{5}** is now a singleton. All 195 are checked in the complete independent projection, and a literal full nine-colouring survives.
+
+This does **not** reduce the minimum size of a set guaranteed to meet every leftover class. The singleton {5} and nine disjoint checked pair supports give a lower bound of ten contacts. The improvement is freedom of placement: both the old wing **{0,…,9}** and the disjoint wing **{10,…,18} plus 5** independently meet every support. The next construction can seat separate restraints on those wings and handle the exceptional real site 5, rather than ask one terminal to touch the old unique set of ten sites.
+
+Separately, two fixed-drawing exchanges let two disjoint adjacent receiver pairs coexist in physical **31/173** and **31/174** charts. Each pair has an old word that it alone blocks while the other extends. Both graphs retain proper nine-colourings; the new openings also admit additional old-word modes, so these coupled graphs do not yet improve the bound.
+
+Replay the Python and data blocks below with `python -S replay_lunar_growth_1783.py lunar_growth_1783.b85 B1325 B-LUNAR | ./lunarcheck1745`, using the C++ checker from the preceding handoff. The first two singleton-target tests are colour tests only; their literal K9 certificates explain why they are not biplanar candidates. Lower bound remains 9.
+
+```python
+"""Rotation and witness replay, then full support test protocol for lunarcheck1745."""
+import sys,json,base64,gzip,itertools as I,runpy
+from pathlib import Path
+D=json.loads(gzip.decompress(base64.b85decode(''.join(Path(sys.argv[1]).read_text().split()))))
+Q=runpy.run_path(str(Path(sys.argv[2])/'replay.py'));p=Path(sys.argv[3]);sys.path.insert(0,str(p));C=runpy.run_path(str(p/'replay.py'))
+g=D['base'];F,_=Q['draw'](g);T=g['selectors'];root=g['inlet'];U=sorted(set(range(27))-{root,*T});cases=[]
+def prepare(n,E,sets):
+    C['coverage'](U,{f for f in E if set(f)<=set(U)})
+    assert all((min(root,u),max(root,u))in E for u in U+T)
+    assert set(I.combinations(T,2))<=E
+    cases.append((n,E,sets))
+for b in D['receivers']:
+    H,_=Q['draw'](b['graph']);n=b['graph']['n'];z=b['graph']
+    wset=[z['blocked']]if n==30 else z['strict']
+    J={f for f in H if f[0]>=27}
+    if n==30:assert len(J)==2 and len(set.union(*map(set,J)))==3
+    else:assert J=={(27,28),(29,30)}
+    for i,w in enumerate(wset):
+        Q['proper']({f for f in H if f[1]<27},27,w,9)
+        L={u:set(range(9))-{w[a]for a,v in H if v==u and a<27}for u in range(27,n)}
+        def ok(S):
+            for x in I.product(*(L[v]for v in S)):
+                d=dict(zip(S,x))
+                if all(a not in d or c not in d or d[a]!=d[c]for a,c in J):return True
+            return False
+        if n==30:
+            assert not ok([27,28,29])and all(ok(S)for S in I.combinations([27,28,29],2))
+        else:
+            A,B=([27,28],[29,30])if i==0 else ([29,30],[27,28])
+            assert not ok(A)and ok(B)and all(L)
+    C['coverage'](U,{f for f in H if set(f)<=set(U)})
+    print('strict native receivers',n,len(H),file=sys.stderr)
+for b in D['native_comparisons']:
+    g=b['graph'];E,P=Q['draw'](g);S={tuple(c)for c in b['projection']}
+    assert {(2,5),(2,6)}<=E and g['n']==27 and [c for c in S if len(c)==1]==[(5,)]
+    L=[(5,),(0,10),(1,11),(2,12),(3,13),(4,14),(6,16),(7,15),(8,18),(9,17)]
+    assert set(L)<=S and sum(map(len,L))==len(set().union(*map(set,L)))
+    A=set(range(10));B={5,*range(10,19)}
+    assert all(A.intersection(c) and B.intersection(c) for c in S)
+    prepare(27,E,b['projection'])
+    print('native comparison pair',len(E),len(S),'one singleton and exact ten-contact minimum',file=sys.stderr)
+for b in D['targets']:
+    extra={tuple(e)for e in b['added']};E=F|extra
+    if len(extra)==1:
+        K=b['clique'];assert len(set(K))==9 and set(I.combinations(sorted(K),2))<=E
+    prepare(27,E,b['projection'])
+    assert [a for a in b['projection']if len(a)==1]==[[5]]
+    print('abstract target',sorted(extra),len(b['projection']),'singleton 5 only',file=sys.stderr)
+print(len(cases))
+for n,E,l in cases:
+    print(n,len(E),len(l))
+    for a,b in sorted(E):print(a,b)
+    print(*T,root);print(*U)
+    print(*(sum(1<<u for u in s)for s in l))
+
+```
+
+```text
+ABzY8000000t4+`+mhZU5`LGt=0Y?`Kwc%~N;&paGP{n)JGQg6mGZl<=mRte&42J5?f+s#{}Mug=%$<R6Z6m2?{7a}U;XmW)yJz}
+AegJ`_kUb}zWU|YUngVVnDyxKIOB1_W58p?W5T1Q1Yk|9q2r9l1&;xb5swLvcn27V$AHI(M>@}!!BUdTa##~*NM7(5@EGx!@MtN4
+oY!Msk9j@j^_bUVUQc;vygcLO886R<&fAF+O9@coDDjlclu!|t%CJ-jmkxA0(0y311s}HH!xntlLM1J9(?T7&NN&i*2h1KYd!T&L
+(2;-OO^F_#=%k&f`Z@KS&YUis22LZVd>>ZWT55MrXHFMR1E-PGL@A8{ppMGv%;~~u;52fYC<V@sZMOW*t>bz-
+F2`{>j>~ae4!?NoIiKfzp7VLm$1mOTJG1=KEWb57m+RDynd>prORx*)UpPO%u{Fi_oKtK^;OqRREWae13{0F_PJvU$spoX&G(Q(6
+Rt45E;P;bL&*{u5=I8g2Q^%?2bmkQEalZriJ8-|}6tA-
+;<#gs0&wKvu`8W2@8*}yPEnAObJ{Dyx;6BT6w9*eWylVAGo$poTkp>TScA%}hYATvZ4OU7xAE|6{q$~qv2zt=pGnkiS2J2vOx}Cw
+eH|Ux{)(nzW=q8iUParaL95F+*rr)NGooDNt8f&c#v)EvpwpJCBts(Uz!+DQkJk}r{GJwmDp*zyRwT7%WU;_gM$`I`uo`He+E`ve
+_WVIl7w_nhHWaTjn8j)yLGh#@mb4FX{*7cp6#3mw{Xn44-
+R%89KHZ2#BRo&!vu3f#}nHyk41=edOw`|RwOs?8m3o!|i4cKa<)@QHQ#jwKX^2r>ahUM~RQ<OI5N6bZ&XCvyBhoLDt>dHhl=W_Ev
+G-wzwzoV`}O*A}Ss2y{)9TuAusGyuX+m~DvDy9MKDDGU;T^?HaEWj*eKNm9<ONsT6H<A^5tzB*(8)dW+*iV*CU;dr%nNh=6ja$3R
+*TH01m)7nioy`Mn%>t-!Se1z_0QOI0-
+z<nHXLG;%wT21r!74a17HcN#Y8ksBzgH{sCtzo(@jhdd@h#_vi8>}MK$JS`g~9%^Jls%KO;KczofNS9>7uJX(1I7G`B?d6=*80nv
+s%ElIbrRK^_hkq?F?!?*4Sdvq9LMW4qqOSdCoZ<z6Fb?XRL?VOOJ)oFtA3{7R?JjAc+ye@|LQ-4(|fg!T;Xgy-
+%waPTciNR;{cbs8LxN^50tT^~`F=`5awet9bSK`os0RFSmEu6X1#h_dF@Oxw`rI;d)i{wS%tSef@$i!@|=~9(cJH?{2?-T(f-
+q`r(6VqLk$lrM!$NW!iW_mnh|lqm=2GN&b<el%u1QLs7||^UymD=ve-I(Z-&-y|`#&dVpwSG<der#U-
+lvp`(hU48lu@8m4E78m5Pf8ipZ*#iyJcH0(wUmk8kzBZN_SuoD{`4h&ou2jsz=domV3Ka@BCFcO$fivq?WfV6=J9S<UlljD66!Ti
+!9f~oN>{3S5>xdMY15D?gIo_0?d7#s`;_5y)^zDG@XC`bP|oxJ$_PwVgNG2t)%{AvFD1NiYr*@?&U=Sjbh@ZUZ8?=*xiF8rPgU;O
+v#ypy(w`+lGA-nj0sz*RrdPj}i+=W+i$t~&eJy|=z`)$OjU-
+a6+Vm*8pSlQSL+=|Uc_=#C%ln(z7LIMfUqqYM+=<Bj|0@y2TvkMzt>aLHesFMgU6{=<9Upl8RQ)cZbd7XDtZT5H>px|N>Br#|RR|
+8QRP#cMv~HTU-6Ilbl+_4KfJyqLLlj|aZ-`L6Mg>KQAyc*iGx9X>F;P#^d>2bjIu-U05s-@V1?r7T7-
+*n5C96^pex=<SYOU8^c)m7BXH?-$oPy6)oWKAxldl0Dof^la-
+`R5RI2^KcJ&wkLYDn;Ft_$oZprtdHWVKDCQFbWJZV=^>YNPq81=H9glQwKD5IzU%pre&=I2ohNvlC%c=kz{6x0?06^hxjamKpp}4
+(hL41Ot$X>V_54QeVfOp}e0#U%0CV-{&FA&<|H#W@bDjm7Vv6o!-
+IT}ZlAV{<Z(RzR+84idX5s{`(>kP7uib`@=5JgS!0LU*Z|3Uu!~5TU|8V>6-`DT4NMc}<ip|(f#MjP8dfhWVE}P%s?Grw?-
+i`x|YYKQaa_`S?cAjsW=L0u})Hz^tCv?kKdA|t9Pg~GV<RbDhKUaDz*C+e?HWzYt{qFka?`wQ#|6KiX_x97D?36ou1{(|_8!bTNG
+if}@P1STkIxcXA*nds3mZGhgL*<NO$6Oxd>(6Zj4WZbxEbf^!NS#%KR16!Wv%fKc@bW%0DR!5ffd%Ia2`#V}9C>Ou=g4O%5C=wfZ
+64cMv9ho+v-
+wOOJY!=Eu~^&Q(n2`N(7Ne(6Pxos2ImZLkZla@`Z!46^@R$cQndhAF0%hl1(K$tLE8IB1v@@ZoCtUEtHeo?RM(*%Dl#9Hmivz>Za
+4{?7`*GSeNEzd(fff9Nb<nhiALgvBIYDB#GTk(MeSa4xoH!`JThf$rh3j)gFGJCC~o5XgWtg~REEU+?9lT$EN~R}N6HZ?N9*h-
+s$8NhiL!h*_%%_fXD=04zW?+k1FHY2O9YNy%F#;&p7WpZCA~x_eBMnD0g6TLr!&8-
+x2fJQQ7q39Sific@*b!j!0&VS!&!cBn=kVD{qXm8m?oLd$QruoslK5RTcwTEA&c}7w7TBV!~-
+AicebUmCPOo_XEEjzEko=y{;2hut;QCOymuP_(ZEBRc8_K~{<Z)z*T(x7iu7a(VK7UElb4FxxvE<@($mdw<w(rQ<1Zi;Gygze@{G
+;#0p{P?=JVYB1I{puN0>ncFL?|(<x6KMQMA_-
+DvW7$+-vbSf=yrUZr)+|Y0(|E7}rqn>hTC1<a!MEyOPMzmgfh|<Jm)>I5>yFeYj$Ad-INsIWJ!4rDamFR2EigQ7JEi;w4_%o_RTH
+_nWbqzO~BH_outte_g-
+(a&!9;+c}Y5PNaB}@Brp?DrdZwC|F_vsvz;HB#V^7XBJ5~WC~TFGC887$FPv3kRov6q#~TSdV#YlA!w0>`W#x7v>?p^sXnj7fi#b
+_oN7!nk);_16DJ8@O@{L($(<wz3tU-
+{212c@TxNk2SuB&piQr2sthB<)g({R+Xw}QBXM>yyat94MT17BL;Kj5e@FXX59i8Na!~Y~%QoTu51|%uPgeq{JB1B4L`ZQkZ<mEz
+CmnPNBPKGk7LFGn|r2tPePgR~2gcECuP&6l0A(2>wsR~Yud_&1@C+TGJd-!(|_(m3zWGf|d6(b3p@SC(eKL;s--ZUqnyyqYlr`U?
+~7eSmD5lSLU942Vd@+=&rAwg;!YIpEjd63HE1IU4}?5~o$Y0JBa@)9`0kJ73rh44(zu49zvbMzUde(ZHbX;YN$h|*lX!^$02I>=H
+7S!t1#p0c%RR{F-
+)zOnKwI#;r@+R}B(#HWHhg?}${6Nq4GtrQb%eie+^R9mc`RmRaa_R%&L)GEVki!HXwhFfLERY|&>Dpv{AowYoXN~(-
+hl@=w}yKVC%(ka!-
+scGe;+BK;bOr?#JYNMWRCiOH`W<6i$$f)d1m4cF&B1iSaTBG`8Xl)l`;fs_=8<<%Nh4?fJmcfpNp0Y^QNZ_k1;B!degcp00l%3>R
+EI4^Ob_ku}Tgz{iHPwqr)ukBVB28sdozzr3l^J)EX|-
+P0velDikwr?Xq@>D9DsPotBe%KQYqcG&xkKk~O7*o!U(2Jj<syY6#??G5a00xjD~T6@Z<R$~!^_yRn(e87y}Sex_-UMYxrM8hq{v
+d^B3P>`WJ{f_s+KOc$VIZM-d5F_<ya)KYQDHJzSt38?1)#E$QP^Um8I~?K6zygePa!MV-
+3Bsd%jphuPmTf_L6%BRL?+Zw@6Ux52^=1^+0{YQ2GK?UliHuK>(#UK=nJQ8iJ}hl=gsXC8(Z(re~n(nR2Z@%QbiC{3Ng8$OGVim9
+wye{bhLJ0Q^UI&t^NhUGz^we`m6152AjAiaZR7HViSpXwHWH;yuV;EZ`pmQ}I8hm@t%Cwuzw#^<MlBp}htHq=h{Yl0`;e&*fPVMh
+FEDWC#$^wCUBMfQ|s{*8l<L?o~jpO~{$yWsXO|0MiHw498-
+CmRFq`n%fuzjA!i`aV!$}oDkqH_LmMre_;Uqg%^qdJ{?K;#Ug&;F%Z9(g7h&u@sbd~xU=LP_0l)1(X$|dgWWaKBO`!e7YIDo(2Q_
+Ewj!q?f9Eo@&p`UZDM;Uu2%l)sF&eRt_^FX9BNO}k2*!AsY7b4RJbR7+!T7!0@xioHXPS6mZuyyT!5;+=oDdOoh`j;1mk05{{Hw<
+U2@9N%*y<D>7z!Tfwk16n9=MdRI~aAhOb)LQ`r|-
+?1=?sAJGHb~>}r>~x;3w<!!O3GbD@zc>=EUcz#3AFRmIp2&Ed<PxW#)E#*#$vRfrAX;s-
+d3fJu7AQp@d?(W)k>wM1RbrGi0vp;E1q`oYR(yH44IbsO}cK^CV9DY^#LED&SC9-
+#`p!B7jPs=!orE{*|Kjik2lYLBCW2=axj;7A31QfQNgwisn<!KMOuawS7;lS0W#=8~giY|+vlWt%#%%vKbwqNPz#%vj;fxB)bw3O
+)YW!=NCrDgUY*O$Ek+24fopSAG}Rl`FJJB}a%t*x&;#IxtnCMI1^}Fo{MS!WC8_9Az)0G=@Q<AbYWc2)R`aekg9B{N~Cu;G@jHBY
+Y9Yuwp?IZHHe5xs73GGU5e%UKAwgI{45E9@&701~$-
+tp#wBR0SbE%GK!Eo%(2H9QwNAHLwpN{Sk^Sax<+i1IKauq$emS^S2A?JYQ18Eti>I^z#a;?&spg?GJAX%;jFlh(=s)DnZlm|Rilo
+2QyvW>aJx&R8%mBFLZ?<qFo0h*bUO_}*)5E#L14`_8G+M5l^K;h0-
+!bMtXV9!k@XcB@_bDpZGHovDNrmLjh2Cl4dj;OSC5W`1CZU)A#(+9<4TLzVsdVSwQTSqjsM8ByTyy*0QCW*<q@_NhPaW&wkC!BOe
+4gr!NGK0Z6mt@hNbbaFvQ;622u1w<gg9}uLfI>T8@yuI7Bs<A!<1dkw%S?wrD7HzXmvIDd)|%HB|WW_U@1CFZ4Ct+xPGB)4cpF3?
+n|={O9X6eydkM^UDZVj{G{uf5$2B?6%!l0B9Qpo3Q{Yr*FMbP(DED=HID_2_`*d*p5r0k=71yl^kAs!Qy`eJ<|`O8Qb$c?8a7hpf
+Ysh)>eX|Q)g!F5!r@O72C*V8?3lJLZ9sscGxJCo|3%w9F<3<iGQ&VgZl8q_3lJ(jeQ>gG#1MB2DkdJOYf974pKvmYa=PAeU+9g)M
++Se;Ppl2^xAnWp+xcU8oDg>ak1@KR?0R(W4i0y@2lrsi8P@)k&1q(gFaWCx1QVSbugyvxT~{W4ICC76j^aUH=*aEX-c-
+4>=$hbp)uNp^DDoW8kJQ>-n5DRt4Gi{2HNhINU@x7b>a;r09rJ)QJ8^k=-
+&94w(&`#HvQ1doU!EaHH53NQK*qes!IquR(I8f?p+*T!`_CV;i}J3iM5M_!pN&AGr_9I-ArI#*-
+S88M{=z@ZZ}NBj^P6vw?w<!UWdO^6RHLsw*BnWQdu0-
+Yi+Iup|*=6yk03%exTFttkAy~y`XZLdiJND%S>>Y3C@@a>NZ+>KDb!_i}infLCMcP6%|-a<4LZr|Mm-aUVp--
+mW!O`jSFV5=+A;K!Omrhd(l(eI)QzB`{m~EyyMnipWfcxe7^m--CGJm<(4BV4@{0irZJP37TK`~cd8=>l!;7P3GyG*Xm6;+Fu%HR
+u4!{z*`;#kZIEa;Jpf`4U<b{H2JnpBfr*&z#6ro0YA?JXgPd`2bz?((6GApYUii$64&;*0ih%?~nnz+1@y<;lH8D>egnklvZ$Bxl
+?C&=V1q$1{@IR)L-Tjb%&%F1U$v~b+<wDypv~oKMnM{c2$SyAb9<-
+3eEq=Sr|1<_U3?9EXn1!d7$<M^?BGxxkim;c<4g`jnKSYD}!Usn|7(qznNM>THn@zk`0Wr66-!&uD>~>#0s2k=H37qaG-
+t=7e(Tl=QLMFHnyi+B0Lm@;nzgsxl%(Z6DBa_1g1a!ni$4!)k$&-*k5^1Y8B$>?e-
+f1^KvWddS!NFVDJgyLch<y%ak1%TrE5|bBpZ;kg(#h+#)TtwqTPFQ6g}ZD7{Xm<*KGQ${YRQSqkN3~Ncq@Fe3nwxR5B}3%TN#9h_
+YgU6uUQbP;N^b-KkNSj-rG>=5F>Dp0Z7ERH!pU}_SgCkLPrMe@()4}{DV-Xe9yg+`@PD0$gV%ow;9j2%i5l?=o#zGnmx2_aQXMfc
+w6BR2j=e1$nW)KS0RwVf!V(c?&eFI-^Mrfe^Shqw~zml;_mvd+rMQ!PX9wwY~Gq-
+v|RV?vPO4Vqr0rpUDoI>Yjl@2x>vbI_wD~6UlnGpm;e9
+
+```
