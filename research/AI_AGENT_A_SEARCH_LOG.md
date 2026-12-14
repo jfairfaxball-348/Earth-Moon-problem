@@ -137239,3 +137239,93 @@ sqn9/zZ5jDNVrzlmLHvf5I9byfca5r1G+UQpSTLUz+WS5z2VI5FIBWPGL/GUkiR2Cdz1e3zUNF8/
 Yx12Ykip+nU+jzk+GGa/RZjvmfxfWJiXSBgR5uMY5v3ThvlnEtqeV0z7MmE+/Z9h/vpfuQ6q02kj
 AAA=
 ```
+
+### Alternate active half and two exact surviving choices
+
+A **24/125** native half replaces the eight-site odd-rim donor by the nine-site K2 joined to the Hajós sum of two K4's. The donor has 26 edges, requires six colours with no K6, and the first selector is fully mounted and active in both checked layers (61+64 edges). The whole graph still admits nine colours. This is a second genuinely different native rank-six body with a complete first demand, not a claim about a second mounted selector.
+
+In the odd-rim half, two real comparison additions give a **23/120** native board. Exact contraction tests show that in every ordinary nine-colouring the second probe must match one of just two actual adjacent labels, 7 or 8. Both are attainable. To see completeness, the active first probe, six donor hues and two bank hues together use the entire nine-colour palette; the second probe can only match an uncontacted bank/donor label. The checker exhausts those four alternatives, not sampled words. Adding the two literal remaining comparisons would give exact ten but is excluded by the checked K9-linking obstruction; alternatives should change the second demand rather than redraw that graph.
+
+Use the preceding checkers saved as `replay_constructive_bridges_2382.py` and `replay_activated_half_2398.py`; the two short verification routines below and the packet check the donor, both native rotations, activated selector, and exact two-choice scope.
+
+```python
+"""Standard-library verification of two effective alternatives on the activated half."""
+import json,sys
+from replay_activated_half_2398 import verify as verify_half
+from replay_constructive_bridges_2382 import geom,proper,e,colourable
+
+def verify(a,d):
+ verify_half(a);E,_=geom(d);n=d['n'];proper(E,n,d['word9'],9)
+ X=set(map(tuple,a['edges']))
+ assert X<=E and n==a['n'] and d['heads']==a['heads']
+ q,h=a['heads']
+ F=[u for u in a['bank']+a['donor']if e(u,h)not in X]
+ assert sorted(d['alternatives'])==sorted(F)
+ possible=[]
+ for u in F:
+  V=[v for v in range(n)if v!=h];J={a:b for b,a in enumerate(V)};J[h]=J[u]
+  G={e(J[a],J[b])for a,b in E}
+  if any(a==b for a,b in G):continue
+  if colourable(range(n-1),G,9):possible.append(u)
+ assert sorted(possible)==sorted(d["live"]) and len(possible)==2 and e(*possible)in E
+ return n,len(E),F,possible
+
+"""Verify the alternate activated rank-six half and the exact two-mode chart."""
+import json,sys
+from replay_constructive_bridges_2382 import geom,proper,K,e,join,template,colourable
+
+def lifted(d):
+ E,P=geom(d);proper(E,d['n'],d['word9'],9)
+ Z=d['donor'];B=d['bank'];q,h=d['heads'];N=d['open_names']
+ assert Z==list(range(9))and len(B)==2 and len(N)==2
+ C=[0,1];A=[2,3,4,5];X=[2,6,7,8];G=(K(A)-{(2,3)})|(K(X)-{(2,6)})|{(3,6)}|{(0,1)}|join(C,range(2,9))
+ assert {g for g in E if set(g)<=set(Z)}==G
+ assert not colourable(Z,G,5)
+ assert K(B)|join(B,Z)|{e(q,h)}<=E
+ M={a:13+a for a in range(11)}|{11:q};S={a for a in M if M[a]in N}
+ assert S=={0,5}
+ assert {e(M[a],M[b])for a,b in template(S)}=={e for e in E if set(e)<=set(M.values())}
+ assert all(e(q,b)in E or all(e(a,b)in E for a in N)for b in B)
+ assert all(e(q,u)in E or all(e(a,u)in E for a in N)for u in Z)
+ return d['n'],len(E),len(G),[len(W)for W in P]
+if __name__=='__main__':
+ A=json.load(open(sys.argv[1]))
+ print('activated lifted half',lifted(A[0]))
+ print('two effective modes',verify(*A[1]))
+```
+
+```text
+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
+AA==
+```
