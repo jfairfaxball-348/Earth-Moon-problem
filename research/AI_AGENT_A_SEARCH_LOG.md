@@ -138591,3 +138591,16 @@ uOJcAYD3<7jnsMvLQQJDLsm_0y+cOriuDd#>or%ccUW7mxo*8%cJOuU9jZvg_0~I7kceqD16h~ekExZ}
 ```
 
 A forced-edge-and-third-vertex maximum-closure screen gives maximum induced `e(S)-6|S|` of −12, −12 and −13 in the package order (over |S| ≥ 3). Thus none is rejected by hereditary Euler alone. This is not a planarity certificate.
+
+### Correction and design constraint: the compact folded probe feedback is nonbiplanar
+
+The preceding exact-ten targets now have an ownership-independent geometric exclusion. It uses the [at-most-16 equality-gadget theorem, Paper 97 v3, Corollary 3](https://rstation.ai/problems/earth_moon/papers/97), not a timeout or an edge-placement ratio.
+
+Let the reader wing consist of a seven-chromatic graph on at most thirteen sites joined to three sites x,a,b, with ab present and xa,xb absent. Adding xa forces x and b to match in every nine-colouring: otherwise all three boundary colours are distinct and the entire reader has only six available colours. Equivalently, adding both missing edges yields a 10-chromatic graph. Therefore the wing with xa restored is not biplanar by the quoted theorem; the same holds with xb restored.
+
+Suppose any larger graph glues this wing to a host intersecting it in exactly x,a,b and the shared edge ab, with no other crossing contacts. In either planar sheet of a hypothetical split, a host path from x to either a or b has a first encounter with the other two ports. It would restore the corresponding missing wing edge by reducing the exterior path, contradicting that augmented wing's nonbiplanarity. Hence in **each host sheet** x lies in a different component from both a and b.
+
+If the host has N vertices, a disconnected sheet has at most 3N−9 edges. If x has any neighbour on that sheet, its component has at least two vertices and the remainder contains both a and b; it then has at most 3N−11 edges (bound the two sides separately; equality needs component sizes 2 and N−2 here). The host has nonzero x-degree, so the two sheets together have at most **6N−20** edges, or **6N−22** if x is active on both. Our folded hosts have N=24 and 127 or 128 edges, above 124. This proves all three 33-site targets nonbiplanar. It also closes the 37-site versions with 13-site, 41-edge seven-critical Hajós/Ore readers on the same hosts: the new wings still fall within the cited 16-site theorem. Their ten-colour words and checks remain valid; they are not open placement jobs.
+
+The construction constraint is positive and quantitative: design a **sparser** rank-nine host with the two residue readers already in genuine separate components from the common probe on both sheets, share real interior sites of host and wing instead of this exact three-site interface, or use a larger reader whose two single returns are not protected by the at-most-16 theorem. Simply resplitting the compact host or exchanging one small rank-seven wing cannot work. The native, unfurled 25-site two-test boards remain valid.
+
