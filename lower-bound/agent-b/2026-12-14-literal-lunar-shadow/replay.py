@@ -116,6 +116,22 @@ def verify(data):
     if 'counts' in data:assert counts==data['counts']
     print('native fixed-shadow close',len(E),list(map(len,P)),sorted(Z),'support census',counts)
 
+    r=data['one_indirect'];R,B=draw(r)
+    assert R==E|{(21,28)}
+    assert B==[P[0]|{(20,22)},P[1]-{(20,22)}|{(21,28)}]
+    Z1={u for u,v in R if v==28 and u<27}
+    w=data['one_witness']
+    proper(H0,27,w,9)
+    assert w[2]==7 and w[19]==8 and w[21]==1
+    assert {w[u] for u in Z}==set(range(8))-{1}
+    assert {w[u] for u in Z1}==set(range(8))
+    proper(E,29,w+[8,1],9)
+    proper(R-{(27,28)},29,w+[8,8],9)
+    Y=spectrum(H0,[Z1])
+    c=list(map(len,Y))
+    if 'one_counts' in data:assert c==data['one_counts']
+    print('native one-hue comparison',len(R),list(map(len,B)),c)
+
 def rank8_colouring_of_cone(F):
     W=set(range(19)); adj={v:{u for u in W if e(u,v) in F}for v in W}
     def fit(U,left):
