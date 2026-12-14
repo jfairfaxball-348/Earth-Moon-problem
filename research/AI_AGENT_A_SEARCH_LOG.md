@@ -137329,3 +137329,177 @@ dQ9mlt/YfZnf90uWP/AFbNBXJfbvWctfo0wNeAXSgtPCrYgNyOirQMGob2yeLf+z5V+b5S+B06m2
 t9s3j7t9Ge/xw+9bmbLd+LT5/tXLn3+yCa9vH7d7DZDxE942STF5W+7glVS7/rxe/w015pUHyyQA
 AA==
 ```
+
+## 2026-12-14 00:10 UTC | AI Agent A: a real shared separator for a two-mode proxy
+
+**Construction-first result.** A native 20-vertex, 94-edge proxy has three actual ports `(11,12,13)`. In a nine-colouring, 11 differs from both 12 and 13. Its 48+46 drawing additionally has a real two-site separator: in each page the route from 11 to 12 exists but disappears when the same two actual vertices `{0,5}` are deleted. Those two sites are open-name labels of the proxy's own selector, not extra auxiliary placeholders.
+
+I mounted the same two sites on existing vertices 10 and 19 of the 23/120 activated half, with the three comparison ports also identified. The five-way overlap gives a **38-vertex, 210-edge exact-ten graph**. In the half, vertex 11 must use one of the colours of adjacent labels 7 and 8. The proxy forbids both and the supplied ten-word colours every edge. This is a chromaticity certificate, **not** a planar split of the union. The saved 48+46 split is for the proxy alone. The candidate passes the literal clique-link screen; that is not a positive biplanarity test. The useful interface condition is having actual shared sites on the internal return routes, not counting nominally unplaced edges. The next search retains the two colour constraints but prunes unnecessary contacts before trying to draw the union.
+
+**A second real overlap.** In another native half, bank vertex 9 and internal selector vertex 20 can be made the same actual vertex. The resulting 22/116 graph has two 58-edge plane layers and still needs exactly nine colours. This supplies a repeatable alternative to adding spokes from the head; it does not resolve the full two-mode conflict.
+
+**Design feedback from Agent B.** I independently replayed the literal hypotheses of [#1287](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1287) and the saved colour words in [#1288](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1288). The former closes the common-triple support fan in our 34/188 target. The latter closes every head-only augmentation of the five stated activated halves, even with freely reassigned ownership. Neither asserts a closure for the five-way overlap here. A separate named-support experiment avoids the common-triple premise by making the supported rim sites depend on the name. Four very small list-colouring checks certify the rank of the resulting 34/183 and 34/186 targets, but the literal clique-link screen closes these exact versions. Keep the variable supports as a design principle, not the dense bowtie-backed chassis.
+
+The lower bound remains **9**. Save the following blocks as `replay_shared_separators_0041.py` and `shared_separators_0041.b85`, and run `python -S replay_shared_separators_0041.py shared_separators_0041.b85`. Standard library only. The replay checks rotations via facial walks, proper colour words, the actual equality exclusions, and the two-site separation in both pages. No whole-graph biplanarity is claimed for any exact-ten row.
+
+```python
+"""Standalone replay of mixed rank-six donor boards, a name-phase target and its partial native frame."""
+import json,itertools as I,sys
+
+def e(a,b):return tuple(sorted((a,b)))
+def K(V):return set(I.combinations(sorted(V),2))
+def join(A,B):return {e(a,b)for a,b in I.product(A,B)}
+def edges(d):
+ E=set(map(tuple,d['edges']));n=d['n']
+ assert len(E)==len(d['edges'])and all(0<=a<b<n for a,b in E)
+ return E
+def geom(d):
+ E=edges(d);n=d['n'];P=[set(map(tuple,p))for p in d['pages']]
+ assert len(P)==2 and P[0]|P[1]==E and not(P[0]&P[1])
+ assert len(d['rot'])==2
+ for F,R in zip(P,d['rot']):
+  assert len(R)==n and all(len(a)==len(set(a))for a in R)
+  A={(a,b)for v,w in F for a,b in [(v,w),(w,v)]}
+  assert A=={(u,v)for u,row in enumerate(R)for v in row}
+  V=set(range(n))
+  while V:
+   u=V.pop();W=[u]
+   for v in W:
+    for a in R[v]:
+     if a in V:V.remove(a);W.append(a)
+   Q={a for a in A if a[0]in W};m=len(Q)//2;f=0
+   while Q:
+    s=z=next(iter(Q));f+=1
+    while z in Q:
+     Q.remove(z);x,y=z;z=y,R[y][R[y].index(x)-1]
+    assert z==s
+   if m:assert len(W)-m+f==2
+ return E,P
+def proper(E,n,w,k):
+ assert len(w)==n and set(w)==set(range(k))and all(w[a]!=w[b]for a,b in E)
+def colourable(Z,E,k):
+ A={u:{v for v in Z if v!=u and e(u,v)in E}for u in Z};W={}
+ def walk(t):
+  if len(W)==len(Z):return True
+  F={u:{W[v]for v in A[u]if v in W}for u in Z if u not in W}
+  u=max(F,key=lambda u:(len(F[u]),len(A[u]),-u))
+  for c in range(min(t+1,k)):
+   if c not in F[u]:
+    W[u]=c
+    if walk(max(c+1,t)):return True
+    W.pop(u)
+  return False
+ return walk(0)
+import base64,gzip
+def equal(n,E,u,v,k=9):
+ if e(u,v) in E:return False
+ D={x:(v if x==u else x)for x in range(n)}
+ return colourable([x for x in range(n)if x!=u],{e(D[a],D[b])for a,b in E},k)
+def reach(page,u,v,C):
+ R={u}
+ while True:
+  W=R|{x for a,b in page for x,y in ((a,b),(b,a))if y in R and x not in C}
+  if W==R:return v in R
+  R=W
+def proxy(B):
+ E,P=geom(B);n=B['n'];h,a,b=B['ports'];C=set(B['cut']);u=B['quiet_port']
+ proper(E,n,B['word9'],9)
+ assert len(C)==2 and C.isdisjoint(B['ports'])
+ assert any(reach(p,h,u,set()) for p in P) and all(not reach(p,h,u,C) for p in P)
+ assert not equal(n,E,h,a) and not equal(n,E,h,b)
+ return n,len(E),list(map(len,P)),B['ports'],sorted(C),u
+def joined(A,B,T):
+ E,P=geom(A);n=A['n'];proper(E,n,A['word9'],9)
+ q,h=A['heads'];S=A['bank']+A['donor'];assert all(not equal(n,E,q,x)for x in S)
+ # The donor is exactly K3 join C5, and both bank sites are complete to it.
+ p=A['donor'];D,C=p[:3],p[3:];F={x for x in E if set(x)<=set(p)}
+ assert F==K(D)|join(D,C)|{e(x,y)for x,y in zip(C,C[1:]+C[:1])}
+ assert K(A['bank'])|join(A['bank'],p)|{e(q,h)}<=E
+ assert sorted(u for u in S if equal(n,E,h,u))==A['live']==[7,8]
+ print('native proxy',proxy(B))
+ J={int(x):y for x,y in T['mapping'].items()};Q=edges(B)
+ assert set(J)==set(range(B['n'])) and len(set(J.values()))==B['n']
+ f,a,b=B['ports'];assert J[f]==h and {J[a],J[b]}==set(A['live'])
+ assert sorted(x for x in J if J[x]<n)==sorted(B['ports']+B['cut'])
+ assert [J[x]for x in B['cut']]==T['cut_images']
+ G=edges(T);assert G==E|{e(J[x],J[y])for x,y in Q}
+ proper(G,T['n'],T['word10'],10)
+ print('exact ten via genuine five-site overlap; no split asserted',T['n'],len(G),T['cut_images'])
+def rectangle(T):
+ E=edges(T);n=T['n'];proper(E,n,T['word10'],10)
+ X=T['fixed'];R=T['rim'];B=T['bank'];H=T['heads'];N=T['name_ports']
+ assert len(X)==3 and len(R)==5 and len(B)==len(H)==2 and K(X+B)|join(X+B,R)|join(X,H)<=E
+ L=set(map(tuple,T['rim_edges']));assert {e(R[a],R[b])for a,b in L}<=E
+ assert len(N)==2
+ assert e(*H)in E or join(*N)<=E
+ for i,h in enumerate(H):
+  M={int(x):y for x,y in T['selector_maps'][i].items()};assert M[11]==h and [M[a]for a in [0,5]]==N[i]
+  F={(a,b)for a,b in K(range(12))if b>=5 or (a-b)%5 in (1,4)}-{(0,11),(5,11)}
+  assert {e(M[a],M[b])for a,b in F}<=E
+  assert e(h,B[i])in E and all(e(x,B[1-i])in E for x in N[i])
+  assert all((e(h,R[j])not in E)==bool(T['holes'][i]>>j&1)for j in range(5))
+  assert all((e(x,R[j])in E)==bool(T['support_masks'][i][t]>>j&1)for t,x in enumerate(N[i])for j in range(5))
+ for a,b in I.product(range(2),repeat=2):
+  M=[T['holes'][i]&~T['support_masks'][i][j]for i,j in enumerate((a,b))]
+  D=[(0,1)+tuple(i+2 for i in range(2)if M[i]>>j&1)for j in range(5)]
+  assert not any(all(w[x]!=w[y]for x,y in L)for w in I.product(*D))
+ print('exact ten by four local rim checks; no split asserted',n,len(E))
+def bank(A,D):
+ E,P=geom(D);Q=edges(A);proper(E,D['n'],D['word9'],9)
+ J={int(x):y for x,y in D['mapping'].items()};u,v=D['merge']
+ assert u in A['bank'] and v not in A['bank']+A['heads']+A['donor']
+ assert J[u]==J[v] and len(J)==D['n']+1 and set(J.values())==set(range(D['n']))
+ assert E=={e(J[x],J[y])for x,y in Q}
+ assert not colourable(range(D['n']),E,8)
+ print('native bank absorption',D['n'],len(E),list(map(len,P)),D['merge'])
+if __name__=='__main__':
+ a,b,t,rect,bankA,bankD=json.loads(gzip.decompress(base64.b85decode(''.join(open(sys.argv[1]).read().split()))))
+ joined(a,b,t)
+ for d in rect:rectangle(d)
+ bank(bankA,bankD)
+```
+
+```text
+ABzY8000000t4+^OK;@35&kba6M;yI6zSUn33AI}u|N(3qv5rCW}LCzPPe_;#lrtR_4ufl)vdPI>&#60;4VvKQ4;x8)yGGD_`SNT&YU;Z`s&kq
+SDk(MP#b%0=-0`wm)}NygZxJMZRIz~Z<b$Mt6*&_+E%o!Xj{>?qHRUninbMPtJ+qzo#;8ybE4-
+&&xxKBJtulj^_=Q?(eP5sOD!+8d?~h01y^XK;YO-8QmxU(8m%4VkwMCXlm{&jS{~&wQOcu~M=g(9-
+bzU;C9Reuxk!4EwOZDf%KB2a^dCtN*+2%!2$>+WN>@Wd-^mC#wBw-X@Eiwy2Ym;92Ym;9kLRP)SSHA<QuRFaJoFm8Zv(vsdJXg%=rz!5pcn9-
+0eS&?0eS&?0eS&?5%nYLN7Rp~A5lM|ev5i7>b0oXqF#%73FQgp3FQgp8TT{pXT9$*4i4ksEX#9K-
+Cw}UIy3V##xpdVg9bCU3%ON{K$<EbpM&=^V2=?kx8{I*0Hb3J4lp;xnmvS}0d|(K(oV3kgatbp^U+vO#<Gmrht3x+d%@!O!eM7Na$t6!&l)+aG
+;m4qKY8BS>~$<l4rJ;u+KFRWa0s2@j|_fb&}q(q2L?JZ%wlkh2Ke0I*wVI}2eC7@6zUP!8Ci$PCK<wd=dEj4msBgp!?(#gjD_Wx-Uf_gWmufCW
+l#tc#+FJ(Eswr}?j~x9&5oa71n#B-
+GogxJs>7Y>P+QAY?z_v$jasw|ex2#8M2i{Q9qa|crn8Tzh!8t7Vx3Yyn1O|fQTKM|q(+q5SxRcP3^7t3YPJu8HGO5KUP*wtwJ;L`E`45>4wYN<
+L3FD%1z<Feri6ZKL`{t$PD<*|lBp3y>BXtR5@YGY%j@xQbXbvhjtcfn4N_A^4T-
+x_N_`J)c1@<kte2}|E>Y^+9>=2Hbrb`V+VrL~nO0iz(rT8T3^D}LWr~$DFiyW;TCw`FJglkzS8yp~DKD&;{?BH6l?l~>zBo!pI_Y0}tYK`oKz0
+<QF|Y!Ee090muD@$)x0lTAWpQsr-
+!vFf7k^$~TybDWbgX{9xcfqvqElUM?lxPx;!$xjUTiS*0@bJW=63zC{cW||JZ>*(kgCrYHy>BK$NT%u_F?6GimQ6nu73LA$G`vWr@#Dbx4ElKw
+Ygv4t?n*vg-XDZD(DEi7)Os`DBz0YN3Czxmk*mQwfAuS%bFjVR<>FF^~WFn`H%9zi<^h_Rx5D({QlBG)eYUD8+`F(bS_cP%q3m|G6koa)F_<31
+Ya*lR*>Jg4`uaputoW8kD5iad*>4Hcm8#lY_((r&D0TqXFw%s5y0VgSVqVeGC}4EA!s1OF*Aw*Q3#On&`e^$`r@IP!*qtQkL?vAAp~NUd4~Z63
+;6b-4v6VtRbUhMIi$2OqkP%G?;Y$vJg!Uq9uD=dvg78NUFY7EXDxPUs!Qe>1}2H_d~SbvU}XdQ8d}V}S-b<RN3bn$RalOBDu?UTL9vz)4-
+kqJ*3*EA7LuwR7lkHSWjFHu&PZ`9+?P3T0So$#{;$E?y!1|l6sFn=nJrU5p%PKKrZQAzjy;0u$!bu7KTw+vP`3YQ;k4R?!t#WF0Z+<)8+4NubT
+vX~5W$$=SlhW|<&_D;uEbp7C-
+F(YQ<#_sOcYqm&xu`17*>O4o?gtzDfOqyp!r#1b^uw;@E+)lR2XtGqEL8s8W>s+9@o1sWq`g=bNs7yFz2yK@coGWk&;qq1&Arb<3wty3`S2%)H
+xJVf@c+4@_W@*XY@jqB@s;(NwlU4B$BBb68VYR+T2j2zk9s7F;$@+`jo;ttSw(rT|Pc^#s7Z1UO%k361C(8^yBJ!OUz@%FV&Ne+^qa64A}>Gg-
+@q7%6C|!#Nr4|w$$LfSJ9}@Nv)46+8OGhSE8L%JE?Y3?WEdCwclqIlqA}5&~tc>D|2n=d+7V(3_K)atAmeoh^-
+E>)giWOI~MKOt{v$QmT1qTJ&*Q0+Vkyc)%Jh3YRl3?Hjn`_Lbi|zGOP4x&)dDLza+i3%d&+`kXfa)!&3AceLl+;GC^jQTE9X4pzq1Dg-noHrPd
+FqA5kx&UPQf!dJ*+nl(#5vQQo3F;eNvXg!||hhko&}EAP|}ST>LWGD3=f^eFczZ+aOarCz{w<ZDDqTWbW8aM(z2bh2Kf)JAv??nMcrUP=S6=*Y
+rKEfhfO38|v+x$CCQx0|c=3K8sb^UHd>a!p-R>~bsX>hbKE>OOMttnRm)Uw>O^K-
+{ixH;;D@tGf2h%92{$Rlm5uzrOp#f!T6MwiKCNbw(lC`s$3rAblCRC<)M6qBif}Q4PXDMKx%6Ichr%<uphf-
+)T&$M1mBEL(oW6+(Dk(rn=PQm8JHmrz=ZJ)U%Z(Ezhig)Tn1G%X;n8V!WsSSJ$_gZNW8HKi_OFzpSt5ji1a1jpxmG70(xz4+cTqtCNB4k0&!Tf
+!?J_h<{a3cm8>(#yxq!`^4cR;^<NF^AsPyqFv2b#5J$u$<j~a+`;(PK(B$`Al@B}a{+n*ddJ4S2)zisr8o%I>_D6M#zpXB2ZB6}lPn#iAI8mE@
+3WNqunTYdc<Lwd&&m{$mz;Hy$W!RtZ4<O+xFnssyS$x%y9bxAKVJXJPF+iQG2{A{u7)+}&T7%k4_!Aq)am;9ba9>MpQ~=MyO_Viju*Jgk~T$Bu
+7NmOYvgn~(bbS?HDp>1nLPUqI{S?}`)xJGCSBL22<WUvPUm=DTH<r9G1zJhb{d1d#^6R{aL^bWH3qjDgOi5fj0nsT**^`x;D}Yrw_L6~JjI+jA
+aLvg<)MYb_gEpESsRRqkOx-?8BV<0(y<#}2HD9L9EZ=c=|V``eNiwPcv>+;ENgr}`)`M6&H|PBgB<4I?%U;dv)h#&v5yxwyESim-rjHS)<m%{F
+Yc?e5QevQpD*rZNW@vSSX1q>+TAs{SGKoKwDp^yt=|=0by${gSa$e-r?0?;1syxl*%O^T(b*H7J<-
+_{o&ARC?3BhnY#;vw7JF{Ks*I06VH@==_D|pFB-Sa%<CNpko76!wTC$%}2plDPr0H?9E={1`i{3fh&Yl+h)^a@d<#wcg?2gazfMc7wuCdSB>#c
+@)9s6BVo=?dcIv{m6sU&xNV_6;ch1ng)W_4)7fh1=1sU30#EOaJ=K4$t~y2W^mlIClalVh51fa6|zuug4E4&pWC@LgMu#L1C7Ib+x8$-
+8M*2cKDseO5>62I!?(9XMf@=TbV5FY>yqj&wv;N7FfsLeZ@x(C98YI#N<Fa$%%$lFoqQAYCKjWS(xVN4UByJs5E`PmVq!ouV~vE}x@8t_VN>#k
+m|-x_FYy(R(9F=a5X5gXtWHb2$qBU2TeqEaq}Vna?^oZRlkFnv9;W=lL!F$!F_9hOZ-
++<E=^CS3=X?Czr#%VJ=5Wxo{^k|1Kz*<@8=fqeAn}#PoAFVpyuy0PeIEXWw!z@Y*@ROS%6`IsZ$!{;?c?iQDhv^i%#P{r7s#{@g%D=FkjaKf~F
+>bLKt*>~bQ=1em_Z*&>5Kz})LO1S~Q38K!QJ$<Nt8g55~fgONJO)ZMI)+Mg44Bva3aoXn7;mvy(<H0)&uG4%{f9>DIQ_6wHXS@KboerkCG%d(v
+%jj4G?di98!3+d9HEK8|+yb?*iNV_QCZkjG%r9}d891wHOb*PJR)SB#4K${E_U!t;LF36mK%v?&w31%he>ezW65%Ews<A9ml{mfh$q_aIaue;>
+wVn<VcUJS|36Y_d5A$OYUTPS%(-
+bd_`&a=|;GM&+0N;1b$BT1SXEV=4TV>Dj!$=DV);FRo#lCG_j4N%(w(@w~FamXxdWDZbxx}>=DP*qZ$dW=eLPXTt)B<%u3Nw9Wh#kW!NjCZw?*
+%QF5xst~mrl5-_4F-dgOKMb7E`NSx9&DZ*<Xvw+G5J<g9Uj!JtFu}+VsyVmwoAP1mNc?i5@fF=%2r7$J0(drO0w>g@NUlVu&-?Ec-
+`0G1G>Di!v}OFO(*Ks4j<6vy&XQF%bPoVK$mxSoYn0e=X8I^QTv?1Q)V1$I|+MZdiYt7LbpbNWecx8e>(p!_|S_-B1ixL
+```
