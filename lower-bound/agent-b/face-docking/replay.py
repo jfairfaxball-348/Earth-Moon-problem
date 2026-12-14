@@ -84,6 +84,30 @@ def replay(d):
     assert not any(all(W[u-b]!=W[v-b]for u,v in T)for W in product(R,repeat=3))
     print('verified K8-free nine-chromatic chart',n,len(E),list(map(len,P)),'triangle lists',sorted(R))
 
+def strengthened(d):
+    a=d['base'];replay(a)
+    n=d['n'];b=a['host']['n']
+    assert n==a['n'] and d['host']==a['host']
+    P=[set(map(tuple,p))for p in d['pages']]
+    Q=[set(map(tuple,p))for p in a['pages']]
+    E=set(map(tuple,d['edges']));T=set(map(tuple,a['edges']))
+    u,v,h=d['additional'];z=e(u,v);assert u<b<=v<n and h in (0,1)
+    assert z not in T and E==T|{z} and P[h]==Q[h]|{z} and P[1-h]==Q[1-h]
+    assert len(E)==len(d['edges']) and not clique8(E,n)
+    for p,r in zip(P,d['rot']):rotations(p,r,n)
+    w=d['word9'];s=d['second_base_extension'];old=d['old_word']
+    assert len(w)==len(s)==n and set(w)==set(s)==set(range(9))
+    assert all(w[i]!=w[j]for i,j in E) and all(s[i]!=s[j]for i,j in T)
+    assert s[:b]==d['second_old_word'] and old==a['old_word']
+    assert old[u] not in a['reserved']
+    A,B=d['hall_failure'];assert len(set(B))<len(set(A))
+    for i in A:
+        R={s[j]for j in range(b)if (j,b+i)in E}
+        assert set(range(9))-R<=set(B)
+    print('verified stricter native triangle',n,len(E),list(map(len,P)),'second blocked palette',B)
+
 if __name__=='__main__':
     import sys
-    replay(json.loads(Path(sys.argv[1]).read_text()))
+    for p in sys.argv[1:]:
+        d=json.loads(Path(p).read_text())
+        strengthened(d) if 'additional' in d else replay(d)
