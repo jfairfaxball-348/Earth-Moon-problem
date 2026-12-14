@@ -1,0 +1,9 @@
+# Quiet three-name palette boxes
+
+Five literal two-layer drawings of a 10-vertex, 41-edge palette box. In each drawing, on each sheet, no connected component of the seven private vertices touches all three actual name vertices. One drawing moreover certifies that the full name triangle can be added separately to either sheet as a virtual geometric aid. The box itself is eight-chromatic, not a ten-colour witness. When its nine-site arm uses nine different colours, its reference must use one of the three named hues.
+
+The augmented drawing supports arbitrarily many boxes sharing precisely the same three names, **before** adding comparisons. In each sheet, split into private components. Each component touches at most two names. If it touches two, use the verified planarity with the virtual edge on this pair to give the component a drawing with that edge on its outer face. These drawings can be placed in separate thin regions along the edges of a triangle, with a pendant or disjoint drawing for each one- or zero-name component. Keep only the actual triangle edges assigned to that sheet. Repeating the boxes therefore does not force a three-root contraction obstruction. The argument does not certify arbitrary cross-box comparisons.
+
+For comparison, with three shared roots and otherwise disjoint interiors, each sheet can have at most two individual boxes with a private component touching all three roots: three disjoint such components would contract onto the other side of a K3,3. Thus a construction using k boxes needs at least k−4 quiet on both sheets. The saved drawing meets the quiet condition for every copy without relying on a bounded search.
+
+Run `python -S replay.py` to check disjoint edge coverage, planar rotations, quiet components, exact eight-colour certificates and the augmentation. There is no certified ten-chromatic biplanar graph in this checkpoint.
