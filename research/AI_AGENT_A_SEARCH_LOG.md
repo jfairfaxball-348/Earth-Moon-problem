@@ -147083,3 +147083,86 @@ y`JiK3q&bNa*(IM?mTN!T0)4Qdj^lm#!*Dg>m4Hrj_)G7M3OZrZjD=25ULfMSm2tT&FMe9DQv_FRk+fb
 oA9*6i>t8(Azb4WS#hfK$Jg|D6jhRs$hQEkxW+zyj@=sSXGGSRMf0nsj!Z)BH+e0zaHwTPNSRRT=kbhj-r8oB<@F$0y%&L_^
 ?{)-4^fv6h_ts|CfBz5N{x2~rh5!H
 ```
+
+### Same-wake geometry correction and new replacement
+
+The 81/456 candidates above are **not biplanar**, although their exact-ten proofs remain valid. The shared-triangle obstruction is stronger than the earlier zero-to-two-site contraction obstruction. Each 12/59 plate has a 30-edge triangulation and a 29-edge sheet with one quadrilateral; both sheets are 2-connected. On either sheet, between each pair of shared triangle vertices, the other plate has a path avoiding the third shared vertex (2-connectivity). On the sheet where the shared edge is absent, this is an exterior path. Thus that edge cannot be missing from the 30-edge sheet and all three shared edges belong to the triangulation sheet. On the 29-edge sheet, all three pairs must then be cofacial in the same drawing, with no edges among the three. The only nontriangular face is a single quadrilateral, which cannot contain three pairwise nonadjacent vertices. This is a complete scoped obstruction to the shared triangle of the two dense plates. It does not affect the native eight-way and K5 join C5 modules above.
+
+**Constructive replacement:** I replaced both dense binary plates with the looser 17-site and 18-site matching-based switches from the previous odd-ring handoff, retaining a genuinely shared old triangle and the four 8-Ore receivers. The new exact-ten graph has 92 vertices and 509 edges. Two variants replay below. Here the 30/29 argument does not apply. Neither constituent switch nor the whole new target has a certified split. A bounded native attempt was inconclusive, not an exclusion.
+
+Replay by saving the code as replay_open_mixed_nor_2554.py and the data as open_mixed_nor_2554.b85, and passing the latter filename to Python.
+
+```python
+import json,itertools as I,functools as ft,base64,gzip,sys
+from pathlib import Path
+K=lambda X:set(I.combinations(sorted(X),2))
+e=lambda u,v:tuple(sorted((u,v)))
+def switch(d):
+ n=d['n'];x=d['center'];A=set(d['anchors']);H=set(map(tuple,d['edges']))
+ F=K(range(n))-H;B={q for q in F if x not in q}
+ assert F==B|{e(x,a)for a in A} and len(A)==2 and not K(A)&B
+ assert all(not K(T)<=B for T in I.combinations(range(n),3))
+ @ft.lru_cache(None)
+ def m(U):
+  if not U:return 0
+  a=min(U);V=U-{a}
+  return max([m(V),*(1+m(V-{b})for b in V if e(a,b)in B)])
+ assert m(frozenset(range(n))-{x})==n-10
+ return H
+def replay(d):
+ A,B=d['source'];P,Q=d['maps'];O=set(P)&set(Q)
+ assert len(P)==len(set(P))==A['n'] and len(Q)==len(set(Q))==B['n'] and len(O)==3
+ E={e(P[u],P[v])for u,v in switch(A)};F={e(Q[u],Q[v])for u,v in switch(B)}
+ assert K(O)<=E&F;E|=F
+ x=P[A['center']];y=Q[B['center']];V=set(P)|set(Q)
+ C={(P[u],Q[v])for u,v in I.product(A['anchors'],B['anchors'])};assert len(C)==4
+ assert not O&({x,y} |set().union(*(set(z)for z in C)))
+ assert tuple(d['bridge'])==e(x,y);E.add(e(x,y))
+ for n,s,m,t,a,b in d['cells']:
+  assert 0<s<7 and (a,b)in C;C.remove((a,b))
+  U=set(range(15));W={n+u for u in U};assert not V&W;V|=W
+  H=(K(range(8))-{(0,1)})|K(range(8,15))|{(0,u)for u in range(8,8+s)}|{(1,u)for u in range(8+s,15)}
+  E|={(n+u,n+v)for u,v in H}|{e(n+u,x if u in m else a)for u in U}|{e(n+u,y if u in t else b)for u in U}
+ assert not C and E==set(map(tuple,d['edges'])) and len(E)==509 and V==set(range(92))
+ w=d['word10'];assert len(w)==92 and set(w)==set(range(10)) and all(w[u]!=w[v]for u,v in E)
+ # Each switch's matching deficit puts a chosen anchor's hue on its output.
+ # The output edge keeps those two hues distinct. Exactly one checked cell
+ # then has both of those hues forbidden at every vertex. It needs eight:
+ # in seven colors K8−edge forces its two special sites equal, while the
+ # adjacent-to-one-each right K7 must avoid that shared hue, impossible.
+ print('exact ten, split unverified:',92,len(E))
+if __name__=='__main__':
+ for d in json.loads(gzip.decompress(base64.b85decode(''.join(Path(sys.argv[1]).read_text().split())))):replay(d)
+```
+
+```text
+ABzY8000000t4-t%WfP;3`PG%>t1xdS@{*i3&#<X0FE8V4zdXH?<w-0o_NNREy0fSnuYqRisY@w6j|Nmv)^uB-+VLkc60mP_
+qT6vzIpa+-}3WqJxe@mJX<__JV!h&o=Jk_k`xvxEK*pcP5mRD7S9>av<s3T3uK=}ki-CW5=WL@mR*)zmR*soxGcvwS>t4llQ
+mA(I9cOljgvJ_iOH9keA(19;%V_r5}=zTia8a{sc23`b1Irs(VS|~)}XCHTZ6WWwu-iGdX9KnJVV|j?;+_S>5}wAlIWZPF|V
+$9b<L}5US0F*n%4-fA+8}VQ_Iwv+Q+GVoZ82!eVp3IDTBEc$%;A)og<)%rHZ9Wvr46EplX5{&}7i0*)(30K@(?_L5~x$bE0;
+R)XtgOIaD0jbe!1Z=pAS8IDE(HJB}Y`CUIyIrzUZ1QlXy{k~kuXpEmK^ruE|%u!0Rd<O7_-kwEMQb_2a(Ao_;Bp>OaS`iA}t
+Jx+jQ0Xt~m6jtQ5f<xG_Z}d0p8+LsMGYIdXf6zY~h`k{<<OaW?XYkL^8w7?yWEg~oL2Ou9!3K74fCf&X_Qm8&3uSNE8}^31V
+Q<(Q!N}wXj_4QkEAq-X;S7!iWSoj!r@zD3kAC<%;|}-+dIKKq>tr31bxhVVS;u4@lXXniF^Q_X_SZ3kMHqUHAty9vVsj=q=O
+a32`ZN8RegbADV&<xOI(Be?22P>$8+r}BhF(Ljq1Taj<Q+NwkU0;T^N=|YncsJz+U!f&<qwWi*yxX#<ygT6q96X@h<^C9BRp
+~b9pN$T!>=9DH}u0FN>UhhEMNl-oWk&DNBSG~4g2tC$3u=?N8aJ>$OrZV`C$BrR|^e!#3@I{H{=nQN|xU^Hn4*OG;j*TpB%%
+!U|+B=*ca>z_67SQ|8p!L_7(f^!&2d^@KyLKd=<WiydiJM8}d#+akda=%b-1Io3QR$mtzJCSiuIy+eJbzp~vs+*uc=s$TRYc
+JR@fxD*I5`hgxY@+6^2!{|n<BIVLcJ1*~8Lu@Ap+G%)xKUW3=*HFynPgV*F&j-kh!gyYf9U;*8(;kS+%EMUm-3&#RRf2N&j7
+qDqvjsrAs3S*v*F>Xh%qsKkkxJMmBkNs)v&qB!ua-*MpXzW9qw0U3Z#GRgXuQ)cag99{h3d7GG!@gi&urJsb><jh<`=a>ZSU
+~It_HkeJ3SWh<!dKy|@bUiCd4F;=Fyx(n-aj0pf6yMZxktyYbvb6RfE8?@k2{EWgLvmy!3Kt2MxK#p<QX~pFxZE|K8#Ac(r)
+0;J+Uz2s$&8(SilN45c`O`!{9M^3?75W;4yei_l_fW6T67tW5P4xnea?_rg&_Z+_>kAd(JWBiT*@C_l0HJnRWqr-!<NMjrU#
+0DU5j<@4wd3>*(=bX}niDhTcFvkPqYoIs0JjgRu`bX-~E1?)ZGW`Ss1+cWGZA+smQ0^)a$7gKY)T_5TXJ@&Eb|+t&58{$Gc4
+^{u6@|JH{@{MSOZhvs_e3I^A48~ry!TEb!viyVJ;>RUk|#&p}f+8yQ(r9P_;ON_FX@b=9wcQ0?(5+Z@H-kAT<352hZ5BRG;@
+4w_{`ak<ad7ZAGU);UZS@K^0LG){^1Gsi*GgiCB#5U0`vlp*l{_y6`4YkmlAK$)t_2OL|%V@jf1#gez?Z>%<+w9?7$Nv_;!n
+zG`f}{Uje;lqn7vm!cZ(iQMes_DfyruuX$!+Y+Z64z=Q~t6Gl0g2JWS>NEWX!(0)8r#D_T*gJ<6Njp`BR?Mr1sH#*?7ROhD7
+J?W$JvKmyJhy+4zKajR(AHTzJ#Kdr0#n(kN+s=uO)reCZ%L^QrWKPrdI^i|N8&&YfXrpT|eEEVSP9sz;Ij=~v_T)%xkh&-jz
+ymG3QdyIkgW+Nt$}d#-1T3`g9ek)zlm1F=QEV2iK+&A-+Ct3QT)^(sbM-<>(mrQh1_C>z1BL|3@+RCd-sX>@9Q3K1lZ6A+hu
++<T;5deH7MQQw;+H%fltcONBI?`tr<%#|2)xT0V4I9L#PFxo?TQLnjwd-vmtJN~1_YKTW)qz<qvX|^jTN6Ltd5ecJRd8l3Ko
+n2X*T}hc;xffDN|A%*istv2!u&NEK+AuO)RVRWx*Oz^X7#f}&Dk)Sls3gFKh9?d7`Ne^9Rvb_SD)YV?K|L!DjE~d^WYA>LWY
+DCdB=o<aIFK)j1Q*4DQ!yZ46a~;5{r=*BlIiyp2kQMrg1KK52kJ#}faHJ87sUaR^Ns#Se>?h*q5(yK4u6NgkMklypBKdf^v1
+j>4je@RyC@E%Bes8LF@WMi!M<Q$&@bp0^eg(6B1A>MGERr5A8mL#JRP3F{0BS(yKxjB%4ZfQ63Kp&{P}3-Cl&$bCyD^`fg-@
+XzX%ZPacp1*2WU?#5`3yS@K90UvKVj_0Zz&PT^Io=6Ol3@DU)Q(BpEYNDO0n|gr`h=S{Q!oh}`Hm#xwW~9y|2lnG_L9x+nr1
+$$ygh6?r8&Uy)am@C|t*Ip2^s<UL&!0qS`%;8X;le;oZ353F1y|Jy|oV80dtu0?>SC;e44uv5|CS_Jr-MSx6FKcABNPc8~vi
+vWLP5n!B>`cEzfT#EpoQv^_gLJ5AA16F8`T*%mz74QN;kN;Za6a4!=Q6$JwBFLvAz#jjfC-Q3~_*FJgDIo=$3JB%BB7jN+HP
+{YmJ~6joDN&@j76GnBfNK%pS_HTj0j@=W|3neMe~3TJ0G@{RBEWdC3~+A|pgC!j0Fs=zMioAC{eBKO6*ZFeo#cG-`&EZ*c-y
+a9KVM{Ex?i`?Myw$D^&GE5y7K+b_H&Uq>B9p~xTIh5Uh+RqpBwnLqrI5#DFZzJ161wMWe_j`00
+```
