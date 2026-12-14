@@ -142110,3 +142110,282 @@ The following small density facts will be used repeatedly. A diamond-free graph 
 
 All old-word existence statements here use the same portable checker in the previous entry. No new solver UNSAT result is assumed. For a next search, seven-cap geometries on the mixed 27/137 body or larger are still available; the theorem does not apply to them.
 
+
+## 2026-12-14 05:49 UTC — A/B shared-reader star: two disjoint pair cuts and a genuinely new three-way cut
+
+**Constructive result.** Using B's two middle same-reader variants from [#1320](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1320), I drew a literal 42-vertex, 225-edge star board in two planar layers of 114 and 111 edges. The variants share the full three-tile old body except old edges 6–8 and 34–37. They share the same physical reader 40, and all 24 old contacts and both comparisons 39–40 and 40–41 are real. A portable replay verifies both face-walk certificates, the contact sets, and a proper eight-colouring. The unchanged middle tile plus its two adjacent universal guards independently forces at least eight colours, so this construction is **exactly eight**, not a lower-bound advance. The full 42/227 union with both old edges restored has a proper nine-colouring and no certified planar split here.
+
+**Why the overlap works.** Both leaves see the same five fixed old sites but use alternative triples {28,32,33} and {35,36,38}. A two-reader collision means its two size-eight supports use exactly the same eight hues, so if both pair cuts fired, both leaf triples would use the same three hues. Vertex 33 sees every site of the second triple, preventing that. The two pair cuts are therefore disjoint by a literal edge check on either version of the body.
+
+The overlap also creates a new cut that neither pair can enforce. On the checked old word in the data, reader lists along the path are **{0}, {0,3}, {3}**. Each comparison on its own, and each pair of sites, extends. Both edges together make the three new sites impossible to colour on that word. The mechanism is exact: every list is nonempty; a leaf restricts its neighbour only when its list is a singleton. A star fails only if a singleton centre is blocked by a matching singleton leaf, or a two-colour centre is blocked by two distinct singleton leaves. This is a different mechanism from stacking two independent vetoes.
+
+**Complete count on the actual old subgraph.** After the two old deletions, the exact old domain has **26,426,341,601,280,000** normalized partitions using at most nine colours. First pair: **135,133,910,876,160**. Second pair: **148,164,680,853,504**. Strict third case: **20,604,559,140,864**. Total blocked: **303,903,150,870,528 (1.1500%)**. On B's undeleted old body, the same symbolic interface instead blocks 50,211,032,924,160 + 53,976,860,393,472 + 7,756,747,702,272 out of 9,784,842,301,440,000. These are complete old-word counts, not a measure of proximity to ten. The exact factorization uses the two physical old roots, the two actual bridges and fixed distinct guard hues; once the central word is canonical, each one-root wing is relabelled by the 6! remaining-hue permutations. Every local canonical pattern in the count uses six or seven old hues, a checked property, so no duplicate relabelling is counted. An alternate canonical central root reproduced the original four pair totals.
+
+**Next positive use.** A common reader can turn two singleton cuts into a third, genuinely collective cut; seek independently configurable leaves whose singleton colours cover a much larger share of the centre's exact list distribution. Keeping the entire two-cut interface in a drawable chart was possible without assuming a missing edge could be inserted, but the literal 42/225 geometry admits eight. Do not assume closing any particular old gap recovers nine or pushes this toward ten. The direct fifth-reader annulus and the first cofacial four-pin cycle probes gave no accepted construction in their bounded runs. Use real staggered interfaces rather than demanding four mutually cofacial old pins at every tile.
+
+**Replay.** Copy the four named blocks below to files. Set B to the repository's lower-bound/agent-b/2026-12-14-two-seam-held-pair directory (B's graph.json and replay.py). From the directory containing the four files:
+
+```sh
+python -S replay_native_held_union_1167.py native_held_union_1167.b85 "$B"
+python -S seam_pair_census_1115.py "$B/graph.json"
+python -S seam_strict_star_1154.py "$B/graph.json"
+python -S - "$B" <<'PY'
+import base64, gzip, json, sys
+from pathlib import Path
+d=json.loads((Path(sys.argv[1])/'graph.json').read_text())
+a=json.loads(gzip.decompress(base64.b85decode(''.join(Path('native_held_union_1167.b85').read_text().split()))))
+d['base']['edges']=[q for q in a['edges'] if max(q)<39]
+Path('old-interface-input.json').write_text(json.dumps(d))
+PY
+python -S seam_pair_census_1115.py old-interface-input.json
+python -S seam_strict_star_1154.py old-interface-input.json
+```
+
+
+**replay_native_held_union_1167.py**
+
+```text
+"""Verify the full labelled two-plane held-star board, its cut and rank."""
+import gzip,base64,json,sys,runpy
+from pathlib import Path
+from seam_pair_census_1115 import e
+def proper(F,w,k,n):
+    assert len(w)==n and all(0<=c<k for c in w)
+    assert all(w[u]!=w[v] for u,v in F)
+def rank8_check(H,F):
+    lower=H['bases'][0]['bases'][1];assert lower['n']==15
+    shell={tuple(t)for t in lower['edges'] if max(t)<13}
+    Q=H['bases'][0];m={int(x):y for x,y in Q['mapping'].items()}
+    cut=tuple(Q['removed'][1]);assert cut in shell
+    T={e(m[u],m[v]) for u,v in shell-{cut}}
+    G=set(m[v]for v in range(13))
+    assert T<=F and all(e(v,x)in F for v in G for x in (13,14))
+    assert (13,14) in F
+    # B's portable recursion proves chi(lower)=9, with two universal
+    # guards. Its old body has rank seven; deleting one edge leaves >=6.
+    # It is present along with the two original adjacent universal guards.
+
+if __name__=='__main__':
+    d=json.loads(gzip.decompress(base64.b85decode(''.join(Path(sys.argv[1]).read_text().split()))))
+    R=Path(sys.argv[2]);V=runpy.run_path(str(R/'replay.py'))
+    raw=json.loads((R/'graph.json').read_text())
+    H=raw['base'];E=V['rank9'](H);F,P=V['draw'](d);n=d['n']
+    assert n==42 and len(F)==225 and {len(p)for p in P}=={111,114}
+    X,Y=raw['charts'][1:3]
+    for A in (X,Y):V['check'](A,H)
+    head=[39,40,41];S=[set(X['supports'][0]),set(X['supports'][1]),set(Y['supports'][0])]
+    assert S[1]==set(Y['supports'][1])
+    A={e(v,x)for v,T in zip(head,S)for x in T}
+    assert F==(E-{(6,8),(34,37)})|A|{(39,40),(40,41)}
+    T0,T1=S[0]-S[2],S[2]-S[0]
+    assert T0=={28,32,33} and T1=={35,36,38}
+    assert all(e(33,v) in F for v in T1)
+    # Individual collisions with the shared reader each force rainbow
+    # support palettes equal to its one eight-colour set. They cannot
+    # both occur: old 33 has no same-colour mate across the other triple.
+    w=d['strict_word'];proper(E,w,9,39)
+    A,B,C=[set(range(9))-{w[x]for x in T}for T in S]
+    assert len(A)==len(C)==1 and A!=C and B==A|C
+    assert any(x!=y for x in A for y in B) and any(y!=z for y in B for z in C)
+    for x,y,z in [(x,y,z)for x in A for y in B for z in C]:
+        assert x==y or y==z
+    proper(F,d['word8'],8,n);rank8_check(H,F)
+    print('Native exact-eight shared-reader star',n,len(F),[len(p) for p in P],
+          'strict readout lists:',list(A),list(B),list(C))
+```
+
+**native_held_union_1167.b85**
+
+```text
+ABzY8K!YD^0{_KV!H!!u4E&cp>tK<To?d=s5fnue6umUXW`Q1x{(Hok(X-
+cUXSXTPUPS9jq(o^nL;v;g`@@H@^6>f7ub;m@e0Y3375i9b+tCiRJKB1p;dphLfU%8+Go3TN($FFDV=az0&~9i4+REWtX^e)mv51w1wxb
+<rceHRd`WStTK3>>vXa`!%b}r;}aymJk0@DN2gVTf4gY#m|tGSm}*luWdw3yu(ywR!AsTCVA&Y3usY0{y?yK~7-
+w@$Zd8qG#CXy{<+u)%xd+8fv27-VCR!N`Lj2S4s~*y*ryY+qy8<<4F1+-
+23>S6zNxx3#XT9^c_TEw8@HUsqIhN7Hg#$Dg*zcG*pK$nLZzKdZ7P>#~Yxif4*vif4*visy>wisy>wisy>wisy>wisy>winsD&-
+l4pNo3xwkklksSS17MgUZK1~d4=){<rT^+lvgOPP+p<DLV1Pq3gs2bE0k9#uTWm0yh3?}@@mSXDUYT+n(}Dcf7AY(_TRMsru_@tRp_pQc
+NM<VV!ch{o5nYd5A}!oJFQi&pVnnVw#kB1Oyj0;)3|9|crxM1geTKISR8$vk0~$Pcn{O!9@17>lMUG>D?glnTCm+voS`^Fafady-
+e+3O+cj_3yq)u0#Oz{bud+rz7tUQccj4THa~IBCICtU3g&P-Mys6*h*N*SNjdy+T`rh?j`T9^_^b@D-e=HAw{4A-
+usZ~p*{+T>2UD{rW(2|-
+ZGM9p~#N$#mZYspmgLezTk4nHI|JSU4=6OFe`@iAvxZ>>oPEKwwx%c4OdmOu8ap!i$k$%O6_c*ZL;kp+b_ZF8ej`;y@Y472VH@M=}n|<$
+FjjOk~-rRa?S8wd`T=cyt-
+r`2VcDF>^UsYwR9J^VF`JJNcW_@Kxxpb60cB{0p%VOqc6?3jejw+<RQFX+fYT~+zu<ut1ud0K7ry97f0^+6WAL@Rs>izqw{a>jvU&;-
+2eW9waRrCK*#S0a@R<~<ayQ608L%mY2p1wRotdcV4UJKrK$#wGal;nD#ets^AMygV>wz#z<k&B;`Z?oSQNl%_DV9CO_3uGs@=dsV5D9Kn
+!YKI_2E>jlKTajXV3Ii7(^IJ#g#q=eU%mwBw%$wn)e29d{m<L!A#W`9_Doja{D|uAOQzh?qUVCz7Sq$C~U>?TwN|G+1z!@wRH@C4BkS{V
+y_AI!GlFZc(lAp6WQWY;thBNa3eav6|C=Wa0HS%~bJk%;)hGb!@i<5CpOJ1OCb3nY^@Us%o3<N~$8+%K6DsDZmXNl7E5V&>OAo_A55RDh
+_?4N*~$__q*&2bq02zQ|X+zwGWaBNP%R-
+T|!0KgRNWrdO#EVXz3tk~nc{hGg09FkZs{<KZ7#!+Md#N_N8$o^>+R3ouh&;Qrwo$q4zz39I(b;C0vvzPu9FxP}dpV7DT|MpVL`Jeulh%
+4aMLIs=gEd6G}ppMKncQAL73{k)bcqmC=d7EHDW;eHA@SqExS6-)K$|&Hy^vk!5_eZ)h-
+9I36P&8N&OYDLJG05{d_%freoO3dP*;RO~XRmq?N`R-
+d*5UJ7|55O80}rQOGP<<|RO0}s3)mq_+M+`ojv=>2p%tg)ht@#$Fm;ej4<6nZ{&tQfm{gS+L3_|D?x!D>8>AAqC2lp|n$Vj>g6)R*8j`2
+TAh@KDrRzR~X`;M=lK=ej^l6`@-1GGl3BcQF!l#ua--Kq4WiQ7Q;SJ1rO86up&fW=gyLuU6DEgSuw;3bRmvD8=ZtzW73#?1Hp0u)IUeh{
+;=%(Kre$7LF`1<_x+b_>Q<sx&9z^q)~utwzrC`rOV?;PpKqG3kTH0WF_bmf%({o~)?0E)-!n-3HK00
+```
+
+**seam_pair_census_1115.py**
+
+```text
+"""Portable exact count of old nine-colour partitions blocked by B's real pair."""
+from itertools import permutations
+from collections import Counter
+from pathlib import Path
+import json,sys
+def e(a,b):return min(a,b),max(a,b)
+def partitions(V,F,root):
+    """Canonical palette of <=7 old colours, with the shared site first."""
+    Q=[root]+sorted(V-{root},key=lambda u:(-sum(u in x and set(x)<=V for x in F),u))
+    A=[[u for u in Q[:j] if e(u,v) in F] for j,v in enumerate(Q)]
+    W={}
+    def dfs(j,k):
+        if j==len(Q):
+            assert k>=6
+            yield W.copy();return
+        v=Q[j];blocked={W[u] for u in A[j]}
+        for c in range(min(7,k+1)):
+            if c not in blocked:
+                W[v]=c
+                yield from dfs(j+1,max(k,c+1))
+        W.pop(v,None)
+    return list(dfs(0,0))
+def shape(b):
+    E={tuple(z) for z in b['edges']};L=set(range(13));R=({b['bases'][0]['shared'][0]}|set(range(15,27)));S=({b['shared'][0]}|set(range(27,39)))
+    p,q=b['bases'][0]['bridge'];r,s=b['bridge']
+    shared=[next(iter(L&R)),next(iter(L&S))]
+    assert set(L|R|S)==set(range(39))-{13,14} and R.isdisjoint(S)
+    assert p in L-R and q in R-L and r in L-S and s in S-L
+    assert {x for x in E if max(x) not in (13,14) and min(x) not in (13,14)}=={x for x in E if any(set(x)<=V for V in (L,R,S))}|{e(p,q),e(r,s)}
+    return [partitions(V,E,f) for V,f in zip((L,R,S),(0,*shared))],(L,R,S),(p,q,r,s),shared
+def mask(w,V):
+    ans=0
+    for u in V:ans|=1<<w[u]
+    return ans
+def wing(W,V,U,terminal):
+    A,B=[x&V for x in U];N=Counter(w[terminal] for w in W);X=Counter()
+    for w in W:
+        x,y=mask(w,A),mask(w,B)
+        if x.bit_count()!=len(A) or y.bit_count()!=len(B):continue
+        X[x,y,w[terminal]]+=1
+    return X,N
+def lift(X):
+    # Each local partition uses at least six hues, so the 6! injective
+    # relabellings fixing its shared site count each actual word once.
+    by_root={h:Counter() for h in range(7)}
+    for a0 in range(7):
+        Q=by_root[a0]
+        for z in permutations([i for i in range(7) if i!=a0]):
+            p=(a0,)+z;M=[0]*128
+            for t in range(1,128):
+                r=t&-t;M[t]=M[t^r]|(1<<p[r.bit_length()-1])
+            for (x,y,h),n in X.items():Q[M[x],M[y],p[h]]+=n
+    # Exclude the one forbidden opposite bridge colour.
+    Z={}
+    for root,T in by_root.items():
+        W=Counter()
+        for (x,y,u),n in T.items():W[x,y]+=n
+        for v in range(7):
+            Z[root,v]={k:m-T[k[0],k[1],v] for k,m in W.items() if m>T[k[0],k[1],v]}
+    return Z
+def count(b,charts):
+    W,V,bridges,shared=shape(b);p,q,r,s=bridges;x,y=shared
+    def nwing(w,i,j,root,toward):
+        c=w[root];a=w[toward];C=Counter(z[j]==0 for z in W[i])
+        # If forbidden target equals root, only local terminal==root words vanish.
+        # Otherwise 5! of the 6! relabellings send a specific nonzero local hue to it.
+        return 720*(C[False] if c==a else C[True])+ (0 if c==a else 600*C[False])
+    total=sum(nwing(w,1,q,x,p)*nwing(w,2,s,y,r) for w in W[0])
+    for row,d in enumerate(charts):
+        U=[set(a)-{13,14} for a in d['supports']]
+        assert all(len(a)==6 for a in U) and all({13,14}<=set(a) for a in d['supports'])
+        B=lift(wing(W[1],V[1],U,q)[0]);C=lift(wing(W[2],V[2],U,s)[0])
+        A0,A1=[a&V[0] for a in U]
+        BB=[a&V[1] for a in U];CC=[a&V[2] for a in U]
+        O=Counter()
+        for w in W[0]:
+            X,Y=mask(w,A0),mask(w,A1)
+            if X.bit_count()!=len(A0) or Y.bit_count()!=len(A1):continue
+            # A shared site is counted on the centre. Rather than double count
+            # its support colour, use disjoint sites in each receiver below.
+            O[X,Y,w[x],w[p],w[y],w[r]]+=1
+        out=0
+        for (a,b,c,f,g,h),n in O.items():
+            def without(masks,root,sets,site):
+                bit=1<<root
+                return Counter({(u & ~bit if site in sets[0] else u,v & ~bit if site in sets[1] else v):k for (u,v),k in masks.items()})
+            L=without(B[c,f],c,BB,x);R=without(C[g,h],g,CC,y)
+            for (u,v),nn in L.items():
+                if (u&a) or (v&b):continue
+                x0,y0=a|u,b|v
+                missing=127^(x0|y0)
+                while missing:
+                    i=missing&-missing;missing^=i;S=127^i
+                    out+=n*nn*R[S^x0,S^y0]
+        # Rank proof and draws are verified by the existing B replay.py;
+        # this is the supplemental complete count for its labelled packets.
+        print(row,total,out,total-out,'tile patterns',list(map(len,W)),'conditional bins',len(O),flush=True)
+if __name__=='__main__':
+    d=json.loads(Path(sys.argv[1]).read_text());count(d['base'],d['charts'])
+```
+
+**seam_strict_star_1154.py**
+
+```text
+"""Exact overlap of the two same-shared-reader cuts, by three support masks."""
+from seam_pair_census_1115 import shape,mask
+from collections import Counter
+from itertools import permutations
+from pathlib import Path
+import json,sys
+def sig(w,T):
+    X=tuple(mask(w,A) for A in T)
+    if any(X[i].bit_count()!=len(T[i]) for i in (0,2)):return None
+    return X
+def only_old(W,T,V,root,bridge):
+    # Use disjoint support sites: all physically shared sites are owned
+    # by the central tile, not counted again in either private wing.
+    S=[A&(V-{root}) for A in T];H=Counter()
+    for w in W:
+        x=sig(w,S)
+        if x is not None:H[x,w[bridge]]+=1
+    B={}
+    for a in range(7):
+        Q=[Counter() for _ in range(7)]
+        for R in permutations([x for x in range(7) if x!=a]):
+            R=(a,)+R;F=[0]*128
+            for k in range(1,128):
+                z=k&-k;F[k]=F[k^z]|1<<R[z.bit_length()-1]
+            for (x,h),n in H.items():Q[R[h]][tuple(F[u] for u in x)]+=n
+        A=sum(Q,Counter())
+        for h,P in enumerate(Q):B[a,h]=A-P
+    return B
+def calc(d):
+    B=d['base'];W,V,bb,kk=shape(B);p,q,r,s=bb;x,y=kk
+    i,j=d['charts'][1:3];assert i['supports'][1]==j['supports'][1]
+    T=[set(i['supports'][0])-{13,14},set(i['supports'][1])-{13,14},set(j['supports'][0])-{13,14}]
+    C=only_old(W[1],T,V[1],x,q);D=only_old(W[2],T,V[2],y,s);U=[A&V[0] for A in T]
+    n=0
+    for w in W[0]:
+        b=sig(w,U)
+        if b is None:continue
+        L=C[w[x],w[p]];R=D[w[y],w[r]]
+        for a,k in L.items():
+            if a[0]&b[0] or a[2]&b[2]:continue
+            g=tuple(u|v for u,v in zip(a,b))
+            if g[1].bit_count()>5:continue
+            availA=127^g[0];availC=127^g[2];M=127^g[1]
+            while availA:
+                pa=availA&-availA;availA^=pa
+                bb=availC&M&~pa
+                if not (M&pa):continue
+                while bb:
+                    pb=bb&-bb;bb^=pb
+                    aa=127^pa^g[0];zz=127^pb^g[2]
+                    target=127^(pa|pb);forced=target^g[1];sub=g[1]
+                    while True:
+                        n+=k*R[aa,forced|sub,zz]
+                        if sub==0:break
+                        sub=(sub-1)&g[1]
+    return n
+if __name__=='__main__':
+    d=json.loads(Path(sys.argv[1]).read_text())
+    s=calc(d)
+    print('strict three-way conflict in the shared-reader star:',s)
+```
