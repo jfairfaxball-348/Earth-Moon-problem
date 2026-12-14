@@ -1,0 +1,47 @@
+{
+  "graph_sha256": "7202f5f541559c6b764f1cf19b55a17168b90a1595ba4025e7f67c5061759dd8",
+  "n": 17,
+  "edges": 84,
+  "verdict": "NOT-BIPLANAR",
+  "certificate": {
+    "rule": "forced-walk",
+    "a": 0,
+    "b": 1,
+    "support": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      16
+    ],
+    "legs": [
+      {
+        "a": 0,
+        "b": 2,
+        "kind": "real"
+      },
+      {
+        "a": 2,
+        "b": 1,
+        "kind": "K9",
+        "vertices": [
+          1,
+          2,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      }
+    ]
+  },
+  "label": "switch-2391-100.json",
+  "input_blob": "4af84c6b16b4d5f16c21b9f77748e231fcc7b95b"
+}
