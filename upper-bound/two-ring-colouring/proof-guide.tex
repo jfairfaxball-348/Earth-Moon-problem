@@ -1,0 +1,51 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,microtype,xcolor,hyperref}
+\definecolor{navy}{HTML}{123251}
+\definecolor{teal}{HTML}{006F65}
+\definecolor{pale}{HTML}{EFF6F5}
+\hypersetup{colorlinks=true,urlcolor=teal}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\newcommand{\sub}[1]{{\large\sffamily\bfseries\color{teal}#1\par}}
+\begin{document}
+{\sffamily\bfseries\color{teal} EARTH--MOON\quad / \quad REVIEW COPY\hfill 14 DEC 2026\par}
+\vspace{5mm}
+{\sffamily\bfseries\color{navy}\fontsize{26}{31}\selectfont
+\raggedright How small could a twelve-chromatic\\biplanar graph be?\par}
+\vspace{2mm}
+\begingroup\setlength{\fboxsep}{10pt}
+\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt}{\color{navy}\textbf{Proposed answer.} If any such graph exists, it needs at least \textbf{102 vertices}. The argument awaits independent review. The general Earth--Moon interval remains $9\le\chi_{\rm EM}\le12$.}}
+\endgroup
+
+\sub{How to read the four notes}
+The notes appear in dependency order. Each keeps its original page numbers. The fourth note updates the earlier conclusions. Its first five pages give an order-independent argument. The next six treat order 101.
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+PDF pages & Note & Role in the argument\\
+\midrule
+2--11 & B $\cdot$ Minimum order for twelve & Potential, identification and lifting\\
+12--23 & A $\cdot$ Through order 99 & Overlap, two cycles and small cuts\\
+24--29 & C $\cdot$ Excluding order 100 & Pairing equality and boundary cases\\
+30--43 & Cuts in two triangulations & Boundary colours and order 101\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Where the new restrictions enter}
+For a graph requiring twelve colours, take a critical subgraph and delete a vertex of degree eleven. Identifying two of its nonadjacent neighbours must still leave an obstruction. The notes compare the vertex sets omitted by different identifications. In the spanning case the final note gives a stronger count, valid under the common-neighbour restriction on page 12 of that note.
+
+For cuts near the density threshold, the final note forces all eleven colours to appear on the boundary of one side in a suitable colouring. This restricts which sites can meet crossing edges in the two drawings. Page 14 illustrates why the choice of colouring matters.
+
+\sub{What to check}
+The finite two-cycle inequality in A, page 9, has two implementations. They agree on all five minima. The general proof needs separate scrutiny, particularly B's one-label reduction, the intersection argument in A, the single extra edge in C and the face walk and small intersections in the final note.
+
+\sub{Why the general bound is still twelve}
+The cut theorem has no upper limit on the order, but its boundary conclusion uses a narrow range of cut values. The argument has yet to force a useful cut or give another reduction at every order. A smallest witness on 102 or 103 vertices would require two full triangulations. Both orders remain open.
+
+\href{https://github.com/jfairfaxball-348/Earth-Moon-problem/tree/main/upper-bound/two-ring-colouring}{Research directory, sources and finite checks}\quad
+{\small\sffamily Run \texttt{sh replay-all.sh} from that directory.}
+\end{document}

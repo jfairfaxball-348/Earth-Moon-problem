@@ -2,11 +2,20 @@
 
 The target is to colour every finite simple union of two planar graphs with eleven colours. **The interval remains 9 through 12.** A graph that *requires* twelve colours has chromatic number twelve. A displayed twelve-colouring alone gives only an upper bound on that graph.
 
-Start with [Moving the uncoloured vertex](moving-vertex/report.pdf) for the current approach. It gives sufficient conditions valid at arbitrary order. The 642-vertex example on pages 7 and 10 defeats two proof attempts even though it admits seven colours. One attempted proof freezes all vertices of degree thirteen. The other replaces the neighbours sharing a colour by a set chosen solely by size. The next question is how much the actual colour constraints recover.
+**[Read the four proof notes in one PDF](earth-moon-proof.pdf)** with a one-page guide and bookmarks. To rebuild the review copy, run `python3 collect-proof.py` in this directory with pdfLaTeX and pypdf 6 installed. These optional tools are separate from the finite checks.
+
+The [latest cut theorem](critical-cuts/README.md) proposes eleven-colourability through order 101, giving a **minimum of 102 vertices** for a hypothetical twelve-chromatic witness. The mathematical argument needs independent review. Its first five pages give an order-independent restriction on cuts in two settings. The order application uses four documents.
+
+1. [Original potential and lifting arguments](twelve/report.pdf) on pages 2–9.
+2. [Eleven colours through order 99](through-99/report.pdf), including the two-cycle calculation and the exclusion of deficit one at order 100.
+3. [Excluding order 100](through-100/report.pdf), including an arbitrary-order cut lemma and the remaining zero-deficit argument.
+4. [Cuts in two triangulations](critical-cuts/report.pdf), including the order-101 argument, restrictions at 102 and 103, and a ten-site illustration of the recolouring step.
+
+For the separate approach via reversible recolouring, start with [Moving the uncoloured vertex](moving-vertex/report.pdf). It gives sufficient conditions valid at arbitrary order. The 642-vertex example on pages 7 and 10 defeats two proof attempts even though it admits seven colours. One attempted proof freezes all vertices of degree thirteen. The other replaces the neighbours sharing a colour by a set chosen solely by size. The [three-slide proof](slides/README.md) now repairs every one-hole eleven-colouring on that example in at most seven slides.
 
 ## Results and evidence
 
-These are research drafts, with finite certificates where indicated. The original files retain their own sources and replay instructions. The notes build on project work through revision `4f4496a5`. They make no claim of priority or independent review.
+These are research drafts, with finite certificates where indicated. The original files retain their own sources and replay instructions. The original notes build on project work through revision `4f4496a5`. They make no claim of priority or independent review.
 
 | Stage | What is established or proposed |
 | --- | --- |
@@ -20,9 +29,13 @@ These are research drafts, with finite certificates where indicated. The origina
 | [Two marked faces](all-orders/README.md) | The reduction selects a degree-eleven centre after completing the two layers. The 1,408 degree multisets per ring split leave the exterior and the arrangement of neighbours open. The 162-vertex example requires an exterior change. |
 | [Moving the uncoloured vertex](moving-vertex/README.md) | Reversible moves, conditional extension theorems, a family with unbounded maximum degree, a check with a shared edge, and the 642-vertex obstruction to the coarse score inequalities. Independent of the proposed order bound. |
 
-### Connection to the rooted inequality cores
+### Bounded repairs
 
-The [order-95 analysis, page 10](twelve/report.pdf) leaves candidate first lifts of sizes 50, 61 and 72. In the size-50 row the first merged pair cannot be joined in one page by a path internal to the omitted set. Indeed the quotient core would have order 49, while the [one-page contraction inequality](../vertex-squeeze/README.md#2-size-of-one-inequality-core) gives order at least 56. In particular the two spokes at the deleted centre would be on different pages. This conditional restriction does not exclude the row.
+[Seven slides suffice](slides/README.md) gives a sufficient criterion on arbitrary finite simple graphs. Both labelled examples pass, including all induced subgraphs.
+
+### Connection to the rooted inequality cores in the earlier draft
+
+The [order-95 analysis, page 10](twelve/report.pdf) leaves candidate first lifts of sizes 50, 61 and 72. In the size-50 row the first merged pair cannot be joined in one page by a path internal to the omitted set. Indeed the quotient core would have order 49, while the [one-page contraction inequality](../vertex-squeeze/README.md#2-size-of-one-inequality-core) gives order at least 56. In particular the two spokes at the deleted centre would be on different pages. This conditional restriction alone leaves the row open. The [follow-up comparison](through-99/report.pdf) treats all three rows via a different argument.
 
 ## Reproduce the finite checks
 

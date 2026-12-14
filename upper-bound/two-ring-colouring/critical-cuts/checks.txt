@@ -1,0 +1,24 @@
+Label drop, omission and collision thresholds checked.
+4 vertices, 1 triangulations, cuts / large sides 14 0
+5 vertices, 1 triangulations, cuts / large sides 30 0
+6 vertices, 2 triangulations, cuts / large sides 124 36
+7 vertices, 5 triangulations, cuts / large sides 630 280
+Two distinct overlapping layers on ten sites, three repeats.
+Smallest number of missed contacts before / after the star 4 6
+Two-ring placements 20529 minimum 6f+5c by exception count [150, 120, 96, 60, 38]
+Maximum charge at budgets 0 to 12 [0, 0, 0, 1, 2, 4, 6, 8, 10, 10, 10, 11, 12]
+Depth 1 order <= 88 potential >= 80 before strict step [(81, 80, 22, 5, 1, 1, 11, 0)]
+Depth 2 order <= 76 potential >= 84 before strict step []
+Depth 1 order <= 44 potential >= 66 before strict step []
+Depth 2 order <= 32 potential >= 70 before strict step []
+Ten and eleven omissions, the third descent and the deficit-one case checked.
+Small intersections and the protected-set comparison checked.
+D, W, F (2, 17, 3) maximum H 90
+D, W, F (2, 18, 4) maximum H 48
+D, W, F (2, 19, 5) maximum H 6
+D, W, F (3, 18, 3) maximum H 12
+Low triangular sites 1 minimum left side times six 590 > 540
+Low triangular sites 2 minimum left side times six 562 > 540
+New spanning charge budgets [0, 0, 0, 0, 17, 34, 60, 86, 102, 102, 102, 103, 120]
+Minimum charges for 0 to 4 high neighbours [408, 300, 218, 136, 68]
+Checked deficit one and double loss at 102 and 103.
