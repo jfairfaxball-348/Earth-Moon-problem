@@ -2,6 +2,8 @@
 
 The target is to colour every finite simple union of two planar graphs with eleven colours. **The interval remains 9 through 12.** A graph that *requires* twelve colours has chromatic number twelve. A displayed twelve-colouring alone gives only an upper bound on that graph.
 
+**[Read the three proof notes in one PDF](earth-moon-proof.pdf)** with a one-page guide and bookmarks. To rebuild the review copy, run `python3 collect-proof.py` in this directory with pdfLaTeX and pypdf 6 installed. These optional tools are separate from the finite checks.
+
 The [latest addendum](through-100/README.md) proposes eleven-colourability through order 100, giving a **minimum of 101 vertices** for a hypothetical twelve-chromatic witness. The mathematical argument needs independent review. The proof uses three documents.
 
 1. [Original potential and lifting arguments](twelve/report.pdf) on pages 2–9.
