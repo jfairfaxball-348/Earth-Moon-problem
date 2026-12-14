@@ -1,0 +1,77 @@
+{
+  "status": "NOT-BIPLANAR",
+  "n": 13,
+  "edges": 66,
+  "target": "census-13.json",
+  "zero_based_rooted_index": 10,
+  "method": "exhaust all unlabeled sphere triangulations from plantri 5.8, every subgraph embedding modulo true or false twin ordering, then test the disjoint complementary page",
+  "enumerator_count": 49566,
+  "runs": [
+    {
+      "skip": 0,
+      "processed": 43066,
+      "eligible_complete_maps": 8,
+      "tested_complement_planarity": 2,
+      "positive": 0
+    },
+    {
+      "skip": 43066,
+      "processed": 6500,
+      "eligible_complete_maps": 0,
+      "tested_complement_planarity": 0,
+      "positive": 0
+    }
+  ],
+  "missing_edges": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      5
+    ],
+    [
+      0,
+      6
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      7,
+      12
+    ],
+    [
+      8,
+      12
+    ]
+  ],
+  "implementation": "tri_geometry_generic.cpp",
+  "provenance": "prefix used same algorithm with n hard coded to 13; suffix used generic version"
+}
