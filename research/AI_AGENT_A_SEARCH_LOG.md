@@ -137765,3 +137765,151 @@ Hv{!0L(sqGQ;x-_=*YMsuuf8PmhU)s-2Dr0`&B<U!*+0!u^HGpq^&C$5HWMzCp!Sc@_bC0B%O;o3{!`b
 NV{BmLBzjPS=H|C_@eHdNR(0a5fYiI6Nu16|(K8)mSS1u>ItUT(VqaCpcqs(*L6#<apn(H~bjPu?L=8Ty$Mqg&|IQc!ZU4frt&xHKBhuxT+tY$
 sH^7vGHHpkXB_SWG0V_|!28Da)n>pf7|zjLPmUoMPn_g__C|N8p%e*g;o)X{xK000
 ```
+
+### New equality route: share both terminals and the apex
+
+**Two native 16/80 arms with two undominated old sites.** Re-seating the existing apex, rather than fixing its old sheet ownership, moved a real comparison in each arm. The shown arm has a checked 39+41 split, and the underlying 15-site body forces its two ports to match in every eight-colouring. If the ports differ in a nine-colouring of the arm, an undominated site must carry the apex hue. This conditional rule survives removal of the need for a universal apex.
+
+**Genuinely overlapping equality assembly.** Two such arms share both actual terminals and the apex. Complete comparison between their two undominated pairs ensures the terminals must match in nine colours: otherwise there would be an apex-hued vertex on both sides of that actual comparison. The supplied 29/162 graph has a proper nine-word and cannot take eight. No planar split of this full graph is claimed. This is a different reason for equality from sharing a single palette name or giving two heads the same full neighbourhood.
+
+**Geometry to design around.** The shown variant is actually excluded: its two undominated pairs have no internal edge, and each of the four cross comparisons has only the two shared terminals as possible third vertices of a face. In a split at the edge bound, both pages would be triangulations. Both incident faces of every cross edge therefore force the same page ownership of the two terminal spokes at both its ends. All four cross edges go into one page and form an octahedron with those terminal spokes. Each undominated vertex already has all four wedges occupied in that page. Any other component inside an octahedral face could attach only through its one terminal, contradicting 3-connectivity of that page. This proof tells us what to build instead: an actual adjacent pair of undominated sites, or a non-saturated receiver with an additional real mouth. It does not exclude every equality transfer or every apex ownership.
+
+Replay the following blocks as `replay_shared_leak_arms_0136.py` and `shared_leak_arms_0136.b85` alongside `replay_shared_separators_0041.py`, using `python -S replay_shared_leak_arms_0136.py shared_leak_arms_0136.b85`. The two native arm splits, the chromatic prerequisites and the local hypotheses of the seam obstruction are checked independently. The lower bound remains **9**.
+
+```python
+"""Replay the actual two-leak apex diagrams and compositional equality proof."""
+from replay_shared_separators_0041 import *
+def arm(D,native=False):
+ B=D['base'];E0,P0=geom(B);n=B['n'];E=edges(D);u,v=D['port'];h=D['apex'];S=set(D['leaks'])
+ assert h==n and D['n']==n+1 and len(S)>=1 and {u,v}.isdisjoint(S)
+ assert E==E0|join(set(range(n))-S,[h])
+ assert e(u,v)not in E0
+ proper(E0,n,B['word8'],8)
+ assert not colourable(range(n),E0,7)
+ assert not colourable(range(n),E0|{e(u,v)},8)
+ if native:
+  X,P=geom(D);proper(X,n+1,D['word9'],9)
+  print('native leaky arm, checked eight-colour forcing premise',D['n'],len(E),sorted(S),list(map(len,P)))
+ return E
+def pair(T):
+ A,B=T['arms'];D=arm(A,True);C=arm(B,True);M={int(x):y for x,y in T['mapping'].items()}
+ n=A['n'];G=edges(T);u,v=T['ports'];h=T['apex']
+ assert set(M)==set(range(B['n']))and len(set(M.values()))==B['n']and A['port']==B['port']==[u,v]
+ assert M[u]==u and M[v]==v and M[B['apex']]==h==A['apex']
+ assert set(M.values())&set(range(n))=={u,v,h}
+ assert G==D|{e(M[a],M[b])for a,b in C}|join(A['leaks'],[M[a]for a in B['leaks']])
+ proper(G,T['n'],T['word9'],9)
+ assert T['word9'][u]==T['word9'][v]
+ # At <=8, both old bodies require every colour, including the shared
+ # apex hue, yet any such representatives are actual neighbors.
+ # At nine with u != v, both old bodies still need the apex hue:
+ # otherwise each would be an eight-word with the protected pair different.
+ # The actual comparison between leaks then gives the same contradiction.
+ assert len(G)==6*T['n']-12
+ L=set(A['leaks']);R={M[a]for a in B['leaks']}
+ assert len(L)==len(R)==2 and not K(L)&G and not K(R)&G
+ for a,b in I.product(L,R):
+  assert {x for x in range(T['n'])if e(a,x)in G and e(b,x)in G}=={u,v}
+ print('exact-nine transfer and verified saturated octahedral seam',T['n'],len(G),(u,v),h)
+if __name__=='__main__':
+ a=json.loads(gzip.decompress(base64.b85decode(''.join(open(sys.argv[1]).read().split()))));pair(a)
+```
+
+```text
+ABzY8000000t4+=+iv4F5d9ZD6NP5Pi{!U{KwtKCu`pc3NZn@R)XriHEb{N2%b~3JlB8Z_(H4RMQWB~0nK_4t;<x6$S?~~=_08>i-
+z+|UYy*D^(stHHYm>Fv+G1^Q?O-jn-jR3yI{EwL0mvhehaitZ9)vs!dldF4>`~aGut#B!!XAY^3TqTH&}5*=K$C$c15E~+g3lbRHPGas$w8BYC
+I?LpnjADaXmZfxpvgg#gC++}4w@V^IcRdw<e<qxvjJrT$_A7TC<h-
+ki0lyAA+kechsX}Gvp8Mw>uhbYwzqb$)~3ebZML>p+goeH$p(@QBpXORknK^nN7)}0yD6S~@x*!`8XWrI&<BS;IP}4x52!9=L(mODI0WSoq(ha
+W%26e$vV_7ADnlp@b-
+3@qQ3nQ)FeT8Nz;6P<2@EGtoIq{@y9x9r@S8wzf*v#CWW>pclYt{6UPhdZI2my=aAw3Sh*uD=ARg+kJ)<{#J?8b8*JECfc>|sgcs}@Z#sXxlK!
+&KfbDY{I^cj6YZ=#JDj~I^_j~GXtv@huGIr3%X%SHQ7q4~Pq-
+3($&C6timmqHBkUx6l9;zl;+_w6{MSCUM#+I?1M`=(YW1^p3L_kMo#e=v=IuT5A=BAJI3Br<B`Iu#sqejR&Lz79-9RQ$O5DD|Pp7pps#^|)-
+$$|D!AtdVnSzfRjzp;m3aqQ_@SJkgyC?x3{vMire^&2yEAOm^Ex6NwTRta?F98?103qo7>9xKR;jQhICx>Jru2TnH$jc%M3&C#)WptiEy~wia=
+%_BNu6dee<$x@MJYeclErN#bax3K5J6K>>wfyXbWW2bHGM-kF!?Y78M7b}f&_>@1D8k{s(25asEAq)>NQ^XC?<iIgghy`<VYRn`|Xap*|X)2X%
+adMi=KRP+hv9b{uXaHyhAc5k}`RA6&tME*yj8;QTJ_UmThyF+^4-QgX!h40=E-
+m(!~+5yg)&*ioEx({7in3rt**v@T%p0)38LSOl3l*N&tS8F|~ZuRJNQnE6Z=}?nyn)REqbytoPJ)WL}()FS`lFcQdOeK;hg6J=bfM2G4LgR_Qc
+J5s6uN{mvB6~F|wV4uXo!nd4Y?pvVeXFe|YZ%oB)RNd@aW&9t`0d1Dhq`V?7jX@b9y{4h<wa#k&C_dCYy)s7gZb;UgLk4B5%!soR|jj*+&ZtV{
+9&}~-fT@jiZvgAHE>-uN`~R<ck)>5x;;P$@!*c^W?H|z``5m_b**i8N>Xc|+K-#NvkUJf_k6o4zP$ckHnQt2%vTy;<MY=pw^Nt?@h+-
+6<8C9Hq0*^qTpsLyTkY02&7ymfQ`N)zFW)hrDd29s`eSdh(V%ZVzsbz)ZgablJ-
+B)Nx?O6N<@(PrtGi`O%*%F3%b!2|^3(78?S1nU=A+zvl$(!o^HFX-
+%FRc)`6xFZ<>sT@e3YAya`RDcKFa;qj&d^l^XlPYbAPM*cH1o4(2!t}HaR5rlU^rX2~Cu)4~>oup~=mH<%J@hyde^24vk>sPTrSb9Hp0VEOAHz
+u>>NC#1e@l6!%Y_^L|Xa*5c`J<nc=y8X*7x
+```
+
+### Variable-head matching, using a sparser Ore selector
+
+Instead of a common head or a star of protected comparisons, take a cyclic series of **different actual heads**. At each head the two adjacent ring vertices are the only allowed reuse names, and a real edge separates those two names. In nine colours every ring vertex must match exactly one of its two neighbours. These matches would make a perfect matching of an odd cycle, which cannot exist. This proves the chromatic demand without restoring any missing head-to-name edge.
+
+I realized that rule with a new **18/87** selector target. Its old graph is a 17-site Ore join of two K9s: one loses its pole-to-pole edge and the other splits the corresponding vertex. In eight colours the first side forces the shared poles equal, while the second side forbids that. An extra probe sees every old vertex except two actual adjacent labels and must reuse one of those labels in nine colours. The resulting nine-head ring is **144/783**, has an explicit ten-word, and is proved not nine-colourable. Its full planar split remains unverified, and the displayed full selector is not yet certified native. Directly replacing it with the dense stock selectors is not sound: adjacent head/name tiles must share actual return-cut sites, not merely their two ports. The smaller Ore debit leaves real room for that overlap.
+
+A positive geometric input is a certified **10/43** wing, K10 minus two disjoint edges; the supplied rotations check. The first live layout attempt puts the two shared poles' rear-wing contacts on opposite sheets, trying to glue along a real apex–pole edge on each sheet rather than forcing protected comparisons through the stock faces.
+
+Save the next three blocks as `odd_matching_ore_0156.py`, `replay_ore_odd_handoff_0162.py`, and `ore_odd_handoff_0162.b85`. Run `python -S replay_ore_odd_handoff_0162.py ore_odd_handoff_0162.b85`. The certified Earth–Moon lower bound is unchanged.
+
+```python
+"""Construct exact-ten variable-head odd matching graphs, with checked proper ten words."""
+from replay_shared_separators_0041 import *
+from pathlib import Path
+def module(d):
+ E=edges(d);q=d['probe'];T=d['names'];n=d['n'];p,r=d['old_poles'];assert q==n-1 and p==0 and r==1
+ A=K(range(9))-{(0,1)};B=K(range(9,17))|{(0,i)for i in range(9,9+d['split'])}|{(1,i)for i in range(9+d['split'],17)}
+ assert edges(dict(n=17,edges=d['old']))==A|B|{e(*T)}
+ assert E==A|B|{e(*T)}|join(set(range(17))-set(T),[q])
+ if 'pages'in d:geom(d)
+ proper(E,n,d['word9'],9)
+ # If the old Ore graph used eight hues, the edge-side poles would
+ # match, but their other neighborhoods exhaust all eight hues.
+ # Thus each proper nine-word of the module reads q as at least one
+ # of the two named hues. The edge between the names makes it exactly one.
+ return E
+def make(d,m):
+ E=module(d);assert m>=5 and m%2==1
+ h=d['probe'];a,b=d['names'];z=d['word9'].copy();z[h]=9;proper(E,d['n'],z,10)
+ S=K(range(m));C={e(i,(i+j)%m)for i in range(m)for j in [1,2]}
+ w=[]
+ for i in range(m):w.append(next(k for k in range(5)if all(k!=w[j]for j in range(i)if (j,i)in C)))
+ out=set();n=m;J0=[]
+ for i in range(m):
+  J={h:i,a:(i-1)%m,b:(i+1)%m}
+  W={z[u]:w[v]for u,v in J.items()}
+  assert len(W)==len(set(W.values()))==3
+  W.update(zip(sorted(set(range(10))-W.keys()),sorted(set(range(10))-set(W.values()))))
+  for u in range(d['n']):
+   if u in J:continue
+   J[u]=n;n+=1;w.append(W[z[u]])
+  out|={e(J[u],J[v])for u,v in E};J0.append(J)
+ proper(out,n,w,10)
+ assert len(out)==m*len(E)
+ # If a proper nine-word existed, every ring vertex would match exactly
+ # one adjacent vertex. These matching ring edges are mutual and hence
+ # form a perfect matching of an odd cycle, which is impossible.
+ z=dict(n=n,edges=sorted(out),word10=w,ring=list(range(m)),selector=d,maps=J0)
+ print('exact-ten variable-head odd matching graph',m,n,len(out),'no planar split asserted')
+ return z
+if __name__=='__main__':
+ a=json.load(open(sys.argv[1]));d=make(a,int(sys.argv[2])*2+1)
+ if len(sys.argv)>3:Path(sys.argv[3]).write_text(json.dumps(d))
+```
+
+```python
+from odd_matching_ore_0156 import *
+if __name__=='__main__':
+ data=json.loads(gzip.decompress(base64.b85decode(''.join(open(sys.argv[1]).read().split()))))
+ a,b=data
+ E,P=geom(a);assert E==K(range(10))-{(0,1),(2,3)}
+ print('native dense wing',10,len(E),list(map(len,P)))
+ E=module(b);assert len(E)==87
+ z=make(b,9);assert (z['n'],len(z['edges']))==(144,783)
+```
+
+```text
+ABzY8000000t4Mv%Wm5+5d0UNdEk;1AGxK!VHkk}8)*R7GMoZA6#e(EW|uZ2N2%O4mtH7oIh1y0XGyJobcgPatm$^!r`=0;w^~`_)`mxqF<|U5
+MvMt###neH;0bsFo`5Id33vjYfOo(+U>q<G7zd04#slMl@xXXsJTM-
+ZfZ2fAfZ2fAfY~1L9`PRW9`T4sL?j}TaG!9Wd0d<BxKS<6VuVJ3mb!1~rU{`+A~h*r(yXbqNtH<=t8*Fpv-DN&&`3NdZYyXjWxkTHl`NkH8l@T
+aI1S&S2EW~KX22!WYi?2VDkjt-8OgPnstW5>Ir2Kzjj>L?Y%KV4h9>d5EO@hOl>^6We%atFqKJvgJMw*H$<;AqmcojaF~U6KE0H4(-
+|?7thM3<^BTbP1q6w^_bYm}&l?%y57Lu$aSxT~&WHE`9enAgWT+l?6KI|e&Gi^las*ez=jf96Rmm)Na&@4i;2+blii_k2RbWtI#3S(6ntI}B2#
+;Q10)u{!jN>(YWmQ~EErpif9aZYhgajM~X1<vcd*Lkn=DkBAr2aT(K)ax^3<5qedPTRr`b8J3dJ2np+k}bwh5!MX+G#WRL8_{Wa+_5#2=?<H3u
+%;x|4g2k9Z`L;&^q)C%&XU(&Y)vTcyV-
+9y8*Qn<erK#XLrskY198D$j{9fcg$bp9I1YQbfwSVd``72g(`|NGZiFRu{j7pAw=WlN<xgz+A3Ngf=D53m^P4jLS*W#ce-
+`u@xfJqk!Sqy!S5?aI@Ap|Yw$<b(>7C=S|Ik=-W@-(T+Jh-g4<npBe4MX;0X)cSU)2f#00
+```
