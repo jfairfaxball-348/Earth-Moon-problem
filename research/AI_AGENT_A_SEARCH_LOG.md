@@ -142995,3 +142995,29 @@ E>ty5@%zIFw&kB<q+A>w(frzD_0RBau&q{B?gyZ?UQ2R>D0PiTciHvtqu1ov3Mg#?ffR%>RS3e3Or=Gx
 Zy3zAfziORPbWrNooh5bj1}af2lXJg<I@fUkQ+H(A|sNkRN62inL*lP**79%C1zlqe*^z=4HmgwO%qLxN`_G+a-
 8e^2hQ`3{oV5EqNNhYli^5C1iu}hZ^xNCF}4-?NSXLP-T&i<%pxGK%Su<B^&F#(sj*@Itmiov9A`bhGwZoyXT3lEKheVF+fw@j00
 ```
+
+### Same 65/358 graph: a genuinely three-way conflict as well
+
+The three returns to 41, 45 and 35 also interact on a **single** old word, beyond the separate vetoes above. The eight contacts see exactly hues 3–8, and the three actual comparison sites use the available hues 0, 1 and 2 respectively. All three comparisons are necessary on this fixed old word: delete any one, and its endpoint's hue gives a proper full nine-word of the remainder. This does not change the graph's chromatic number; another full nine-word survives. The following independent check uses the same attachment from the preceding entry.
+
+```python
+from pathlib import Path
+import base64, gzip, json
+data = json.loads(gzip.decompress(base64.b85decode(
+    ''.join(Path('slack_donor_cross_1242.b85').read_text().split()))))
+d = next(g for g in data if g.get('targets') == [41, 45, 35])
+w = [4,5,2,4,3,5,6,1,1,3,0,2,0,8,7,5,4,3,2,1,0,5,4,3,2,1,0,5,4,3,2,0,
+     1,5,4,2,3,0,1,0,1,0,8,7,6,1,6,6,5,4,3,2,5,3,4,2,1,0,1,4,3,2,0,0]
+F = set(map(tuple, d['edges']))
+support = d['source']['source']['support']
+assert d['receiver'] == 64 and d['n'] == 65
+assert len(w) == 64 and all(w[u] != w[v] for u, v in F if v < 64)
+assert {w[v] for v in support} == set(range(3, 9))
+assert [w[v] for v in d['targets']] == [0, 1, 2]
+for v in d['targets']:
+    assert (v, 64) in F
+    extension = w + [w[v]]
+    assert all(extension[a] != extension[b] for a, b in F - {(v, 64)})
+```
+
+The useful distinction is that this one native mechanism can both separate vetoes (three old words, each failing differently) and combine vetoes (one old word, all three edges essential). It is not yet uniform: the old-domain-conditioned list is sometimes coverable and sometimes still has a colour not supplied by the comparison sites.
