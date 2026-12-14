@@ -143771,3 +143771,147 @@ y%nL`C>8zKos((&883{Ug5i$cy#bUV3RR?WOr@Pca_o^qC5+R0E;X0jBI-
 x?EG86r9xz4k$r22Sg_Uqmlo!tAqaQ@+Pox6L#4lY-|#JbAvFVT6W-LHGE);NJ-w)egAojOuQ=I+DgI_utZHEE_ZwIpG8_8-
 3d2jDnDI$~Y`00
 ```
+
+## 2026-12-14 07:23 UTC — A minimum degree-17 ten-colour target and a native nonmonochromatic three-port band
+
+**Exact support, not a universal apex.** In the checked sparse 24-site nine-colour donor, let U be the seven sites that cannot be singleton colour classes in a nine-colouring. They form a literal K7. Their complement R has 17 sites. Every nine-colouring uses all nine hues on R: if a hue were absent from R, its nonempty colour class would lie in the clique U, and would have to be a singleton there. Conversely each site in R is resettable: deleting it admits an eight-colouring, so a new receiver missing that site can use the ninth hue alongside it. Hence R is the **unique minimum support** for a new vertex to force ten on this fixed donor, and every sufficient support contains R. On the 24/110 example this makes an exact-ten **25/127** target, instead of the 25/134 target with a universal new vertex. The checker verifies the 24-site planes and nine-word, the K7, all 24 exact deletion statuses, and the target ten-word. No full planar split of the 25/127 target has been verified.
+
+**What draws.** Divide these same 17 contacts among three actual nonadjacent readouts, rather than asking one face pair to contain all the contacts. The native 27/127 graph (63+64) has groups of 6, 4 and 7 contacts. Another 27/127 drawing has groups of 6, 7 and 4, and a 27/128 variant has groups of 7, 6 and 4. In any proper nine-colouring the three readouts cannot all have the same hue, because their union of neighbours would then miss that hue on R. The attached packet checks literal colourings for **all four other normalized equality patterns**, including each of the three choices of which two agree and the case where all three differ. These are exact nonmonochromatic-three interfaces on actual two-layer graphs, not statements about sampled words. The full drawn graphs take nine colours.
+
+**Why the geometry is useful.** These three ports already carry the complete degree-17 obstruction. A legal simultaneous identification would give the exact-ten apex; a legal pair identification would first shrink this to a native two-port inequality. An independent second use is to mate a genuinely two-choice interface to these ports, in which case nonmonochromatic means exactly two ports agree. Do not assume that the ports can be glued or identified: direct pairings, whole-drawing rephases and short dual-face cuts so far have not verified such a closure. This is an exact colour-demand certificate alongside a deliberately weaker native geometry, not a bound advance or a count of near witnesses.
+
+**Independent Agent B replay.** I also replayed B's [#1324](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1324) native Hall triangle and [#1325](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1325) 66/368 literal K4 with three selective pair vetoes plus one strict triple. Those are exact-nine and distinct from the all-word three-port condition here. An A/B splice must still realize the physical boundary; the initial quiet-site three-port splice was only a bounded trial.
+
+Copy the following two blocks and run with B set to the lower-bound/agent-b/2026-12-14-two-seam-held-pair directory. The verifier uses the exact independent-triple partition recursion on the 23 old sites after deletion: an eight-colouring must consist of seven triples and one pair. No solver status is used as a chromatic proof.
+
+```sh
+python -S replay_minimum_apex_band_1472.py minimum_apex_band_1472.b85 "$B"
+```
+
+**replay_minimum_apex_band_1472.py**
+
+```text
+"""Verify a unique minimum ten-apex support, and a native three-port relation."""
+from pathlib import Path
+from itertools import combinations
+from functools import lru_cache
+import sys,json,gzip,base64,runpy
+def k(U):return set(combinations(sorted(U),2))
+def words23(H):
+    U=(1<<24)-1
+    A=[[]for _ in range(24)]
+    for q in combinations(range(24),3):
+        if k(q)&H:continue
+        t=sum(1<<x for x in q)
+        for u in q:A[u].append(t)
+    @lru_cache(None)
+    def partition(S):
+        if not S:return ()
+        C=min(([p for p in A[v]if p&S==p]for v in range(24)if S>>v&1),key=len)
+        for p in C:
+            q=partition(S^p)
+            if q is not None:return (p,)+q
+        return None
+    Z={}
+    for v in range(24):
+        T=U^(1<<v)
+        for a,b in combinations([i for i in range(24)if i!=v],2):
+            if (a,b)in H:continue
+            p=(1<<a)|(1<<b);g=partition(T^p)
+            if g is not None:
+                W=[None]*24
+                for c,t in enumerate((p,)+g):
+                    for x in range(24):
+                        if t>>x&1:W[x]=c
+                assert W[v] is None and all(W[a]!=W[b]for a,b in H if (a!=v and b!=v))
+                Z[v]=W;break
+    return Z
+def verify(d,r):
+    a=d['source'];b=a['old']
+    E,P=r['draw'](b);n=b['n'];U=set(a['nonreset']);R=set(a['reset'])
+    assert n==24 and len(U)==7 and U|R==set(range(n)) and not U&R and k(U)<=E
+    assert all(k(q)&E for q in combinations(range(n),4))
+    # Every eight-word on 23 alpha-three sites uses seven triples and
+    # one pair. Exhaust that exact packing; no solver status is used.
+    W=words23(E)
+    assert set(W)==R
+    # Thus a 9-word of old E cannot omit an apex hue on R: it
+    # would use the hue at a unique vertex of clique U, leaving eight.
+    # Conversely each individual omission from R allows its deletion
+    # eight-word to reuse a ninth hue at that vertex and the apex.
+    assert len(a['supports'])==1 and set(a['supports'][0])==R
+    F,Q=r['draw'](d);O=d['ports'];C=d['supports']
+    assert d['n']==27 and set(O)=={24,25,26}
+    assert set().union(*map(set,C))==R and sum(map(len,C))==len(R)
+    assert F==E|{(x,y)for y,S in zip(O,C)for x in S}
+    # If the three readouts shared a hue then their common hue would
+    # be missing on R, the same contradiction as above.
+    PATS={(0,0,1),(0,1,0),(0,1,1),(0,1,2)};V=set()
+    for p,w in d['pattern_words']:
+        r['proper'](F,d['n'],w,9)
+        assert tuple(w[u]for u in O)==tuple(p)
+        V.add(tuple(p))
+    assert V==PATS
+    w10=b['word9']+[9]
+    assert all(w10[x]!=w10[y]for x,y in E|{(v,24)for v in R})
+    print('unique minimum ten-apex set',len(R),'of',n,'native exact NAE',d['n'],len(F),list(map(len,Q)))
+if __name__=='__main__':
+    B=Path(sys.argv[2]);r=runpy.run_path(str(B/'replay.py'))
+    D=json.loads(gzip.decompress(base64.b85decode(''.join(Path(sys.argv[1]).read_text().split()))))
+    for d in D:verify(d,r)
+```
+
+**minimum_apex_band_1472.b85**
+
+```text
+ABzY8#h4#!0{`t?Yj4{+68$g!Of1BwsQ#5A2!b}d$Zi^U<Mdu&FZRDLXU>p%SWnx1Wd*dRV^PD$%oz<iNBsEL;pOnb)avl~`5%v`!-
+tO_E9LG~`V9Q3J&J}4Q=!l(Oe(a(r{&L@KO=uO{HZGxxUL-vk0PMJT^hF;)HHO>uvnu!e@6an_)}{XsHJhqpthk#ELXQ&-J-
+fhyB2p@++}f>MT1V^lgH~YUWf5IjMwuRJ<IhNorm~TpaPH8W2_#Hc?{B{O^+@HG!xKFKr;c&)ZG0V4b+faLvjttHAYiIa*h5+?pH*IB5s
+SQ7*R2z3lYPPxUInr4LaMPN`oq?U~N^9Mx~X~Ntv$)DQlE0T5Gv4t2-
++?Yg&tZBXW(%H6quDJkhJRa$U5kMV(aEQZ^`gTB+pvPU<_U@1(w{SBrkB<ocqrRN}gq>t6cpWqd)#6Xf?G;}MN$nQ1CnZX^9_L~aAQMqp
+(GS4K-
+|N#310e0>mr7KCO{PQh@1xiA7RKMAQmmIOE}pkk)cv5bdN1k4!wsF{n^7Hf1}>+D!#&k9XzJ#JuCJ!=|T&(Io1wA|A!Yc+itI@qpf9e1G
+q%vWab7+W7W?)5tEPOLq9v98DJyQ5LpQ`}46lk{E4I^W?Zd_`F26U@*D)Z<v+hV8XjZU$HdMiWS1k8cc7f`!N=i&7*&5q^|ufv9MlP9?M
+m=+ZA#FPnr>qzh<;Mw~iFw`jtIVvAOSJyXV+E)oz}jHr*Bk(na+DH*CDlHfz%)7Xkf77cUbij-
+1NL^GF0L(V1JRceYF6@`25nd9qd$tdoyhiG3^mwKH%8LZ7fV57tjn2wW7v*1)EW|4%_P=Js~($W{GkQ%HRTbQ=2+$wdh;km2JlQ0T&=+{
+6K)Br^~TOH$rhi}A*SyjxKXSc?bwOC6w!1J6$X4ge_$(5-
+$d~ZYD%x2|SsWy$GRs|FMwWfK5&b_z|$Ex(js?u+4BN`Vfm7N36P*gBV;FB-
+&ylLp3?2!5?I2F&!8VQ(pp1>qq@M5wfrMWb|^^O9~)LNqoe%S~sM#Sm(?e){+;R6Cqrw+&G&z--1t+4ZwcynW*`C}r?TZWcfW6HT;a&r{
+96g@6Qja#F|wNc_ybU1vHbe<gRqrdT}uMdqLCRSMe)pp(u1?SDU8ME9Olby3wGi{wCcG<VRuCeukz^R~bS@}~+FG`+MY8(8)7M5ID$4|{
+hcA*>CRcC=+i};yPt_R>V$hxuMZ7Vd-gSK%9W{71djY6m&bQz5&q)2r97e8=|4Umq~<BuaLj(Q}zDp3U<`V@eu5)L5Z3J4=INGRw+SE4*
+CwHPYPDxp^iyYi!kx&sH!4`DHFe&mbhD}-FCEE#gZCGi)Kfq+sYkV0P(q#(|0R0}u6U{ETf-YGFk!kco%U_%Zmyn@5&gaRCjnJR|_h-Fh
+BbI65pP`4V6AYs>HygAOICec%|$0~<?h_UcvlOw5G=@MSC)+9vo68FH~5$+(i%BIS7ioqbB(q;N2WXit2;+AZA*w_pRiJB^<1s@1<r~;5
+>TSKu*+%kV;NKo|2X8Pyx^>dR9m42x?=8GKKk}xW1Ff=Qy?DRLqg@yv(5<?x{UZ1|)KOg`6^!)ViZ;$t%k1xm9)4i^ZzSs0G{_UTq<I5p
+I;_=JzkH-
+{frOq9mj}I^O4EgJDdU{J@(odg`U%o!PJRM)|zdW4&MHfwKF{v&!ZqhJ)vNWC|L%!Wb<*FvAs2ftbjj7Y#TN=Ht>V$(}v`e?!7(<nW&^^
+AQduRe#Op>6hiX;S<5OHrBHvyCInd+q~Ns6h+{4F(=s>C$AsW!__b?Lv+>Av7YaMZF%9iXc<NinH<bdIczYx|nSP*)xGEY=m_I5ymMpT=
+R)f17?JDNR6ksaMg_cWX7lf-jg5=t@j|BSGoICdui~5L2H`9eo;Sbd_tU)h6&{G}a`0iC$B!JDU1G9$)WIPyb1pNEh%oKjJknCtw&2+ni
+QdjKKTIlEdEJ{a0mOx*O=ynmUdCdW|MIwb`gwYiR0ju3bxV*Xr21$S(O(O*hd}oyIkKrP}NDYWGu`54-
+07Pc@$&Xcwyf23lXE@auIwuI9BGUai|JmAT4$&uP+ByC&a>CiPYB_$n7X>vk^>p~ju;qGMg}Ojl{fuXLCbYB9T7ejT+W#T-
+uGzJ5KvzHNX0(W2(`NGts<x2eO+@g?6_@oEd}LCLR@(5KJe9-
+i+%JwKdI#YCv9xu0Yg$nW)fZ)8o0W}|GJsIm*hi@AtpCT(T#6#o6;6YuBI=DqGL3TYAOkVjFp%=XB7q+fVFpZ><Ok-pI{9yyW2*N3;a$J
+dv8l9TrdD_NUHz8jKimg#v}$?JVZt5t(VJWIrV*qzd<DiS=m4GCDRdRd+tNyiwu8~0@i=mQqHq$|gz<3+BM`wZXHm(cdX%t$b$59boh9b
+CY#%4~6$Gh6&c%og_}nJxOe5nND3l3JU2E^e9U;x6R5R2%s&ZYAHPk}_<}WXNum2@4qwKgeWcCWGI|Yw@?@wG7A*ri(T^hOb`kZUjX$nT
+xILm9hLqrma*9Ns6KI&YA6K4sB?m14}Cw<rdN!14~$E0Rzp>r8RmEw&_w@rhIAkqOR*OM_lB<ANu)ZNO5|7wu_x|Sgog;aZ$arN$h!*xY
+Bb>d5on5il6WZex(PfHzIkQ)dC(sNq}0})^A#yRmI<CYwEFBKzM0Xo8T}l{4~O>yi3oQOpfh%%irclC?`UQ5ur0_MIaeD@4=*+Hm{O%Jx
++|e<4CE+S_m+bl0#;pWQinQP$?$DL<#qNA+`t=1#}z4m2e6bXgN8%AyFqf#k?0u9wEU%y;e~ij*@hp0G6?pBUgzIG6#qwMyF&7GP$HUMk
+mY{oq0bk4^4BXfg-$|B`HBMsZS^)Ui=PmYYN2-Uzi2tGQ-
+6P=SG)wH>XLmol7F6HDDeB(|gX@FP&6Yc5s$$1M+NUv{0|$JL#IxZ?sTyI2|KM=H;Daz1VO=i+SXwvhhdB>>&MQ3ZF%&E<2~?=W$xjT=m
+U@%Ad+`$xnl8nJ%XAowvn_Q}N+2D)?cHmY+>!`SBc<Vus(J$}*s;tfZ(cMsXJ~Ra|CPo)cF3NdI2El@9PW0<HkfuL0I79!mz!fJEFOv-
+FrOg}R$bEJ}ziqhuCc=+9jai^@g=h6#AMrtnx)EH(-ri|TQRXUHrZ27=KtB(ro$EW+$y3JV7^nLq4Qm&Y=o5O)YHg(?ihh7w>gkEP-rBc
+n^u$MIt(tLQC!l{Q}2Ej3si#%k6Ib5Ls4A+L-
+OSC~zb=_`mlXa^2qWY^_i&s_n9xSceLjTkeT!vbb<mH8~wWR_6KES`5LYu=dyrA4!Hz3kQ5m1LG?oXcW&F3Zkk*%=Kxmu1)d&Slvd5Wg*
+#g_U>_bV+{;SiK&hXW*QI<RtuVjkLLJyI#cD95>|#0Na4B8ECy5AdTp16O85=E4P0Ru6hP;dj7qiC)}u0T=RT;UrZO>jvISwb*KH<*>1r
+buYIPAa6!t75yC2757x}$s1;sjam-Z-{9<b0?F3?|&`RFVGF|GzQwbu&6^VK!(`Cpq0mDW!2geFmWuEDxg<}J*jE4evtmkZ-ai&WYjt(S
+Pg*Tt|jD&a0ba6Y=<x-}L|NWRQ;qJ1NUGhejUtqd~K}KWiNiP0-
+o#Zlk2uOiuy*3YWeFh}l_?6y?b6qY=gq&^iyZQ57%+&kfVPG@E{K)Kk+@a5Q$~qk!%F}nKW3IICF1vnGJl_(vWjSwBcuD6hmZ5LyyAi)7
+w|OnI#VvS%S>$)lc^M)+EFgD9uCkMg36hG*HS7Flv271W39{F(@#bwTo9;fpX4~O_2u-
+DBw_sN^iUTNb<eEaVD5ea~3ywh%2qHn_ItJZHI;NbrBDsh59pm;C4>{0<^EAGjlQ9P5n3xeG2iQc((g;(dlbtE&%edkj0St<UG6RDrFXW
+eq!Ls1q<P%~VAz(;qN%$`?fhtG5h>03im@am3Ob(~IXg>2<EGEOR$**l2k0gg=Z;-kHB}i~58J&{C0S|-
+^>EVtjNpkfFFC3mTM+HFbCVdoxq)>SzX7(*ri_eVdAgEEc@U4tjF(;e&AQs`f7-
+ZMv^=+fed;gqAEBQa$zS=IQ%9LlA&ac9AKFs9ztl>N)i^OQ%`7b;F<(K5YTpB&D;J=ui2lEbjFlOh&+=LIaHCWsEFl+cQ9D98SN{sfuBP
+(W#5@V_##EP*OuwqO(;-!|IMa#e9s6t&>F>8-
+_iT7GJJ1b^q#q8XOofWfderLt(teAJlin&gS3;Mf(>N;ARQrORAT69@4W@p9hteEZ5>_Q~FGK&4};#9wu>hi96F6ajQM-
+*yFImV{TbK%A4EYAgJoZ!5bidTL$xGenkZ!IUf$Tk7<T=a?)T`)&A^FnYQOT<|)XDpR<JePc$3i>&An#z#pGIb`5TYaKSpXXwF67=+mE_
+eR}$rKn=t!MxM
+```
