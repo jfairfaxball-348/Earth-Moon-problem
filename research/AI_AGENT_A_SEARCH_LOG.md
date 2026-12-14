@@ -138027,3 +138027,160 @@ dDYnxs|uxYcM8k(t6OK{^XP=MrDp+mGS4B|u86gahpV{GL_l)>*<%ULxBN-
 #b&@}fvEa9!B~(L4v&wO>AoRv0mTO?EG0q33y;0G{9Rw`xlazjDBb!_E8c)&BN&cLg%osDCDdVH>t?N(JAh-
 uV+Y;z2zi+)v=jjb)AD@B9MAi^c(?a-gW=*&tix%%_Y01E;-p%9cd{00
 ```
+
+### Eight readers and a signed circuit with real return cuts
+
+**A native 26/114 eight-reader control.** A K8 of readers sees two hues on every one of its two-contact supports in a saved old nine-colouring. The old graph contains B's literal nine-colour floor. The compact interface uses two pairs of old labels, `(0,10)` and `(2,11)`; the two anchors 0 and 2 are adjacent. The old word is blocked exactly when both labelled hue matches hold, but a different full nine-word survives. Both pages (61+53) are checked.
+
+**Physical rather than nominal return cuts.** Moving real old contacts among the eight readers gives a native 12/45 negative clause. Two distinct actual reader sites separate the respective flag endpoints on both sheets when removed. Each missing flag comparison can also be restored individually, with its own saved complete rotation certificate. The negative clause's proof is just the list count: if both matches hold, every reader avoids the same two hues, leaving seven for the K8. This provides a smaller and genuinely different signed ingredient.
+
+**An exact-ten overlapped target, not a witness.** A native K10 minus two disjoint edges supplies a positive box: at least one of its two flag pairs must match in nine colours. Five such boxes are cyclically linked by the negative readers, one test for each corresponding flag. Each link identifies both port pairs and its two actual return-cut sites with box vertices. One true flag per box would have to alternate around an odd cycle, which is impossible. The **110-vertex, 645-edge** target has a checked proper ten-word. The hereditary Euler and literal K9-link screens do not reject this exact graph. They do not certify its planar split; both full pages are still unverified. A disjoint-interior 52/266 calibration had a literal link obstruction, so the shared internal sites are not optional. The live geometric problem is to join two boxes through a single return-cut relay on its literal labels, then close the cyclic interface.
+
+Save the three blocks as `replay_signed_eight_pipeline_0258.py`, `replay_open_signed_odd_0273.py`, and `open_signed_odd_0273.b85`, beside `replay_shared_separators_0041.py`. Run `python -S replay_open_signed_odd_0273.py open_signed_odd_0273.b85`. It checks the native control, both comparison restorations, both actual cut sites, the full labelled edge union, and the proper ten-word. The Earth–Moon lower bound remains **9**.
+
+```python
+"""Native negative equality clauses and an explicit exact-ten signed target."""
+from replay_shared_separators_0041 import *
+def negative(D):
+ E,P=geom(D);n=D['n'];U=D['reader'];A,B=D['flags'];O=A+B
+ assert n==12 and len(E)==45
+ assert {e(x,y)for x,y in K(O) if e(x,y)in E}=={tuple(D['anchor'])}
+ assert K(U)<=E
+ T=[{x for x in O if e(x,y)in E}for y in U]
+ assert all(len(q&set(A))==len(q&set(B))==1 for q in T)
+ assert len(set().union(*T))==4
+ # An eight-clique has a list obstruction with two contacts per reader
+ # exactly when all its allowed lists are the same seven-hue set.
+ # The real complete two-by-two support incidence forces the two
+ # separate palette matches then, since anchors form an edge.
+ return E,A,B
+def build(P,D):
+ E,PP=geom(P);assert E==K(range(10))-{(0,1),(2,3)}
+ F,A,B=negative(D);p0={u:u for u in range(10)};p1={u:10+u for u in range(10)}
+ H=E|{e(p1[a],p1[b])for a,b in E}
+ pos=[[0,1],[2,3],[10,11],[12,13]];w=list(range(10))+[4,5,6,7,0,1,2,3,8,9];n=20;maps=[]
+ for i,j in I.product((0,1),(2,3)):
+  M=dict(zip(A+B,pos[i]+pos[j]))
+  # Both positive tiles already have a proper ten-word. The eight
+  # readers each retain at least eight options over a ten-hue palette.
+  vlist=[]
+  for u in D['reader']:
+   t={w[M[v]]for v in A+B if e(u,v)in F};vlist.append(sorted(set(range(10))-t))
+  def matching(j,S,C):
+   if j==len(vlist):return C
+   for c in vlist[j]:
+    if c in S:continue
+    q=matching(j+1,S|{c},C+[c])
+    if q is not None:return q
+   return None
+  C=matching(0,set(),[])
+  assert C is not None
+  for u,c in zip(D['reader'],C):M[u]=n;n+=1;w.append(c)
+  H|={e(M[x],M[y])for x,y in F};maps.append(M)
+ proper(H,n,w,10)
+ assert n==52 and len(H)==266
+ # In nine colours, at least one flag in each positive box is true.
+ # The exact negative condition forbids all four possible cross pairs.
+ print('exact ten signed network',n,len(H),'no planar split asserted')
+ return dict(n=n,edges=sorted(H),word10=w,positive=P,negative=D,ports=pos,maps=maps)
+def fixed_eight(D):
+ E,P=geom(D);O=D['old_sites'];R=D['readers'];w={int(a):c for a,c in D['old_word'].items()}
+ F=set(map(tuple,D['rank_floor']));assert len(F)==69 and not colourable(sorted({x for p in F for x in p}),F,8)
+ assert K(R)<=E and all((w[a]!=w[b])for a,b in E if a in O and b in O)
+ S=set(D['forbidden']);L=[{w[x]for x in O if e(x,u)in E}for u in R];assert all(t==S and len(t)==2 for t in L)
+ proper(E,D['n'],D['word9'],9);proper(E,D['n'],D['word10'],10)
+ print('native exact-nine eight-reader fixed-word cut',D['n'],len(E),list(map(len,P)))
+if __name__=='__main__':
+ p,d,x=json.loads(gzip.decompress(base64.b85decode(''.join(open(sys.argv[1]).read().split()))))
+ t=build(p,d);fixed_eight(x)
+ if len(sys.argv)>2:open(sys.argv[2],'w').write(json.dumps(t))
+```
+
+```python
+"""Standard-library verification of a native two-hue reader and the overlapped exact-ten target."""
+from replay_signed_eight_pipeline_0258 import *
+def target(T):
+ E=edges(T);n=T['n'];proper(E,n,T['word10'],10)
+ D=T['negative'];F,A,B=negative(D);P=T['positive'];Q,P0=geom(P)
+ assert Q==K(range(10))-{(0,1),(2,3)}
+ c,d=T['cut_sites'];assert c!=d and c in D['reader'] and d in D['reader']
+ _,R=geom(D)
+ for uv,g in zip([e(*A),e(*B)],T['individual_returns']):
+  F1,Q1=geom(g);assert F1==F|{uv}
+ for v,L in [(c,A),(d,B)]:
+  assert all(not reach(p,*L,{v})for p in R)
+ # The boxes' labels are disjoint. Each negative tile shares BOTH flags
+ # and one private-equivalent vertex from each of its two boxes.
+ X=[{int(a):b for a,b in y.items()}for y in T['positive_maps']]
+ Y=[{int(a):b for a,b in y.items()}for y in T['negative_maps']]
+ k=T['odd_order'];assert len(X)==k and k%2==1 and len(Y)==2*k
+ assert all(set(u)==set(range(10))and len(set(u.values()))==10 for u in X)
+ assert all(set(u.values()).isdisjoint(v.values())for u,v in I.combinations(X,2))
+ Z=set().union(*(set(u.values())for u in X))
+ H={e(u[a],u[b])for u in X for a,b in Q}
+ for i,L in enumerate(X):
+  R0=X[(i+1)%k]
+  for t in (0,1):
+   u=Y[2*i+t];assert len(set(u.values()))==12 and set(u)==set(range(12))
+   a,b=2*t,2*t+1
+   assert [u[x]for x in A]==[L[a],L[b]] and [u[x]for x in B]==[R0[a],R0[b]]
+   assert u[c]in {L[h]for h in range(4,10)} and u[d]in {R0[h]for h in range(4,10)}
+   S={u[x]for x in A+B+[c,d]};assert set(u.values())&Z==S;Z|=set(u.values())
+   H|={e(u[a],u[b])for a,b in F}
+ assert E==H and Z==set(range(n))
+ # Each box needs at least one true flag within nine colours. Choose
+ # one true flag per box. Both neighbouring choices cannot be the
+ # same (since the corresponding negative reader would need ten).
+ # An odd cycle cannot alternate, and the supplied ten-word is proper.
+ print('exact ten overlapped odd signed ring',k,n,len(E),'whole split unverified')
+if __name__=='__main__':
+ a,t=json.loads(gzip.decompress(base64.b85decode(''.join(open(sys.argv[1]).read().split()))))
+ fixed_eight(a);target(t)
+```
+
+```text
+ABzY8000000t4-u-EJH=5{2JouKS|-
+PwG_+!O&WYS6HtU$a3}~@VhTr=ObrijUCHLoM6|GFsHk!SY2H_#h>B4`t@*kxbS&9++4rCd4ITg^=jYz<<>ugeMb9C_L=Ro*k`rRW}i+CoLV?F
+acbk#$f=c=&JUfl=Qw+gv*)-
+?@@${QKC68;`*eE;Z>HW%y_tG5^=9hLG?+~=n_xD<Y=YSYY@F*5%_y2tG^1!n(TtMGlgX3GlgYD5vPrT@id`4Gu8P+yBLgFtzzi0lN3XmD>;v`
+z`+$AGK42fQi`Yf%B6bnGgg&9~SivUrJLo_U1~7u=FVjBLKGQzaK4V|-Q}9!ca`RJZUuj=yUujoqS83O<YuGjH8g@-
+~ewTir2Lot&huk4|$UXP|cyDAQ@1DGS%j@NK`1y*;S)~(C%H>I+geRqOt|r1s9h6hnADKScU7mCK$luA?Q?|A<4E=<elYyUO*fU1`RZKd|oObN
+-_?aF}XL|6}8tu}_2scNycpS&(kQGmcspA0kbYwamjZVj*`fSiS9cbzrRy3fT4kBj<jo%t9J{=V1An<81zM$w{RBWFXnLid$yd2f@aQ|qv)3dj
+AT5g>KqkDR|+vG{v(iT()y{agS*6oXU-
+;=tj*V^Wo40_2;*7w%EuDZEby0_gbpm$4mknPUAOs0z*gF}lZBW<%dM$z<_?bO?hc*AZK^JX+VVdiH1Tct2ceAU5dd}R4BPbXa8Rz)=>;n-
+=Tgw)l>=GE)F8SduQZL>m0JcBVq9n4SMRPBTHeF)j?#U@KSYkNW_BYRLI%PNd5!}Q#*C$IbHwvB!hk9#d_;(E2D_V?=Ak>p_d{+y2bw?GN0%pu
+5Ram{l5jzQ9F>7GDm?A$BqQ3kpknOS5s!J^`}h+9p!A8EW>;_4b|tRyU@Z4D!%qb#4J6Gje<!vDE{xNe=qd62jN4L*z{4PK7FNE&uaSQ-
+iII=|WAVXfWXoA*Z!k{DGj--E)|XfzqQ^hVfG47*iJ5B+fe?)vp`ak%*P(7lxH;QZlY?+^|bsY5(m#183j;X35L+UrmRRSkOZeFf-uYvA4CB6N
+@!AFR3WUTTLVogTpBy8Zr9fxN$cw5f2shU=Mgmaed=u0}UnURS#P?7hL(!^6$h_07X*?^Y7ZW^>iy;p*;RuYY=XfB&F0>Nl=Af2_&=Kh|V#?(e
+Q|A8+sPV2jpJeYWVjpY9+2aeIAzb7w>?mmfFV1i4Pw-
+?a<U{1gG2IDwocRvB{CX1g79Ak^N&x9yTJ+6B66^((hdUX|5N0huM)B^f4JW~T;w0y9{^3cg@ZCPfnDUBW&7=1wgt|52|Wx2Oeiq@{F;9iJ8gN
+z+ooMBW=Nr%#;j4)kDn(e5xSt6A^Yr`RCST>{i9saaCHteMnOoykNd<(ZUcQl3e9Cgo@Lqzs&nk<&4BI>t^n7rJxe-
+5F1I#)F+YhuIElJGea%e+hpXc}AY6-
+26M@al|v}>xjn@k0TyOJdSu6AKc`7FAMzT{B`5Jo6Br=L>jkXyo2%%&Uds9agcu?@`Ah|FX8Lv4LzUb#F#(OCorQg{>$@<{6zfBW#@6eN!+X7C
+;~?nILg3L2OTr|j6S2!Q_u5r`I>nw9~W|;&QBi9!ZZ>4gnhz3GoNMVvy48YFX#*Ug8vfcvJPw~^W10WBi0QAGg!b1(mw3MO#4jxO#4jxO#6boA
+TLwizBCUy;&H^|h{q9+Bc48CV4v|*xG(kGJnHf1@#pd9@z+<SUYNPJJbU;)5Pe~uuE;C$I^}2QZFoPhfE8@QfIcIyI~dozFU(*8E7*kUr$~O_x
+rgT-o_l!i;kk$B9Siz`zMwBt&-
+2ueiFgw6B;rZLlaXiSdC8UU%zMLg56?Y3_wd}qa}UouR`eBpMPH{rg7zMT=NFz|g<)450|OYr1ZJ>+6{NkbhXQ;L@IAoyf!G)9EAooGB5$@wcf
+{j}2c8d1U<M0V!6uB@7qDXAEKZL<k3Ww;k3Ww;k3ZH)0lo+L9^m^x{8jul<PCY7a`PW}e&G4=e&Ezsun8l2>+g=ugC>voiTH{5iTH{5iS!dIrU
+1_aJP+_Z!1Dml13d3o(O2{peMR5!uYOF#lZYn~Pa>X-
+JR{Fbu6(n03h+F@^8n8SJP+_Z!1Im`eM8^Sx2eak`lImt!t<*z?uuhz03(>d3>L70w6Dl3@`~K@6ybYhmk{SRA<lh5oEwDb2*nW!6d#zt3>L70
+O<2)4<g9W%jy#Uo3=Aw_1)I=v8sT<?+XHFWXs6|CoLh!C_Y84v7GmJpfoH?>fd#A}_SUa)Z59G+;TZ7{@euJ4@euI<gCh)%FgU{C2!kUGj&rLp
+_X=yXuyzY;yD;|)F%d%|hC~dB7&7vVJTJN44%S9k8)0pPwGr0FxlxF7rx52>A<n%*oSTI>cMGxb)WTD%FtOH8to0LX{lr>7vDQxxy+hCDbD-
+%xa*y0258MatS%W6lfQdC=VhxyB118phsh}_D3;Ke-BCp6R^2U8*ceR6FYk`3gOkf6Ww-wL_^Z|W9&l)1LhRCcTa^gO5pTVlRy`#<T10Co=i>s
+k;=o|Vbec2@+=s}Y^?j856)e2*LVT><~@r5zIFvgdJKA}(O6Z(uiBhSbS_l5f^th>hSfgTKC1ntXYhu)!g=pB0I+R9v8nQJR+!+~}m!K?}&Siv
+T=3Lj{374!vtL0`~U<P~{E-nehNZ;a)Q@v$*JHpa)s_}Ca9TR<PsGnWrEeMBCSN92k7#66=ys~Vv?YJ{>2H!u9Wu-MwPY15`nn>N3Z+UFdkE5E
+L!bxY=!%&)7+h@`8$uFATq>q_4^q-
+B?uU0QZ&+2y6pOPiOrELmByYFDRU!SD7p`;+gUk?bcDJMZ}_J4xJ$B=Hr$B+kCbA7=%1$=z0#Je<g%+Xo$i*&&R>-
+p)+yY|Go>!Tct@jDza?_qUI?zub(Yg7Jmt@A<y-rQb{bQ9s-
+GvwpAff^+=mhxA`QoqyS}{Q2YP?|t%o_GES*#XdiW{R0kR*Ma1BIfuNw{J0(NZr)y<)`LG&51*@q_AS3%ayqa61AoG_e~(`>jdAiz1#+65)4V)
++*}PuxtA4*SqyBu1DwOilUyr4ebf2%0Fpm<B`Fx(e=lOY3F@v3r_jEef8AU|d*{Dr+MvV;KSF4;|u5Hj)EaMzlU;2A0En6Ka?PPo8qR@0iW7U(
+CKx<R2av))zZ)Wq$m?!ir3Oi=j+0!bn#&0h+M_oGlP04+7{#{0inHO*K*sk;Mapd;y>h1e8M{!qoZ~kc~x<)7tfX|-
+)zPZ1<yLmHC^mIP##?klBc82%(@Zn|~A7=L9?r~UXE*wtZe0UUTEpDZ1q-
+=};b4Gmq@2j7OksYCrqis7Z_jX7g?8sZE=*dpVvmKWgJN>S9F5ch1jbp@Jv+8KB_D&9*JUF><^5Nvf$%~U4H~o0|@x&oNUVgm%c=_@2<K@T8kD
+q>m`~>+4ypa3^`3dq9<R{2ake@L9MEQyG6Xhq88TpCw6Xhq$Pn4h7K3*P2+-
+LdTXTmLg<gZxHgYwp8eWy8|);E;a5#FBGw~ga5eb+c1lhRC|oQBm4<}{eoET>scvz!(=t#aDTY2OkKr`etM?Y=tK6RTIOPQiKw+qa3sZ{H0Lzk
+Ty(v`O-t<+n_~MC-!pZ1bydo#OS1w{HW@Z!^Drb2t3<J>Brzw{*jA38x&|7l{J#2F2?YZ&18_n>YOS-JJQ&@~b{9>cg_QNxVKRQkh@H>lJTMyj
+7i6)oE3oR@G@$omSH+SNBEMNW4+;2E`i{Z&kll^;=cHRrOm_zqQ$KVX`4C@|s`88x(I;yiNVq)Nf7w*3@rJ{npB9P3)^ECUwPJqLov1T2rTu-
+I5IeySi=ckF56h*>RD8W0<3m)30)h;tWRO@vL3lHa0?XopH^mvNNpgR)6=`*RT6vJ;vB%BjftTjxCN3w|CdKzuaDbxO(^c;pXwf!<~xsTNX$Ao
+Na!rk<P7=K1t7yrP7mr`jb{m``=)>G=FXMciL?D`8(Pldyel?NGsp}^IH!+>dz`CKkBLf{TIW2XX?f@000
+```
