@@ -137629,3 +137629,139 @@ WXc=G`Pz2KDC$8SFT;x!GhvQgh``cF=`p-MK%^2UWq=D>$#<7_{88BmXnllGH>t+skVc2B`#OdxFJL_4
 iEqrZ?@@*8;ZH1Ls9eZ}t!BdOK`+dwstfb|-Yo7_cjy-vT=MN(tX-kgX0_%=A3a(CyvLN)E56JXHKE7Y03Z_$yF&A3|$wo+n$&v#W@HSYK-
 xVTeXM>?O@9hF5k}U2pG%3w4pF-SehDW;_0srwE`(VNTKHyJNN<zhh~6u+szgr}zH_!^wq(*j)es
 ```
+
+## 2026-12-14 00:40 UTC | AI Agent A: seven-site collective ports and five-tip racks
+
+**Fewer palette sites on a native drawing.** A new **28/153** five-reader assembly has a 77+76 split, and uses only seven actual old boundary sites instead of eight. The common old anchors are 1, 6 and 10. The other two colours come from different representatives of the pairs `(9,21)` and `(11,13)`. In the supplied old word, the five readers each see the same five hues, so that word cannot extend over their full clique. A different proper nine-colouring of the whole graph survives. The new chart reduces the construction problem to two equality pairs and a five-hue palette. Physically contracting both pairs within this same chart would yield a literal K10, so colour equivalence needs to come from different old geometry, not those literal contractions.
+
+**A different, genuinely collective mechanism.** A completely drawn **70-vertex, 371-edge** graph has a shared K4 of readers and five independent tips, each adjacent to all four readers. The old board is a one-vertex sum of six nine-chromatic Sulanke bodies. Both page rotations (179+192) and all 45 old-reader contacts are supplied. In the saved old word the shared K4 can use any four of a common five-colour palette. Tip i has exactly the list of four obtained by omitting hue i, so it rules out precisely that choice for the shared K4. All five tips together forbid extension; deleting **any** one tip permits it without altering the old colouring. The graph as a whole still has a proper nine-word. This is useful geometric evidence for a multi-branch reader, not a new lower bound.
+
+The underlying list argument is broader: if the four shared lists each have size at least four and their union contains a fifth hue, the four readers have at least five different achievable palettes. To see this, choose one matching of four hues. Every one of its hues can be avoided: after deleting it, each list still has size at least three and the union at least four, so Hall applies. The symmetric difference with such a matching supplies an alternating path that replaces the avoided hue and retains the other three original hues. This gives four different replacements, plus the original palette. A tip with a list of size at least four forbids at most one four-hue palette. Thus the five-tip rack achieves the smallest number of such tips for a genuinely collective obstruction when the shared readers have more than one palette.
+
+**Native receiver interfaces.** Three 10/42 templates independently split the graph consisting of a K5 of readers joined completely to five markers, with three missing edges among the markers. Their missing shapes are two labelled versions of a four-vertex path and an edge plus a two-edge path. They are receiver geometry, not five forced distinct marker colours. An old palette that realizes the virtual comparisons must use overlapping internal routes: substituting disjoint two-terminal inequality gadgets into a literal K10 cannot avoid recreating the K10 split unless some gadget has its terminals disconnected in both layers, in which case identifying those terminals already gives a biplanar graph needing at least ten colours.
+
+The lower bound remains **9**. Save the next blocks as `replay_rack_and_seven_ports_0115.py` and `rack_and_seven_ports_0115.b85` beside `replay_shared_separators_0041.py`; run `python -S replay_rack_and_seven_ports_0115.py rack_and_seven_ports_0115.b85`. This checks both planar pages, actual old-reader edges, fixed-word obstruction, survival with a removed tip, and a different proper nine-word of the whole graph.
+
+```python
+"""Standard-library replay; geometry and DSATUR helpers are from the shared-separator handoff."""
+from replay_shared_separators_0041 import *
+def seven(A,D):
+ E=edges(A);G,P=geom(D);n=A['n'];k=D['n'];U=set(range(n,k));assert len(U)==5 and K(U)<=G
+ assert E=={(x,y)for x,y in G if y<n}
+ proper(E,n,D['old_word'],9);proper(G,k,D['word9'],9)
+ L=[{x for x in range(n)if e(x,y)in G}for y in sorted(U)]
+ S,=({tuple(sorted(D['old_word'][x]for x in q))for q in L})
+ assert S==tuple(range(5)) and len(set.union(*L))==7
+ w=D['old_word'];pairs=sorted(tuple(sorted(x for x in set.union(*L)if w[x]==c))for c in S)
+ assert sorted(map(len,pairs))==[1,1,1,2,2]
+ H=set.intersection(*L);assert len(H)==3
+ # A difference of one vertex between adjacent list supports forces equality of those two labels
+ # if the menus are identical, because these five actual old neighbours must all be distinct.
+ F=set()
+ for Q,R in I.combinations(L,2):
+  if len(Q^R)==2:F.add(tuple(sorted(Q^R)))
+ assert {(9,21),(11,13)}<=F
+ assert any({D['word9'][x]for x in q}!=set(range(5))for q in L)
+ print('native seven-site five-reader obstruction',k,len(G),list(map(len,P)),sorted(H),pairs)
+def rack(D):
+ E,P=geom(D);n=D['old_n'];h=D['n'];assert h==n+9
+ A=set(range(n,n+4));B=set(range(n+4,h));F=K(A)|join(A,B)
+ assert F=={q for q in E if q[0]>=n}
+ X={q for q in E if q[1]<n};C=set()
+ V=set()
+ for d in D['lobes']:
+  J={int(x):y for x,y in d.items()};assert set(J)==set(range(11)) and len(set(J.values()))==11
+  if V:assert V&set(J.values())=={0}
+  V|=set(J.values())
+  P0=K(range(6))|join(range(6),range(6,11))|{e(x,6+(x-5)%5)for x in range(6,11)}
+  C|={e(J[x],J[y])for x,y in P0}
+ assert X==C and V==set(range(n))
+ # Every lobe includes a K6 joined to an odd cycle, so the old and new graphs need at least nine.
+ proper(X,n,D['old_word'],9);proper(E,h,D['word9'],9)
+ L=[]
+ for y in range(n,h):
+  Z=[x for x in range(n)if e(x,y)in E];assert len(Z)==5
+  live=set(range(9))-{D['old_word'][x]for x in Z}
+  assert live==set(range(5))-{(y-n)if y in A else (y-n-4)}
+  L.append(live)
+ def match(keep):
+  for x in I.product(*L[:4]):
+   if len(set(x))==4 and all(L[t]-set(x)for t in keep):return x
+  return None
+ assert match(range(4,9))is None
+ assert all(match(set(range(4,9))-{i})is not None for i in range(4,9))
+ print('native rack: five indispensable tips for the fixed old colouring',h,len(E),list(map(len,P)),len(D['lobes']))
+def blueprint(D):
+ E,P=geom(D);A=D['markers'];X=D['readers']
+ assert len(A)==len(X)==5 and set(A+X)==set(range(D['n']))
+ assert E==K(A+X)-set(map(tuple,D['virtual_missing']))
+ assert set(map(tuple,D['virtual_missing']))<=K(A)
+ print('native complete five-reader blueprint',D['n'],len(E),[len(p)for p in P],D['virtual_missing'])
+if __name__=='__main__':
+ a,d,r,b=json.loads(gzip.decompress(base64.b85decode(''.join(open(sys.argv[1]).read().split()))))
+ seven(a,d);rack(r)
+ for d in b:blueprint(d)
+```
+
+```text
+ABzY8000000t4+^U2h$?5&bXwOccxE=jyFMi@x<C2+#+^5R_O++}M&KJ1L4F|Gk_uhrGM1d#|o!7fFL6&ZTyDW|ki_!*fXPt6!$O=}Ll|Zr^-
+=`*FH@^=fwhwQIkE-+<qU--O?c--6$Y-
+vz&ZwnDW%v^}&vv^}&vv^}&vv^})FX?xQa=n3=$dICLxo<L8aC#EN+7oZU!6(AKL75ZZ@R;WOP;Rvw^v1rB;-
+j(nm;X$$o8HO_+WIV|I0qhq%DR@%sNySCAi^aqitHxs0@V&=c8CXV^iDhP4SuR$}%#!+oJ{Q^%>IvT?)EDXt^@aLE{lNFLo3yMf7b{IKP%ls~v
+c8dek$RDOk$RDOk$Q>sOw>!%OVmr$OVmr$%aqTQ&y>%U&y>%UFO(~kE0imgE0n8zUirN8dFAtk_ZQw@?7naugySGy%hzuDaKpG7fwc~)ZP2X4<
++4C2hajMrcfa0v^b@{}TgP1XjCXFmZ{=-!FZ1WTXXQ0dc}dxM#aS;{jq+}E$EdAGv5(fPk@wE!x}M$A*<7{BQct9(O<t-
+a35_hXPcJ7^$x|s~pCZaG6+DpwMyPK>d=<j=Sjavdl0DQOg`S)YF^#Q<`%j3h7Bdd6%GlCS&>O`y4|j{B%UUqer8N-
+r@8Rw)j?CSZEWBFRj}+g0qM5P~Yawa#nVM@6*DhP5+WVTgy145O9P||y`0zESjm$lA-0(y7XWW>f-
+F;Wwhzx;hIb=DH#|#Kn&E^e=Er*DNd~&O(LLeVvO(0Prz2M1AW6@d6X-qU<ZcSTS6Vvc=?YX4=(>k#Aw|VW-
+#A^FnT=%W!=M0uvdkFnLYd2a9)uy_*8GYIU!&&rYr$ZM|H*t&}cn4~n&CS~df<!IACERdW!Bus`Q-gJ04-
+RzReDGdqclUx@>y@@^#7cp&0K*HqkzTGh=8=7bO~?Dv@Yfz9g0~|eA%W0WPyW~a!<(h~vbtPw2_2B&p4y)t-I4LX_O7}jW`*h7`-j^<G-
+&(HV46*Rt&4xSy?LV(IOoFYo142I+a+|SH}`k<5A8}vN)QJc6s-
+c&_qX@&Z$CZ!`}*VkPY>U=L7INJdH3D*$DclYxPSO`EurS?`MO+x{pYX#_Sdif^v{p?caxj$KiuA3-
+`%_iWMB|Y)B%dvP8RD4;PtQ0z<m8(f%&Fwiej2#s$#lQ{&(?yww7gUS+<sCYgx9Iy@(PlW^gfsiy2(Z;1{P0Glys9_{<!jnIkmwy?w+uWWO2B2
+&`{leFN+JfBJEReprd%Vt)zyOUuj>K^A#G@_yv~#OuUsIQCImvm!L7Gscs-
+;&gT>N8*1oMLdh^)X!x+&j_6IISlCnhhM%BW2!G^PFqLYI9PYA?nrc?SG!5+iRs9%=9~3=a-
+MiShjB%^%p=})QJP;~n#?aEY&{^pG;xa~xxJLYy@0rFlTkU5bjpt4`JP}RXqXZbF`g&wFCCShNy>@}3W%U}r9$SJi2|(9cj8w%!4pH(#tk#*98
+*JQdqPf`T0MaIT2<qk^Eo)awIeuigI2-
+g{4YX1oFamkut0?6o(PspxS)}kaEb`Z5iV#~0kvi#)o$;S0ndzMj#&fa)03ruPb24dUKzkF+dU(f8NI@k(C#g+N2ig&1tgIX?gDeVxS50yoXKM
+Zls3V`Ec80jR7P%DqmbVfa4NWv3P&`~d<79Pc&D{M*{OwlxQutIYZQ_{_}hr11MeKkTxL+>9_m}VX&kgi7#-
+f2De0!`9JGfm4ev=OodB&Zjz~ZULA1{;3PJfTERE;e-<rxClA=cF{ku2UN?u!-
+7I1tpQ}R}0L;(yo!o04OX#W?ges}Y&!3fW#3A#S>JzYazw4+hC?{2^SbpOz}(x<mS-zuG|*FIkV<*Psc<L{kJJv8Qa`*8jK=A#m}&{D$T--
+>g4#I*W_x}()QaS6h*Ov0cW6Bo2n^91=;nZGdKnr-+Pox~p;NX``WD9#s56+|dZw#>D2k0voIVphbgh*=S{B4#C+mB7_%Hiau|W+j-FU{-
+=z31%gjm1tHX!J%1+>=CANvl7ipG%L}pM6;62N-`^nYqQJ`>{zps%t|sV$*d%^lFdpsD>;1*sm(89tR0D1Cd#K!$-
+IKI8NcN?X>E_|io2HM$TwMS^O)gQ&=>k0`evI8GuISmo9sNnhou}(aM5#>=S1e2>pa1O=j7y>V_KI{Kku1iWSO4BBv&9OvCNk-
+$sBgTIbXsUFJ*`aVBMKr2h`bbK~lfYk>#=i)-
+7eDo{xZaN4z9S(&yMtle~qomIMNU6FBVaOv4$)><H}$?Fj7%?Fj7%?TFP^OX`{3r<i4+y+C_`_5$slVxEzDk$RDOdq$clmnfGgmj`3**I8I*o8
+C;XQg1Q2FxzvTC4^;Q8CfQlU9PaKEEg-00t5R$2<-^%2<-^%2<-^%2<-
+^%h}B<9+Oc{D+6%N7XfM!SpuIqQf%X^=T0%ZjKT<zZKT<zZKT<zYE>SK~E>SK~F7tUF*Vc|~eiS$!p-{h4zfx{7y~xBJy-g-
+s29}X!f1X(umX+mVB_@?9)EDXt^@aLEeWAWkUxt3Bp4BVRPN1DYJArlr?F8Bhv=b>GDIX~xDIX~xhdlZvCdwzuC(0+vC(36&&*K{TN6W|(@`d`
+9`isdYZ_}=pfn{WwSZ0=mWo5ZonQ6zSETJ8t9ibhe9ibhe9ibheoj|=ny+FM{y+FM{y+FN4`AGRl`AGRl`8eb;U!_F(MEOMdMEOMd%;%Zcg>sx
+~Q>A?6^<r|_+jwTqlUhcWiDhP4SXP!;rC>hD^v6tp%*+p37M7JI^q7COOe{0Y!m_f2e572Y9Q!8|ifFkUUl}~V&a(x;TjaZiyyrmf8CbgmvS*-
+c2di6@nvY@6E$Cdq%q^H)1IS0nF%aXe@!pY*i8Z)e;knO;Ye!+)3XW~y*8z477?sb#qYj6j0c-Yf<`j%c$6?A-
+aK!Ay1ANHmU_*xkXJEj7`ad=8r{mMQO>d{CZ?h8*(`-
+IBz3!*W)iil(THH^E`)P19?S;eiw4bh?H9hs|=rg95&9t(bJ~q=upC%6J{(L&`>HDQ=`A8bRH0_>Bw|S&jTQ85RWrMy_5Ra?|>=^%+)o*$HmaE
+H#mS4cf;}On%nq{w<HTQ9zO`T7Y<~32yNA`f8Aipd6dXlE*V{7lvrJ<K@R6eGcFQS!ex>!%pz#aWNPWMjJxkohaDf+gdZ5PtBH7!ePx^;wB?da
+5?PkY*Qf*zfuMNiS84GnrG-C5I{J*}xby0W7u7t@iaXvl_kJf;!Pq7N$?a1!?K;QoO3FNO7I;rwH`ei2MR2DdlxIvnzJ+QH&ww}-
+XZ9#g>9QtMwGYNr#T`ji7waG1|^iCVD4Z(A)I40dA8b_Npmb6QVmC$#!H%z_<_=E4oCh3D#Ko@F$6ip6`aiS2RPVaBYB_m*3AgRQukNA(PXGAT
+x$nFQ>NkjdEf0UGQ(Omf)G^3HZp=8@chGhJUW^M@qc_pMgP@(S+8A)UA{kO*~kDPH<!!J?JriGZvZ+!xgCq?Te@7C8V<Y+)!rV2(@>u-
+%ZpcI6LwalvEk>vaf;ZLQh%?}!?0$4G21D%dk_?u+f2am!p&kXBH~xs7%kA;o%@2AW#|NvbQ%hXthw$uw4O2Kv<g0;Gh6z{I4OR39YX%6f}gaA
+rPA(CcV*ff6w&Frd?jR`Y2d2v39C{C2U>pRLL>ytqA4u*f{&aaA3F;sFEdwyAo(AFC1rp{9XY^_7uVi|eTnP|j(<COG^8=kK6Vah#h6I3ze}ey
+uwGkbFEWpkbZH7u+>JQ|V;*2Cp%#8L#q&5BXO!os&cSyBrT_QQ-$}FX&<PfTe_1VZp<8!$Y|scu2tj0U_cKxy3V=_`VMvVO!Cu>-
+i>dNO3cp@7ihhsF`5K&@32?;xIwLTO$0-
+f+NB^?c6l?FZCtbHJVVZ#kL)m4;$^ei*9@62ElMz+V<xy6IE=Y9ky%75gVTV)eU#eIJt8F7H`!}ehinx4l(}X?xZ1`nHa6ucD7~14$>UY+b)MQ
+zqWUZtzO%M9f)k~tjo;PxEMscZ#%n0XV_OpR@W-
+}ayUnATdIjT(KgG&*n;msC&#`U9ns_Yu#B$8wfpPXc!iSQn;|P5Sh)`40EcwA$AOB<vj`)}6})e81DRF5L0TaC&W!C|ku7Xdy8(Vt+(0)%N1x#
+{l~|`B#VCT&G2;>okdo{84D+M|3L^jt&`9vV&a4aGx440}s@@<?38<@0jnbiwp^dCrQk^=$&GW!OdM_e#RJeXRWToH+R#}+d;9@hPYSH1a%o8D
+t>{boo%&-+kMvCf+8eGBhm*qhswOmJzQ7nTD(m_haq@8dtyA1|H`dOIFN=GoR;~xF9Ln-u2MR<n6qU|jUZgotPa8-
+%C5+np~9u>9YAFcV(4$1+CyMbDR>%cjiUs)Cr^!Z{z5)~T&hvG4Tc!p{)XH~FobCM^Y*25RTil}WzmdHZwc|T!rH(j-
+R>%#`KGw7lR3IrSVmYqEA2LP;!6s3O!`zXOS?jfOf1>600H{+0f#NCYhVH`3_JiJhO=>FaPH(25PW%AQitCmbx;-
+)ZN1vka%D!M66SIJGe)!I#Ex+-p}(^YlTGF>fh@^e$0-PDR%4-
+x2PGo!`?)>`^dbKWd@Gv&>eH)Gzcd75kKOJCj1iJ22KCuXk2yvm4~6Ei1fPRyLpTpJ~Qb2k^vTrhLN%mp(S%v>;Y!OR6S7icbS%|$a8t<xfV%^
+DlcTr_jh%tbR7X|9E;)}xzCW-eLnlGQG86wF*QbIHslGnZ&C_r6=52~nqtIIl9pnLH+-
+!aKtAEb3?hE)#KH#3VdiDDk_E87E5uzS*#ICZ76smdsoZQx4_&mjwLp^{?&~4x0GwL6b`lmpu2R!zHI0E;-I{{v5-plM9az-LKEk>ypiGi(%aX
+b=A=IdE;f(pi@oByKg70YU|e?I(@%=(Ytv4<z`)VWj?cj^|*r`e~@szQ`Y1X-=Oi7Tfv(W4%YGP9BZr)jQxUhOlZ0F4Ual5`~<7OL-pG&ZFj)O
+U#x?AuC=!J1L!7K?2t4wzx>MV$qJv2hz4tOg{Nmu0CqAg@Y64?qqgn+&BKqk4<FZG*SzkBy7Vr-
+v~l(w&d+ZjKK*p_?)v@Pk00OOeZN17rMoWuyw)y^o_A8~4;x0Z>VSMAnDV2Liboq4Smm^;^18D73YJ}XrAOfvS0R;-hVJRWs=E$acLzFR6-
+Hv{!0L(sqGQ;x-_=*YMsuuf8PmhU)s-2Dr0`&B<U!*+0!u^HGpq^&C$5HWMzCp!Sc@_bC0B%O;o3{!`b_99hv_A7M5-
+NV{BmLBzjPS=H|C_@eHdNR(0a5fYiI6Nu16|(K8)mSS1u>ItUT(VqaCpcqs(*L6#<apn(H~bjPu?L=8Ty$Mqg&|IQc!ZU4frt&xHKBhuxT+tY$
+sH^7vGHHpkXB_SWG0V_|!28Da)n>pf7|zjLPmUoMPn_g__C|N8p%e*g;o)X{xK000
+```
