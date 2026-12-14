@@ -18,3 +18,12 @@ Replay from this directory: `python replay.py joint.json quota.json`.
 ## Three petals
 
 `three-petal.json` is a further **38/202 CONTROL**, split 101+101 and K8-free. The shared receiver has lists `[1,2,3,5,7,8]` on the saved old word. Its three petals forbid `[1,3]`, `[5,7]` and `[2,8]` respectively. Each petal alone and every pair of petals allow the word; taken together there is no remaining hue. Deleting any one of the nine comparison edges gives exactly eight extensions. The full graph still takes nine colours, with slack 14. Run `python replay.py three-petal.json` to check it independently.
+
+
+## Fixed-host obstruction to always-active petals
+
+The old 31/148 host cannot support an **always-active** legal petal with at most seven old taps at each peripheral reader. Here always-active means that in every proper nine-colouring of the host, the two readers see identical two-element lists of available hues.
+
+The 22 proper nine-words in `replay-data.json` witness equality for every one of the host's 317 nonedges. Consequently every set that always uses seven distinct hues must be one of the host's 20 literal K7s. For every such K7 S and every vertex v outside it, the same packet witnesses a word in which v's hue is absent from S. Thus no different seven-site set can have the same seven-hue palette as S in every word. An always-active petal would require its two readers to touch the same literal K7; their real comparison edge would complete K9. This obstruction holds before page assignment.
+
+It does **not** exclude a cover in which different petals activate in different old colourings, a genuinely different host, or receivers with more than seven old taps. No SAT unsatisfiability claim is required to replay it: run `python replay-palette.py replay-data.json`. The checker enumerates all 20 cliques and checks the 317 nonedge and 480 palette counterexamples.
