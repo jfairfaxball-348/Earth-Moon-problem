@@ -145630,3 +145630,93 @@ The literal 72-site ten-word (vertex order of the previous generator with five b
 ```text
 5 3 1 7 2 6 0 4 1 2 6 5 4 3 0 2 5 7 4 0 3 1 5 7 3 4 2 1 0 1 6 5 4 0 3 5 3 1 7 6 0 4 1 2 6 5 4 3 0 2 5 7 4 0 3 1 5 7 3 4 2 1 0 1 6 5 4 0 3 8 8 9
 ```
+
+### Draw the sparse common-guard donors before adding either inlet
+
+I independently replayed Agent B's [site-five triangle (#1333)](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1333) and [literal seven-selector shadow (#1334)](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1334). The shadow is an actual two-colour list on every old word. The site-five veto is exact but only partial within that fibre. Tests to put the same shadow directly at 5 on the retuned body have not yet certified a complete assembly.
+
+For the sparse common-guard direction, begin with the literal biplanar K8 split from the Lunar selector clique. Place each K8 block on those two sheets and align the two deleted edges of each Hajós splice on the same layer. Identify their actual root and route the link on that layer; the alternate layer only identifies a single vertex. Then choose the two donor-end labels that will be genuinely shared and check the **actual** two-layer quotient. The final end identification is not inferred from abstract colouring.
+
+This produces checked rank-eight donor bodies of **35/136, 42/163 and 49/190**, with representative page counts **63+73, 80+83 and 99+91**. Each has a literal eight-colouring and the elementary Hajós lower-rank proof, and all four of its seven-vertex cliques contain the same actual guard. These are now native starting pieces, unlike the previous colour-first targets. Adding either universal port or both is a separate geometric task and is not asserted to succeed just because the body draws.
+
+For the connected two-port cone branch, organize real block positions first. If a bridge-page cut places the inlet and reader on opposite sides of the common guard, the other page must contain all the old cross edges and both opposite-port fans. Two old sites on the same side with three common old neighbours across the cut, together with the corresponding opposite port's fan, already give a K3,3 there. This makes a safe geometric filter before fitting the two triangulated blocks. The filtered room tests so far do not certify a complete cone.
+
+Replay the blocks with `python -S replay_native_guard_family_2182.py native_guard_family_2182.b85 B1334` (B1334 is the checked literal-shadow folder with `replay.py`). Lower bound stays 9.
+
+```python
+"""Check labelled rank-eight guard-chain drawings and any fully drawn universal ports."""
+import base64,gzip,itertools as I,json,runpy,sys
+from pathlib import Path
+R=runpy.run_path(str(Path(sys.argv[2])/'replay.py'))
+G=json.loads(gzip.decompress(base64.b85decode(''.join(Path(sys.argv[1]).read_text().split()))))
+def e(a,b):return tuple(sorted((a,b)))
+def old(k):
+ B=[list(range(8*i,8*i+8))for i in range(k)];F={q for S in B for q in I.combinations(S,2)};M=list(range(8*k))
+ for j in range(k-1):
+  r,a=B[j][2:4];s,b=B[j+1][:2];x,y=e(M[r],M[a]),e(M[s],M[b]);assert x in F and y in F
+  F-={x,y};F={e(M[r]if u==M[s]else u,M[r]if v==M[s]else v)for u,v in F}
+  M=[M[r]if u==M[s]else u for u in M];F.add(e(M[a],M[b]))
+ a,b=M[B[0][4]],M[B[-1][4]]
+ assert e(a,b)not in F
+ F={e(a if u==b else u,a if v==b else v)for u,v in F}
+ J={v:i for i,v in enumerate(sorted({a0 for q in F for a0 in q}))}
+ return {e(J[u],J[v])for u,v in F},J[a]
+def check(d):
+ F,P=R['draw'](d);k=d['blocks'];n=d['n'];u=d['guard'];H,v=old(k)
+ assert H==F and u==v and (n,len(F))==(7*k,27*k+1)
+ assert all(0<=c<8 for c in d['word8'])
+ R['proper'](F,n,d['word8'],8)
+ A=[{v for v in range(n)if e(u,v)in F}for u in range(n)]
+ def cl(S,k):
+  if not k:yield ();return
+  S=set(S)
+  while len(S)>=k:
+   u=min(S);S.remove(u)
+   for x in cl(S&A[u],k-1):yield (u,)+x
+ C=list(cl(set(range(n)),7));assert len(C)==4 and all(u in w for w in C)
+ # Hajós preserves the lower rank of each input; nonedge folding also preserves it.
+ print('native rank-eight body',n,len(F),list(map(len,P)),'common guard',u)
+ return F
+for d in G['native']:check(d)
+for d in G['ports']:
+ F=check(d['source']);H,P=R['draw'](d);u=d['n']-1
+ assert H==F|{(v,u)for v in range(u)}
+ print('native exact-nine with universal inlet',d['n'],len(H),list(map(len,P)))
+
+```
+
+```text
+ABzY8000000t4+@&Cc955`35M%!Bw(`c(oSys;4kS=bA&H+u;D?qOF~Qyk4`zVT;!5oCQ)k4TEtkX_ZRrv7+(|K`)LzrTBW_0u0u
+@1I`9?4I7e{pH=iN5M~<^RL~w23#Yq3D=Bk!L^R7M;nhe9&J3@c(n0o6Hp#d9#9@w-f{Jt8m}g(iE8B0==7R#Ex1-
+(+qfo_CzL0YCl{ic4ih&uUQJM=O`>$2@o>h&1=ogmYx-_Y->vDpHGQ|H@7A@hYhBm6KI@8_s-
+~&wFkw?8kNZu#5gTYDZKB1rde(c^d)9NpJZH>D+N`f2w$e7*t`@H$7ULJz7uFZnmsyXg6`N=?ZK18S=%=#3%Kj?*tL$%B{GZ19#`
+?y3PLt<6g^f1odx%Z6nYPeYS{Xk?)<@Py*2h^7ClTvu18t<mIEnov_LJC8Vn6h`kXfHupIOiO37nr$X*<X79KUn?&hfjBA2+QR8)
+zdf>OIRn%RS2j?*s4ge_p$%f4w2(Ptm@j_Zo->yRQJ;gxXDTEpVD(coYN=IKO|!$;-
+i+FP!*}bGF;gHk~ZpbDld+;t$S{P8WInm^}WaeElMhzGmc=PFEtm;>>TrlKGPLY(cNs?8sX6lBFJErH9#PVV!o5U5>1B#vThxtn6
+^g3P(0j)DPHy{O}2&AFy@`YDGO4ZXlmNFnV$V2Zuf#Tx$%bjv7bxa2Bj^9uLbHnRs=EMnN=}#UfMKaXcKxpx#j76~KcOoYdPg3iQ
+V0>pEdR#}qjrc#mM4;o3loC$d6Rx+oK<9uK2=P?rVT$9&@tZU#I3qecQ!tt+p0<UIfx?^D!qMge9?VJSC(ES{D!11m9{FuR*f_83
+&)>p8cw90N^bDFR_Srl#vWVs;0%QBh?QVLew;@mifS!FavVi43)2`6i$|W(qSTQ`In+!6_pL$3@E%eq${hVXARM%-
+nhe&M~1orY6f=t#Asi?>mmFtLXZyCnv}g*^zVm4$_3Bif#fV;Ag{}8@MtW1?>r3jF-
+R~Pl`@>knQL4WnC}eX@QcP;W%=wW^mpB3f=+dZqjoE<o^5N<J&$!m$3pBz!AiG`~rLcrx6roeb6dn(UVNAtRUMVMx(#>4g34$KW{
+$1eR`GL(?9<C;pgARrXYWIkOnFIouq;7O|&esP+Ldcz9emu{10jHLmE6R4TjBs0f`_s-
+;)U2USDY&ZC4Bb7whjy3eSGLV(Cg^1lGr0a%2sCY756N9KUe<!to2oudJ`EudJ`EZ!B*tZ!GV;?|Pr`f9^=0GTG`T6Fo~oEA8AOo
+KuQ9(8}cwIUXqBApvx~|D8~cD>QFF@BqCphFt#6(5eqY=nOLP5(3l3pL6YW&qe8K=3;x4TqENe6Ca6&e!J4z`6_f>3TX>TH)BzFY
+4o`%wO$ZS{2_YyL$o-
+F66S)sSzlQFg3WKR?gg7JEE>L$E$_0VvE#yiU&MM}!EXK_<+%S*G8;QR5eHs%nCsMaP0GPJQTBr3u%qKKhQ0<hUm}^wPEyIO+dfC
+dfL~arQyv7!i3A2zX&2}yB35>hpv+<P;8v0e&R@%dMa)sj6+A>~CqkpSmBOF|<_13RqIE0=w)j+!lQt^pB$zr-vCvEk>_5{k|Dv0
+8mmoU)WO{vuaR;OWNq`z96!rrlz5k3e(i$^Lr$R2;mGn;9*<+impfZB2oBZQK@t9nue5}~%2csQP3ELzOkq9CN%r#XWM7R)TB8Vr
+8XfR4p<;nGJPFF=$oGgX%m`eYw3_^l(mdulPFb#<;Krnhhhnur#)KR2LKT)Fxa!a3k)X}C-#W=b#(P-
+^_S%mt9qz~!~s5VA%#!JEcMW3%KAuT2l(^c^UAO$y}Pd)*~sE3dUv{~MzW86tYMP?$y&#jRzGg_yWigfkeq>YCD7V@Zcq|V+}DXN
+Jc6@?zDfr_;+5QQG%F~JkAg=D!9l2dLj!u0#}el1gr$<+S0lBsHvCe4#NMACLi8zwesKV<3;nfiY(Q-=+I1-V-
+I9%mc6I_m*yu?!-Bwb)AA?ri`Y`)SG%N4YCDOiiK|_ntPAR3cd=l2#&lCF=OeSjT9`c!$K3GRrf|Gs_F_3-
+9rN4)WVC?3`~h@>g;0%CM<kA2^;e<4xLI8Sa9~Ud~jPjB|%+R)$#_<culm2_vKv#DDKI>*o;OPmo-0A@c?T&k%Qpv@?W-
+dq}#2oO(b?TM<Fe-}6mr$v55GaNIg>f7wo9-
+y+QO*at%YW9fkONHqV7sC;oU`&@KAi>f!GXFG|K$LQD&(drP5F4F*KQRl|@7bnr>nEaf!oJ4_mi{%$KZ@1WcVeM<SUegL5`*tPgz
+)f;yazRf8y{bArf0XUI(mhiNu<$<F+XqV~Y%?`sSp_}hC1Il5Hd6+{k_!5x9nKo%+0A6=o;6U_NWG^L5l4&S6q^z4JYduuf~7_Ce
+o}0w$vgm723*efs7U*MWL)-SLbBse?y2_tgC0*tBV1>6&ZEQxdAYbJq+SXpCwHAG1!bN+8moeRsr{nkq2xvvq|1)pCiw};A<-
+b*;gWG<L8Cs!BpeK)b0a&Gb(5ZlcFSo&m2Rq9&GB~r6}Mg3(-}w8CB<t|M*0NF34>ZfDrrh%vT0^HJPwLcbR~Lq;?r4&RF-
+v<S8;HvJrqYSw&a92|L%JlD(Z&~^Am?jfv)fThxCZ<F!YR``v#*cCa?GrgAvXA5Xq7r`jLXMo+d{2({as$&5ukL*4*=3^pQLd$c;
+^9P$5b?8fW59y%RK*=Q5^kNp>t!!mU)7_uN%>lM6K`miR#fNot<BivPf+>GZPbUWYS+Gam}ZjPNTwZzPCyEo82R!<<FvhQ)X4f3d
+DynBf}Y443Ego}aZud~~rPF(LPw6pKhp@Z6k<3w%+599w2`Lu&M_z1&HW{4d73PMFlsvJL<6@sn)BUw{4+frSh53M>Es
+
+```
