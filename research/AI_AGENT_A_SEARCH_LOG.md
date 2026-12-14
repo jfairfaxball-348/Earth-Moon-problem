@@ -145720,3 +145720,144 @@ v<S8;HvJrqYSw&a92|L%JlD(Z&~^Am?jfv)fThxCZ<F!YR``v#*cCa?GrgAvXA5Xq7r`jLXMo+d{2({a
 DynBf}Y443Ego}aZud~~rPF(LPw6pKhp@Z6k<3w%+599w2`Lu&M_z1&HW{4d73PMFlsvJL<6@sn)BUw{4+frSh53M>Es
 
 ```
+
+## 2026-12-14 10:40 UTC — Agent A: native two-apex OR board and open equality tracks
+
+**Two actual planar layers first.** On 18 labelled sites I drew two 8-site bodies sharing actual apices 8 and 9 (including their real edge), with both apices adjacent to every site of both bodies. Inside each body only the two marked pairs are missing from K8. The two bodies also have real comparisons 1–12 and 2–11. The rotations certify all 87 edges (44 + 43). Since the apices use two distinct colours, each body has at most seven colours in a 9-colouring. Hence at least one of its two marked pairs must match. The four pairs, in order, are (0,1), (2,3), (10,11), (12,13); all nine match patterns satisfying both OR constraints have explicit checked 9-colourings. An actual 8-clique and a checked 8-colouring prove the board itself has chromatic number exactly eight.
+
+This was built by mounting two one-spoke-short cells, then restoring **both** missing spokes and the apex edge in the joined drawing. The method does not use a virtual apex edge, missing spoke, or unverified fold for the two constraints. The literal third-site seam plus bridge was not found in the bounded catalogue, and none of the simple folds of this particular board worked in its fixed pages; neither result excludes other overlaps. Next try a nonidentical third receiver with a different boundary rather than demanding a literal double-apex three-site seam in every block. A key goal is to make a comparison between two mark choices compulsory without reintroducing a full end cell or routing every potential comparison.
+
+**Open equality tracks.** Also drew and independently replayed four actual one-apex chains on 16, 23, 30 and 37 vertices (69, 103, 137 and 171 edges). An initial K8 with one missing edge forces that pair to match when its body has at most seven colours. Each later K8 with two disjoint holes has a real tagged seam and bridge: the upstream equality forces its incoming pair to differ, so its outgoing pair matches. The common apex guarantees the seven-colour condition in every 8-colouring of the whole chain. The certified 8-clique and 8-colouring show each chain is exactly eight-chromatic. This is an open transport component, not a closed cone or a claim about every chain length. It changes the construction problem from completing a universal apex over an already-closed donor to carrying an explicit colour constraint through native open blocks.
+
+**Status:** no ten-colour biplanar graph certified; Earth–Moon lower bound remains **9**. Save the Python as replay_two_apex_checkpoint_2257.py and the data as two_apex_checkpoint_2257.b85, then pass the data filename as the only argument to the Python checker. Replay uses only the standard library and checks edge partition, rotation incidences, every facial dart and Euler characteristic componentwise, literal block and bridge sets, the lower-colour witnesses, and all nine permitted marked-pair states on the board.
+
+```python
+from pathlib import Path
+import json,itertools as I
+
+def e(a,b):return tuple(sorted((a,b)))
+def K(V):return set(I.combinations(sorted(V),2))
+def join(A,B):return {e(a,b)for a,b in I.product(A,B)}
+def proper(E,n,w,k):
+ assert len(w)==n and all(0<=a<k for a in w)
+ assert all(w[u]!=w[v]for u,v in E)
+def rot(P,R,n):
+ assert len(R)==n and all(len(x)==len(set(x))for x in R)
+ T={(u,v)for u,N in enumerate(R)for v in N}
+ assert T=={(a,b)for u,v in P for a,b in ((u,v),(v,u))}
+ C=set(range(n));U=set(T)
+ while C:
+  j=min(C);S={j};C.remove(j);Q=[j]
+  for v in Q:
+   for u in R[v]:
+    if u in C:C.remove(u);S.add(u);Q.append(u)
+  if len(S)==1:continue
+  F=0;E0=sum(len(R[v])for v in S)//2
+  for v in S:
+   for u in R[v]:
+    if (v,u) not in U:continue
+    F+=1;t=(v,u);i,j=t
+    while (i,j) in U:
+     U.remove((i,j));i,j=j,R[j][(R[j].index(i)-1)%len(R[j])]
+    assert (i,j)==t
+  assert len(S)-E0+F==2
+ assert not U
+
+
+def draw(d):
+ n=d['n'];E=set(map(tuple,d['edges']));P=[set(map(tuple,p))for p in d['pages']]
+ assert all(0<=a<b<n for a,b in E) and len(E)==len(d['edges'])
+ assert len(P)==2 and not P[0]&P[1] and P[0]|P[1]==E
+ for p,r in zip(P,d['rot']):rot(p,r,n)
+ proper(E,n,d['word9'],9)
+ return E,P
+
+
+def translated_pairs(A,B):return [e(A[i],A[j]) for i,j in B]
+def wire(d):
+ E,_=draw(d|{'word9':d['word8']})
+ n=d['n'];L=d['cells'];ports=d['ports'];a=n-1
+ assert len(L)>=2 and all(len(A)==9 and len(set(A))==9 and A[-1]==a for A in L)
+ assert all(set(U)&set(V)==({a,U[2]}if i+1==j else {a}) for (i,U),(j,V) in I.combinations(enumerate(L),2))
+ assert all(U[2]==V[0] for U,V in zip(L,L[1:])) and ports==L[-1][2:4]
+ assert {u for A in L for u in A}==set(range(n))
+ H=set()
+ for i,A in enumerate(L):
+  H|=K(A)-set(translated_pairs(A,[(2,3)]+([(0,1)]if i else [])))
+  if i:H.add(e(L[i-1][3],A[1]))
+ assert H==E
+ proper(E,n,d['word8'],8)
+ first=L[0]
+ # Apex leaves seven hues for the first body, hence its unique hole is an equal pair.
+ # Every subsequent eight-site body requires some marked equality; its incoming
+ # pair is unequal because the preceding equality and an actual bridge forbid it.
+ assert K(set(first)-{first[3]})<=E
+ assert d['word8'][ports[0]]==d['word8'][ports[1]]
+ print('exact-eight equality wire:',n,len(E),tuple(map(len,d['pages'])),'outlet',ports)
+
+def dual(d):
+ E,_=draw(d)
+ n=d['n']; C=d['cells']; P=[tuple(p)for A in C for p in [A[:2],A[2:4]]]
+ U=set(C[0][-2:]);assert set(C[1][-2:])==U==set(C[0])&set(C[1]);assert n==18
+ H=set()
+ for A in C:
+  H|=K(A)-set(translated_pairs(A,[(0,1),(2,3)]))
+  assert K([A[i]for i in (0,2,4,5,6,7,8,9)])<=E
+ assert H|{(1,12),(2,11)}==E
+ proper(E,n,d['word8'],8)
+ wanted={''.join(map(str,b))for b in I.product((0,1),repeat=4)if (b[0]or b[1])and(b[2]or b[3])}
+ assert set(d['states'])==wanted
+ for b,w in d['states'].items():
+  proper(E,n,w,9)
+  assert b==''.join(str(int(w[u]==w[v]))for u,v in P)
+ print('exact-eight two-clause board:',n,len(E),tuple(map(len,d['pages'])),'nine-colour port patterns',sorted(wanted))
+
+if __name__=='__main__':
+ import base64,gzip,sys
+ D=json.loads(gzip.decompress(base64.b85decode(''.join(Path(sys.argv[1]).read_text().split()))))
+ for d in D['wires']:wire(d)
+ dual(D['pair'])
+```
+
+```text
+ABzY8000000t2;M*>2r968)F^%m<N_xcFCspy4F$ZX=$!VSA<r2=ebko;pQQ+g;qA7txYRx>PNvPLbuGr@tRx9$rs(pMIWxo
+bGHer-yHU;KHZD*w3aM9gZHy5yuI~fMdkb)=L(m7NQoS*2wjMW5f}n4!50=zXOgD$Bd&LWUw+g8N3YgDBk1o9&hCDfMdil;R
+vD8$T8p;am0-YmnK}A<Wj&%kdr7w!laT+D#@ghOe)Ewl1wUzd=`-`B3VSTh-9j25ScnUj-KPl5ptIIE$>_2ryeb}VyPBOy;#
+q4s=(rlKbzCb^INrTwTUT4pjo4tOns7un#zqj5mR5snHI$vF-p;w@%TFyIR`H(kBYk#gA{@GX=QdM<4sf3n{O6$rfHKVFE^{
+6jZ<wU(|sDIm<%;q-dgNb3|;=NM(jNz@P}vHn)=0w9!TFUe|UO@gAV9m^<&^m@@3TzX$Frs(U4w0Of59QQOaL<hkOv#7t6Jb
+Z?RBm)l+fXqQ+{KzwQ}xXM!$t5q4En?Z?pAMNRC2BeqBg@Amr6&o>Ufc2spxI_9SaD+@rGp=1{&e2)Y@1}vgKY$Lvl^>`4p(
+?1N$sfAy)@ZZlb-%_z~nMbiY{H}OJv28iGHJor>=5zY~_~YB@?)2{;zdt{Hd-!%Tr!P;>U%wakaK%xcU*4*tWSHgj_2KDBvA
+R4i!51_XoW#l??%VvePUp+ZBVpct{$+su&c74;ox2+Qo%<N<$9pbeKZN$MA2*iRk4uXEIEgac5CzU%#{M8flp)EGF}OhndEB
+{MvV<Dp*e#vg&lb)tvxS^fM-{{Z$H*~p%*4ilBeQ@!7bq7f7bq7fM;+Tpxk$N4xkx!0!6x2Myq|cVO1IRWrTQ%O=LR`<)Q^K
+6x-3|~-%RwHk*Tl-2@sloP$w%Ht^NT|EpCehSijeJdT$M3d5e=^6QmzaZvImAS}xYFHPDg4%xJU`*$_W0Hcje1MI?zC>j!JD
+%$h1^9jW(NI#(HUQ#q_ue=)0R4P6m>G_(MI&L#!V3RE>8;**e#GiD9fs<>VAs`7}Mg)u=1`Z8hUyvipe0PC9)S%lXtYb5;&%
+K(z8YON;WrWR;x2HC1y*Mg;C9JMgcS=-JLRGrZ@*TU~WFXAYo3;6*UO0_E=t^QrVKf{!hI-tZ#gwZG5N^0mLyvg&fgVP0&_B
+k&u5OEI!d)y=9?V#Ki-`)Xi?t`Fg0b#a5l0wl2g4U2@_aLT&5W52vYY3QA-1QvmFni@q!dm90v`R!1iN`8q_!ZP2LHk)qS18
+{?cY|to9V9m>UPJI@$n6<VWjBsoX97e{0tg88iX9{1rA+(+|M4^bsb-Jo2oP<xLx5E20KgWdExMQF$TWK7hxgK>d_6tNA4HG
+xHS{PS(WAVjN4bZOEY6#6M3MZF^eEp*kMae2ln>}pUeTjWY|8JXNBK&6<T;KUCys$*<jD89d<&hT@y^kzd=TS#MXNF~HA`;B
+yz59Bgn8F7a3p=gydCvhDi4wKl=GDHl%w9=NV$=6BjrZQ(JpS{{fYM{-lzT@_2;NRNBz0TbLz)I4;@|fvQUx{S@p-HWcy^f+
+Mt9Fjsr3zKrk}!s=fr}Ko>D0z6Kx{LBc|+%lZJS44{gna4yfW22j(ua>@#oLSmAF3m}7SC1p@cn&vkUsLp0!g3fzQZmyLHml
+9e4So$x106`$Uhps5AA~3S4Djo3~dG=wUV9hgVynsKeOUbKX<tl9DX=Q^978o5b=O-qipTe*m7KE&%8q!ur>mVfw_Y_1Ht#P
+@)IHDy|l_iU<9)gTD%#c`q00|~5*B5M-g`%0TD&*M)R!P@|2u4{Z(69{FSHz(j;0`S+ho%uK$4Xct(i@qbgB$j1Ceje-(8RR
+Z8Jnr9L#U?3PZHxC>QPj}I+~K;OqZ=LArFXS;XCRA-i8)$lj%+x9k)sIqta#EX2N)!;#Nt`e^eS<r=?XoYUyW{c9!X8C%yP{
+>7=86b}v2TRwR8G+{YE1rxkps4NUjc-F2khuQ-+4p+5)2rxi&TSx!f2mi16iJ+7i0N;T$X&<&-?`;?(kgz<m^<URU6r~FNd-
+%agywpF;0isLHv#=TU#pIW;zL2%e(Q=%@B7HCDu;6UgdiUuIC5gZ?{Tr?f$qM=THJX<v6!=fRdDH=4$kgK2>pkp+RKrAYXuB
+M3ZtSNlBx~A~qV`>T?uBa(|IH)On*whrbq|xSO=>)?KHH8l!SW}2nudgXY{<x-)``emAuFo}voKr{ds40B-|I`#d+*VVF{Bc
+bo_qR2Lc<5YH$hms%?McRm>uL%=aI_p9N6(Sm#`8Ts+){(ko@Z(iANFezxjqA?oKt_5c9Lt$yff#WIq%GQXU?1Y^@GUO(Q_O
+*P8=a;DQ78XDQ781yLiX@j`tn!D^gH@p8E6DpC5Tn{dnkMu_W)qc1d2*Sa)5C7gbqYn)d=FWzeO0A9j}JLBP8e`I>MvfL+_%
+Wrd^|LUwKvSKXcbkeiu1w|Zq^839ur+G{l>oITDVo;#{#;Pc$FV?m~o14)Ghq3ueMV&mU6R;xJ-jD<U)6;m4M%t#KzyG4Z5Q
+yN#8uE%85x1Ib6cQDmh1AZ%XUe*PUQTKye;R0SK47<7rBrIb(8x6nua#vqYa@OrSj9NTM&E+<m4%PDLUznR0bh9C~mWAbJgJ
+oKpHyhNg18WznSgw_KV5O`8m7u1X#??5JT^g~bSFo223Ei@>UO^gqVd6@(bK_okP`7GOTg{s`sJRuKeY@j9Oy;^<yiY-t1`&
+5m%^%b@G*coq8*%2Aq}+=QwB8=uV=dOjF*Llb!pe*U;;55A7@))`(8k)z(Mon3S+%#S---Ld!|SUgP$ZN*mrE{hvG{PX#d0e
+T>bZ|UWI9`p)5wiGQ&IR85jko-7<*#T5s2NYaHk6VM?~Pt1m6<-P6A&f?rowzpP0Kuoc0p!TzPz0;+*ypW0wfm32=JnM$-Xj
+ziv~BZnk94E28{vYP_PvjRO09%DYc>cWT^ARMy@?J!eXJNF~DoRa{fUHT4U7HE&1t*3@p7(xut6)>Ldw!Pb;(Tv4ktlxndBH
+=&xAS~s9-cBrvED{7CGQK_^8a<8nFj<_dv@^qonp5{useu_O;Y16}ZDsA=Dy-Hi%W4F?7w#-O&RyomV8prI*@IeZ3WQ@m`)1
+CCcrbR)1O(~vmync^QS`bCvo^OXr>&@j$<@eE!o<PNRTQA|*uX-gMW$7#7c;hY~TL&#ch|n@z*A=^jq$^5rtGE=eY09&dSAx
+CnnI+e)W8CYZ<wisuV{2WMktKY~yo*eXz3Rm_(nOQQ##*D2AKfwHie)W+jIanLv$X=5ByzQN7JgA9OIlJa`e|f8BO#`xfd);
+fhI{7>GHLRS^Cx(;)TG%4<E&nBB6bB&+T^6lU>FSA1*_5Rv{lF<_A_Ujr2&}X#ZalwM8-mS5uG^$q@t0AtU;U|RbA`0WY3lb
+-}Xj&ZoPh=v^3BDimu(}ZPKAr%LQdz(!WDOU)7pgbFwHibUtUKb<5A~K*7wNpWDrisR74wKVyc8D{&y~M!Lp$+KuQI%l1r!`
+fFnHQY@}xa2<1T(*~?DB&^A;_>v-S-mLeZ#Z-mMBcRM3Am*+scnNuzu<l?xpo63Z1g#<G48(+ENMVZ4#k<gwUz_V#-v&U0$3
+nS7vP<XkaWZWus&5r$4$f$@KRx{S>%(7fkIz4Td;RnNrR4s*-|wGZAL@;_m;3tKM9t<|P0b?3x9SXDo?l;oyZ_Jq<J0|@r-%
+AbFM+OYG~xW~{`LFmF7}<%BR2>J(36O7)UUMI*fpouxBIsmZa+_h9c+0Fn~|t3MG=uLNK3^G)((flBEAr|RCzDFuW~zZ8u&i
+~2>ZinlqnDVR0m_qg!ZRVgzKA~G*7lSA56oxX<XKZwQU+AJe|>oRc*wJ+W7VB*Z%<SrD!N|Gynh
+```
