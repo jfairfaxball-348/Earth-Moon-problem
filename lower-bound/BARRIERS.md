@@ -14,3 +14,5 @@ The register states reusable obstructions. Labelled outcomes and proof graphs be
 ## Colour gate (not a planarity verdict)
 
 On a proper-nine-colourable base with a nine-word equalizing every old nonedge individually, a connected exterior with total degrees at most nine extends some old word if any site has degree below nine or a nonclique old-neighbour set. In particular the checked 35/188 and 35/183 K8-free bases cannot be raised to ten by one adjacent pair of new degree-at-most-nine sites, regardless of how their contacts are routed. [Proof, coverage certificate and positive nine-word checker](agent-a/2026-12-14-native-correlated-bridges/README.md).
+
+On these same two old bases, checked whole-base words separate each seven-clique palette from any outside old vertex. Thus any connected tree or unicyclic exterior of total degree at most nine either admits nine colours or produces a literal K9. [Proof and replay](agent-a/2026-12-14-native-correlated-bridges/ODD_RINGS.md).
