@@ -1,5 +1,5 @@
 from pathlib import Path
-import json,itertools as I
+import json,itertools as I,base64,zlib
 
 def e(a,b):return tuple(sorted((a,b)))
 def K(V):return set(I.combinations(sorted(V),2))
@@ -93,6 +93,7 @@ def sector(d,E,O,A,B,w,C):
  # The indicated common forbidden hues then block all second extensions.
 
 def thin(d):
+ d['blocked_cases']=json.loads(zlib.decompress(base64.b85decode(d['blocked_cases_b85'])))
  n=d['n'];E=set(map(tuple,d['edges']));P=[set(map(tuple,p))for p in d['pages']]
  assert len(E)==len(d['edges']) and all(0<=u<v<n for u,v in E)
  assert n==51 and not(P[0]&P[1]) and P[0]|P[1]==E
@@ -112,7 +113,7 @@ def thin(d):
   proper(H,len(O),p,9)
   sector(d,E,O,A,B,p,C)
   C0.add(canon(p[u]for u in M))
- assert len(C0)==len(d['blocked_cases']) and len(C0)>=78
+ assert len(C0)==len(d['blocked_cases']) and len(C0)==356
  p,Z=d['quiet_detector_receipt']
  assert any(q==p for q,_ in d['blocked_cases']) and p==Z[:len(O)] and Z[g]!=c
  proper({e for e in E if not(set(e)&(set(A)-{g}))},n,Z,9)
