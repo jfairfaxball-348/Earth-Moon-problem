@@ -6,6 +6,7 @@ import itertools
 import json
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest import mock
 
@@ -172,6 +173,189 @@ def b43():
     return data["num_vertices"], evidence.normalize_edges(data["edges"], data["num_vertices"])
 
 
+# Two edge-disjoint triangulations on 16 vertices, together 6 * 16 - 12 edges.
+FULL_ONE = [[0,2],[0,3],[0,8],[0,10],[0,13],[1,5],[1,6],[1,11],[1,12],[1,13],[1,14],[1,15],[2,10],[2,13],
+            [3,4],[3,7],[3,8],[3,9],[3,10],[3,12],[3,13],[4,7],[4,12],[5,6],[5,9],[5,13],[6,9],[6,12],[6,15],
+            [7,8],[7,12],[8,11],[8,12],[8,13],[8,14],[9,12],[9,13],[10,13],[11,13],[11,14],[12,14],[12,15]]
+FULL_TWO = [[0,4],[0,5],[0,9],[0,14],[1,4],[1,7],[1,9],[1,10],[2,3],[2,5],[2,11],[3,5],[3,11],[3,15],[4,5],
+            [4,8],[4,9],[4,10],[5,8],[5,10],[5,11],[5,12],[5,14],[5,15],[6,7],[6,10],[6,13],[6,14],[7,9],
+            [7,10],[7,13],[7,14],[8,10],[8,15],[9,14],[10,11],[10,12],[10,14],[10,15],[11,12],[11,15],[13,14]]
+
+
+class TestMergeAndRules(unittest.TestCase):
+    """The K9-merge cut, the twin order and the full-layers rule."""
+
+    Q = list(range(8))
+
+    def setUp(self):
+        try:
+            from tools import earth_moon_solver as solver
+            import networkx  # noqa: F401
+        except ImportError:
+            self.skipTest("requires the offline solver dependencies")
+        self.solver = solver
+
+    def clique_with_two_receivers(self):
+        """A K8 on 0..7 with 8 joined to 0..3 and 9 joined to 4..7."""
+        pairs = [[8, q] for q in range(4)] + [[9, q] for q in range(4, 8)]
+        return 10, evidence.normalize_edges([*map(list, itertools.combinations(range(8), 2)), *pairs], 10)
+
+    def test_a_different_ninth_vertex_in_each_layer(self):
+        n, edges = self.clique_with_two_receivers()
+        good = {"kind": evidence.MERGE, "clique": self.Q, "zones": [[self.Q, [8]]], "other": [9],
+                "first": [[q, 8] for q in range(4)], "second": [[q, 9] for q in range(4, 8)]}
+        first, second = evidence.check_merge(n, edges, good)
+        self.assertEqual((len(first), len(second)), (4, 4))
+        bad = {"missing contact": dict(good, first=good["first"][1:]),
+               "edge in both layers": dict(good, second=good["second"] + [[0, 8]]),
+               "edge outside the graph": dict(good, first=good["first"] + [[4, 8]]),
+               "set meets the clique": dict(good, other=[9, 7]),
+               "set is not connected": dict(good, other=[8, 9]),
+               "zones miss a vertex": dict(good, zones=[[self.Q[1:], [8]]]),
+               "clique too small": dict(good, clique=self.Q[1:], zones=[[self.Q[1:], [8]]]),
+               "extra key": dict(good, note="x")}
+        for name, row in bad.items():
+            with self.subTest(name), self.assertRaises(ValueError):
+                evidence.check_merge(n, edges, row)
+
+    def test_separate_zones_are_glued_together(self):
+        n, edges = self.clique_with_two_receivers()
+        across = [[a, b] for a in range(4) for b in range(4, 8)]
+        good = {"kind": evidence.MERGE, "clique": self.Q, "other": [],
+                "zones": [[[0, 1, 2, 3], [8]], [[4, 5, 6, 7], [9]]],
+                "first": [[q, 8] for q in range(4)] + [[q, 9] for q in range(4, 8)], "second": across}
+        evidence.check_merge(n, edges, good)
+        # Without the separation the two receivers could lie on different faces.
+        for name, row in {"an edge between zones is free": dict(good, second=across[1:]),
+                          "contact with another zone's set": dict(good, zones=[
+                              [[0, 1, 2, 3], [9]], [[4, 5, 6, 7], [8]]])}.items():
+            with self.subTest(name), self.assertRaises(ValueError):
+                evidence.check_merge(n, edges, row)
+
+    def test_merge_cuts_are_valid_and_violated_by_the_split(self):
+        import random
+        import networkx as nx
+
+        n, edges = b43()
+        neighbors = evidence.adjacency(n, edges)
+        _, cliques = self.solver.clique_scan(nx, n, edges)
+        rng, found = random.Random(8), 0
+        for _ in range(20):
+            parts = ([], [])
+            for e in edges:
+                parts[rng.getrandbits(1)].append(e)
+            layer = [set(p) for p in parts]
+            for row in self.solver.merge_cuts(n, neighbors, cliques, parts, set(), 50):
+                first, second = evidence.check_cut(n, edges, row)
+                self.assertTrue(any(layer[a].issuperset(first) and layer[1 - a].issuperset(second)
+                                    for a in (0, 1)))
+                found += 1
+        self.assertGreater(found, 0)
+
+    def test_twin_order_keeps_an_image_of_every_assignment(self):
+        from pysat.solvers import Cadical153
+
+        # Vertices 0, 1, 2 are mutually joined twins and 3, 4 are twins with no edge between them.
+        n, edges = 5, tuple(e for e in itertools.combinations(range(5), 2) if e != (3, 4))
+        rows = self.solver.twin_rows(n, evidence.adjacency(n, edges))
+        self.assertEqual([row["vertices"] for row in rows], [[0, 1], [1, 2], [3, 4]])
+        _, clauses = evidence.partition_formula(n, edges, rows)
+        images = []
+        for one in itertools.permutations(range(3)):
+            for two in ((3, 4), (4, 3)):
+                move = [*one, *two]
+                images.append([edges.index(tuple(sorted((move[a], move[b])))) for a, b in edges])
+        kept = set()
+        with Cadical153(bootstrap_with=clauses) as sat:
+            for bits in itertools.product((0, 1), repeat=len(edges)):
+                if sat.solve(assumptions=[i if b else -i for i, b in enumerate(bits, 1)]):
+                    kept.add(bits)
+        self.assertLess(len(kept), 2 ** len(edges) / 8)
+        for bits in itertools.product((0, 1), repeat=len(edges)):
+            orbit = {tuple(bits[i] ^ swap for i in image) for image in images for swap in (0, 1)}
+            self.assertTrue(orbit & kept)
+        for pair in ([0, 3], [1, 0], [0, 0], [0, 5]):
+            with self.subTest(pair), self.assertRaises(ValueError):
+                evidence.check_twin_order(n, edges, {"kind": evidence.TWINS, "vertices": pair})
+
+    def test_full_layers_keeps_two_triangulations_and_rejects_a_flip(self):
+        from pysat.solvers import Cadical153
+
+        n, edges = 16, evidence.normalize_edges(FULL_ONE + FULL_TWO, 16)
+        row = {"kind": evidence.FULL, "vertices": list(range(n))}
+        evidence.check_full(n, edges, row)
+        self.assertIn(row, self.solver.full_rows(n, evidence.adjacency(n, edges), []))
+        _, clauses = evidence.partition_formula(n, edges, [row])
+        one = set(map(tuple, FULL_ONE))
+        with Cadical153(bootstrap_with=clauses[1:]) as sat:  # without the unit that orders the layers
+            def allowed(layer):
+                return sat.solve(assumptions=[i if e in layer else -i for i, e in enumerate(edges, 1)])
+
+            self.assertTrue(allowed(one))
+            self.assertTrue(allowed(set(edges) - one))
+            self.assertFalse(allowed(one ^ {edges[0]}))
+        for vertices in (list(range(15)), list(range(1, 16)) + [0], [0, 1, 2]):
+            with self.subTest(vertices), self.assertRaises(ValueError):
+                evidence.check_full(n, edges, {"kind": evidence.FULL, "vertices": vertices})
+
+    def test_dropping_the_edge_counts_only_removes_clauses(self):
+        n, edges = 16, evidence.normalize_edges(FULL_ONE + FULL_TWO, 16)
+        _, every = evidence.partition_formula(n, edges, [])
+        _, fewer = evidence.partition_formula(n, edges, [{"kind": evidence.NO_COUNTS}])
+        self.assertEqual(fewer, [[-1]])
+        self.assertGreater(len(every), 1)
+
+    def test_supports_name_every_clause(self):
+        n, edges = self.clique_with_two_receivers()
+        row = {"kind": evidence.MERGE, "clique": self.Q, "zones": [[self.Q, [8]]], "other": [9],
+               "first": [[q, 8] for q in range(4)], "second": [[q, 9] for q in range(4, 8)]}
+        rows, places = [{"kind": evidence.TWINS, "vertices": [0, 1]}, row], []
+        _, clauses = evidence.partition_formula(n, edges, rows, places)
+        self.assertEqual(len(clauses), len(places))
+        self.assertEqual(places[0], set())
+        self.assertEqual(places[-1], set(range(10)))
+        self.assertTrue(all(place is None or {0, 1} <= place for place in places[1:]))
+
+    def test_planarity_library_agrees_with_networkx(self):
+        import networkx as nx
+        from tools import earth_moon_planar as planarity
+        from tools.biplanar_cegar import is_kuratowski_subdivision
+
+        for seed in range(150):
+            graph = nx.gnm_random_graph(12, 14 + seed % 14, seed=seed)
+            edges = [tuple(sorted(e)) for e in graph.edges]
+            planar = nx.check_planarity(graph)[0]
+            for library in (planarity.LIBRARY, None):
+                with mock.patch.object(planarity, "LIBRARY", library):
+                    found = planarity.kuratowski(12, edges, 4, 2, seed)
+                self.assertEqual(planar, not found)
+                for cut in found:
+                    self.assertTrue(set(cut) <= set(edges) and is_kuratowski_subdivision(cut))
+
+    def test_a_linking_obstruction_is_refuted_and_replayed(self):
+        # The vertices of one archived forced-pair proof: 16 vertices, 75 edges, within every edge bound.
+        missing = {(0, 11), (0, 15), (1, 2)} | {(a, b) for a in range(3, 9) for b in range(9, 16)}
+        edges = [list(e) for e in itertools.combinations(range(16), 2) if e not in missing]
+        checker = evidence.find_checker(None)
+        if checker is None:
+            self.skipTest("requires drat-trim")
+        with tempfile.TemporaryDirectory() as scratch:
+            scratch = Path(scratch)
+            (scratch / "out").mkdir()
+            evidence.write_json(scratch / "graph.json", {"num_vertices": 16, "edges": edges})
+            args = SimpleNamespace(split_first=True, seconds=60, proof_seconds=60)
+            report = self.solver.check_one(scratch / "graph.json", scratch / "out", args, checker)
+            self.assertEqual(report["verdict"], "NOT_BIPLANAR")
+            self.assertEqual(report["proofs"]["nonbiplanar"]["status"], "VERIFIED")
+            self.assertGreater(report["obstruction_counts"]["twin_order"], 0)
+            # A rule that does not hold for this graph must not survive replay.
+            rows = evidence.read_json(scratch / "out" / "obstructions.json")
+            evidence.write_json(scratch / "out" / "obstructions.json",
+                                [{"kind": evidence.TWINS, "vertices": [0, 1]}, *rows])
+            with self.assertRaises(ValueError):
+                evidence.replay(scratch / "out", None, 60)
+
+
 class TestK9Contraction(unittest.TestCase):
     # In B-43-236, Q1 misses only 39 from N(0), and 39-1 is an edge.
     Q1 = [33, 34, 35, 36, 37, 38, 39, 40]
@@ -336,8 +520,6 @@ class TestRefresh(unittest.TestCase):
         self.assertEqual(again["refreshes"][1]["added"], [])
 
     def test_refresh_settles_graphs_the_repository_has_closed(self):
-        from types import SimpleNamespace
-
         k10 = list(itertools.combinations(range(10), 2))
         closed, named = self.item("closed", 10, k10), self.item("named", 10, k10[1:])
         other = self.item("other-labels", 10, k10[:-1])
@@ -355,15 +537,18 @@ class TestRefresh(unittest.TestCase):
 
         if evidence.find_checker(None) is None:
             self.skipTest("requires the local DRAT checker")
-        args = SimpleNamespace(drat_trim=None, rounds=True, budgets=[60], workers=1, uncapped=False,
-                               seconds=60, proof_seconds=60, limit=None, retry_unknown=False)
+        args = SimpleNamespace(drat_trim=None, rounds=True, settled_seconds=0, budgets=[60], workers=1,
+                               uncapped=False, seconds=60, proof_seconds=60, limit=None, retry_unknown=False)
         with contextlib.redirect_stdout(io.StringIO()):
             self.queue.run(self.directory, [first], args)
         self.assertFalse((self.directory / "attempts").exists())
+        # Short rounds may look for a replayable refutation of it as well.
+        args.settled_seconds = 60
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.queue.run(self.directory, [first], args)
+        self.assertEqual(self.queue.latest(self.directory, first)["verdict"], "NOT_BIPLANAR")
 
     def test_a_ladder_stops_at_the_first_refuted_subgraph(self):
-        from types import SimpleNamespace
-
         if evidence.find_checker(None) is None:
             self.skipTest("requires the local DRAT checker")
         # K10 minus an edge, with a tail, on shuffled labels. The middle step is a K9 inside it. The files
@@ -541,7 +726,6 @@ class TestCores(unittest.TestCase):
         self.assertIsNotNone(store.shared(entries[1]["id"]))
 
     def test_a_nine_colourable_core_is_rejected(self):
-        from types import SimpleNamespace
         from tools import earth_moon_cores as cores, earth_moon_queue as queue
 
         checker = evidence.find_checker(None)
@@ -549,8 +733,8 @@ class TestCores(unittest.TestCase):
             self.skipTest("requires the local DRAT checker")
         edges = list(itertools.combinations(range(9), 2))
         directory, entries = self.queue([(9, edges), (9, edges)])
-        args = SimpleNamespace(drat_trim=None, rounds=True, budgets=[60], workers=2, uncapped=False,
-                               seconds=60, proof_seconds=60, limit=None, retry_unknown=False)
+        args = SimpleNamespace(drat_trim=None, rounds=True, settled_seconds=0, budgets=[60], workers=2,
+                               uncapped=False, seconds=60, proof_seconds=60, limit=None, retry_unknown=False)
         queue.run(directory, entries, args)
         self.assertEqual(queue.status(directory, entries)[1], {"NINE_COLOURABLE": 2})
         self.assertTrue(cores.Cores(directory).cores[0]["rejected"])
@@ -581,15 +765,14 @@ class TestCores(unittest.TestCase):
         self.assertFalse(any(lost in side for row in resumed for side in evidence.obstruction_sides(row)))
 
     def test_one_search_settles_every_copy_and_replays(self):
-        from types import SimpleNamespace
         from tools import earth_moon_queue as queue
 
         checker = evidence.find_checker(None)
         if checker is None:
             self.skipTest("requires the local DRAT checker")
         directory, entries = self.queue(self.pair())
-        args = SimpleNamespace(drat_trim=None, rounds=True, budgets=[60], workers=2, uncapped=False,
-                               seconds=60, proof_seconds=60, limit=None, retry_unknown=False)
+        args = SimpleNamespace(drat_trim=None, rounds=True, settled_seconds=0, budgets=[60], workers=2,
+                               uncapped=False, seconds=60, proof_seconds=60, limit=None, retry_unknown=False)
         queue.run(directory, entries, args)
         rows, counts = queue.status(directory, entries)
         self.assertEqual(counts, {"NOT_BIPLANAR": 2})
@@ -618,7 +801,6 @@ class TestSolverRuns(unittest.TestCase):
             self.skipTest("requires the local DRAT checker")
 
     def check(self, data, seconds=120):
-        from types import SimpleNamespace
         from tools import earth_moon_solver as solver
 
         scratch = tempfile.TemporaryDirectory()
@@ -663,7 +845,6 @@ class TestSolverRuns(unittest.TestCase):
     def test_stop_kills_the_worker(self):
         import threading
         from tools import earth_moon_solver as solver
-        from types import SimpleNamespace
 
         data = frontier.load_candidate("B-56-303")
         stop = threading.Event()

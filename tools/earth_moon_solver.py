@@ -16,9 +16,11 @@ import time
 if __package__:
     from . import earth_moon_certificate as evidence
     from . import earth_moon_frontier as frontier
+    from . import earth_moon_planar as planarity
 else:
     import earth_moon_certificate as evidence
     import earth_moon_frontier as frontier
+    import earth_moon_planar as planarity
 
 
 def flush_c_streams():
@@ -111,10 +113,12 @@ def greedy_split(nx, n, edges, seed):
     return tuple(evidence.normalize_edges(list(layer.edges)) for layer in layers)
 
 
-ENGINE = "k9-contraction-v1"
-CUT_LOG = "partition-cuts.jsonl"
+ENGINE = "k9-merge-v2"
+CUT_LOG = "cuts-v2.jsonl"  # Version 1 logs hold many long cuts and only slow this engine down.
+KURATOWSKI_TRIES, KURATOWSKI_CUTS = 8, 2
 ANNEAL_MAX_VERTICES = 400
 ANNEAL_MAX_SECONDS = 900
+ANNEAL_AFTER_SECONDS = 15  # Many graphs are refuted sooner than this.
 
 
 def edge(u, v):
@@ -132,6 +136,43 @@ def clique_scan(nx, n, edges):
             # Without a K9 every K8 is a maximal clique, so this list is complete.
             cliques.append(tuple(sorted(clique)))
     return None, sorted(cliques)
+
+
+def twin_rows(n, neighbors):
+    """Twin orders for consecutive members of every class of twins (see check_twin_order)."""
+    rows, done = [], set()
+    for same in (lambda v: frozenset(neighbors[v] | {v}), lambda v: frozenset(neighbors[v])):
+        classes = {}
+        for v in range(n):
+            if v not in done and neighbors[v]:
+                classes.setdefault(same(v), []).append(v)
+        for members in classes.values():
+            if len(members) > 1:
+                done.update(members)
+                rows += [{"kind": evidence.TWINS, "vertices": list(pair)} for pair in zip(members, members[1:])]
+    return rows
+
+
+COUNTED_VERTICES = 40  # Above this, whole-graph edge counts cost more than they prune.
+FULL_SETS = 6
+
+
+def full_rows(n, neighbors, cliques):
+    """Full-layers rows for the graph and for a few parts with no spare edge (see check_full)."""
+    found, visited = set(), set()
+    starts = [set(range(n))] + [neighbors[v] | {v} for v in range(n)]
+    starts += [set(q) | {v for u in q for v in neighbors[u] if len(neighbors[v] & set(q)) >= least}
+               for q in cliques for least in (3, 5, 6, 7)]
+    for start in starts:
+        chosen = set(start)
+        while len(chosen) >= 8 and frozenset(chosen) not in visited:
+            visited.add(frozenset(chosen))
+            degree = {v: len(neighbors[v] & chosen) for v in chosen}
+            if sum(degree.values()) == 2 * (6 * len(chosen) - 12):
+                found.add(frozenset(chosen))
+            chosen.discard(min(sorted(chosen), key=degree.get))
+    ranked = sorted(found, key=lambda s: (len(s), sorted(s)))
+    return [{"kind": evidence.FULL, "vertices": sorted(s)} for s in ranked[:FULL_SETS]]
 
 
 def row_key(row):
@@ -278,6 +319,145 @@ def contraction_cuts(n, neighbors, cliques, parts, keys, limit):
     return rows
 
 
+FAR = 10**6
+
+
+def _pieces(vertices, layer):
+    """The connected pieces of a layer on the given vertices."""
+    left, out = set(vertices), []
+    while left:
+        piece, stack = set(), [left.pop()]
+        while stack:
+            x = stack.pop()
+            piece.add(x)
+            new = layer[x] & left
+            left -= new
+            stack.extend(new)
+        out.append(piece)
+    return out
+
+
+def _distances(clique, layer):
+    """For each outside vertex, its layer distance to each clique vertex around the clique."""
+    members, reach = set(clique), {}
+    for i, q in enumerate(clique):
+        frontier, seen, length = layer[q] - members, set(members), 1
+        while frontier:
+            seen |= frontier
+            following = set()
+            for u in frontier:
+                reach.setdefault(u, [FAR] * len(clique))[i] = length
+                following |= layer[u]
+            frontier, length = following - seen, length + 1
+    return reach
+
+
+def _layer_tree(layer, root, clique, wanted):
+    """Union of shortest paths in one layer from `root` to the wanted clique vertices."""
+    parent, rank, order = {root: None}, {root: 0}, [root]
+    members = set(clique)
+    for x in order:
+        for u in sorted(layer[x] - members):
+            if u not in parent:
+                parent[u], rank[u] = x, len(order)
+                order.append(u)
+    branch, used = {root}, set()
+    for q in wanted:
+        x = min((u for u in layer[q] if u in rank), key=lambda u: (u not in branch, rank[u]))
+        used.add(edge(q, x))
+        while x not in branch:
+            branch.add(x)
+            used.add(edge(x, parent[x]))
+            x = parent[x]
+    return branch, used
+
+
+def _trim(branch, used, keep):
+    """Drop tree leaves that no contact edge needs, except the vertices in `keep`."""
+    changed = True
+    while changed:
+        changed = False
+        for v in sorted(branch - keep):
+            touching = [e for e in used if v in e]
+            if len(touching) <= 1:
+                branch.discard(v)
+                used.difference_update(touching)
+                changed = True
+
+
+def _merge_row(clique, zones, near, far, reach1, reach2, neighbors):
+    """A cheap merge record for this K8, zone list and pair of layers, if there is one."""
+    nothing = [FAR] * len(clique)
+    roots = sorted({*reach1, *reach2})
+    index = {q: i for i, q in enumerate(clique)}
+    best = planarity.merge_roots(
+        [reach1.get(u, nothing) for u in roots], [reach2.get(u, nothing) for u in roots],
+        [{i for i, q in enumerate(clique) if q in neighbors[u]} for u in roots],
+        [{index[q] for q in zone} for zone in zones], FAR)
+    if best is None:
+        return None
+    root2, chosen = roots[best[0]], [roots[u] for u in best[1]]
+    two, by_far, plan = reach2.get(root2, nothing), [], []
+    for zone, root in zip(zones, chosen):
+        one, wanted = reach1.get(root, nothing), []
+        for q in zone:
+            if root == root2 and root in neighbors[q]:
+                continue
+            (wanted if one[index[q]] <= two[index[q]] else by_far).append(q)
+        plan.append((zone, root, wanted))
+    other, second = _layer_tree(far, root2, clique, by_far)
+    parts, first = [], set()
+    for zone, root, wanted in plan:
+        branch, used = _layer_tree(near, root, clique, wanted)
+        # A vertex on both trees meets its graph neighbours whichever layer the edge is in.
+        shared = branch & other
+        used = {e for e in used if not any(q in e and neighbors[q] & shared for q in wanted)}
+        _trim(branch, used, shared | {root})
+        parts.append([sorted(zone), sorted(branch)])
+        first |= used
+    for i, one in enumerate(zones):
+        for two in zones[i + 1:]:
+            second.update(edge(a, b) for a in one for b in two)
+    return {"kind": evidence.MERGE, "clique": sorted(clique), "zones": parts, "other": sorted(other),
+            "first": sorted(map(list, first)), "second": sorted(map(list, second))}
+
+
+def merge_cuts(n, neighbors, cliques, parts, keys, limit):
+    """K9-merge cuts violated by a proposed split, shortest first (see check_merge)."""
+    layers = [evidence.adjacency(n, part) for part in parts]
+    found = {}
+    for clique in cliques:
+        members = frozenset(clique)
+        outside = [v for v in range(n) if v not in members]
+        # What each outside piece of a layer touches decides whether any cut is violated.
+        touch = [{frozenset().union(*(layer[v] for v in piece)) & members
+                  for piece in _pieces(outside, layer)} | {frozenset()} for layer in layers]
+        reach = None
+        for i, j in ((0, 1), (1, 0)):
+            pieces = _pieces(clique, layers[i])
+            plans = [[members]] if i == 0 else []
+            if 1 < len(pieces) <= 6:
+                for mask in range(1, 1 << (len(pieces) - 1)):
+                    side = frozenset().union(*(p for k, p in enumerate(pieces) if mask >> k & 1))
+                    plans.append([side, members - side])
+                if len(pieces) > 2:
+                    plans.append(pieces)
+            for zones in plans:
+                if not any(all(any(zone <= one | two for one in touch[i]) for zone in zones)
+                           for two in touch[j]):
+                    continue
+                if reach is None:
+                    reach = [_distances(clique, layer) for layer in layers]
+                row = _merge_row(list(clique), [sorted(z) for z in zones], layers[i], layers[j],
+                                 reach[i], reach[j], neighbors)
+                if row is not None and row_key(row) not in keys:
+                    found.setdefault(row_key(row), row)
+                break
+    rows = sorted(found.items(), key=lambda item: len(item[1]["first"]) + len(item[1]["second"]))[:limit]
+    keys.update(key for key, _ in rows)
+    return [row for _, row in rows]
+
+
 def read_cut_log(path, n, edges):
     """Resume validated cuts. A partly written final line is discarded."""
     if not path.is_file():
@@ -322,13 +502,19 @@ def search_split(nx, directory, n, edges, hint, seed, budget=None):
         raise ValueError("a supplied partial layer is nonplanar")
     neighbors = evidence.adjacency(n, edges)
     positions = {edge: i for i, edge in enumerate(edges, 1)}
+    twins = twin_rows(n, neighbors)
+    full = full_rows(n, neighbors, cliques)
+    rules = [{"kind": evidence.NO_COUNTS}] * (n > COUNTED_VERTICES) + twins + full
     static = edge_contraction_rows(edges, neighbors, cliques)
     log = directory / CUT_LOG
     learned = read_cut_log(log, n, edges)
     keys = {row_key(row) for row in static + learned}
     counts = {"kuratowski_cuts": sum(not isinstance(row, dict) for row in learned),
-              "contraction_cuts": sum(isinstance(row, dict) for row in learned),
+              "contraction_cuts": sum(isinstance(row, dict) and row["kind"] == evidence.CONTRACTION
+                                      for row in learned),
+              "merge_cuts": sum(isinstance(row, dict) and row["kind"] == evidence.MERGE for row in learned),
               "static_contraction_cuts": len(static), "k8_subgraphs": len(cliques),
+              "twin_orders": len(twins), "full_layer_sets": len(full),
               "resumed_cuts": len(learned), "iterations": 0}
     report = {"phase": "partition_search", "engine": ENGINE, **counts}
     evidence.write_json(directory / "progress.json", report)
@@ -340,7 +526,7 @@ def search_split(nx, directory, n, edges, hint, seed, budget=None):
     preferred = max((greedy, hint), key=lambda parts: min(map(len, parts)) if parts else -1)
     # Keep the phase suggestion consistent with the first-edge symmetry unit.
     first = set(preferred[1] if edges[0] in preferred[0] else preferred[0])
-    _, initial_clauses = evidence.partition_formula(n, edges, static + learned)
+    _, initial_clauses = evidence.partition_formula(n, edges, rules + static + learned)
     last_report = time.monotonic()
     # CaDiCaL ignores phase suggestions for variables it has not seen.
     with Cadical153(bootstrap_with=[*initial_clauses, [len(edges), -len(edges)]]) as solver, \
@@ -349,11 +535,11 @@ def search_split(nx, directory, n, edges, hint, seed, budget=None):
         annealed = False
         while solver.solve():
             counts["iterations"] += 1
-            if not annealed:
-                # The static cuts did not refute the graph. Spend a slice of
-                # the budget looking for a split before the exact search.
+            spent = time.monotonic() - started
+            if not annealed and spent > min(ANNEAL_AFTER_SECONDS, 0.2 * (budget or math.inf)):
+                # No quick refutation. Spend a slice of the budget looking for a
+                # split before going on with the exact search.
                 annealed = True
-                spent = time.monotonic() - started
                 share = ANNEAL_MAX_SECONDS if budget is None else min(
                     ANNEAL_MAX_SECONDS, 0.2 * budget, max(0.0, budget - spent - 5))
                 if n <= ANNEAL_MAX_VERTICES and share >= 10:
@@ -367,24 +553,27 @@ def search_split(nx, directory, n, edges, hint, seed, budget=None):
             parts = ([], [])
             for e, index in positions.items():
                 parts[0 if index in model else 1].append(e)
-            checked = [nx.check_planarity(load_graph(nx, n, layer), counterexample=True)
-                       for layer in parts]
-            if all(planar for planar, _ in checked):
-                save_layers(directory, n, parts, [embedding for _, embedding in checked])
+            found = [planarity.kuratowski(n, layer, KURATOWSKI_TRIES, KURATOWSKI_CUTS, counts["iterations"])
+                     for layer in parts]
+            if not any(found):
+                if not try_layers(nx, directory, n, parts):
+                    raise RuntimeError("the two planarity tests disagree")
                 return "EXACT_SPLIT"
             new = []
-            for planar, obstruction in checked:
-                if not planar:
-                    row = evidence.normalize_edges(list(obstruction.edges), n)
-                    if row_key(row) not in keys:
-                        keys.add(row_key(row))
-                        new.append(row)
+            for row in found[0] + found[1]:
+                row = evidence.normalize_edges(row, n)
+                if row_key(row) not in keys:
+                    keys.add(row_key(row))
+                    new.append(row)
             contractions = contraction_cuts(n, neighbors, cliques, parts, keys, 32)
+            merges = merge_cuts(n, neighbors, cliques, parts, keys, 32)
+            counts["merge_cuts"] += len(merges)
+            contractions += merges
             counts["kuratowski_cuts"] += len(new)
-            counts["contraction_cuts"] += len(contractions)
+            counts["contraction_cuts"] += len(contractions) - len(merges)
             for row in new + contractions:
                 if isinstance(row, dict):
-                    evidence.check_contraction(n, edges, row)  # never learn an unsound cut
+                    evidence.check_cut(n, edges, row)  # never learn an unsound cut
                 learned.append(row)
                 first_side, second_side = evidence.obstruction_sides(row)
                 literals = ([positions[e] for e in first_side]
@@ -398,7 +587,7 @@ def search_split(nx, directory, n, edges, hint, seed, budget=None):
                 last_report = time.monotonic()
                 report.update(counts)
                 evidence.write_json(directory / "progress.json", report)
-    obstructions = static + learned
+    obstructions = rules + static + learned
     evidence.write_json(directory / "obstructions.json",
                         [row if isinstance(row, dict) else [list(e) for e in row]
                          for row in obstructions])

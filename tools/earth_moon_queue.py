@@ -535,7 +535,9 @@ def run(directory, entries, args):
     with runner_lock(directory):
         (directory / STOP_FILE).unlink(missing_ok=True)
         # Documented open targets first, then the cheapest graphs.
-        ordered = sorted((e for e in entries if "settled" not in e), key=lambda e: (not e["documented_open"], e["edges"], e["id"]))
+        order = lambda e: (not e["documented_open"], e["edges"], e["id"])  # noqa: E731
+        ordered = sorted((e for e in entries if "settled" not in e), key=order)
+        closed = sorted((e for e in entries if "settled" in e), key=order)
         try:
             if not args.rounds:
                 rows, _ = status(directory, entries)
@@ -549,9 +551,15 @@ def run(directory, entries, args):
                 while not stop.is_set():
                     budget = (args.budgets[index] if index < len(args.budgets)
                               else args.budgets[-1] * 2 ** (index - len(args.budgets) + 1))
-                    unresolved = [e for e in ordered if (latest(directory, e) or {}).get(
-                        "verdict", "PENDING") in RETRYABLE]
-                    if not unresolved:
+                    def without_verdict(group):
+                        return [e for e in group if (latest(directory, e) or {}).get(
+                            "verdict", "PENDING") in RETRYABLE]
+
+                    unresolved = without_verdict(ordered)
+                    # A geometric proof has closed these. In the short rounds, after the open
+                    # graphs, look for a refutation that the DRAT checker can replay as well.
+                    proofless = without_verdict(closed) if budget <= args.settled_seconds else []
+                    if not unresolved and not proofless:
                         print(f"{stamp()}  no unresolved graphs remain", flush=True)
                         break
                     strip_cores(directory, unresolved, store, args.workers)
@@ -559,6 +567,9 @@ def run(directory, entries, args):
                         stop.set()
                         break
                     work = plan_round(directory, unresolved, by_id, store, budget)
+                    if work and run_batch(directory, entries, work, budget, args, checker, stop, store):
+                        break
+                    work = plan_round(directory, proofless, by_id, store, budget)
                     if work and run_batch(directory, entries, work, budget, args, checker, stop, store):
                         break
                     index += 1
@@ -615,6 +626,9 @@ def main():
             command.add_argument("--budgets", type=budget_list, default=[60, 300, 1800, 7200, 28800],
                                  help="comma-separated round budgets in seconds; later rounds double "
                                       "the last one (default 60,300,1800,7200,28800)")
+            command.add_argument("--settled-seconds", type=float, default=0,
+                                 help="in rounds up to this budget, also search graphs that a repository "
+                                      "proof has closed, after the open ones (default 0: never)")
             command.add_argument("--workers", type=positive_int, default=DEFAULT_WORKERS,
                                  help=f"searches run at once (default {DEFAULT_WORKERS})")
             command.add_argument("--seconds", default=300, type=solver.positive_seconds)

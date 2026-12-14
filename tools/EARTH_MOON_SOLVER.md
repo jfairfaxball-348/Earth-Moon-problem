@@ -79,9 +79,11 @@ A new core search starts from its graphs' saved cuts, translated to the core's l
 
 A runner reads the groups when it starts.
 
+Graphs marked `settled` have a geometric proof in the repository and are skipped. With `--settled-seconds 300`, rounds of up to five minutes also search them, after the open graphs, for a refutation that `drat-trim` can replay.
+
 Without `--rounds`, `run` makes one pass over pending graphs with `--seconds` per graph (default five minutes). Add `--retry-unknown` to include unresolved graphs, or `--uncapped` to give every unresolved graph unlimited time. An uncapped pass can spend days on one graph, so prefer rounds.
 
-Each attempt has its own evidence directory, and point `earth_moon_solver.py verify` at one to replay it. A retry reuses a verified non-nine-colourability proof or a saved complete split. It also takes over the previous attempt's `partition-cuts.jsonl` search log, so cuts are not copied per attempt. Logs from the first engine, `partition-checkpoint.json`, are left in place and not read.
+Each attempt has its own evidence directory, and point `earth_moon_solver.py verify` at one to replay it. A retry reuses a verified non-nine-colourability proof or a saved complete split. It also takes over the previous attempt's `cuts-v2.jsonl` search log, so cuts are not copied per attempt. Logs from earlier engines, `partition-cuts.jsonl` and `partition-checkpoint.json`, are left in place and not read.
 
 The queue snapshots the labelled graphs and records the repository revision, source paths, exact isomorphism merges, and available planar seeds. The intake scans tracked JSON, JSON Lines, `.b64` and `.b85` records, and inline gzip packets in base64 or base85, plus specific documented reconstructions. It filters the archived 271-graph closure, graphs closed by a replayed structural proof, other matched exclusions, and graphs with direct colouring or geometry obstructions. The remaining queue includes both documented open graphs and provisional leads whose latest status could not be established automatically. `inventory-audit.json` records exclusions and unreadable or oversized records. Graphs present only in prose, executable generators, or unsupported archives still need extraction before they can be tested. Any field of a record that holds a proper colouring in at most nine colours rules its graph out, whatever the field is called.
 
@@ -113,7 +115,7 @@ Open `summary.json` for the batch or `result.json` in an individual graph direct
 | `EXACT_TEN_BIPLANAR` | A proper ten-colouring, two independently checked spherical layer rotations, and a verified non-nine-colourability proof. The submission is in `witness.json`. |
 | `BIPLANAR_AT_LEAST_TEN` or `BIPLANAR_AT_LEAST_ELEVEN` | Verified layers and a verified proof against nine or ten colours, respectively. The evidence can establish a lower bound even when exact chromatic number is unresolved. |
 | `NINE_COLOURABLE` | A directly checked colouring with at most nine colours. |
-| `NOT_BIPLANAR` | A checked planar edge-count contradiction, a labelled K9 subgraph, or a replayed refutation of every split. The refutation's Kuratowski and K9-contraction cuts are rechecked against the graph. [Repository proof of the K9 exclusion](../upper-bound/agent-4/SMALL_BIPLANAR_OBSTRUCTIONS_AND_FIRST_STAGE.md) |
+| `NOT_BIPLANAR` | A checked planar edge-count contradiction, a labelled K9 subgraph, or a replayed refutation of every split. Every cut and rule in the refutation is rechecked against the graph. [Repository proof of the K9 exclusion](../upper-bound/agent-4/SMALL_BIPLANAR_OBSTRUCTIONS_AND_FIRST_STAGE.md) |
 | `UNKNOWN` | The evidence is incomplete. Inspect the search phase and proof statuses. |
 | `ERROR` | The input or evidence could not be processed. |
 
@@ -123,14 +125,25 @@ Keep the entire per-graph output directory when sharing evidence. The `verify` c
 
 The colouring search tries greedy DSATUR and then exact SAT. Peeling vertices of degree below the target leaves the target's core. A colouring of that core extends greedily in reverse peel order. The CNF assigns exactly one colour per core vertex and forbids adjacent vertices sharing a colour. The solver fixes an actual clique to distinct colours, which is valid by permuting the palette. SAT models are converted to and checked as full colourings. Glucose exports an ASCII DRAT trace for a negative result.
 
-For the partition, a greedy packing supplies a quick attempt and starting phases. The exact search assigns each edge to one of two layers and uses Euler bounds on each component's layer edge counts. It learns two kinds of cut:
+For the partition, a greedy packing supplies a quick attempt and starting phases. The exact search assigns each edge to one of two layers and uses Euler bounds on each component's layer edge counts, for graphs of at most 40 vertices. It learns three kinds of cut:
 
 - **Kuratowski cuts.** When a proposed layer fails planarity, the edges of the discovered Kuratowski subdivision may not all go in either layer.
 - **K9-contraction cuts.** Let Q be a K8 of the graph, R a vertex set outside Q, and R' a nonempty part of R. Suppose edge set A connects R and gives each vertex of Q without a neighbour in R' an edge into R, and edge set B connects R'. Then A and B cannot lie in opposite layers. Otherwise, contract R in A's layer; in B's layer delete R − R' and contract R'. Both layers stay planar and their union contains K9, which has thickness three. The simplest case contracts one edge: in Agent B's 43/236 target, five such steps force a contradiction.
 
-At the start the search adds every single-edge contraction cut. After each proposed split it adds every Kuratowski subdivision found and up to 32 violated contraction cuts. The separation is complete for this lemma: if a proposed split violates it for some K8, a cut is found. Each cut is checked structurally before it is learned and again on replay (`check_contraction` in `earth_moon_certificate.py`). Cuts are appended to `partition-cuts.jsonl` as they are found. The final static CNF is solved afresh to generate the trace.
+- **K9-merge cuts.** Each layer may use a different vertex set for the ninth vertex, and may glue separate pieces together. Let Q be a K8, divided into zones with every edge between two zones in B. Give each zone its own set connected by A, and let S be one set connected by B, all outside Q. Suppose each q in Q has an A edge to its zone's set, a B edge to S, or a graph edge to a vertex in both. Then A and B cannot lie in opposite layers: in A's layer, contract the zone sets and glue the separate zones together at them, and in B's layer contract S. Again the union contains K9. This covers the linking and folding arguments used in `validation/lower-bound/2026-12-11-frontier-links`.
 
-Before the long exact search, a slice of the budget (up to 20%, at most 15 minutes, graphs of at most 400 vertices) goes to flip-annealing two sphere triangulations from the greedy packing, as in S025 (`earth_moon_anneal.py`). This only looks for splits. Any split it finds is replayed like any other, and an unsuccessful anneal is not evidence. For a positive result, the rotation check counts faces and checks Euler characteristic separately for each connected component of each layer.
+Two rules are added at the start where they apply:
+
+- **Twin order.** Vertices with the same neighbours, apart from each other, can be swapped, and so can the layers. The search may therefore assume that the list of layer choices is the smallest among its mirror images. This compares each pair of consecutive twins.
+- **Full layers.** If s ≥ 4 vertices span 6s − 12 edges, both layers are triangulations there. Every one of those edges then lies in two triangles of its own layer, and each vertex has an edge in both layers.
+
+The proofs are in the docstrings of `check_contraction`, `check_merge`, `check_twin_order` and `check_full` in `earth_moon_certificate.py`. The same functions check every cut and rule before it is used and again on replay. So a refutation rests on those lemmas, the Python checks and the DRAT replay of the final formula.
+
+At the start the search adds every single-edge contraction cut. After each proposed split it adds up to four Kuratowski subdivisions, and up to 32 each of the violated contraction and merge cuts. Cuts are appended to `cuts-v2.jsonl` as they are found. The final static CNF is solved afresh to generate the trace.
+
+Finding Kuratowski subdivisions takes most of the time in plain Python. `tools/native/build.bat` builds an optional library that does it about 100 times faster; the header of `earth_moon_planar.cpp` gives the Linux command. The library only proposes cuts, and the Python checks are the same with or without it.
+
+If the exact search has no answer after 15 seconds, a slice of the budget (up to 20%, at most 15 minutes, graphs of at most 400 vertices) goes to flip-annealing two sphere triangulations from the greedy packing, as in S025 (`earth_moon_anneal.py`). This only looks for splits. Any split it finds is replayed like any other, and an unsuccessful anneal is not evidence. For a positive result, the rotation check counts faces and checks Euler characteristic separately for each connected component of each layer.
 
 ## Installing from an offline wheel directory
 

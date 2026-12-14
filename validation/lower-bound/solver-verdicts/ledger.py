@@ -50,16 +50,15 @@ def replay(attempt, checker, cache, seconds):
     n, edges, _ = evidence.read_graph(attempt / "graph.json")
     rows, universe = evidence.read_json(attempt / "obstructions.json"), set(edges)
     rows = [evidence.validate_obstruction(n, edges, row, universe) for row in rows]
-    n_vars, clauses = evidence.partition_formula(n, edges, rows)
+    places = []
+    n_vars, clauses = evidence.partition_formula(n, edges, rows, places)
     result = {"cnf_sha256": evidence.check_dimacs(attempt / "nonbiplanar.cnf", n_vars, clauses),
               "proof_sha256": evidence.digest(attempt / "nonbiplanar.drat")}
     supports = {}
-    for row, start in zip(rows, range(len(clauses) - 2 * len(rows), len(clauses), 2)):
-        used = {*row["clique"], *row["branch"]} if isinstance(row, dict) else {v for e in row for v in e}
-        for clause in clauses[start:start + 2]:
-            clause = frozenset(clause)
-            if clause not in supports or len(used) < len(supports[clause]):
-                supports[clause] = used
+    for clause, used in zip(clauses, places, strict=True):
+        clause = frozenset(clause)
+        if used is not None and (clause not in supports or len(used) < len(supports[clause])):
+            supports[clause] = used
     with tempfile.TemporaryDirectory() as scratch:
         core = Path(scratch) / "core.cnf"
         command = [str(checker), str(attempt / "nonbiplanar.cnf"), str(attempt / "nonbiplanar.drat"),
@@ -78,7 +77,7 @@ def replay(attempt, checker, cache, seconds):
             clause = frozenset(map(int, line.split()[:-1]))
             if clause in supports:
                 vertices |= supports[clause]
-            elif clause != {-1}:  # an edge-count clause: the argument needs the whole graph
+            else:  # an edge-count clause: the argument needs the whole graph
                 vertices = {v for e in edges for v in e}
                 break
     result.update(status="VERIFIED", core_vertices=sorted(vertices),

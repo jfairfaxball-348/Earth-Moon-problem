@@ -241,6 +241,133 @@ def check_contraction(n, edges, row):
     return first, second
 
 
+MERGE = "k9_merge"
+
+
+def check_merge(n, edges, row):
+    """Validate a K9-merge record and return its two edge sets.
+
+    Record: a K8 `clique` Q of G; `zones`, a list of pairs [Z, R] whose Z parts
+    partition Q; a vertex set `other`, S; and disjoint edge sets `first` (A) and
+    `second` (B) of G. The sets R and S avoid Q and may be empty. Every edge of G
+    between two different Z parts is in B. A connects each R, and B connects S.
+    Each q in Q, lying in Z with its R, has an A edge to R, a B edge to S, or a
+    G edge to a vertex of both R and S.
+
+    Lemma. No planar split puts A in one layer and B in the other. Otherwise
+    contract S in B's layer. In A's layer keep the edges inside each Z, and those
+    from each Z to its own R. Contract the R sets, joining any that overlap.
+    This leaves separate planar pieces with one contracted vertex each, since the
+    Z parts have no A-layer edge between them. Glue the pieces together at their
+    contracted vertices: the result is planar, and no edge inside Q was lost.
+    Name the merged vertex r in both layers. Each q meets r in one of them, so two
+    planar graphs cover Q + r, a K9, whose thickness is three.
+    """
+    if (not isinstance(row, dict) or row.get("kind") != MERGE
+            or set(row) != {"kind", "clique", "zones", "other", "first", "second"}):
+        raise ValueError("invalid merge record")
+
+    def labels(value):
+        if (not isinstance(value, list) or len(set(value)) != len(value)
+                or any(type(v) is not int or not 0 <= v < n for v in value)):
+            raise ValueError("invalid merge vertex set")
+        return set(value)
+
+    universe = set(edges)
+    clique, other = labels(row["clique"]), labels(row["other"])
+    if not isinstance(row["zones"], list) or any(
+            not isinstance(zone, list) or len(zone) != 2 for zone in row["zones"]):
+        raise ValueError("invalid merge zones")
+    zones = [(labels(part), labels(branch)) for part, branch in row["zones"]]
+    first, second = normalize_edges(row["first"], n), normalize_edges(row["second"], n)
+    if (len(clique) != 8 or not universe.issuperset(combinations(sorted(clique), 2))
+            or sorted(v for part, _ in zones for v in part) != sorted(clique)
+            or other & clique or any(branch & clique for _, branch in zones)
+            or not universe.issuperset(first) or not universe.issuperset(second)
+            or set(first) & set(second)):
+        raise ValueError("merge record does not match the graph")
+    for (one, _), (two, _) in combinations(zones, 2):
+        if any(tuple(sorted((a, b))) not in second for a in one for b in two):
+            raise ValueError("merge zones are not separated")
+    for members, side in [*((branch, first) for _, branch in zones), (other, second)]:
+        if members and not _connected(members, [e for e in side if members.issuperset(e)]):
+            raise ValueError("merge branch set is not connected as recorded")
+    neighbors, one, two = adjacency(n, edges), adjacency(n, first), adjacency(n, second)
+    for part, branch in zones:
+        for q in part:
+            if not (one[q] & branch or two[q] & other or neighbors[q] & branch & other):
+                raise ValueError("merge record misses a clique vertex")
+    return first, second
+
+
+CONTRACTIONS = {CONTRACTION: check_contraction, MERGE: check_merge}
+
+
+def check_cut(n, edges, row):
+    """Validate a contraction or merge record and return its two edge sets."""
+    if not isinstance(row, dict) or row.get("kind") not in CONTRACTIONS:
+        raise ValueError("unknown cut record")
+    return CONTRACTIONS[row["kind"]](n, edges, row)
+
+
+TWINS = "twin_order"
+
+
+def common_neighbours(neighbors, u, v):
+    """The shared neighbourhood of twins u and v, or None if they are not twins."""
+    one, two = neighbors[u] - {v}, neighbors[v] - {u}
+    return sorted(one) if one == two else None
+
+
+def check_twin_order(n, edges, row):
+    """Validate a twin-order row.
+
+    Let u < v have the same neighbours apart from each other. Swapping twins, and
+    swapping the two layers, are symmetries of the set of planar splits. So if
+    there is a split, there is one whose list of layer bits, in edge order, is
+    smallest among all its images. That split satisfies every row of this kind at
+    once, and the unit clause on the first edge: read along the shared neighbours
+    in label order, the layer bits of u's edges come no later than those of v's.
+    """
+    if (not isinstance(row, dict) or set(row) != {"kind", "vertices"} or row["kind"] != TWINS
+            or not isinstance(row["vertices"], list) or len(row["vertices"]) != 2):
+        raise ValueError("invalid twin order")
+    u, v = row["vertices"]
+    if type(u) is not int or type(v) is not int or not 0 <= u < v < n:
+        raise ValueError("invalid twin order")
+    if common_neighbours(adjacency(n, edges), u, v) is None:
+        raise ValueError("twin order needs two twins")
+
+
+FULL = "full_layers"
+NO_COUNTS = "no_edge_counts"
+
+
+def check_full(n, edges, row):
+    """Validate a full-layers row: at least four vertices S with 6|S| - 12 edges inside.
+
+    Two planar layers have at most 3|S| - 6 edges each on S, so in a planar split
+    both are triangulations of S. Every edge then lies on two faces of its own layer,
+    with different third vertices, and every vertex of S has an edge in each layer.
+    """
+    if not isinstance(row, dict) or set(row) != {"kind", "vertices"} or row["kind"] != FULL:
+        raise ValueError("invalid full-layers row")
+    chosen = row["vertices"]
+    if (not isinstance(chosen, list) or any(type(v) is not int or not 0 <= v < n for v in chosen)
+            or chosen != sorted(set(chosen)) or len(chosen) < 4
+            or sum(set(chosen).issuperset(e) for e in edges) != 6 * len(chosen) - 12):
+        raise ValueError("full-layers row does not match the graph")
+
+
+def cut_vertices(row):
+    """The vertices a cut record speaks about."""
+    if not isinstance(row, dict):
+        return {v for e in row for v in e}
+    if row["kind"] == MERGE:
+        return {*row["clique"], *row["other"], *(v for _, branch in row["zones"] for v in branch)}
+    return {*row["clique"], *row["branch"]}
+
+
 def obstruction_sides(row):
     """Edge sets (A, B) that no planar split may place in opposite layers."""
     if isinstance(row, dict):
@@ -251,10 +378,20 @@ def obstruction_sides(row):
 def validate_obstruction(n, edges, row, universe=None):
     """Return a normalized obstruction row after an independent structural check.
 
-    A list is a Kuratowski subdivision inside G; a dict is a K9-contraction record.
+    A list is a Kuratowski subdivision inside G. A dict is a K9-contraction or K9-merge
+    record, a twin order, a full-layers row, or a request to leave out the
+    whole-graph edge counts, which only weakens the formula.
     """
+    if isinstance(row, dict) and row.get("kind") == TWINS:
+        check_twin_order(n, edges, row)
+        return row
+    if isinstance(row, dict) and row.get("kind") == FULL:
+        check_full(n, edges, row)
+        return row
+    if row == {"kind": NO_COUNTS}:
+        return row
     if isinstance(row, dict):
-        first, second = check_contraction(n, edges, row)
+        first, second = check_cut(n, edges, row)
         return dict(row, first=[list(e) for e in first], second=[list(e) for e in second])
     import networkx as nx
 
@@ -272,15 +409,28 @@ def validate_obstruction(n, edges, row, universe=None):
     return normalized
 
 
-def partition_formula(n, edges, obstructions):
+def partition_formula(n, edges, obstructions, supports=None):
+    """The CNF whose models include a planar split, if there is one.
+
+    A `supports` list is filled with one vertex set per clause, or None where the
+    clause needs the whole graph. Any set of clauses whose supports lie in a
+    vertex set S holds for some split of G[S], if G[S] has one.
+    """
     from pysat.card import CardEnc, EncType
+
+    def add(rows, support):
+        clauses.extend(rows)
+        if supports is not None:
+            supports.extend([support] * len(rows))
 
     # A whole-layer swap can always ensure the first edge is in layer 2.
     positions = {edge: i for i, edge in enumerate(edges, 1)}
-    clauses = [[-1]] if edges else []
-    n_vars = len(edges)
+    clauses, n_vars = [], len(edges)
+    if edges:
+        add([[-1]], set())
     neighbors = adjacency(n, edges)
-    for component in components(neighbors):
+    counted = not any(isinstance(row, dict) and row["kind"] == NO_COUNTS for row in obstructions)
+    for component in components(neighbors) if counted else ():
         # Use the support of each component, so isolated labels cannot
         # weaken the planar Euler bound in either layer.
         if len(component) < 3:
@@ -293,13 +443,47 @@ def partition_formula(n, edges, obstructions):
             count = CardEnc.atmost([sign * v for v in literals], bound=bound,
                                    top_id=n_vars, encoding=EncType.seqcounter)
             n_vars = count.nv
-            clauses.extend(count.clauses)
+            add(count.clauses, None)
     for obstruction in obstructions:
+        kind = obstruction["kind"] if isinstance(obstruction, dict) else None
+        if kind == NO_COUNTS:
+            continue
+        if kind == FULL:
+            chosen = set(obstruction["vertices"])
+            inside, triangle, rows = [e for e in edges if chosen.issuperset(e)], {}, []
+            for u, v in inside:
+                for w in sorted(neighbors[u] & neighbors[v] & chosen):
+                    if w > v:
+                        # This variable may be true only if the triangle is in one layer.
+                        n_vars += 1
+                        triangle[u, v, w] = n_vars
+                        one, two, three = positions[u, v], positions[u, w], positions[v, w]
+                        rows += [[-n_vars, -one, two], [-n_vars, -two, three], [-n_vars, -three, one]]
+            for u, v in inside:
+                around = [triangle[tuple(sorted((u, v, w)))] for w in sorted(neighbors[u] & neighbors[v] & chosen)]
+                # At least two triangles at each edge: leave out any one and another remains.
+                rows += [around[:i] + around[i + 1:] for i in range(len(around))] or [[]]
+            for v in sorted(chosen):
+                at = [positions[tuple(sorted((u, v)))] for u in sorted(neighbors[v] & chosen)]
+                rows += [at, [-x for x in at]]
+            add(rows, chosen)
+            continue
+        if kind == TWINS:
+            # `equal` means the two lists agree up to here. Then u's next bit is at most v's.
+            u, v = obstruction["vertices"]
+            equal = None
+            for w in common_neighbours(neighbors, u, v):
+                low, high = positions[tuple(sorted((u, w)))], positions[tuple(sorted((v, w)))]
+                n_vars += 1
+                given = [] if equal is None else [-equal]
+                add([[*given, -low, high], [*given, high, n_vars], [*given, -low, n_vars]], {u, v, w})
+                equal = n_vars
+            continue
         # Variable true means layer 1. Forbid A in layer 1 with B in layer 2,
         # and the mirror. With B empty this is the original Kuratowski pair.
         first, second = obstruction_sides(obstruction)
         literals = [positions[edge] for edge in first] + [-positions[edge] for edge in second]
-        clauses.extend((literals, [-v for v in literals]))
+        add([literals, [-v for v in literals]], cut_vertices(obstruction) if supports is not None else None)
     return n_vars, clauses
 
 
@@ -474,7 +658,8 @@ def replay(directory, checker, proof_seconds):
         obstructions = [validate_obstruction(n, edges, row, universe) for row in rows]
         result["obstruction_counts"] = {
             "kuratowski": sum(not isinstance(row, dict) for row in obstructions),
-            "k9_contraction": sum(isinstance(row, dict) for row in obstructions)}
+            **{kind: sum(isinstance(row, dict) and row["kind"] == kind for row in obstructions)
+               for kind in (CONTRACTION, MERGE, TWINS, FULL)}}
         result["proofs"]["nonbiplanar"] = check_proof(
             directory, "nonbiplanar", partition_formula(n, edges, obstructions), checker, proof_seconds)
 

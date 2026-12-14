@@ -11,3 +11,6 @@ artifacts/tmp/
 validation/S035/acceptance-and-benchmarks.tar.gz
 validation/S035/pause/runtime.tar.xz
 validation/S035/pause/*.part
+# Optional planarity library, built locally by tools/native/build.bat.
+tools/native/*.dll
+tools/native/*.so

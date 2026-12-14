@@ -372,12 +372,12 @@ class Cores:
             for row in sorted(pool.values(), key=size):
                 if kept == limit:
                     break
-                # A relabelled Kuratowski cut inside the core is still one. A
-                # contraction cut can also lean on an edge the core has lost.
+                # A relabelled Kuratowski cut inside the core is still one. A contraction
+                # or merge cut can also lean on an edge the core has lost.
                 # The search checks every row again before using it.
                 if isinstance(row, dict):
                     try:
-                        evidence.check_contraction(n, edges, row)
+                        evidence.check_cut(n, edges, row)
                     except ValueError:
                         continue
                 out.write(json.dumps(row if isinstance(row, dict) else [list(e) for e in row],
@@ -395,7 +395,9 @@ def _relabel(row, inverse, universe):
         if isinstance(row, dict):
             moved = dict(row, first=move(row["first"]), second=move(row["second"]),
                          **{key: sorted(inverse[v] for v in row[key])
-                            for key in ("clique", "branch", "core")})
+                            for key in ("clique", "branch", "core", "other") if key in row})
+            if "zones" in row:
+                moved["zones"] = [[sorted(inverse[v] for v in part) for part in zone] for zone in row["zones"]]
             used = moved["first"] + moved["second"]
         else:
             moved = used = move(row)
