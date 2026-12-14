@@ -1,0 +1,7 @@
+# A real old-site return gives two independent comparison failures
+
+In two 41-vertex, 219-edge native graphs (111+108), retain all of [Agent A's original 39-vertex two-seam rank-nine donor](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/e40dbec21c8f8adcbd43509aa91a56257a9ea1d9) and both readouts and the actual edge 39–40 from [the preceding checkpoint](../2026-12-14-two-seam-held-pair/README.md). Instead of adding a third readout, use an **existing** old vertex as the second tip. Move one actual edge between pages, then add edge 39–12 or 39–28. These returns impose distinct restrictions without cutting an old contact or introducing a new vertex.
+
+On the first recorded proper old nine-colouring, both new readouts can use only hue 8, and the old tip uses a different hue: only 39–40 blocks extension. On the second, readout 39 still has only hue 8, the old tip now already uses 8, and readout 40 can use 0: only the return to the old tip blocks extension. Thus deleting either comparison recovers a specific proper colouring of the remainder; the two blocked sets of old colourings are not identical or nested. A separate proper nine-colouring exists for each entire graph, so the lower bound is still nine.
+
+Run `python -S replay.py` to check the labelled planar layers, independently reconstruct the donor's rank-nine proof, and verify all three colourings of each native graph. The saved old-word examples demonstrate distinct vetoes, not a census or a witness.
