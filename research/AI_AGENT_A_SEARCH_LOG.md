@@ -140809,3 +140809,118 @@ ZvW~!hf&Bve1@<G}J@Mv=H&48I;>{<vC$=ZH&-_ik3lpKnx-
 _v2F;87wTRNL%jGb`D8s%|7<WF_pTD)R`lC?Tx^q0T#?N+gyde?RGrsv=y<J{6MhI;Klf9+{+Kx4!!8)nES)R^D-mN5237
 
 ```
+
+### Same wake — heterogeneous six-colour bodies and fewer actual readouts
+
+The paired-module argument can be made without relying on old phase overlap. Join a rank-six filler body to two disjoint actual pairs: the common guard edge and a private readout edge. The filler avoids the two guard hues, uses at least six of the other seven, and both readouts avoid every filler hue. The two adjacent readouts must therefore use at least one of the two guard hues. Two **12/57 native charts** use the genuinely different K3-join-C5 filler and have independent proper eight-words, 27+30 and 28+29 layer rotations. Together with a compact K6 filler and optionally a sparse rank-six Hajós body, these supply **30/165, 33/183, and 36/201** exact-ten assemblies. In each, three modules share the same physical guard edge and their six readouts form a real clique. Three selected readouts would have to use just the two guard hues. All three whole graphs pass the literal K9/link screens and have explicit proper ten-words; none has a certified split. Using three compact K6 fillers instead produces an explicit K9-link obstruction; using only these sparse fillers gives a graph one edge over the Euler cap. The heterogeneous design avoids those two easy failures, without relying on the number of cross edges placed.
+
+The independently replayed 47-site native-pair target also has genuinely smaller **46/251, 45/247 and 44/244** exact-ten quotients: identify the two actual readouts in one, two, or three modules. A hypothetical nine-word lifts to the original; the saved ten-word descends. These are geometric alternatives, not corrections to the original proof. We did not obtain a full split. The 42-edge individual arm/readout tile also has verified drawings in which no interior component hits all three old interface sites on either sheet, but sampled six-tile assemblies at one shared triple did not give a whole split. The local-centre, common-guard-edge version does not require that problematic three-site joint.
+
+One useful structural filter for a tempting different shortcut: a single readout on the compact K4-join-C5 rank-seven body, with two common adjacent guards also universal to that body, has 59 edges on 12 sites. In any putative split each restricted page has 29 or 30 edges, so it is connected and has no cut vertex (either failure would give at most 28). A same-sheet comparison to a readout of another compact copy supplies a path into that copy's interior, which reaches both shared guards there without going through either guard as transit. Contracting that exterior receiver component into the first readout restores both its missing guard spokes. The first body contains K6, so the restored triangle of readout plus guards gives a literal K9. Thus the compact single-readout shortcut is not a placement target. A sparse 16/81 alternative is under a **quiet-guard** ownership test: let one actual guard be absent or have very limited contact in the comparison page, rather than asking a highly connected dense module to carry a return it cannot carry.
+
+Portable replay: save the next two blocks beside the previous checker and run `python -S replay_mixed_pair_palette_0792.py mixed_pair_palette_0792.b85`. The lower bound remains nine.
+
+#### `replay_mixed_pair_palette_0792.py`
+
+```py
+"""Literal mixed palette proof and sparse module rotations; standard library only."""
+from itertools import combinations,product
+from pathlib import Path
+import sys,json,base64,gzip
+from probe_one_hot_replay_0305 import draw,wcheck,pair
+from replay_distributed_guard_pairs_0755 import target as local_target
+def K(X):return set(combinations(sorted(X),2))
+def J(A,B):return {pair(a,b)for a,b in product(A,B)}
+def F(t):
+ if t==0:return 6,K(range(6))
+ if t==1:return 8,K(range(3))|J(range(3),range(3,8))|{pair(i,3+(i-2)%5)for i in range(3,8)}
+ assert t==2
+ return 11,(K(range(6))|K({0,*range(6,11)}))-{(0,1),(0,6)}|{(1,6)}
+def mixed(d):
+ E=set(map(tuple,d['edges']));n=d['n'];G=d['guards'];A=d['fillers'];R=d['readouts']
+ assert len(G)==2 and all(len(U)==2 for U in R) and set(G+sum(A,[])+sum(R,[]))==set(range(n))
+ assert len(G+sum(A,[])+sum(R,[]))==n
+ assert d['old_types'][0]==0 and d['old_types'][1] in (1,2) and d['old_types'][2] in (1,2)
+ X=K(G)|set.union(*(J(r,s)for r,s in combinations(R,2)))
+ for C,U,t,A0 in zip(A,R,d['old_types'],d['old_edges']):
+  m,S=F(t);assert m==len(C) and S==set(map(tuple,A0))
+  X|={pair(C[a],C[b])for a,b in S}|K(U)|J(C,G+U)
+ assert E==X and len(E)==6*n-15 and set(d['word10'])==set(range(10));wcheck(n,E,d['word10'],10)
+ # Rank six in each old body: K6; K3 join C5; or a Hajós join of two K6s.
+ # A five-word on the last would identify both gaps to site 0,
+ # contrary to the carried physical bridge. Both guards must be absent
+ # on every old body. Thus in nine colours each adjacent readout pair
+ # has at most the two common guard hues and one other hue available;
+ # at least one member uses a guard hue. The three pairs' selected
+ # members form a K3, contradicting only two guard hues available.
+ print('Mixed old palettes, exact ten',n,len(E),'no planar split claimed',flush=True)
+def native(d):
+ E=draw(d);n=d['n'];g=d['guard'];r=d['receivers'];C=sorted(set(range(n))-set(g+r));m,A=F(1)
+ assert n==12 and len(E)==57 and len(C)==m and len(g)==len(r)==2
+ assert E==K(g)|K(r)|{pair(C[a],C[b])for a,b in A}|J(C,g+r)
+ wcheck(n,E,d['word8'],8)
+ print('Native K3-join-C5 palette module',n,len(E),list(map(len,d['pages'])),flush=True)
+def merge(d):
+ b=d['source'];local_target(b);M={int(a):v for a,v in d['labels'].items()}
+ n=d['n'];E=set(map(tuple,d['edges']));assert set(M)==set(range(b['n'])) and set(M.values())==set(range(n))
+ assert E=={pair(M[a],M[b])for a,b in b['edges']} and all(0<=a<b<n for a,b in E)
+ wcheck(n,E,d['word10'],10)
+ # An arbitrary nine-word would lift along M to a nine-word on b.
+ print('Literal identified readouts, exact ten',n,len(E),'no planar split claimed',flush=True)
+if __name__=='__main__':
+ D=json.loads(gzip.decompress(base64.b85decode(''.join(Path(sys.argv[1]).read_text().split()))))
+ for d in D['modules']:native(d)
+ for d in D['mixed']:mixed(d)
+ for d in D['merged']:merge(d)
+
+```
+
+#### `mixed_pair_palette_0792.b85`
+
+```b85
+ABzY8000000t4+_(Q@0k4*eHC^FahCQu42KGCOJF+sWLt>7>ctduJ#AenH?+mSxM9vrVVT>S4`_1P~Dbao|JG{^h<t+&<rLf4I%3
+zuY&s3FO`O_KQw@YJ9lz@=5y1`Wf}J)z74#SwB1d?Bz44d{FtI@<HW;$_JGXDj!syRFYJZRFYJZRFYJZAQ>7P%6qYDuxhYsuxhYs
+uxhYruxUh<jVc>eHmYn?*=VxSWLuSLb)~hH)>e{gCYwt(m(@<TxomTt>UK8Q*<5c=y*-
+7dj91?M=i%|T6OW6ly_om%qF&xv|5Nw7`-
+hwBd$)OdeBOHZ<@x&YR>j4Nd)(e^@BZ9AmXMi6@4jCnghLE@60y0+)Hw7b4<Gt=)}3P)?m1<NA3hDaHqNrS%sR}Vx!l>$ns%BU<0
+QB=>_enW7#|;=)aT+!&+v89VCLZuh*LyKCX;W>^(D%(Gchb`=24_~iN3j~6CrUD;!#{`f4OXG=SmUFDpH*7dojT3Rq>2InK$HZkq
+w=tSfe=?YA*D?Y+PO4i-?_{zT{z%Njs;A67Aff3bIFE_F^I>eLMNPCL&SNzmUa7E7Dh2FMh2#AHU{|qt}ljGmb_a`5xXobo8D-&-
+t)=YX7tzxazR<OcU%_YK_a~Vd>dRo^UEh#%VExeHU+w@O(7)YmT0G___7n;2T(PN<9g1WvLDw&N=cz=2%a+?Xj_RK#^&x^LuZ;i{
+64<N<hh+RNuRlEp@aNo>Gy_D@hjsLz-t=Xlfp4T`aFf79!Q^cXdUp3jB!jiTp=l3YKsBs-
+?c@Q>}Ha?pJG$`0VT5f48@_<KgC&)kot1$H-
+tR!E}Nt1=9+q7EF&!kMNgFk4%qDk4%qDkMiOQ7YtJn(O@dUbb=`b(+Z{*VB7S_^vLwc^vLwc^vLumUsOex)XmeCvYu;8=59DJwK8
+`4*^laCKdy&3NcKebM7^b0XM;VFJ<+Z>*hm;_j^U7)Hxc517?-ibsCH^7YAk9nYBXv%YCHn;1M~@c1U-
+TtL64wE&?D$E<QeOXb;f#xorw8}`4)Ct%(s|Nu#+&KFrV?9@!Sogx--Dn0qza(FX0prjsf8u5Do(2BoK}Q;VhJ~!>D$UvV@!^BrP
+Fp3293;Zv*rL^a*+dJ%S!VkDy1;Bj_>Y8S9L7#(IREi1~>57Is_Ax0p|`lQ5q!pYfdWto{UshsIDDWjJepS9&eddY-
+iecZv>L6?N<kA-tX*!}cEoxc}?!{@$SdQ<b+<X0=tb(QEGbnh_dFuYUBpYj1neR^j^g;rU6;0dtWa!!{o7Z~qud@R=GsR|gMk(YW
+T6+F~HTw7xH?x2Nl0{rh>SZC1mIFMq3dK?I)u_kD{bkT*kb&ipRW5d{JDK;EtSO(7GN2Zblti@sMJW$Oi*j^HR;v&yvM=+D4Wb!U
+LD1Kb<n-zE5Y6gP2D$_N~0x(rWEFF<b|M@^0(H^R-
+<Mq6jB?{L%RBj#H?w|Jhz%Y=O;$S258aWq3NLoP$E8*tXv;eUevsmDCxK!^jwj|@Mu`sH;vy+i7L_}3ewwby-
+@t(}DJVORfD*q(cfDJj)dY&rEx=N)jYHm6Eu>`L^&vyK=bB@2$>I}P}relflW^H1pa(Ee5Uj?;$2CIi1Y=v#S4RUTS^SAjliCrW3
+qw|_sK02%fxPDoia)|p%T@@&{o))(knZ);0BfTPHdR0-$|0}$_mj==P4r#9aSm>fZFg#4|Iw$51JA-~N>%(r-
+M@jQq43HwTrPmrH>0vU1{av5@?Z`ut;bP9w{!R8T^(C<2hy>H$-
+#AhHqSL6ngbGwh&)&U%T^EG6gB03|#8TJ_VM&FPV#(eA>bA(=m-sl^2-v1_TaxLTzI|N%#Sl@L7HlHz%lqTf#9O9ReF-DB-
+u}%Qhsf-
+b0J7B4ej4@)=b;3O2z=#9Gj|@Mu`sIA5vFkPZ;a_juZ+Oj7OT(Fd!>b$0PLDPoH93b({>sMVy@CD5=uoJ1D21utK7QFz^)daei^8
+AVvg{KS%R86DmIXBdB|!#LXH#d>i}q)usYhIsW83k<E6|_Y{_Ha#%e$b%_6OAu#V?pAf_WmCCxUq*m?wgHBA6$Fd1B$UF0Qu72Fv
+kanxVbyuJ`R4t^Lc}-d?x2*X`|fdwbp9`cMFs3`WPq_7Vc-Tst+_Hci{4+7>NscM_WDgv3e69Kd$~d<T5N5BP$=xJ}BipOK&E+NK
+WjGwoC8cSOt43ydj&Qi&0^u*euMZGW26ZBM;esKm!<Vq}g8nGzq!rUKEOjj=t|uHeWr&TJVw8}-
+yOjxFQdG7c`|<d*Sd+e5HVuurg0RvZr6B8EIe9{%UJYnu|rj8WHH%(s|tF`w|9@SHLB*k6zR_1IsJ{q@)%&SOL&kErAkr97gRNBB
+9yPZ55K@Kc1JB4M5|Pnc&sBhO+i<Fq{-wQuEjKKAngJngTAy|t-kzqcxJa6cZNA8)p9W2l{f6>2YsYrd3dSPs|SGPp*B-
+w3sr!!=(@S}cd_ZW&x7mwys!gUbI+z?<UUWr$72^qM=7rA)`UJB~v}!{$eK7-
+@WWkpP+C(#r@4wtZX*y%|}Sk!FCR04NH1fcARlu?(ua0opB@&p>zRcXuQwe}gc07c#x;sCOFC{3Bybmq2zq+*K^Q(>QmRF?WYCVK
+N4$0{wM?;Pe{kB|skm`T$J~Xkr?mJ*G>bng?h%h&>10@c%4?w^*M-Ir4gd^o-}u#>J4`*#6E!H~c&c;qcP|lr!ez4%+p(E#oB+-
+~3IGpYTFA+iy>g3i9O^RdK>yKYmrz9~nAE6xCzyM;BA|=<MA~A#J<{*Vj;KXuLYo51r1_-
+S_gR_2<o66Ff3#@3*VH*ZQUeloe+8`TFMHpC7($r`<|H>Z=#;?yo;@?|+ouMx5Mu7u+UzM{YyjvD>hBQF<QlTDNJvOKy|A%Wfl0Q
+0F$CcfH&6q9w|qXcu+S4`jcC4q`&w;({0v-
+?$)Vq!hc5Oie7w8@nL3#K|s*HQAk`Vougc%!v~nmG>#HCFaDPj>Mc)C`V#Ww(CgDiAx-bJ@K(4u_umpB=*GHj>Vq1+;OlUNV3=yA
+2}{NEE|pX(-
+0PW5)a2>PlDn&+m#ZFJqeFvu_q_UMX@Iic2Vp}xLg!_5;GUYo&?Ut;<Ms9u_qyPQS8O`r4m4Ye80Zacr}N4cR`NrxJW;g^(h@$zk
+Q6;takY0G@DYDz3)f-x9qv3AuieEY`%Zqs=1WD>Xy-
+0?~k`?E~T%!W%SiQowv%?9mkJISiL`@YWfSEx%<BQOIXHyjF%8w=epyIei6Iiz76Gx@qL|9pcoa3QKA?%iczGv83?M=_jPjw*iu6
+4Tvt5T{Z6~x3R~UK#m0(D0V82#jPU{@>ufhX*Zoer-
+3p~Yg_v4tsg;&mX{nW#T4|}3mRf14m6lp*sSiv`6+NY;8qiV!v=o7sV$f0%v{VaPDuI^DprtyarIel`&{GV0DuSMBK~EK0DjuPwG
+}Ydon8MHGhFq(KV9ZU;5>uMIvg^`tS7Iuz#MDYmt;Ey<Vrpfi-YFyX(U_?B#z0LQ*NpvT>@Q<~d0?WJF;-
+`os@cYP+5lI~d}{`3<)2pmY2}|*{%Pf(R{m+_pH}{9<)2pm={5Wl=cD|S{vR9P2?He+=IZ6@<^N}XuVZ~!000
+
+```
