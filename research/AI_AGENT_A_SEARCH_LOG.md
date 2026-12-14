@@ -144327,3 +144327,91 @@ Fix connected drawings of the old graph on the two pages, with simple facial bou
 Indeed, a component with s new sites, e internal edges and old rim length f has at most `3s+f-3-e` spokes to the rim by the planar disc edge bound. This does not require the component to be outerplanar. Sum over both pages, and count new–new edges twice to get new-site degree sum at most `8k+m-r+sum_C(f(C)-4)`. Minimality forces degree at least nine at every new site, which gives the inequality. In particular, when the patch induces a forest, m=r. A forest of **any** size therefore cannot block a fixed nine-colouring if all old faces on both drawings are triangles or quadrilaterals. This is a constraint on the given old drawings, not a prohibition on re-embedding or on cyclic patches.
 
 The four-site path and the four-cut Y each meet the necessary charge exactly (4 for 4); the eight-site tree uses charge 10 for 8. Spend geometric room by the receiver's actual components and face sizes, not simply by counting deleted edges.
+
+### Re-spend duplicate spokes on an actual odd cycle
+
+On the eight-site tree certificate, old sites 23 and 26 have the same colour and both touch receivers 69 and 73. Remove one spoke from each redundant pair; the old word still has exactly the same receiver lists. The opened geometry admits a new edge 69–72, creating an actual triangle on 69, 72, 73, plus a second replacement edge while keeping 441 edges and the old donor. In two checked versions the new graph still rejects the original tree word, and rejects a different old word that **does** extend across the tree. For that second word each of the eight receiver vertices is necessary, as checked by literal list searches after each single deletion. The odd cycle is checked on the real graph, not inferred from a virtual edge. Both 76/441 graphs admit nine colours. Two drawn 76/444 completions (222+222) also have checked nine-colourings, so saturating this geometry alone does not close the remaining alternatives.
+
+Replay the following blocks with `python -S replay_hall_odd_cycle_1588.py hall_odd_cycle_1588.b85 hall_tree_extension_1566.b85 B1325`. Next use the two full survivor words as feedback to change the shared old colour sources or the geometry, rather than repeating chord saturation.
+
+```python
+"""Portable replay of a native odd-cycle exchange and a saturated survivor."""
+import base64,gzip,itertools as I,json,runpy,sys
+from pathlib import Path
+def load(p):return json.loads(gzip.decompress(base64.b85decode(''.join(Path(p).read_text().split()))))
+D=load(sys.argv[1]);Q=runpy.run_path(str(Path(sys.argv[3])/'replay.py'))
+T=next(d for d in load(sys.argv[2])if d['n']==76);TE,_=Q['draw'](T);m=68
+def menus(E,w,n):
+    return {v:sorted(set(range(9))-{w[a]for a,b in E if b==v and a<m})for v in range(m,n)}
+def extend(E,w,n,drop=-1):
+    L=menus(E,w,n);V=[v for v in range(m,n)if v!=drop]
+    J={f for f in E if f[0]>=m and drop not in f}
+    return any(all(C[V.index(a)]!=C[V.index(b)]for a,b in J)for C in I.product(*(L[v]for v in V)))
+for g in D['cycles']:
+    n=g['n'];E,P=Q['draw'](g);assert n==76 and len(E)==441
+    R=set(map(tuple,g['retired']));A=set(map(tuple,g['replacement']))
+    assert len(R)==len(A)==2 and E==TE-R|A and all(a<m<=b for a,b in R)
+    assert {(69,72),(69,73),(72,73)}<={f for f in E if f[0]>=m}
+    w=g['all_essential_old_word'];Q['proper']({f for f in E if f[1]<m},m,w,9)
+    assert not extend(E,w,n) and all(extend(E,w,n,v)for v in range(m,n))
+    assert not extend(E,T['all_essential_old_word'],n)
+    v=g['tree_extends_unicyclic_obstruction'];assert v[:m]==w;Q['proper'](TE,n,v,9)
+    print('76/441 native odd receiver; both checked old words rejected; individual deletion repairs odd word')
+for g in D['saturated']:
+    E,P=Q['draw'](g);assert g['n']==76 and [len(p)for p in P]==[222,222]
+    print('76/444 triangulated pair with checked nine-colouring')
+
+```
+
+```text
+ABzY8000000t4+_+in~=4*eHD>!Ed{r1_OWV0aT_5x|=aYzMoG!TkG*heze^w%cuwvy+LzhiRrtB1=+H)HyV#e!uwm-
+;X!fcNf3>`uoL~i(i_Ai|bGS#EoBfA$<t*SMb~M8+RtGC1w)^A`OUaU2-&GJ&WCxIz<c_zYV_~zcHFfCJKaDThpr)Dt-
+mO9lry=7*aCTWJ5}3AqV^I_(i{LPs-LkTlc)Wi}jQN(Nv*8yO?${?P6+E2n0JeYir3wF`>h*7<R>sD~4UoQnhhZGgxgLHKY!attZ
+xQ3R4g@A}}I0Dlu&_?J24WF=72<H(`3o^zb?wY&9EDvjH_T*=$9+J*V5vZqMmK1OgKsranx4SkGZShfQSIM21ad*hC_oDAJ3j#A>
+R9uPmR4?6;gFn$am?Rb@13b|dZ3BO+a5O6$*euCh`JWuxqr!(^gfij;{mQ_^0dy+nJ7_7d$S+RL<;X)n`WroBvinf5a6WZKEJv*u
+H1r?7wF^DFIE+O5<R>IwCP?ZW2@?Fj7%pD%pA&`zVBMmvqqYqV$Yv2dNaX;e1KPB~24Iv1{U;W`(tbKyD{u5;n~7OrpM`WCKl;kp
+*CYvH<1$#G=rXX<C_7wQ*|qwsl!dX@Gn`wROE`wQEJ&lBnipC^2tP`^>XQNMBAjdrllV&%G3u3P20Rjym*dR4Ah<$6`FSEXN8K9>
+O^GD1X#h{zbBGMW^&+xQy$H}-Gr-
++A4)Yn$)j^)Ne$`&^~kOVP%yGE){xF)2$zKe1n8zhv{9()uM^x5Ry!xGxj;VWR&g`e~v+sT7lV|B3G{aowg|*QPJLmhBqvO(pC#^
+T#RSk18W&qAZl`4}VnIO%~pV-
+%Sa>Q@O5bUua)wU)WD*UuehX+c~bzadnQXb6nl_i%Ryh_cYjlu>Y|BnFoH}ZP!?r9C;n>`8k=rDd88HaV|5?sT9i9-
+YJJkj3XEJ=RVHdznS|@CEM{nGWSug>|bfWQjh2Bl%`*)Cu|qC3)^{kX1=G~+0JuqN`nJCyFVrFmuUKh>rv);lqm~kH(7U-
+k&^9|dX@cz{UlMsUZ%ZFds7aRW;fGrrrm7*q>}y3UZGy0UZGyGb46vLtd!m4(r;|Xekj%acuM%O%3;#xQO$o<vfb88I1izoP*12Q
+)D!CQJ(Whi#(6Z(qjCJ)Pbw>=P&Sihzf-Ss{+;vg)a%si)a#p`jfXg?4B8pAGdPYx{XzY~bsSvBK_s~|J(WV)O`=~VZmQA7r?Q*0
+_Gsg&$>v?@SCxLHQYaf`H;MJF^s`F8QCTU4vQZ9`rbqu!*(ke7tW%}GRQgM;v{%`m{xPMs3-
+9y2SH7p(X=m_yuzhge!~8<HUMe#s?sI*nM7)q>>nX%T!nh*c;=K$z$5bXtAZMOyjpvZcLRmk22p7Lyk!3wgv(6K%Cm7Wsm$KuMjA
+?PDa=?Kelb=TnCmwK?*OHa*LsJ$(dCW{U_CcbtQH$~x3XvWtf}DZ=^$_Bph4AB*Q2iW4e-$L(gW~N7a_1A!db|!oA41x5ko5s-
++ISa)BxL;4Q1KWNo`Qmpp`RQ;y#?`J4&@ePI|<c}A=&{nBgERE)G>s5DP-
+D%Nd0LjbO>>{ZyrIG2WYZEk|&|a1LQb_7SBM4Bk1sIs8IGH!MP*-
+{E@vK(ecdD`>G>%@2Hjiqx9Sn`uM0kJ{q4s3ipn_<0G#;ceEWHX?BFoe>}?fS-4!8yK*W?Hy-
+8Xo=wQ*b4j<AW_w|NEp2(SEyI=0XR)42U+w3u_7YadiK^p-)5%2Bxdc-
+=kw7|^IO<O)gtkP_Q6i@uCuEKjF~<p*a+qj&lwkRb6DQ{qCEqO(a*zNyo%lFTco_0Jov>I5isM9tB_8$?4&(U*!^y;f93=+I8;So
+3!f!<X31WXt*ySmL{!&8zasqC|`x&C$4~g|j0)2`&pCHN`AwD3$$Aor|$i9`po*}4*1ayyhK1Vn=V!1~Yj|t*2F-
+*@BzC(g{Oz55<Zt*FCwuspxV8?{(X`(fm*6r7O@GRii08|x#rGgTZ(8D4J^Y+}Ufl)?VBB|ZHi*`ivHvdU31IQmVWGZ(EKuipSyP
+(`GfIQ5|FoQ)<V5?Y|1gN8N8pHWW&Ib@?2VPeTYCMtC1R%3e@xVElpj?Q%Ove{D!#Kj{J_s7zgJ7=uex^$Wz^b6HOL53tv;bfjbm
+J+43>tZ6kWzH5vr}fLwwqB=T{6KW6u#?Y=EE|^qeBC@Rx3cIb8D*gg`9!xu^37{aAwajCKxnm5HUG2!eJ+-
+_E+i<WRVB$uVg`=9tr8e%4R5<QIi3-;)<j%VYNXObbz){g1Opl;f;j1Qo>>jdXGmTfU~Yy#rgq{2B4<^jIO?w#-
+hcG9%l7~#ig>o=-CGsQxDE)Em1Fa+hMP-qhS5u0~Q-QmQ`_k0Grd5jr4Zyy-
+<{50n&O*#_kHV%NpQxD7;u>`tYB5t1d>2f9Y=3fHq?X!M%caMg&DZ0cbe@>(7lh_k1Ya#^68dYap!L<#<tL!QG0b#2*|B9@KDyXc
+|Odi^@6(Mbvm`v4{f75dhS~2Fo>&29W4bnnm7Zb{n2C)s-oP#k;{*)Vw}Kv3CFy;CyWo34<x&fHP<d$edbRY@-
+S~5#^}iU093>%rF3lhsEZ>Vi-D=AOz4rz7%C1VdEVGN|nyDQ(G%XAXryX7mC&nmJI(Ut<}_wzGEgy1lFeeAayij1{|dk-D+#W{-
+%G-2Hl4e$`<(+zeIi_EcOdl7dDQioKN4*JiC-hL_`VzoTiQloUi-2h6S80EF!X~AKJ5lvIAm!z)+)sd!0ZE#xREY?p#EJ`$c1-
+qDMr@P!>2<jrp?XL(K=GJpwDJzGassSdvRONx>G*VU;rIngTy+|EQ`;BXG1toG}SOykp540-
+5?h)<|K>G)Z1Gwe)Cdh`<dY3;<9c8WF7(CIlR+@Et|-
+SRfoq$&R9qV@Cm)zON106_`_e2|rl*Hw0n8*sy_oi?$g9?hDnzrCL}FLF}Z<&=rRB_F$BWJ)K3y@-
+Wh<FX2eR`CKd*Cd72QT4FK~XEvUoAf06xcACH|)aPZR1#_wZnFyf+A$Vtj6j*kP`x((dI6Mup9buZe764tmpp{zGyr7XBfDOZ^^L
+1$WZP@X|vZ5F@0HHD^)58HC4?wXDzX^}Z*itM-uw8~lWf~Ka8<-e}HkWX2C*VxPj=TX^U_Ol*0B^)g7AX^hLV3tF?E<hM;+0K!`-
+22pb_9Zgt_`;l`Zg$tQD`8w_J@26z+_mESyb{EXu*yUK?GF`!@%6)f7JqFGFw2G7z$6AX}RPDb73oO*(9}@!veGwvt2OS0=>p^g!
+6*9YA3s3QVX1ekLrSKz&m4@3g<EKoy|nxw?OluSd5R>QgA?nXCNkuzCSzD3$}1HZ^8D-
+yNCFh!U5?H8`T6TX_~eLnyJi|1ZF}&wbhg0qYYadFc=ZM1OfuxScoVKA?Q<PxZ#y%SAu03fReB8Ki^(|QlzYL?SY!2?YEn&kJtaY
+{sJVuD62v6+5YdZx1Yvr+1Ys#^puzmg-Bh4Ldb@*sc4W@kQg*bV=Nk&=YI+JJAUWW0lu||4pTv=Ud_3|qS!fy)~fIn+6td``~^&X
+xSAupy1BW$zPp<f_<VJ9`Ss@0rH*+Hxxqlkz;*ccs08S(56rxdm{`XnJNjh~*oG$1S6iyH<Nb;O7xYLNwu1JC!SApPJ4{fAcz=6+
+eR=(#`|B^C?k>N5`K*O`pFduH{m0$??YEEjpTB<j`wSN?rl*#7AN~klKIr9xUOwpMgI+%9<%3>6=;ec6KIr9xUOwpMgI+%9<%3>6
+=;ec6KIr9xUOwpMgI+%9<%3>6=;ec6KIr9xUOwpMgI+%9<%3>6=;ec6KIr9xZ!90gnZ92^=;ec6KIr9xKdgLEPLvOdmk)aR;9>dT
+oWR}H{kPkzd-%{+O!$8%Unx8P`U&_~4X<NhxxG6Qmg?JhSbld@41Ym#Hs);1*_i*&T+YUvjX4`58+%99VcCnsyh!Xl7m3-Q-
+Mv`sWU*NGqA@QT^P({?8uOwtFB<crF)teX35v%2BM3kKBM2{Mj{YqK{}zIO3&FpI;NL>{tG|VCnEUW=BKS8E{^D;UWdAmTe;dKSj
+qtv{jqp%U*ijjf@n1n5TS7HqM;)40x@paXpjs`WQmwLHt@2)mtifs%8|w+>P4$F(AItOlHm`5<`Zlj`^ZGWgZ}a*#R?7U~5;w1J^
+ZGWgZ+k_3+xIALvoblaZ}a*#uW$4EHm`5<`Zlj`^ZGWgZ~M9H+bZ>cT%DWOw|RY=*SC3no7cB_eVf;}d3~GLxBdD0wilqecV6e_^
+=)3?=Jjn}-{$pgUf=e2sBaT~8&6otmQlf$_+`9RwYKWpD(cr>Ti;d>>f72&>f1j2@jpb<TgF(P000
+
+```
