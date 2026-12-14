@@ -1,5 +1,9 @@
 # Offline Earth–Moon candidate checker
 
+## Structural pre-filter handoff (14 December)
+
+Before invoking the exact split solver, replay a labelled graph’s [forced-pair certificate](../validation/lower-bound/forced-pair-screen/README.md) if one is available, or run the static screen. The [standalone control certificates](../validation/lower-bound/forced-pair-screen/controls/README.md) close 2391-100, 214, 215 and 216 without altering the five CONTROL inputs. Keep 2391-37 on the exact split queue. The ten previously closed assembly files carry their existing proofs directly in the intake metadata. Treat NO-CERTIFICATE as a handoff to the normal solver, not as a split or an exclusion.
+
 Run from the repository root in PowerShell. This laptop's `.venv` and local DRAT checker are already staged for offline use.
 
 ```powershell
