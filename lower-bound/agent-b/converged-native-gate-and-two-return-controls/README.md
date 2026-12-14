@@ -5,11 +5,11 @@ rotations and explicit proper nine-colourings. None is a witness.
 
 - **51/227:** one actual edge still transmits the forced gate hue.
   Six additional old-to-detector contacts simultaneously block
-  **116 distinct old interface partitions**, checked individually
+  **356 distinct old interface partitions**, checked individually
   up to renaming of the colours on the original contact labels.
   For one of these pinned words the detector accepts a quiet gate
   when the rest of the first reader is omitted. This confirms
-  that the single physical signal is functional. The 116 are
+  that the single physical signal is functional. The 356 are
   checkable blocked cases, not an exhaustive colour-language count.
 - **59/265:** three genuine old-vertex identifications compress
   the two-return fork to **20 old contact labels**. Both return arms
