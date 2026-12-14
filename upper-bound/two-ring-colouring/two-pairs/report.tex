@@ -1,0 +1,183 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=23mm,bottom=23mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,tikz,fancyhdr,hyperref}
+\definecolor{navy}{HTML}{123251}
+\definecolor{teal}{HTML}{006F65}
+\definecolor{pale}{HTML}{EFF6F5}
+\definecolor{rust}{HTML}{B75527}
+\hypersetup{colorlinks=true,urlcolor=teal,pdftitle={Earth--Moon. Two pairs and nine colours},pdfauthor={Research note}}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\sffamily\bfseries\color{navy} EARTH--MOON\quad / \quad COLOURING}
+\rhead{\small\sffamily\color{teal} RESEARCH NOTE\quad 13 DEC 2026}
+\lfoot{\small\sffamily\color{navy} Two pairs and nine colours}
+\rfoot{\sffamily\thepage\quad / \quad 6}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\color{navy}\fontsize{22}{26}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\result}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{\color{navy}#1}}\par\endgroup}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newcommand{\chiem}{\chi_{\mathrm{EM}}}
+\newcommand{\set}[1]{\{#1\}}
+\begin{document}
+\titleline{Two pairs and nine colours}
+\result{\textbf{Computer-assisted classification.} Take a biplanar graph on at most 15 vertices and two disjoint pairs of vertices. Suppose every proper nine-colouring gives equal colours to the ends of exactly one pair. There is just one such graph with its pairs, up to relabelling, reversing the pairs and exchanging them. It is the project's 15-vertex, 78-edge block $X$. Both choices occur.}
+
+A graph is biplanar if its edges can be assigned to two planar layers on the same vertices. The Earth--Moon problem asks for the largest chromatic number of such a graph. This note studies a possible route from nine to ten via incompatible colour choices. The general interval remains $9\leq\chiem\leq12$. Pages 2--5 prove the classification. Page 6 gives its consequence for assemblies.
+
+\sub{When the two pairs share a vertex}
+The previous experiment isolated seven terminals on which 0 must copy 1 or 7, with the other six terminals all distinct. A 12-vertex block $Y$ can replace $X$ in this case. The table covers four rows of the previous note. Each entry on the right corresponds in order to its entry on the left. The labels refer to \file{blocks.json}.
+\begin{center}
+\begin{tabular}{@{}cllc@{}}
+\toprule
+Row & Terminals of $X$ & Terminals of $Y$ & Patterns \\
+\midrule
+4 & $0,1,4,7,8,9,10$ & $6,2,3,8,5,7,0$ & 2 \\
+5 & $0,1,5,7,8,9,10$ & $6,8,10,2,0,3,5$ & 3 \\
+7 & $0,3,4,5,8,9,10$ & $3,8,6,2,0,7,5$ & 2 \\
+8 & $1,3,4,5,8,9,10$ & $10,2,6,8,5,3,0$ & 3 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The verifier enumerates all colour partitions, trying each available class and at most one new class. $X$ has 48 partitions and $Y$ has six. All use nine colours. On each row, the sets of induced equality patterns coincide exactly. Thus any exterior colouring extending to one block extends to the other by permuting colours.
+
+Both layers of $X$ are triangulations. In either layer each exterior component lies in a face and touches at most three terminals. Under each map every terminal edge is an edge of the corresponding layer of $Y$, and every terminal face is a face there. Three-contact components fit back into these faces, with reflection if necessary. Two-contact components attach along the corresponding edge, and one-contact components by vertex sums. Thus replacing $X$ by $Y$ preserves biplanarity for any such exterior. A minimum-order counterexample cannot contain these four attachments with the recorded splits of $X$.
+
+\sub{Why twelve is sharp here}
+If $x$ must match $a$ or $b$, adding $xa,xb$ forbids nine colours. Every graph needing ten colours on at most eleven vertices contains $K_{10}$. On eleven vertices two disjoint nonedges or three pairwise nonadjacent vertices would save two colours. Otherwise all nonedges share a vertex, leaving $K_{10}$. Removing $x$ from the completed graph's clique if needed leaves a $K_9$ in the original graph, impossible in two layers.
+\newpage
+\titleline{Reducing the disjoint-pair problem}
+Let the two pairs be $ab$ and $cd$, with four distinct endpoints in $H$. Write 1 for equality on a pair and 0 for inequality. To exclude modes 00 and 11 we need both of the following graphs to be non-nine-colourable.
+\begin{itemize}\setlength\itemsep{0pt}
+\item $H^+$ is obtained by adding the edges $ab,cd$.
+\item $H^*$ is obtained by identifying each pair, discarding duplicate edges. We use this construction only when both pairs are nonedges.
+\end{itemize}
+We first analyse $H^+$. Take an inclusion-minimal non-nine-colourable subgraph $F$. It is 10-critical, since deleting a vertex leaves a nine-colourable graph. Its minimum degree is at least nine. If $n=|F|$, Euler's bound on the old edges gives
+\[
+ 10\leq n\leq 15,\qquad e(F)\leq 6n-10.
+\]
+The same bound applies to any such critical subgraph after adding at most two edges.
+
+\sub{Why a small complement suffices}
+We use Gallai's theorem that a $k$-critical graph on at most $2k-2$ vertices has disconnected complement. The components of the complement give a complete join decomposition. Each induced factor is critical and their chromatic numbers add, since distinct factors use disjoint colour sets. Put $p=n-10$. The complement of $F$ has maximum degree at most $p$ and at least $\binom n2-6n+10$ edges.
+
+For a nonsingleton factor of order $s_i$ and chromatic number $k_i$, put $p_i=s_i-k_i$. Its complement is connected. Gallai's theorem gives $s_i\leq2p_i+1$. Also $p_i\geq2$, since $p_i=1$ would give at most three vertices and no such critical factor. The $p_i$ sum to $p$. Thus $n=10$ gives $K_{10}$ and $n=11$ is impossible. Two nonsingleton factors would require $p=4$ or 5, split as $2+2$ or $2+3$. Their complements would have at most 10 or 15 edges respectively, using degree bounds $p_i$. The required minima are 17 and 25.
+
+It therefore suffices to generate a complement on $2p+1$ vertices, padding by isolates. The other vertices are universal in $F$. The exhaustive calculation gives the following counts, before removing possible isomorphic duplicates.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+$n$ & Minimum missing edges & Generated & Retained & Edges in retained $F$ \\
+\midrule
+12 & 4 & 4 & 1 & 61 \\
+13 & 10 & 4 & 1 & 68 \\
+14 & 17 & 673 & 2 & 74 \\
+15 & 25 & 2,533,604 & 8 & 79 twice, 80 six times \\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular all the retained graphs exceed $6n-12$, so $H$ itself is nine-colourable. The code and coverage checks appear on page 5.
+\newpage
+\titleline{Which edges of the completion matter?}
+\sub{A single added edge cannot suffice}
+If $F$ uses just one new edge $e$, then $F-e$ must be biplanar. The edge cap leaves only $K_{10}$, the 61-edge graph of order 12, and the two 79-edge graphs of order 15. The first leaves a $K_9$. The checker verifies the following structures and verifies that all deletions except the ones discussed below leave a $K_9$.
+
+At order 12 the graph is $K_7$ joined to $C_5$, with $e$ inside $K_7$. Delete one endpoint of $e$ to retain $K_6$ joined to $C_5$. Of the five spokes from that endpoint to the cycle, three share a layer. Two hit nonadjacent cycle vertices. Contracting their two-edge path on that layer adds a chord. Its ends and their common cycle neighbour together with $K_6$ form $K_9$.
+
+At order 15 the graph is $K_4$ joined to the following graph. Start with $K_6-uv$ and a separate $K_5$. Join each site of $K_5$ to exactly one of $u,v$, using both. Here $e$ is inside the $K_4$. Deleting $e$ leaves a ten-site graph with two disjoint missing pairs $ab,uv$, where $ab=e$. The five outside vertices see both $a,b$.
+
+In any such ten-site graph, a one-layer path joining a missing pair is forbidden if its interior lies outside the ten sites except possibly for one endpoint of the other pair. Omit that endpoint from the ten-site graph and contract the path on its layer to obtain $K_9$. Hence each outside vertex has opposite layers for its $a,b$ spokes. The $K_5$ forces all five choices to agree, since opposite choices on adjacent vertices give a forbidden path through their edge. A spoke to $u$ and a spoke to $v$ must now have opposite layers, or the common $a$ or $b$ on that layer gives a forbidden path. Say the $u$-spoke shares the $a$ layer and the $v$-spoke the $b$ layer. Then $ub$ on the first layer closes $ab$ through $u$, and on the second closes $uv$ through $b$. This exhausts both choices.
+
+\sub{Both added edges are essential}
+Thus both nonedges are real gaps, and $F$ contains both added edges. Take a 10-critical subgraph $J$ of $H^*$. Let $t$ count its vertices coming from outside $V(F)$. These vertices contribute at least $9t-\binom t2$ additional edges of $H$, since identifying pairs can only suppress edge multiplicity. Applying Euler's bound on $n+t$ vertices gives
+\[
+ 3t-\binom t2\leq 6n-12-(e(F)-2).
+\]
+For $12\le n\le15$ the right side is at most one, and $t\le3$, so $t=0$. On $V(F)$ there is room for at most one extra old edge beyond $F-\{ab,cd\}$. The checker tries every pair of disjoint edges and every permitted extra edge. In each case either the simultaneous identification admits nine colours, contradicting $J$, or the original graph contains $K_9$. This leaves only $F=K_{10}$.
+\newpage
+\titleline{Six graphs survive the counting}
+The ten vertices of $F$ induce $K_{10}-\{ab,cd\}$ in $H$, with 43 edges. After identification only eight of them remain, so $2\le t\le5$. The inequality on page 3 now reads $3t-\binom t2\le5$, which leaves $t=2$ or $t=5$. In either case equality holds. The $t$ outside vertices form a clique $R$, each has degree nine in $J$, and no edge incident with $R$ is lost through duplication. These claims follow because every term of the edge lower bound must be tight.
+
+If $t=2$, $J$ must be $K_{10}$. Each outside vertex sees all six unpaired sites and at least one endpoint of each pair in $H$. These nine vertices form a forbidden $K_9$.
+
+\sub{The five outside vertices}
+If $t=5$, the quotient consists of $K_8$ and $K_5$ with five neighbours in the eight for each vertex of the five. Each has a list of three available colours after the $K_8$ is coloured distinctly. If the lists differ, select four vertices including two with different lists. Hall's condition holds for their lists, since each list has size three and their union has size at least four. Give the fifth vertex a ninth colour. This would contradict $J$.
+
+All lists therefore coincide. The five common neighbours must include both merged sites, or $R$ and four unpaired neighbours would form $K_9$. Hence the graph has exactly the following description.
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small\sffamily},box/.style={draw=teal,fill=pale,rounded corners=2pt,minimum height=1.10cm,text width=2.7cm,align=center}]
+\node[box] (C) at (0,0) {Three common\\vertices $C$};
+\node[box] (D) at (-4,0) {Three more\\vertices $D$};
+\node[box] (R) at (4,0) {Five outside\\vertices $R$};
+\node[box,text width=3.7cm] (A) at (0,-2) {Four terminals\\$a,b,c,d$};
+\draw[thick,teal] (D)--(C)--(R);
+\draw[thick,teal] (D)--(A)--(C);
+\draw[thick,rust,dashed] (A)--(R);
+\end{tikzpicture}
+
+\small $C,D,R$ are cliques. Solid lines denote all edges. The terminals induce $K_{2,2}$.\\
+Each vertex of $R$ sees exactly one of $a,b$ and exactly one of $c,d$.
+\end{center}
+Write the counts of the four choices $ac,ad,bc,bd$ as the entries of a two-by-two matrix, read by rows. Its entries sum to five. No row or column is zero, since the other endpoint, $R$ and $C$ would form $K_9$. No entry exceeds three, since its two endpoints with four of $R$ and $C$ would form $K_9$. Row and column swaps and transposition give just six representatives.
+\[
+    2102,\qquad 2111,\qquad 2210,\qquad 3002,\qquad 3101,\qquad
+    \boxed{\color{teal}3110}.
+\]
+Only the last admits a planar split. Its edges are exactly those of $X$ under the explicit map in \file{blocks.json}, taking its pairs to $(0,1)$ and $(3,4)$. The 48 partitions of $X$ split evenly between modes 01 and 10.
+\newpage
+\titleline{Checking completeness and geometry}
+\sub{Critical graphs}
+\file{cores.cpp} tries nondecreasing complement degree lists from 0 to $p$ with the necessary edge count. It fills rows in order. Later vertices with the same degree and the same neighbours in the finished rows can still be permuted arbitrarily. Trying an initial segment in each such group therefore loses no graph up to isomorphism.
+
+A colouring is a partition into cliques of the complement. The core on $2p+1$ vertices must need $p+1$ cliques after accounting for the universal vertices. A triangle and a matching on all remaining core vertices would use only $p$ cliques, so these cases are discarded immediately. Otherwise a recursion chooses the clique containing the first remaining vertex, tries every possibility and minimises the number of parts. Deleting each core vertex or adding any missing complement edge must lower this number. These necessary conditions give the table on page 2.
+
+\file{closures.py} checks both edge deletions relative to each core. After identification it tests a clique partition of the new complement. A cross pair of classes is a complement edge only if \emph{all} corresponding original cross pairs are nonedges. If the test cannot find a nine-colouring, an independent branch on the ends of a complement edge checks for a $K_9$ in the original graph. The five rows $(n,e(F))=(12,61),(13,68),(14,74),(15,79),(15,80)$ give respectively $7{,}590$, $1{,}621$, $3{,}937$, $123{,}768$ and $14{,}130$ trials, counting repetitions.
+
+\sub{Eliminating the other matrices}
+Each matrix graph has $6\cdot15-12=78$ edges. Both layers must be triangulations. The Boolean formula in \file{cnf.py} assigns every edge to exactly one layer, and marks facial triangles separately in each. Each facial triangle uses three edges in its layer. Each present edge needs exactly two incident faces, and each vertex needs degree at least three. In the cyclic order of neighbours around a vertex, a closed cycle of incident faces must be the entire cycle. The formula uses this rule for length three and ten additional specified cycles in case 3002.
+
+The path argument on page 3 forces the square of terminal edges to alternate layers. Fix $ac,bd$ on the first. Every layer component of $R$ can see terminals from only one of that layer's two matching edges. Seeing both ends of a missing pair directly gives a forbidden path. Seeing the ends of a cross edge owned by the opposite layer also gives one, by appending a matching edge. One bit per vertex of $R$ per layer records this choice. Finally, the interchangeable triples $C,D$ can each be ordered by their terminal edge bits.
+
+These conditions are necessary. Each of the five exclusions is certified by a sequence ending in the empty clause. \file{rup.cpp} negates each proposed clause and checks that unit propagation gives a contradiction before accepting it. No SAT solver is needed to verify the files. The positive case is checked directly by planar rotations. Its drawing also satisfies the same Boolean encoding.
+\newpage
+\titleline{Why simple assemblies stop at nine}
+\result{\textbf{Corollary.} In any biplanar graph, distinct copies of the minimum disjoint-pair block $X$ meet in at most one vertex. The incidence graph between these copies and their vertices is a forest. A union consisting solely of copies of $X$ is nine-colourable whenever it is biplanar.}
+
+Every copy has 78 edges on 15 vertices, so both its layers are triangulations. If two copies overlap in $s\ge3$ vertices, the edge bound for their union requires at least $6s-12$ common edges. The maximum numbers of induced edges in $X$ for orders $3$ to $14$, verified by exhaustive subsets, are
+\[
+                3,6,10,15,21,28,35,43,48,54,61,69 .
+\]
+Each falls short. At order 15 the copies have identical edges. If the copies meet in exactly two vertices $x,y$, the second copy gives an $x$--$y$ path on each layer with no internal vertex of the first copy. Contracting the path to an edge shows that $xy$ must already be in the first copy on that layer by maximal planarity. It cannot belong to both.
+
+\sub{No cycle of shared vertices}
+Suppose there is a shortest cycle in the bipartite incidence graph. Pick one copy on the cycle and let $x,y$ be its distinct cycle neighbours. Following the other copies around the cycle gives a path from $x$ to $y$ in each layer, since each copy is connected in both layers. Its interior can avoid the chosen copy. Consecutive copies share only their indicated vertex, and an extra intersection with a nonconsecutive copy would give a shorter cycle. The same maximal-planarity argument again forces $xy$ on both layers.
+
+In each tree of copies, colour a first copy and then proceed outwards. Each new copy needs to match a single already-coloured vertex. Permuting its nine colours achieves that. In particular either allowed mode on the first copy extends. Extra edges or additional kinds of blocks are outside this conclusion.
+
+\sub{What remains}
+The earlier test left ten seven-terminal rows for two particular layer assignments. The replacements on page 1 remove four of those rows from a minimum-order search. Rows 1, 2, 3 and 6 on $X$ each require exactly one match among two disjoint pairs. The classification rules out replacing them by smaller biplanar graphs on distinct terminals enforcing that rule. Rows 9 and 10 on the 13-vertex block $E$ also remain. These six cases are open within this approach. None establishes a lower bound of ten.
+
+\begin{center}
+\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+Row & Remaining terminals & Pairs tested for equality \\
+\midrule
+1 & $X:\ 0,1,3,4,5,9,10$ & $01,\ 34$ \\
+2 & $X:\ 0,1,3,4,6,13,14$ & $01,\ 34$ \\
+3 & $X:\ 0,1,4,5,7,8,9$ & $07,\ 45$ \\
+6 & $X:\ 0,2,4,5,7,11,12$ & $07,\ 45$ \\
+9 & $E:\ 0,4,5,6,8,9,11$ & $05,\ 56,\ 46$ \\
+10 & $E:\ 3,5,6,7,8,9,11$ & $36,\ 56,\ 57$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\small Each row requires exactly one equality among the indicated pairs. Here $ij$ denotes the pair $\{i,j\}$. Other equalities are governed by the full patterns in the earlier note.
+\normalsize
+\sub{Reproduction and scope}
+Run \file{sh replay.sh} in the companion archive. It supplies all finite data and proof files. The mathematical inputs include Euler's planar bound, the nonbiplanarity of $K_9$, Gallai's critical-graph decomposition and Hall's theorem. The README gives provenance and credits. This is a computational research note without independent peer review or a claim of priority.
+\end{document}

@@ -1,0 +1,278 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=23mm,bottom=23mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,tikz,fancyhdr,hyperref}
+\definecolor{navy}{HTML}{123251}
+\definecolor{teal}{HTML}{006F65}
+\definecolor{pale}{HTML}{EFF6F5}
+\definecolor{rust}{HTML}{B75527}
+\hypersetup{colorlinks=true,urlcolor=teal,pdftitle={Earth--Moon. Incompatible terminal colourings},pdfauthor={Research note}}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\sffamily\bfseries\color{navy} EARTH--MOON\quad / \quad COLOURING}
+\rhead{\small\sffamily\color{teal} RESEARCH NOTE\quad 13 DEC 2026}
+\lfoot{\small\sffamily\color{navy} Incompatible terminal colourings}
+\rfoot{\sffamily\thepage\quad / \quad 8}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\color{navy}\fontsize{22}{26}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\result}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{\color{navy}#1}}\par\endgroup}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newcommand{\chiem}{\chi_{\mathrm{EM}}}
+\newcommand{\set}[1]{\{#1\}}
+\begin{document}
+\titleline{When two nine-colourings conflict}
+\result{\textbf{The colour conflict works.} Two biplanar blocks, each requiring nine colours, combine to give a 24-vertex graph requiring ten. The union exceeds the two-layer edge bound by ten edges. Deleting \emph{any one} of its 142 edges permits nine colours. A sparser version fails a different planarity test. The Earth--Moon interval remains $9\leq\chiem\leq12$.}
+
+A graph is \emph{biplanar} if its edges split into two planar layers on the same vertex set. The layers may use unrelated drawings. A planar simple graph on $n\geq3$ vertices has at most $3n-6$ edges. Call a biplanar graph \emph{saturated} here if it has $6n-12$ edges. Each of its layers must then be a triangulation.
+
+\sub{Two blocks with opposite rules}
+Take four terminals $a,b,c,d$. Write 1 if a pair has equal colours and 0 otherwise, testing $ab$ first and $cd$ second. The table counts partitions into at most nine independent sets. At each search node the verifier tries every legal existing class and one new class if permitted, which enumerates each partition once up to renaming. All partitions listed use nine colours.
+
+\begin{center}
+\begin{tabular}{@{}llrr|rrrr@{}}
+\toprule
+Block & $(a,b,c,d)$ & Vertices & Edges & 00 & 01 & 10 & 11 \\
+\midrule
+$X$ & $(0,1,3,4)$ & 15 & 78 & 0 & 24 & 24 & 0 \\
+$E$ & $(0,1,2,3)$ & 13 & 66 & 5 & 0 & 0 & 2 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Identify corresponding terminals and keep all other vertices distinct. Any nine-colouring would have to induce the same two bits on both blocks, which is impossible. Ten suffice. For example, in the order $0,\ldots,14$ of $X$ followed by $4,\ldots,12$ of $E$, one colour word is
+\[
+ (9,4,4,3,3,8,5,7,0,1,2,6,5,6,7\mid7,8,8,7,0,1,2,5,6).
+\]
+The two blocks duplicate two edges. Thus $m=78+66-2=142>132$. The supplied 142 deletion colourings also certify that every proper subgraph is nine-colourable, since every vertex is incident to an edge.
+
+\sub{Can extra identifications save the join?}
+If two saturated subgraphs overlap in $s\geq3$ vertices, the union bound forces at least $6s-12$ common edges, the maximum possible. For $X$, exhaustive induced edge maxima for $s=4,\ldots,13$ are
+\[
+                     6,10,15,21,28,35,43,48,54,61 .
+\]
+Each falls short. Thus no overlap of these two intact blocks on four or more vertices works, under any identification that is one-to-one on each block.
+
+\sub{A more general question}
+Can we keep just one saturated block and attach an arbitrary exterior that forbids all its colour choices? Pages 3--8 give a reduction and isolate ten seven-terminal cases in the two recorded splits where the reduction fails.
+\newpage
+\titleline{A sparser ten-colour example}
+\result{The second join has 32 vertices and 171 edges. It fits under the limit of 180. A local obstruction rules out every split into two planar layers, even before the blocks are joined.}
+
+\sub{Construction}
+In each block use vertices $0,1,2,3$ and two disjoint cliques $U=\{4,\ldots,10\}$ and $V=\{11,\ldots,17\}$. Add $02$ and $13$, where $ij$ denotes the edge $\{i,j\}$. Join $2,3$ to all of $U$, and $0,1$ to all of $V$. Add an edge from 11 to 2, and from each other vertex of $V$ to 3.
+
+\begin{center}
+\begin{tabular}{@{}lllr@{}}
+\toprule
+Block & More edges & Terminals & Edges \\
+\midrule
+$E_0$ & 4 sees 0. Vertices 5 to 10 see 1. & $(0,1,2,3)$ & 86 \\
+$X_0$ & 4 to 9 see 0. Vertex 10 sees 1. Add $03$. & $(0,1,3,11)$ & 87 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Why ten colours are necessary}
+In either block, if 0 and 1 have a common colour, it is absent from $U$ and different from both colours on 2 and 3. Only two colours are absent from $U$, so 2 and 3 must agree. The same argument with $V$ proves the reverse implication.
+
+In $X_0$, when 0 and 1 agree, 3 has the colour of 2 and hence differs from 11. When 0 and 1 differ, their colours exhaust the two colours absent from $V$. Vertex 3 sees both, so it must copy a vertex of $V$. Its only choice is 11. This gives exactly the opposite rule to $E_0$. Identifying the indicated terminals therefore requires at least ten colours. The file \file{sparse.json} includes a ten-colouring and the full edge list.
+
+\sub{Why the geometry fails}
+Use the classical theorem of Battle, Harary and Kodama that $K_9$ is not biplanar. On $V\cup\{0,1\}$ we have $K_9$ minus $01$. In either layer there can be no path from 0 to 1 with interior disjoint from this set. Retaining such a path and contracting its interior on that layer would supply the missing edge, giving a planar split of $K_9$.
+
+Consequently, after deleting $V$, vertices 0 and 1 lie in different components of \emph{each} layer. We may identify them in both layers by vertex sums. After suppressing duplicate edges, the merged vertex, vertex 2 and $U$ form $K_9$, again a contradiction.
+
+\sub{A useful extension}
+More generally let two biplanar blocks both lack $xy$, and suppose adding $xy$ destroys biplanarity in each. They cannot coexist in a biplanar union sharing only $x,y$ and at most one other vertex $z$. In each layer both blocks have $x$--$y$ paths, or the missing edge could be inserted. Any such path avoiding $z$ supplies $xy$ to the other block by contraction. Otherwise $z$ separates $x,y$ in both blocks on that layer. A path in the second block exposes $xz$ and $zy$ for the first. Embed the two pieces of the first at $z$ with those pairs on their outer faces. A vertex sum now exposes $xy$, a contradiction.
+\newpage
+\titleline{Replacing a saturated block}
+Let $G$ be biplanar and let $H$ be a saturated subgraph with $h\geq4$ vertices. It is automatically induced. Let $S\subsetneq V(H)$ contain every vertex of $H$ with an exterior neighbour. Fix any proper $k$-colouring of $H$ and call its partition of $S$ into colour classes a \emph{pattern}. Write $r$ for the number of classes on $S$.
+
+\result{\textbf{Reduction.} Delete $H-S$, identify the members of each class in $S$, and join the resulting $r$ vertices into a clique. If the smaller graph is biplanar, every $k$-colouring of it lifts to $G$ by permuting the colours of $H$. A minimum-order biplanar graph requiring more than $k$ colours cannot allow even one such reduction.}
+
+\sub{How to preserve the layers}
+On each layer, every connected component outside $H$ lies in a single triangular face of $H$. It therefore meets at most three terminals. Its distinct contacts have different colours because they are adjacent in $H$. A given triple can occur at most once per layer. A triangular face on those vertices is unique for $h\geq4$, and two components contacting all three in the same disc would give $K_{3,3}$ after contraction and adding a third centre on the other side of the disc.
+
+Use a small graph on the $r$ classes in each layer. Keep the projected edges of $H[S]$ on the original layer. For every triple that an exterior component contacts, request a new degree-three vertex adjacent to its three classes. Call this a \emph{tripod}. Assign all remaining clique edges to either layer. We need both graphs with their tripods to be planar.
+
+This suffices because a tripod can be replaced by the original drawing inside a disc, using thin strips along its three edges. Three attachments have a unique cyclic order up to reflection. Components meeting two classes can be glued along the corresponding edge, which is present by construction. One contact needs just a vertex sum. Isolated components can be drawn separately. Remove duplicate clique edges from one layer after drawing. This argument retains the layer of every exterior edge.
+
+\sub{An exact tripod test}
+Let $M$ be planar and let every requested triple $T$ span a triangle of $M$. Let $b_M(T)$ count components of $M-T$ adjacent to all three corners. For each $T$ of positive request multiplicity $m(T)$, the necessary and sufficient condition is
+\[
+                        b_M(T)+m(T)\leq 2 .
+\]
+Necessity follows by contracting three full components to obtain $K_{3,3}$. For sufficiency, insert one tripod at a time. With at most one full component, retain it on one side of the triangle, or start with the triangle alone. Reattach the other components along edges or vertices. The opposite side admits the new tripod.
+
+For a different requested triangle $T'$, the set $T-T'$ is a nonempty clique. The new centre joins its component in the graph minus $T'$, and every neighbour in $T\cap T'$ was already touched by that component. Thus adding the centre changes only the count for $T$. This proves simultaneous sufficiency, including repeated requests.
+\newpage
+\titleline{What can always be reduced?}
+\result{\textbf{Theorem.} Under the hypotheses on page 3, the reduction succeeds for any pattern on at most four terminals. With five terminals, at most one proper pattern can fail. For up to six terminals it always works if all terminals have distinct colours. For seven distinct colours it works if one layer has no exterior component touching three terminals.}
+
+\sub{Up to five terminals}
+For $r\leq2$ there are no tripods. With at most four terminals and $r=3$, a triple can be requested at most twice on each layer. For $r=4$ with four terminals, each triangle occurs at most once. Use $K_r$ on both layers, then discard duplicate edges. The five-terminal case with five distinct colours is covered by the finite proof below.
+
+Suppose now that $|S|=5$. For $r=3$, failure needs three distinct original triangles requested on one layer. These determine the partition uniquely. Two share an edge and force the other two vertices to agree. The third triangle must use the fifth vertex, since three triangles on four vertices give a $K_4$. It fixes the remaining colour. Two different layers cannot each contain three triangles, since three distinct triangles need at least six edges per layer.
+
+For $r=4$, write $x,y$ for the merged pair. Failure requires a repeated triple, arising from $xuv,yuv$ in one layer. Repetition on the other layer is impossible since any two pairs among the three remaining vertices intersect, forcing a reused edge incident to $x$. Give all missing edges to the layer without repetition. By the tripod test, failure now requires some repeated triple with the fourth class $w$ adjacent in its layer to all three classes. Thus $wu,wv$ and at least one of $wx,wy$ occur, say $wx$. This forces a $K_4$ on $x,u,v,w$, so no three-class pattern is possible. The only other possible merge is $wy$. To fail it would require faces $wuv,yuv$, in addition to $xuv,yuv$, impossible at the edge $uv$. This proves the claim.
+
+\sub{Finite proof for distinct colours}
+In each triangulation of $H$ delete vertices outside $S$ one at a time, retriangulating the hole without changing any face wholly on $S$. The neighbours form a simple cycle. Existing chords outside the hole are noncrossing. Extend those chords to a polygon triangulation and rotate it one step. Each rotated diagonal crosses its own original in the convex polygon model, hence avoids the existing chord set. Use these new diagonals inside the hole.
+
+This gives two labelled triangulations $I,J$ on $S$. Retain all exclusive edges on their layer. Assign each common edge to one owner, enumerating all possibilities to include the actual old ownership. Request every face whose three edges remain with it. This only enlarges the actual demands. If $I\cup J$ is complete, the original two triangulations already suffice, allowing duplicate edges until the end. Otherwise try every assignment of the remaining clique edges and apply the tripod test. Page 5 gives the coverage argument and counts.
+\newpage
+\titleline{Why seven is different}
+For $4\leq s\leq7$, Euler's formula gives a vertex of degree three or four in any triangulation of order $s$. Deleting it leaves a triangular or quadrilateral hole. In the latter case at least one diagonal is absent, since both cannot lie outside the hole. Thus every triangulation arises from $K_4$ by subdividing a face, or subdividing an edge and joining the new vertex to the two opposite corners, with relabelling. For these orders a simple graph is planar precisely when it is a subgraph of a triangulation on its vertex set.
+
+The checker uses one representative per isomorphism class for the first triangulation and every labelling for the second. It skips complete unions as explained on page 4. The last column tests either choice of layer with no triple requests.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$s$ & Labelled & Unlabelled & Assignments tested & Failures & One-sided failures \\
+\midrule
+4 & 1 & 1 & 0 & 0 & 0 \\
+5 & 10 & 1 & 512 & 0 & 0 \\
+6 & 195 & 2 & 241,664 & 0 & 0 \\
+7 & 5,712 & 5 & 59,408,384 & 18,293 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The counts concern assignments in a sufficient test. Many need never occur in a real block.
+
+\sub{A realised obstruction with seven different colours}
+The file \file{graphs.json} includes a saturated 39-vertex block $H$ containing $X$, with a nine-colouring distinct on terminals $0,\ldots,6$. On layer $P$ add a vertex $p$ inside face 456 adjacent to its corners. On layer $Q$ do the same with $q$ in face 012. Also add a fresh two-edge path alongside each of the following edges on its indicated layer.
+\[
+ P:\ \{3\}\times\{4,5,6\}
+ \qquad Q:\ \{03\}\ \cup\ \{1,2\}\times\{3,4,5,6\}.
+\]
+All new vertices are independent, so the graph still needs exactly nine colours.
+
+Delete the other vertices of $H$ and try to complete a $K_7$ while keeping exterior edges on their original layers. If $0j$ goes to $Q$ for any $j\in\{4,5,6\}$, the left-hand $K_{3,3}$ occurs after suppressing the path interiors. All three edges must therefore go to $P$, giving the right-hand $K_{3,3}$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,site/.style={circle,fill=navy,text=white,minimum size=5.4mm,inner sep=0pt,font=\small\sffamily}]
+\foreach \x/\head/\a/\b/\c/\d/\e/\f in {0/{Layer $Q$}/0/1/2/3/j/q,7/{Layer $P$}/4/5/6/3/0/p}{
+\begin{scope}[xshift=\x cm]
+\node[font=\small\sffamily\bfseries,text=teal] at (1.8,2.46) {\head};
+\foreach \i in {0,1,2}{\foreach \j in {0,1,2}{
+\draw[teal!70,line width=.85pt] (1.8*\i,1.8)--(1.8*\j,0);}}
+\ifnum\x=0
+ \draw[rust,line width=1.65pt] (0,1.8)--(1.8,0);
+\else
+ \foreach \i in {0,1,2}{\draw[rust,line width=1.65pt] (1.8*\i,1.8)--(1.8,0);}
+\fi
+\foreach \i/\v in {0/\a,1/\b,2/\c}{\node[site] at (1.8*\i,1.8) {$\v$};}
+\foreach \i/\v in {0/\d,1/\e,2/\f}{\node[site] at (1.8*\i,0) {$\v$};}
+\end{scope}}
+\end{tikzpicture}
+
+\small The orange edges are the proposed clique edges. Teal represents the fixed exterior.
+\end{center}
+This obstruction concerns preservation of the exterior split. It leaves open other ways to repartition edges or colour the graph.
+\newpage
+\titleline{Narrowing the two actual blocks}
+\result{For the supplied splits of $X$ and $E$, no attachment on at most six terminals can survive in a smallest counterexample to nine colours. Of 8,151 seven-terminal sets, only ten survive this test. They require at least six separate exterior components on one layer.}
+
+For each set of six or seven vertices, restrict every nine-colouring to that set. For each pattern, use every edge of the induced layer and every face wholly on the terminals as a potential request. The test on page 3 succeeds for some pattern on all $5{,}005+1{,}716$ sets of six. A smaller attachment can be padded to six terminals. For seven terminals, the ten exceptions below remain after testing $6{,}435+1{,}716$ sets.
+
+\sub{Necessary contacts}
+Fix the layer $L$ in the table. Let $T$ be the triples actually contacted by a single exterior component, and $M$ all pairs touched together by a single component, including the pairs in $T$. On $L$ it suffices to keep edges $M$ and request tripods $T$, since all other clique edges may be reassigned. On the opposite layer keep the original maximum demands.
+
+For each row the program enumerates these profiles by inclusion. If a pair is removed, remove triples using it too. If this alone permits a reduction, that pair is required. The same test applies to individual triples. Enumerate all supersets of the required contacts up to the original demands, keeping only failures. Each of the 368 retained failures already blocks all patterns on layer $L$ alone. The file \file{contacts.json} gives all 18 inclusion-minimal failures. Each has at least ten pairs in $M$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llcrrrr@{}}
+\toprule
+Block & Terminals $S$ & $L$ & Minimal & Components & Edges out & Exterior \\
+\midrule
+$X$ & $0,1,3,4,5,9,10$ & 2 & 1 & 6 & 29 & 11 \\
+$X$ & $0,1,3,4,6,13,14$ & 1 & 2 & 6 & 28 & 10 \\
+$X$ & $0,1,4,5,7,8,9$ & 2 & 1 & 6 & 29 & 11 \\
+$X$ & $0,1,4,7,8,9,10$ & 2 & 2 & 8 & 26 & 12 \\
+$X$ & $0,1,5,7,8,9,10$ & 2 & 1 & 7 & 28 & 12 \\
+$X$ & $0,2,4,5,7,11,12$ & 1 & 2 & 6 & 28 & 10 \\
+$X$ & $0,3,4,5,8,9,10$ & 2 & 2 & 8 & 26 & 12 \\
+$X$ & $1,3,4,5,8,9,10$ & 2 & 1 & 7 & 28 & 12 \\
+$E$ & $0,4,5,6,8,9,11$ & 2 & 3 & 6 & 28 & 11 \\
+$E$ & $3,5,6,7,8,9,11$ & 2 & 3 & 6 & 28 & 11 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\small
+The fourth column counts minimal profiles. The last three columns are lower bounds in a minimum-order counterexample, for components of $L-H$, edges from $H$ to the exterior across both layers, and exterior vertices. The last two bounds are proved on page 7.
+\normalsize
+
+\sub{The fourth row in detail}
+The only patterns have either $0=1$ or $0=7$, all other classes distinct. Add separate two-edge paths parallel to the induced edges in layer 2, then project. Merging 0 and 1 gives a $K_{3,3}$ minor with sides $\{0,10,7\}$ and $\{8,9,4\}$. Merging 0 and 7 gives sides $\{0,8,1\}$ and $\{9,10,4\}$. Here 0 denotes the merged vertex. The paths alone are easy to colour. This example explains why the test can fail even with only pair contacts.
+\newpage
+\titleline{How large must the exterior be?}
+Suppose $G$ is a smallest biplanar graph with no nine-colouring. It has minimum degree at least nine, by deleting and recolouring one vertex. Write $p$ for the number of exterior vertices, $a$ for the number of edges leaving $H$, and $d_i$ for their counts at each terminal $i$.
+
+\sub{Delete terminal classes of low degree}
+For any allowed pattern, replace $H$ by the clique on its colour classes as on page 3. The resulting graph cannot be nine-coloured, because such a colouring would lift. With $t$ classes remaining, delete a class $C$ whenever
+\[
+                   \sum_{i\in C}d_i < 10-t .
+\]
+Its current degree is at most $t-1+\sum_{i\in C}d_i\leq8$, so any nine-colouring after deletion extends. Thus every remaining graph still needs at least ten colours. None can be biplanar by minimum order.
+
+When deletion stops, each surviving class costs at least $10-t$ exterior incidences. Its set of surviving classes must fail the planar completion test using the restricted contacts. In restricting a triple to two surviving classes keep its pair edge. A component with just one remaining contact is handled by a vertex sum. For the ten rows the only failures have $t=5$ or $6$. Even one pattern therefore costs at least $\min(5\cdot5,6\cdot4)=24$ incidences.
+
+\sub{Combine all the patterns}
+The same seven integers $d_i$ must work for every pattern. For each failed contact profile the program tries every choice of a surviving set per pattern. Let $U$ consist of the pairs in $M$ not covered by any triple of $T$, and put $u=|U|$. Every triple needs its own component and each pair in $U$ needs a separate two-contact component. This proves the component bound $|T|+u$. Start each $d_i$ at the number of members of $T\cup U$ containing $i$.
+
+Minimise $a=\sum d_i$ under the surviving class inequalities by branching. If an inequality fails, every feasible increase must raise at least one member of that class. Try each such unit increase and take the least total. The recursion terminates because every right-hand side is at most five. Taking the minimum over all choices gives the edge column on page 6.
+
+\sub{Account for the missing planar edges}
+A component on $b$ vertices in either layer contributes at most $3b$ edges including attachments, by adding it to the triangulated $H$. A two-contact component contributes at most $3b-1$, by adjoining its two corners and their edge and applying Euler's bound on $b+2$ vertices. Thus the two layers have at most $6p-u$ edges outside the core, counting attachments. Summing degrees over exterior vertices yields
+\[
+                       9p\leq 2(6p-u)-a,
+                 \qquad p\geq\left\lceil(a+2u)/3\right\rceil .
+\]
+The program minimises this bound over profiles. These are necessary conditions. None of the ten rows is a certified obstruction to nine colours.
+
+\small\textbf{Reproduction.} Run \file{sh replay.sh} in the accompanying package. The README records the sources, label conventions and limitations. No priority claim is made.
+\newpage
+\titleline{Realising the 18 minimal patterns}
+\result{\textbf{All 18 occur.} I constructed a biplanar graph for each minimal contact profile on page 6. These graphs have 109 to 147 vertices, minimum degree at least nine, and exterior minimum degree at least eleven. Each terminal has at least five exterior neighbours. Every one of the 46 allowed terminal patterns across these examples extends to a nine-colouring.}
+
+\sub{Construction}
+On the layer $L$ that blocks the reduction, put a separate icosahedral graph in the face of each required triple. Join its triangular face to the three terminals by the six edges of $K_{3,3}$ minus a matching. For a pair in $U$, place an icosahedral graph beside the corresponding edge of the core. Join one endpoint to all three vertices of a triangular face, and the other to two of them. Use additional copies on existing pairs until all terminal counts reach five. Repeating a pair leaves $M$ and $T$ unchanged.
+
+Arrange these copies in a cyclic order. On the other layer use twelve rings, one per vertex position in a copy. Each ring uses one vertex per copy, in cyclic order. Between consecutive rings, join position $i$ to positions $i+1$ and $i+2$ modulo the number of copies. These shifts triangulate a cylinder and avoid using edges within a copy. Triangulate the two end caps and connect a face of this layer to a terminal face or an edge of the core.
+
+\begin{center}
+\begin{tikzpicture}[scale=.93]
+\foreach \i in {0,1,2,3,4,5,6}{
+ \draw[teal!65,line width=.8pt] (1.4*\i,0) -- (1.4*\i+.7,1.35) -- (1.4*\i+1.4,0);
+}
+\draw[navy,line width=1.1pt](0,0)--(9.8,0);
+\draw[navy,line width=1.1pt](.7,1.35)--(9.1,1.35);
+\foreach \i in {0,1,2,3,4,5,6,7}{
+ \fill[navy] (1.4*\i,0) circle (2.5pt);
+ \node[below,font=\footnotesize] at (1.4*\i,-.04) {\i};
+}
+\foreach \i in {0,1,2,3,4,5,6}{
+ \pgfmathtruncatemacro{\lab}{\i+2}
+ \fill[teal] (1.4*\i+.7,1.35) circle (2.5pt);
+ \node[above,font=\footnotesize] at (1.4*\i+.7,1.39) {\lab};
+}
+\node[anchor=east,font=\small\sffamily,text=navy] at (-.35,0) {Ring $j$};
+\node[anchor=east,font=\small\sffamily,text=teal] at (.35,1.35) {Ring $j+1$};
+\end{tikzpicture}
+
+\small A strip of the second layer. Numbers denote copies. The strip wraps around cyclically.
+\end{center}
+
+\sub{What the certificates establish}
+The checker reconstructs edges directly from the cyclic neighbour orders. It verifies connectedness and Euler characteristic two in each layer, the exact core, the contact sets, the degrees and every colouring. Since the induced core needs nine colours, all 18 graphs have chromatic number exactly nine.
+
+For a fixed terminal pattern any colouring of the core with that pattern extends. Permute the exterior colouring from the certificate to match the actual terminal colours. The exterior has no other contacts with the core.
+
+\sub{The unresolved step}
+For the fourth row on page 6, a successful exterior would have to exclude both $0=1$ and $0=7$ with the remaining terminal classes distinct. Both constructed graphs for that row admit both choices. This gives a concrete test for a different exterior on those seven vertices. The general problem remains open.
+\end{document}

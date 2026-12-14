@@ -1,0 +1,283 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=23mm,bottom=23mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,tikz,fancyhdr,hyperref}
+\definecolor{navy}{HTML}{123251}
+\definecolor{teal}{HTML}{006F65}
+\definecolor{pale}{HTML}{EFF6F5}
+\definecolor{rust}{HTML}{B75527}
+\hypersetup{colorlinks=true,urlcolor=teal,pdftitle={Earth--Moon. Moving the uncoloured vertex},pdfauthor={Research note}}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\sffamily\bfseries\color{navy} EARTH--MOON\quad / \quad COLOURING}
+\rhead{\small\sffamily\color{teal} RESEARCH NOTE\quad 14 DEC 2026}
+\lfoot{\small\sffamily\color{navy} Moving the uncoloured vertex}
+\rfoot{\sffamily\thepage\quad / \quad 10}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\color{navy}\fontsize{22}{26}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\result}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{\color{navy}#1}}\par\endgroup}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newcommand{\chiem}{\chi_{\mathrm{EM}}}
+\newcommand{\set}[1]{\{#1\}}
+\begin{document}
+\titleline{Moving the uncoloured vertex}
+\result{\textbf{Partial result.} A reversible recolouring argument gives sufficient conditions for eleven-colourability of unions of triangulations at every order. One class permits arbitrarily large degrees. The other lets us recolour vertices of degree thirteen. Both require local conditions. The general Earth--Moon upper bound remains twelve here.}
+
+\sub{Where the two rings enter}
+The two-ring problem starts with two plane graphs on the same vertices, each triangulated except for a designated face. The two face boundaries are disjoint cycles of total length eleven. Insert the same new vertex $v$ in each designated face and join it to that face's vertices. Write $H$ for the simple union.
+
+If we can colour $H$ with eleven colours, its restriction uses at most ten colours on the rings. Conversely such a colouring of $H-v$ extends at $v$. We start with a proper colouring leaving one vertex uncoloured and let this vacancy move between the two layers. The proof will count all reversible moves, rather than require any particular sequence to succeed.
+
+\sub{Scope of the results}
+Through page 8 the two completed layers are simple sphere triangulations with disjoint edge sets, and $\delta(H)\ge11$. Page 9 allows shared edges. Completing arbitrary biplanar layers can give shared edges. At each vertex the two cyclic neighbour lists are disjoint and every consecutive pair is joined in the corresponding layer. Additional chords are allowed.
+
+\begin{itemize}
+\item \textbf{Theorem 1, page 4.} An explicit test on the vertices of degree eleven and twelve guarantees extension of \emph{every} proper eleven-colouring already given to the remaining vertices. Page 6 gives an infinite family passing the test with unbounded maximum degree.
+\item \textbf{Theorem 2, page 5.} A different test allows moves through vertices of degree thirteen. No precolouring is needed.
+\item \textbf{Limitation, page 7.} A verified 642-vertex example has two rings with all rim degrees twelve. A given colouring of the vertices of degree thirteen forces all eleven colours onto those rings. Letting just one of these vertices change colour unlocks the centre. This refutes an unconditional fixed-colour extension claim.
+\end{itemize}
+
+The previous reduction selects a centre whose rim positions of layer-degree sum $s\ge13$ contribute total weight below one. Each contributes $(2-j/2)(s-12)/s$, where $j$ counts flanking positions of layer-degree sum eleven. Both examples on page 7 have weight zero. Our positive results require further conditions beyond this one-centre test.
+
+The proofs are independent of the earlier proposed bound of 95 on the order of a witness. The checks accompanying this draft test the local calculations and examples. They do not amount to independent review or a formal proof.
+\newpage
+\titleline{The reversible count}
+Use a palette of eleven colours. A set $E$ may already have a proper colouring that we must preserve. Suppose that colouring fails to extend. Choose a nonempty inclusion-minimal set $T\subseteq V(H)-E$ such that no extension to $J=H[E\cup T]$ exists. For any $x\in T$ we can properly colour $J-x$ respecting $E$. Call such a colouring, together with the uncoloured site $x$, a state. All degrees $d$ without subscripts refer to $H$.
+
+Every state uses all eleven colours among the neighbours of $x$ in $J$, since otherwise we could finish. In particular $d_J(x)\ge11$. Mark each neighbour whose colour occurs more than once there, and let $b$ be the number of marks. Then
+\[
+              b\le2(d_J(x)-11).
+\]
+Each colour of multiplicity $r\ge2$ uses $r$ positions and contributes $r-1\ge r/2$ extra occurrences. Thus $b=0$ at degree eleven, $b=2$ at degree twelve and $b\le4$ at degree thirteen.
+
+\sub{A legal move}
+An unmarked neighbour $y\in T$ can give its colour to $x$ and become uncoloured. The new state is proper and the reverse move is legal, since no other neighbour of $y$ had its old colour. We call these movable neighbours \emph{available}. A vertex of $E$ is never available.
+
+Each edge $xy$ has exactly two incident faces in its own layer. Let $z$ run over their two opposite vertices that belong to $J$. Give the directed move from a state $s$ at $x$ to a state $s'$ at $y$ the score
+\[
+      \sum_z\left({\bf 1}_{z\ {\rm marked\ in}\ s'}
+                    -{\bf 1}_{z\ {\rm marked\ in}\ s}\right).
+\]
+We may add a fixed number $p(x,y)$ to this score provided $p(y,x)=-p(x,y)$. Let $g(s)$ denote the sum over the moves out of $s$ before this adjustment. The adjusted sum is $g(s)+\sum_{y\ {\rm available}}p(x,y)$.
+
+\result{\textbf{Cancellation.} Summing the adjusted sums over all states gives zero. Every directed move is paired with its exact reverse. Consequently, nonnegative sums everywhere and a strictly positive sum at even one state rule out the assumed failure of extension.}
+
+Let $O$ count ordered consecutive pairs $(y,z)$ in the two cyclic lists at $x$, with both vertices available, for which $z$ becomes marked after moving to $y$. Each pair contributes $+1$. Negative contributions require an initially marked position. Each such position occurs beside at most two movers. Thus
+\[
+                    g(s)\ge O-2b. \tag{1}
+\]
+\newpage
+\titleline{What a ring forces}
+An available neighbour $y$ of $x$ \emph{omits} the direction towards an available consecutive neighbour $z$ if the move to $y$ makes $z$ marked. Equivalently, some other neighbour of $y$ in $J-x$ already has the colour of $z$. The sum of such omissions is $O$.
+
+Call an edge of a rim between available positions \emph{full} if neither direction is omitted. Its endpoints can exchange colours in $J-x$, since neither colour occurs at another neighbour of the receiving endpoint.
+
+\sub{The local rule}
+For three successive available positions $a,b,c$ with $ac\notin E(H)$, if $ab$ is full then $c$ must omit the direction towards $b$. Otherwise swap the colours of $a,b$ and give $c$ the old colour of $b$. This is legal because $c$ does not see $a$, and $b$ was its only neighbour with that colour. The old colour of $c$ now frees up at $x$, producing the prohibited extension. All three positions were movable, so this repair preserves $E$.
+
+Also a position $b$ with $d(b)\le12$ cannot omit both directions. After the move to $b$ at most one colour is repeated, while the two available neighbours have distinct colours.
+
+\sub{Counting on a path}
+On a path of $e$ successive rim edges with all positions available, suppose every internal position has degree at most twelve and its two flanking vertices are nonadjacent. Then at least $e-1$ directions are omitted. To see this, full edges cannot meet. Between two successive full edges let there be $r$ nonfull edges.
+\begin{itemize}
+\item If $r\ge2$, the first and last of these edges require omissions directed towards the full edges by the local rule. Each intervening edge needs at least one omission. That requires $r$ omissions from the $r-1$ positions strictly between the full edges, impossible.
+\item If $r=1$, the intervening edge has both directions omitted. Each extra full edge is thus offset by a doubly omitted edge.
+\end{itemize}
+On an intact cycle the bound is $e$, by counting the gaps cyclically. With just one full edge the long gap back to itself is impossible by the first argument.
+
+\sub{Cutting the two cyclic lists}
+Let $r_0$ count positions that are unavailable, including missing vertices. Remove them. Cut the remaining runs at each internal position of degree above twelve or with adjacent flanking vertices, keeping the position as an endpoint on both sides. Let $c$ be any upper bound on the number of cuts. At least $d(x)-2r_0$ edges remain. The number of path pieces is at most $r_0+c$, with uncut cycles costing no loss. The path proof also permits coincident endpoints after a single cut in a cycle, since it uses only internal positions. We obtain
+\[
+             O\ge d(x)-3r_0-c,\qquad
+             g(s)\ge d(x)-3r_0-c-2b. \tag{2}
+\]
+\newpage
+\titleline{Theorem 1. Fixed exterior colours}
+Take a set $E$ and write $A=V(H)-E$. Require that every $x\in A$ has degree eleven or twelve. Vertices of $E$ can have any degree. For $x\in A$ let $a_x$ count its neighbours in $E$, and $c_x$ the number of positions of its two cyclic lists occupied by vertices of $A$ whose flanking vertices are adjacent in $H$. Put
+\[
+       \mu_x=\begin{cases}
+              11-3a_x-c_x & d(x)=11,\\
+               2-3a_x-c_x & d(x)=12 .
+              \end{cases}
+\]
+Call a vertex of $A$ with $\mu_x\ge2$ a donor.
+\result{\textbf{Extension criterion.} Assume each component of $H[A]$ contains a degree-eleven donor. Assume also that every vertex of $A$ with $\mu_x<0$ has degree twelve, $\mu_x=-1$, and at least eight donor neighbours. Then any proper eleven-colouring of $H[E]$ extends to $H$.}
+
+In particular, taking $E$ to be the vertices of degree at least thirteen proves eleven-colourability when the test holds and $H[E]$ is eleven-colourable. The test itself does not require a method of colouring $H[E]$.
+
+\sub{Proof}
+Take the minimal failure $T$ from page 2. At $x\in T$ set $m=d(x)-d_J(x)$. We have $r_0\le a_x+m+b$. In (2) we may use $c=c_x$, since all available neighbours belong to $A$. If $m=0$, then $g(s)\ge\mu_x$. If $m>0$, necessarily $d(x)=12$, $m=1$ and $b=0$, so $g(s)\ge\mu_x+7$.
+
+For every move from a donor to a vertex with $\mu=-1$ subtract $1/6$ from its score, and add $1/6$ for the reverse direction. Donors lose at most $12/6=2$, and degree-eleven donors lose at most $11/6$, retaining a strictly positive sum. A vertex with $\mu=-1$ and $m=0$ has at least six available donor neighbours, since at most two neighbours are marked. It gains at least one. All states with $m>0$ have strictly positive adjusted sum, and every other state has nonnegative adjusted sum.
+
+If an edge of $H[A]$ leaves $T$, its endpoint in $T$ gives a state with $m>0$. Otherwise $T$ contains a whole component of $H[A]$, hence a degree-eleven donor. Minimality supplies a state at the required site in either case. This contradicts cancellation.
+
+\sub{A simple special case}
+For $E=\varnothing$ and maximum degree twelve, it suffices that $c_x\le2$ at degree twelve and $c_x\le9$ at degree eleven. The union is connected and Euler's formula gives at least 24 vertices of degree eleven.
+\newpage
+\titleline{Theorem 2. Allowing moves at degree 13}
+Here $E=\varnothing$. We allow a third degree and count moves directly through the vertices of degree thirteen. For $x$ of degree eleven or twelve write
+\begin{itemize}
+\item $h_x$ for its number of degree-thirteen neighbours,
+\item $k_x$ for the number of positions in its two cyclic lists for which either the occupying vertex has degree thirteen or the two flanking vertices are adjacent in $H$, counting the union of these conditions.
+\end{itemize}
+
+\result{\textbf{Recolouring criterion.} Assume $\Delta(H)\le13$, each vertex of degree thirteen has at most one neighbour of degree thirteen, and
+\[
+       k_x+h_x\le
+          \begin{cases}
+           10 & d(x)=11,\\
+            2 & d(x)=12 .
+          \end{cases}
+\]
+Then $H$ is eleven-colourable. In particular, deleting any degree-eleven centre leaves a graph admitting an eleven-colouring with a repetition on its two rims.}
+
+\sub{Proof}
+Take a minimal failure $T$ and the same $m=d(x)-d_J(x)$. For moves from a vertex of degree at most twelve to one of degree thirteen subtract one from the score. Add one on the reverse move.
+
+For $d(x)\le12$ we have $r_0=m+b$ and may use $c=k_x$ in (2). At degree eleven there are no marks or missing neighbours, so the adjusted sum is at least $11-k_x-h_x\ge1$. At degree twelve with $m=0$ it is at least $2-k_x-h_x\ge0$. With $m=1$ it is at least $9-k_x-h_x>0$.
+
+At degree thirteen we use only (1). At least $13-m-b-1$ available neighbours have degree at most twelve. The adjusted sum is at least $12-m-3b$.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{rrrr}
+\toprule
+Missing $m$ & Residual degree & Maximum $b$ & Lower bound\\
+\midrule
+0&13&4&0\\
+1&12&2&5\\
+2&11&0&10\\
+\bottomrule
+\end{tabular}
+\end{center}
+If $T$ is proper, connectedness gives a state with a missing neighbour. Otherwise the average degree $12-24/|V(H)|$ and the minimum degree eleven give a state of degree eleven. Either way cancellation fails, proving the criterion.
+
+\sub{Limitation}
+The requirement at degree twelve can fail if a vertex sees two vertices of degree thirteen, or if several of its incident edges have adjacent facial opposites. The two-ring degree test in the earlier note controls one centre at a time. It does not imply these bounds elsewhere.
+\newpage
+\titleline{Examples with unbounded maximum degree}
+For each $m\ge8$ we construct a pair of triangulations for which Theorem 1 lets us prescribe the colours of two vertices of degree $m+6$. The other vertices have degree eleven or twelve. The construction demonstrates that the extension theorem is not confined to a bounded maximum degree.
+
+\sub{Two triangulated cylinders with caps}
+Write $P(m,t)$ for $t$ parallel $m$-cycles. Join position $j$ on each cycle to positions $j$ and $j+1$ on the next, with indices modulo $m$. Cap each end with a new vertex joined to its whole end cycle. This is a sphere triangulation. The cap vertices have degree $m$, the end cycles degree five and the interior cycles degree six. For circumference at least five the two vertices opposite each edge are nonadjacent. This follows from the annular drawing, or by observing that all triangles are facial.
+
+Use $P=P(m,450)$ and $Q=P(5,90m)$. Each has $n=450m+2$ vertices. We relabel $Q$ so that no pair has distance at most two in both layers, no degree-five sites coincide, and the two caps of $P$ are mapped to sites of degree six at distance at least four in $Q$.
+
+\sub{Packing by exchanges}
+Let $P^2,Q^2$ join distinct vertices at distance at most two. Their respective maximum degrees are at most $6m$ and 36. For $P$, at a cap the bound follows by summing degrees of its $m$ neighbours. Elsewhere there are at most six neighbours each of degree at most $m$.
+
+Fix the images of the two caps on interior rings of $Q$ twelve rings apart and complete any bijection $f$. Any violation has an unfixed endpoint $u$. Exchange its image with that of an unfixed vertex $w$ outside the closed $P^2$ neighbourhood of $u$. This initial exclusion removes at most $6m+3$ choices. To avoid new conflicts at $u$, exclude at most $6m\cdot36$ choices whose images lie near an image of a neighbour in $P^2$. At $w$, exclude at most $36\cdot6m$ choices by reversing the roles. Avoiding new degree-five coincidences costs at most $12+2m$ more choices. The total $440m+15$ is less than $n$. The exchange removes all violations at $u$ and creates none. Iterate until there are no violations.
+
+\sub{Checking the test}
+Take the two caps of $P$ as $E$. No flanking pair is adjacent across layers, by the distance condition. Each degree-eleven site is a donor even if both caps are neighbours. Any degree-twelve vertex touching a cap must do so in $Q$, since its degree in $P$ is six. It meets only one cap. Such a vertex $x$ has $\mu_x=-1$. Among its neighbours at most two other degree-twelve sites can touch the same cap in $Q$. They must be consecutive to $x$ around the cap, since the $Q$-neighbours of a cap are pairwise at distance at most two in $Q$ and hence independent in $P$. At most one neighbour of $x$ can touch the other cap in $Q$, by the separation of the caps and the same distance condition in $P$. This leaves at least $12-1-2-1=8$ donors. The graph on the remaining vertices is connected via $P$ and contains the degree-eleven end cycles, proving the claim.
+\newpage
+\titleline{Two exact tests of the method}
+The input graphs, rotations obtained from their triangulations, and colourings can be reconstructed from the package. The graph labels and colour labels below start at zero. The first graph is from the preceding research note. The second was built to test the limit of freezing high-degree vertices.
+\begin{center}
+\renewcommand{\arraystretch}{1.27}
+\begin{tabular}{lrr}
+\toprule
+ & First graph & Second graph\\
+\midrule
+Vertices & 162 & 642\\
+Edges & 960 & 3840\\
+Degree eleven & 24 & 189\\
+Degree twelve & 138 & 288\\
+Degree thirteen & 0 & 165\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{A repair by moving the blank}
+Both graphs are unions of two disjoint triangulations. In both, vertex 0 has a five-cycle and a six-cycle of neighbours, all of degree twelve, with no other edges among them. A supplied eleven-colouring leaves 0 uncoloured. In the 162-vertex graph both tests apply. Move colour 5 from 20 to 0, colour 8 from 23 to 20, and fill 23 with 5.
+
+\sub{A counterexample to freezing all high vertices}
+In the 642-vertex graph every neighbour of either cycle outside the two cycles and the centre has degree thirteen. There are 84 such vertices. The construction starts with two permuted subdivided icosahedra. For each of those 84 sites, a diagonal flip in one layer raises its degree from twelve to thirteen. The flips use disjoint quadruples of vertices, and every inserted diagonal was absent in both layers.
+
+Fix the colours of the degree-thirteen vertices as given in the supplied colouring. Even if every other vertex may change, the two cycles have only the following lists, or subsets of them. With positions indexed cyclically, each position may take its own label or the next label in the same row.
+\[
+               (0,1,2,3,4),\qquad (5,6,7,8,9,10).
+\]
+Taking the next label anywhere forces that choice around the cycle. Hence all four combined assignments use eleven colours, so none permits colouring the centre. This is an obstruction with a proper colouring of the punctured graph already in hand.
+
+\result{Allowing just one degree-thirteen vertex to change suffices. Move colour 5 from 101 to 0, colour 3 from 42 to 101, and fill 42 with 7. The last vertex is the only degree-thirteen vertex changed.}
+
+Both graphs also have explicit proper seven-colourings. Neither is a counterexample to eleven-colourability. The missing general step is to control moves when several high-degree or locally constrained vertices occur together, including in completions with shared edges. Pages 8--10 give further tests and a limitation.
+\newpage
+\titleline{A count independent of neighbour degrees}
+The proof on page 3 cut a run whenever an internal vertex had degree at least thirteen. We can instead keep these vertices, using a weaker bound per run. This is useful when several large degrees occur together. Keep the cut at any internal position whose flanks are adjacent.
+
+\sub{A second path bound}
+On a path of $e$ edges with all positions available and no adjacent flanks at internal positions, full edges cannot meet. Between two full edges separated by just one edge, the separating edge is doubly omitted. In the ordered list of full edges, group consecutive full edges together when they are separated by just one edge, continuing transitively. A group of $t$ full edges has at least $t-1$ doubly omitted intervening edges. Consequently it saves at most one omission compared with one omission per edge.
+
+The first full edges of successive groups start at least three edges apart. Therefore at most $\lceil e/3\rceil$ groups occur, so the path contributes at least $e-\lceil e/3\rceil\ge(2e-2)/3$ omissions. In a cycle at most $e/3$ net omissions can be saved, by cyclic spacing. If all full edges alternate with single intervening edges around the cycle, their savings are entirely cancelled. An intact cycle therefore contributes at least $2e/3$.
+
+With $r_0$ unavailable positions as on page 3, let $c$ count positions with adjacent flanks, including those of high degree only when their flanks are adjacent. There are at least $d(x)-2r_0$ available edges and at most $r_0+c$ path pieces. This yields
+\[
+       g(s)\ \ge\ \left\lceil\frac{2(d(x)-3r_0-c)}3\right\rceil-2b. \tag{3}
+\]
+
+\sub{Another eleven-colour class}
+Assume $11\le d(x)\le13$ throughout. Suppose at degree eleven there are no positions with adjacent flanks and at most seven degree-thirteen neighbours. At degree twelve allow at most one position with adjacent flanks, with \emph{no} restriction on the number of neighbours of degree thirteen. At degree thirteen require no positions with adjacent flanks and at least eleven degree-eleven neighbours. Then $H$ is eleven-colourable.
+
+Indeed take $E=\varnothing$ and subtract one for each move from a degree-eleven site to a degree-thirteen site, adding one on the reverse. At degree eleven (3) gives at least eight before transfers. At degree twelve it gives at least zero when $m=0$ and is strictly positive for $m=1$. At degree thirteen with $m=0$, (3) gives at least $9-4b\ge-7$ and at least $11-b\ge7$ moves receive one. At degree thirteen with $m=1$ or 2, use $r_0=m+b$ and $b\le2(2-m)$ in (3) for a strictly positive bound. The same cancellation argument applies. This class and Theorem 2 have different hypotheses.
+\newpage
+\titleline{A test allowing shared edges}
+Now take the simple union $H$ of \emph{any} two triangulations on the same vertices, with $\delta(H)\ge11$. Take $E=\varnothing$. The score of a directed move counts both incident faces in \emph{each} layer containing its edge, with multiplicity. The reverse move still cancels it exactly. Neighbour marks are based on distinct neighbours in $J$.
+
+At a vertex $x$, write $d=d_H(x)$, $s=d_1(x)+d_2(x)$ and $j=s-d$. Let $c$ count positions with adjacent flanks and $k$ count positions with adjacent flanks or with occupant of degree at least thirteen. Count positions in both lists, including repetitions. Consider every $0\le m\le d-11$ and let
+\[
+ t=2(d-m-11),\qquad B=\begin{cases}0&t=0,\\t+j&t>0,\end{cases}
+ \qquad R=m+t+j .
+\]
+In a state with $m$ missing neighbours there are at most $t$ distinct marked neighbours, at most $B$ marked positions and at most $R$ unavailable positions. Each list individually has distinct vertices, so the arguments on paths still hold. Negative contributions cost at most two per marked position. Equations (1)--(3) give a lower bound on the unadjusted score,
+\[
+ L_x(m)=\max\left\{-2B,\ s-3R-k-2B,\
+             \left\lceil 2(s-3R-c)/3\right\rceil-2B\right\}.
+\]
+\result{\textbf{Sufficient test.} Assign numbers $p(x,y)=-p(y,x)$ to the directed edges. For each $x,m$ require
+\[
+             L_x(m)+\sum_{y\in N_H(x)\setminus Z}p(x,y)\ \ge\ 0
+\]
+for every $Z\subseteq N_H(x)$ with $|Z|\le m+t$. Require strict inequality whenever $m>0$, and for at least one vertex at $m=0$ for every allowed $Z$. Then $H$ is eleven-colourable.}
+
+To prove this, use the actual set of missing or marked neighbours as $Z$. A proper minimal failure has a boundary vertex, and a failure on the entire graph contains the designated strict vertex. Page 2 applies. For fixed transfers the worst $Z$ simply removes the largest positive transfers, up to the allowed number.
+
+\sub{An exact check with overlap}
+In layer one of the 162-vertex example flip the edge $12$--$47$ to $46$--$147$. The new edge also occurs in layer two. The simple union loses the old edge. Both shared endpoints have $L_x(0)=-2$. Each receives one unit per move to any of the four degree-eleven neighbours selected for it in the checker, with opposite transfers at the other ends. The checker verifies all inequalities. This modified graph is a subgraph of the original, so its purpose is to test the multiplicity calculation. The next page shows that these inequalities cannot always be met.
+\newpage
+\titleline{An exact limit of the score test}
+There is a way to rule out \emph{every} choice of the numbers $p(x,y)$ in the page 9 test on the 642-vertex example. The obstruction uses only the inequalities for $m=0$. It applies to the stated sufficient test, which considers more sets $Z$ than may occur in genuine colourings.
+
+\sub{Averaging the transfer inequalities}
+For each vertex $x$ write $d=d(x)$ and take the average of its inequalities over all subsets $Z$ of exactly $t=2(d-11)$ neighbours. Each neighbour is retained in a proportion $(d-t)/d$ of these subsets. Thus any solution of the test would give
+\[
+          L_x(0)+\frac{22-d}{d}\sum_{y\in N_H(x)}p(x,y)\ge0.
+\]
+All degrees in the example are below 22. Multiply each inequality by $d/(22-d)$ and sum. Each transfer occurs twice with opposite signs, so a necessary condition is
+\[
+                     \sum_x\frac{d(x)}{22-d(x)}L_x(0)\ge0.
+\]
+The exact face counts in the example, recomputed from the two subdivisions, permutation and flips, give the following totals.
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{rrrr}
+\toprule
+Degree & Vertex count & Sum of $L_x(0)$ & Multiplier\\
+\midrule
+11 & 189 & 1515 & $1$\\
+12 & 288 & 74 & $6/5$\\
+13 & 165 & $-1172$ & $13/9$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The necessary sum is $1515+(6/5)\cdot74-(13/9)\cdot1172=-4009/45<0$.
+
+\result{\textbf{Consequence.} No choice of fixed antisymmetric transfers can make the inequalities on page 9 pass on this input. Yet the actual colouring is repaired in two moves. The loss occurs in the sufficient test. The calculation says nothing against the universal eleven-colour conjecture.}
+
+\sub{The next proof obligation}
+The test replaces actual colour patterns by the number of unavailable neighbours. It even permits the adverse set at each vertex to be chosen independently of neighbouring states. In a real state two blocked neighbours of a degree-twelve hole must share a colour and must be nonadjacent. After a move the changed colour at the old hole further constrains the next blocked set. A sharper count could track such restrictions or use a different recolouring operation. The computation above gives a specific instance on which to test any proposed improvement.
+\end{document}

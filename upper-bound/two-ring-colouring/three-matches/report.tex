@@ -1,0 +1,197 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=23mm,bottom=23mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,tikz,fancyhdr,hyperref}
+\definecolor{navy}{HTML}{123251}
+\definecolor{teal}{HTML}{006F65}
+\definecolor{pale}{HTML}{EFF6F5}
+\definecolor{rust}{HTML}{B75527}
+\hypersetup{colorlinks=true,urlcolor=teal,pdftitle={Earth--Moon. Three matches and occupied faces},pdfauthor={Research note}}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\sffamily\bfseries\color{navy} EARTH--MOON\quad / \quad COLOURING}
+\rhead{\small\sffamily\color{teal} RESEARCH NOTE\quad 14 DEC 2026}
+\lfoot{\small\sffamily\color{navy} Three matches and occupied faces}
+\rfoot{\sffamily\thepage\quad / \quad 7}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\color{navy}\fontsize{22}{26}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\result}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{\color{navy}#1}}\par\endgroup}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newcommand{\chiem}{\chi_{\mathrm{EM}}}
+\newcommand{\set}[1]{\{#1\}}
+\begin{document}
+\titleline{Three matches and occupied faces}
+\result{\textbf{Two smallest examples.} Mark four distinct vertices $a,b,c,d$ in a biplanar graph. Require exactly one of $a=b$, $b=c$, $c=d$ in each nine-colouring, with each choice possible. Here equality means equality of colours. The minimum order is 13. Up to relabelling and path reversal there are exactly two solutions at this order, each with 66 edges.}
+
+A biplanar graph has an edge partition into two planar layers on the same vertices. The Earth--Moon problem asks for the greatest number of colours one can need. The strategy here is to force incompatible choices in two parts of a graph. The two examples below each admit nine colours. The interval $9\leq\chiem\leq12$ remains open in this work.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\sffamily}]
+\foreach \x/\name/\n in {0/1011/3,7.7/1101/4}{
+\begin{scope}[shift={(\x,0)}]
+\node[font=\sffamily\large\bfseries,text=navy] at (0,0.8) {Block \name};
+\foreach \i/\letter in {0/a,1/b,2/c,3/d}{
+\node[circle,fill=navy,inner sep=0pt,minimum size=7mm,text=white] (\letter) at (1.55*\i-2.325,0) {$\letter$};}
+\foreach \u/\v/\m in {a/b/2,b/c/\n,c/d/2}{
+\draw[thick,rust,densely dashed] (\u)--node[below=4pt,text=rust] {\m} (\v);}
+\end{scope}}
+\end{tikzpicture}
+
+\small Dashed lines mark the three tested nonedges. Each number counts the colour partitions choosing that match, up to renaming colours. The totals are seven and eight.
+\end{center}
+
+\sub{A restriction on assemblies of arbitrary size}
+Let $X$ be the 15-vertex block from the previous two-pair classification. The earlier 13-vertex block $E$ is 1011. In a biplanar graph of \emph{minimum order} without a nine-colouring, take any nonempty collection of distinct copies of $X$, 1011 and 1101. Let $b$ of those copies have one of the six recorded attachments on page 6. Then
+\[
+\boxed{\ \text{vertices outside the union of the copies}\ \geq\ 4+2b.\ }
+\]
+This permits arbitrary extra edges between copies and arbitrary extra vertices. It is a necessary condition for a smallest counterexample. In a larger graph, passing to a smallest obstruction may break the blocks.
+
+\sub{Where the six cases stand}
+At each recorded attachment, one layer must use at least six different faces of the block to reach the exterior. Each connected component of the exterior, using both layers together, needs at least 13 vertices. Rows 1 and 3 need at least 14 exterior vertices in total. These conditions leave all six cases open. The companion archive supplies the finite checks.
+
+\sub{How the three matches enter the search}
+In row 9 the path is $0,5,6,4$ in $E$. In row 10 it is $3,6,5,7$. Trying to replace $E$ by a smaller graph that still offers all three choices cannot work. The classification leaves open replacements that permit fewer choices or identify terminals. Rows 1, 2, 3 and 6 use two disjoint pairs on $X$.
+\newpage
+\titleline{The critical graph behind three matches}
+Let $H$ satisfy the first box on page 1 and have order at most 13. All three tested pairs are nonedges. Add $ab,bc,cd$ and take an inclusion-minimal subgraph $F$ without a nine-colouring. It is 10-critical. Deleting any vertex permits nine colours and the deleted vertex can take a tenth. Hence its minimum degree is at least nine. Each new edge is essential because there is a colouring of $H$ choosing just that equality. With $n=|V(F)|$,
+\[
+ 10\leq n\leq13,\qquad e(F)\leq6n-9.
+\]
+The last bound applies Euler's inequality to the old graph on these vertices.
+
+\sub{Enumeration at orders 12 and 13}
+Write $p=n-10$. In the complement the maximum degree is at most $p$. Its components give join factors of $F$. Each factor is critical, since chromatic numbers add under a complete join. The defects $p_i=s_i-k_i$ of their orders and chromatic numbers sum to $p$. By Gallai's decomposition theorem, a critical factor with connected complement satisfies $s_i\ge2k_i-1$, hence $s_i\le2p_i+1$. A nonsingleton factor has defect at least two, since no nonsingleton of defect zero or one meets these conditions and is critical. Thus order 11 is impossible. There is at most one nonsingleton factor.
+
+For $p=2,3$ it suffices to generate the complement on $2p+1$ sites, padding by isolates. All remaining sites are universal in $F$. The program tries nondecreasing degree lists with at least $\binom n2-6n+9$ edges. When filling a row, later sites of the same degree and with identical previous entries can be permuted freely. Taking an initial segment of each such group as neighbours preserves completeness up to relabelling.
+
+A colouring partitions this complement into cliques. On the displayed sites the minimum must be $p+1$ and must fall after deleting any vertex or adding any missing edge there. The recursion tries every clique containing the first remaining site. A triangle with a perfect matching on the remaining sites gives an immediate rejection. Of 9 and 37 generated candidates, respectively 1 and 2 survive.
+
+\sub{The second obstruction}
+Identify $a$ with $b$ and $c$ with $d$ in $H$, suppressing duplicate edges. The two simultaneous matches are forbidden, so this quotient contains a 10-critical $J$. Let $t$ count its vertices outside $V(F)$. Their degrees require at least $9t-\binom t2$ further edges in $H$. Applying Euler on the $n+t$ original vertices gives
+\[
+                3t-\binom t2\leq 6n-9-e(F).
+\]
+For $n=12,13$ the right side is at most two and $t\leq1$, forcing $t=0$. The quotient restricted to $V(F)$ must already forbid nine colours.
+\newpage
+\titleline{From critical graphs to six matrices}
+For each retained $F$, try all ordered paths of length three up to reversal, delete their three edges, and add any subset of the original complement up to the slack $6n-9-e(F)$. The table counts cases with repetitions. The last column covers every case where the quotient fails the nine-colouring test.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ & $e(F)$ & Trials & Quotient colourable & $K_9$ in original \\
+\midrule
+12 & 61 & 75,120 & 67,150 & 7,970\\
+13 & 68 & 63,008 & 61,620 & 1,388\\
+13 & 69 & 5,973 & 5,973 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The program tests clique partitions of the quotient complement. Between classes a complement edge requires every original cross pair to be absent. For the last column it finds a vertex cover of the original complement of size at most $n-9$. The classical nonbiplanarity of $K_9$ excludes all these cases.
+
+\sub{The only remaining critical graph is $K_{10}$}
+On its vertices $H$ contains exactly $K_{10}$ minus the path edges, with 42 edges. After the two identifications this becomes $K_8$. Hence $2\le t\le3$. For $t=2$, $J$ must be $K_{10}$. Each new vertex sees the six unpaired sites and at least one endpoint from each pair. Adjacent choices of endpoints would give a $K_9$ with that vertex and the six. The only nonadjacent cross choice is $b,c$. Both new vertices therefore see $b$, forming a $K_9$ with it and the six.
+
+For $t=3$ the edge bound is tight, $42+27-3=66$. The three new vertices $R$ form a triangle and each has degree nine in $J$. No incident edge can be lost by identification or omitted by $J$. Thus each sees seven of the eight old classes. If two miss different classes, give those two vertices their respective missing colours and the third a fresh ninth colour. So the missing class is common. It must be an unpaired vertex, since otherwise $R$ together with the six unpaired vertices would form a $K_9$.
+
+\sub{A construction in thirteen labels}
+Use $0,1,2,3$ for $a,b,c,d$, and 4 through 9 for the unpaired vertices. Keep the old 42 edges. Add a triangle on $10,11,12$, join each of them to $4,\ldots,8$ and give each exactly one of the choices $ac,ad,bc,bd$ of two additional neighbours. Record their counts in that order. No row or column of the resulting $2\times2$ matrix can be empty, since a common endpoint, $R$ and the five would form $K_9$. Reversing the path swaps the first and last counts. This gives exactly
+\[
+ 0120,\quad0210,\quad\boxed{\color{teal}1011},\quad
+ \boxed{\color{teal}1101},\quad1110,\quad2001 .
+\]
+\newpage
+\titleline{Checking geometry and reusing faces}
+\sub{Why just two matrices survive}
+Both layers must be triangulations at 66 edges. The formula in \file{surfaces.py} assigns each edge to one layer and marks possible facial triangles. A marked face uses three edges on that layer. Each present edge needs exactly two incident faces and each vertex needs degree at least three. If three incident faces close a cycle around a vertex, no further neighbour can occur there.
+
+For any nine vertices missing one edge, there cannot be a path on one layer supplying that edge through vertices outside the nine. Restrict the other layer to the nine and contract the path to an edge on the first layer to obtain a forbidden biplanar $K_9$. The formula includes these exclusions. It fixes $03$ on the first layer by exchange of layers. Sort the interchangeable sites $4,\ldots,8$ by their layer bits to $0,1,2,3,9$. Then sort new vertices of identical type by their bits to $4,\ldots,8$. These permutations preserve the graph.
+
+The four negative cases have proofs by reverse unit propagation. For each addition the checker assumes the negation of the clause and derives a contradiction by unit propagation. Each proof ends in the empty clause. For both positive cases it checks the actual drawings against the clauses. Independently, it traces all facial walks in the supplied cyclic neighbour orders and checks connectivity and Euler characteristic two. The colouring recursion tries each available class and at most one new class. It gives the counts on page 1, so the two graphs are nonisomorphic even without markings. An explicit isomorphism sends the marked path of 1011 to $0,5,6,4$ in $E$.
+
+\sub{Replacing a block by its contact colours}
+From here on let $G$ be a minimum-order biplanar graph with no nine-colouring, if one exists. Its minimum degree is at least nine. Fix a split and one of our blocks $H$. Each layer of $H$ is a triangulation, so no extra edge inside its vertex set is possible. A face is \emph{occupied} if an edge from $H$ to the exterior enters it. All material in a face attaches to at most its three corners.
+
+Choose a nine-colouring of $H$. Give each colour used at a contact a distinct representative called a role. Replace the block by a complete graph on these roles. A sufficient certificate consists of two planar layers covering that clique. For a two-corner patch, its two roles need an edge on that layer. For three corners, require their triangle and a fresh centre joined to its three corners, a tripod. Each such request has its own centre.
+
+Replace each tripod by the drawing in the original face. A narrow disc around the star reaches the three roles in the required cyclic order up to reflection. Two-contact patches fit along an edge and single contacts at a vertex. Duplicated edges can be dropped. This also works after discarding some roles and exterior vertices. A three-corner patch then retains just the surviving contacts. Distinct corners of a face have distinct colours.
+\newpage
+\titleline{Why every block needs four faces}
+\result{In any split of $G$, each copy of $X$, 1011 or 1101 has at least four occupied faces across its two layers. No restriction on the number of contact vertices is needed.}
+When all contact roles are kept, a successful replacement is smaller than $G$. Its nine-colouring assigns different colours to the roles, so the chosen colouring of $H$ can be permuted to agree. This would colour $G$.
+
+\sub{Three requests on at most eight roles}
+Consider three labelled triangle requests, each on a specified layer. With at most eight roles there is always a certificate of the type on page 4, except for three identical triples on one layer. That exception gives $K_{3,3}$ from the three centres to the three roles.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Roles & 3 & 4 & 5 & 6 & 7 & 8 & Total\\
+\midrule
+Types up to symmetry & 2 & 5 & 11 & 12 & 8 & 3 & 41\\
+Certified drawings & 1 & 5 & 11 & 12 & 8 & 3 & 40\\
+\bottomrule
+\end{tabular}
+\end{center}
+For completeness, enumerate three unordered triples with repetitions, using every label and taking the first triple as $012$ by relabelling. Exchange layers so at most one request is on the second. Record the layer bits and the multiset of three-bit membership vectors of the labels. Minimising over request permutations and layer exchange removes precisely these symmetries. The archive checks rotations for every positive type.
+
+Requests of size below three can be padded. Add empty requests until there are three. Fill empty positions with fresh labels until eight labels have been used, then choose existing labels distinct within the triple. Only the last of nine positions can need reuse when all earlier labels were distinct. More generally reuse is needed only if the padded union would have size nine, which requires all initial incidences to be distinct. Such padding cannot create three identical triples. Remove the auxiliary vertices afterwards, keeping any needed pair edges.
+
+\sub{Choosing the colouring}
+If at most three faces are occupied, there are at most nine contact vertices. For at most eight, the role bound is automatic. If there are three full requests on one layer, the original triangles are distinct. The verified list of all nine-colourings up to permutation distinguishes any two distinct triangles by their unordered colour sets in some colouring. Choose that colouring.
+
+For nine contacts, two are nonadjacent since $K_9$ is impossible. In each block every nonedge can be made monochromatic, by the same exhaustive check. Choose such a colouring to leave at most eight roles. The three triples here are disjoint before projection. Three identical images would require three colour classes of size at least three. The checker finds at most one such class in any colouring. Thus a replacement is always available, a contradiction.
+\newpage
+\titleline{What a blocking exterior must contain}
+Use the supplied splits of $X$ and $E$. Assume every edge to the exterior leaves the block at a vertex of $S$. The layer number $L$ starts at one. Columns $M,T$ count mandatory pairs and triples on $L$. The last column is a lower bound on the total exterior order.
+\begin{center}
+\small
+\begin{tabular}{@{}rclclrrr@{}}
+\toprule
+Row & Block & $S$ & $L$ & Roles by pattern & $M$ & $T$ & Outside\\
+\midrule
+1 & $X$ & $0,1,3,4,5,9,10$ & 2 & $5,5,6$ & 12 & 2 & 14\\
+2 & $X$ & $0,1,3,4,6,13,14$ & 1 & $6,6$ & 9 & 2 & 13\\
+3 & $X$ & $0,1,4,5,7,8,9$ & 2 & $5,5,6$ & 12 & 2 & 14\\
+6 & $X$ & $0,2,4,5,7,11,12$ & 1 & $6,6$ & 9 & 2 & 13\\
+9 & $E$ & $0,4,5,6,8,9,11$ & 2 & $6,6,6$ & 9 & 1 & 13\\
+10 & $E$ & $3,5,6,7,8,9,11$ & 2 & $6,6,6$ & 9 & 1 & 13\\
+\bottomrule
+\end{tabular}
+\end{center}
+\normalsize
+Begin with all edges within $S$ on their respective layers and all faces wholly in $S$ as tripod requests. Every actual face patch is covered. For each listed mandatory pair, removing it and the triples using it permits a certified replacement for some allowed pattern. Removing a mandatory triple alone does likewise. Hence each pair must be contacted together in some face and each triple in its face. If $Y$ consists of the occupied $L$-faces wholly in $S$, then $Y$ contains the mandatory triples. All other faces cover at most one pair each. Minimising $|Y|$ plus the number of mandatory pairs uncovered by $Y$ gives six on every row.
+
+\sub{Testing just one exterior component}
+Fix a pattern and a connected component of $G-H$ that cannot be coloured compatibly. Merge equal terminals into roles, keep this component and complete the roles to a clique. The graph needs at least ten colours by permutation of colours. Take a 10-critical subgraph $J$ with $t$ retained roles and $u$ exterior vertices. Test the full requests restricted to those roles, preserving any remaining pair of a reduced triple. A positive certificate makes $J$ biplanar and smaller than $G$, impossible. Over every subset and pattern all cases without a supplied certificate have $t=5$ or 6.
+
+Even the entire compressed component graph has no $K_9$. For a proposed clique, a certified subset of roles would give a biplanar $K_9$. For each remaining subset the checker counts possible exterior vertices seeing all $t$ roles. Each needs at least two contacts per layer and a triple on at least one. Two such vertices cannot use the same original triple face on one layer, since only one side of its bounding triangle is free. Packing the permitted pairs and triples with each triple used at most once gives at most three vertices for $t=5$ and zero for $t=6$, below $9-t$.
+
+\sub{Counting the critical edges}
+Put $N=t+u$. Each layer adds at most $3u$ edges to the triangulated block. For $t=5$ equality on both layers is impossible. On one layer a component of $h$ exterior vertices with at most two retained contacts contributes at most $3h-1$ edges, by adding its two corners and their edge, using spare corners if needed. If every layer component has three retained contacts, the reduced demands of triples and their edges alone have a certificate for each remaining five-role case. Thus $e(J)\le6u+\binom t2-\mathbf1_{t=5}=6N-21$ as an upper bound. For $N=10$ this excludes $K_{10}$ and 11 is impossible. For $N=10+p$, $2\le p\le8$, Gallai's bound $2e(J)\ge9N+p(10-p)-2$ exceeds twice this cap. Hence $N\ge19$, giving $u\ge13$, or $u\ge14$ for five roles.
+\normalsize
+\newpage
+\titleline{Counting across an assembly}
+Every pattern in the table must be blocked by some component, since independent extensions can be permuted to agree with the same block colouring. Conversely each component blocks at least one pattern. Delete it, colour the smaller graph and consider its pattern on $S$. A compatible extension would colour $G$. This proves the exterior bounds and shows that each component has at least 13 vertices. Each has a pattern that only it blocks, so there are at most as many components as patterns.
+
+\sub{How copies can intersect}
+Let $m\ge1$ be the number of selected copies, counting identical subgraphs once, and let $p$ count vertices in none of them. Call those vertices uncovered. Two copies sharing $s\ge3$ vertices would require at least $6s-12$ common edges by Euler on their union. The checker enumerates every proper vertex subset of each block and finds fewer edges than this bound for each $s\ge3$. Coincident vertex sets force identical edges. If two vertices alone are shared, the second block gives a path between them on each layer, internally disjoint from the first block. By contraction and maximal planarity the edge is already in the first block on both layers, impossible.
+
+\sub{Faces containing other blocks}
+Choose an outer point on one layer. Relative to any one block, every other block lies in one face apart from a possible shared vertex, since deleting one vertex of a triangulation leaves it connected. The outer triangles bound discs with interiors disjoint or nested. Indeed their boundaries cannot cross, and meet at most at one point. Order the discs by containment to obtain a forest with $q$ roots.
+
+Each bounded face containing another block can be charged to a different immediate child. There are at most $m-q$ such faces. There are at most $m$ outer faces containing a block, or $m-1$ if $q=1$. The total is at most $2m-2$ per layer. Summing the occupied-face lower bounds over the copies gives $4m+2b$. If $c$ is the number of occupied faces containing no other block across both layers, then $c\ge4m+2b-2(2m-2)=4+2b$. Count each with its layer and block.
+
+\sub{Why these faces cost at least $c$ uncovered vertices}
+Each counted face contains an uncovered vertex. On a given layer an uncovered vertex lies in at most one such face. For nested blocks a point inside the inner disc is already in a face containing that block for the outer one. For disjoint discs a point outside both is in outer faces containing the other block. This also covers discs touching at one vertex.
+
+Let $d$ uncovered vertices occur on both layers in these faces and $s$ on just one. Inside a counted face let $h$ vertices be double occurrences and $j$ single. The sum of the degrees on that layer of the $h$ vertices is at most
+\[
+                 3(h+j)+3(h-1)=6h+3j-3.
+\]
+For $h\ge1$, the first term bounds all edges inside the face including attachments to the three corners. The second bounds the edges counted twice among the $h$ vertices by planarity. For $h=0$ the claimed bound follows from $j\ge1$. Summing and using minimum degree nine gives $9d\le12d+3s-3c$. Thus $p\ge d+s\ge c\ge4+2b$, as claimed.
+
+\small\textcolor{teal}{\textbf{Verification.}} Run \file{sh replay.sh} in the companion archive. Its README records references, data provenance and the limits of the computation. No claim of priority or independent peer review is made.
+\end{document}

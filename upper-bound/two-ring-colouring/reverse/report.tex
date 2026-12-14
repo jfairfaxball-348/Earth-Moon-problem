@@ -1,0 +1,190 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=23mm,bottom=23mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,tikz,fancyhdr,hyperref}
+\definecolor{navy}{HTML}{123251}
+\definecolor{teal}{HTML}{006F65}
+\definecolor{pale}{HTML}{EFF6F5}
+\definecolor{rust}{HTML}{B75527}
+\hypersetup{colorlinks=true,urlcolor=teal,pdftitle={The Earth--Moon problem: testing twelve colours},pdfauthor={Research note}}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\sffamily\bfseries\color{navy} EARTH--MOON\quad / \quad COLOURING}
+\rhead{\small\sffamily\color{teal} RESEARCH NOTE\quad 13 DEC 2026}
+\lfoot{\small\sffamily\color{navy} Finite certificates and two restricted theorems}
+\rfoot{\sffamily\thepage\quad / \quad 5}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\color{navy}\fontsize{22}{26}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\result}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{\color{navy}#1}}\par\endgroup}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newcommand{\chiem}{\chi_{\mathrm{EM}}}
+\newcommand{\set}[1]{\{#1\}}
+\begin{document}
+\titleline{How far can twelve colours take us?}
+\result{\textbf{Result.} In a proper twelve-colouring, every union of up to nine classes can require all its own colours even when the whole graph needs exactly nine. This happens with two edge-disjoint planar triangulations and minimum degree eleven. The general interval remains $9\leq\chiem\leq12$.}
+
+A biplanar graph is a finite simple graph whose edges split into two planar layers on the same vertices. Write $\chiem$ for the maximum chromatic number of such a graph. Every subgraph on $n\geq3$ vertices has at most $6n-12$ edges. Repeatedly removing a vertex of degree at most eleven and colouring in reverse proves the upper bound.
+
+\sub{The reverse test}
+Fix a proper colouring with twelve nonempty classes. Let $G[S]$ mean the graph induced by the vertices whose colours belong to $S$. If $\chi(G)=12$, then $\chi(G[S])=|S|$ for every $S$. Any saving would extend to the full graph by leaving the other classes alone. The constructions here have the exact profile
+\[
+             \boxed{\ \chi(G[S])=\min\{|S|,9\}\quad\text{for every nonempty }S.\ }
+\]
+\begin{center}
+\begin{tikzpicture}[x=.83cm,y=.29cm]
+\foreach \j in {3,6,9,12}{
+ \draw[black!13] (0,\j)--(12.3,\j);
+ \node[left,font=\scriptsize\sffamily] at (0,\j) {\j};}
+\draw[black!35] (0,0)--(12.35,0);
+\draw[black!35] (0,0)--(0,12.4);
+\draw[very thick,teal] (1,1)--(9,9)--(12,9);
+\draw[thick,dashed,rust] (9,9)--(12,12);
+\foreach \i in {1,...,12}{
+ \node[below,font=\scriptsize\sffamily] at (\i,0) {\i};
+ \fill[teal] (\i,{min(\i,9)}) circle (2pt);}
+\foreach \i in {10,...,12}{\fill[rust] (\i,\i) circle (2pt);}
+\node[anchor=west,font=\scriptsize\sffamily,text=rust] at (12.3,12) {Required for 12};
+\node[anchor=west,font=\scriptsize\sffamily,text=teal] at (12.3,9) {Both examples};
+\node[font=\scriptsize\sffamily,rotate=90] at (-.9,6) {Colours needed};
+\node[font=\scriptsize\sffamily] at (6,-2) {Number of original colour classes retained};
+\end{tikzpicture}
+
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Construction & Vertices & Edges & Edges per layer & $\chi$\\
+\midrule
+Disjoint tiles & 2,504 & 15,012 & 7,506 & 9\\
+Tiles sharing a vertex in pairs & 2,394 & 14,352 & 7,176 & 9\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Why all 4,095 values are certified}
+Each graph contains one copy of Sulanke's $K_6\vee C_5$ for each of the $\binom{12}{9}=220$ nine-element sets, coloured with precisely those nine colours. The clique needs six and the odd cycle needs three more. Any $s\leq9$ classes in such a copy require $s$ colours, or the copy itself could use fewer than nine. For $s\geq9$ the selected classes contain a full copy. A separate nine-colouring of the entire graph supplies the matching upper bound. Thus the first possible saving in this test occurs at ten classes.
+
+\newpage
+\titleline{The disjoint construction}
+\textbf{Tile.} Label the six clique vertices $0,\ldots,5$ and the five rim vertices in cyclic order $(7,9,6,8,10)$. Join every clique vertex to every rim vertex. The supplied planar split has four quadrilateral faces. All four boundary sets are cliques in the union.
+\[
+\begin{array}{ll}
+ A=(0,3,2,6), & B=(0,9,5,3),\\
+ C=(0,4,9,7), & D=(1,8,5,10).
+\end{array}
+\]
+A \emph{band} joins two such faces by triangulating the annulus between them without new vertices. The two boundaries run in opposite directions. Advancing one step on either boundary adds a triangle. We keep simple bands, with distinct cross edges. Two quadrilaterals give eight cross edges, and a triangle and quadrilateral give seven.
+
+\textbf{Construction.} Use 220 disjoint tiles. Connect them in one path on the first layer using $A,B$, and in a different order on the second using $C,D$. Two copies of the project's 42-vertex graph serve as end blocks common to the paths. Each has two disjoint triangular attachment faces, one per layer. The two paths share no consecutive block pair. The rotations in the certificate establish planarity independently of the construction.
+
+\begin{center}
+\begin{tikzpicture}[x=1.56cm,y=0.76cm]
+\node[anchor=east,font=\small\sffamily,text=teal] at (-.35,1.55) {Earth};
+\node[anchor=east,font=\small\sffamily,text=navy] at (-.35,0) {Moon};
+\foreach \x/\y in {1/3,2/1,3/4,4/2}{\draw[black!25,densely dashed] (\x,1.32)--(\y,.23);}
+\draw[teal,line width=1.2pt] (0,1.55)--(5,1.55);
+\draw[navy,line width=1.2pt] (0,0)--(5,0);
+\foreach \y/\c in {1.55/teal,0/navy}{
+\foreach \x/\lab in {0/L,5/R}{\node[fill=\c,rounded corners=2pt,text=white,font=\small\sffamily] at (\x,\y) {\lab};}}
+\foreach \x/\lab in {1/1,2/2,3/3,4/4}{\node[circle,draw=teal,fill=white,text=teal,font=\small\sffamily] at (\x,1.55) {\lab};}
+\foreach \x/\lab in {1/2,2/4,3/1,4/3}{\node[circle,draw=navy,fill=white,text=navy,font=\small\sffamily] at (\x,0) {\lab};}
+\end{tikzpicture}
+
+{\footnotesize\sffamily Example of the two path orders. Dashes identify copies of the same tile across layers.}
+\end{center}
+\sub{An exclusion for arbitrary numbers of tiles}
+\result{\textbf{Theorem 1.} Consider disjoint tiles with the four labelled faces above. The only external edges are bands, each using one face at each end. Each face meets at most one band. Assume the conditions below. The tiles together admit a nine-colouring.}
+\begin{enumerate}\setlength\itemsep{1pt}
+\item The contact graph on tiles is simple. Every nonempty subset of tiles has a tile with at least one face free of bands to that subset.
+\item On each face assign four integer upper bounds for its outgoing contact degrees. Each is in $1,\ldots,4$ and they sum to eight. On $A,C$ the last bound is at least three. On $D$ the bounds are $(1,3,1,3)$.
+\item A present tile-to-tile band has eight edges as above. An unused face may have any admissible bounds. When an end block is put aside its face here counts as unused.
+\end{enumerate}
+The conditions allow arbitrary choices of which layer uses each pair of faces on a tile, provided the contact conditions hold. The finite construction has the required free face by taking an endpoint in the first path. Its end bands can have their bounds padded from seven to eight.
+
+\textbf{A geometric fact about $D$.} The two degree-one sites on $D$ have different neighbours on the opposite face. The opposite degree pattern alternates one and three. Indeed, the numbers of steps on the opposite cycle at successive $D$ sites are the degrees minus one, hence $0,2,0,2$. The two single neighbours are two steps apart. Reading the same walk from the other side gives the alternating pattern. In particular an incident face with a nonalternating profile cannot face $D$.
+
+\newpage
+\titleline{The freedom to move three colours}
+Remove a tile with a free face and colour the smaller assembly first. Each choice of the rim's singleton colour defines nine independent groups, called rows. If the cyclic order from that singleton is $a,b,c,d,e$, the rows are the six clique vertices separately, $\{a\},\{b,d\},\{c,e\}$. Each row must receive one distinct colour. Its list excludes the colours of its already coloured external neighbours.
+
+\textbf{Cost.} For each row add up its degree bounds on the three other faces. This cost $f$ bounds the number of excluded colours. With the indicated singleton, the coordinatewise maxima of the nine sorted costs are as follows. The maxima may come from different profiles.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Free face & Singleton & Sorted upper bounds\\
+\midrule
+$A$ or $C$ & 9 & $0,1,2,3,3,4,5,6,7$\\
+$B$ & 7 & $1,1,2,2,3,4,5,6,7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Hall's marriage theorem now gives distinct colours. In any $s$ rows one has cost at most $9-s$, so their union has at least $s$ colours. The sole exception to this calculation is all nine rows with $B$ free. Rows $1,5$ then have forbidden sets of size at most one, disjoint by the fact about $D$ and the opposite clique. Their lists together contain all nine colours.
+
+\sub{A stronger extension property}
+Let $X$ be the four rows touching the free face $A,B$ or $C$. For \emph{any} three specified colours, a matching exists that leaves at least one of them off $X$. This is an existence claim over all matchings, and the three colours need not all be avoided at once.
+
+Suppose instead that every matching puts all three on $X$. For each such colour, forbid it on $X$ and apply Hall's theorem to the resulting failure. Some set of rows was tight before the change, with as many colours in its list union as rows. In that set, only rows of $X$ could use the specified colour. Each tight set has size at least six by the table, since $s$ tight rows must all have cost at least $9-s$.
+
+Intersect the three tight sets. Their intersection $H$ is tight and has size at least six. Indeed, two such sets intersect, and submodularity of list-union size with Hall's inequality forces both their intersection and union to be tight. Repeat for the third set.
+
+Write $s=|H|$, $h=|H\cap X|$, $j=9-s$. In a fixed perfect matching at most $4-h$ of the specified colours can occur outside $H$. Thus at least $\max(0,h-1)$ belong to its list union. Every row in $H\setminus X$ excludes those colours as well as the $j$ absent ones. A necessary condition is therefore
+\[
+ \#\{i\in X:f_i\ge j\}\ge h,\qquad
+ \#\{i\notin X:f_i\ge j+\max(0,h-1)\}\ge s-h .
+\]
+The finite check on page 4 excludes these simultaneous inequalities for all profiles.
+
+\newpage
+\titleline{Completing the induction}
+\sub{The remaining face}
+When $D$ is free, try each singleton. Sorted costs $f_1\le\cdots\le f_9$ with $f_i\le i-1$ suffice by Hall's theorem. This works for 2,483 of the 2,511 profiles. The other 28 split as follows.
+
+\textbf{One profile.} On $A,B,C$ the bounds are $(1,1,3,3),(1,2,3,2),(1,3,1,3)$. With singleton 8, the costs in row order $0,1,2,3,4,5,\{8\},\{10,9\},\{7,6\}$ are
+\[
+                         3,0,3,3,3,3,0,3,6 .
+\]
+Only the seven positive-cost rows can fail Hall, and only by all missing the same three colours. Each cost-three row would have to use its full budget of external contacts, entirely in those colours. All four sites of $B$ belong to cost-three rows. A present $B$ band touches a four-clique of distinct colours on the other side, a contradiction. An absent band also prevents full use of the budget.
+
+\textbf{Twenty-seven profiles.} The finite check picks a face $P$ among $A,B,C$ whose profile does not alternate one and three. At vertex 0 the other two faces together cost at most six. If $P$ is unused, use the ordinary extension from page 3. Otherwise, before colouring the smaller assembly, remove both this tile $x$ and the tile $y$ across $P$. Inductively colour everything else. The contact graph is simple, so the other two faces of $x$ cannot also lead to $y$.
+
+Choose three colours still available at $x$'s vertex 0 from the other faces. The face of $y$ toward $x$ cannot be $D$. Apply the stronger extension property to $y$ to keep one of the three colours off that entire face. Assign it to vertex 0 of $x$. Using singleton 9, the eight remaining row costs, ignoring $D$ and omitting row 0, pass $f_i\le i-1$ for $1\le i\le8$. Hall now works in the remaining eight colours. This proves Theorem 1, including the empty base case.
+
+\sub{The finite part of the proof}
+\file{local\_proof.py} enumerates four-tuples in $\{1,2,3,4\}^4$ of sum eight. There are 31. Restricting the last entry to at least three leaves nine for each of $A,C$. Only one is used for $D$. These $9\cdot31\cdot9\cdot1=2,511$ profiles include all possibilities under the hypotheses. The checker tests the sorted costs, every $6\le s\le9$ and $0\le h\le4$, and the three cases for $D$. Checking this finite set is independent of the number of tiles.
+
+\textbf{End blocks.} In the disjoint construction the six contact vertices of each end block are in distinct classes of a verified six-colouring. Assign its six classes distinct colours from nine. Each class loses at most four choices, and the total cost is at most 14. Only all six could fail Hall, which would require at least $6\cdot4=24$ contacts. There are no edges between end blocks.
+
+\newpage
+\titleline{An overlapping construction}
+\result{\textbf{Theorem 2.} Pair the tiles as below, with the pairs connected by a forest of $B$ bands and with at most one $D$ band per tile to another pair. With the stated degree bounds, nine colours suffice for any number of pairs.}
+
+Identify vertex 0 of each tile $x$ with vertex 0 of its mate $y$. Add the following edges in both directions between the mates, ignoring duplicates. A vertex in the left column sees the indicated vertices of the other tile.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Layer & Vertex & Neighbours in the mate\\
+\midrule
+First & 6 & $2,3,6$\\
+Second & 7 & $4,7,9$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two fans on each layer add five edges. Each tile has one remaining $B$ face with at most four contacts per site and one $D$ face with bounds $(1,3,1,3)$. The only edges between pairs come from these bands. The forest has pairs as vertices and $B$ bands as edges, without parallel edges.
+
+\textbf{Proof.} Remove a leaf pair, or an isolated pair, so that $x$ has no $B$ band to a remaining pair. Colour the rest by induction. First colour $y$, treating the common vertex as part of $y$. Use singleton 9 and pairs $\{6,10\},\{8,7\}$. Its sorted costs from $B,D$ are bounded by
+\[
+                          0,0,1,3,3,4,4,4,5 .
+\]
+These suffice by Hall. The shared vertex now has a colour and $y$'s vertices 6 and 7 have different colours. In $x$, omit row 0, use the same rim partition and the eight remaining colours. The sorted costs including the mate contacts and the $D$ band are bounded by
+\[
+                           1,1,1,1,1,2,6,6 .
+\]
+Only all eight rows could fail Hall. Rows 2 and 4 exclude at most the distinct colours of $y$'s vertices 6 and 7 respectively. Their lists cover all eight colours. This completes the induction.
+
+In the example the end blocks now meet seven sites in six classes, with at most two sites per class and at most 15 contacts in total per block. A single class loses at most eight colours. For $2\le s\le6$, failure needs $s(10-s)\ge16$ contacts. Thus both end blocks extend.
+
+\sub{Reproduction and scope}
+Use Python 3.10 or later with assertions enabled. Run \file{python verify.py}, \file{python verify.py overlap.json} and \file{python local\_proof.py}. The graph verifier checks the oriented face walks, disjoint edge sets, both colourings, the 220 induced tiles and the attachment data. The package includes the generators. The constructions use the Sulanke graph and the 42-vertex end block from the project's validation files. The two theorems apply only to the specified assemblies. No claim of external priority or general improvement follows.
+\end{document}

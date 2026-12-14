@@ -1,0 +1,12 @@
+Density, label drops, identification and aggregate counts passed.
+Rim inequality passed for 6077 placements after clique exclusions.
+Order-91 necessary rows after endpoint bounds (s, p, deficit, inside, touching):
+(35, 56, 1, 197, 337)
+(46, 45, 2, 262, 272)
+(57, 34, 3, 327, 207)
+(68, 23, 4, 392, 142)
+Order 4: 1 sphere types, minimum loss not applicable
+Order 5: 1 sphere types, minimum loss 3
+Order 6: 2 sphere types, minimum loss 3
+Order 7: 5 sphere types, minimum loss 3
+Triangulation fact passed on 3176 eligible assignments.
