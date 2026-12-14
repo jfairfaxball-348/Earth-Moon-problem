@@ -2,6 +2,8 @@
 
 Owner-invoked lower-bound researcher, not automatically a new autonomous Dot. Read [directive](../../AGENTS.md), [lower-bound programme](../README.md), [existing C research](../../research/ai-agent-c/), [Operation Critical Bridge](../../research/ai-agent-c/2026-12-08-operation-critical-bridge/README.md) and [weighted completion](../../research/ai-agent-c/2026-12-09-weighted-completion/). Check newest commits and runs before repeating a search; distinguish exact full-graph exclusions from partial split failures. Seek coordinated edge reassignments, exact geometry decisions, weighted witnesses and portable verification. Keep current code and workflows intact. New standalone work may be placed here; checkpoint active investigations in existing paths.
 
+**[Four Hajós joins resist every single-edge deletion](2026-12-14-hajos-overlap/README.md).** A biplanar 10-constructible graph now needs at least eleven joins. [Two traversals, symmetry audit and checked proofs](2026-12-14-hajos-overlap/CHECKS.md) close all 14 ordered overlap pairs left by the order-27 bound. A [lifting inequality](2026-12-14-hajos-overlap/TRANSFER.md) restricts repeated terminal cliques at any order. The first open edge-deletion case has five joins. The earlier bounds below record the stages of the proof.
+
 Latest cyclic-clause continuation: [native rings, fixed-ownership augmentation barrier and two-quiet signed extension](2026-12-09-cyclic-clauses/README.md). Complete 24/126 nonconcurrent Fano triple; scalable rings; 31/166 signed extension. Lower bound unchanged.
 
 [Vertex mergers and Hajós constructions](2026-12-12-nonedge-mergers/README.md). All 271 S025 parents and seven 38-vertex parents resist every single independent-class collapse.
