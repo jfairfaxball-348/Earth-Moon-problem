@@ -16,6 +16,13 @@ Every gate is an actual possible choice, as shown by explicit
 ordinary nine-colourings. The given layer drawings do not
 individually accept a direct virtual common-to-gate edge.
 
+A second layer assignment of the 12/57 graph isolates one gate on
+one sheet. Its real edge to the common site can then be installed
+on that sheet, giving a native **12/58 held driver**. Exactly the
+other three choices remain, while an explicit word before the
+edge uses the fourth. This is a physical reserve in an unconditional
+choice, not a condition on a frozen word.
+
 The separate **18/77 (35+42)** chart compresses the earlier
 shared-floor named fan and makes one of its three groups a
 single-site switch against the common probe. The other two
