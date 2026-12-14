@@ -169,7 +169,15 @@ def main():
     dock.add_argument("--limit", type=int, default=100000)
     degree = commands.add_parser("degree-nine", help="screen colour extension on two certified boards")
     degree.add_argument("target", type=Path)
+    independent = commands.add_parser("independent-nine", help="screen independent receiver banks on two exact boards")
+    independent.add_argument("target", type=Path)
     args = parser.parse_args()
+    if args.command == "independent-nine":
+        import subprocess
+        import sys
+        subprocess.run([sys.executable, str(Path(__file__).with_name("replay_independent_cover.py")),
+                        "--target", str(args.target)], check=True)
+        return
     if args.command == "degree-nine":
         import degree_nine_gate
         d = json.loads(args.target.read_text())
