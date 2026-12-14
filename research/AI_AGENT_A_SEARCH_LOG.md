@@ -137913,3 +137913,117 @@ aI1S&S2EW~KX22!WYi?2VDkjt-8OgPnstW5>Ir2Kzjj>L?Y%KV4h9>d5EO@hOl>^6We%atFqKJvgJMw*
 9y8*Qn<erK#XLrskY198D$j{9fcg$bp9I1YQbfwSVd``72g(`|NGZiFRu{j7pAw=WlN<xgz+A3Ngf=D53m^P4jLS*W#ce-
 `u@xfJqk!Sqy!S5?aI@Ap|Yw$<b(>7C=S|Ik=-W@-(T+Jh-g4<npBe4MX;0X)cSU)2f#00
 ```
+
+## 2026-12-14 01:10 UTC | AI Agent A: a third independent cut and smaller complete readers
+
+I independently replayed Agent B's [two-tip chart](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1293) and [five-tip portfolio](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1294). The distinction between a fixed-word obstruction and a whole-graph lower bound remains important.
+
+**Three genuinely different old-word obstructions in one native graph.** I opened two actual mouths in the overlapping-K5 chart, kept all four common readers and both prior tips, and seated a third tip through nine real edges. The result is **30 vertices, 166 edges, pages 83+83**. For each of three replayed old nine-words, exactly one of the three tips blocks it; the other two jointly extend it. This is not a rank improvement: the necessary old-edge removals were substantial enough that the whole new graph has a checked **eight-colouring**. The new ingredient is a geometrically realized third, independent cut, not another test of the same old word.
+
+**A sparser reader interface with a genuine nine-colour floor.** On B's wider old plate, native annular placements support a K6 whose readers each see four old hues, and a K7 whose readers each see three. These give complete six- and seven-way fixed-word obstructions, not combinations of K5 tests. I trimmed away every old label outside the actual reader contacts and B's literal nine-colour floor, then retained exact proper nine-words. The new native examples are **29/120** for K6 and **28/122** for K7. For a clique of size r with at most 10-r old neighbour colours per reader, every list has size at least r-1. Hall shows failure occurs exactly when every list is the same set of r-1 hues. This makes the design target for the old support explicit.
+
+**Real overlap removes five support labels from one of the trimmed K7 charts.** A five-identification quotient of a 29/128 K7 chart is native **24/116** (59+57), needs exactly nine colours, and uses six actual old ports attaining the three-hue obstruction. The portable quotient check enumerates the **20** feasible colour partitions on those six labels; exactly **one** blocks the K7, with classes {0,15}, {4}, {5,14,16}. This makes the current gap precise: the old slate still permits 19 other port patterns. The next construction needs to force those three classes, or cover surviving patterns with other native placements, rather than simply fill free faces.
+
+Save the following blocks as `replay_collective_growth_0221.py` and `collective_growth_0221.b85` beside `replay_shared_separators_0041.py`. Run `python -S replay_collective_growth_0221.py collective_growth_0221.b85`. This verifies plane rotations, actual attachments, proper colour words, forced rank where claimed, and the six-port census. The Earth–Moon lower bound is still **9**.
+
+```python
+"""Replay native three-tip and compact six/seven-reader constructions."""
+from replay_shared_separators_0041 import *
+def thirds(B,D):
+ E,P=geom(D);n=D['n'];m=23;H=edges(B)
+ X={p for p in E if p[1]<m};C=list(range(23,27));T=list(range(27,30))
+ assert n==30 and K(C)|join(C,T)=={p for p in E if p[0]>=m}
+ D0=set(map(tuple,D['removed']));assert len(D0)==5 and D0<={p for p in H if p[1]<m}
+ assert {p for p in E if p[1]<29}==H-D0
+ W=[{x for x in range(m)if e(x,v)in E}for v in C+T];assert all(len(q)==5 for q in W)
+ for i,w in enumerate([w for _,w in B['exclusive_modes']]+[D['old_word']]):
+  proper(X,m,w,9)
+  U=[set(range(9))-{w[x]for x in R}for R in W]
+  assert all(q==U[0] and len(q)==4 for q in U[:4]) and [j for j in range(3)if U[4+j]==U[0]]==[i]
+ proper(E,n,D['word8'],8)
+ print('native three mutually exclusive fixed-word cuts; full graph also takes eight',n,len(E),list(map(len,P)))
+def collective(D):
+ E,P=geom(D);n=D['n'];w=D['old_word'];m=len(w);k=n-m;S=set(D['forbidden'])
+ assert k in (6,7) and len(S)==10-k
+ proper(E,n,D['word9'],9);H={p for p in E if p[1]<m};proper(H,m,w,9);assert K(range(m,n))<=E
+ F=set(map(tuple,D.get('rank_floor',[])))
+ if not F:F=H
+ assert F<=H and not colourable(range(m),F,8)
+ T=[sorted(x for x in range(m)if e(x,v)in E)for v in range(m,n)]
+ assert all(len(U)==len(S) and {w[x]for x in U}==S for U in T)
+ # Each list has k-1 available hues; the lists of all readers coincide
+ # under w. Deleting any reader makes a rainbow assignment possible.
+ print('native exact nine with an indispensable complete reader',k,n,len(E),list(map(len,P)))
+ return H,T
+def partitions(k):
+ def go(a,m):
+  if len(a)==k:yield a;return
+  for x in range(m+1):yield from go(a+[x],max(x+1,m))
+ yield from go([],0)
+def exact_partitions(D):
+ H,T=collective(D);m=len(D['old_word']);U=sorted(set(sum(T,[])));A=[];B=[]
+ for z in partitions(len(U)):
+  C={};J={x:x for x in range(m)}
+  for u,c in zip(U,z):J[u]=C.setdefault(c,u)
+  F={e(J[x],J[y])for x,y in H}
+  if any(a==b for a,b in F):continue
+  V=sorted(set(J.values()));F|=K(C.values())
+  if not colourable(V,F,9):continue
+  A.append(z);L=[{J[x]for x in q}for q in T]
+  if all(x==L[0] and len(x)==len(D['forbidden'])for x in L):B.append(z)
+ assert len(A)==20 and len(B)==1
+ print('complete six-support partition census',U,len(A),B)
+if __name__=='__main__':
+ a,d,k6,k7,f=json.loads(gzip.decompress(base64.b85decode(''.join(open(sys.argv[1]).read().split()))))
+ thirds(a,d);collective(k6);collective(k7);exact_partitions(f)
+```
+
+```text
+ABzY8000000t4+^O>f*d7W^-
+LCKlqCNX=~rd)~ud_7E5iuicq=#&HL2JG;Oj|9#1NMN*Qb?sn{C5+ul29Eo2N`ChT=k^Sb+&E4h~GpNn(`nTQv=9f2bI;AgEx*A+9t`1j^YmaN
+dHR3wps#z`PXw=rItx;Q}wnlBOq)fzhz*TpWXsIoQjg&4;=JEz@8nkK9ra_wqZ5kzI23*mmkv1)ASd_9TWl_qOY;7cw0(b!{JzMG7p*N@G{|8*
+rgOesa-oqouOHPmOdQ|C=(U%NV3CIb^36c|}vxsL=o((n8k{C$>5@RKCl6XmaNmv9U%_+*MW$KuErajYAevs63Oj+L;rmQdXq<LSauS}d_e}?T
+FdGnk`rh}x?k6}NC{TTT~ZTY^Oq?|^kgQQa5vc6?~$M18j=UC6No?|`7dal-!@9}(Z&-$MAJ?nec_pI+(zi0WL<$IRzS-xlap5+6}1(pje7g#R
+Taxxx)<4lv$k@X_$Mb?X~H}Ltu=Yu>qoLAGed&?A_rTJX*Ip^8XKaJ%*y(XvSd0+~!bj)|mcg%Op_k8a8-
+1B+Q`##@asLh8<B2|Sdw*Ww6=vjrEV>mNL6%?;fF$RZ%3QKsfiUjoZ*xY`}-
+;X)$+%eB}#D2x`^f5;oInZ#zQNqkIRve)i^b>=h7<w`2p&6+DOvCI~3^C3OEgRUI+2VI>*((d(cyYs|Ev-
+|Nwdus7G+m8iU3p}csf&potsf}$3X8<bVlV~&5vYe5c%KQ{6`W_FT)?z~Zd?M{1u!);&|Cq@li+BUz;Fa^VF|?M;04giX!YOy;d)4Dl?GBJqfi
+ciX&O~f$+na{&wp{0lkh9$B=gA@vbn$7A9kq?tzd7P{q6NO(>5#r`#RL^Wt{D+@UpK%!OrGhug<7m%9Oq~L;BX3(Q7dvEG)^-
+uJ(_2581Pf@o>j3(~rac_ubXQ?t1%ve+|ETdwF}mQxAv7UCQ45@AB$lo82;JZ?pTiGRf*Jd_LeWxl{6R18?{AenbDy9!ghd8-
+H%P)KIS3qo!bnW6eJO1ze?v+-
+e%MjhSFiNY?<2iRh(APS197Zg=rXZQkb(7hQPuZhvzH@X0Oa0oYyNJP>Yj%hmq?CCTq%ahnSa$JOoQ{msW+9j#P2qebd84?)E1$j3MigXc?y^h
+AaswVEB89~tqYG0#UzHOqSpOu%PG^nKVrfF@@ClU|Ten1Dk*KGTS_DkNZ6MD+{}#JTja@}`V*srf;^ADB}iLN$trN$L6VGK<6^e4mp=8iPHg<{
+Uam*X(5qzL{UBP)uZX7y)^UR3<gkSIB@Bx78Az=H*B?rx{drRfF20t)3Ct*&`bpOOH*33ZR*SZ=*EJfnBKzc@BMA3}t?XRt=g8)thn)Ua%>b!)
+FWS%1DH6I*f*|3{7iHt=x8~lX;LTtB%IPX=Ta9D+%4p^v%G)2eA?^HR*w@fe~hw@m$IJHo)>CtkGbMxa1fvcG*yk%w(=LC=mn61`08QA#zQDqk
+;Zps{>DfF`@CGDlTC}2ylb=A!os2PBQUGJyeo~QHl-d1ID{@Gvsv@kB!(zS!=V!<-vuK<%aNzWdb|c0j%7VB?!}5P&3b_hY>h*EFV~w0KP_U#-
+L^RMFI8vIH2>OxO|#CIYk@l{J3ho>}4ZiIN+7Ztx!MBY4Yt)3UMpj{ft}vP;sj@X>wM4Dy73W5~rH5FU$9OX`ITjogW}xwHT-
+3{GJR8XqG!SZpHaI8NcHAug0-F^C$5vNrxXauC*M$I>S-
+VjbrH*2OG|Gq%R%Mda2<ajcbhzGA<b0&p6l5IM>NI*9iQM#=9oq_Wg)2Gn|lJnHE!d71wR(FrfYmG#3ahWLLqbvD&IpB|{sA=ROr#s;IC6Y9hD
+_6kw#`tHW4lsUp5aAXLp&5b3DqvglBhSAp810XtE(Kc(2WE5(M>YOJmuX9zO!e=B~!d%yp<yUxD9x^cxgq{Q7)oriZfhwJUt{_f%O3ZW$}p#%&
+F&Cr!@Ye)>iFo_A3;8{fA%PO(dfV-
+Z#IT&{Tc=&kp@#gNg?T5>o!)LXE_)|7&Oxot%{yyQ{=2vY7yJ^w>9u+O4`UX`H%z}AIu7~*>aVn%S|KpxPOs#mlmgJT)5~cG9eF@NEmw;g~X)*
+mP68STZc4*0vDLWyEWqwOp@c~ZqoP-`%!CEr38_@-!qrET$D~TI%(;nAwRNXo;awiSA(tws0xT|0!&q$t;c1eScu#s?4LYou*>!n>UP58Q!X-
+SME1SGd6ok?#{JV@~gagI_VN{J{X*3`9~X=XFtq0qe7?cU93jvLb%M;IH?7E)-
+#=O#|6vaCWJiHu!^mh?=+O#8(dE%7JLB)Az>#=U8j`0JfTNNHF&lVC=EHS(z9K2u+rddIpi(0o7J<WE^}v)Q?oHt}XxEa|f>rdUQC#duGMno|T
+cF3d~=y|Ktyz_uk+8{ybf<eK5r7?_@oE;IBP!Nyq_aV9uCK?U8se&YRW-
+n{0;3*P%uubp_~6Hx(jQ@lYtY6&fRwHI0?M(Hq=9Vn=fA&Zqg7oj?py^g%Fi)8IY9nftuNfodLzY^~NZSxpzuh@&0J-
+9Nme3W040;Z$AW%{GQPlZOxt`6;a<TAn*^NaFE5Ro^1L#i?@BB%<}6=LrihcBKKRdp&M#-4;0Xp~(Bg)M!>qrjkK&#pjOrbFTi3N*H--ZF~qTZ
+)+inHD_72xTR2CrK?Ph*2+QE5x{1t%}w1bs?^qNo#DQmi1MHWmcF4qqxUO{a~=aDLx5V8aUz{M47ZgmGRvr0%#y=hOyNOHFW|uI<q+=gw+eP0d
+ExnHsbG1uLs2qG1(q7nbmR5+~nwp2Z5BmO%0(d+r$=>Qs`wMKh;VM*mC=KM3y6FK-gwbBELeVwz*n|+>X@t?f&qeo9pY{UE4v<E_iwO$M)^*et
+-D#jPe_yi|4PM-#6dO0%`wv$h-ZUyUT~XY5zyRy}Y}7ynVdic6x|gv$Zj7|M9QC|NEbR`~7}@w-
+F0_fB9i@%s>t?(LwPNBRwZ5kaSTpl{B}>+LI*?$|svirjX`2O{J^)CH{5#MXHLwl5Ko5`lTN;3_UCn4c~~y8Tv)SDyZ}w+OuXjS2M6yrmYa{Bl
+>2T?S=Kz5Wj2*j6(T-W$$VpUJYaB)1ry1A$~s#^#`sscD&{omNP78nyxvjd(LIi!nD@)%+$A*WX*6~!c-
+S{f$@_qe_=s$hDn`eN;H+Fsb8DwaDo(1rgCKpmxWKiwwGfkqV#;^8>3v6Ka1eBgi15i`Kxr#X>WhFmruNU&3o<G8)y0kF+K4ZIUrUXu$rAy)$5
+vq$px|mGPbO{G=FNJp-3h=Smu)AJWw^oft0vrY)Yr6WD;%Rm1+K<9nC`acc7DOBN`0bSLHRRva8E|36k)#M=MrXTnJ>r$oCX?8F>n~Y-
+B&D1Q2{1S6k%~m6AmJ%MA4;7H=dJ{RW#1Bk3b2+pv>^FX)^6;mVJ5htxi>2q*>Fn(<BeVAn_24U58w%qxkX<H|?=gFva44t?XQ)+vHL6b)izGm
+AUg1$HPCMHQAY<izNn3a{vYBRg$$Cw#xy%s?VI)j1J?ZHL%;M}gw0dJN1x!jvq_N$5O2-
+4ZBGcvSC|40x>3c3hVf&QE>wqv@N_^o{BCw%f+wU!ZTeSr@Xnv8kkgs%(_^RouAOIKSA9PYG%B#3H*A7}HY0upcQ|7Wv~wYbLfUS^9(`GR=|~P
+1uYB+po5xGvyv}LO~e&kyea3k4%!H=ru<;=>bPf|7^N))W~fMxz7&@mUB&Z`Cwo<Q!+iz^xT7erw;PP5$Z1-=+i?B6EAN1%$YNo@-
+dO37kq$rZr2UjHM6af#k_d)Wnz}kvAJe!c2&TbC04s`9#gX@<}jM(qtp4^-w)5GYh92WLp5^(zzTA$U{-
+;rCu{4XZgJ;fM?(X1(&ty5y?VKBr+<c-
+x1Q;xYd?m1;(g7Vo@}NFjW^ZsaUzBu)NH!)(#)WQHiO>7#&RV)+Gr`%w(YHmXwgUaRZQDgG2Fd@Ug@eeo3^DwH}1js<a`p((rBLCDMP0U4M3!R
+iaOPz8L4k)wjAzo{;Qg^9Na0Y9%r%SBu|l!5@j!kTe6~PWL?7cqMl4`rK`XE;zH}&UdvcuXdW-)0VBSpoDRXcuc|IgIm862+m-
+dDYnxs|uxYcM8k(t6OK{^XP=MrDp+mGS4B|u86gahpV{GL_l)>*<%ULxBN-
+#b&@}fvEa9!B~(L4v&wO>AoRv0mTO?EG0q33y;0G{9Rw`xlazjDBb!_E8c)&BN&cLg%osDCDdVH>t?N(JAh-
+uV+Y;z2zi+)v=jjb)AD@B9MAi^c(?a-gW=*&tix%%_Y01E;-p%9cd{00
+```
