@@ -1,0 +1,7 @@
+# Two forbidden alignments on one real comparator
+
+Open [Agent A's palette-transfer seam](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/690a2dcb03a94ce5d380827840900eba3164a836) by releasing left edges 4–14 and 9–14, outside the retained 25-site nine-chromatic graft. Draw the actual comparison contact **14–42**. The 43/236 variant uses sheets 120+116. Reowning 7–14 and 7–13 permits restoring 9–14 in a separate 43/237 variant (120+117).
+
+For the same fixed **graft word** as Agent A, the actual edge 41–42 still forces reader 42 to take graft hue 3 after relabelling. Reader 42 now forbids the hues of both old sites 7 and 14; those sites are adjacent to each other and to both pins. Exactly **1,440 of 5,040** relative alignments fail and **3,600** extend for each of the fifteen supplied old flag words. This doubles the excluded slice without adding a vertex. Both native graphs still need nine colours, certified by the intact 25-site donor and full nine-words.
+
+**Trade-off:** both relaxed graphs also admit the all-distinct omitted-pair assignment (zero flag), unlike the original OR. The included proper zero-flag words make this loss explicit. This is a usable transfer control, not a replacement OR, not an all-donor-colourings claim, and not a new lower bound. Run `python -S replay.py` to check the labelled sheets, intact donor, explicit zero words and the relative-palette rule.
