@@ -2,7 +2,7 @@
 
 The target is to colour every finite simple union of two planar graphs with eleven colours. **The interval remains 9 through 12.** A graph that *requires* twelve colours has chromatic number twelve. A displayed twelve-colouring alone gives only an upper bound on that graph.
 
-Start with [Moving the uncoloured vertex](moving-vertex/report.pdf) for the current approach. It gives sufficient conditions valid at arbitrary order. The 642-vertex example on pages 7 and 10 defeats two proof attempts even though it admits seven colours. One attempted proof freezes all vertices of degree thirteen. The other replaces the neighbours sharing a colour by a set chosen solely by size. The next question is how much the actual colour constraints recover.
+Start with [Moving the uncoloured vertex](moving-vertex/report.pdf) for the current approach. It gives sufficient conditions valid at arbitrary order. The 642-vertex example on pages 7 and 10 defeats two proof attempts even though it admits seven colours. One attempted proof freezes all vertices of degree thirteen. The other replaces the neighbours sharing a colour by a set chosen solely by size. The [three-slide proof](slides/README.md) now repairs every one-hole eleven-colouring on that example in at most seven slides.
 
 ## Results and evidence
 
@@ -19,6 +19,10 @@ These are research drafts, with finite certificates where indicated. The origina
 | [Minimum order for twelve](twelve/README.md) | The draft proposes eleven-colourability through order 94. It supersedes the [first argument](twelve/first/). This would give a **lower** bound of 95 for a witness if one exists. Adding leaves would give unbounded orders of connected witnesses, without implying anything about the maximum order of critical ones. |
 | [Two marked faces](all-orders/README.md) | The reduction selects a degree-eleven centre after completing the two layers. The 1,408 degree multisets per ring split leave the exterior and the arrangement of neighbours open. The 162-vertex example requires an exterior change. |
 | [Moving the uncoloured vertex](moving-vertex/README.md) | Reversible moves, conditional extension theorems, a family with unbounded maximum degree, a check with a shared edge, and the 642-vertex obstruction to the coarse score inequalities. Independent of the proposed order bound. |
+
+### Bounded repairs
+
+[Seven slides suffice](slides/README.md) gives a sufficient criterion on arbitrary finite simple graphs. Both labelled examples pass, including all induced subgraphs.
 
 ### Connection to the rooted inequality cores
 
