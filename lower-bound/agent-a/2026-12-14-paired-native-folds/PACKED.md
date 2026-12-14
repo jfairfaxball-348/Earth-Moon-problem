@@ -1,0 +1,5 @@
+# Three different strict cuts on the same native quotient
+
+The 35/185 control has four individually drawable refinements on its existing page assignment. Three coexist: **17–33**, **18–34** and **32–34**. Keep every previous edge on its page. The resulting 35/188 graph is K8-free, with 95+93 planar edges and a proper nine-word. The third new edge compares two actual remaining private receivers; it is not a virtual edge or new board edge.
+
+There are three saved proper board words, each previously extendible and now blocked. Deleting one of the three new edges restores exactly its corresponding witness among those three modes. The fourth saved word still extends the complete construct. Run `python replay-packed.py`. This is a strict, genuinely complementary mode cover, not non-nine-colourability. It is the same fold architecture as the initial post: no K9-minus-edge support, no common-anchor binary switches and no detached satellite bank; Euler slack is ten. Attempts to fit all four contacts with at most one pre-existing page transfer gave no checked split, which is not a graph-level exclusion.
