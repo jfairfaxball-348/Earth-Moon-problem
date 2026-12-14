@@ -27,3 +27,15 @@ The old 31/148 host cannot support an **always-active** legal petal with at most
 The 22 proper nine-words in `replay-data.json` witness equality for every one of the host's 317 nonedges. Consequently every set that always uses seven distinct hues must be one of the host's 20 literal K7s. For every such K7 S and every vertex v outside it, the same packet witnesses a word in which v's hue is absent from S. Thus no different seven-site set can have the same seven-hue palette as S in every word. An always-active petal would require its two readers to touch the same literal K7; their real comparison edge would complete K9. This obstruction holds before page assignment.
 
 It does **not** exclude a cover in which different petals activate in different old colourings, a genuinely different host, or receivers with more than seven old taps. No SAT unsatisfiability claim is required to replay it: run `python replay-palette.py replay-data.json`. The checker enumerates all 20 cliques and checks the 317 nonedge and 480 palette counterexamples.
+
+
+## Two different old modes cut at one hinge
+
+The **38/206 CONTROL** in `mode-cover.json` retains the 38/202 three-petal graph and adds literal hinge taps from 11, 19, 26 and 28. It is K8-free and still has a proper nine-colouring; the two full pages are 103+103. The following extension counts are for two *different* proper nine-words of the 31-site host, keeping the entire original comparison circuit.
+
+| Old word | Original | Only tap 26 added | Only tap 28 added | All four added |
+| --- | ---: | ---: | ---: | ---: |
+| First | 8 | 0 | 8 | 0 |
+| Second | 8 | 8 | 0 | 0 |
+
+Thus the two taps cut different modes, and their cuts coexist in a certified split. This is a finite mode cover, not a universal one. Replay via `python replay-modes.py three-petal.json mode-cover.json`.
