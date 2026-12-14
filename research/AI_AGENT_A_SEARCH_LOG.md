@@ -143915,3 +143915,72 @@ _iT7GJJ1b^q#q8XOofWfderLt(teAJlin&gS3;Mf(>N;ARQrORAT69@4W@p9hteEZ5>_Q~FGK&4};#9w
 *yFImV{TbK%A4EYAgJoZ!5bidTL$xGenkZ!IUf$Tk7<T=a?)T`)&A^FnYQOT<|)XDpR<JePc$3i>&An#z#pGIb`5TYaKSpXXwF67=+mE_
 eR}$rKn=t!MxM
 ```
+
+### Induced density rules out the single-apex targets; native three-port construction trims to 20 vertices
+
+The 17 mandatory sites induce 82 edges in each of the old bodies above. An apex adjoining all 17 creates an induced 18-vertex, 99-edge graph, exceeding the two-layer Euler cap of 96. This rules out every fixed single-apex target above, regardless of edge reassignment. It also rules out folding all three ports into one while retaining the same body and spokes.
+
+The seven other sites are unnecessary for the drawn colour rule. The surviving 17-site body has independence number at most two, so it needs all nine colours. The three separate port neighbourhoods partition that body. Four verified 20-vertex, 99-edge biplanar constructions thus preserve the exact three-port rule: the ports cannot all use the same colour, and each of the other four equality patterns is realised by a checked nine-colouring. A two-port identification is different: it has 19 vertices and 99 edges, and this Euler argument alone does not decide its planarity split.
+
+Replay: save the two blocks below and run `python -S replay_trimmed_minimum_band_1506.py trimmed_minimum_band_1506.b85 b0540_1320`, with the same base drawing verifier used above. Lower bound remains 9.
+
+```python
+"""Verify the trimmed 20-site relation and the exact induced Euler obstruction."""
+import base64,gzip,json,runpy,sys
+from itertools import combinations
+from pathlib import Path
+if __name__=='__main__':
+    q=Path(sys.argv[2]);R=runpy.run_path(str(q/'replay.py'))
+    D=json.loads(gzip.decompress(base64.b85decode(''.join(Path(sys.argv[1]).read_text().split()))))
+    for d in D:
+        H,P=R['draw'](d);n=d['n'];T=set(d['ports']);B=set(range(n))-T
+        E={f for f in H if set(f)<=B}
+        assert n==20 and len(T)==3 and len(H)==99 and len(B)==17 and len(E)==82
+        assert all(set(combinations(U,2))&E for U in combinations(sorted(B),3))
+        assert not any(set(f)<=T for f in H)
+        A=[set(v for v in B if tuple(sorted((v,u)))in H)for u in d['ports']]
+        assert set.union(*A)==B and sum(map(len,A))==17
+        assert len(E)+len(B)==99 and 99>6*18-12
+        # Thus the 17-site body requires 9 (at most 2 per hue), and
+        # any 9-colouring of the 20-site band must keep terminals from
+        # all matching. Color one of the other normalized signatures.
+        S=set()
+        for p,w in d['pattern_words']:
+            R['proper'](H,n,w,9)
+            assert tuple(w[v]for v in d['ports'])==tuple(p)
+            S.add(tuple(p))
+        assert S=={(0,0,1),(0,1,0),(0,1,1),(0,1,2)}
+        print('native exact-nine NAE',n,len(H),[len(p)for p in P],
+              'closed apex induced 18/99 > 96')
+
+```
+
+```text
+ABzY8@R=WL0{`uq&5qqR429oi)>>Gy^_N!(f}%iz?vh|SKo>>dz2Z5fEc@Emb0<OCpxwxmYmt)0L+K0k{?Dh+Pw&Fyo<4p2?bGj1@7}+k
+od4ij8_+IjBie*EqxBOX?CaUt&wS9x)5_D#*Y@!6>fMYsqD^QETF)1rZ#-
+Xl88M)DK<|LwfujZ*1sVk!1r9f3`ZJ7XOnipv?D!TRG4ms4`k6WVneJu|zF_dh@$ZTjwhL_+PGzC(!oeekjTkUG{(^3i-
+6DsGoN=U4LifbEB=$(`(H`<H!&T<^nd4_V&NR#PpXsqUws=+OvCw0o$4Xz7zAAlHI;mU$uaWi|YOk^O8f<x@pV#*mO0VxViazMSHBMdw<
+#oN~ne+)o=vsPRC3(UR7UP3^`ueM?_E5Gvk<JHtoKH2l5uZtIBd%Lny;@24WOF2#w5no_`8<Yqh-+Pg;>Td^gR&0-
+7PtLzobcf$w=J9FnzV;$I^?Hi<dA;{X=SOi%aculTxUi&$OX%Sd%Dj%p`QtSBk0!(n8Iz!eg5(S-
+AYg#Lgl2d3tgb?Q`;b}=}hC6oXA!uAg`L&)<x9hL=Kd(MAwOOq%Rk^O1DJA8RKz^D%d7A`Lo&Bz7TubP9{2$bDQDhOiu8Rkr;zn=HTTuQ
+&C=eCRlMQ|2B>GR?>;0iH>vON(Lv1D*}w-
+OP1E99{s3llX<p$Yi~4_rXF`kVNLv&AjZ1>K~{i^5FO?1VJeH`gPTlU!CB}S6@F7_^Wk>b1T1q~Fg;bkpcz@9>{L=kyhZ0#pE9smNe|og
++CQEAp8EclFi*`>m1y$-F)$Jcj!5W_FV7!q6A|YmpDX5^!h{77eH09_h!mc_etCY8?NUCgU=nQyeR=ux{P`DgW;-
+bZSl}kLRve3qwj`|$?TH{d_T-M?p*69QK{F;IqKL4OFYOksr`d2PD}5BvlYEX>i>ceJ<Ag(-(8pPALR+T4+>b+?{9_R(|C5MQ-hw#g5^?
+f(N1S|(IQ5l?Q!Wsvz7cWCYY}I;7G`=>eI~mRaZFDeC0$FXp6TTt)RZyshiH>;Vm1b++(VnQMc2jMZv_XNz&6px4A-
+PRL!DiM=8<^DT(c}I=iqaiFpnV577(}TaFzhePVjqy*HZzHh{MA&ksP{?aE$we<3hhWtwF}It5729zygDkJdbP@FkzzNwc?V(&4@N~P^c
+>9i~!&ScAE?ySHRIA3U0|*Q3d0GD*ysgkSebwh%*Lc;sqSN{D6XUQI2mDtVR;@GmOiGwxl{VwjdeEgl$^@v}Bb9ktf4H;G_MtnEECcjXq
+|>nM!^nrz{K>i6<FCS(vNKJc${-t_<-|RSp=l3yrBj!tn)IlMQ<WPk>+ClvTxGF-<2~`$&5Qs1b2|rvje(6WlLK8-
+=X*7Q~UI&(PQc#sVq1c?&EX#5qC_qS1&RTf{lSqU8c{K)A388yo*W;yjKx<zH0AsShGf`H_fIFA%4EXT+&{#Muh-
+8`)+jyGz8m)K1;#WM8k*P_JP<!kFos;&K*`*T><OdTw_I+Yrv+=PlGTTbAXc%v(nKc{IO{63ZVEQMp4zL)!ENFrgm{cR-x1FoV-ik(ii~
+6l3huY`j9Si3$mpP|=wvS`R6qgt1PtR$qV@SqmNz2o57uTKKX3u<kUaQczMruuyVh$tGEesbfIVs!%`e!BWL)M?@+XPv(ATc?xars0Unw
+vPa;-dGGzmJjcM3wK8TBat0lfVGnRdNvE#pQ?-
+IN_acq&KvM?vvC<1_XiV&xEkPtWmLyS*Q7IYhEF3D_f{tNMb#Y)FsL={KaYHx@^dQKQQEegJB!!UzqRcYrV}x^5T$y@#g%oj3IBRLe3P0
+b6aE@($R>CR&jUrC|xr;b&C7kl$Jykg?;-ou-6GzZF(A`zRCSR3pE($eW6L-
+{*&QIWcjy?YV#ne6;*HO67G5LsNZc}@g$mJ2Xv8){O@Sw8OPyRS&k8<L@6nT9SCu|cSoCtn-T(|?_bXJ)<#3U`>?29*c8)ao1#Es`CC(-
+LRsO1#9?(%lwWnwkW;y?GXtJW$w_CY+gSY1Lf2E&E5ibI&e(H{*d2t9%yGiHrrTs=->5hv-zM!#Ouj4_<i>o?ql<+Xl8s*9?#Nxvc*ku1
+hxCJf~+&8Lj>-
+>y_upA*k+j#+yZ%pg;BW3=V;UWn{tOE15uY?vgx6f0JSsaD`x^{p3YEVAhCM?PcZ2}rzJ(~PQmM>g&5siN}3f~rdajYtRpYVeQzef*v(_
+RBAG>+jxEjflhRF~2GN92Idq`g1f~Oe(P0IQNS<vlf~BfejGn!`~N~TfK}U000
+
+```
