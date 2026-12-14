@@ -44,7 +44,9 @@ def gate(d,base):
     for u in Q:
         for v in (A[u]&U)-R:R.add(v);Q.append(v)
     if R!=U:return "OUT-OF-SCOPE"
-    K=next((sorted(S)for S in cliques(A)if len(S)>=9),None)
+    # Every K9 meets the exterior, whose vertices have degree at most nine.
+    K=next((sorted((v,*S)) for v in sorted(U) for S in combinations(sorted(A[v]),8)
+            if all(x in A[y] for x,y in combinations(S,2))),None)
     if K is not None:return {"verdict":"CONTAINS_K9","clique":K}
     return {"verdict":"NINE_COLOURABLE_THEOREM","board":m,"connected_exterior_size":n-m}
 
