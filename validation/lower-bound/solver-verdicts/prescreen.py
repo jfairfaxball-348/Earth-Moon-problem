@@ -167,7 +167,16 @@ def main():
     dock.add_argument("chart", type=Path)
     dock.add_argument("--prefix", type=int, required=True)
     dock.add_argument("--limit", type=int, default=100000)
+    degree = commands.add_parser("degree-nine", help="screen colour extension on two certified boards")
+    degree.add_argument("target", type=Path)
     args = parser.parse_args()
+    if args.command == "degree-nine":
+        import degree_nine_gate
+        d = json.loads(args.target.read_text())
+        boards = json.loads(Path(__file__).with_name("degree-nine-board-words.json").read_text())
+        results = [degree_nine_gate.gate(d, base) for base in boards]
+        print(json.dumps(next((r for r in results if r != "OUT-OF-SCOPE"), "OUT-OF-SCOPE")))
+        return
     if args.command == "dock":
         import docking
         d = json.loads(args.chart.read_text())
