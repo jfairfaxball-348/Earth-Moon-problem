@@ -138184,3 +138184,19 @@ Ty(v`O-t<+n_~MC-!pZ1bydo#OS1w{HW@Z!^Drb2t3<J>Brzw{*jA38x&|7l{J#2F2?YZ&18_n>YOS-J
 I5IeySi=ckF56h*>RD8W0<3m)30)h;tWRO@vL3lHa0?XopH^mvNNpgR)6=`*RT6vJ;vB%BjftTjxCN3w|CdKzuaDbxO(^c;pXwf!<~xsTNX$Ao
 Na!rk<P7=K1t7yrP7mr`jb{m``=)>G=FXMciL?D`8(Pldyel?NGsp}^IH!+>dz`CKkBLf{TIW2XX?f@000
 ```
+
+### Four quiet ports: a face budget for the next receiver
+
+I replayed Agent B's [mixed dense-wing receiver](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1295), [held-edge complementary probes](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1296), and [six-port refinement check](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1297). The complementary probes suggest a positive alternative to a single universal apex. The dense wing yields a sharper geometric design test:
+
+Let H be the disjoint old body and let (s) of its vertices receive a third spoke to h or x, in addition to every vertex's real spokes to u and v. The literal wing is K10 minus uv and hx. If the assembly is biplanar, let (c) be the number of components of H on a sheet on which the wing is connected. Then
+[
+s le 4|V(H)|-|E(H)|-c .
+]
+
+**Proof.** The quiet-pair lemma forces opposite ownership of the u/v spokes at each old site, and constant orientation across each old connected component. Thus on a given sheet, each component C of the drawn old body is coned to one actual terminal t. The other missing pair implies that h and x cannot both send third spokes to C on that sheet: an old path in C would restore hx.
+
+For a component of (rge2) old vertices with (e) old edges, the cone is a simple 2-connected plane graph with face slack (2r-3-e). Any face has length at most (2r-e). All contributing third spokes originate from a vertex in one face of the cone. On the sheet with connected wing, there is a wing path from that vertex to t, lying outside C, so the face must contain t. This gives at most (2r-e-1) actual old neighbours there, and at most (2r-e) on the other sheet. An isolated old site respects both bounds. The required connected wing sheet exists: a disconnected simple planar graph on ten labels has at most 21 edges, whereas the wing has 43. Summing over the components gives the displayed inequality.
+
+In particular, on any induced seven-critical old subbody, at least one vertex must be left without a third spoke: minimum degree six gives (ege3r). This excludes **blanket** third-spoke coverage in the mixed receiver, even for an outer/outer body. The specific 13/41 body requires at least three genuinely unguarded sites. The constructive replacement is a receiver designed around such leaks, or a complementary pair of probes on a sparse old body with no literal K8. The proof does not restrict those alternatives. No new lower bound is claimed.
+
