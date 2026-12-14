@@ -1,0 +1,14 @@
+Two-ring placements 20529 minimum 6f+5c by exception count [150, 120, 96, 60, 38]
+Maximum charge at budgets 0 to 12 [0, 0, 0, 1, 2, 4, 6, 8, 10, 10, 10, 11, 12]
+All pairing thresholds and the single extra edge checked.
+Depth 1 order <= 88 potential >= 80 before strict step [(81, 80, 22, 5, 1, 1, 11, 0)]
+Depth 2 order <= 76 potential >= 84 before strict step []
+Depth 1 order <= 43 potential >= 68 before strict step []
+Depth 2 order <= 31 potential >= 72 before strict step []
+Third descent orders and the initial descent margins checked.
+Intersection and protected-set margins checked.
+D,W,F (2, 17, 3) maximum H 78
+D,W,F (2, 18, 4) maximum H 36
+D,W,F (3, 17, 2) maximum H 42
+D,W,F (3, 18, 3) maximum H 0
+All four boundary comparisons passed.
