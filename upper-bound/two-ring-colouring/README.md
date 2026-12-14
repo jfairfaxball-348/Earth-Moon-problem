@@ -2,7 +2,11 @@
 
 The target is to colour every finite simple union of two planar graphs with eleven colours. **The interval remains 9 through 12.** A graph that *requires* twelve colours has chromatic number twelve. A displayed twelve-colouring alone gives only an upper bound on that graph.
 
-The [latest order-bound draft](through-99/README.md) proposes eleven-colourability through order 99. A smallest witness at order 100 would have to have 588 edges. This claim needs independent mathematical review.
+The [latest addendum](through-100/README.md) proposes eleven-colourability through order 100, giving a **minimum of 101 vertices** for a hypothetical twelve-chromatic witness. The mathematical argument needs independent review. The proof uses three documents.
+
+1. [Original potential and lifting arguments](twelve/report.pdf) on pages 2–9.
+2. [Eleven colours through order 99](through-99/report.pdf), including the two-cycle calculation and the exclusion of deficit one at order 100.
+3. [Excluding order 100](through-100/report.pdf), including an arbitrary-order cut lemma and the remaining zero-deficit argument.
 
 For the all-order approach, start with [Moving the uncoloured vertex](moving-vertex/report.pdf). It gives sufficient conditions valid at arbitrary order. The 642-vertex example on pages 7 and 10 defeats two proof attempts even though it admits seven colours. One attempted proof freezes all vertices of degree thirteen. The other replaces the neighbours sharing a colour by a set chosen solely by size. The [three-slide proof](slides/README.md) now repairs every one-hole eleven-colouring on that example in at most seven slides.
 

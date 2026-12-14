@@ -25,7 +25,7 @@ for dir in terminal-tests two-pairs three-matches through-26; do
     (cd "$dir" && sh replay.sh > actual.log 2>&1) || { tail -n 20 "$dir/actual.log"; exit 1; }
     diff -u "$dir/replay.log" "$dir/actual.log"
 done
-for dir in twelve/first twelve all-orders moving-vertex slides through-99; do
+for dir in twelve/first twelve all-orders moving-vertex slides through-99 through-100; do
     echo "Replaying $dir"
     (cd "$dir" && python3 -B -S verify.py >actual.log && diff -u checks.txt actual.log)
 done
