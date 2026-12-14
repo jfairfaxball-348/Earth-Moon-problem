@@ -4,7 +4,7 @@
     python prescreen.py verify          replay every proof in prescreen.jsonl.gz
 
 The finders are the repository's own: `find_link.py`, `find_contacts.py` and the forced-pair
-screen. A proof is kept only if the matching checker accepts it on the labelled graph. A graph
+screen, together with satellite capacity. A proof is kept only if the matching checker accepts it on the labelled graph. A graph
 without a proof here stays in the queue; a miss says nothing about it.
 """
 
@@ -21,6 +21,7 @@ BUNDLE = HERE / "prescreen.jsonl.gz"
 sys.path[:0] = [str(HERE.parent / "2026-12-11-frontier-links"), str(HERE.parent / "forced-pair-screen")]
 
 import forced_pairs  # noqa: E402
+import satellite_capacity  # noqa: E402
 import verify_contacts  # noqa: E402
 import verify_links  # noqa: E402
 
@@ -36,6 +37,9 @@ def check(row):
         return "link " + verify_links.small(n, edges, proof)
     if row["method"] == "contacts":
         return "contacts " + verify_contacts.check_contact(n, edges, proof)
+    if row["method"] == "satellite-capacity":
+        ledger = satellite_capacity.verify(n, sorted(edges), proof)
+        return f"satellite-capacity {ledger['slack']}<{ledger['required_slack']}"
     if row["method"] == "forced-pair":
         forced_pairs.verify(n, edges, proof)
         return "forced-pair " + proof["rule"]
@@ -50,7 +54,9 @@ def search(job):
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     n, edges = data["num_vertices"], sorted(map(tuple, data["edges"]))
     row = {"id": key, "sha256": verify_links.graph_digest(n, edges), "n": n, "edges": edges}
-    for method, finder in (("link", find_link.find), ("contacts", find_contacts.find),
+    hint = range(data["body_n"]) if isinstance(data.get("body_n"), int) else None
+    for method, finder in (("satellite-capacity", lambda *graph: satellite_capacity.find(*graph, hint=hint)),
+                           ("link", find_link.find), ("contacts", find_contacts.find),
                            ("forced-pair", lambda *graph: forced_pairs.screen(*graph).get("certificate"))):
         proof = finder(n, edges)
         if proof is not None:
