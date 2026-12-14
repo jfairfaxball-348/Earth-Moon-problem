@@ -142389,3 +142389,103 @@ if __name__=='__main__':
     s=calc(d)
     print('strict three-way conflict in the shared-reader star:',s)
 ```
+
+## 2026-12-14 05:52 UTC — Restore nine chromaticity without reopening either old gap
+
+**Positive follow-through.** On the drawn 42/225 shared-reader board I restored the middle donor's original cut edge as an actual new seam, **6–16**, rather than either of the deleted old edges 6–8 or 34–37. This produces a certified **42/226, exactly nine-chromatic biplanar graph**, with pages 112+114. A separate 42/227 (113+114) adds 23–28 and also checks. These are distinct from the previously unsplit 42/227 target that tried to restore both old gaps. The restored edge embeds the entire middle 15/68 rank-nine donor on its real vertices; its structural lower certificate and a proper nine-colouring establish exact nine independently of SAT. Both comparison interfaces, both disjoint pair vetoes, and the strict three-way veto all survive; the new explicit old word gives reader lists **{2}, {2,6}, {6}**. In particular no glue relies on an assumed virtual edge.
+
+**Complete 42/226 old-interface count.** On this board's actual induced old subgraph the normalized domain has **16,332,162,969,600,000** at-most-nine partitions. The two disjoint pair cuts block exactly **82,973,249,372,160** and **90,974,241,275,904**; the third, strictly collective cut blocks **12,739,290,660,864**. Total **186,686,781,308,928 (1.1431%)**. The factorization and disjoint-triplet proof above still apply because 6–16 is within the middle tile when the real shared root 6 is included. The exact central list-size distribution is 2,657,119,533,465,600 one-colour, 9,621,140,970,700,800 two-colour, and 4,053,902,465,433,600 three-colour partitions. Roughly 75% already have at most two central choices, so stronger singleton leaves are a more direct target than further restricting this centre. The 42/227 atlas entry has an extra cross-wing edge, so no whole-domain count is claimed for it. The lower bound remains **9**.
+
+**Design consequence.** An old-to-wing restoration across an actual shared root can plant the original nine-chromatic donor in a reconfigured native chart while preserving collective rather than unary palette constraints. In a next assembly, plant rank at an open real seam and spend the newly available readout choices on conditional singleton colours, rather than insisting on restoring dense old geometry elsewhere.
+
+Use the same B directory and counting tools as above. The two files below replay the full drawn graphs and the rank-nine argument. To replay the exact 42/226 counts, make the same copied B graph.json with the base edges replaced by the induced below-39 edges of packet row 1 (the 226-edge entry), then run both census tools on that input.
+
+```sh
+python -S native_restored_middle_1180.py native_restored_middle_1180.b85 "$B"
+```
+
+**native_restored_middle_1180.py**
+
+```text
+"""Preserve both comparison cuts while restoring one full nine-chromatic donor."""
+import sys,runpy,json,gzip,base64,itertools as I
+from pathlib import Path
+def e(u,v):return min(u,v),max(u,v)
+def check(P,B):
+    V=runpy.run_path(str(B/'replay.py'));D=json.loads((B/'graph.json').read_text());H=D['base']
+    E=V['rank9'](H);G,pg=V['draw'](P);assert P['n']==42
+    q=H['bases'][0];b=q['bases'][1];M={int(u):v for u,v in q['mapping'].items()}
+    assert {(e(M[u],M[v]))for u,v in V['rank9'](b)}<=G
+    X,Y=D['charts'][1:3];S=[set(X['supports'][0]),set(X['supports'][1]),set(Y['supports'][0])]
+    assert S[1]==set(Y['supports'][1]);C={e(z,u)for z,T in zip([39,40,41],S)for u in T}
+    A={(6,16)} | ({(23,28)} if P['n']==42 and len(G)==227 else set())
+    assert G==(E-{(6,8),(34,37)})|A|C|{(39,40),(40,41)}
+    assert all(e(33,v) in G for v in S[2]-S[0])
+    for a in [X,Y]:
+        w=a['old_joint_word'];V['proper']({f for f in G if max(f)<39},39,w,9)
+        assert all({w[u]for u in T}==set(range(8))for T in a['supports'])
+    if 'strict_word'in P:
+        w=P['strict_word'];V['proper']({f for f in G if max(f)<39},39,w,9)
+        L,M,R=[set(range(9))-{w[v]for v in T}for T in S]
+        assert len(L)==len(R)==1 and L!=R and L|R==M
+        print('strict lists:',list(L),list(M),list(R))
+    print('exact nine shared-star board',P['n'],len(G),list(map(len,pg)),'middle donor restored')
+if __name__=='__main__':
+    D=json.loads(gzip.decompress(base64.b85decode(''.join(Path(sys.argv[1]).read_text().split()))))
+    for d in D:check(d,Path(sys.argv[2]))
+```
+
+**native_restored_middle_1180.b85**
+
+```text
+ABzY8-
+Gd)%0{`t;%Z?*A4Ez_Ld9X;TrQTl|41yrL2y)2=vjgN1<liF}OYO(l^S}fM0`x_6OClwTR28j<zYf12zPQTa+t**e{WyGicsPna%4ip~
+9qo#?98=_Yu@nxWEk(|>oM|ORDtL4jF|>}hq3vi(4wsTbQ{-$cqEgW=Xgk^!EmSpiG<7s}OtNigJ6g=PT*y+%Qpr-uG2JoUbGqkr&v`!
+QmDo#_Y#Z7YEoRp=UQ?;2QWfnGmNRiGLxjQt?Io97Qf*1KA!>>xMN83Bq@IRegOQe7Xt{-
+!wp!Zixj@g(o}Ftdtf{c(*gD6s*)=!2=4K01pfCr@4BCuZ+4`Y9WM)92J|k5asv&cnQ3zQn7s^K2Dc6)rJuQ?<X_U05w5PPEw5PPEv}d
+$uv}d$uv}d$uv}d$uv}d$uv^V`qzny+DeL^<MPPwK`znp$K{c`%{^vmg&(=VrAPQRRfIsJ0_<@C$xm(wq&UrxWAemVVe`sMV?=~ty6m3
+~zEQRzqJ{ww!ix&O-
+jSMHz5U6|d4>0OxLA+cWLc;k5Ec;|QL_nJ~mt{>7Uow8B_T9o6;apkyjocW~8C$&>QK#B2C#zT2dO8>NFJcdL(LKaG;bjnIeJ;Wg-
+*6Fm<X{Xapr=6a04T*Ux=dGN#<~$=#8-dyirKX-S-;Mch%y(nH8}r?m@5cNw=8rLNtn#~3uWtRwA6wYJuzz7c{k6_-
+!jK>1`%w;m{7mM$NnMk)KE_s)rrHZmn#?mf=bT?Amz<NxO~RP;@NQoCBqK~Ncu4{q?B|{S1eW_HR^P?qdWpFk#@@r$^$IiF6*k%x2HwN
+IatGrsu<b1jTdpwXquBBmR=g7<Ufk99-qEwWcyZU}9lN?)52xDiqK5Mub=%!aZGBOk&8qBXJ!W@mubX9-
+ZdKD(_UNtB=2lH}vzR#*C3lOFw~7$IQ)FBh7y5ef@S<o~?i2~v#erWI0~_gIll}5KnSYwB-yrF{I3Fe3Nv8i5NuH77O|m;9xjW>R-
+ypMKucz<N;I2T>u~)&Bmslt6lmztSG6aZ^JeK6KKyPNI0DOhn6X?!V32YvxH8v{1Th2d9<hlULMo=WMEMRY=D8ou(^DdJ^ja1P`$AZoB
+zQmew91>S5)~u5ii%jBJBo0vGSOTgffNq31;4*ervB|KsQDj6ef-b-
+;352R)0?;_D1p~)EngE=KVv8*+$vTK4h6AXXYM7qT6AnA@Wc*sTdNGfrCa?#w$|N2&oS|al6RaobIS$ukL-
+`^bkjMSRk)9!Z&YV0{5bTIbW-
+8{gHW<z_%s_rQW(sOX+4B2{oGJN%Zos=taL=h{Wm;}0^O5;)IFRiN_T%6QPf?BtB9!>OO5`>F6CVWyO|V5E?HO>6H1(~_KyVVoV<5hdv
+$E=vNjLw;k65mR`&IZKI*G)>VtP+P5?~h2f5faxJN>1XBBw`yHpUbQ5NEw+@@gb)3CDpPab~fNv7G=20UY3xG^9q)I3neUL_Mxb-
+0DpK2)JU3Vfupj!wfKku#<@t;3gYYI20NZwoFXLvbKRIQ*yFRV=VK+=b=tGo;2XRM;m0<dHW`?0zW+0naO^_e<rU^6hks~<d{!n#6c<C
+n`l~aa<<V97!Xr?;_3#;>rBWs#{vpiziHlj{*3^rBV5ZVtsA-nh7(yegUF;-
+Y}X0hV85;M8eah<lkyG6hqc4c3UvPS`_tET;PWCtFeGXuAa1Ax4o9v=(o~Ljj2T7?`iDI^V(!APurM}p`0@Po+b_>Q#Uf*kunJs*{(^a
+FwMjr^g`Q$HNB>AJ^c~S_u&-FHJpL{F)878Hw?FOePkZ~*-
+lw1T_9wmlNpFAB+n@Aad(zvV^7f~^{V8vM%G;mv{?|`=|JFO+{)o3f;_Z)k`y<}x9`PRk0nh%s0-+}W00
+```
+
+**centre_palette_census_1184.py**
+
+```text
+"""Count centre list sizes exactly on the restored 42/226 old carrier."""
+from seam_pair_census_1115 import shape,mask
+from collections import Counter
+from itertools import permutations
+from pathlib import Path
+import json,sys
+D=json.loads(Path(sys.argv[1]).read_text());H=D['base'];S=set(D['charts'][1]['supports'][1])-{13,14}
+W,V,br,sh=shape(H);p,q,r,s=br;x,y=sh
+assert not S&(V[2]-V[0]) and len(S&V[1])==1
+c,=S&V[1]
+Z=Counter((w[c],w[q])for w in W[1]);T=Counter(w[s]for w in W[2]);A={}
+for i in range(7):
+ A[i]=Counter()
+ for P in permutations([j for j in range(7)if i!=j]):
+  P=(i,)+P
+  for (a,b),n in Z.items():A[i][P[a],P[b]]+=n
+C=Counter()
+for w in W[0]:
+ M=mask(w,S&V[0]);sCount=720*(len(W[2])-T[0]) if w[y]==w[r] else (720*T[0]+600*(len(W[2])-T[0]))
+ for (a,b),n in A[w[x]].items():
+  if b!=w[p]:C[7-(M|1<<a).bit_count()]+=n*sCount
+print('exact centre-list distribution',dict(sorted(C.items())),sum(C.values()))
+```
