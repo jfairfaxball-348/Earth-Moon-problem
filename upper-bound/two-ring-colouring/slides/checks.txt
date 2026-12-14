@@ -1,0 +1,7 @@
+blocked round sizes [50, 106, 169, 261, 56] unresolved 0
+  at most 3 slides {11: 49, 12: 1}
+  at most 4 slides {11: 75, 12: 31}
+  at most 5 slides {11: 38, 12: 91, 13: 40}
+  at most 6 slides {11: 25, 12: 141, 13: 95}
+  at most 7 slides {11: 2, 12: 24, 13: 30}
+example round sizes [4, 5, 6, 13, 32, 67, 35] unresolved 0
