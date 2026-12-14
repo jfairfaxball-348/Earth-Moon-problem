@@ -11,6 +11,7 @@ The certified lower bound is **9**. [Structural verdicts](structural-verdicts.js
 | 81/456 dense shared-triangle NOR | The 30-edge triangulation has no missing cofacial pair. The 29-edge page cannot place all three nonadjacent shared sites in its only quadrilateral. [14:20 proof](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/8ffa2898). |
 | Dense single-apex complete covers on the specified 18/94 and 19/95 frames; closed 27/146, 39/211 and 27/148 targets | Component capacity, forced contractions or a private Ore return complete a forbidden frame. [Agent C: density barriers](../../../research/ai-agent-c/2026-12-08-remount-density-barriers/) and [three closures](../../../research/ai-agent-c/2026-12-08-three-target-closures/). |
 | Connected-board K8 with a covering tap from every receiver into the chosen per-page components | Contract those components to give the forbidden cone K9. Requires coverage; contracting around a cycle of outputs alone gives only a wheel. [13:40 checkpoint](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/4292b538). |
+| Deficit-three quiet-grid assemblies with the fixed 11-site, 29-edge carrier hub and at least 11 private receivers | Deleting the hub exposes the receivers and two board components. The two pages' hub faces sum to at most 21 by graphic rank; satellite capacity then demands at least five units of slack, but the assembly has three. [Proof and replay](../2026-12-14-satellite-capacity/). |
 
 ### Why the ten assemblies fail
 
