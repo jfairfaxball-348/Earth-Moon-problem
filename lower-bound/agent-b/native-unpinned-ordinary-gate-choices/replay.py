@@ -83,5 +83,20 @@ def negative(d):
  proper(E-{q},18,p,9);assert p[q[0]]==p[q[1]]
  assert [j for j,u in enumerate(A)if len({p[v]for v in u})==1]==[0,2]
  print('ordinary at most one of three shared named groups; one literal single-site switch')
+
+def held_driver(d,full):
+ E,P=geom(d);h,=map(tuple,d['installed']);u,=set(d['original_gates'])-set(d['gates']);g=d['common']
+ assert h==e(u,g)
+ assert E-{h}==set(map(tuple,full['edges']))
+ w=d['phase_word'];proper(E-{h},12,w,9)
+ assert w[u]==w[g] and all(w[v]!=w[g]for v in d['gates'])
+ T=[]
+ for t,z in d['individual_cases']:
+  proper(E,12,z,9);assert [v for v in d['gates']if z[v]==z[g]]==[t];T.append(t)
+ assert set(T)==set(d['gates']) and len(T)==3
+ j,=[i for i,p in enumerate(P)if h in p]
+ assert not any(u in a for a in P[j]-{h})
+ print('real reserved edge suppresses precisely the detached fourth choice')
+
 if __name__=='__main__':
- d=json.loads(Path(__file__).with_name('graph.json').read_text());positive(d['3'],3);positive(d['4'],4);negative(d['shared'])
+ d=json.loads(Path(__file__).with_name('graph.json').read_text());positive(d['3'],3);positive(d['4'],4);negative(d['shared']);held_driver(d['held_driver'],d['4'])
