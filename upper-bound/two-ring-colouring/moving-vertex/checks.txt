@@ -1,0 +1,13 @@
+Checked the path and cycle bounds on 2947 exchange patterns.
+Degree, transfer, and partial-colouring inequalities passed.
+162 vertices, 960 edges, degree counts {11: 24, 12: 138}
+  4 of 2048 assignments proper, all rainbow. Whole graph seven-colouring verified.
+  Slide the hole along [0, 20, 23] then fill with 5
+642 vertices, 3840 edges, degree counts {11: 189, 12: 288, 13: 165}
+  4 of 2048 assignments proper, all rainbow. Whole graph seven-colouring verified.
+  Slide the hole along [0, 101, 42] then fill with 7
+3602 vertices, two hubs of degree 14, exterior-extension test passed.
+7202 vertices, two hubs of degree 22, exterior-extension test passed.
+14402 vertices, two hubs of degree 38, exterior-extension test passed.
+One shared edge. Transfers verified, strict at 155 sites.
+642-vertex obstruction to the page 9 test. Degree subtotals {11: 1515, 12: 74, 13: -1172} weighted sum -4009/45

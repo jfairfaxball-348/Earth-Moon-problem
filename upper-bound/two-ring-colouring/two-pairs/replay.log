@@ -1,0 +1,28 @@
+Maximum induced edge counts for X at orders 3 to 14 [3, 6, 10, 15, 21, 28, 35, 43, 48, 54, 61, 69]
+Both planar splits verified. X has 48 colour partitions and Y has 6.
+The 3110 graph with its marked pairs is X, with verified mode counts 24 and 24.
+Row 4 exact signature [(0, 0, 1, 2, 3, 4, 5), (0, 1, 2, 0, 3, 4, 5)] and both sets of contacts verified
+Row 5 exact signature [(0, 0, 1, 2, 3, 4, 5), (0, 1, 1, 0, 2, 3, 4), (0, 1, 2, 0, 3, 4, 5)] and both sets of contacts verified
+Row 7 exact signature [(0, 1, 1, 2, 3, 4, 5), (0, 1, 2, 2, 3, 4, 5)] and both sets of contacts verified
+Row 8 exact signature [(0, 1, 1, 0, 2, 3, 4), (0, 1, 1, 2, 3, 4, 5), (0, 1, 2, 2, 3, 4, 5)] and both sets of contacts verified
+All ten original signatures rechecked. Pair tests verified for rows 1, 2, 3, 6, 9 and 10.
+Order 12   enumerated 4   retained 1
+Order 13   enumerated 4   retained 1
+Order 14   enumerated 673   retained 2
+Order 15   enumerated 2533604   retained 8
+(12, 61) cases 7590 admit both equalities 7175 K9 needed 415
+(13, 68) cases 1621 admit both equalities 1617 K9 needed 4
+(14, 74) cases 3937 admit both equalities 3927 K9 needed 10
+(15, 79) cases 123768 admit both equalities 121949 K9 needed 1819
+(15, 80) cases 14130 admit both equalities 14130 K9 needed 0
+2102 32756 clauses
+verified 16669 RUP additions through the empty clause
+2111 32680 clauses
+verified 8 RUP additions through the empty clause
+2210 33706 clauses
+verified 63315 RUP additions through the empty clause
+3002 33005 clauses
+verified 16485 RUP additions through the empty clause
+3101 33792 clauses
+verified 13944 RUP additions through the empty clause
+3110 positive control. Original rotations satisfy the planar split constraints.

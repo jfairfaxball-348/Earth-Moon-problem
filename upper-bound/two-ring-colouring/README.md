@@ -1,0 +1,31 @@
+# Earth–Moon research from twelve starting colours to two rings
+
+The target is to colour every finite simple union of two planar graphs with eleven colours. **The interval remains 9 through 12.** A graph that *requires* twelve colours has chromatic number twelve. A displayed twelve-colouring alone gives only an upper bound on that graph.
+
+Start with [Moving the uncoloured vertex](moving-vertex/report.pdf) for the current approach. It gives sufficient conditions valid at arbitrary order. The 642-vertex example on pages 7 and 10 defeats two proof attempts even though it admits seven colours. One attempted proof freezes all vertices of degree thirteen. The other replaces the neighbours sharing a colour by a set chosen solely by size. The next question is how much the actual colour constraints recover.
+
+## Results and evidence
+
+These are research drafts, with finite certificates where indicated. The original files retain their own sources and replay instructions. The notes build on project work through revision `4f4496a5`. They make no claim of priority or independent review.
+
+| Stage | What is established or proposed |
+| --- | --- |
+| [42-vertex control](earth_moon_12_to_6.py) | For the [project witness](../../validation/degree11_witness.json), first fit uses twelve colours and every pair of classes conflicts. An explicit six-colouring and exhaustive exclusion of five give the exact answer six. |
+| [Starting classes](reverse/README.md) | On each of two nine-chromatic examples, the chromatic numbers of all 4,095 nonempty unions of the twelve starting classes are certified. Recolouring small unions can fail. |
+| [Terminal tests](terminal-tests/README.md) | Two graphs needing ten fail the planar split. Eighteen examples admitting a split need nine. |
+| [Two pairs](two-pairs/README.md) | A proposed computer-assisted classification through order 15 for two disjoint marked pairs with exactly one equality forced in every nine-colouring. Includes compressed reverse unit propagation proofs. |
+| [Three matches](three-matches/README.md) | Small blocks, their possible drawings, and restrictions on attachments. |
+| [Ten colours through order 26](through-26/README.md) | A proposed finite-order theorem and restrictions on six terminal configurations. |
+| [Minimum order for twelve](twelve/README.md) | The draft proposes eleven-colourability through order 94. It supersedes the [first argument](twelve/first/). This would give a **lower** bound of 95 for a witness if one exists. Adding leaves would give unbounded orders of connected witnesses, without implying anything about the maximum order of critical ones. |
+| [Two marked faces](all-orders/README.md) | The reduction selects a degree-eleven centre after completing the two layers. The 1,408 degree multisets per ring split leave the exterior and the arrangement of neighbours open. The 162-vertex example requires an exterior change. |
+| [Moving the uncoloured vertex](moving-vertex/README.md) | Reversible moves, conditional extension theorems, a family with unbounded maximum degree, a check with a shared edge, and the 642-vertex obstruction to the coarse score inequalities. Independent of the proposed order bound. |
+
+### Connection to the rooted inequality cores
+
+The [order-95 analysis, page 10](twelve/report.pdf) leaves candidate first lifts of sizes 50, 61 and 72. In the size-50 row the first merged pair cannot be joined in one page by a path internal to the omitted set. Indeed the quotient core would have order 49, while the [one-page contraction inequality](../vertex-squeeze/README.md#2-size-of-one-inequality-core) gives order at least 56. In particular the two spokes at the deleted centre would be on different pages. This conditional restriction does not exclude the row.
+
+## Reproduce the finite checks
+
+From this directory run `sh replay-all.sh`. Use a POSIX shell, Python 3.10 or later with assertions enabled, a C++17-capable g++, sha256sum, mktemp and diff. The script runs in a disposable copy, checks the supplied manifests, runs the finite verifiers, compiles the small C++ checkers and compares recorded logs where supplied. No network, SAT solver or external Python packages are required. The report PDFs and editable sources are included. Optional search and typesetting commands are separate from verification.
+
+Replay tests the certificates and selected arithmetic. Arguments about all orders, exhaustiveness of mathematical reductions and applicability of cited results require reading the proofs. In particular a larger minimum order alone cannot lower the universal upper bound.

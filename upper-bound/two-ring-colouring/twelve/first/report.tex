@@ -1,0 +1,188 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=23mm,bottom=23mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,tikz,fancyhdr,hyperref}
+\definecolor{navy}{HTML}{123251}
+\definecolor{teal}{HTML}{006F65}
+\definecolor{pale}{HTML}{EFF6F5}
+\definecolor{rust}{HTML}{B75527}
+\hypersetup{colorlinks=true,urlcolor=teal,pdftitle={Earth--Moon. The first possible twelve-colour graph},pdfauthor={Research note}}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\sffamily\bfseries\color{navy} EARTH--MOON\quad / \quad COLOURING}
+\rhead{\small\sffamily\color{teal} RESEARCH NOTE\quad 14 DEC 2026}
+\lfoot{\small\sffamily\color{navy} The first possible twelve-colour graph}
+\rfoot{\sffamily\thepage\quad / \quad 7}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\color{navy}\fontsize{22}{26}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\result}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{\color{navy}#1}}\par\endgroup}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newcommand{\chiem}{\chi_{\mathrm{EM}}}
+\newcommand{\set}[1]{\{#1\}}
+\begin{document}
+\titleline{How many vertices could require twelve?}
+\result{\textbf{Proposed theorem.} Every finite simple biplanar graph on at most 90 vertices is eleven-colourable. Consequently, if a biplanar graph requiring twelve colours exists, the smallest such graph has at least \textbf{91 vertices}. The argument below uses the Kostochka--Yancey density theorem and has not been independently peer reviewed.}
+
+A biplanar graph has an edge partition into two planar graphs on the same vertices. The Earth--Moon problem asks for the largest chromatic number in this class. The interval $9\le\chiem\le12$ remains open here. The proof gives a lower bound on the size of a hypothetical witness. It supplies no twelve-chromatic example.
+
+\sub{What minimum and maximum mean}
+A graph is twelve-colourable if it can be coloured using at most twelve colours. Every biplanar graph has this property. For $n\ge3$, the two planar edge bounds give $m\le6n-12$. Every subgraph therefore has a vertex of degree at most eleven. Delete such vertices, then reinsert them in reverse order with twelve colours.
+
+The minimum nonempty order under that literal definition is one. If all twelve colours must appear in a particular colouring, twelve vertices suffice, for instance an edgeless graph on twelve vertices. The research target here is $\chi(G)=12$.
+
+There is no maximum order for twelve-colourable biplanar graphs. If a graph requiring twelve exists, take a connected component requiring twelve. Attaching any number of leaves on one layer preserves both biplanarity and chromatic number. Thus all larger orders occur even among connected graphs. This observation does not address the sizes of \emph{critical} examples, since adding leaves destroys criticality.
+
+\sub{The starting bound of 89}
+Take an inclusion-minimal subgraph $G$ that cannot be coloured with eleven colours. It is 12-critical, with every proper subgraph eleven-colourable and $\delta(G)\ge11$. Write $D=6n-12-m$. A biplanar graph contains no $K_9$ by the classical thickness theorem. As explained on page 2, the non-Ore bound gives
+\[
+  130n-86\le22m=132n-264-22D,\qquad
+  n\ge89+11D .
+\]
+The project's source review credits Digvijay Patil, Observation 7.1.1, for the order bound of 89. In particular, at any order below 100 the critical graph must be an edge-disjoint union of two spanning triangulations.
+
+\sub{The step beyond the starting bound}
+Pages 2--5 exclude orders 89 and 90. Pages 5--7 give a further restriction at orders 91 through 95. At order 91 a specific identification must leave a dense induced subgraph of order $35,46,57$ or $68$. These are necessary numerical possibilities.
+\newpage
+\titleline{A density bound inside a triangulated pair}
+Use the potential $\rho(J)=130|V(J)|-22|E(J)|$ and write $\rho(S)=\rho(G[S])$. Theorem 6 of Kostochka and Yancey gives $\rho(J)\le108$ for any 12-critical $J$, and $\rho(J)\le86$ unless $J$ is 12-Ore. Indeed $y_{12}=\max(2\cdot12-6,12^2-5\cdot12+2)=86$.
+
+A 12-Ore graph starts from $K_{12}$. Each composition deletes an edge on one side and splits a vertex on the other, gluing the two split sites to the ends of the deleted edge. Every such graph contains two disjoint copies of $K_{11}$ except for the starting graph, which itself contains a $K_{11}$. Inductively, the edge side retains an eleven-clique after one edge deletion, and the other side has one avoiding the split vertex. In particular no biplanar graph is 12-Ore.
+
+\result{\textbf{Interior bound.} Suppose a 12-critical biplanar $G$ has $D=0$. If $S$ and its complement $P$ both have at least two vertices, then $\rho(S)\ge\rho(G)+134$. Equivalently, with $s=|S|$, $p=|P|$, $D_S=6s-12-e(G[S])$, one has $p+11D_S\ge67$.}
+
+Suppose the bound fails and choose $S$ minimising $\rho(S)$ among the indicated sets. Potentials are even, so $\rho(S)\le\rho(G)+132\le218$. Two vertices cost at least 238. For $s\ge3$ we have $\rho(S)=264-2s+22D_S$, giving $s\ge23$ and $D_S\le(s-23)/11$. In particular each triangulation has at least $3s-6-D_S>2$ edges inside $S$.
+
+\sub{Replace $S$ by eleven colour labels}
+Colour $G[S]$ with eleven colours. Keep $P$, add an eleven-clique of labels, and join a vertex of $P$ to a label whenever it sees that colour in $S$. This graph cannot be eleven-coloured, as permuting colours back to the labels would colour $G$. Take a 12-critical subgraph $F$. It uses $i\ge1$ labels and a nonempty set $U\subseteq P$. Put $S'=S\cup U$. Let $b$ count the edges inside $U$ or from $U$ to $S$ in $G$, minus the number of edges of $F$ incident with $U$. Let $c$ count missing edges among the $i$ labels of $F$. Both are nonnegative. Direct subtraction gives
+\[
+ \rho(S')=\rho(S)+\rho(F)-\rho(K_i)-22(b+c). \tag{1}
+\]
+For $i\le2$, $F$ contains no $K_{11}$ since the ordinary vertices contain no $K_9$. The potential decreases by at least 44. For $3\le i\le10$, $\rho(K_i)\ge310$, and $\rho(K_{11})=220$, so the same conclusion holds. By minimality $S'$ cannot omit two or more vertices. Omitting one costs at least $\rho(G)+112$ by minimum degree, yet $\rho(S')\le\rho(G)+88$. Thus $U=P$.
+\newpage
+\titleline{Why one colour label costs extra edges}
+In (1) we must now have a decrease of at most 132. For $i=2$ the decrease is at least $238-86=152$, and for $3\le i\le10$ at least $310-108=202$. For $i=11$ it is at least $220-86=134$ unless $F$ is 12-Ore. In that case even one missing edge among the labels gives $220-108+22=134$.
+
+If all eleven labels form a clique and $F$ is 12-Ore, it cannot be $K_{12}$ since $p\ge2$. In its last composition the label clique must lie on one side, allowing the two shared sites. Vertices strictly on opposite sides are nonadjacent. The other side still contains at least a $K_9$ avoiding the two shared sites, since the original graph on that side contained a $K_{11}$ and at most two sites were removed. This places a $K_9$ inside $P$, impossible.
+
+\sub{One surviving label}
+Suppose $i=1$, representing an independent colour class $A\subseteq S$. Edges from $P$ to $S\setminus A$ are lost, and several edges from the same vertex to $A$ yield at most one label edge. We prove at least three losses per layer. Summing these counts is safe, since merging parallel edges across layers can only increase losses.
+
+\result{\textbf{Triangulation fact.} Let $S,P$ partition the vertices of a sphere triangulation, with $|P|\ge2$ and at least two edges within $S$. For any independent $A\subseteq S$, the number of crossing edges minus the number of vertices in $P$ adjacent to $A$ is at least three.}
+
+Call a facial triangle with two vertices of $S$ and one of $P$ mixed. There are at least three. If there is no all-$S$ face, each internal $S$ edge supplies two. Otherwise the edges separating all-$S$ faces from other faces form a nonempty even-degree subgraph, by the cyclic face order and connected dual. Each such edge supplies a distinct mixed face.
+
+Each mixed face uses a crossing edge to $S\setminus A$, called a lost edge. Assume total losses at most two. Then exactly two such edges exist, and no vertex of $P$ sees two vertices of $A$. Some lost edge $px$ lies in two mixed faces. Their distinct third vertices cannot both lie in $A$. One, say $y$, must give the second lost edge $py$. The other is $a\in A$.
+
+A third mixed face must use $py$ on its remaining side. Its third vertex must be $a$, since there are no further lost edges and $p$ has only one neighbour in $A$. The three faces $pxy,pxa,pya$ close the rotation at $p$, which therefore has degree three. Deleting $p$ leaves a triangulation with $P-\{p\}$ nonempty and the triangle $xya$ in $S$. It has no mixed face, contradicting the same boundary argument. This proves the fact.
+
+Thus $b\ge6$ in (1) when $i=1$. The decrease is at least $130-86+6\cdot22=176$. This last contradiction proves the interior bound.
+\newpage
+\titleline{Identifying two neighbours}
+Assume now that $89\le n\le95$. The critical graph $G$ has $D=0$ and $\rho(G)=264-2n$. Call a degree-eleven vertex \emph{low}. There is at least one since the average degree is below twelve.
+
+For a low $v$ choose two nonadjacent $x,y\in N(v)$, possible because $K_9$ is forbidden. Delete $v$ and identify $x,y$ to a single vertex, suppressing multiple edges. An eleven-colouring would lift and leave one colour for $v$. Hence the resulting graph has a 12-critical subgraph $J$. It must contain the merged vertex, by criticality of $G$. It cannot contain $K_{11}$, as at least ten vertices of that clique would already form a clique in $G$. We do not assume that the identification preserves biplanarity.
+
+Lift the vertex set of $J$ by restoring both $x,y$, obtaining $S\subseteq V(G)-\{v\}$. Each of the $t$ common neighbours of $x,y$ in $S$ supplies an extra edge beyond those in $J$. Thus
+\[
+   \rho(S)\le\rho(J)+130-22t\le216-22t. \tag{2}
+\]
+Call the choice \emph{spanning} if $S=V(G)-\{v\}$. Otherwise the interior bound gives $\rho(S)\ge398-2n$. This is at least 218 for $n\le90$. Hence \textbf{every choice is spanning at orders 89 and 90}. For a spanning choice $\rho(S)=\rho(G)+112\ge186$, so $t\le1$.
+
+\sub{Consequences if all choices are spanning}
+Suppose this holds for every low $v$, pair $x,y$ and critical subgraph $J$. Two low vertices $v,w$ cannot be adjacent. We could choose the pair in $N(v)-\{w\}$, leaving $w$ of degree at most ten in $J$. Write $L,M,R$ for the vertices of degrees $11,12,\ge13$ respectively. For $v\in L$ put $h_v=|N(v)\cap R|$. We claim
+\[
+ e(G[N(v)\cap M])\ \ge\ 25-7h_v. \tag{3}
+\]
+Each layer supplies a cycle through its neighbours of $v$ in cyclic order. These cycles partition $N(v)$ and have total length eleven. Removing $h_v$ vertices leaves at least $11-2h_v$ edges, enough for (3) if $h_v\ge3$.
+
+For $h_v\le2$, a vertex of $M\cap N(v)$ cannot be adjacent to two nonadjacent members of $N(v)$. Identifying those two after deleting $v$ would reduce its degree to at most ten. Hence every path in the neighbourhood with internal vertices in $M$ forms a clique on its vertices, by repeated shortcuts. A cycle with at most one vertex of $R$ is therefore a clique. With two, both arcs between them are cliques. Any nonadjacent pair in opposite arc interiors would have two common neighbours besides $v$, contradicting $t\le1$. Thus both cycles are cliques. Each has size at most seven since $v$ joins it. The two cliques contribute at least $\binom52+\binom62=25$ edges. Removing $h_v$ vertices costs at most $6h_v$ of these, proving (3).
+\newpage
+\titleline{Counting how often an edge is used}
+Keep the assumption that all choices are spanning. We show that each edge $ab$ of $G[M]$ belongs to at most two of the neighbourhoods counted in (3).
+
+Suppose $v,w,z\in L$ are three common neighbours of $a,b$. Choose a nonadjacent pair in $N(v)-\{a,b\}$, possible since these nine vertices cannot form a clique. Delete $v$ and identify the pair. The four vertices $a,b,w,z$ survive since $L$ is independent. Both $a,b$ have lost $v$, and $w,z$ originally had degree eleven. Thus they have degree at most eleven in the quotient. Spanning and $\delta(J)\ge11$ force all four to have degree eleven in $J$, retaining all their incident edges in the quotient. They induce a diamond, $K_4$ with the edge $wz$ missing.
+
+\sub{A diamond of degree-eleven vertices is reducible}
+Colour the rest of $J$ with eleven colours. Each of the adjacent centres $a,b$ has at least three available colours, and each tip $w,z$ at least two. Trim their lists to three and two respectively. If the tips share a colour, give them both that colour and colour the centres in turn. Otherwise give $a$ a colour outside the list of $w$, then colour $z,b,w$ in that order. Each has a choice. This contradicts criticality, proving the multiplicity bound.
+
+\sub{The count}
+Write $\ell=|L|$, $r=|R|$, $Q=\sum_{u\in R}(d(u)-12)\ge r$ and $B=\sum_{v\in L} h_v$. The degree sum gives $\ell=24+Q$. In each triangulation consecutive neighbours of any vertex are adjacent. No two consecutive neighbours can be low. Counting low neighbours around vertices of $R$ gives $2B\le12r+Q$.
+
+There are $m-11\ell$ edges outside $L$, since $L$ is independent. Of these, at least $(12r+Q-B)/2$ touch $R$, by counting their ends in $R$. By (3) and the multiplicity bound,
+\[
+ 25\ell-7B
+ \ \le\sum_{v\in L} e(G[N(v)\cap M])
+ \ \le 2e(G[M])\ \le 12n-24-22\ell-12r-Q+B.
+\]
+Substitution gives
+\[
+ 12n\ge1152+48Q+12r-8B
+ \ge1152+44Q-36r\ge1152 .
+\]
+This would give $n\ge96$, a contradiction.
+
+\result{\textbf{Conclusion.} Orders 89 and 90 are excluded, as every choice there is spanning. At orders 91 through 95, some low vertex, nonadjacent pair and critical subgraph must give a nonspanning choice. In particular every biplanar graph of order at most 90 is eleven-colourable, since a counterexample would contain a critical one.}
+\newpage
+\titleline{The first five candidate orders}
+\begingroup
+\setlength{\parskip}{5pt}
+For $91\le n\le95$, take a nonspanning choice from page 5. With the notation of (2), $208\le398-2n\le\rho(S)\le216-22t$, so $t=0$. Substituting $\rho(S)=264-2s+22D_S$ gives
+\[
+  24\le s-11D_S\le n-67,\qquad 0\le D_S\le5.
+\]
+Indeed $p\ge2$ first gives $D_S\le6$. Equality would force $p\le5$, but $6p+D_S=m-e(G[S])\ge11p-\binom p2$ forces $D_S\ge9$ for $2\le p\le5$. At $n=91$ this leaves $s=24+11D_S$. We can discard both endpoints.
+
+\sub{Why $s=24$ fails}
+Here $J$ has 23 vertices and at most $6\cdot24-12=132$ edges. If it has no independent triple, the non-neighbours of each vertex form a clique of size at most ten, giving minimum degree at least twelve and at least 138 edges.
+
+Otherwise remove an independent triple. The remainder contains an 11-critical subgraph $H$, since ten colours on it would suffice with one more for the triple. Write $u=|V(H)|$. As $J$ contains no $K_{11}$, we have $13\le u\le20$. Indeed on twelve vertices two disjoint missing edges or an independent triple save two colours. In their absence all missing edges share a vertex, leaving a $K_{11}$.
+
+Put $b=23-u$. Using the general Kostochka--Yancey bound for $H$ and summing degrees outside $H$ in $J$, with at least three missing edges among those $b$ vertices, gives
+\[
+ e(J)\ge (108u-88)/20+11b-\tbinom b2+3>132.
+\]
+The expression is concave in $b$ with endpoint values $136.6$ and $133.8$ on $[3,10]$.
+
+\sub{Why $s=79$ fails}
+Here $p=12$, $D_S=5$ and $m-e(G[S])=77$. Write $T$ for the complement of $G[P]$, $q=e(T)$, and $w_a$ for the number of neighbours of $a\in P$ in $S$. Then
+\[
+   \sum w_a=11+q,\qquad w_a=d_T(a)+\epsilon_a,\qquad
+   \epsilon_a=d_G(a)-11\ge0,\qquad\sum\epsilon_a=11-q.
+\]
+Any two weights sum to at most ten. At least two edges of $T$ avoid the pair, since ten vertices with at most one missing edge contain $K_9$. Thus the pair has degree sum at most $q-2+1$ in $T$. Any four weights sum to at most $q+6+11-q=17$.
+
+Choose three disjoint edges in $T$ if possible, otherwise two. Two exist since a star or triangle of missing edges would leave a $K_9$. Treat pairs as colour classes and all other vertices as singletons. After eleven-colouring $S$, assign distinct available colours to the nine or ten classes by Hall's theorem. A failure on $k$ classes would require each to see at least $12-k$ colours in $S$. For $k=1,2$ the weight bounds above prohibit this. For $3\le k\le9$ it requires at least 27 crossing edges, exceeding $11+q\le22$. For $k=10$ the eight singletons span no edge of $T$ by maximality. Their weights total at most $q-2+11-q=9$, short of sixteen. This proves extendibility.
+\endgroup
+\newpage
+\titleline{What to look for on 91 vertices}
+\result{If a twelve-chromatic example exists on 91 vertices, it is itself critical. Any critical subgraph would need all 91 vertices and all $6\cdot91-12=534$ available edges. Both layers have exactly 267 edges. The graph must realise at least one of the following rows.}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{rrrrr}
+\toprule
+$|S|$ & $|P|$ & $D_S$ & Edges inside $S$ & Edges touching $P$ \\
+\midrule
+35&56&1&197&337\\
+46&45&2&262&272\\
+57&34&3&327&207\\
+68&23&4&392&142\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The set $S$ arises from a low vertex $v\in P$ and two nonadjacent neighbours $x,y\in S$ of $v$. The vertices $x,y$ have no common neighbour in $S$. Identifying them in $G[S]$ gives a 12-critical graph on $|S|-1$ vertices with precisely the edge count in the fourth column. Indeed, $\rho(S)=216$, so equality holds throughout (2) and no edges can be omitted from the identified graph to obtain $J$.
+
+\sub{Additional checks on a proposed split}
+Every vertex in $P$ has at most five neighbours in $S$. Adding it to $S$ changes potential by $130-22d_S(a)$, which cannot be negative by the interior bound. Similarly every vertex inside $S$ has at least six neighbours in $S$, by removing it. In fact, except for $x,y$, those vertices have at least eleven neighbours there by criticality of $J$.
+
+In \emph{every} eleven-colouring of $G[S]$, each vertex in $P$ sees distinct colours among its neighbours in $S$. To see this, repeat the label construction on page 2. Equation (1) gives a decrease of at least 44, hence $\rho(S')\le172$. As a set missing one vertex costs at least 194 and a set missing two or more costs at least 216 here, $U=P$. The decrease is exactly $216-82=134$. Page 3 rules out $i<11$. For $i=11$, if $F$ is non-Ore, (1) forces $b=0$. If $F$ is Ore, the labels must miss at least one edge by the same composition argument, again forcing $b=0$. Thus no two edges from a vertex in $P$ to $S$ can collapse to one label edge.
+
+\sub{Sources and verification status}
+{\small
+The project records \href{https://doi.org/10.5281/zenodo.22103613}{D. Patil, Observation 7.1.1} for the bound of 89. We use \href{https://arxiv.org/abs/1408.0846}{A. Kostochka and M. Yancey, \emph{A Brooks-type result for sparse critical graphs}, Theorem 6}, including the general bound $2(k-1)e\ge(k+1)(k-2)n-k(k-3)$, and the \href{https://jgaa.info/index.php/jgaa/article/view/paper582}{classical non-biplanarity of $K_9$}. Source statements were taken from the project's literature records. This is a research draft with no priority claim. The accompanying checks test arithmetic and small instances. They do not formally verify the proof or resolve the existence of a twelve-chromatic example.
+}
+\end{document}

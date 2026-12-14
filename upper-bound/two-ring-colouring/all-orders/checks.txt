@@ -1,0 +1,7 @@
+Rims 3+8 : 1408 heavy degree multisets [1, 144, 371, 358, 282, 187, 57, 8, 0, 0, 0, 0]
+Rims 4+7 : 1408 heavy degree multisets [1, 144, 371, 358, 282, 187, 57, 8, 0, 0, 0, 0]
+Rims 5+6 : 1408 heavy degree multisets [1, 144, 371, 358, 282, 187, 57, 8, 0, 0, 0, 0]
+Independent set variant: 41 multisets
+162 vertices, 960 edges, two triangulations. Proper seven-colouring checked.
+Fixed exterior: 4 of 2048 ring assignments are proper, all rainbow.
+Recolour 23 from 8 to 7, then 20 from 5 to 8, then colour 0 with 5. Verified.

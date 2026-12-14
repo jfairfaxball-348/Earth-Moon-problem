@@ -1,0 +1,172 @@
+[
+  {
+    "block": "X",
+    "S": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      9,
+      10
+    ],
+    "layer": 2,
+    "minimal": 1,
+    "components": 6,
+    "outgoing_edges": 29,
+    "exterior_vertices": 11
+  },
+  {
+    "block": "X",
+    "S": [
+      0,
+      1,
+      3,
+      4,
+      6,
+      13,
+      14
+    ],
+    "layer": 1,
+    "minimal": 2,
+    "components": 6,
+    "outgoing_edges": 28,
+    "exterior_vertices": 10
+  },
+  {
+    "block": "X",
+    "S": [
+      0,
+      1,
+      4,
+      5,
+      7,
+      8,
+      9
+    ],
+    "layer": 2,
+    "minimal": 1,
+    "components": 6,
+    "outgoing_edges": 29,
+    "exterior_vertices": 11
+  },
+  {
+    "block": "X",
+    "S": [
+      0,
+      1,
+      4,
+      7,
+      8,
+      9,
+      10
+    ],
+    "layer": 2,
+    "minimal": 2,
+    "components": 8,
+    "outgoing_edges": 26,
+    "exterior_vertices": 12
+  },
+  {
+    "block": "X",
+    "S": [
+      0,
+      1,
+      5,
+      7,
+      8,
+      9,
+      10
+    ],
+    "layer": 2,
+    "minimal": 1,
+    "components": 7,
+    "outgoing_edges": 28,
+    "exterior_vertices": 12
+  },
+  {
+    "block": "X",
+    "S": [
+      0,
+      2,
+      4,
+      5,
+      7,
+      11,
+      12
+    ],
+    "layer": 1,
+    "minimal": 2,
+    "components": 6,
+    "outgoing_edges": 28,
+    "exterior_vertices": 10
+  },
+  {
+    "block": "X",
+    "S": [
+      0,
+      3,
+      4,
+      5,
+      8,
+      9,
+      10
+    ],
+    "layer": 2,
+    "minimal": 2,
+    "components": 8,
+    "outgoing_edges": 26,
+    "exterior_vertices": 12
+  },
+  {
+    "block": "X",
+    "S": [
+      1,
+      3,
+      4,
+      5,
+      8,
+      9,
+      10
+    ],
+    "layer": 2,
+    "minimal": 1,
+    "components": 7,
+    "outgoing_edges": 28,
+    "exterior_vertices": 12
+  },
+  {
+    "block": "E",
+    "S": [
+      0,
+      4,
+      5,
+      6,
+      8,
+      9,
+      11
+    ],
+    "layer": 2,
+    "minimal": 3,
+    "components": 6,
+    "outgoing_edges": 28,
+    "exterior_vertices": 11
+  },
+  {
+    "block": "E",
+    "S": [
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11
+    ],
+    "layer": 2,
+    "minimal": 3,
+    "components": 6,
+    "outgoing_edges": 28,
+    "exterior_vertices": 11
+  }
+]

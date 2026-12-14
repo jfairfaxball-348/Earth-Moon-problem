@@ -16,3 +16,5 @@ Read [owner directive](../AGENTS.md), [starting mathematics](START_HERE.md), [ma
 For target k, a smallest non-k-colourable biplanar graph can be taken (k+1)-critical, all proper subgraphs k-colourable, with minimum degree at least k. This is a mathematical setup, not evidence that such a graph exists. Each layer has its own planar embedding; no common Jordan separation is automatic. Any reduction or recolouring proof must handle the actual exterior boundary conditions, including possible layer-switching paths. For each finite verification specify exact configuration coverage and the bridge from the finite certificate to the all-order claim. Use proofs, scoped negative results and counterexamples to make stronger subsequent conjectures.
 
 New research records live in each agent's directory. Record only substantive mathematical progress, not mandatory session paperwork. Shared code and legacy evidence remain at their established paths. No new computation is launched by this document.
+
+See also the [two-ring colouring investigation](two-ring-colouring/README.md) for the order-bound drafts, reversible recolouring arguments, examples and finite checks.

@@ -1,0 +1,162 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=23mm,bottom=23mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,tikz,fancyhdr,hyperref}
+\definecolor{navy}{HTML}{123251}
+\definecolor{teal}{HTML}{006F65}
+\definecolor{pale}{HTML}{EFF6F5}
+\definecolor{rust}{HTML}{B75527}
+\hypersetup{colorlinks=true,urlcolor=teal,pdftitle={Earth--Moon. From a size bound to an all-order test},pdfauthor={Research note}}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\sffamily\bfseries\color{navy} EARTH--MOON\quad / \quad COLOURING}
+\rhead{\small\sffamily\color{teal} RESEARCH NOTE\quad 14 DEC 2026}
+\lfoot{\small\sffamily\color{navy} From a size bound to an all-order test}
+\rfoot{\sffamily\thepage\quad / \quad 5}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\color{navy}\fontsize{22}{26}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\result}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{\color{navy}#1}}\par\endgroup}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newcommand{\chiem}{\chi_{\mathrm{EM}}}
+\newcommand{\set}[1]{\{#1\}}
+\begin{document}
+\titleline{How could we rule out twelve colours?}
+\result{\textbf{The missing step is a recolouring theorem.} A smallest counterexample would have at least 24 places where one particular recolouring would finish the proof. We can specify the two boundary cycles, restrict their degrees, and state the remaining assertion without a vertex bound. That assertion is still open.}
+
+A graph is biplanar if its edges split between two planar layers on the same vertices. We want to prove that every finite simple biplanar graph can be coloured with at most eleven colours. A smallest counterexample would need exactly twelve, by the usual planar edge bound and greedy colouring.
+
+\sub{Why increasing the order is insufficient}
+The previous research draft proposes that the first possible order is at least 95. This note does not assume that draft is correct. Forbidding any finite collection of orders leaves the possibility of a larger first example. Adding leaves to an example produces larger ones, but says nothing about the size of the smallest critical example.
+
+For perspective, take an edge-minimal and vertex-minimal counterexample with $n$ vertices and $m$ edges. Put $D=6n-12-m$. The earlier note uses \href{https://arxiv.org/abs/1408.0846}{Kostochka--Yancey, Theorem 6}, and the exclusion of $K_9$ to obtain
+\[
+              130n-86\ \le\ 22m\ \le\ 132n-264-22D.
+\]
+This gives $n\ge89+11D$. The gap between the upper and lower edge bounds increases with $n$ when $D$ is fixed. At $n=100$ this arithmetic alone allows one missing edge. A lower estimate of $m\ge6n-11$ for every such critical graph would settle the problem immediately. Improving only the constant in the lower estimate of slope $130/22$ cannot achieve that.
+
+\sub{A way to avoid the order altogether}
+For the rest of the note we require only minimum \emph{order}. Independently complete the planar layers of a smallest counterexample to sphere triangulations on the same vertices. Let $H$ be their simple union. A common edge is allowed, and can be assigned to either layer when a partition is needed. Adding edges preserves non-eleven-colourability. Deleting any vertex now gives an eleven-colourable graph, by minimum order among \emph{all} biplanar counterexamples. In particular $\delta(H)\ge11$. We do not assume edge criticality of $H$.
+
+Count layer degrees with multiplicity, $s(x)=d_1(x)+d_2(x)$. Put $L=\{x:s(x)=11\}$, $R=\{x:s(x)\ge13\}$ and $q(x)=s(x)-12$ for $x\in R$. Euler's formula on the two spheres gives
+\[
+       \sum_x(12-s(x))=24,\qquad |L|=24+\sum_{x\in R}q(x).
+\]
+Every vertex of $L$ has eleven \emph{distinct} neighbours. Its two cyclic lists of neighbours are disjoint, and the consecutive pairs in each list are joined. This remains true with arbitrarily many missing edges in the original graph.
+\newpage
+\titleline{Finding 24 places to try}
+Let $v\in L$. Call the two cycles around $v$ its rims. Their lengths are $3+8$, $4+7$ or $5+6$, since each triangulation has minimum degree three. Extra edges among those eleven vertices are allowed, including edges running between the two rims.
+
+\sub{A weighted degree test}
+At each $x\in R$ consider the two cyclic neighbour lists of $x$ separately. Mark the positions occupied by vertices of $L$. For a marked position $v$, let $j(x,v)$ be the number of its two adjacent positions that are also marked. The two adjacent positions are exactly the two vertices beside $x$ on the corresponding rim of $v$, by the two facial triangles at the edge $xv$. Thus $j(x,v)$ can be read at $v$.
+
+Assign to $v$ the following sum over its neighbours of layer degree at least thirteen,
+\[
+       w(v)=\sum_{x\in N_H(v)\cap R}
+          \left(2-\frac{j(x,v)}2\right)\frac{s(x)-12}{s(x)}. \tag{1}
+\]
+At $x$, each marked position counts one unit and half a unit for each adjacent unmarked position. Each unmarked position can contribute at most two halves. The sum of the multipliers $2-j/2$ at $x$ is therefore at most $s(x)$. Summing over $x\in R$ gives
+\[
+         \sum_{v\in L}w(v)\le\sum_{x\in R}q(x)=|L|-24 .
+\]
+Since weights are nonnegative, at least 24 vertices in $L$ have $w(v)<1$. Neither the order of the graph nor its original deficit enters this conclusion.
+
+\sub{How restrictive is this test?}
+For a selected $v$, let $h=|N_H(v)\cap R|$. On its two rims each of the other $11-h$ positions can be adjacent to at most two positions in $R$. Thus $\sum j(x,v)\le2(11-h)$. Each fraction in (1) is at least $1/13$, so
+\[
+                1>w(v)\ge(3h-11)/13,\qquad h\le7 .
+\]
+If one neighbour has $s(x)\ge156$, its fraction alone is at least $12/13$. No other neighbour can be in $R$, and $j(x,v)=2$ is necessary. In particular the only unbounded degree in the test can be represented by a single category.
+
+\result{\textbf{Proved reduction.} At least 24 centres have two full rims of total length eleven, with at least four rim vertices having $s\le12$ and with (1) strictly below one. Any one of these centres can finish the proof if its two rims can be made to repeat a colour after deleting the centre.}
+\newpage
+\titleline{The precise statement left to prove}
+Consider two simple plane graphs on the same finite vertex set. In each graph all faces are triangles except possibly one designated face bounded by a simple cycle. These two designated cycles are vertex-disjoint, and have lengths summing to eleven. They lie in different drawings. Let $B$ be their combined set of eleven vertices and $F$ the simple union of the two graphs.
+
+For $x\in B$, set $s(x)=d_1(x)+d_2(x)+1$, the degree sum after inserting a new centre into both designated faces. Require at least ten distinct neighbours in $F$ for each $x\in B$, and at least eleven for each $x\notin B$. Compute (1) over the positions $x\in B$ with $s(x)\ge13$, using for $j$ the number of adjacent positions on that cycle with $s=11$.
+
+\result{\textbf{Open assertion.} Suppose this sum is less than one and $F$ has a proper eleven-colouring. Then $F$ has a proper eleven-colouring in which the vertices of $B$ use at most ten colours. All vertices of $F$ may be recoloured.}
+
+\sub{Why it would settle the Earth--Moon upper bound}
+In the completed minimum counterexample $H$ select any centre from page 2. Delete it in both triangulations. Its two rims bound the designated faces, and all the conditions above hold. Minimum order supplies a proper eleven-colouring of $F$. The open assertion would give a colouring leaving a spare colour for the deleted vertex. This contradicts the choice of $H$.
+
+Conversely, if the assertion fails on a particular pair of drawings, insert one new vertex in both faces, joined to all boundary vertices in the corresponding drawing. An eleven-colouring of the union would restrict to a colouring disproving the supposed failure. So a failure would itself produce a twelve-chromatic biplanar graph. This proves equivalence.
+
+\sub{A finite filter with an unbounded exterior}
+The table counts distinct sorted lists of degrees $s(x)\ge13$ allowed by the numerical test for \emph{some} arrangement. For a lower estimate of the weight give every remaining position degree eleven. For each mask of positions of degree at least thirteen, pair the largest multipliers with the smallest fractions to minimise the sum. Check all masks by exact arithmetic, using 156 to stand for $156$ or more. All three rim splits yield the same counts.
+\begin{center}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Number $h$ &0&1&2&3&4&5&6&7&Total\\
+\midrule
+Degree lists&1&144&371&358&282&187&57&8&1408\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are numerical possibilities. They do not specify the other edges among the eleven vertices, the exterior, or which boundary colourings it permits. An exhaustion of these lists alone cannot certify the open assertion.
+\newpage
+\titleline{An alternative way to choose the centre}
+This refinement organises the degree excess around a group of low vertices. We use the notation of page 1. For $A\subseteq L$ let $W(A)$ be its neighbours in $R$, and put $Q(A)=\sum_{x\in W(A)}q(x)$. Because $|L|\ge Q(L)+24$, we may take a nonempty inclusion-minimal $A$ with $|A|>Q(A)$.
+
+\sub{Exact equality and a tree}
+Deleting any one vertex from $A$ gives $|A|-1\le Q(A)$, hence $Q(A)=|A|-1$. Make $q(x)$ separate copies of each $x\in W(A)$, each joined to its neighbours in $A$. Every proper subset $U$ of $A$ sees at least $|U|$ copies by minimality. By Hall's theorem, for any designated root $v\in A$, we can match $A-\{v\}$ to all the copies.
+
+Treat the $q(x)$ vertices matched to copies of $x$ as children of $x$. Start with $v$ and whenever a reached vertex of $A$ sees an unreached $x\in W(A)$, add $x$ with that vertex as its parent, then all its children. All these children are new because their matching parents are unique. If this stops with a proper reached subset $U\subset A$, its neighbours have exactly $|U|-1$ copies, contradicting minimality. The resulting tree covers $A\cup W(A)$, and every $x\in W(A)$ has tree degree $q(x)+1=s(x)-11$.
+
+\result{Every vertex outside $A$ that touches $A$ has at most eleven neighbours outside $A$. For high vertices the tree accounts for at least $s(x)-11$ neighbours inside $A$. The remaining vertices adjacent to $A$ have degree at most twelve and lose at least one neighbour. This bounds the number of external contacts per vertex, even for arbitrarily large degrees.}
+
+\sub{When $A$ is independent}
+Write $t_x=|N_H(x)\cap A|$ for $x\in W(A)$. No two members of $A$ can be consecutive in either rotation, so $s(x)-11\le t_x\le\lfloor s(x)/2\rfloor$. Thus $13\le s(x)\le22$. Send $q(x)/t_x$ to each of those $t_x$ vertices. The sum sent is $|A|-1$, so some $v\in A$ satisfies
+\[
+        \sum_{x\in N_H(v)\cap R}
+               \frac{s(x)-12}{\lfloor s(x)/2\rfloor}<1 .
+\]
+Each term is at least $1/6$, so at most five such neighbours occur. Exact enumeration leaves 41 possible sorted lists, including the empty one. This is a separate selection test, with no assumption that every minimal $A$ is independent.
+
+For nonempty $C\subseteq A$ inducing a connected graph, a colouring of $H-C$ giving two outside neighbours of one $v\in C$ the same colour suffices. Root a spanning tree of $H[C]$ at $v$ and colour children before parents. Each nonroot has an uncoloured parent, and $v$ still has a spare colour. The tree built by Hall's theorem includes high vertices, so this last argument cannot simply be applied to that tree.
+\newpage
+\titleline{Why recolouring the exterior matters}
+The accompanying example is a simple union of two edge-disjoint sphere triangulations on 162 vertices. It has 960 edges, 24 vertices of degree eleven and 138 of degree twelve. All 24 low vertices have weight zero. Vertex 0 has two rims of lengths five and six. The only edges among those eleven neighbours are the rim edges.
+
+\begin{center}
+\begin{tikzpicture}[scale=.97,every node/.style={font=\sffamily\small}]
+\foreach \x/\n/\offset in {0/5/0,7/6/5}{
+\foreach \i in {1,...,\n}{
+\pgfmathsetmacro{\ang}{90-360*(\i-1)/\n}
+\pgfmathsetmacro{\nexta}{90-360*\i/\n}
+\draw[navy, line width=0.9pt] (\x,0)++(\ang:1.42) -- ++(0,0) -- ({\x+1.42*cos(\nexta)},{1.42*sin(\nexta)});
+}
+\foreach \i in {1,...,\n}{
+\pgfmathsetmacro{\ang}{90-360*(\i-1)/\n}
+\pgfmathtruncatemacro{\firstc}{\offset+\i-1}
+\pgfmathtruncatemacro{\otherc}{\offset+mod(\i,\n)}
+\node[fill=pale,draw=teal,rounded corners=3pt,inner sep=4pt,text=navy] at ({\x+1.42*cos(\ang)},{1.42*sin(\ang)}) {$\{\firstc,\otherc\}$};
+}
+\node[text=navy,font=\sffamily\bfseries] at (\x,0) {Rim of \n};
+}
+\end{tikzpicture}
+
+{\small The available colours on the two rims after fixing the exterior.}
+\end{center}
+Delete vertex 0. The file supplies a proper eleven-colouring of the remaining graph. Keep the colours of all vertices off the rims fixed. On either cycle, taking the second option at any position forces the following position to take its second option too. Thus each cycle has exactly two proper assignments, both using its whole palette. All four combined assignments use eleven distinct colours. No recolouring confined to the rims can work.
+
+\sub{One outside change is enough in this example}
+With vertex labels and colours starting at zero, the following steps are checked against every edge.
+\begin{center}
+\begin{tabular}{llr}
+\toprule
+Vertex & Location & Colour change\\
+\midrule
+23 & Outside the rims & $8\to7$\\
+20 & Six-vertex rim & $5\to8$\\
+0 & Reinserted centre & use $5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The package also includes a proper seven-colouring of the whole graph. This example only refutes the stronger requirement that \emph{every given colouring} can be repaired on the two rims alone.
+
+\sub{What remains}
+One route is to show that some colouring of the exterior permits a repetition on the boundary. A more local route would prove that a bounded set of moves always suffices for at least one admissible centre. The example does not establish any such bound. The proofs on pages 1--4 and the finite checks make no claim that eleven colours always suffice.
+\end{document}

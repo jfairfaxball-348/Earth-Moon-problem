@@ -1,0 +1,10 @@
+Label, pairing and descent inequalities passed, including 315 potential pairs.
+Piece bounds and 1686 zero-gap configurations passed.
+Rotation and added-edge charging inequalities passed.
+Compared 1,478,721 aggregate tuples. Sole equality before final strict step:
+  (depth, order, potential, d, deficit, Q, r, B, slack) = (1, 81, 80, 22, 5, 1, 1, 11, 0)
+The zero-gap neighbour yields 29 > 20, excluding equality.
+Order-95 necessary parameters (no graph existence inferred):
+  (50, 45, 2, 286, [36])
+  (61, 34, 3, 351, [36, 47])
+  (72, 23, 4, 416, [36, 47, 58])
