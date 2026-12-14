@@ -30,6 +30,12 @@ This closes the previously open **181/1071** 16-cell chart. Its 11-site hub is [
 
 More generally, retain the 21/111 board, with this same hub, and take $p$ private connected receiver bodies, each attached only through the hub, with no inter-receiver edges. If each adds six edges per private vertex, total slack remains 3 regardless of the number or order of the receivers. The two old residual components persist, giving $k=p+2$ and requiring $d\ge2p-17$. **Every assembly in this class with $p\ge11$ fails**, not just the 181 target. The corresponding 131/771 eleven-cell subgraph already fails with that fixed hub. In fact the first eight cells already fail: on the 101/591 induced prefix (labels 0–100), the smaller hub [0,1,3,5,6,12,17,18,20] has 21 edges and one component. Its deletion leaves ten components, requiring at least 5 units of slack rather than 3. Increasing the order of a receiver alone does not help if its incidence and density accounting stay unchanged. To escape this class, spend fewer edges per private vertex, join satellites without routing through that same separator, or redesign the old board/hub.
 
+### An even smaller obstruction: forest hubs
+
+If the hub induces a forest, then both page restrictions have exactly one face. Every biplanar graph then has deficit at least $2k-2$ when removal of that hub leaves $k$ components. In particular a deficit-three graph cannot have an induced forest whose deletion leaves three or more components.
+
+Induce just the old board and zero-based cells 0 and 12 of the 181 target; the 41/231 graph has actual slack 3. The hub [0,3,5,11,12] is the induced star with centre 0. Its deletion leaves components of orders 16, 10 and 10, so slack 4 is necessary. This supplies a short certificate for the whole 181 graph by subgraph inheritance, and a positive design rule: before packing dense receivers, reject any pair of satellites separated from each other and from a remaining board component by an induced forest. The archived 181 graph is a prior exact-ten design, not a new candidate.
+
 ### Replay
 
 From the repository root:
@@ -39,6 +45,7 @@ D=lower-bound/agent-a/2026-12-14-satellite-capacity
 S=validation/lower-bound/forced-pair-screen/satellite_capacity.py
 python "$S" verify "$D/quiet_grid_181_TARGET.json" "$D/quiet_grid_181_SATELLITE.json"
 python "$S" verify lower-bound/agent-a/2026-12-14-shared-ternary-receivers/quiet_grid_831_TARGET.json "$D/quiet_grid_831_SATELLITE.json"
+python "$S" verify "$D/quiet_grid_two_cell_TARGET.json" "$D/quiet_grid_two_cell_SATELLITE.json"
 python validation/lower-bound/solver-verdicts/prescreen.py verify
 ~~~
 
