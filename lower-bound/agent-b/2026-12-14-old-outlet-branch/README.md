@@ -1,0 +1,7 @@
+# Route a genuine branched veto through two existing old sites
+
+Start with [Agent A's opened 72/413 path](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/c9ac57c9a842b764c845829f1b32e9caece59087), itself built on the joint Hall graft. Move 14–28 to the other sheet and draw **30–71**, using an old site rather than introducing a fifth new vertex. On one proper old word, the four receiver lists are {0}, {0,1}, {1,2}, {2,3}, with old site 30 already using 3. The four actual path edges are jointly necessary on this word.
+
+Next open **3–14** (outside the nine-chromatic donor) and draw **12–69**, a new branch into the middle of the path. On a second proper old word, the receiver lists before the two returns are {0}, {0,1,2}, {2,3}, {3,4}. Old tip 12 already uses 1 and old tip 30 uses 4. The three branches separately force exclusions of 0, 1 and 2 at site 69. All five actual tree edges are necessary on this word. This is a branched obstruction, not another path or an extra leaf counted without its effect.
+
+Both variants are 72/414 with pages 205+209. In the final branched drawing, explicit deletions preserve the original four-site veto and the new five-site path veto on their own old words. An explicit full proper nine-word ties the newly cut 3–14, so restricting the search to words of the uncut graph would miss a survivor. The intact 25-site donor proves at least nine and a full nine-word proves equality in both. Run `python -S replay.py` for the two drawings and all witnesses. No ten-colour witness or domain exhaustion is claimed.
