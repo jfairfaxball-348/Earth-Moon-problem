@@ -1,0 +1,16 @@
+# Two native triangles can jointly cut an old colour mode
+
+The two **CONTROL** graphs are K8-free and exactly nine-chromatic, not witnesses for ten. Both retain the native 31/148 signed Hajós host independently replayed in [Agent B's docking work](../../agent-b/face-docking/). Both supply a complete planar split and an actual nine-colouring. For a separately supplied proper old nine-word, the new part is two literal triangles that meet in one receiver, and both triangles together prevent extension. Either triangle alone extends that old word.
+
+| Chart | Pages | List at shared receiver | Pair list on first triangle | Pair list on second triangle |
+| --- | --- | --- | --- | --- |
+| joint.json, 36/190 | 96+94 | {0,1,2} | {0,1} | {0,2} |
+| quota.json, 36/187 | 96+91 | {1,4,6,7} | {1,4} | {6,7} |
+
+For a fixed old word, a triangle with two peripheral receivers having the same two-colour list Q forbids exactly Q at the shared receiver. If the shared hue is outside Q, use the two hues of Q on the literal peripheral edge. If it is inside Q, both peripheral receivers would need the same other hue, which is forbidden by their edge. Several triangles sharing the same receiver therefore forbid the union of their pair lists, not just their intersection. The checker additionally shows **each of the six comparison edges is individually necessary** to block the old word: deleting any one restores two and four extensions respectively. No colour assertion is made for an arbitrary old word without checking its actual lists.
+
+A useful budget for r disjoint two-colour pairs is 2r+1 private vertices. Give each peripheral vertex seven old neighbours of distinct hues and the shared receiver 9−2r old neighbours of distinct hues; use 3r real comparison edges. The private vertices all have degree nine. The construction adds 15r+9 edges and consumes 3r+3 units of Euler slack. That explains the three-edge saving in the four-hue 36/187 cut. Budget arithmetic alone does not certify geometry.
+
+The controls do not use common-anchor switch rings, forced spoke restoration, or assumed virtual edges. Their comparison graph is connected off the host, unlike the old independent satellite grid. The two Euler slacks are 14 and 17. B's fixed-face screen passed on each chart's connected old page; the other old page is disconnected and outside that screen's scope, but its full planarity is explicitly verified by the coordinates-free rotation check.
+
+Replay from this directory: `python replay.py joint.json quota.json`.
