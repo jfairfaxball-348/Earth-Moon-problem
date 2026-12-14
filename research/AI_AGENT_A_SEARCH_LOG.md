@@ -138200,3 +138200,229 @@ For a component of (rge2) old vertices with (e) old edges, the cone is a simple 
 
 In particular, on any induced seven-critical old subbody, at least one vertex must be left without a third spoke: minimum degree six gives (ege3r). This excludes **blanket** third-spoke coverage in the mixed receiver, even for an outer/outer body. The specific 13/41 body requires at least three genuinely unguarded sites. The constructive replacement is a receiver designed around such leaks, or a complementary pair of probes on a sparse old body with no literal K8. The proof does not restrict those alternatives. No new lower bound is claimed.
 
+
+### 2026-12-14: a K8-free, native three-name selector from split probes
+
+Agent B's [held-edge receiver](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1296) forces two probes to differ by collectively hitting every old site. This version deliberately leaves **three genuine holes** forming a triangle. Start from the 21/99 rank-nine two-arm body; it has no K8, so the construction does not depend on a literal eight-clique palette. Put one probe in each of two separately chosen mouths on each page, and use exactly one of the two probes at every non-hole site. Four successful charts have 23 vertices and 117 edges, respectively split 61+56, 59+58, 57+60, and 60+57. All rotations, facial walks, the K8-free property and the body's exact rank nine replay.
+
+In a proper nine-colouring, if the two probes match, their common hue must occur at a hole: otherwise the complete old body would only have eight hues. Since the holes form a triangle, **exactly one** carries the shared probe hue. Conversely every normalized five-port pattern except `(0,1,2,3,3)` appears, where ports are ordered as the three holes, then the probes. Sixteen explicit nine-words per drawing verify the converse, including all three choices with equal probes. The construction supplies a conditional naming operation, not an unconditional palette restriction and not a lower-bound improvement. The four saved drawings do not by themselves admit a new direct probe/triangle chord or probe fold on the listed pages; that observation does not exclude a different embedding. Use the deliberate holes to mount a distributed condition, not to reinstate complete coverage.
+
+Independently replayed Agent B [#1300](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1300), [#1301](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1301) and [#1302](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1302). The first distinguishes the obstruction to the original signed-ring piece flips from the still-open full redraw; its 324+321 quiet allocation is **not** a planar split. The latter two check genuine fixed-palette rejection and distinct logical names, respectively.
+
+Portable replay (save the blocks as `probe_one_hot_replay_0305.py` and `probe_one_hot_0305.b85`, then run `python -S probe_one_hot_replay_0305.py probe_one_hot_0305.b85`):
+
+```python
+"""Portable replay of triangle-hole split-probe selectors."""
+import itertools as I
+def E(a,b):return min(a,b),max(a,b)
+def K(S):return set(I.combinations(sorted(set(S)),2))
+def wcheck(n,F,w,k):
+ assert len(w)==n and set(w)<=set(range(k)) and all(w[u]!=w[v]for u,v in F)
+def draw(d):
+ n=d['n'];F=set(map(tuple,d['edges']));P=[set(map(tuple,q))for q in d['pages']]
+ assert len(P)==len(d['rot'])==2 and not P[0]&P[1] and F==P[0]|P[1]
+ for W,R in zip(P,d['rot']):
+  assert len(R)==n and all(len(x)==len(set(x))for x in R)
+  assert {(u,v)for u,z in enumerate(R)for v in z}=={x for a,b in W for x in ((a,b),(b,a))}
+  left=set(range(n))
+  while left:
+   q=min(left);left.remove(q);Z=[q]
+   for u in Z:
+    for v in R[u]:
+     if v in left:left.remove(v);Z.append(v)
+   if len(Z)==1:continue
+   D={(u,v)for u in Z for v in R[u]};m=len(D)//2;f=0
+   while D:
+    x=y=min(D);f+=1
+    while y in D:
+     D.remove(y);u,v=y;A=R[v];y=(v,A[(A.index(u)-1)%len(A)])
+    assert y==x
+   assert len(Z)-m+f==2
+ return F
+def clique(n,F,k):
+ A=[{v for v in range(n)if E(u,v)in F}for u in range(n)]
+ def f(U,q):
+  if not q:return True
+  while len(U)>=q:
+   a=min(U);U.remove(a)
+   if f(U&A[a],q-1):return True
+  return False
+ return f(set(range(n)),k)
+def equal8(d):
+ n=d['n'];F=draw(d);s=d['shared'];assert 3<=s<=7 and n==18-s
+ J=[0,1,2]+list(range(4,s+1))+list(range(9,n))
+ X=K(range(9))-{(0,1),(2,3)};Y=K(J)-{(0,1),(2,9)}
+ assert len(J)==9 and F==X|Y|{(3,9)} and d['port']==[0,1]
+ assert not clique(n,F,8)
+ wcheck(n,F,d['word8'],8)
+ # Each 9-site tile can save a colour only by matching one of its two gaps.
+ # Under eight, a difference on 0,1 would force 3=2=9, contradicted by 3-9.
+ # Under seven, both gaps of each tile must match, yielding the same contradiction.
+ return F
+def join9(d):
+ a,b=d['body_a'],d['body_b'];A=equal8(a);B=equal8(b);n=d['n'];F=draw(d)
+ u,w=d['glue'];M=d['map']
+ assert M[w]==u and len(set(M))==len(M)
+ x,y=d['contrast']
+ assert E(x,y)==E(a['port'][1],M[b['port'][1]])
+ assert F==A|{E(M[v],M[z])for v,z in B}|{E(x,y)}
+ assert not clique(n,F,8)
+ wcheck(n,F,d['word9'],9)
+ print('Native joined eight-equality arms, exact nine and K8-free:',n,len(F))
+ return F
+from itertools import combinations,product
+from pathlib import Path
+import json,base64,gzip,sys
+def norm(S):
+ d={}
+ return tuple(d.setdefault(c,len(d))for c in S)
+def pair(a,b):return tuple(sorted((a,b)))
+def run(d):
+ F=draw(d);G=join9(d['body']);n=d['n'];a,b=d['probes'];assert [a,b]==[n-2,n-1] and n==len(d['body']['word9'])+2
+ H=d['holes'];X,Y=map(set,d['sides'])
+ assert len(H)==len(set(H))==3 and all(e in G for e in combinations(H,2))
+ assert not X&Y and X|Y==set(range(n-2))-set(H) and X and Y
+ assert F==G|{pair(a,u)for u in X}|{pair(b,u)for u in Y}
+ assert not clique(n,F,8)
+ # Equal probes with no hole match would make all of the exact-nine body omit one hue.
+ V=H+[a,b];T={norm((0,1,2,i,j))for i,j in product(range(5),repeat=2)}-{(0,1,2,3,3)}
+ B=set()
+ for p,w in d['patterns']:
+  assert set(w)==set(range(9));wcheck(n,F,w,9)
+  assert tuple(p)==norm(w[u]for u in V);B.add(tuple(p))
+ assert B==T and len(B)==16
+ print('native rank-nine K8-free split-probe selector',n,len(F),list(map(len,d['pages'])),H,'all 16 permitted port modes replay')
+if __name__=='__main__':
+ D=json.loads(gzip.decompress(base64.b85decode(''.join(Path(sys.argv[1]).read_text().split()))))
+ for d in D:run(d)
+
+```
+
+```text
+ABzY8000000t4+`+iu)A68)EcCKlpVQeFoG3@}goY#4^KF=n#Jx{bCMgT*5MzT~MYin_Mi>Di1OB0*mymPi&)6^pE6_RW6}
+kB1M&s>8#l-yWV1A8u|MWo}h`wRm-S^>__<ZSmUSwa2S&=#Atw32KtmB&tbPldvXfP2z^cjgD^`m1|V4QMpFt8kK8Qu2H#0
+<(evwZ!Dd}4FnAY4FnAY4FnB|7^={stVLOivKD16%34%n>9G!l911xUawz0b$kAgRJ=UX?M=6g|9;G~$^7O=j`vLa@?gzRb
+=qWAkw7ApKotEx&^nji&_N+WnqNcG(@0Q;kzk7ZU{ND0=$L~G8V@x#bQyZ2yEN@ueu)JY;!*Yh@EX!Gzvn*#>&a#~4dM&r#
+ae2q(9hY}p-f?-y^*OH3b9v9@J(u@f-gEiD_XFP#d_Uy-)Q*<#w|u|l`>cK4^LOa~Rvn)1*@m(a%}qwkBb1=G1-Sbef=lc&
+XiK2>1vc9OiDw`<$KDdoE`ib%LT8{egGyL|LKqMI>QGOIcx_1g$q=TYyIFL2i|%dg*H#^xc(S<<>(>2N82r=NF?FRI3NzQk
+K8Kyk+=ZNV7j0?wQ?p($<B|Cm=GrcqrytC0WOjpjWix7SlO3IoFR-ErdKGc1l7toL_iRok8jOm#7X&NKhLRA><`6$bRL5s@
+7>#HEDq4+dWCl^m7~(^cUB#;b7zptbnO=NSEFbu@SE7a3oP@`yR0Uucn8%$2I?@Rqo63t_7?kN$Hk_oCcn=p$_Ghp+g-)h>
+9uG7n&>bEmm<}juRklm7#MGj8QyVNE6bSpN21qC5M~va|JuZ8+&Y)G%0?_9OIhA0U9-mOg>I-5TPC*w0)g)walZ!>m5`62V
+YsNnOnThutj~wtAzX^Kdb7GBbMj0e&^awT`8tVoydWBw?X24;BsA8WjAaBsUj!~6S3N3lX<I4|dGBnZoq!h=76np4^sc4-_
+1GgWKpZ;_BKp~a>?jhB;#ZtS1s6ElsuCVFi$tuV+HH(ng$z3f7x-|H?H0ZfB*tu4avliTt7aj*Qwg78af^Y;hU%-lE>}dcq
+hDtYsM_*uJ6$K09KOOnKBfd7$VKSoA5$v}|Y&=rK2o##9n8VCGLc7-steXGW;=|m^OY>fcILfH9G*>p%!4k>rN<-@=hH@^9
+n1&Dig~0CD0bGO;7GZ?Qdx{DOvJpSxiHk^rF&gJ0IQoc>46`&Ns^s$<p3pE6(A_lAdBriB1R*^|Fv?38Xv!K*$YGd;XpRXv
+S^#)(P0K<#;~0}0P34B>E(w`CiUn9ZZYZyFctK%_0S*mCK_0;p3p;8as-`YMiD_15Z=jq^7=4Pw$i@*dVU8yAqyiLvS<L7Z
+My2q;p+u}p(aO1zx!z<~+@Ssf2`*3nmI5!8L)IdQ5oq=4a$XOJmW*PvZaC`7_@nW`0Enfg=nH82<9PbiM?7`0H*Nfv0OL|<
+lR~2esQ6E=Y3dUKg1dVT3G@|0f>+MzZ+kL7Ga3D*rk~wzecMZ4%RSHB;P-TZQ&*F{%Ae~}#CW@?1<M92<|~H!bUY;`#X91b
+m(O1&+c@W~biZM4+v2tnu9@H5;=%|B>)}RNL#Ns7$S&W)8=~_julkB});9AD$;X~PN2i*GD_KRn@cjGz>EYAiL#qzQKOP@W
+(euVnU*Z+Mb$2}7VT|u|uic%yYwmvj``u5!{QT3efBWb2@$vALJ@?1zxv%QE=ZafandqupapKdRG3i^sr}6ztOK<WxF8JqN
+7BF(w^Bvl-=CVVf)U3|&K3EGcnL>*$>mm8&PEmh51+SVnU|1jQ>0>cVy;eB_PHtHOuEB2y-aX@OnB;}YZ|B4X+;?)ZJ-0i%
+Y_yRSfe=aO^^456*lEM#HT!<6Xp_=$5xP!$an*BI&)sZ#?)cx#UH5Na{`~+%BzXMm{)x~*fxeYJPFmP>igP%Je;glQPWR6V
+O0+`Gb4PsQ)9LsTxH7a;e|Y}<DNhCoyR>j>Wb=?$;VGb!iXE-_55FG?p;+Zo)lc^?FAt|j!L7!AE$_s|N2je<%OO*W*3!51
+J(*G9YpFcpgrqg_&|qakvH^ae#dbDqHW@riC&-l2W<$C~hc&Ks_%@Zc6X_(I>hf401q5dvK7^b^S4dOXw%zjdB)!;jt@K%~
+dAPkLt?3>8_Oz|N&~Lq?-;P^8@3-0PcZ)=a$+hcA-DY#VTTYW;3x84C?9y8L4xNp(W^%tR?e23~%k{Uc3!m!_g|yB6CRvM`
+5y)o^QaM_62c<{S`m8ictw@_JUG`g}wQX^g$7>?(R>ynL<OJupU)6i#TU<3&z&XCXL<{o`5$h(yVw@{Ae-gDqzmi&^UrDVn
+ucTJ!OR^50%kQ9An5`@Xk3vea>Iu~Xsl;Z1a#3y!^@BACy8Z5OjsZK}E1G~bTo4PD_$z?71fy_a66zd0+7%cqrYwfx{?_5l
+^onx0w)V!lZ%BD8JGF9aZNqtWlg+g;mu5t>Fh!I;4{UdP4!`UnvPWoFEW2B=;C_#VE|8e?O1h*+x`fwkE!06XtCR6Tg1<u~
+CriG(3N*AONSk^NQ9xSgfeJw@)4<bYH*hSNcVSugv>N5D{9Xyp5_f?1=qW8CHiL{x;zLN*q>~g&G9Vsk<o%n1+9in-a4ZJK
+8gm2a0<9Aqk6mD5M!pC3hoKf|^ucntFAR{>dP_M4-T>`5EFiuEr&|JNTsZ&0bP3H&3L#=NtTZQ!IRyqqi^V|4JDwe(PBUeQ
+RwfOT6|i7otkNo)mt-o?2(_$c;ehy2E=GWsvoN8|!nBfq3Cz6EddSo`m1!27sPXweX+oEY7|Q1~<19|<KMW@CPPj_EsKkp(
+yr{&BO1!AVi%Ptx#EVM2sKkp(yr{&Bn!c;Vi|V;6@uCthD)FLv?srJMpg+yiO~J6h->w-_Ay!mY>g!AHg`t3Ji+Eu`5|Gq)
+$7W@6n)n>?LL=dCij*?`F0pvx7V$zC^`I2(7jqKdX6bH`crj0BFW23y5HAd;@;%bn?T(fU@j{3WO+g_zueE`AVfn8CJ-6BH
+s@q=J@@A2EAp`=7nb&ph7Ks<sa-nGGU0M_3g(OG@a>^d9nMuFh*}9t*;)S3sxpzWLTOf#}*N7K1Ig~o5`p0#f72?IX<)rs9
+35DCfLcA#HE}P?Bi5FKr;i3{RD)Hj~PrP_7<Dyb6{<2hyiQn17xXAwF$0S}{%DQ+3<$~!IJ=;s>H*}eXA&iN99s-O(xD>>8
+V91!vzYvB7b25tTlrbYdN04y76}S&c6(V5JArhWx5{(>ZA#@80`Rz677RKyhT*wh6?}~I02F``F8!Mwqyr{&BO1!AVi%Ptx
+#EVM2sKkp(yr{&BO1!AVi<-Wx#Ea^=EAgTdFDmh(dhT~gyjZ1OSoQsh7djI!_R<$h;)Nd76jn$8VTE{6O79~el*EgH{6Oa>
+{20WGvW+r&=cyC#fp{^l$6Q3b7<7IKZR1+Ri|HvNKN9icl3y4xZ|UHR@s9*l;>Ft~UQB*hq#k_n-q{$tX&9#bDH(IEgD=i|
+j<-R)ko<i;^y1<}FPck^y*NX{5C#U-i0H#ij=jhX3?UFrj=h-CFN`oS-r|`TY%m>BZ7cDj5-%$8q7pAE@uCthD)FKcFDmh(
+5-%$8q7pA^`mPc$s^_l6i%Ptx#Ea^=-y!j0<Gc$xub^8aUT_SwO}uywg`k-v;&uMHi_3@?c0_(KJEhkN2<Ojk7>E}Gg+Rah
+#EVq2c{TAu((q<y-BSWWKwtf8zrzagB4n+#_;&v6hVrLI%AYjZD?Jb|N|H}=A@M>^IBB_lzoXxFgJ`qo%nCiDtLO`)2jWFL
+I@x94c^Ph%GP2z7w2Scd_J0txDYx8(000
+```
+
+### 2026-12-14: turn probe unanimity into a specified real name using one chord
+
+Moving from four to six actual mouths lets three probes cover every vertex of that same K8-free old rank-nine body except an **adjacent pair**. A single real planar chord from one probe to one of the two holes forces unanimity, whenever it occurs, to use the other hole's colour. Four different labelled examples on 24 vertices and 119 edges have both planar layers checked. Each has **exactly 26** possible five-port equality patterns, all with explicit proper nine-colourings; exactly one is unanimous at the probes. The occurrence is conditional, not a forced common probe colour. These are lower-bound-nine controls.
+
+There is a structural reason to keep the probes separate. Their literal triple fold produces a 22-vertex cone with one missing spoke. Its two induced 12-vertex arms meet exactly in the vertex shared by the body and the apex. At least one arm has all 60 edges, so each of its sheets must be a triangulation. The other arm has at least 59 edges; each sheet has at least 29 edges and is therefore connected (a disconnected simple planar graph on 12 vertices has at most 27). On the sheet not owning the genuine shared spoke, that other arm gives a path joining the shared vertices through its private interior. The saturated first arm cannot accept that path: replacing the external path by the missing edge exceeds its planar edge limit. The proof covers every one-hole location and every reownership, but not a distributed colour-equality gadget that leaves the probe vertices physically distinct.
+
+Save the next blocks as `three_probe_name_0334.py` and `three_probe_name_0334.b85`; run `python -S three_probe_name_0334.py three_probe_name_0334.b85` beside the preceding portable checker.
+
+```python
+"""Portable replay of the single-real-return three-probe name selectors."""
+from pathlib import Path
+from itertools import combinations,product
+import sys,base64,gzip,json
+from probe_one_hot_replay_0305 import draw,join9,wcheck,clique,norm,pair
+A=json.loads(gzip.decompress(base64.b85decode(''.join(Path(sys.argv[1]).read_text().split()))))
+for d in A:
+ F=draw(d);G=join9(d['body']);n=d['n'];H=d['holes'];P=d['probes'];X=d['sides'];assert n==24 and P==[21,22,23]
+ assert len(H)==2 and pair(*H) in G and sorted(sum(X,[]))==sorted(set(range(21))-set(H))
+ t,a,b=d['added'];p=pair(a,b)
+ assert p in {tuple(z)for z in d['pages'][t]} and len(set(H)&set(p))==1 and len(set(P)&set(p))==1
+ assert F==G|{pair(x,u)for x,S in zip(P,X)for u in S}|{p}
+ c,=set(H)-set(p);assert c==d['derived_hole'] and not clique(n,F,8)
+ V=H+P;M={tuple(q)for q in combinations(range(5),2)if pair(*(V[x]for x in q))in F}
+ # A common probe hue must be represented in the old rank-nine body, and the
+ # only vertex which is not adjacent to any probe now is c.
+ S={norm(W)for W in product(range(5),repeat=5)}
+ S={q for q in S if all(q[a]!=q[b]for a,b in M) and (len(set(q[-3:]))!=1 or q[-1]==q[V.index(c)])}
+ T=set()
+ for q,w in d['patterns']:
+  assert tuple(q)==norm(w[u]for u in V) and set(w)==set(range(9))
+  wcheck(n,F,w,9);T.add(tuple(q))
+ assert S==T and len(T)==26 and sum(len(set(q[-3:]))==1 for q in T)==1
+ print('Exact-nine unanimous-name selector',n,len(F),list(map(len,d['pages'])),H,c,'26 complete modes')
+
+```
+
+```text
+ABzY8000000t4-xUyt0j5x~F8J_`jo6h+CeL4X2%>a!6X?A{@9k@}3Y+n^}?-7C%v$st8b+RI&hITHzXPb-f2Z)P+ie;&R4
+-{s@w4UEI(?)K-q&zCoE->LzA8rDyPpCf)+{G9O9;pdE>3w~-vUnHkVP?Mx4QBAU%gf&TP5(g3oy?$w|Tw~=LE7w@L#>zET
+uCa2Bm20Ye{bFhV1t<t82q*|B2q*|70t5J}43;%m)?itKWet`!Sc##_j#y~KLL(L$vCxQxM!M`cfN#6SQWi^DEM>8jrBaqk
+O?ZC7^Anz*==?-AIy~d>jH5G-nmyCkLO(8aIj#6x(_HxPa6Iz2<?o5V9e>aKz0fz#iRSUt!1BQI!1BQI!1BOyz;cG=49gjo
+Gc0FV&TzekdZkA$KXUnz%a2@s<nkleH?o}N@|Me6E^oQK<?=lIdg5{umz%iU#N~JzwBz%R&pSTv_&N(8^E?15^H0O&(>u1Q
+Xik$b9ySdUWxcmT%UMmW&|g+rsjPELL6@yI&P@$$>)usbcUIdnElb)(#}zGE_O&6*YMA{nd#7eK%vSPz(&xFees0gf>5WgD
+wtlSQz^2k^1#jh|Z^|7JPpymoW)dDmx`nwg?<2Erne*H*+odqemN{l-c*?xIT|L}?L91G|fAF(P^?J=792=6?Se`;yhkLNW
+$*$K3_A_|%@IvcAL~UP7tadbblN!hXy(O-NS^3?t+VWZe4^~?ng8nb--|Gbi(JPB>^ZGgnEe^ib|2oAk<LqGhDe5Jf4z<D?
+6CN*ksd<POGWfG_jZ?CliPZ|Qj2&<={I4Sp2A069teqpTv+DieeTTOPuXO8yTYp+m5a{CAh;az>KjJK)Hm&8@&#k|W;oiKg
+mmq~+o4r=*hmhUMGEk9uAkVf8zLC^A?dON|*|&6{+pFRU_CpX9la4HpXfQahZUc@#siE-)3(g7z^~O$keML=REo2j4f27#}
+lrd?%?LZ^SHy>~Ie&!$;Mo?t%r+5lR_Kt2K{r7tO{{HsAmp2rG>2Dr_{l3`iRM2%M+By|x9mH47z^W2a@!jmnf~ISOrE7zv
+YlEY+LD5k#)Cz*oJ3mLTGgo7sZIF{kHx(_Y%zruazcX+NGyF6GOqu~P^3NBboQh2HkmTB6WH$^EhLRabE8Hl<j4Kp-X)Ew1
+tO)W&STP4rEJBJDPb|%FB9A3xAd%t-E5nG;1sOmj1*wM-bc3D;iYNHNI_hzV8#vCe>CQy=!4MUXseCA)!>v#T2L8spWH(U`
+4?so*DI_=(5R~Bn#v>sdz!H^E0HQ0#Td~vxygSe7zRdv#@GU!!Wc(2~VZxX|@x5Nf_<?E*`bYEQLX^g#kwtC#?f&6*S@mgN
+d*jysCXB4sC}Qwx;P5;Arm0UD5Zt`ukU&2{Nbtye`k(t|esD8-QMaGdZhhZNKb3plxWRAf083XBy~^{tlwiE`ItqpjHkfZP
+)KB*hevsBW)`Kq}evQg@)=JMC=DscN8)3`*wiY*KiqH->rj~ZXZbwe}7G6NzHo565j;w9t8N82u_^>)vKV1f&b1$ENdG~O4
+dwJuA%l&U3?;cjqyZ-g-`U{`BxqrC9Ilj@09&g4Qb@SujZ+`gek3anFFaP{}|MBvbJ@@<Wxu4W?ZwIbEWMQo4h7*^)m1eP=
+Y5dY?>DxGu75{w70y1YkZJhPga@ms@)Hs~dbCbVXFtnKCIC#H257b}3Ff#IpD0blNynSRcV`swhj3qZd#eggMZFJSNW<*2d
+*l)*WW?n+_j+fdUT{gCn1_DDQ9iLyq{njr4(d9M!elyV8^vFf%ci*C^d+zSJ->6;Bz5Wkd*ZuRa|Gq<w@aplecb`Z*DA1<|
+8yg;M=7ATZFaNmz_~qf<XRk{1gdFc3>lHse+`mV?0_~Tf{d(}_^M~7TKk)I%6c>DH7zcieqH*LfidHnStH0cnrt;#z>L$N@
+xqJ8+loz#oAoEce&-kkVhEfJi+TmX#E>KTsaX$VD8y_UES>DHQ2Cp!o9N;zPcufieeW_d?Sbh>$aC}s+UkP~~+pn`0gg!Vt
+_KW#|E((hJ^*~!F8f8-b4$B&D|1?nC={=w->JRO=SPxx+>i2)A5z**Lb<uv<X@9-{Dr-ONj6Z2e_$`coDGyOz_MeVI{Uonh
+K5xH?@;3IKwlpk1!UFdp$WKuog#H2RpNV}3>~rY9V{MZ92SWb<O~i8j4v$9Bcba{iqf8!l^*7nXT+v@IZ!-NIu?<0g>+M%U
+UhmHT7)NtPU9xyRoyqG1`we4CqhF4n7X1%(hk1uMidOW0F67OQ{f71%)_hyoFI4oO#(!+i|CrS;^?y5lmis>P7;4gtOx{HO
+0nyt@)USn4&_(-A(f*NpFg4q+vii+#`-A?P*nYc_hh6*M&R;2Sn(f!I{gAak@Betvf6F77<Y}qv-R-Tv4dW^^ZoXY^?;bw<
+XTAUW+tzwdoWBmQ4Ky-WfJWvegGQ$QJT_BXUM^u|UN~W-PZCCOKp5e9h7TkPp`Vd7dS=8ZTLwK;v`6jDZ58Wj;UY1?Cnr`+
+<coog%pPo1IIb(1qv%<V_WW9QZk_`<YN1ATyUG^BX|t!gBrX=jN&XtnsJbo=7y$1RM*iWl+#QU=QQI99TZ8e*Q!x{i_6PwY
+UKE+5xJ?MK*(u}^rw3XSX(JULn@6;9;*SiOK%9mqZIqEYu@`Ay5schg1oIf+D5&>o=7<KyU)S(<DDO4$fDnV^Rd7(*j$=|*
+!`zZkz_7h&nXgi`FBz-`uVKRWA}S_9O*GTEV;OW-rKuv%3wVLf8g<sFvqqgY>a0;`jXG=8S)<Mxb=Ih}Mx8b4JJy{w>Ylr^
+Mx8b4tWo#euah-0yz&}XxXlp$jVM2d;7+ea8`g@Rx*~0azH`eODP}z+7va}XUF0hA{p*soQOtVitgOP)Gm;oi>~+r=U`f_Q
+rN=Sk0_X}V?o}&M`;3<CC1xS71uK=P7+_YVw%0CM5hYlS)PE3MRM~&XSPdmujU=Dy*P{M3rn3DYSR07)i8b111(aYdCPDSs
+)YeV?ik)qcm#kOlzvFQFxc`aONb{H4U$1{|utpH)&oEs<V+w-xXtPH7{5vK~68$jqQHwQ_^B3A`Vw;HCnwie2u|~4}L7wUc
+mZu|s6R5F9NuD0<+x<6H)+m>!`j5vi>96GC0+)AWKaw>%-~PG58f{rOz40G9KICm#Bgn`;Xv(`PYjj?IuChjF^|!?uot?iH
+YgA_?b)mm))(Dsdb4(YF)%tCrKZ!LutN-3&a@J_Bp+@fYkw)KZN+bOmfTKSEG=h_$kvWsfhyex(M8Nlx(&)uwM+Y0G-%T!~
+C1rkjQm*I`DU1s9i)MD-yiV^2{&6Xdo{=`%Y!TKtquLf>Nf<!^8DY$!NG{K3RL^E4_YzCK==rl5L9w%lJUYakMM9i*_ZK~j
+CASz+nX)ZLhZo^3#fA45!34^P^GcPJ5duu~Z;wEwy+-nqm{W-_7mOur#CFW6V@4e_>X=c-j5=o2F{6$db<C(^MjbQim{H%X
+?wC>c+#NIOm{G@!y61kyDUFtaQnAaVM*QfCfP{)E<g=7U^i;fu8MRXSsA8MCjv3Wcf|!`*LSiNo(@+BQsHFs|VJbSSUt$W^
+r}R*}DN({>SB}|~^7WKJjxmWEW}~W@4lZBElrE0k7*D%QsUk5gU8Drc>oSZ>r2gvy6UtLkZByDz0zPsPeW<6TIxpW!=>(Pb
+r}3ZpND2KpO6gRqzn#+Qtb8k_Qz<{Pyyf&rTg(d%Q;OyKt9LLfEv$#qNl{9zTz|`yNXPS6ru3N_DV?PCIzHO!e><g7-G4xa
+8A9Pd;Lv`Z(4U!S^?XXBI%c$&(kLJQ?fgv#DUCu3rj*ht*T3sh8r9}+Kc$hZzjjZs2Puv6_FIM~O-yMt5oRbbBOTr!Ql>OA
+FA6j=e{@QtZwea0>wb3{JTkM9ek5?Dzj0<G`I4tU31|czG<t5($UIdZqu&b}nMZ;~aFD=AH-IC3V1|YHMKe1#ucrl#cvT#}
+bI`~p)Tjm;nPbq%JTGWujzA+Qb{IkDn~b10`;4^7=uZgN2)3*dNY=>ISfeUv#2c6yT_o_M4jOgPsDnlwH0q#H2aP&t)Ip;T
+8g<a9gGL=R>f6;FH0qwagGL=R>Y!2g+^-Nc!j~U~>oR3TNoyilL`D#TsW}6UXc1!n-DzP<8~EKv^?Ww2396K!i{`vCX`?;l
+_<<^@l4Aw*c(dK;MsT3|?z9>xP<!`RUjNa%(_}s+wfpWg$TEV^NY?AOC*Pe`?|=K<X*JMEjz8s?X@NF1&}9ocl=BZ8P{AQs
+5b_$i*rpkerY2~U>kl;guMXawcBFr*na^ko%9QP&`JG@>6|_00zbez;{dcG7On)fHklN%EO8LZ8F@CxJk^bre6wy2Vujy~u
+f4$THnta*+YxQ3hpv?Ze)3*A*l`r)-*>9_Uy9*i-7HDJp#|$)6#k=RsVf!tEI-&jU3eczqO6}z{D)nb;|EihKs5O3N|HtjS
+({%OSY0KB2{tq!}<Q1lo000
+```
