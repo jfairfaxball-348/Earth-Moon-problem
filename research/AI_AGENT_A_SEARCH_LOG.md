@@ -146412,3 +146412,136 @@ CmqNSS2KRNMmNx6fj6wUA0l4$uVo}3Fd{hvu5`Q&_Z%TF55|Ei1HM*vWQYM$o~vy<yrophB>Zb!f!h?P
 rslG@t&oQ^l+C7D+46TNF7)4MrKAuj{ZNL!NvW%nVzE_sMN`8<xRd_spFZ;9`9xneqF89@yx4)E0sF%1#_iNA*{|fDs{?Ssg
 uc|Q!uaqXQ1$<m_ad}X4OV|OIVIrco9YcGhqDZK863A#9Kl<MdXYY#)~brMT09CSUmLMxBmiTX+dE6Qvd(
 ```
+
+## 2026-12-14 12:40 UTC — Agent A: selective-clone ten-colour targets and native exclusive palette switches
+
+**An actual three-site seam at chromatic number ten.** The 17/71 Ore base has a left K9 minus edge 0–1 and a separate right K8. Each right site sees exactly one of 0 and 1, with both groups nonempty. In eight colours the left roots would agree and bar that colour from the entire right K8. The explicit nine-word is easy: give the roots the ninth colour, the right K8 the first eight, and the seven other left vertices seven of those colours. Select two nonroot vertices in each body, for four clones total. A clone sees its original's old neighbours; the new apex sees the twins and all uncloned original vertices. In a putative nine-colouring of the lifted graph, each original using the apex colour is cloned. Replace precisely those colours by the corresponding twin colours to obtain an eight-colouring of the Ore base. This works because the originals being recoloured are independent and each twin copies all its original's old constraints. Copy the explicit nine-word onto originals and twins and give the apex a tenth colour for the converse. The nine parameter choices below all give 22/120, contain no K9, and are exactly ten-chromatic. Their three actual shared sites are the two original roots and the apex. **None has a forward-certified planar partition.**
+
+The left piece is 12/60, with complement C5 plus one disjoint edge plus isolated sites. Its two hypothetical layers would both be triangulations. A connected right-side interior component can meet only a facial clique of this left piece on that page. In particular it cannot meet both original roots, and it can meet the apex and a root on a page only if that root–apex edge is actually on that page. The first exact-edge/face tests with these additional necessary constraints took two of the five tested parameter pairs to solver UNSAT, and left three UNKNOWN; these are not universal certificates. In native trades around the incomplete splits I drew 22/119 and 22/120 graphs, but found proper nine-colourings of both, so they do not certify the lifted candidate. The 12/60 left plate itself is still unresolved; the exact bounded run returned UNKNOWN. Deleting a single left edge from four representative full targets yielded 238 explicit nine-colourings and two unresolved checks, rather than a certified ten-colour relaxation.
+
+**Positive native replacement: a colour switch, not an overfull plate.** Deleting a spoke from one splitter root in that 12/60 left piece yielded seven native 12/59 exact-nine graphs. Deleting a second spoke at the same splitter, to a suitable adjacent third anchor, yielded 49 labelled 12/58 graphs in this fixed-page family. In each case the complement minus the splitter is one C5 plus isolates. The missing edges at the splitter point to two (or three) actual anchors which form a clique in the original graph. The complement is triangle-free, so every legal nine-colouring of the 12 sites pairs three disjoint nonedges. The C5 can supply at most two such pairs, hence the splitter must share the hue of **exactly one** anchor. All named alternatives can occur: pairing the splitter to that anchor leaves two disjoint cycle edges whether or not the chosen anchor was on the cycle. Both planar rotations, the exact chromatic number, and the port behaviour replay below. This is a native exclusive palette choice, not a virtual edge claim or merely a conditional on a fixed old colouring.
+
+Use these as single local switches, not as an assertion that densely repeating them closes a circuit. A fixed-page mount of two copies sharing only the anchor clique and an actual comparison between splitters produced no bridge fit in 98 tested binary and 3,626 distinct ternary orientations. The geometric next step is a sparser mixed receiver or a different real shared region, rather than demanding the same literal spoke/bridge profile in all modules. Continue to distinguish the split problem from the independent ten-colour proof. The certified lower bound remains **9**.
+
+Save the next two blocks as replay_selective_switch_2386.py and selective_switch_2386.b85, then pass the data filename as the only argument to the Python checker. The data contain the nine exact-ten targets and all seven binary plus four representative ternary native switches.
+
+```python
+from pathlib import Path
+import json,itertools as I
+
+def e(a,b):return tuple(sorted((a,b)))
+def K(V):return set(I.combinations(sorted(V),2))
+def join(A,B):return {e(a,b)for a,b in I.product(A,B)}
+def proper(E,n,w,k):
+ assert len(w)==n and all(0<=a<k for a in w)
+ assert all(w[u]!=w[v]for u,v in E)
+def rot(P,R,n):
+ assert len(R)==n and all(len(x)==len(set(x))for x in R)
+ T={(u,v)for u,N in enumerate(R)for v in N}
+ assert T=={(a,b)for u,v in P for a,b in ((u,v),(v,u))}
+ C=set(range(n));U=set(T)
+ while C:
+  j=min(C);S={j};C.remove(j);Q=[j]
+  for v in Q:
+   for u in R[v]:
+    if u in C:C.remove(u);S.add(u);Q.append(u)
+  if len(S)==1:continue
+  F=0;E0=sum(len(R[v])for v in S)//2
+  for v in S:
+   for u in R[v]:
+    if (v,u) not in U:continue
+    F+=1;t=(v,u);i,j=t
+    while (i,j) in U:
+     U.remove((i,j));i,j=j,R[j][(R[j].index(i)-1)%len(R[j])]
+    assert (i,j)==t
+  assert len(S)-E0+F==2
+ assert not U
+
+
+def draw(d):
+ n=d['n'];E=set(map(tuple,d['edges']));P=[set(map(tuple,p))for p in d['pages']]
+ assert all(0<=a<b<n for a,b in E) and len(E)==len(d['edges'])
+ assert len(P)==2 and not P[0]&P[1] and P[0]|P[1]==E
+ for p,r in zip(P,d['rot']):rot(p,r,n)
+ proper(E,n,d['word9'],9)
+ return E,P
+
+
+def max_clique_at_least(E,V,k):
+ A={v:{u for u in V if e(u,v) in E}for v in V}
+ def go(S,k):
+  if not k:return True
+  S=set(S)
+  while len(S)>=k:
+   a=S.pop()
+   if go(S&A[a],k-1):return True
+  return False
+ return go(set(V),k)
+
+def lift(d):
+ n=d['n'];V=set(range(n));ap=d['apex'];M={int(u):v for u,v in d['clones'].items()};s=d['split'];H=set(map(tuple,d['base_edges']))
+ L=set(range(9));R=set(range(9,17));r0=set(range(9,9+s));r1=R-r0
+ assert r0 and r1 and H==(K(L)-{(0,1)})|K(R)|join({0},r0)|join({1},r1)
+ assert set(M)<=L|R and len(M)==4 and set(M.values())==set(range(17,21)) and ap==21 and n==22
+ E=H|{e(M[u],v)for u in M for v in L|R if e(u,v)in H}|join({ap},V-{ap}-set(M))
+ assert len(E)==120 and E==set(map(tuple,d['edges']))
+ proper(E,n,d['word10'],10)
+ assert not max_clique_at_least(E,V,9)
+ print('exact ten by selective cloning, planar split not certified:',s,d['clones_on_first'],n,len(E))
+
+def plate(d):
+ E,P=draw(d);n=d['n'];x=d['center'];A=set(d['anchors']);N=set(range(n))
+ C=K(N)-E;R={q for q in C if x not in q};V=set().union(*(set(q)for q in R))
+ assert len(V)==len(R)==5 and all(sum(v in q for q in R)==2 for v in V)
+ assert C==R|join({x},A) and not R&K(A)
+ assert len(A) in (2,3) and len(E)==61-len(A)
+ # The complement is triangle-free, so a colour class is at most a matched pair.
+ # Away from x the only nontrivial component is C5 and allows exactly two matches.
+ # Match x to a selected anchor; C5 (or C5 minus that anchor) still has two independent edges.
+ for a in A:
+  V1=V-{a}
+  if a not in V:V1=V
+  assert any(not(set(p)&set(q)) for p,q in I.combinations([q for q in R if set(q)<=V1],2))
+ print('native exact-nine switch:',n,len(E),'pages',list(map(len,P)),'center',x,'anchors',sorted(A))
+
+if __name__=='__main__':
+ import gzip,base64,sys
+ D=json.loads(gzip.decompress(base64.b85decode(''.join(Path(sys.argv[1]).read_text().split()))))
+ for d in D['lifts']:lift(d)
+ for d in D['plates']:plate(d)
+```
+
+```text
+ABzY8000000t4+^%Wm676#W;j2gSU}$*zkoy6LLu#xMleQ4$x19oTLgAn?C;?u(>EQle~9iPPCg7CGc_?&I8Z&(L41+nWzhk
+JY=2uhm`k&RSJ%-+$b~feWqdrOKZUKRtd1{EYZn<7b1P2|o=TGIY$E{AKVa25(~UCI)X}@FoUtV(=zL8BJewouLa2U1{i2L)
+RL**wEF6FHbZd-34d2IIqQdEzWCkUW@ZuoY&Iz4hK0L<ZzI~K~B+GoXg{BkEgw&BMpA?X+yto@_@qv4huLe(6B(m0u75eAmV
+^X10oHGG@!;)HJz&IR86NEI@r*`h7Kk&WFkW*GGrn{CNg9qLnbn0BGV-@U1G;+c7$e6Xm*8WUubrQW^ZV=ym(GrC%zNsiTA`
+|md9BhXL+3Eakd>t_qY6fj>kJ5?|8i9@s7tk9`AXa=W(9Lc^=1JGl9<sJ|FlzyURpA9{D(X$*@Zdd%>_BEhfUHs{XxycyDx0
+tVT5|8%^clR5_qj-1}AIZ#a_Yss6lr+-`De=KIs%FV4>uQ*ln79Zs;R%o-+9KVK*{P7e5!V|#8)AB*LwnB9*}jKS>u>)ZP~a
+Q4><A}5DbWlTnCttv|q;qq7Wtg5Te+b{WqQPu7C!&8oq{gBFbsvd4Wev)%wGllC?_*9DHzIyz8dy@wlnS679xA}1M@R*P3XS
+GO`(2Ep{QYGGIl^_R5wGhwGuNqPX=2eX!yh_0DWvhf1>|Z_=OO;r?N*JmV{pyfwhJ~83MwPH<t`a7lw^)=aae9>yTt9bRDBZ
++?I-wWuCQ6-n<8=bMh%_u0=PDEC3}r%}xmuJmajr6PYFRL?I7QJ=%EUyOFr`eCGSL^EzHynb%a#eVi1bu6r~jGe^wJ_C#o%z
+!cw<EZeyvg@#IH-HVkr`97m1<Pg!>e3EzQZTuQ{0|rKh4f{pgz0OPh-yzL{{PPLw(!bt0X2Yr?IsIhhrtr=mF(&8cWkrA!pf
+={%Z~JDcWY7m=Qd=2SGNWs8Uuh4G^CofHZ9d(9#tZe1i5OOZIU=Hys&@@q8{{%o3)T~c}~np4r7UfEo{xn{zbI#KGxVa>^%v
+rL%heE#$8)zh~9FS~p>#&v$W><igci+R$VP528YzTVzFZ6EMIF|O{eKixk(;!{|d?*8wG>uvR}y1RP1`DeR%*xp`!*}mW4G#
+l%p-59<3?dRWr{o|LP{(8K>s}?I!^I|>?{)uR2Rnar5N;+6n=q%pI)6`=%B~eMy^ffFgi7JYwuYN^IR8Ta1Q9(&mPc(g*E~_
+YIAONn|`bW*5dgkpLcG{Rt&rU;7Xh!Ujjx5`Bi%YbCi@m@Y3yH870Ap?*ad6#pYTdeUlnCg~D<ke0^8-5o^7#G<?Qf}<$m!;
+2`H;|F7L+Z>R?Yrs-$%+9zzejEik%_zEodzoV8OtB6j>Vpf{hPg64}^LvFKVfD<nHy716qRIS4Eika;Eebg(eM1u|*Apk|vT
+HYYp}T&c*6`A6XJ0%DPW;9kAJy$Xz9nhos$Y80^{Ks-xe#D)W3UtTiHeHCW8nV4nP!Yo@bYaPsDbM@hB$C^Vk_Nh&npfh8bH
+En~mzhGKi54k3Tq#qq&A8dDBzT@WDb80+*Tzh?rp7h3X%);DuWFCYs=A#aHN{d;6^BFUpFpIqaKxKd)BXqHoWO{N@LI?v8Al
+F2M2evbyrtTpZ;Z_7Ff?G;1Fhn6R8Fptvi_`#Wl6L?$<PJfqI^WgNleZ`ZkjKn33NSf@K{lQO2yA2(FnKoQGMJTSVphE_W}W
+)a+6A*lF)Q>;o=z}heb6dRfARB{y+dAhX-j`07j4MIN!B$UAY-mS==33id3o|UMGeycyV4M|YUEkOW0>9WY8(e6WO$2L>;_G
+I3@}c&Xe=H8+#w_+_ad4Z1gwNhY82p{fEO}1qBow&58BofZHj_yj%kxY7KD)G8H&7QD^W&-9Ig&VN!ECxfN)PTd{SQAPE-v4
+^s4Tl%HzQrd1hJ&v*5vIfmZYFK`Rx^8o{hM%d(vv#dQ1GzDrc<J$no#p`BIjEyo;N!J)9}0%j~Ac7nhU`^0b%c#pYr%#qUD3
+i9?LD^ePBdN%+ocuk-di<ygO?&7d{L-r&cSHtR2&5uU?6%wx45|%&^W?1%x{3nQtJH1yz{RxaqNGhEvU`^=gpBHoth^3lw72
+uQckIPy@WUN~b*tVr)H?3Nu19)l1QiMR#&Xs3eMgI3v#L|7lGP66wV|aB2q$(t946w!ptOHh#!#3-%m=$N)<EWU`TjLP72GZ
+70&1zkLvZxh$xI5vt5#XJ4L?5xRx9U1HY`=h|u-V(j(6E@LnT8owv&2L!Wf|(_0=Hf)W+9W(%wQ~IqGnhys&j;(i)PqDL=<d
+deuoXB>Uv>-39=g-6Z=3!FJ3#-C)C7{##tq)h#-l`%T{Ne$y88ddq{k&Sq!pfHinDzg$1%!hOA>|jy*NIZ@@UP)09<ut<>J)
+`>P&X?}#QepjutX?1sd2UmK>JKHOW}acIBE<>zdsxMDic7kZ*oE%-<75k2CJW3CdoKhlC}R<(vk@`Jm<Ua$q(N!`+_D1tunD
+`728kzGCVED@G8N?eg4D{^ldWM80>;HasABz+Ovwhn|EMlK_^)SM~}Gs+gVJVKVk1z|f%&9U!<xWM}ZxI3^AWWmknU{+eVEi
+90=5M)h>SayO~HA8w82fF)I!cXb$wA>ks8V9TiIcs<KaHJs&Q%q~hsl)BVU8haCYYMR(>R7Vj#vF%vs_IxxL{1e%v0}bMI+k
+m@KPPO2c^CjryQN5c$N@I+K47bKBhMnclHT8=SWygu<c-_HT3SC8r`j#eq=af2+LJ{2y%xQTwi&g+9>A7wWh^0!_%FaM!y;2
+N4_!#eva=h*)n0QbXjNWtXoI1=+OXiO4ZANkyz;e%otGNeO4LG{^<QiFUN#BK_F&l_JQ^BhWAOBi!HI3b?|V~lulchJi0nmP
+FY@|}<n<z~FE6auU3W&Ci#R@t44#nxh#(&1y{twVR?zECR3|n?f_slm5wdZ>*1Qd9giu+gd#KSb1X6x!jjE_qMV&fDohrK23
+cA!RRq8C7)aCPk`?VUB>S_Q0
+```
