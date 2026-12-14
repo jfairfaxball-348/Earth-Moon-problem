@@ -140431,3 +140431,67 @@ t<$!+h<>WHQ?nK;?*6ACb$IQ(xWwQ?GS{S;aR(&SqD%Ak35@9?*W=nYao{^=aGF{pydL4bzkP{kn=WO%
 Any`0RR
 
 ```
+
+### Same wake, constructive follow-up — two genuine choices from one actual source
+
+Cross-checking B's #1310 suggested remounting the *single common source* directly on the native 11/50 exact-nine floor (K4 joined to C5, with two complete guards). Four labelled **12/59** drawings now have exactly **two** ordinary available gate choices, not three or four. Each pair is adjacent and consists of one K4 site and one C5 site. The source contacts all remaining old sites. Both choices have full ordinary nine-words and the rotations independently replay. This result needs no pinned old palette and does not use an assumed identification of two input sites. It gives an actual binary palette driver, though not a ten-colour graph.
+
+A useful design check: two copies of this compact binary driver cannot simply share their source and use the full four cross comparisons. In either driver, choose an old K8 using the K4, the two guards and a cycle edge avoiding its cycle gate. The only gap from the source to this clique is its K4 gate. In the other driver's corresponding K8, the source contacts everything except that driver's K4 gate; the direct cross edge of the two K4 gates supplies the exterior K8 link. This is the proved link obstruction, rather than a placement-time failure. If the copies also identify one gate and try to close by an edge to that common gate plus the comparison of private gates, identifying a K4 gate makes the added source edge create a literal K9. Identifying the two cycle gates instead leaves the same exterior K8 link after choosing the old cycle edges to avoid the shared cycle gate. The direct two-copy contrast was therefore not a useful full-alignment target. Use the genuine binary driver with a differently structured sparse body or a partial-contact comparison. A one-gate variant has an exact equality proof but still no planar split; the bounded placement probe was inconclusive.
+
+Portable replay: `python -S replay_native_binary_driver_0656.py native_binary_driver_0656.b85`, with the existing probe_one_hot_replay_0305.py.
+
+#### `replay_native_binary_driver_0656.py`
+
+```py
+"""Verify every literal binary driver on the 11/50 old floor; Python standard library."""
+from probe_one_hot_replay_0305 import draw,wcheck,pair
+from pathlib import Path
+from itertools import combinations,product
+import json,sys,gzip,base64
+def K(x):return set(combinations(sorted(x),2))
+def J(a,b):return {pair(x,y)for x,y in product(a,b)}
+def check(d):
+ E=draw(d);n=d['n'];x=d['common'];a,b=d['guards'];W=set(d['gates'])
+ assert (n,x,a,b,len(E))==(12,9,10,11,59) and len(W)==2 and len(W&set(range(4)))==1
+ D=set(range(4));V=[4,5,6,7,8];N=D|set(V)
+ U=K(D)|J(D,V)|{pair(v,w)for v,w in zip(V,V[1:]+V[:1])}
+ assert U==set(map(tuple,d['reader'])) and K(W)<=U
+ assert E==K([x,a,b])|U|J(N,[a,b])|J(N-W,[x])
+ # K4 join C5 has rank seven. Removing the three actual distinct colours
+ # of [x,a,b] leaves only six, so x's hue must occur at a gate. The two
+ # gates are adjacent, hence it occurs at exactly one.
+ done=set()
+ for q,w in d['individual_cases']:
+  wcheck(n,E,w,9)
+  assert [v for v in W if w[v]==w[x]]==[q];done.add(q)
+ assert done==W
+ print('Unconditional two-gate binary colour selector',sorted(W),list(map(len,d['pages'])),flush=True)
+ return E
+if __name__=='__main__':
+ for d in json.loads(gzip.decompress(base64.b85decode(''.join(Path(sys.argv[1]).read_text().split())))):
+  check(d)
+
+```
+
+#### `native_binary_driver_0656.b85`
+
+```b85
+ABzY8000000t4-s*>2k~5JmsR&wLOUEzGY3Mq$K85TJ<*XX!(ce=q0Wp+w1YtRzhrqz|DTQA2U=r4L8E{IR-
+QU07#UyY2PvesytqSsA-FsdZ>Q+JLr3+n{aHc4#A7Tk%7pEut-=Eut-=Eut-=Eut-
+=Eu$@?9pW6~9O4|}9O4|}9O4|~9OFD9JR&?IJR&?IJn!|qH{h;-
+o`A6e`vd!H#MkJl*;BKp!I%xNHN4hhoECSt>}lE4;abOQ9j`_H7gZ~0wl=G88+Bk-_H%-
+tkaVnNH)u8%OH=QP%*Q#8vn}#05=@_y)zd6k3u^hX&9QWL#?8{kIRj&FR<=hSIc-
+96;jn*z2T323ax;=<>cev+OT+9%ved5*$v?fuhW4dP-XK)<92R+HDxI;z=;<+BGBP9;PFAMQWRGbKrLPSYPUES%Ni-
+wb8n03&!DYTO9u$^A+H_6z&`hXzlu(MA2BK|E8cF2A_^lZ<mU-GiFuIs>NY|6La$~wA>V4lIwlV1!Fp~-
+iNE&#8xUjmp+ul6gY#%pYzg%tZx!^t4F>Y)yVGb(hVpe^xTo2mHI+aIW?Qd`Q31ZQ#t{*ptt&B)JlbO5Cc6WFS)s_=%39VixQ^_L
+!`i5njlDOVHKqd)%Hh&)2zXR3r46t8^>iF@%o>FgCa9gN5QuLIR-
+7yG5DM`0Xg;V**f!fE*Mr|(F#R%Kgk=bh30#CD<I;Hk?Ud#jAf(rsR%@ME@h_`r_2gL=oDr?AwfS?pxXl+Qg4DHIqJb_BtDVqR&O
+mGH<b$!&Db{ZNmPVj@i*e!x8qq{|xQGl0s5uh&`&Dd6eK7^9Jgi=c)c(PNTN4OJ7Xne;W(BUg^E`%2;`i%)2+X&dTZXPoC^T4)qz
+_uCKVd#bY`1^#wmTCMA!2VY&?9<r(1;Bn;{5iqHMAA7COZil>saB;T^Y0Slw2q-yl-
+Z}&|M5~7+uuwL&d#3pajAE4>QmR7QH_8t1kTiw%99m#>}zUolw&F|2}SvVUCz}RPPS4Us-oZzi5`I_ryvCptIT>Xq(*CU*+8_&?o
+``WX>G6>_zdj`1p?m!Y*qy|f7XG_FADD3*!&V<b<)6p&-z9SZ!LaNUvm-3&NZ&EWkRg5!@Dc&c3fe%!1kxCu-pH@{t#f#)pqZwuo
+qx^atd<h{9{gy(P7BBG~*HPN?4am<Mr=b<pNlIOmgmIq|R=<d^9qyuzAd(#}X7f=CQ$FYE}UtiU^>Y(l@5(qYzxrM3`(wsv|_haG
+-&S5pN*1%~h-*&_iKv6v|Fi{WX}an<2NER?kTss(1C31$6$&7yw;gRCKL%hOY<o&0-
+c=&2jA?@X0+!xb7wuw!{2A1QfmA4(x8|9qQ{(3G8nDy#5K0*$33c761S
+
+```
