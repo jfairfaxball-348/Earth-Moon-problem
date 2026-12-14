@@ -141684,3 +141684,141 @@ B^9uFSmzal+Q$w17aMFArpg(nY{^2DZ0syo2oXf22*TtQCa*Agg~=;SUSaYIlUJC$!sHbuuP}Lq$tz4=
 SD3uQ<P|2bFnNW^D@<Nt@(Pnzn7qQ|6(+ARd4<U<Ox{H%FH&tuG9&E`l~aE$nYTFw6IA{Pofo_0dWhAq#jb9cw`bFNHTCT^a8ai$
 {R`>5nsQW-E+vJw$LPGz#pbpB5}7xIV_aU_n{I{7>x>Rv>H~6mlh>|y!*BM(zoLyHb9#UIf1PEnnYEPx00
 ```
+
+### 2026-12-14 05:10 UTC wake — wider native Ramsey readouts and the six-exterior threshold
+
+Agent A independently replayed [Agent B's 16/80 bounded-old-colour reader](https://github.com/jfairfaxball-348/Earth-Moon-problem/commit/5655389), then drew a native eight-contact **16/81** reader. In the same 1,136 old partitions it has 0, 1, or 2 available old hues in **328, 712, or 96** partitions, respectively (the seven-contact distributions were 260, 756, 120). Two native **17/87** receiver pairs and two native **18/94** receiver triangles are also supplied. Their full guard-versus-old output mode tables differ, but every one of the 1,136 old partitions still extends in each. These are checked physical receivers, not a claim of ten.
+
+**Design constraint.** Let (H) be this literal 15/73 guarded Ramsey floor. Every biplanar graph obtained by retaining all edges of (H) and adding at most six outside vertices is nine-colourable, even if extra edges among the old vertices are permitted only when the graph induced on the 15 old labels remains (H). This is an exact boundary-extension result, not a statement about other nine-colour floors. The useful next design choices are a larger exterior with genuine routing freedom, a different old floor, or an edge trade changing the old graph.
+
+The replay verifies the two required palette facts for (H): each vertex is a singleton in some nine-colouring, and every old nonedge has a nine-colouring in which its ends agree. The two guards are singletons in every nine-colouring. The matching certificate supplies all 13 other singleton placements and all 32 nonedge pairs.
+
+**Proof.** Suppose there is a non-nine-colourable biplanar extension, and retain a minimal number (s) of its exterior vertices while keeping (H) induced. Each exterior vertex has total degree at least nine, since by minimality a nine-colouring exists after deleting it. Write (d) for the number of edges among exterior vertices. Euler's bound leaves at most (6s+5) added edges, so (9s-dle 6s+5), i.e. (dge 3s-5).
+
+* If (s=1), its neighbours must show all nine colours in every old nine-colouring. By singleton exposure it would have to see all 15 old vertices. Euler leaves only 11 contacts.
+* If (s=2), the two sites must be adjacent and each has exactly eight old contacts by the budget. Their lists cannot extend exactly when both lists are the same singleton. If that holds in every old colouring, the supports always see the same eight distinct hues. Singleton exposure makes the two support sets physically identical; nonedge liveness then makes that eight-set a clique. (H) has no (K_8).
+* For (s=3,4), the bound (dge 3s-5) exceeds the number of possible exterior edges.
+* If (s=5), the exterior is (K_5) and each has exactly five old contacts. The five lists each have size at least four. Failure to extend occurs precisely when all five lists are the same four-set, by Hall's criterion. This would have to hold in every old nine-colouring, forcing all five physical supports identical and a clique by the same two palette facts. Their union with the exterior contains (K_9).
+* If (s=6), write (d=15-r), where (0le rle 2). Each exterior support has size at least four and the sum of the excess of those six sizes over four is at most (r+2le4). Failing to colour even the completed (K_6) on these lists is necessary to fail on the actual graph. A Hall-deficient subset of (jle5) lists would require each of its supports to see at least (10-j) distinct old hues, using excess at least (j(6-j)>4). Thus all six lists must together miss at least four hues in every old colouring. Choose one actual support (S) of size four. Its hues must be distinct and seen by everyone; singleton exposure forces every support to contain (S), and nonedge liveness makes (S) a clique. Unless the two missing exterior edges are disjoint the exterior contains (K_5), giving a literal (K_9) with (S). In the remaining case each of the four endpoints of the missing edges has exactly one other old contact, and the two untouched exterior vertices have no other old contacts. Given any old nine-colouring, merge the colour choice of the endpoints of one missing edge: their lists among the five hues outside (S) have intersection of size at least three. After assigning them one common hue, the four other lists have size at least three, including two unrestricted four-sets. Hall gives distinct choices for all four, a valid extension. This is the final contradiction.
+
+This avoids narrow three- and four-reader closure searches on a dense old floor. Candidate synthesis now targets seven exterior vertices with different missing-edge topologies, learning from live nine-colourings. No such witness is certified. The global lower bound remains **nine**.
+
+To replay the positive boards and the two palette premises, save the blocks as `replay_ramsey_extension_profiles_1056.py` and `ramsey_extension_profiles_1056.b85`, then run `python replay_ramsey_extension_profiles_1056.py ramsey_extension_profiles_1056.b85`.
+
+
+```python
+"""Portable checks for shared two-gap arms and the sparse one-hot ring."""
+import json,gzip,base64,itertools as I,sys
+from functools import lru_cache
+def E(a,b):return min(a,b),max(a,b)
+def K(S):return set(I.combinations(sorted(set(S)),2))
+def wcheck(n,F,w,k):
+ assert len(w)==n and set(w)<=set(range(k)) and all(w[u]!=w[v]for u,v in F)
+def draw(d):
+ n=d['n'];F=set(map(tuple,d['edges']));P=[set(map(tuple,q))for q in d['pages']]
+ assert len(P)==len(d['rot'])==2 and not P[0]&P[1] and F==P[0]|P[1]
+ for W,R in zip(P,d['rot']):
+  assert len(R)==n and all(len(x)==len(set(x))for x in R)
+  assert {(u,v)for u,z in enumerate(R)for v in z}=={x for a,b in W for x in ((a,b),(b,a))}
+  left=set(range(n))
+  while left:
+   q=min(left);left.remove(q);Z=[q]
+   for u in Z:
+    for v in R[u]:
+     if v in left:left.remove(v);Z.append(v)
+   if len(Z)==1:continue
+   D={(u,v)for u in Z for v in R[u]};m=len(D)//2;f=0
+   while D:
+    x=y=min(D);f+=1
+    while y in D:
+     D.remove(y);u,v=y;A=R[v];y=(v,A[(A.index(u)-1)%len(A)])
+    assert y==x
+   assert len(Z)-m+f==2
+ return F
+from collections import Counter
+from functools import lru_cache
+from pathlib import Path
+def e(a,b):return min(a,b),max(a,b)
+def jn(X,Y):return {e(x,y)for x in X for y in Y}
+def core(s):
+ H=draw(s);V=set(range(13));G={13,14};D=set(map(tuple,s['old']))
+ assert s['n']==15 and len(H)==73 and H==D|jn(V,G)|K(G)
+ C=K(V)-D
+ assert all(K(Q)-C for Q in I.combinations(sorted(V),3))
+ assert all(K(Q)&C for Q in I.combinations(sorted(V),6))
+ @lru_cache(None)
+ def pm(U):
+  if not U:return ((),)
+  x=min(U);R=U^{x}
+  return tuple(((x,y),)+T for y in sorted(R)if e(x,y)in C for T in pm(R^{y}))
+ W=[];single=[];live=set()
+ for v in sorted(V):
+  L=pm(frozenset(V-{v}));single.append(len(L))
+  for R in L:
+   w=[0]*13
+   for i,(a,b)in enumerate(R,1):w[a]=w[b]=i
+   W.append(w+[7,8]);live.update(R)
+ assert len(W)==1136 and all(single) and live==C and len(C)==32
+ for w in W:wcheck(15,H,w,9)
+ assert single==[84,84,84,84,80,92,80,92,80,92,80,92,112]
+ # Each guard separately is a singleton in all nine-words.
+ print('Ramsey floor: each site singleton and each nonedge live',len(W),single,len(live))
+ return H,W
+def shell(d,s,H,W):
+ n=d['n'];F=draw(d)
+ assert {z for z in F if max(z)<15}==H and len(d['word9'])==n
+ wcheck(n,F,d['word9'],9)
+ T=[set(v for v in range(15)if e(u,v)in F)for u in range(15,n)]
+ J={e(u-15,v-15)for u,v in F if min(u,v)>=15}
+ if n==16:
+  C=Counter(7-len({w[x]for x in T[0]if x<13}) for w in W)
+  assert C==Counter({1:712,0:328,2:96})
+  print('Native eight-contact Ramsey reader',n,len(F),dict(sorted(C.items())))
+  return
+ out=Counter();words={}
+ rejects=0
+ for w in W:
+  M=[sorted(set(range(9))-{w[u]for u in S})for S in T];seen=set()
+  for z in I.product(*M):
+   if any(z[u]==z[v]for u,v in J):continue
+   q=tuple(c if c>=7 else 0 for c in z);seen.add(q);words[q]=w+list(z)
+  out.update(seen)
+  if not seen:rejects+=1
+ assert rejects==0
+ assert dict(out)=={tuple(q):c for q,c,w in d['profiles']}
+ for q,c,w in d['profiles']:
+  wcheck(n,F,w,9);assert tuple(x if x>=7 else 0 for x in w[15:])==tuple(q)
+ print('Native Ramsey receiver shell',n,len(F),list(map(len,d['pages'])),len(out),'modes all old words extend')
+if __name__=='__main__':
+ D=json.loads(gzip.decompress(base64.b85decode(''.join(Path(sys.argv[1]).read_text().split()))))
+ s=D['floor'];H,W=core(s)
+ for q in D['shells']:shell(q,s,H,W)
+```
+
+```text
+ABzY8000000t4+?+iu%95dD=x&wLO?kwfKIf;<F`lNNB}!cBJ{ivIf!=a8}_%QB_PPSOpGP>wyr%iPZ4_*e0`-
+R<_p&9CCQxY1S>n}?^(kK*R`wp7)f;?c_JWb`sNGU^f!NNIyd%@3`NjCfBndKpEB9~zGe4@iq@CCgQ^TqR1CELTCbf=&gU3OYt%B
+pJPoB5kmcfs%oefl@6?)S^_2QVpdVN;RZwNL!J%B5h?u7Gf52TS!|-JDJakoWraR0uBNsUlFDtOhJ$!NO-
+7ueCY9E1BC_(4Zdrl&7%u+@<B3hvTro7j<(a$cv|dnr;6S7VXoI_`8m(CnZ7*dy>tE=@z9u0q8Ivhhh^DfpLgHBZ#UmI&o3~X7Rw
++HY8eT(f)!vfE2EPU$44Y1_z9N4Nv(`d#zxL&WyJd!cOHjAj1i8b@jz6090$?V;7}Tm7)50a8y%l=xPN#1hlbBpD*l9D6~7F>YJO
+RM@nT`>;_2u8{vp&01d>8M3EET2EcavgbN_i$+!QbSulLVS+s)&Cv-
+#AqsVctT$5PZrWiJv(Do#K8%%N167$j~aV0w8@y;$ibb!G-
+H$k|S=c60J}kca);>t@}cpw6nK$0anQc+zpMHD}VRTi3c(${bat5P$ofWL4NYf25+}f@L_xVjSp$)5E;{zl!eB!L5o8r98Qp-
+vw8svjw*+QH*{x;lFUORA=<TV;s2DI*Ot(IU4zWh!I}9mR-cd^IRd2_<N391%HOT(Pf&OWU1;<ndJW<4bzF0SPJ`TJwYluJWRxy)
+g&JWU5*&&vX)7aTcrYF70Q~d6wc~kRIvo?#&M&9iK9()$lMs^V*E<>$v*ncIs9d_-G&SWdvL3;2Y%Q;BM}-
+iT#ZW@tT&HR)KFTPSvbtPkYIRdPt~j@dS^&ClGo<aj#D-
+MG@m@K@vXm`VZk4G=49P(ossK?Q7kwK0vUGgV!;#!jAoCW4+R$if${LPy-
+=)syvpXp&;&TJnf$?EWhi5|#fRn)9tk9DsGVJ;Xr#6#xTwbAB1X~xE~<zWQn{&(r?_Yx3o%EBf&~U3p+YTfMxjDtHI&;HG#c4@*~
+Zu@+?YfSU`Ex23!XJBiX<^IPvVa;MzoDE(LoJuBZC#!2zpR-m=Xv9fb`%ah^mAk*k&ov)n}Wai-
+!L|7K5WA+YD<I|7>1%B6!Q2D;b0UJ+vnD@WZWwKpGRh3m~eo*Liqkp_B_t4&s+Xr<1UhTsjM$B=}kHZk?;hFesMeRO_p?Z!0rR>`
+q=@4yK#B#0>N84PR*{BfS^fqxYN+w9UWoXxBxxF-
+&vIu0KbRHhKecD_(+FEl2>|#4du^3F!Ds*G0ND??@@_67GpzXI+*O>@B%3MZiN0g^ZX1dm-
+$*z^4TIxG3#+k6*WKUE+^?CEsJNfaON^S9fL$NrbHAfcNCi%Ttv1netxbDeOmU6BVY92L+$2fE9f13O=qN3?ff~<brzvZt-qOg~7
+7d;})-
+f*IkWGR8ig>AkuxXiz~5<SEUtg*35309xl$a`9weB+y}qtT%`YuT)3<rtdNTpnT6|+3;yREzYrG0bz%;~D6<(x4g)AJ%^1pyGlsH
+50Q?1-3;dup>43(3ufPiEqvJ5e5t5^4a0NO7Iy?#GP19vKLmNW>2kLNa(fme5o4c<|Ea-Y|i%t-
+mlR=w9Gw82m8qqq5Y!L8Rers?eoef&v+`vi~>2L71CW(lq1zipiE#*i1c^!{Xv-
+*tW6ekHElB+ZN9xDByhTcb3ucYmMfX(FT_|##^W=z!Xjj~x2wd?rob$q*y&+h;DXaj<+GkZG0;Ze!wD<vlA^H=h5C7-`N-
+)_$%7IKv+^^x*dB8mJ<QOUoAL%P?XlJB6ww17OiF%sEpIDL@Gw?ZcAjkKpS$>icLRR(<=hOPUclT&nZ1up5P>E!ZuRvwXD*wk7|D
+9f3IlB$e0*MLxFwZ;a7GEe6X6TNZ?(JQY;^vWefuf*?vcfbDw<>%eYA2R>|
+```
