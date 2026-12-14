@@ -14,3 +14,7 @@ A useful budget for r disjoint two-colour pairs is 2r+1 private vertices. Give e
 The controls do not use common-anchor switch rings, forced spoke restoration, or assumed virtual edges. Their comparison graph is connected off the host, unlike the old independent satellite grid. The two Euler slacks are 14 and 17. B's fixed-face screen passed on each chart's connected old page; the other old page is disconnected and outside that screen's scope, but its full planarity is explicitly verified by the coordinates-free rotation check.
 
 Replay from this directory: `python replay.py joint.json quota.json`.
+
+## Three petals
+
+`three-petal.json` is a further **38/202 CONTROL**, split 101+101 and K8-free. The shared receiver has lists `[1,2,3,5,7,8]` on the saved old word. Its three petals forbid `[1,3]`, `[5,7]` and `[2,8]` respectively. Each petal alone and every pair of petals allow the word; taken together there is no remaining hue. Deleting any one of the nine comparison edges gives exactly eight extensions. The full graph still takes nine colours, with slack 14. Run `python replay.py three-petal.json` to check it independently.
