@@ -1,0 +1,1 @@
+{"counts":{"other-clique:named":25,"cycle:named":2,"named:cycle":5,"other-clique:cycle":25},"examples":{"other-clique:named":[0,1,7,8,1,2,3,4,5,6,6,7,0],"cycle:named":[0,8,7,8,1,2,3,4,5,6,6,7,0],"named:cycle":[0,0,7,8,1,2,3,4,5,6,6,7,8],"other-clique:cycle":[0,1,7,8,1,2,3,4,5,6,6,7,8]},"pinned":[0,4,5,6,7,8,9,11]}
