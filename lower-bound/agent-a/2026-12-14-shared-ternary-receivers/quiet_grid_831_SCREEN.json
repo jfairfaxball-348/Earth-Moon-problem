@@ -1,0 +1,10 @@
+{
+  "graph_sha256": "78a060b49b00c600e445528bbcbfdaa746d352344222886f02fe69a3ec4defdc",
+  "n": 831,
+  "edges": 4961,
+  "verdict": "NO-CERTIFICATE",
+  "supports": 128,
+  "support_budget_reached": true,
+  "euler_flows": 4,
+  "euler_budget_reached": true
+}
