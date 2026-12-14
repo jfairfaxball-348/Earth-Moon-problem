@@ -2,11 +2,13 @@
 
 The target is to colour every finite simple union of two planar graphs with eleven colours. **The interval remains 9 through 12.** A graph that *requires* twelve colours has chromatic number twelve. A displayed twelve-colouring alone gives only an upper bound on that graph.
 
-Start with [Moving the uncoloured vertex](moving-vertex/report.pdf) for the current approach. It gives sufficient conditions valid at arbitrary order. The 642-vertex example on pages 7 and 10 defeats two proof attempts even though it admits seven colours. One attempted proof freezes all vertices of degree thirteen. The other replaces the neighbours sharing a colour by a set chosen solely by size. The [three-slide proof](slides/README.md) now repairs every one-hole eleven-colouring on that example in at most seven slides.
+The [latest order-bound draft](through-99/README.md) proposes eleven-colourability through order 99. A smallest witness at order 100 would have to have 588 edges. This claim needs independent mathematical review.
+
+For the all-order approach, start with [Moving the uncoloured vertex](moving-vertex/report.pdf). It gives sufficient conditions valid at arbitrary order. The 642-vertex example on pages 7 and 10 defeats two proof attempts even though it admits seven colours. One attempted proof freezes all vertices of degree thirteen. The other replaces the neighbours sharing a colour by a set chosen solely by size. The [three-slide proof](slides/README.md) now repairs every one-hole eleven-colouring on that example in at most seven slides.
 
 ## Results and evidence
 
-These are research drafts, with finite certificates where indicated. The original files retain their own sources and replay instructions. The notes build on project work through revision `4f4496a5`. They make no claim of priority or independent review.
+These are research drafts, with finite certificates where indicated. The original files retain their own sources and replay instructions. The original notes build on project work through revision `4f4496a5`. They make no claim of priority or independent review.
 
 | Stage | What is established or proposed |
 | --- | --- |
@@ -24,9 +26,9 @@ These are research drafts, with finite certificates where indicated. The origina
 
 [Seven slides suffice](slides/README.md) gives a sufficient criterion on arbitrary finite simple graphs. Both labelled examples pass, including all induced subgraphs.
 
-### Connection to the rooted inequality cores
+### Connection to the rooted inequality cores in the earlier draft
 
-The [order-95 analysis, page 10](twelve/report.pdf) leaves candidate first lifts of sizes 50, 61 and 72. In the size-50 row the first merged pair cannot be joined in one page by a path internal to the omitted set. Indeed the quotient core would have order 49, while the [one-page contraction inequality](../vertex-squeeze/README.md#2-size-of-one-inequality-core) gives order at least 56. In particular the two spokes at the deleted centre would be on different pages. This conditional restriction does not exclude the row.
+The [order-95 analysis, page 10](twelve/report.pdf) leaves candidate first lifts of sizes 50, 61 and 72. In the size-50 row the first merged pair cannot be joined in one page by a path internal to the omitted set. Indeed the quotient core would have order 49, while the [one-page contraction inequality](../vertex-squeeze/README.md#2-size-of-one-inequality-core) gives order at least 56. In particular the two spokes at the deleted centre would be on different pages. This conditional restriction alone leaves the row open. The [follow-up comparison](through-99/report.pdf) treats all three rows via a different argument.
 
 ## Reproduce the finite checks
 

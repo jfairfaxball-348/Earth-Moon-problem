@@ -1,0 +1,15 @@
+Extended interior bound, one-label parameter pairs 495
+Depth 1 order <= 87 potential >= 80 before strict step [(81, 80, 22, 5, 1, 1, 11, 0)]
+Depth 2 order <= 75 potential >= 84 before strict step []
+Depth 1 order <= 42 potential >= 70 before strict step []
+Depth 2 order <= 30 potential >= 74 before strict step []
+Maximum charge at budgets 0 to 12 [0, 0, 0, 1, 2, 4, 6, 8, 10, 10, 10, 11, 12]
+Two-ring placements 20529 minimum 6f+5c by exception count [150, 120, 96, 60, 38]
+Checked overlap margins and protected-neighbour counts.
+S deficit 2 remaining P orders before boundary test [45, 46, 47, 48, 49]
+S deficit 3 remaining P orders before boundary test [34, 35, 36, 37, 38]
+S deficit 4 remaining P orders before boundary test [24, 25, 26, 27]
+D, W, F (2, 17, 3) maximum slack 66
+D, W, F (2, 18, 4) maximum slack 24
+D, W, F (3, 17, 2) maximum slack 30
+All three remaining boundary cases excluded by the stated inequalities.
