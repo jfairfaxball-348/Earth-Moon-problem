@@ -73,7 +73,17 @@ Without `--rounds`, `run` makes one pass over pending graphs with `--seconds` pe
 
 Each attempt has its own evidence directory, and point `earth_moon_solver.py verify` at one to replay it. A retry reuses a verified non-nine-colourability proof or a saved complete split. It also takes over the previous attempt's `partition-cuts.jsonl` search log, so cuts are not copied per attempt. Logs from the first engine, `partition-checkpoint.json`, are left in place and not read.
 
-The queue snapshots the labelled graphs and records the repository revision, source paths, exact isomorphism merges, and available planar seeds. The intake scans tracked JSON, JSON Lines, compressed records and inline research-log packets, plus specific documented reconstructions. It filters the archived 271-graph closure, other matched exclusions, and graphs with direct colouring or geometry obstructions. The remaining queue includes both documented open graphs and provisional leads whose latest status could not be established automatically. `inventory-audit.json` records exclusions and unreadable or oversized records. Graphs present only in prose, executable generators, or unsupported archives still need extraction before they can be tested. Build a new snapshot in a fresh directory with `earth_moon_queue.py build PATH`.
+The queue snapshots the labelled graphs and records the repository revision, source paths, exact isomorphism merges, and available planar seeds. The intake scans tracked JSON, JSON Lines, `.b64` and `.b85` records, and inline gzip packets in base64 or base85, plus specific documented reconstructions. It filters the archived 271-graph closure, graphs closed by a replayed structural proof, other matched exclusions, and graphs with direct colouring or geometry obstructions. The remaining queue includes both documented open graphs and provisional leads whose latest status could not be established automatically. `inventory-audit.json` records exclusions and unreadable or oversized records. Graphs present only in prose, executable generators, or unsupported archives still need extraction before they can be tested. Any field of a record that holds a proper colouring in at most nine colours rules its graph out, whatever the field is called.
+
+To bring an existing queue up to date, pull, stop the runner, and refresh from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe tools/earth_moon_queue.py refresh artifacts/tmp/earth-moon-queue
+```
+
+`refresh` refuses to run while a runner holds the queue. It scans the repository again and appends only graphs the queue does not hold, compared first by label hash and then by exact isomorphism. Existing entries keep their ids, inputs and attempts; a repeated graph only adds its source to the entry. An entry the repository has since closed with a replayed proof is marked `settled` and is not searched again. `queue.json` keeps a record of each refresh, and `inventory-audit-<commit>.json` holds its exclusions. Run it twice and the second run adds nothing.
+
+[Solver verdicts](../validation/lower-bound/solver-verdicts/README.md) lists what the queue has decided, with evidence. `prescreen.py find QUEUE` in that folder looks for short geometric proofs among the waiting graphs; the next `refresh` settles what it finds.
 
 ## Input
 

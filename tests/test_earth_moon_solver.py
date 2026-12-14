@@ -1,10 +1,13 @@
 import base64
+import contextlib
 import gzip
+import io
 import itertools
 import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 
 from tools import earth_moon_certificate as evidence
 from tools import earth_moon_frontier as frontier
@@ -24,6 +27,74 @@ class TestEarthMoonEvidence(unittest.TestCase):
             decoded = list(read_records(path))
             self.assertEqual(decoded, [("fence 1/packet 1", {"n": 10}),
                                        ("fence 1/packet 2", [{"n": 20}, {"n": 30}])])
+
+    def test_inventory_decodes_base85_packets(self):
+        try:
+            from tools.earth_moon_inventory import read_records
+        except ImportError:
+            self.skipTest("requires the offline solver dependencies")
+        with tempfile.TemporaryDirectory() as scratch:
+            path = Path(scratch) / "packets.md"
+            first, second = (base64.b85encode(gzip.compress(raw)).decode("ascii")
+                             for raw in (b'{"n": 10}', b'{"n": 20}\n{"n": 30}\n'))
+            self.assertTrue(first.startswith("ABzY8"))
+            wrapped = first[:3] + "\n" + first[3:20] + "\n" + first[20:]
+            path.write_text(f"```\n{wrapped}\n```\n\n```text\n{first}\n{second}\n```\n", encoding="utf-8")
+            self.assertEqual(list(read_records(path)),
+                             [("fence 1", {"n": 10}), ("fence 2/packet 1", {"n": 10}),
+                              ("fence 2/packet 2", [{"n": 20}, {"n": 30}])])
+
+    def test_inventory_decodes_base85_files(self):
+        try:
+            from tools.earth_moon_inventory import read_records
+        except ImportError:
+            self.skipTest("requires the offline solver dependencies")
+        with tempfile.TemporaryDirectory() as scratch:
+            path = Path(scratch) / "packet.b85"
+            packet = base64.b85encode(gzip.compress(b'{"n": 10}'))
+            path.write_bytes(packet[:20] + b"\n" + packet[20:] + b"\n")
+            self.assertEqual(list(read_records(path)), [("$", {"n": 10})])
+
+    def test_inventory_filters_targets_that_carry_a_proper_nine_colouring(self):
+        try:
+            from tools.earth_moon_inventory import extract
+        except ImportError:
+            self.skipTest("requires the offline solver dependencies")
+        # Nine colour classes, {0, 1}, {2, 3} and seven single vertices.
+        edges = [e for e in itertools.combinations(range(11), 2) if e not in {(0, 1), (2, 3)}]
+        ten, nine = [0, 9, *([1] * 2), *range(2, 9)], [0, 0, 1, 1, *range(2, 9)]
+        target = {"n": 11, "edges": edges, "word10": ten}
+        for extra in ({"word9": nine}, {"words": [ten, nine]}, {"colouring": nine},
+                      {"unexpected_name": "".join(map(str, nine))}):
+            with self.subTest(extra=extra):
+                data, reason = extract(dict(target, **extra), None)
+                self.assertEqual(reason, "nine-colouring in graph record")
+                self.assertEqual(evidence.check_colouring(11, data["edges"], data["coloring"], 9), 9)
+
+    def test_inventory_keeps_targets_whose_nine_colouring_is_improper(self):
+        try:
+            from tools.earth_moon_inventory import extract
+        except ImportError:
+            self.skipTest("requires the offline solver dependencies")
+        edges = [e for e in itertools.combinations(range(11), 2) if e != (0, 1)]  # needs ten colours
+        ten, wrong = [0, 0, *range(1, 10)], [0, 0, 1, 1, *range(2, 9)]
+        for extra in ({"word9": wrong}, {"words": [wrong]}, {"word9": wrong[:-1]}):
+            with self.subTest(extra=extra):
+                data, reason = extract({"n": 11, "edges": edges, "word10": ten, **extra}, None)
+                self.assertIsNone(reason)
+                self.assertEqual(data["coloring"], ten)
+
+    def test_inventory_treats_an_open_status_as_documented(self):
+        try:
+            from tools.earth_moon_inventory import extract
+        except ImportError:
+            self.skipTest("requires the offline solver dependencies")
+        edges = [e for e in itertools.combinations(range(11), 2) if e != (0, 1)]
+        target = {"n": 11, "edges": edges, "word10": [0, 0, *range(1, 10)]}
+        for status, reason in (("OPEN", "documented open"), ("geometry unverified", "documented open"),
+                               ("OPENED one edge", None), ("CONTROL", None)):
+            with self.subTest(status=status):
+                self.assertEqual(extract(dict(target, status=status), None)[1], reason)
 
     def test_inventory_excludes_a_literal_seven_clique_with_three_common_neighbors(self):
         try:
@@ -206,6 +277,98 @@ class TestK9Contraction(unittest.TestCase):
                 solver.read_cut_log(path, n, edges)
 
 
+class TestRefresh(unittest.TestCase):
+    """Growing a queue from a later intake, with the intake itself replaced by fixed graphs."""
+
+    def setUp(self):
+        try:
+            from tools import earth_moon_inventory, earth_moon_queue
+        except ImportError:
+            self.skipTest("requires the offline solver dependencies")
+        self.inventory, self.queue = earth_moon_inventory, earth_moon_queue
+        scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        self.directory = Path(scratch.name) / "queue"
+
+    def item(self, source, n, edges):
+        edges = evidence.normalize_edges(edges)
+        key = self.inventory.graph_id(n, edges)
+        return {"id": key, "data": {"num_vertices": n, "edges": edges}, "score": 0, "documented_open": False,
+                "origins": [{"path": source, "record": "$", "labelled_sha256": key}]}
+
+    def call(self, command, *items, excluded=()):
+        # The caller may extend these lists, so every intake gets fresh copies.
+        found = json.loads(json.dumps(items)), {"snapshot": "0123456789abcdef", "counts": {},
+                                                "excluded": list(excluded)}
+        with mock.patch.object(self.inventory, "coverage", return_value=found), \
+                contextlib.redirect_stdout(io.StringIO()):
+            return command(self.directory)
+
+    def test_refresh_appends_only_new_graphs(self):
+        path5, cycle5, star5 = ([(i, i + 1) for i in range(4)], [(i, (i + 1) % 5) for i in range(5)],
+                                [(0, i) for i in range(1, 5)])
+        self.call(self.queue.build, self.item("old-path", 5, path5), self.item("old-cycle", 5, cycle5))
+        attempt = self.directory / "attempts" / "0001-5-4" / "001"
+        attempt.mkdir(parents=True)
+        evidence.write_json(attempt / "result.json", {"verdict": "UNKNOWN"})
+        before = evidence.read_json(self.directory / "queue.json")["entries"]
+        later = [self.item("old-path", 5, path5), self.item("same-labels", 5, path5),
+                 self.item("relabelled", 5, [(2 * i % 5, 2 * (i + 1) % 5) for i in range(5)]),
+                 self.item("star", 5, star5), self.item("star-again", 5, [(4, i) for i in range(4)])]
+        added = self.call(self.queue.refresh, *later)
+        self.assertEqual([entry["id"] for entry in added], ["0003-5-4"])
+        saved = evidence.read_json(self.directory / "queue.json")
+        self.assertEqual(saved["schema"], 1)
+        first, second, third = saved["entries"]
+        self.assertEqual([o["path"] for o in first["origins"]], ["old-path", "same-labels"])
+        self.assertEqual([o["path"] for o in second["origins"]], ["old-cycle", "relabelled"])
+        self.assertEqual([o["path"] for o in third["origins"]], ["star", "star-again"])
+        for old, new in zip(before, saved["entries"]):
+            self.assertEqual(dict(old, origins=None), dict(new, origins=None))
+        self.assertEqual(evidence.digest(self.directory / third["input"]), third["input_sha256"])
+        self.assertEqual(saved["refreshes"][0]["added"], ["0003-5-4"])
+        states = evidence.read_json(self.directory / "queue-status.json")
+        self.assertEqual(states["counts"], {"UNKNOWN": 1, "PENDING": 2})
+
+        self.assertEqual(self.call(self.queue.refresh, *later), [])
+        again = evidence.read_json(self.directory / "queue.json")
+        self.assertEqual(again["entries"], saved["entries"])
+        self.assertEqual(again["refreshes"][1]["added"], [])
+
+    def test_refresh_settles_graphs_the_repository_has_closed(self):
+        from types import SimpleNamespace
+
+        k10 = list(itertools.combinations(range(10), 2))
+        closed, named = self.item("closed", 10, k10), self.item("named", 10, k10[1:])
+        other = self.item("other-labels", 10, k10[:-1])
+        self.call(self.queue.build, closed, named)
+        verdict = {"reason": "archived literal exclusion", "source": "a replayed proof"}
+        rows = [{"id": "0" * 64, "origins": closed["origins"], **verdict},
+                {"id": named["id"], "origins": [], "reason": "nonbiplanar in graph record"}]
+        # A record's own claim settles nothing; a listed proof settles its graph under any labels.
+        self.call(self.queue.refresh, excluded=rows)
+        first, second = evidence.read_json(self.directory / "queue.json")["entries"]
+        self.assertEqual(first["settled"], verdict)
+        self.assertNotIn("settled", second)
+        self.call(self.queue.refresh, excluded=[dict(rows[0], origins=other["origins"])])
+        self.assertEqual(evidence.read_json(self.directory / "queue.json")["entries"], [first, second])
+
+        if evidence.find_checker(None) is None:
+            self.skipTest("requires the local DRAT checker")
+        args = SimpleNamespace(drat_trim=None, rounds=True, budgets=[60], workers=1, uncapped=False,
+                               seconds=60, proof_seconds=60, limit=None, retry_unknown=False)
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.queue.run(self.directory, [first], args)
+        self.assertFalse((self.directory / "attempts").exists())
+
+    def test_refresh_refuses_while_a_runner_holds_the_queue(self):
+        item = self.item("path", 3, [(0, 1), (1, 2)])
+        self.call(self.queue.build, item)
+        with self.queue.runner_lock(self.directory):
+            with self.assertRaisesRegex(ValueError, "already has a runner"):
+                self.call(self.queue.refresh, item)
+
+
 class TestCores(unittest.TestCase):
     """K10 with spare parts attached: its core is K10, which is not biplanar."""
 
@@ -244,6 +407,29 @@ class TestCores(unittest.TestCase):
         rails = [(0, 10), (1, 10), (10, 11), (2, 11)]
         return [(12, self.padded(list(range(12)), rails)),
                 (13, self.padded([12, 3, 7, 0, 9, 1, 11, 5, 2, 8, 4, 6, 10], [*rails, (11, 12)]))]
+
+    def test_isomorphism_is_exact_on_symmetric_blow_ups(self):
+        import random
+        import networkx as nx
+        from tools import earth_moon_cores as cores
+
+        def triple(graph):  # every vertex becomes a triangle; VF2++ stalls on pairs like these
+            result = nx.Graph()
+            for v in graph:
+                result.add_edges_from(itertools.combinations([(v, i) for i in range(3)], 2))
+            result.add_edges_from(((a, i), (b, j)) for a, b in graph.edges for i in range(3) for j in range(3))
+            return nx.convert_node_labels_to_integers(result)
+
+        petersen, prism = triple(nx.petersen_graph()), triple(nx.circular_ladder_graph(5))
+        self.assertIsNone(cores.isomorphism(petersen, prism))
+        labels = list(petersen)
+        random.Random(3).shuffle(labels)
+        copy = nx.relabel_nodes(petersen, dict(zip(petersen, labels)))
+        match = cores.isomorphism(petersen, copy)
+        self.assertEqual(sorted(match.values()), sorted(copy))
+        self.assertTrue(all(copy.has_edge(match[a], match[b]) for a, b in petersen.edges))
+        for a, b in itertools.combinations_with_replacement([g for g in nx.graph_atlas_g() if len(g) == 5], 2):
+            self.assertEqual(cores.isomorphism(a, b) is not None, nx.is_isomorphic(a, b))
 
     def test_strip_removes_exactly_the_spare_parts(self):
         from tools import earth_moon_cores as cores

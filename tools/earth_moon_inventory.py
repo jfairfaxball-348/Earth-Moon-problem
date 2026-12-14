@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 import warnings
 
 import networkx as nx
@@ -17,12 +18,26 @@ import networkx as nx
 if __package__:
     from . import earth_moon_certificate as evidence, earth_moon_frontier as frontier
     from .blowup_graph import blowup
+    from .earth_moon_cores import isomorphism
 else:
     import earth_moon_certificate as evidence
     import earth_moon_frontier as frontier
     from blowup_graph import blowup
+    from earth_moon_cores import isomorphism
 
 ROOT = frontier.ROOT
+STRUCTURAL = "validation/lower-bound/solver-verdicts/structural.json"
+# Archives of labelled graphs with a geometric proof, under validation/lower-bound:
+# the command that replays them, then the files it covers.
+PROOF_ARCHIVES = (
+    ("2026-12-11-frontier-links/verify_links.py", (), ("obstructions.jsonl.gz", "exterior-folds.jsonl.gz")),
+    ("2026-12-11-frontier-links/verify_contacts.py", (), ("contacts.jsonl.gz",)),
+    ("2026-12-11-frontier-links/verify_projected.py", (), ("projected.jsonl.gz",)),
+    ("2026-12-11-frontier-links/verify_components.py", (), ("component-inputs.json.gz",)),
+    ("forced-pair-screen/verify_sweep.py", ("agent-a-priority-proofs.jsonl.gz.b64",),
+     ("agent-a-priority-proofs.jsonl.gz.b64",)),
+    ("solver-verdicts/prescreen.py", ("verify",), ("prescreen.jsonl.gz",)),
+)
 MAX_RECORD_BYTES = 24 * 1024 * 1024
 WORD_KEYS = (
     "ten", "ten_word", "tenword", "word10", "proper10", "coloring10", "colouring10",
@@ -35,6 +50,8 @@ OPEN = re.compile(r"\b(?:unknown|unresolved|unverified|not established|remains o
 CLOSED = re.compile(r"^(?:not[_ -]biplanar|non[_ -]?biplanar|not biplanar|"
                     r"certified[_ -]non[_ -]?biplanar)(?:\b|_)", re.I)
 FENCES = re.compile(r"^```([^\n]*)\n(.*?)^```[ \t]*$", re.M | re.S)
+# How a gzip stream starts in each text encoding, and how to undo that encoding.
+PACKETS = {"H4sI": lambda text: base64.b64decode(text, validate=True), "ABzY8": base64.b85decode}
 
 
 def git(*args):
@@ -87,6 +104,8 @@ def read_records(path):
         for i, match in enumerate(FENCES.finditer(body), 1):
             language, block = match.groups()
             contents = block.strip()
+            start = "".join(contents[:64].split())
+            magic = next((prefix for prefix in PACKETS if start.startswith(prefix)), None)
             if language.strip() in {"json", "jsonl", "text", ""} and contents.startswith(("{", "[")):
                 try:
                     yield f"fence {i}", json.loads(contents)
@@ -94,12 +113,12 @@ def read_records(path):
                     if language.strip() == "jsonl":
                         for j, row in enumerate(contents.splitlines(), 1):
                             yield f"fence {i}/line {j}", json.loads(row)
-            elif contents.startswith("H4sI"):
-                chunks = re.split(r"\n(?=H4sI)", contents)
+            elif magic:
+                chunks = re.split(rf"\n\s*(?={magic})", contents)
                 for j, chunk in enumerate(chunks, 1):
                     location = f"fence {i}" if len(chunks) == 1 else f"fence {i}/packet {j}"
                     try:
-                        value = unpack(base64.b64decode("".join(chunk.split()), validate=True))
+                        value = unpack(PACKETS[magic]("".join(chunk.split())))
                     except (OSError, ValueError, EOFError) as exc:
                         yield location, {"_read_failure": str(exc)}
                         continue
@@ -108,6 +127,8 @@ def read_records(path):
     else:
         if path.suffix.lower() in {".b64", ".base64"}:
             raw = base64.b64decode(b"".join(raw.split()), validate=True)
+        elif path.suffix.lower() == ".b85":
+            raw = base64.b85decode(b"".join(raw.split()))
         if path.suffix == ".jsonl":
             for line, row in enumerate(raw.splitlines(), 1):
                 if row.strip():
@@ -130,6 +151,27 @@ def normalize_word(raw):
     if not 1 <= len(colors) <= 10:
         return None
     return [colors[c] for c in raw]
+
+
+def nine_colouring(n, edges, *holders):
+    """A proper colouring of this graph with at most nine colours found in a record, or None.
+
+    A record of a ten-colour target can also carry a nine-colouring, under any name.
+    Every field, and every entry of a list of words, is tested against the graph itself.
+    """
+    for holder in holders:
+        for value in holder.values():
+            rows = value if isinstance(value, list) and value and isinstance(value[0], (list, str)) else [value]
+            for row in rows:
+                if not isinstance(row, (list, str)) or len(row) != n:
+                    continue
+                word = normalize_word(row)
+                try:
+                    if word is not None and evidence.check_colouring(n, edges, word, 9) <= 9:
+                        return word
+                except ValueError:
+                    continue
+    return None
 
 
 def get_parts(record, parent, n, edges):
@@ -174,7 +216,8 @@ def extract(record, parent):
     if not isinstance(raw, list) or len(raw) < 45:
         return None
     status = " ".join(str(record.get(key, "")) for key in ("status", "verdict", "geometry"))
-    known_open, known_closed = bool(OPEN.search(status.replace("_", " "))), any(
+    known_open = record.get("status") == "OPEN" or bool(OPEN.search(status.replace("_", " ")))
+    known_closed = any(
         CLOSED.search(str(record.get(key, ""))) for key in ("status", "verdict", "geometry"))
     words = [normalize_word(record.get(key)) for key in WORD_KEYS if key in record]
     if not words and parent and any(parent.get(key) is record for key in ("target", "exact_target", "reduced")):
@@ -202,15 +245,36 @@ def extract(record, parent):
     if not colours and not (explicit or known_open or known_closed):
         return None
     data = {"num_vertices": n, "edges": edges}
+    nine = nine_colouring(n, edges, record, parent or {})
+    if nine is not None:
+        return dict(data, coloring=nine), "nine-colouring in graph record"
     if colours:
-        count, word = min(colours)
-        data["coloring"] = word
-        if count <= 9:
-            return data, "nine-colouring in graph record"
+        data["coloring"] = min(colours)[1]
     if known_closed:
         return data, "nonbiplanar in graph record"
     data.update(get_parts(record, parent, n, edges))
     return data, "documented open" if known_open else None
+
+
+def archived_proofs():
+    """Yield the graphs of each geometric proof archive, once its own checker accepts it."""
+    for checker, arguments, archives in PROOF_ARCHIVES:
+        script = ROOT / "validation/lower-bound" / checker
+        if not all(script.with_name(name).is_file() for name in archives):
+            continue
+        command = [sys.executable, "-S", script.name, *arguments]
+        replay = subprocess.run(command, cwd=script.parent, capture_output=True, text=True)
+        if replay.returncode:
+            raise ValueError(f"{checker} rejects its archive: {replay.stderr.strip()[-300:]}")
+        for name in archives:
+            body = script.with_name(name).read_bytes()
+            if name.endswith(".b64"):
+                body = base64.b64decode(b"".join(body.split()), validate=True)
+            body = gzip.decompress(body).decode("ascii")
+            for row in json.loads(body) if name.endswith(".json.gz") else map(json.loads, body.splitlines()):
+                n, edges = (row["n"], row["edges"]) if "n" in row and "edges" in row and isinstance(
+                    row["edges"], list) else (row["input_n"], row["input_edges"])
+                yield n, edges, f"validation/lower-bound/{checker} {name}"
 
 
 def known_exclusions():
@@ -261,6 +325,14 @@ def known_exclusions():
         path = f"research/shared/2026-12-07-sparse-donor-residual-transversals/residual-target-{size}.json"
         target = evidence.read_json(ROOT / path)
         add(target["n"], target["edges"], "research/shared/2026-12-07-residual-path-extraction/README.md")
+    # Graphs closed by a replayed structural proof instead of a solver run.
+    for row in evidence.read_json(ROOT / STRUCTURAL):
+        n, edges, _ = evidence.read_graph(ROOT / row["graph"])
+        if graph_id(n, edges) != row["labelled_sha256"]:
+            raise ValueError(f"structural verdict does not match its graph: {row['graph']}")
+        add(n, edges, row["proof_text"])
+    for row in archived_proofs():
+        add(*row)
     return exclusions
 
 
@@ -311,6 +383,18 @@ def documented_repairs():
         yield {"num_vertices": 70, "edges": target, "coloring": word}, source, f"line {line}"
 
 
+def fingerprint(n, edges):
+    """The graph and its Weisfeiler-Lehman bucket.
+
+    Isomorphic graphs share a bucket, but only an exact isomorphism check may merge two.
+    """
+    graph = nx.Graph(edges)
+    graph.add_nodes_from(range(n))
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", UserWarning)
+        return graph, (len(graph), len(edges), nx.weisfeiler_lehman_graph_hash(graph))
+
+
 def coverage():
     roots = ("candidates", "lower-bound", "research", "validation")
     files = git("ls-files", "-z", "--", *roots).split("\0")
@@ -348,7 +432,7 @@ def coverage():
         add(data, "archived literal exclusion", source, "archived decision")
     for filename in filter(None, files):
         path = ROOT / filename
-        if path.suffix.lower() not in {".json", ".jsonl", ".gz", ".b64", ".base64", ".md"}:
+        if path.suffix.lower() not in {".json", ".jsonl", ".gz", ".b64", ".base64", ".b85", ".md"}:
             continue
         if path.name.endswith((".drat.gz", ".cnf.gz", ".lrat.gz", "lemmas.json.gz")):
             continue
@@ -368,22 +452,17 @@ def coverage():
         except (OSError, ValueError, EOFError, RecursionError) as exc:
             unreadable.append({"path": filename, "reason": str(exc)})
 
-    # Collapse true isomorphs only after an exact isomorphism check. WL is a
-    # bucket key. Include already decided records so label aliases inherit them.
+    # Include already decided records so label aliases inherit them.
     groups = defaultdict(list)
     queued = []
     for key, item in sorted(inbox.items(), key=lambda row: (row[0] not in exclusions and row[0] not in decisions,
                                                             row[0] not in primary, -row[1]["score"], row[0])):
         data = item["data"]
-        graph = nx.Graph(data["edges"])
-        graph.add_nodes_from(range(data["num_vertices"]))
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore", UserWarning)
-            bucket = (len(graph), len(data["edges"]), nx.weisfeiler_lehman_graph_hash(graph))
+        graph, bucket = fingerprint(data["num_vertices"], data["edges"])
         reason = decisions.get(key)
         if key in exclusions:
             reason = {"reason": "archived literal exclusion", "source": exclusions[key][1]}
-        matched = next(((old, g) for old, g in groups[bucket] if nx.vf2pp_is_isomorphic(graph, g)), None)
+        matched = next(((old, g) for old, g in groups[bucket] if isomorphism(graph, g) is not None), None)
         if matched is not None:
             old, _ = matched
             old["origins"].extend(item["origins"])

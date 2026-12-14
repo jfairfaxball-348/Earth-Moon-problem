@@ -2,7 +2,7 @@
 """Build and run a resumable, offline queue of repository candidates."""
 
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from contextlib import contextmanager
 import copy
@@ -48,33 +48,38 @@ def runner_lock(directory):
         yield
 
 
-def build(directory):
+def inventory_module():
     if __package__:
-        from .earth_moon_inventory import coverage
+        from . import earth_moon_inventory as inventory
     else:
-        from earth_moon_inventory import coverage
+        import earth_moon_inventory as inventory
+    return inventory
 
+
+def new_entry(directory, index, item):
+    """Write one intake graph to `inputs/` and describe it for queue.json."""
+    data = item["data"]
+    labels = [origin["name"] for origin in item["origins"] if "name" in origin]
+    name = labels[0] if labels else f"{data['num_vertices']}-{len(data['edges'])}"
+    key = f"{index:04d}-{name}"
+    path = directory / "inputs" / f"{key}.json"
+    evidence.write_json(path, data)
+    return {"id": key, "input": path.relative_to(directory).as_posix(),
+            "input_sha256": evidence.digest(path), "labelled_sha256": item["id"],
+            "vertices": data["num_vertices"], "edges": len(data["edges"]),
+            "documented_open": item["documented_open"],
+            "has_ten_colouring": "coloring" in data,
+            "seed_edges": max(0, min(len(data["edges"]), item["score"])),
+            "origins": item["origins"]}
+
+
+def build(directory):
+    coverage = inventory_module().coverage
     if directory.exists():
         raise ValueError("choose a new queue directory")
     items, audit = coverage()
-    directory.mkdir(parents=True)
-    inputs = directory / "inputs"
-    inputs.mkdir()
-    entries = []
-    for index, item in enumerate(items, 1):
-        data = item["data"]
-        labels = [origin["name"] for origin in item["origins"] if "name" in origin]
-        name = labels[0] if labels else f"{data['num_vertices']}-{len(data['edges'])}"
-        key = f"{index:04d}-{name}"
-        path = inputs / f"{key}.json"
-        evidence.write_json(path, data)
-        entries.append({"id": key, "input": path.relative_to(directory).as_posix(),
-                        "input_sha256": evidence.digest(path), "labelled_sha256": item["id"],
-                        "vertices": data["num_vertices"], "edges": len(data["edges"]),
-                        "documented_open": item["documented_open"],
-                        "has_ten_colouring": "coloring" in data,
-                        "seed_edges": max(0, min(len(data["edges"]), item["score"])),
-                        "origins": item["origins"]})
+    (directory / "inputs").mkdir(parents=True)
+    entries = [new_entry(directory, index, item) for index, item in enumerate(items, 1)]
     audit["counts"]["queued"] = len(entries)
     evidence.write_json(directory / "inventory-audit.json", audit)
     evidence.write_json(directory / "queue-status.json",
@@ -83,6 +88,81 @@ def build(directory):
     evidence.write_json(directory / "queue.json", {"schema": 1, "snapshot": audit["snapshot"],
                                                    "entries": entries})
     print(json.dumps(audit["counts"], indent=2))
+
+
+def refresh(directory):
+    """Append graphs the intake now finds and the queue does not hold yet.
+
+    Existing entries keep their ids, inputs and attempts. A graph that is already queued,
+    under these labels or others, only adds its source to that entry's origins. An entry
+    whose graph the repository has since closed is marked `settled`, and is not searched again.
+    """
+    with runner_lock(directory):
+        queue = read_queue(directory)
+        inventory = inventory_module()
+        items, audit = inventory.coverage()
+        return merge(directory, queue, items, audit, inventory)
+
+
+def merge(directory, queue, items, audit, inventory):
+    entries = queue["entries"]
+    by_label = {origin["labelled_sha256"]: entry for entry in entries for origin in entry["origins"]}
+    by_label.update({entry["labelled_sha256"]: entry for entry in entries})
+    buckets = defaultdict(list)
+    for entry in entries:
+        path = directory / entry["input"]
+        if evidence.digest(path) != entry["input_sha256"]:
+            raise ValueError(f"queue input changed: {path}")
+        n, edges, _ = evidence.read_graph(path)
+        graph, bucket = inventory.fingerprint(n, edges)
+        buckets[bucket].append((entry, graph))
+    number = max((int(entry["id"].split("-")[0]) for entry in entries), default=0)
+    counts, added = Counter(), []
+    for item in items:
+        labels = [item["id"], *(origin["labelled_sha256"] for origin in item["origins"])]
+        entry, graph, bucket = next((by_label[key] for key in labels if key in by_label), None), None, None
+        if entry is not None:
+            counts["matched_labels"] += 1
+        else:
+            graph, bucket = inventory.fingerprint(item["data"]["num_vertices"], item["data"]["edges"])
+            entry = next((old for old, g in buckets[bucket] if cores.isomorphism(graph, g) is not None), None)
+            counts["matched_isomorphic"] += entry is not None
+        if entry is None:
+            number += 1
+            entry = new_entry(directory, number, item)
+            added.append(entry)
+            buckets[bucket].append((entry, graph))
+        else:
+            new = [origin for origin in item["origins"] if origin not in entry["origins"]]
+            entry["origins"].extend(new)
+            counts["origins_recorded"] += len(new)
+        by_label.update(dict.fromkeys(labels, entry))
+    for row in audit["excluded"]:
+        if row["reason"] != "archived literal exclusion":
+            continue
+        for key in [row["id"], *(origin["labelled_sha256"] for origin in row["origins"])]:
+            if key in by_label and "settled" not in by_label[key]:
+                by_label[key]["settled"] = {"reason": row["reason"], "source": row["source"]}
+                counts["settled"] += 1
+    counts["added"] = len(added)
+    record = {"refreshed_utc": stamp(), "snapshot": audit["snapshot"], "counts": dict(counts),
+              "added": [entry["id"] for entry in added]}
+    evidence.write_json(directory / f"inventory-audit-{audit['snapshot'][:8]}.json", audit)
+    entries.extend(added)
+    # The queue file goes last: an interrupted refresh leaves only unlisted inputs behind.
+    evidence.write_json(directory / "queue.json",
+                        dict(queue, entries=entries, refreshes=[*queue.get("refreshes", []), record]))
+    rows, verdicts = status(directory, entries)
+    evidence.write_json(directory / "queue-status.json", {"counts": verdicts, "entries": rows})
+    print(json.dumps(dict(record, queued=len(entries), verdicts=verdicts), indent=2))
+    return added
+
+
+def read_queue(directory):
+    queue = evidence.read_json(directory / "queue.json")
+    if queue["schema"] != 1:
+        raise ValueError("unsupported queue format")
+    return queue
 
 
 def attempts(directory, entry):
@@ -115,6 +195,17 @@ STOP_FILE = "STOP"
 
 def stamp():
     return datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%SZ")
+
+
+def share_file(source, target):
+    """Give `target` the contents of a finished proof file without storing them twice.
+
+    Proof files are only ever replaced whole, never edited, so a hard link is safe.
+    """
+    try:
+        os.link(source, target)
+    except OSError:  # the file system has no hard links
+        shutil.copyfile(source, target)
 
 
 def already_tried(directory, entry, budget):
@@ -171,7 +262,7 @@ def attempt_entry(directory, entry, args, budget, checker, stop):
             proof = evidence.read_json(receipt).get("proofs", {}).get("non9", {})
             if proof.get("status") == "VERIFIED":
                 for name in ("non9.cnf", "non9.drat"):
-                    shutil.copyfile(past / name, attempt / name)
+                    share_file(past / name, attempt / name)
                 break
     try:
         report = solver.check_one(source, attempt, options, checker, stop)
@@ -341,7 +432,7 @@ def run(directory, entries, args):
     with runner_lock(directory):
         (directory / STOP_FILE).unlink(missing_ok=True)
         # Documented open targets first, then the cheapest graphs.
-        ordered = sorted(entries, key=lambda e: (not e["documented_open"], e["edges"], e["id"]))
+        ordered = sorted((e for e in entries if "settled" not in e), key=lambda e: (not e["documented_open"], e["edges"], e["id"]))
         try:
             if not args.rounds:
                 rows, _ = status(directory, entries)
@@ -401,7 +492,7 @@ DEFAULT_WORKERS = max(1, min(10, (os.cpu_count() or 2) - 4))
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("build", "strip", "run", "status", "stop"):
+    for name in ("build", "refresh", "strip", "run", "status", "stop"):
         command = commands.add_parser(name)
         command.add_argument("directory", type=Path)
         if name == "strip":
@@ -428,14 +519,14 @@ def main():
     try:
         if args.command == "build":
             build(args.directory)
+        elif args.command == "refresh":
+            refresh(args.directory)
         elif args.command == "stop":
             (args.directory / STOP_FILE).write_text(stamp() + "\n", encoding="utf-8")
             print("Stop requested. The runner kills its searches within a few seconds; "
                   "saved cuts let the next run resume.")
         else:
-            queue = evidence.read_json(args.directory / "queue.json")
-            if queue["schema"] != 1:
-                raise ValueError("unsupported queue format")
+            queue = read_queue(args.directory)
             if args.command == "run":
                 if args.uncapped and args.rounds:
                     raise ValueError("choose --rounds or --uncapped, not both")

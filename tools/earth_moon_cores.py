@@ -9,7 +9,7 @@ solver proves the core's colour bound afresh, and a core's refutation reaches a
 queue graph only through a vertex map checked by `evidence.check_embedding`.
 """
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import json
 import threading
@@ -195,6 +195,60 @@ def _fingerprint(edges):
         return f"{len(graph)}-{graph.size()}-{nx.weisfeiler_lehman_graph_hash(graph, iterations=4)}"
 
 
+def _refine(graphs, colours):
+    """Split colour classes by neighbour colours, with the same names in both graphs.
+
+    Returns None as soon as the two graphs have different class sizes.
+    """
+    classes = 0
+    while True:
+        rows = [{v: (row[v], tuple(sorted(row[u] for u in g[v]))) for v in g}
+                for g, row in zip(graphs, colours)]
+        if Counter(rows[0].values()) != Counter(rows[1].values()):
+            return None
+        names = {signature: i for i, signature in enumerate(sorted(set(rows[0].values())))}
+        colours = [{v: names[signature] for v, signature in row.items()} for row in rows]
+        if len(names) == classes:
+            return colours
+        classes = len(names)
+
+
+def isomorphism(a, b):
+    """A vertex map from graph `a` onto graph `b`, or None when there is none.
+
+    Exact. networkx's VF2++ can run for hours on two symmetric blow-ups of different
+    graphs; fixing a vertex and splitting the classes again separates them at once.
+    """
+    if len(a) != len(b) or a.size() != b.size():
+        return None
+
+    def search(colours):
+        colours = _refine((a, b), colours)
+        if colours is None:
+            return None
+        cells = defaultdict(lambda: ([], []))
+        for side in (0, 1):
+            for v, colour in colours[side].items():
+                cells[colour][side].append(v)
+        open_cells = [cell for cell in cells.values() if len(cell[0]) > 1]
+        if not open_cells:
+            mapping = {left[0]: right[0] for left, right in cells.values()}
+            return mapping if all(b.has_edge(mapping[u], mapping[v]) for u, v in a.edges) else None
+        left, right = min(open_cells, key=lambda cell: len(cell[0]))
+        tried = []
+        for w in right:
+            # Swapping two vertices with the same neighbours changes nothing, so one of them will do.
+            if any(set(b[w]) - {u} == set(b[u]) - {w} for u in tried):
+                continue
+            tried.append(w)
+            match = search([{**colours[0], left[0]: -1}, {**colours[1], w: -1}])
+            if match is not None:
+                return match
+        return None
+
+    return search([dict.fromkeys(a, 0), dict.fromkeys(b, 0)])
+
+
 class Cores:
     """The queue's cores, saved in `cores/cores.json`; one input file per shared core."""
 
@@ -218,11 +272,9 @@ class Cores:
 
     def _join(self, entry, found):
         """Put an entry in the core isomorphic to its stripped graph, or start one."""
-        import networkx as nx
-
         key = _fingerprint(found["edges"])
         for core in self.by_key[key]:
-            match = nx.vf2pp_isomorphism(_graph(core["edges"]), _graph(found["edges"]))
+            match = isomorphism(_graph(core["edges"]), _graph(found["edges"]))
             if match is not None:
                 mapping = [found["labels"][match[v]] for v in range(core["vertices"])]
                 core["needs_ten"] = core["needs_ten"] or found["needs_ten"]
