@@ -8,7 +8,8 @@ root = Path(__file__).resolve().parent
 parts = [('B. Minimum order for twelve', 'twelve', 10),
          ('A. Eleven colours through order 99', 'through-99', 12),
          ('C. Excluding order 100', 'through-100', 6),
-         ('Cuts in two triangulations and order 101', 'critical-cuts', 14)]
+         ('Cuts in two triangulations and order 101', 'critical-cuts', 14),
+         ('Nonspanning identifications and orders 102 and 103', 'nonspanning', 16)]
 writer = PdfWriter()
 with TemporaryDirectory() as tmp:
     run(['pdflatex', '-halt-on-error', '-interaction=batchmode',
@@ -20,6 +21,6 @@ with TemporaryDirectory() as tmp:
         writer.append(str(root/directory/'report.pdf'), outline_item=title,
                       import_outline=False)
         assert len(writer.pages) == previous+count
-    writer.add_metadata({'/Title': 'Earth–Moon • Eleven colours through order 101',
+    writer.add_metadata({'/Title': 'Earth–Moon • Eleven colours through order 103',
                          '/Subject': 'Research draft for independent review'})
     writer.write('earth-moon-proof.pdf')

@@ -17,11 +17,11 @@
 \raggedright How small could a twelve-chromatic\\biplanar graph be?\par}
 \vspace{2mm}
 \begingroup\setlength{\fboxsep}{10pt}
-\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt}{\color{navy}\textbf{Proposed answer.} If any such graph exists, it needs at least \textbf{102 vertices}. The argument awaits independent review. The general Earth--Moon interval remains $9\le\chi_{\rm EM}\le12$.}}
+\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt}{\color{navy}\textbf{Proposed answer.} If any such graph exists, it needs at least \textbf{104 vertices}. The argument awaits independent review. The general Earth--Moon interval remains $9\le\chi_{\rm EM}\le12$.}}
 \endgroup
 
-\sub{How to read the four notes}
-The notes appear in dependency order. Each keeps its original page numbers. The fourth note updates the earlier conclusions. Its first five pages give an order-independent argument. The next six treat order 101.
+\sub{How to read the five notes}
+The notes appear in dependency order and keep their own page numbers. For the new cut lemma, start at PDF page 44 and use the face count on pages 31--32.
 \begin{center}
 \begin{tabular}{cll}
 \toprule
@@ -30,21 +30,22 @@ PDF pages & Note & Role in the argument\\
 2--11 & B $\cdot$ Minimum order for twelve & Potential, identification and lifting\\
 12--23 & A $\cdot$ Through order 99 & Overlap, two cycles and small cuts\\
 24--29 & C $\cdot$ Excluding order 100 & Pairing equality and boundary cases\\
-30--43 & Cuts in two triangulations & Boundary colours and order 101\\
+30--43 & K $\cdot$ Cuts in two triangulations & Boundary colours and order 101\\
+44--59 & Nonspanning identifications & Twenty-edge cuts, orders 102 and 103\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\sub{Where the new restrictions enter}
-For a graph requiring twelve colours, take a critical subgraph and delete a vertex of degree eleven. Identifying two of its nonadjacent neighbours must still leave an obstruction. The notes compare the vertex sets omitted by different identifications. In the spanning case the final note gives a stronger count, valid under the common-neighbour restriction on page 12 of that note.
+\sub{Why nineteen and twenty matter}
+In a minimum-order obstruction drawn as two edge-disjoint triangulations, the last note gives at least twenty edges across any cut with at least two vertices on each side. With fewer edges, Hall's theorem and a change of colouring let us join the two sides with eleven colours.
 
-For cuts near the density threshold, the final note forces all eleven colours to appear on the boundary of one side in a suitable colouring. This restricts which sites can meet crossing edges in the two drawings. Page 14 illustrates why the choice of colouring matters.
+At orders 102 and 103, K forces such a drawing and an identification of two neighbours of a degree-eleven vertex that leaves out extra vertices. Comparing the omitted sets produces a cut of size at most nineteen. These bounds are incompatible.
 
 \sub{What to check}
-The finite two-cycle inequality in A, page 9, has two implementations. They agree on all five minima. The general proof needs separate scrutiny, particularly B's one-label reduction, the intersection argument in A, the single extra edge in C and the face walk and small intersections in the final note.
+The two implementations of A's cycle count agree. The mathematical reductions require separate review. Key steps include B's label argument, C's extra edge, K's facial walks and the final note's treatment of low merged vertices and repeated pairs. The checks cover arithmetic and finite configurations.
 
-\sub{Why the general bound is still twelve}
-The cut theorem has no upper limit on the order, but its boundary conclusion uses a narrow range of cut values. The argument has yet to force a useful cut or give another reduction at every order. A smallest witness on 102 or 103 vertices would require two full triangulations. Both orders remain open.
+\sub{Why the general upper bound is still twelve}
+There is no upper bound on the order in the twenty-edge lemma. For larger graphs the argument has yet to force a cut of at most nineteen or rule out all other cases. K's spanning bound of 106 applies only under the hypotheses on its page 12.
 
 \href{https://github.com/jfairfaxball-348/Earth-Moon-problem/tree/main/upper-bound/two-ring-colouring}{Research directory, sources and finite checks}\quad
 {\small\sffamily Run \texttt{sh replay-all.sh} from that directory.}
