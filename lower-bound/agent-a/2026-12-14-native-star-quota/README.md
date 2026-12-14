@@ -17,3 +17,5 @@ For one proper old word, let L be the pivot's set of available hues and give eac
 The star uses r+1 sites and 9r+8 edges, consuming 3r+2 units of Euler slack. It has one connected exterior with a genuinely higher-degree pivot; it is not an independent satellite bank, terminal K9-minus-edge construction, shared-anchor switch ring or all-degree-at-most-nine exterior. No exact-ten target is posted.
 
 Run `python replay-star-ladder.py` for the donor joins, both rotations at every stage, the full nine-words, and all one-comparison deletion counts. New leaf seats were generated from actual face pairs; SAT supplied fixed-word models, not any assertion of non-nine-colourability.
+
+A fifth leaf cannot simply be placed in the saved four-leaf rotations: among all pairs of faces containing pivot 32 on at least one page, the union exposes at most **seven** original board vertices, but such a leaf needs eight. The replay verifies this exact fixed-chart aperture obstruction. It is not a result about re-embeddings or the graph itself.
