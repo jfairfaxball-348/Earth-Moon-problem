@@ -3,6 +3,7 @@
 Input is a dict with n, edges and donor (list of vertex labels). Output is a
 sufficient condition for nine-colourability, never a geometric verdict.
 """
+from itertools import combinations
 import json,sys
 
 def screen(d):
@@ -18,13 +19,15 @@ def screen(d):
  for u in sorted(T):
     total=len(A[u]);assert total<=9
     if total<9:return dict(result='EXTENDS',via='slack_at_tree_vertex',site=u)
- for b in sorted(B):
-    S=T-A[b];U=set(S);pair=[]
+ groups=[(b,)for b in sorted(B)]
+ groups += [(u,v)for u,v in combinations(sorted(B),2)if v not in A[u]]
+ for group in groups:
+    S=T-set().union(*(A[b]for b in group));U=set(S);pair=[]
     while len(U)>0:
         leaves=[u for u in U if len(A[u]&U)<=1];assert leaves
         u=min(leaves);F=A[u]&U
         if not F:
-            return dict(result='EXTENDS',via='singleton_hue_without_perfect_matching',singleton=b,missed=sorted(S),forced_pairs=pair,isolated=u)
+            return dict(result='EXTENDS',via=('singleton_hue'if len(group)==1 else 'independent_pair_hue')+'_without_perfect_matching',ninth_colour_vertices=group,missed=sorted(S),forced_pairs=pair,isolated=u)
         v=next(iter(F));U-={u,v};pair.append([u,v])
  return dict(result='NO_CERTIFICATE')
 
