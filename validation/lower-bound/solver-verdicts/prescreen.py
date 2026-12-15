@@ -173,7 +173,18 @@ def main():
     independent.add_argument("target", type=Path)
     linear = commands.add_parser("linear-hall", help="screen an annotated linear matching-port board")
     linear.add_argument("target", type=Path)
+    guard = commands.add_parser("guard-reduction", help="structural reduction for annotated port-only modules")
+    guard.add_argument("target", type=Path)
     args = parser.parse_args()
+    if args.command == "guard-reduction":
+        import runpy
+        path = (HERE.parents[2] / "lower-bound" / "agent-b" / "2026-12-15-critical-ternary-carriers" /
+                "nae-compression.py")
+        reduce_packet = runpy.run_path(str(path))["reduce_packet"]
+        row = reduce_packet(json.loads(args.target.read_text(encoding="utf-8")))
+        row["scope"] = "STRUCTURAL ONLY: certify input split and each exact NAE relation separately"
+        print(json.dumps(row))
+        return
     if args.command == "linear-hall":
         import runpy
         script = (HERE.parents[2] / "lower-bound" / "agent-b" / "2026-12-15-linear-hall-face-budget" /
