@@ -51,3 +51,11 @@ for j,p in enumerate(P):
  faces.append({sum(1<<u for u in a|b)for a,b in product(F,repeat=2)})
 assert max((a|b).bit_count()for a,b in product(*faces))==14
 print('Fixed donor rotations: two guards can jointly meet at most 14 donor labels.')
+
+X=load('quiet-equality-carrier-20.json');F,Q=verify(X,20,98,9)
+Y=load('quiet-nand-20.json');assert F==set(map(tuple,Y['edges']))-{(4,11)}
+assert X['forced_if_guards_equal']==[1,4,11] and X['guards']==[17,18,19]
+w=X['word9'];assert len({w[u]for u in X['guards']})==1
+assert len({w[u]for u in X['forced_if_guards_equal']})==1
+w=X['word8'];assert len(w)==20 and all(0<=c<8 for c in w) and all(w[u]!=w[v]for u,v in F)
+print('20/98: native ternary guarded equality at nine, split',list(map(len,Q)))
