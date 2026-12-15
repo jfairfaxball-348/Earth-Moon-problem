@@ -12,3 +12,9 @@ This implements a face-first necessary condition with oriented **walks**, not ju
 Run python replay-faces.py for the fixtures. Run python shortfaces.py group-rung.json separation-123.json to replay the research seeds from A #1476 and #1484. Use python emit-smt.py group-rung.json MASK PAGE0_CAP to emit a Z3 finite-domain model for a cut row. Unsatisfiability is useful only with a checked proof; satisfiability is not a full split.
 
 Three sampled forced-triangulation cases (masks 2360320, 2622464, 409600) remained undecided in bounded local runs using this model, dynamic cyclic-link constraints and replayable Kuratowski cuts. There is no new geometry verdict. For the deficit-three rows, enumerating every possible walk produces 418,326 candidates; prefer using this direct formulation on the forced-triangulation rows or the one-deficit rows, and lazy generation on the looser rows.
+
+## Additional symmetry: 108 cases, not 192
+
+The separated outlet lane stays fixed when the two live lanes (including their shared anchors) are exchanged globally. Canonicalize again under the existing permutations of modules and private guards. The involution has 24 fixed rows, so only 108 representatives are needed. Their page-0 capacities are 60 in 17 rows, 61 in seven, 62 in three, and 63 in 81. The cut pins and capacity are preserved by this graph automorphism.
+
+Run python reduce-roster.py group-rung.json to replay the involution on the supplied A #1480 roster. Add --emit for sorted mask and page-0 cap pairs; the underlying roster exclusions still replay with the A #1480 checker.
