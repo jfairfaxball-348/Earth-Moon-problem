@@ -54,7 +54,7 @@ it has a proper nine-colouring. No page assumption is needed.
    donor. Neither the search trace nor the SAT solver's word
    “unsatisfiable” is taken as evidence.
 
-The theorem leaves open changing the donor, using adjacent receivers,
+This theorem alone leaves open adjacent receivers (settled in the [follow-up](ADJACENT-RECEIVERS-AND-PRIVATE-FOLDS.md)), changing the donor,
 using three or more receivers, or overlapping old private labels
 with another forcing mechanism. It does not exclude this 37/192
 eight-guard chart, nor any K8-containing target. The immediate
