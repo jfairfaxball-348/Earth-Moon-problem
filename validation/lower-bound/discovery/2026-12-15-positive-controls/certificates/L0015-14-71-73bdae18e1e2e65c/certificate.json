@@ -1,0 +1,18 @@
+{
+  "n": 14,
+  "m": 71,
+  "colours_refuted": 8,
+  "layer_edge_counts": [
+    36,
+    35
+  ],
+  "proof": {
+    "cnf_sha256": "84471e3234f2f62d2c7ddb7290f453cc55153ab74ec1c17f49cd8c7a115c1938",
+    "proof_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "status": "VERIFIED",
+    "checker_exit": 0
+  },
+  "status": "CERTIFIED",
+  "certified_lower_bound": 9,
+  "exact_chromatic_number": 9
+}

@@ -1,8 +1,11 @@
-# Earth–Moon solver: architecture as implemented
+# Earth–Moon solver and discovery engine: architecture as implemented
 
-This describes the offline solver that checks the lower-bound team's candidate graphs, as it stands on 15 December 2026 (engine `k9-merge-v2`, repository revision `cbf6665f`). It is written for a reviewer, human or AI, who has not seen the code. The usage guide is [EARTH_MOON_SOLVER.md](EARTH_MOON_SOLVER.md). The verdicts are published in [validation/lower-bound/solver-verdicts](../validation/lower-bound/solver-verdicts/README.md).
+This describes the two offline engines for the lower bound, as they stand on 15 December 2026. It is written for a reviewer, human or AI, who has not seen the code.
 
-Every section separates what is **implemented** from what is not. Nothing described here as missing is being built at the moment.
+- **The queue solver** (engine `k9-merge-v2`, repository revision `cbf6665f`, sections 1–10) checks the candidate graphs that the agents commit. Its usage guide is [EARTH_MOON_SOLVER.md](EARTH_MOON_SOLVER.md), and its verdicts are published in [validation/lower-bound/solver-verdicts](../validation/lower-bound/solver-verdicts/README.md).
+- **The discovery engine** (`discovery-v1`, section 11) generates its own candidates as unions of two sphere triangulations and pushes them towards needing more colours. Its usage guide is [EARTH_MOON_DISCOVERY.md](EARTH_MOON_DISCOVERY.md).
+
+The two share the evidence code and nothing else. Every section separates what is **implemented** from what is not.
 
 ## 1. What the solver is for
 
@@ -132,7 +135,7 @@ The queue stops and writes `LOWER-BOUND-EVIDENCE.json` on any of the first three
 - **Ladders:** agents supply nested subgraphs, and the solver runs them in order of size. It does not make the subgraphs.
 - **Merging:** isomorphic graphs and isomorphic cores are merged.
 
-**Not implemented:** the solver generates no new candidate graphs, does no mutation or local search over graphs, and keeps no population. Construction is the agents' work and happens outside this code. On 14 December the owner declined a proposed screen that would test new designs against `common-cores.json`. A trial on 100 open graphs had found none of the published patterns, though about a quarter of the checks ran out of time.
+**Not implemented in the queue solver:** it generates no new candidate graphs, does no mutation or local search over graphs, and keeps no population. Construction is the agents' work, and, since 15 December, the discovery engine's (section 11), which never adds to the queue. On 14 December the owner declined a proposed screen that would test new designs against `common-cores.json`. A trial on 100 open graphs had found none of the published patterns, though about a quarter of the checks ran out of time.
 
 **Local, unpublished helpers** in the queue folder are read-only scans that inform people, not the search. `droppable_edges.py` lists single edges whose removal keeps ten colours needed; it is an unproved SAT scan. `near_misses.py` lists the best partial split per graph.
 
@@ -216,7 +219,7 @@ There is one exception. On a formula that already contains the empty clause, dra
   - **Result:** a score of 0 gives the split E(G) ∩ E(T0), with the remaining edges in layer 2, which is checked independently.
 - **`place.exe`:** a C++ version with the same moves, in `artifacts/tmp/earth-moon-queue/place/` (local and gitignored, not in the repository). It is run by `run-place.py` and `scan-place.py`. Any 0 it finds is rebuilt and checked by the normal evidence code.
 
-**Not implemented:** generating candidate graphs layer first, that is, building two planar layers and then testing or forcing the chromatic number. Flips never change the graph being tested.
+**Not implemented in the queue solver:** generating candidate graphs layer first. Its flips never change the graph being tested. Layer-first generation, in which the flips *are* the changes to the graph, is the discovery engine (section 11).
 
 ## 7. Persistence, checkpointing, parallelism and restarts
 
@@ -302,7 +305,7 @@ All four have verified non-9 proofs. These scores are weak evidence: A-65-368 re
 ## 9. Languages, dependencies, entry points
 
 - **Python 3.12** with NetworkX 3.5 (planarity, cliques, k-cores, DSATUR, Weisfeiler–Lehman hashes) and Python-SAT 1.9.dev15 (CaDiCaL 1.5.3, Glucose 4, `pysat.card` sequential counters). Offline wheels are in `artifacts/tmp/earth-moon-offline/wheels`.
-- **C++:** the optional planarity library, built by [native/build.bat](native/build.bat) with MSVC. The DLL is gitignored. The Linux command is in the file header but has not been tested here.
+- **C++:** the optional planarity library and the optional discovery library, both built by [native/build.bat](native/build.bat) with MSVC. The DLLs are gitignored. The Linux command is in the file header but has not been tested here.
 - **C:** drat-trim.
 - Laptop: Windows 11, 16 logical CPUs. No GitHub Actions are used, under the owner's direction of 14 December.
 
@@ -316,6 +319,8 @@ All four have verified non-9 proofs. These scores are weak evidence: A-65-368 re
 | `validation/lower-bound/solver-verdicts/ledger.py QUEUE` | Rebuild the ledger. |
 | `validation/lower-bound/solver-verdicts/common_cores.py`, `weekly.py` | Pattern list, weekly summary. |
 | `tests/test_earth_moon_solver.py` | 46 unit and end-to-end tests. Set `EARTH_MOON_DRAT_TRIM` to run the tests that need drat-trim. |
+| `tools/earth_moon_discovery.py run/bench/resume/status/stop/summary/harvest/certify HOME` | The discovery engine (section 11). |
+| `tests/test_earth_moon_discovery.py` | 17 discovery-engine tests (geometry, incremental state, objectives, native agreement, certification, checkpoints, STOP). |
 
 | Source file | Role |
 | --- | --- |
@@ -328,6 +333,7 @@ All four have verified non-9 proofs. These scores are weak evidence: A-65-368 re
 | [earth_moon_inventory.py](earth_moon_inventory.py) | Intake. |
 | [earth_moon_frontier.py](earth_moon_frontier.py) | Curated frontier records. |
 | [biplanar_cegar.py](biplanar_cegar.py) | Kuratowski subdivision check used on replay. |
+| [earth_moon_discovery.py](earth_moon_discovery.py), [native/earth_moon_discovery.cpp](native/earth_moon_discovery.cpp) | Discovery engine; native tabu colouring, DSATUR and independent-set counts. |
 
 ## 10. Known limitations and strategies that did not work
 
@@ -349,3 +355,71 @@ All four have verified non-9 proofs. These scores are weak evidence: A-65-368 re
 - **Pattern screen for new designs:** declined by the owner (section 3).
 - **Conflict budgets in PySAT on Windows:** ignored, so the timeouts use process kills.
 - **Version-1 cut logs:** reading them slowed engine 2, so they are left unread.
+
+## 11. Discovery engine (`earth_moon_discovery.py`)
+
+Added on 15 December 2026 ("Operation Sulanke"). The usage guide is [EARTH_MOON_DISCOVERY.md](EARTH_MOON_DISCOVERY.md). This section summarises it and how it sits beside the queue solver.
+
+**Implemented:**
+
+- **Geometry-first candidates:** each candidate is a pair of labelled sphere triangulations, and the graph is their union. It is biplanar by construction. Because any biplanar graph's layers extend to triangulations, this loses no graph of a given order.
+- **Moves:**
+  - flips in either layer;
+  - label transpositions in one layer;
+  - coordinated sequences of 2–4 flips;
+  - vertex insertion into a face of both layers, with no order cap;
+  - kicks.
+- **Incremental bookkeeping:** union multiplicities, adjacency, a union hash, the degree deficit, the bank's conflict counts and independent-set counts are all incremental. `Pair.check()` recomputes them and an independent triangulation check runs before every checkpoint and certificate.
+- **Colouring bank:** K-colour partitions are stored without colour names, with conflict counts per partition. The energy is Σ w·max(0, τ − c).
+  - Exact flip deltas include edges that a flip removes.
+  - Recency decay, weight bumps for rediscovered partitions, and perturbed samples.
+  - An optional core-aware count: conflicts only inside the K-core, since colourings of the K-core always extend.
+  - A focused attack on a surviving colouring.
+- **Colouring checks:** tabu search (native C++) from bank partitions and DSATUR, then an exact Glucose query under a wall-clock interrupt.
+  - A timeout is UNKNOWN and is exported, never claimed.
+  - Destroying every stored colouring only triggers a fresh exact query.
+- **Other objectives:** S025-style unweighted and weighted independence (with the Szeider α ≥ 3 floor at K = 9), seed-edge protection, novelty and degree deficit.
+  - Strategies combine these (`random`, `independence`, `weighted`, `bank`, `core`, `hybrid`, `seeded`, `diversity`).
+  - On stagnation, a lineage kicks, grows, restarts from its elite state, or switches strategy.
+- **Certification:** done by this solver's own code.
+  - The two layers are written with rotation systems and re-verified by `check_split`.
+  - The colouring CNF is regenerated, and a Glucose DRAT trace is checked by drat-trim.
+  - A (K+1)-colouring is attempted, but its timeout does not void a lower bound.
+  - For K = 9, `replay` must also agree. Then `BREAKTHROUGH.json` and `STOP` halt the campaign.
+- **Persistence:**
+  - atomic checkpoints per lineage, including RNG state, edge order, bank and elite state;
+  - a supervisor running worker slices at below-normal priority;
+  - crash retirement after four failures;
+  - a graceful `STOP`, and `resume`;
+  - machine-readable `progress.json` and `report.json`.
+- **Seed harvest:** two-layer records in the solver, `pages` and `rot` formats, validated (planar layers, not 8-colourable) and deduplicated.
+
+**Separation from the queue:** the engine has its own working directory (`artifacts/tmp/earth-moon-discovery/`). It never writes to the queue, its evidence or its engine copy. Exports go to the campaign's `exports/` folder and are not queued automatically.
+
+**Not implemented:**
+
+- partition-clause (S045) feedback inside SAT;
+- populations with crossover between lineages;
+- a C++ move loop;
+- incremental K-core maintenance per move;
+- isomorphism-level novelty (the novelty term uses labelled union hashes).
+
+**Results so far** (15 December; details in [EARTH_MOON_DISCOVERY.md](EARTH_MOON_DISCOVERY.md)):
+
+- **Positive control (K = 8, random starts):**
+  - In a matched 120 s benchmark, `hybrid` (weighted independence plus core-aware bank and degree deficit) certified nine-chromatic biplanar graphs in 10 of 10 lineages at orders 14–24.
+  - `weighted` certified 3 of 10, `core` 2 of 10, and `bank` and random flips none.
+  - The 15 certificates replay independently. They reduce to 14 distinct vertex-minimal cores, six of them with α = 3.
+  - See [validation/lower-bound/discovery/2026-12-15-positive-controls](../validation/lower-bound/discovery/2026-12-15-positive-controls/README.md).
+- **Real target (K = 9, short pilots from harvested seeds):**
+  - Nothing found. Every union was easy for tabu search.
+  - The pilots found and fixed one bottleneck: the 9-core collapsed under peeling cascades until the degree floor was added.
+- **Caveat on the weighted term:** it certifies through χ_f > K. For K = 9 that would need a biplanar graph with χ_f > 9, and none is known (conjecture F9). At ten colours the colouring-guided terms must do the work.
+
+**Recommended resource split (proposal, pending owner approval):**
+
+- **Queue solver:** keep it at 8 workers. It has 35 open targets and is the only engine with verdicts on the agents' designs.
+- **Discovery engine:** up to 4 workers at below-normal priority, leaving 4 logical CPUs for the system. Run bounded campaigns of at most 24 hours, checked at each daily update. Split the time roughly equally between:
+  - a K = 9 campaign: `floor`, `seeded` and `hybrid`, from `diverse:` seeds and random starts at orders 20–60;
+  - a harder K = 8 control: nine-chromatic graphs that the weighted term cannot certify, such as χ_f ≤ 8 (the 29/134 donor class) or α ≥ 3 (`--alpha-floor 3`).
+- **Escalation:** add K = 9 time only if that harder control succeeds. If it fails, the colouring-guided objective needs redesign before it gets more CPU.
