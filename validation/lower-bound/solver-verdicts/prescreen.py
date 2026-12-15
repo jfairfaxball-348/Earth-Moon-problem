@@ -163,6 +163,10 @@ def main():
     command.add_argument("queue", type=Path)
     command.add_argument("--workers", type=int, default=6)
     commands.add_parser("verify")
+    face = commands.add_parser("common-face", help="construct a compatible partition on up to three joint-face ports")
+    face.add_argument("chart", type=Path)
+    face.add_argument("--ports", nargs="+", type=int, required=True)
+    face.add_argument("--profile", required=True)
     dock = commands.add_parser("dock", help="screen a fixed page chart, not the underlying graph")
     dock.add_argument("chart", type=Path)
     dock.add_argument("--prefix", type=int, required=True)
@@ -213,6 +217,14 @@ def main():
         boards = json.loads(Path(__file__).with_name("degree-nine-board-words.json").read_text())
         results = [degree_nine_gate.gate(d, base) for base in boards]
         print(json.dumps(next((r for r in results if r != "OUT-OF-SCOPE"), "OUT-OF-SCOPE")))
+        return
+    if args.command == "common-face":
+        import runpy
+        script = (HERE.parents[2] / "lower-bound" / "agent-b" / "2026-12-15-joint-face-completion" /
+                  "common_face_completion.py")
+        complete = runpy.run_path(str(script))["complete"]
+        chart = json.loads(args.chart.read_text(encoding="utf-8"))
+        print(json.dumps(complete(chart, args.ports, args.profile), separators=(",", ":")))
         return
     if args.command == "dock":
         import docking
