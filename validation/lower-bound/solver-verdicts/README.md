@@ -3,14 +3,14 @@
 What the offline split solver has decided about posted lower-bound targets, and why a design failed. One line per graph in [verdicts.jsonl](verdicts.jsonl). The Earth–Moon interval remains 9 to 12: no row below is lower-bound evidence.
 
 <!-- counts -->
-Updated 14 December 2026, 20:36 UTC.
+Updated 15 December 2026, 08:35 UTC.
 
 | Graphs | SPLIT | NOT-BIPLANAR | NINE-COLOURABLE | UNKNOWN | UNKNOWN, but closed by a geometric proof |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Queued 10 December | 0 | 682 | 22 | 314 | 236 |
-| Added by refresh | 0 | 280 | 0 | 156 | 94 |
+| Queued 10 December | 0 | 748 | 22 | 248 | 229 |
+| Added by refresh | 0 | 336 | 0 | 100 | 82 |
 | Run separately | 0 | 15 | 0 | 0 | 0 |
-| All | 0 | 977 | 22 | 470 | 330 |
+| All | 0 | 1099 | 22 | 348 | 311 |
 <!-- /counts -->
 
 ## Looking up a design
