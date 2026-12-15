@@ -31,3 +31,24 @@ assert len(Q)==1 and Q[0]=={(25,33),(11,32),(22,34)}
 assert D-Q[0]=={(22,32),(25,32)}
 assert {q for q in D if not lib['clique8'](45,C|{q})}==D-Q[0]
 print('Verified palette counts',counts,'and planar split',list(map(len,T)))
+
+# Optional: independently checked B #1409 joint-palette.json.
+if len(sys.argv)>4:
+ b=load(sys.argv[4]);U=b['H'];V=b['J']
+ assert U==list(range(22,30)) and V==h
+ def norm(w):
+    d={};return tuple(d.setdefault(c,len(d))for c in w)
+ ok=set(live(C))
+ assert len(b['W'])==len({tuple(p) for p in b['W']})==10
+ assert len(b['P'])==len({tuple(p) for p in b['P']})==31 and len(b['words'])==10
+ pairs=set()
+ for k,row in zip(b['W'],b['words']):
+    assert len(row)==31
+    for z,w in zip(b['P'],row):
+        assert len(w)==45 and set(w)==set(range(9)) and all(w[a]!=w[c]for a,c in A)
+        assert norm(w[u]for u in U)==tuple(k) and norm(w[v]for v in V)==tuple(z)
+        if tuple(z) in ok:
+            assert all(w[a]!=w[c]for a,c in C)
+            pairs.add((tuple(k),tuple(z)))
+ assert len(pairs)==110
+ print('B product replay: 310 source lifts and all 110 remounted lifts.')
