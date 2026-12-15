@@ -11,7 +11,7 @@ The question is **not fully decided**. What is decided:
 | Szeider leaves order 18 open: it is the only order left for α = 2 in Gethner–Sulanke Open Problem 2, and the universal-vertex case is excluded (his Lemma 3) | source-stated (§1) |
 | An 18-vertex biplanar G with α(G) ≤ 2 contains a spanning subgraph G₀ that is also biplanar with α ≤ 2, whose complement H₀ is **maximal triangle-free** (MTF), with Δ(H₀) ≤ 8, α(H₀) ≤ 8 and 57 ≤ e(H₀) ≤ 72 | proved (Lemma M, §2) |
 | There are exactly **7,755** such H₀ up to isomorphism | checked (§3) |
-| Every one is a clique blow-up (false twins in H₀), over 79 twin-free quotients; every one passes the subset Euler bound, and none of those tested fails the bipartite-join bound | checked (§4); so **edge counting over subsets does not decide the question** |
+| Every one is a clique blow-up (false twins in H₀), over 79 twin-free quotients; every one passes the subset Euler bound, and none of the 200 tested fails the bipartite-join bound | checked (§4); so **edge counting over subsets does not decide the question** |
 | The **4,061 tight candidates** (e(H₀) = 57, so G₀ would be the edge-disjoint union of two triangulations): non-biplanar complements, each with a DRAT-verified refutation | **in progress** (§6); this row is final only when §6 reports all 4,061 |
 | The remaining **3,694** candidates (slack s = e(H₀) − 57 ≥ 1) | **UNKNOWN**; the cost estimate is in §7 |
 
@@ -74,7 +74,8 @@ The candidate list is [data/candidates18.g6](data/candidates18.g6).
 
 - Every candidate has false twins: vertices with equal H₀-neighbourhoods. In G₀ these are cliques with equal closed neighbourhoods, so **every G₀ is a clique blow-up** of a twin-free quotient. 3,980 candidates have a largest twin class of size 3 and 2,670 of size 4. There are 79 quotient types on 5–17 classes. The most frequent are blow-ups of 11-, 10- and 12-vertex quotients, the 8-vertex Möbius ladder, and C₅ (10 candidates).
 - **Subset Euler**: e(G₀[X]) ≤ 6|X| − 12 for all 2¹⁸ subsets X. All 7,755 pass ([tools/eulerfilter.c](tools/eulerfilter.c)).
-- **Bipartite joins**: for disjoint A, B, the G₀-edges between A and B form a bipartite graph, each page of which is planar bipartite, so e_{G₀}(A,B) ≤ 4(|A|+|B|) − 8. The search was exhaustive over all count vectors per twin class, which includes split classes ([tools/bipfilter.c](tools/bipfilter.c)). On the 200 graphs tested the best margin is −1 or −2, with no violation.
+- **Source-stated necessary conditions**: all 7,755 complements H₀ have a perfect matching (which Szeider's χ ≤ 9 forces at n = 18) and none is bipartite, so these conditions exclude nothing.
+- **Bipartite joins**: for disjoint A, B, the G₀-edges between A and B form a bipartite graph, each page of which is planar bipartite, so e_{G₀}(A,B) ≤ 4(|A|+|B|) − 8. The search was exhaustive over all count vectors per twin class, which includes split classes ([tools/bipfilter.c](tools/bipfilter.c)). On the first 200 candidates tested, the best margin is −1 or −2, with no violation; the other candidates were not run through this filter.
 - Every 9-vertex local test is void: K₉ − e, K₉ − 2K₂ and K₉ − P₃ are all biplanar (explicit layers found), so beyond α ≤ 8 no 9-set condition holds.
 
 So the 18-vertex question cannot be settled by these edge-counting arguments. It needs genuine planarity reasoning.
@@ -109,6 +110,18 @@ Every lex-leader clause is of the form "x ≥_lex g·x" for a group element g, w
 - Randomised, for (m) and (n) ([tools/soundness_lc.py](tools/soundness_lc.py)): K₈ split into two triangulations, 2–6 vertices stacked into random faces of each layer, random flips off the K₈, and random deletions. The true assignment satisfies the CNF in all 14 trials in which (m)/(n) clauses are present. A deliberately unsound variant of (m) (the r′q literals dropped) is rejected in 6 of 7 such trials, so the test does detect unsound clauses.
 
 *Certification.* Every refutation is re-solved from DIMACS (base clauses plus the recorded cuts) by CaDiCaL 1.9.5 writing a DRAT proof, which drat-trim checks ([tools/certify.py](tools/certify.py), [tools/run_batch.py](tools/run_batch.py)).
+
+*Failed or abandoned approaches (recorded; none is used for any claim):*
+- Kuratowski CEGAR on edge-layer variables ([tools/bipdec.py](tools/bipdec.py)): no verdict after 15,761 iterations (100 s) on a single tight candidate.
+- Face encoding over all pairs and triples ([tools/facedec.py](tools/facedec.py)): 32 s per tight candidate, and the 17-vertex positive control did not finish in 2 minutes. The slack restriction ([tools/facedec2.py](tools/facedec2.py)) fixed this.
+- Schnyder-order encoding ([tools/schnyder.py](tools/schnyder.py)): over 110 s on UNSAT candidates, and the 17-vertex control timed out.
+- Within facedec3:
+  - dense-subset Euler constraints slowed solving (59 s against 33 s);
+  - full Aut(G₀) lex-leader clauses gave no gain;
+  - an "at least 2n − 4 faces" counter blew up the CNF;
+  - all three are switched off.
+- Without (m) and (n), the face decider exceeded 400 s on each of the four s = 10–11 candidates tried.
+- Class-level bipartite-join search in Python ([tools/twinbound.py](tools/twinbound.py)): too slow, superseded by bipfilter.c.
 
 ## 6. The tight case s = 0 (checked)
 
