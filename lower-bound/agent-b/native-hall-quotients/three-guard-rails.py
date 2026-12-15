@@ -1,7 +1,7 @@
 from itertools import product,combinations,combinations_with_replacement
 from pathlib import Path
-import json,networkx as n
-X=Path('B-docking');g=json.loads((X/'critical-eight-residual.json').read_text())
+import json,sys,networkx as n
+g=json.loads(Path(sys.argv[1]).read_text())
 N=g['n'];P=[set(map(tuple,p))for p in g['pages']]
 F=[]
 for p in P:
