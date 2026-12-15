@@ -175,7 +175,16 @@ def main():
     linear.add_argument("target", type=Path)
     guard = commands.add_parser("guard-reduction", help="structural reduction for annotated port-only modules")
     guard.add_argument("target", type=Path)
+    sparse = commands.add_parser("sparse-dual134", help="colour screen for two independent receivers on the labelled 29/134 donor")
+    sparse.add_argument("target", type=Path)
     args = parser.parse_args()
+    if args.command == "sparse-dual134":
+        import runpy
+        path = (HERE.parents[2] / "lower-bound" / "agent-b" / "2026-12-15-sparse-dual-receivers" /
+                "screen-sparse134.py")
+        screen = runpy.run_path(str(path))["screen"]
+        print(json.dumps(screen(json.loads(args.target.read_text(encoding="utf-8")))))
+        return
     if args.command == "guard-reduction":
         import runpy
         path = (HERE.parents[2] / "lower-bound" / "agent-b" / "2026-12-15-critical-ternary-carriers" /
