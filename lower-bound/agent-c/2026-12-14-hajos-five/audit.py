@@ -39,6 +39,39 @@ def match(g, h):
     return True
 
 
+def marked(source, log):
+    # Independently find a marked bijection for every pair suppressed by
+    # the C++ encoding. Allow only twins of the same role to exchange ranks.
+    data = list(stream(source))
+    assert len(data) == 11190
+    for g, m in data:
+        r, a, x, y = m[:4]
+        roles = {v: (v == r, v == a, v in (x, y)) for v in g}
+        for v in g:
+            rank = sum(
+                1
+                for u in range(v)
+                if roles[u] == roles[v] and not (set(g[u]) ^ set(g[v])) - {u, v}
+            )
+            g.nodes[v]["role"] = (roles[v], g.degree(v), rank)
+    skips = {}
+    for line in log.read_text().splitlines():
+        if not line.startswith("skip "):
+            continue
+        i, j = map(int, line.split()[1:])
+        assert 0 <= j < i < len(data) and i not in skips
+        skips[i] = j
+        g, m = data[i]
+        h, k = data[j]
+        p = nx.vf2pp_isomorphism(g, h, node_label="role")
+        assert p and set(p) == set(g) and set(p.values()) == set(h)
+        assert all({p[q] for q in g[v]} == set(h[p[v]]) for v in g)
+        assert [p[v] for v in m[:2]] == k[:2]
+        assert {p[v] for v in m[2:4]} == set(k[2:4])
+    assert len(skips) == 7778 and set(skips).isdisjoint(skips.values())
+    print("Marked arm permutations verified", len(skips))
+
+
 def tables(paths):
     rows = {}
     for name, path in zip(("forward", "reverse"), paths, strict=True):
@@ -98,7 +131,10 @@ def compare(source, reverse, counts, queue=None):
     for (n, k, i), m in first.items():
         totals[n, k] += m
     assert totals == counts and sum(totals.values()) == 5843
-    assert sum(map(len, buckets.values())) == 2416
+    indices = {i for group in buckets.values() for i, _ in group}
+    with (HERE / "methods.csv").open(newline="") as f:
+        assert indices == {int(r["row"]) for r in csv.DictReader(f)}
+    assert len(indices) == sum(map(len, buckets.values())) == 2416
     print("Full permutations verified, including all 11 bridge deletions in both runs")
     old = {}
     for j, (g, _) in enumerate(stream(PREV / "residuals.txt")):
@@ -120,6 +156,7 @@ if __name__ == "__main__":
         parser.add_argument(key, type=Path)
     parser.add_argument("--queue", type=Path)
     args = parser.parse_args()
+    marked(args.arms, args.second_counts)
     compare(
         args.arms,
         args.reverse,

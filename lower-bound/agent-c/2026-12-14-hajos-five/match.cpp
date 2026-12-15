@@ -82,6 +82,9 @@ bool repeated(int id) {
     assert(used == B.g.all() && f[A.r] == B.r && f[A.a] == B.a);
     assert(pairSet(f[A.p], f[A.q]) == pairSet(B.p, B.q));
     EACH(x, A.g.all()) EACH(y, A.g.all()) assert(A.g.has(x, y) == B.g.has(f[x], f[y]));
+#ifdef AUDIT
+    cerr << "skip " << id << " " << j << "\n";
+#endif
     return true;
 }
 bool pinch(const G &g, const Seals &S) {
