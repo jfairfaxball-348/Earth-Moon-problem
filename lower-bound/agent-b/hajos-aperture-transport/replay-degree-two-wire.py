@@ -19,6 +19,8 @@ assert e(u,v)not in E and len(S)==2 and e(*S) in E
 assert all((e(u,x)in E)+(e(v,x)in E)==1 for x in B)
 assert set(G[p][u])==S and not G[1-p][u]
 assert nx.node_connectivity(G[p],u,v)==2
+cuts=[set(T) for T in combinations(sorted(B),2) if not nx.has_path(G[p].subgraph(set(range(13))-set(T)),u,v)]
+assert cuts==[S] # unique minimum separator in this saved drawing
 w=D['word9'];assert len(w)==13 and set(w)<=set(range(9)) and all(w[a]!=w[b]for a,b in E)
 # Equal port hues would leave only eight hues for K6 joined to C5.
 print('13/61; two-site active separator; quiet terminal isolated; independent ports unequal in every nine-word.')
