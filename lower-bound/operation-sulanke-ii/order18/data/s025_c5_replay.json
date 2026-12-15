@@ -1,0 +1,146 @@
+[
+ {
+  "tag": "11717",
+  "graph": "C5[1,1,7,1,7]",
+  "regen_rc": 0,
+  "cnf_sha256_match": true,
+  "drat_trim": "VERIFIED",
+  "secs": 0.6
+ },
+ {
+  "tag": "12617",
+  "graph": "C5[1,2,6,1,7]",
+  "regen_rc": 0,
+  "cnf_sha256_match": true,
+  "drat_trim": "VERIFIED",
+  "secs": 0.5
+ },
+ {
+  "tag": "12626",
+  "graph": "C5[1,2,6,2,6]",
+  "regen_rc": 0,
+  "cnf_sha256_match": true,
+  "drat_trim": "VERIFIED",
+  "secs": 0.7
+ },
+ {
+  "tag": "13517",
+  "graph": "C5[1,3,5,1,7]",
+  "regen_rc": 0,
+  "cnf_sha256_match": true,
+  "drat_trim": "VERIFIED",
+  "secs": 0.5
+ },
+ {
+  "tag": "13526",
+  "graph": "C5[1,3,5,2,6]",
+  "regen_rc": 0,
+  "cnf_sha256_match": true,
+  "drat_trim": "VERIFIED",
+  "secs": 0.9
+ },
+ {
+  "tag": "13535",
+  "graph": "C5[1,3,5,3,5]",
+  "regen_rc": 0,
+  "cnf_sha256_match": true,
+  "drat_trim": "VERIFIED",
+  "secs": 2.8
+ },
+ {
+  "tag": "14417",
+  "graph": "C5[1,4,4,1,7]",
+  "regen_rc": 0,
+  "cnf_sha256_match": true,
+  "drat_trim": "VERIFIED",
+  "secs": 0.6
+ },
+ {
+  "tag": "14426",
+  "graph": "C5[1,4,4,2,6]",
+  "regen_rc": 0,
+  "cnf_sha256_match": true,
+  "drat_trim": "VERIFIED",
+  "secs": 1.1
+ },
+ {
+  "tag": "14435",
+  "graph": "C5[1,4,4,3,5]",
+  "regen_rc": 0,
+  "cnf_sha256_match": true,
+  "drat_trim": "VERIFIED",
+  "secs": 3.9
+ },
+ {
+  "tag": "14444",
+  "graph": "C5[1,4,4,4,4]",
+  "regen_rc": 0,
+  "cnf_sha256_match": true,
+  "drat_trim": "VERIFIED",
+  "secs": 7.4
+ },
+ {
+  "tag": "15326",
+  "graph": "C5[1,5,3,2,6]",
+  "regen_rc": 0,
+  "cnf_sha256_match": true,
+  "drat_trim": "VERIFIED",
+  "secs": 1.3
+ },
+ {
+  "tag": "15335",
+  "graph": "C5[1,5,3,3,5]",
+  "regen_rc": 0,
+  "cnf_sha256_match": true,
+  "drat_trim": "VERIFIED",
+  "secs": 3.1
+ },
+ {
+  "tag": "16226",
+  "graph": "C5[1,6,2,2,6]",
+  "regen_rc": 0,
+  "cnf_sha256_match": true,
+  "drat_trim": "VERIFIED",
+  "secs": 0.9
+ },
+ {
+  "tag": "22535",
+  "graph": "C5[2,2,5,3,5]",
+  "regen_rc": 0,
+  "cnf_sha256_match": true,
+  "drat_trim": "VERIFIED",
+  "secs": 386.5
+ },
+ {
+  "tag": "23426",
+  "graph": "C5[2,3,4,2,6]",
+  "regen_rc": 0,
+  "cnf_sha256_match": true,
+  "drat_trim": "VERIFIED",
+  "secs": 10.6
+ },
+ {
+  "tag": "23444",
+  "graph": "C5[2,3,4,4,4]",
+  "regen_rc": 0,
+  "cnf_sha256_match": true,
+  "drat_trim": "VERIFIED",
+  "secs": 502.9
+ },
+ {
+  "tag": "25262",
+  "graph": "C5[2,5,2,6,2]",
+  "regen_rc": 0,
+  "cnf_sha256_match": true,
+  "drat_trim": "VERIFIED",
+  "secs": 7.1
+ },
+ {
+  "tag": "33335",
+  "graph": "C5[3,3,3,3,5]",
+  "regen_rc": 0,
+  "cnf_sha256_match": true,
+  "drat_trim": "VERIFIED",
+  "secs": 225.6
+ }
+]

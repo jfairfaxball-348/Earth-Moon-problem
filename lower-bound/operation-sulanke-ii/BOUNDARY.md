@@ -85,3 +85,5 @@ Search results, with energy equal to the number of independent triples:
 - If α ≤ 2 biplanar graphs really stop at 17 vertices, these pieces are tightly constrained, and the χ_f = 9 boundary with α ≥ 3 may not exist at all. That would close the LP-boundary route to ten (under F9), leaving only obstructions strictly inside the boundary.
 
 **Status: UNKNOWN.** The single most useful next step is an exact decision of the 18-vertex α ≤ 2 question.
+
+*Update (Operation Sulanke III, [order18/ORDER18.md](order18/ORDER18.md)):* the 18-vertex α ≤ 2 question is now equivalent to the biplanarity of 3,132 explicit graphs. The tight case, edge-minimal subgraphs with 96 edges, is excluded (checked, DRAT). The consequences of a full exclusion for Lemmas T3 and T4 are worked out there, conditionally. A full exclusion would close the pure-heavy capacity-4 template and sharpen two degree filters by one unit; it would not close either template.

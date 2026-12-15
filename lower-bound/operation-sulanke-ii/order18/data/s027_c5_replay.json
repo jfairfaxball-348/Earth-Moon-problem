@@ -1,0 +1,26 @@
+[
+ {
+  "tag": "23435",
+  "families_regenerated_equal": true,
+  "cnf_sha256_match": true,
+  "drat_sha256_match": true,
+  "drat_trim": "VERIFIED",
+  "secs": 238.2
+ },
+ {
+  "tag": "24344",
+  "families_regenerated_equal": true,
+  "cnf_sha256_match": true,
+  "drat_sha256_match": true,
+  "drat_trim": "VERIFIED",
+  "secs": 768.2
+ },
+ {
+  "tag": "24425",
+  "families_regenerated_equal": true,
+  "cnf_sha256_match": true,
+  "drat_sha256_match": true,
+  "drat_trim": "VERIFIED",
+  "secs": 359.2
+ }
+]

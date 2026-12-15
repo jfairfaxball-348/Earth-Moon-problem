@@ -13,6 +13,7 @@ Lower-bound workstream ([AGENTS.md](../../AGENTS.md), [lower-bound/README.md](..
 | 5 | Exact fractional chromatic number of a Hajós join (Theorem H), with biplanarity. Sulanke stars and trees give χ_f → 15/2 at χ = 9. Hajós composition is an integer *preserver* and the strongest known gap-widener, not an amplifier. | proved + checked | Theorem H, [data/hajos.json](data/hajos.json) |
 | 6 | No nine-colour rigidity. In every certified core and in the new graphs, every non-adjacent pair {u, v} is coloured equal by some 9-colouring and distinct by another (explicit colourings of G + uv and G / uv). So no one-edge completion or identification of any of them reaches ten. | checked | [data/rigidity.json](data/rigidity.json) |
 | 7 | Ten-colour parity pilots (W = 9A, pentagon parity) on 22–27 vertices. Best energies were 16–250 in bounded runs, and the best states were 9-colourable. | heuristic, bounded; **not** an exclusion | [data/k9_pilots.json](data/k9_pilots.json) |
+| 8 | **Order 18 at α ≤ 2 (Operation Sulanke III).** Every candidate reduces to one of 7,755 maximal-triangle-free complements. All 4,061 tight ones (96 edges) are non-biplanar by DRAT-checked refutations; 558 slack ones contain certified C₅ obstructions, and 4 more were refuted directly. **3,132 explicit graphs remain, and the question is still open.** This session used existing tools read-only (tools/s025_regen_cnf.py, the pinned CaDiCaL and drat-trim). | checked; remainder UNKNOWN | [order18/ORDER18.md](order18/ORDER18.md) |
 
 ## 1. Sulanke's graph and its successors
 
