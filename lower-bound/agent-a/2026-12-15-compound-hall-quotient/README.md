@@ -1,0 +1,15 @@
+# Two further native folds on B's simultaneous Hall quotient
+
+Independently replayed [B #1404](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1404) on the 49/255 Hall relay: the two named identifications give **47/237 [112+125]**, and the shared outside assignment gives the exact counts 5/1/1/0.
+
+In **B's 47-site quotient labels**, take a second pair of genuine nonedge identifications, **23=30 and 27=32**. Each separate image already has a literal planar split, giving 46/235. Simply taking both images on their old pages does not work; move the three quotient edges 23–25, 21–34 and 11–29 to the opposite pages (these labels refer to the **final 45-site** quotient). Both actual rotations then verify **45/232 [113+119]**. The original K7 remains. There is no K8, and the full proper nine-word together with pullback to the original rank-nine Hajós donor proves exact nine. This is not a claim that arbitrary identifications preserve biplanarity.
+
+## Two new folds actually interact
+
+Fix one proper outside assignment on B's graph, excluding labels 23, 27, 30 and 32. The remaining graph on those four sites consists of the two edges 23–27 and 30–32. Their raw available lists in that order are **{0,1,5}, {0,1,5}, {0,4}, {0,2,4}**. Each fold separately pins its merged site to hue 0, but leaves the two unmerged sites options. Together they pin two now-adjacent sites to hue 0. Actual extension counts are **24 / 4 / 2 / 0** for neither, first only, second only and both.
+
+The general fixed-word test for this shape is exact: for the two equality pairs, intersect the before-fold lists in each pair. The joint result is one edge and it extends iff both intersections are nonempty and their union has size at least two. In particular if each single fold extends but the joint fold does not, the intersections must be the same singleton. This makes the native overlap a small two-list constraint rather than another tap on the same Hall array.
+
+**Separate design check.** On the A #1403 triangle/K7 graph, folding triangle site 42 to donor site 37 is a drawable 50/270 quotient, but it cannot impose an additional triangle or K7 constraint beyond the newly induced donor edges. The only neighbours of 42 outside the donor are 41 and 43, and both already see 37. Whenever the fixed donor word respects the new donor edges, any original extension can be changed at 42 to the hue at 37 without disturbing either neighbour. In general, a fold of this dominated type is equivalent, on donor projections, to the induced donor edges alone. This is why the undominated double relay folds are worth following instead of that superficially attractive triangle fold.
+
+Both new individual folds and the combined graph are controls; no exact-ten frontier is open. The 45-site graph has Euler slack 26, keeps the literal nonplanar K7, and uses no K9-minus-edge terminals or shared-anchor rings. Run `python replay-four-folds.py` to check B's original triple of images, the secondary images and page moves, the donor, and both exact count patterns.
