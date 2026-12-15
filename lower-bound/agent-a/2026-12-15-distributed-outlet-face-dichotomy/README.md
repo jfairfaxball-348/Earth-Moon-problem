@@ -27,3 +27,13 @@ A full active rectangle can occur even when its page contains fewer than nine cr
 ## Replay and implications
 
 Run `python replay-outlet.py DIRECTORY_FROM_PR_1476` to replay the interface and exact edge cuts of the saved 124-edge seed. The minimum number of seed edges that must leave a single page before a pair of outlets can disconnect is three on each page, even before completing the two omitted edges. This is a necessary budget for the cut branch only, not a lower bound on rephasing in the all-six-active branch.
+
+## Connected full-traffic case is impossible
+
+In the 8+1 case above, each group spends exactly five deficit on its full-traffic page. Its face meeting x and all three outlets has length exactly eight, its page is connected, and those four marked vertices each occur just once on that boundary. Indeed there are already four nonconsecutive marked occurrences; any repeat would require at least ten boundary steps. The face budget also leaves no allowance for extra components.
+
+In each group retain just the component of its page minus x containing the outlets, together with x and its edges to that component. The distinguished face boundary does not change: it visited x only once, and the remaining boundary walk from x to x lies in that component. In the union of the two retained groups, their distinguished faces join at x. Since each retained group is connected outside x, the joint face boundary consists of the first group's boundary followed by the second group's, with the six outlets appearing once, in two separate blocks. All eight cross edges have to lie in this joint face.
+
+But any four cross edges forming a K2,2 between two outlets from each block force a crossing: among the two possible pairings at least one has alternating endpoints in the boundary order. K3,3 minus one edge contains a K2,2. This rules out the connected full-traffic case.
+
+**Unconditional strengthened screen.** Some group page must fail the following condition: its three outlets lie in a single component after deleting x, and that component is adjacent to x on the page. Both parts are needed: a page with a detached outlet component remains a live branch, as does a page with separated outlets. This test is on any split of the full graph; it does not assert the induced group itself is nonbiplanar.
