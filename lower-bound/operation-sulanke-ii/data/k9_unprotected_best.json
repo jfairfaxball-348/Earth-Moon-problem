@@ -1,0 +1,137 @@
+{
+ "14-8": {
+  "n": 22,
+  "m": 119,
+  "energy_reported": 16,
+  "minimal_heavy_sets": {
+   "(2, 2, 2)": 4,
+   "(1, 2, 2)": 8
+  },
+  "odd_tight": 4,
+  "tight": 76,
+  "heavy_subgraph_edges": 49,
+  "heavy_pairs_total": 91,
+  "alpha": 4,
+  "omega": 8,
+  "chi": "<=8",
+  "nine_colouring": [
+   0,
+   2,
+   4,
+   3,
+   3,
+   1,
+   4,
+   5,
+   0,
+   6,
+   8,
+   0,
+   5,
+   6,
+   2,
+   7,
+   2,
+   7,
+   1,
+   1,
+   7,
+   7
+  ],
+  "chi_f": [
+   "8",
+   "8"
+  ]
+ },
+ "13-10": {
+  "n": 23,
+  "m": 124,
+  "energy_reported": 22,
+  "minimal_heavy_sets": {
+   "(2, 2, 2)": 7,
+   "(1, 2, 2)": 10
+  },
+  "odd_tight": 5,
+  "tight": 105,
+  "heavy_subgraph_edges": 42,
+  "heavy_pairs_total": 78,
+  "alpha": 4,
+  "omega": 8,
+  "chi": "<=8",
+  "nine_colouring": [
+   8,
+   8,
+   1,
+   7,
+   6,
+   5,
+   0,
+   4,
+   4,
+   3,
+   0,
+   3,
+   2,
+   2,
+   6,
+   1,
+   6,
+   1,
+   2,
+   7,
+   5,
+   8,
+   7
+  ],
+  "chi_f": [
+   "8",
+   "8"
+  ]
+ },
+ "12-12": {
+  "n": 24,
+  "m": 132,
+  "energy_reported": 40,
+  "minimal_heavy_sets": {
+   "(2, 2, 2)": 3,
+   "(1, 2, 2)": 14
+  },
+  "odd_tight": 23,
+  "tight": 111,
+  "heavy_subgraph_edges": 32,
+  "heavy_pairs_total": 66,
+  "alpha": 4,
+  "omega": 8,
+  "chi": "9",
+  "nine_colouring": [
+   0,
+   0,
+   1,
+   5,
+   1,
+   6,
+   6,
+   2,
+   2,
+   3,
+   0,
+   5,
+   4,
+   8,
+   3,
+   3,
+   8,
+   4,
+   4,
+   4,
+   8,
+   7,
+   6,
+   7
+  ],
+  "chi_f": [
+   "17/2",
+   "17/2"
+  ]
+ }
+}

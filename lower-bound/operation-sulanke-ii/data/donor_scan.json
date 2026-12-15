@@ -1,0 +1,3052 @@
+{
+"note": "Bounded scan (tools/scan_donors.py), records with n <= 91 of 329 SAT non-8 candidates among 554 distinct tracked two-layer records. Non-8 status is SAT UNSAT (unproved) and only selects candidates. chi_f lower bounds are exact rational dual certificates; an upper bound marked as not rationalised only says chi_f >= lower. GF(p) certificates were recomputed with the support target in donor_recheck.json; the scan's original certificate fields are omitted because they used the target 1_V.",
+"records": [
+{
+"hash": "2e1366dc8f0bf96f39f3ace849de9fda",
+"n": 11,
+"m": 50,
+"path": "lower-bound/agent-b/2026-12-10-clique-seven-rigid-twin-banks/ore.json",
+"copies": 30,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "a610fa75ab51a80919bb60e91f3eccfa",
+"n": 12,
+"m": 59,
+"path": "research/ai-agent-b/2026-12-06-alternating-page-forest-carriers/parent-compact-or.json",
+"copies": 4,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "05fdc5711ae1f114096c8d319471659f",
+"n": 12,
+"m": 56,
+"path": "research/ai-agent-b/2026-12-07-diamond-palette-donor/donor-12.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "df721e3999af38ff3a294981a411db76",
+"n": 12,
+"m": 58,
+"path": "research/ai-agent-b/2026-12-07-tie-two-probe-hue-outputs/literal-two-output-pair.json",
+"copies": 2,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "8a6df578b2884201ccf6e973cbfdca37",
+"n": 13,
+"m": 61,
+"path": "research/ai-agent-b/2026-12-06-overlapping-isolated-seams/one-virtual-port.json",
+"copies": 4,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "56d8fa931e807ecfa780bf3b7b46c073",
+"n": 13,
+"m": 61,
+"path": "research/ai-agent-b/2026-12-06-shared-donor-virtual-triangle/control.json",
+"copies": 4,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "5297c35711377db9198c5f4436e1ebbf",
+"n": 13,
+"m": 65,
+"path": "research/ai-agent-b/2026-12-07-literal-hybrid-rim-donors/donor-1.json",
+"copies": 6,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "1419b1f3fe617138aa4d3ce44718332d",
+"n": 13,
+"m": 62,
+"path": "research/ai-agent-b/2026-12-07-one-guard-inequality-and-probe-ready-q-growth/actual-fully-covered-Q-growth-unit-13-62.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "eb863681001971d1f15c814f5f46df48",
+"n": 13,
+"m": 60,
+"path": "research/ai-agent-b/2026-12-07-rim-offset-donor-routing/a-crossed-donor-lift.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "c5fc3fe7d6f09ddb99fe74c0af31e4ac",
+"n": 13,
+"m": 60,
+"path": "research/ai-agent-b/2026-12-08-overlap-a-real-private-seat-in-As-reserve-panels/single-panel-13-60.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "5366d1a6ea0610c0b61314dbdddec82d",
+"n": 14,
+"m": 67,
+"path": "research/ai-agent-b/2026-12-06-shared-donor-virtual-triangle/control.json",
+"copies": 2,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "382a4c858be7c71999be7835edc13898",
+"n": 14,
+"m": 68,
+"path": "research/ai-agent-b/2026-12-07-diamond-palette-donor/positive-two.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "e256794ffc044ed2b51fffcc125bc970",
+"n": 14,
+"m": 65,
+"path": "research/ai-agent-b/2026-12-07-draw-the-six-ore-donor/literal-14-65.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "1c60e0b0a87318aafa3e8f65cbb77956",
+"n": 14,
+"m": 65,
+"path": "research/ai-agent-b/2026-12-07-four-three-three-connector/literal-virtual-three-3-p0.json",
+"copies": 2,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "cb293f0614411d4635da5115b274d4c4",
+"n": 14,
+"m": 66,
+"path": "research/ai-agent-b/2026-12-07-spare-capacity-star/lighter-cycle.json",
+"copies": 2,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "be64c9e43bdf311eb5d9db4acee2f036",
+"n": 14,
+"m": 68,
+"path": "research/ai-agent-b/2026-12-08-native-14-68-spindle-probe-inequality/actual-14-68.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "1ebe31542c63369b8799e650dd3d1009",
+"n": 14,
+"m": 71,
+"path": "validation/lower-bound/discovery/2026-12-15-positive-controls/certificates/L0015-14-71-73bdae18e1e2e65c/layers.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "cc5b0410a0081a1b26933c855eaa5b01",
+"n": 14,
+"m": 70,
+"path": "validation/lower-bound/discovery/2026-12-15-positive-controls/certificates/L0020-14-70-b0828fb99c34111d/layers.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "8f814167147632fda450c4ffbc9c3728",
+"n": 14,
+"m": 68,
+"path": "validation/lower-bound/discovery/2026-12-15-positive-controls/certificates/L0030-14-68-3ba0b19010ccd1b1/layers.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "8e27d88a9edc925cc635e0a496469200",
+"n": 14,
+"m": 71,
+"path": "validation/lower-bound/discovery/2026-12-15-positive-controls/certificates/L0040-14-71-bac891604981bb81/layers.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "952a614d42bd0f5b38944ff929adc8a8",
+"n": 14,
+"m": 71,
+"path": "validation/lower-bound/discovery/2026-12-15-positive-controls/certificates/L0045-14-71-24c80f2abf231847/layers.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "5c0e7688753c80a5b15026f5a632227b",
+"n": 15,
+"m": 76,
+"path": "research/ai-agent-b/2026-12-07-diamond-palette-donor/donor-15.json",
+"copies": 1,
+"chi_f": [
+"25/3",
+"25/3"
+]
+},
+{
+"hash": "4ba8666b26c53bcbcbdc63e2e93f0e41",
+"n": 15,
+"m": 74,
+"path": "research/ai-agent-b/2026-12-07-draw-the-six-ore-donor/guarded-15-74.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "5a87c9cf639ff93ac32e7c6bdd6eea9a",
+"n": 15,
+"m": 70,
+"path": "research/ai-agent-b/2026-12-07-four-realizations-woven-fold/actual-capsule-3-1.json",
+"copies": 2,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "b1b227ef3e0b499d82de049b246415c2",
+"n": 15,
+"m": 75,
+"path": "research/ai-agent-b/2026-12-07-sparse-ore-probe-output-bridge/literal-large-output-pair.json",
+"copies": 2,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "c550d0bb4b6c0f637c0789ae5472e428",
+"n": 15,
+"m": 76,
+"path": "research/ai-agent-b/2026-12-07-use-separated-ore-reserve-pairs/literal-ore-output-pair.json",
+"copies": 2,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "fdcdeb050bef23f1019a918a0c842656",
+"n": 16,
+"m": 78,
+"path": "research/ai-agent-b/2026-12-07-two-menu-guard-and-a-split-probe-arm/literal-clipped-arm.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "54e187c4b034d22c6754591c5d8e5b96",
+"n": 16,
+"m": 79,
+"path": "research/ai-agent-b/2026-12-07-two-menu-guard-and-a-split-probe-arm/literal-full-arm.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "ee5f49ddb918508643dce22ad9f9eab9",
+"n": 16,
+"m": 82,
+"path": "validation/lower-bound/discovery/2026-12-15-positive-controls/certificates/L0021-16-82-3f3ee8093ffabc36/layers.json",
+"copies": 1,
+"chi_f": [
+"25/3",
+"25/3"
+]
+},
+{
+"hash": "b4ebbcd40fca3ccfc7991c36bd03bdf5",
+"n": 16,
+"m": 83,
+"path": "validation/lower-bound/discovery/2026-12-15-positive-controls/certificates/L0046-16-83-0552387eeb23bba5/layers.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "1a3da72dccdeaa8b917fcd5dfadd4488",
+"n": 17,
+"m": 89,
+"path": "research/ai-agent-b/2026-12-07-literal-hybrid-guard-centres/control-17.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "36292917e7b7e07e15a824db87170964",
+"n": 17,
+"m": 82,
+"path": "research/ai-agent-b/2026-12-08-replace-the-closed-odd-bodies-with-verified-seventeen-vertex-sources/literal-owned-seventeen-vertex-bodies.json",
+"copies": 2,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "216e2a239184f2e4982890fa5232aaf1",
+"n": 17,
+"m": 88,
+"path": "research/ai-agent-b/2026-12-08-replace-the-closed-odd-bodies-with-verified-seventeen-vertex-sources/literal-owned-seventeen-vertex-bodies.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "b3f32e5fc1ac2f6f697a346a286db97a",
+"n": 18,
+"m": 94,
+"path": "validation/lower-bound/discovery/2026-12-15-positive-controls/certificates/L0022-18-94-4c9e3771fbb4eb0a/layers.json",
+"copies": 1,
+"chi_f": [
+"25/3",
+"25/3"
+]
+},
+{
+"hash": "cfd517cdf69e7dc10870bca2c0fc8f04",
+"n": 18,
+"m": 91,
+"path": "validation/lower-bound/discovery/2026-12-15-positive-controls/certificates/L0032-18-91-bc44def28e11a886/layers.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "660d42cf0d00895707e0a53c140a69dd",
+"n": 18,
+"m": 95,
+"path": "validation/lower-bound/discovery/2026-12-15-positive-controls/certificates/L0047-18-95-ef5396d980bc7895/layers.json",
+"copies": 1,
+"chi_f": [
+"25/3",
+"25/3"
+]
+},
+{
+"hash": "e424332e38835a31059555be3a8f4c98",
+"n": 19,
+"m": 85,
+"path": "research/ai-agent-b/2026-12-07-spend-one-borrowed-right-hue/exact-borrowed-exception-135-788.json",
+"copies": 7,
+"chi_f": [
+"33/4",
+"33/4"
+]
+},
+{
+"hash": "5acf0544c1db0d94c339c1307685c920",
+"n": 20,
+"m": 99,
+"path": "exact-value/certificates/root.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "587cb35c04d1373b516ee48805909999",
+"n": 20,
+"m": 98,
+"path": "research/ai-agent-b/2026-12-07-draw-a-k8-free-quiet-equality-donor/actual-split-K8-free-D20-98.json",
+"copies": 1,
+"chi_f": [
+"8",
+"8"
+]
+},
+{
+"hash": "cf417f164a5335e5140d3af2c3ca01a5",
+"n": 20,
+"m": 100,
+"path": "research/ai-agent-b/2026-12-07-draw-the-four-hole-cell/grouped-82-478.json",
+"copies": 1,
+"chi_f": [
+"33/4",
+"33/4"
+]
+},
+{
+"hash": "a03c1f1d4df9907fd6a567f500e92b1b",
+"n": 20,
+"m": 107,
+"path": "validation/lower-bound/discovery/2026-12-15-positive-controls/certificates/L0008-20-107-4bbaac72fe55d52f/layers.json",
+"copies": 1,
+"chi_f": [
+"25/3",
+"25/3"
+]
+},
+{
+"hash": "21a21fc82143dc7ded8baee197307a51",
+"n": 20,
+"m": 106,
+"path": "validation/lower-bound/discovery/2026-12-15-positive-controls/certificates/L0023-20-106-c3683ad6ef428bf1/layers.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "d0e01a8f1ab4928988b32667b0ef4209",
+"n": 20,
+"m": 107,
+"path": "validation/lower-bound/discovery/2026-12-15-positive-controls/certificates/L0048-20-107-7862b2a3e294d579/layers.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "dde17df7e3ac5f632f6ebc85e06324bd",
+"n": 21,
+"m": 99,
+"path": "research/ai-agent-b/2026-12-06-disjoint-five-completions/root21.json",
+"copies": 1,
+"chi_f": [
+"33/4",
+"33/4"
+]
+},
+{
+"hash": "04119655cdb93f525cf369596daa9217",
+"n": 21,
+"m": 100,
+"path": "research/ai-agent-b/2026-12-06-overlapping-isolated-seams/one-virtual-port.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "8eb3c227c2c08ce210b7d03fad2a93c2",
+"n": 21,
+"m": 105,
+"path": "research/ai-agent-b/2026-12-06-shared-donor-virtual-triangle/control.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "1dd0ead27df9db101c7befeefe699a70",
+"n": 21,
+"m": 103,
+"path": "research/ai-agent-b/2026-12-06-unconditional-virtual-distinction/binary-positive.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "2f99a186646c08591fc80119293c57b4",
+"n": 21,
+"m": 99,
+"path": "research/ai-agent-b/2026-12-07-hajos-hinge-per-layer/literal-hajos-fan-21.json",
+"copies": 2,
+"chi_f": [
+"33/4",
+"33/4"
+]
+},
+{
+"hash": "bba3756f42a0f274337d28b06159fb37",
+"n": 21,
+"m": 103,
+"path": "research/ai-agent-b/2026-12-07-keep-two-output-faces-open/literal-binary-switch.json",
+"copies": 2,
+"chi_f": [
+"33/4",
+"33/4"
+]
+},
+{
+"hash": "935989c8f57120ac8d3e4e2ccbd3465c",
+"n": 21,
+"m": 108,
+"path": "research/ai-agent-b/2026-12-07-literal-hajos-palette-bridges/control-21.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "aac3949c2e758a234d42697b494a8a78",
+"n": 21,
+"m": 109,
+"path": "research/ai-agent-b/2026-12-08-fill-actual-starter-holes-and-retarget-a-quiet-gate/A-with-2-11.json",
+"copies": 2,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "799bd3a0e4cb30d8e5fbff4c0585b6e0",
+"n": 21,
+"m": 108,
+"path": "research/ai-agent-b/2026-12-08-mount-As-and-Bs-true-first-arms-on-sparse-profile-caps/A13-actual-first-branch-21-108.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "3679ee4a8de02d23fbbcbbf101d96cec",
+"n": 21,
+"m": 108,
+"path": "research/ai-agent-b/2026-12-08-one-actual-port-edge-makes-as-rainbow-relay/actual-rainbow-relay-21-108.json",
+"copies": 1,
+"chi_f": [
+"33/4",
+"33/4"
+]
+},
+{
+"hash": "a71025e3e15d4cf660479b9213363cd4",
+"n": 21,
+"m": 114,
+"path": "research/ai-agent-b/2026-12-08-open-real-face-corridors-for-a-fourth-root/fan-21-114.json",
+"copies": 2,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "be8d5c7726986a8ea412746a39647b41",
+"n": 21,
+"m": 114,
+"path": "research/ai-agent-b/2026-12-08-pass-the-one-face-gap-between-real-planar-sheets/native-21-114-from0-adds2-20.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "3d1cb1cd6d0bcae2c87533790d4981c1",
+"n": 21,
+"m": 114,
+"path": "research/ai-agent-b/2026-12-08-pass-the-one-face-gap-between-real-planar-sheets/native-21-114-from1-adds11-17.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "f2b1099cd0a1f863bf7ae252935f8477",
+"n": 21,
+"m": 114,
+"path": "research/ai-agent-b/2026-12-08-pass-the-one-face-gap-between-real-planar-sheets/native-21-114-from1-adds9-12.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "6cc9f17c8a9a63845010cfcedd76bfbc",
+"n": 21,
+"m": 114,
+"path": "research/ai-agent-b/2026-12-08-score-drawn-fans-by-the-matching-partitions-they-block/fan-21-114-25536.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "84303dda108e82af88551815ca133ce3",
+"n": 22,
+"m": 120,
+"path": "research/ai-agent-b/2026-12-06-compact-saturated-flip-scout/control.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "c25d41b92220a6fbc15400f58b3e840b",
+"n": 22,
+"m": 115,
+"path": "research/ai-agent-b/2026-12-06-constructive-isolated-bank-relays/controls.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "9399a3a58a056bb2b410196a7d0dbc86",
+"n": 22,
+"m": 119,
+"path": "research/ai-agent-b/2026-12-06-constructive-nineteen-contact-relay/control.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "6b992df7191a1e6238a22419131e46f4",
+"n": 22,
+"m": 110,
+"path": "research/ai-agent-b/2026-12-07-diamond-palette-donor/positive-two.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "fd4b6acfb14566552025822ee8df2cf3",
+"n": 22,
+"m": 114,
+"path": "research/ai-agent-b/2026-12-07-draw-a-quiet-four-choice-hue-gate/actual-quiet-four-choice-gate.json",
+"copies": 1,
+"chi_f": [
+"49/6",
+"49/6"
+]
+},
+{
+"hash": "5dc6ed2325f7c8248560a547f95ad52f",
+"n": 23,
+"m": 113,
+"path": "research/ai-agent-b/2026-12-07-shared-rectangle/control.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "e9e1a7c7ed57a350e5a3886095e601d1",
+"n": 23,
+"m": 117,
+"path": "research/ai-agent-b/2026-12-07-tie-two-probe-hue-outputs/literal-two-output-pair.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "2f7edc64467521c0e91fa304281b3d32",
+"n": 23,
+"m": 118,
+"path": "research/ai-agent-b/2026-12-08-overlap-a-real-private-seat-in-As-reserve-panels/two-panels-23-118.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "9788958cba76d8b73911338c324a5701",
+"n": 23,
+"m": 126,
+"path": "research/ai-agent-b/2026-12-08-seat-two-four-root-cliques-on-the-same-real-edge/shared-edge-fan.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "1b28e849306ca0bc1364cb6f03033a42",
+"n": 24,
+"m": 73,
+"path": "research/ai-agent-b/2026-12-06-fresh-nine-pressure-seeds/pages-24.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "64d8cb4f22702838cf29a10d2d5c8cc9",
+"n": 24,
+"m": 120,
+"path": "research/ai-agent-b/2026-12-08-draw-a-strict-three-port-Hajos-interface/three-ports-24-120.json",
+"copies": 1,
+"chi_f": [
+"33/4",
+"33/4"
+]
+},
+{
+"hash": "e0a1fdebe98aef983592e9bf7069f131",
+"n": 24,
+"m": 132,
+"path": "research/ai-agent-b/2026-12-08-open-a-true-seventh-root-over-the-matching-donor/seven-root-24-132.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "9339680e93a341ec3ecf4aad7b60c3e4",
+"n": 24,
+"m": 132,
+"path": "validation/lower-bound/discovery/2026-12-15-positive-controls/certificates/L0024-24-132-a28159f1ac292955/layers.json",
+"copies": 1,
+"chi_f": [
+"25/3",
+"25/3"
+]
+},
+{
+"hash": "a6adea6f7b720ce21d953fbff2067166",
+"n": 24,
+"m": 129,
+"path": "validation/lower-bound/discovery/2026-12-15-positive-controls/certificates/L0049-24-129-f729135402670277/layers.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "c0a766e294a3c1cd805328f4a5f5fca7",
+"n": 25,
+"m": 120,
+"path": "research/ai-agent-b/2026-12-08-draw-a-native-four-port-palette-constraint/four-ports-25-120.json",
+"copies": 1,
+"chi_f": [
+"33/4",
+"33/4"
+]
+},
+{
+"hash": "ff99d4a3246a5ad8731b498c0c60b8c7",
+"n": 27,
+"m": 120,
+"path": "research/ai-agent-b/2026-12-08-build-a-sparse-three-donor-ring-without-common-apex/literal-sparse-nine-27-120.json",
+"copies": 2,
+"chi_f": [
+"49/6",
+"49/6"
+]
+},
+{
+"hash": "756afe8de014c0f1d7ab78191ac645dc",
+"n": 27,
+"m": 138,
+"path": "research/ai-agent-b/2026-12-08-one-unconed-rank-nine-body-with-two-true-frame-seams/actual-27-138.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "be45ca0ac71320216771824e5b9f1bc1",
+"n": 27,
+"m": 141,
+"path": "research/ai-agent-b/2026-12-08-reseat-the-two-seam-cover-with-seven-gaps/actual-27-141.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "6aa945740aebe53686d3781830f1fbbd",
+"n": 28,
+"m": 142,
+"path": "research/ai-agent-b/2026-12-07-trim-the-native-cone-to-28/literal-28-142.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "39632efe0755074d20acaf6836e6dcaa",
+"n": 28,
+"m": 156,
+"path": "validation/S039/protected/3910.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "2786b3efff5026254dd8dce9bd4fd469",
+"n": 28,
+"m": 155,
+"path": "validation/S039/protected/3911.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "9b125b74c37a3d05f91c43637f2e0102",
+"n": 28,
+"m": 156,
+"path": "validation/S039/protected/3912.json",
+"copies": 4,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "8dcd475789a423e9729df23db3c77b84",
+"n": 28,
+"m": 155,
+"path": "validation/S039/protected/3913.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "8d6a28fcf80980b977cf50cc20cd311e",
+"n": 28,
+"m": 156,
+"path": "validation/S039/seeds/3910.json",
+"copies": 2,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "c0a920d9469c1850b0ebe4dd0f7a9326",
+"n": 28,
+"m": 156,
+"path": "validation/S039/seeds/3911.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "eb946f1e565369ad05e359cc0ce9915b",
+"n": 28,
+"m": 155,
+"path": "validation/S039/seeds/3911.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "16bb6151b5c5f1fd31277b2319c4afec",
+"n": 28,
+"m": 156,
+"path": "validation/S039/seeds/3912.json",
+"copies": 2,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "9d3942d1b0eda17aaefea4505e52d6ad",
+"n": 28,
+"m": 156,
+"path": "validation/S039/seeds/3913.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "5236d1db1ceb07427bafae4a5093c8c7",
+"n": 28,
+"m": 155,
+"path": "validation/S039/seeds/3913.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "1b3bcb17b33e6c85eff9a86716e12b63",
+"n": 28,
+"m": 156,
+"path": "validation/S040/arms/protected-4010-coord.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "e4456d6c590989f719ffd3985308a6fc",
+"n": 29,
+"m": 134,
+"path": "lower-bound/agent-b/2026-12-10-real-edge-gap-banks/donor.json",
+"copies": 23,
+"chi_f": [
+"8",
+"8"
+]
+},
+{
+"hash": "ed6dadc13c8b0e9637a2e916f75c074a",
+"n": 29,
+"m": 142,
+"path": "research/ai-agent-b/2026-12-07-draw-the-new-small-overlaps/literal-29-142.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "9c8a4f87528eb51198116e3d1959fb12",
+"n": 29,
+"m": 144,
+"path": "research/ai-agent-b/2026-12-07-draw-the-new-small-overlaps/literal-29-144.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "82c7cc50015a0466de3f673301ad78ee",
+"n": 29,
+"m": 151,
+"path": "research/ai-agent-b/2026-12-07-sparse-ore-probe-output-bridge/literal-large-output-pair.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "28fcdc05c08c1df7bbc625bd12493035",
+"n": 29,
+"m": 153,
+"path": "research/ai-agent-b/2026-12-07-use-separated-ore-reserve-pairs/literal-ore-output-pair.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "40005093d850a6b04ef67cf7ecf3391f",
+"n": 30,
+"m": 149,
+"path": "research/ai-agent-b/2026-12-07-fold-shared-native-stars/literal-30-149.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "3d809df704b02649ccc714979eff7a0d",
+"n": 31,
+"m": 149,
+"path": "research/ai-agent-b/2026-12-07-peel-the-terminal-rims/literal-31-149.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "f2df74edd1ce1345f1f690a8ce136392",
+"n": 31,
+"m": 150,
+"path": "research/ai-agent-b/2026-12-07-peel-the-terminal-rims/literal-31-150.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "6fcb3d6eb291eade3b771b0201ab64c6",
+"n": 31,
+"m": 150,
+"path": "research/ai-agent-b/2026-12-07-trim-the-virtual-apex/literal-31-150.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "69d04d890d5696783b531615533b9c6f",
+"n": 31,
+"m": 154,
+"path": "research/ai-agent-b/2026-12-07-trim-the-virtual-apex/literal-31-154.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "4233db6dc5b66a718c56616146c7237f",
+"n": 32,
+"m": 161,
+"path": "research/ai-agent-b/2026-12-06-overlapping-isolated-seams/two-virtual-ports.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "10020736f91bb57d2353eb37a5dbdf8a",
+"n": 32,
+"m": 173,
+"path": "research/ai-agent-b/2026-12-08-retarget-as-native-donor-to-an-exact-direct-cone/target-32-179-retarget-1.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "e938b001866397b57248afd14b074711",
+"n": 32,
+"m": 173,
+"path": "research/ai-agent-b/2026-12-08-retarget-as-native-donor-to-an-exact-direct-cone/target-32-179-retarget-2.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "507324263585fff185b54bc73c17d6a6",
+"n": 32,
+"m": 173,
+"path": "research/ai-agent-b/2026-12-08-retarget-as-native-donor-to-an-exact-direct-cone/target-32-179-retarget-3.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "ef461c58c5c14c7bfb3b7143b4aa572e",
+"n": 33,
+"m": 149,
+"path": "research/ai-agent-b/2026-12-07-nonclique-shared-centre-backdrop/control-28.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "2033076211da112526488e32c5e38de6",
+"n": 33,
+"m": 166,
+"path": "research/ai-agent-b/2026-12-07-two-splits-on-independence-five-core/control.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "0ba0f647d61d659fcf6afdc0178b450b",
+"n": 34,
+"m": 192,
+"path": "research/ai-agent-b/2026-12-06-alternating-page-forest-carriers/parent-weighted.json",
+"copies": 2,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "48d2eb2f47a6b94b97dcd081022a966b",
+"n": 34,
+"m": 176,
+"path": "research/ai-agent-b/2026-12-06-three-donor-palette-barrier/physical-scaffold.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "d57fb01905a52fd1ae53e3085663713a",
+"n": 34,
+"m": 183,
+"path": "research/ai-agent-b/2026-12-07-literal-hajos-palette-bridges/control-34.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "e67e8335734be4e194538693de16da78",
+"n": 34,
+"m": 123,
+"path": "research/ai-agent-b/2026-12-07-one-packet-pole-rim/control.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "b63c5f2556acfb9df67f82adee82f66f",
+"n": 34,
+"m": 166,
+"path": "research/ai-agent-b/2026-12-07-thinned-colour-cores/core-31.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "b705fc6fd6a9ae63683e64ca8ef5d7f2",
+"n": 34,
+"m": 123,
+"path": "research/ai-agent-b/2026-12-07-two-pole-sewing/two-poles.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "01d0bf3f9507fff6b87e80fbac92a272",
+"n": 34,
+"m": 162,
+"path": "research/ai-agent-b/2026-12-08-pin-a-real-hajos-residual-polarity/native-polarity.json",
+"copies": 1,
+"chi_f": [
+"8",
+"8"
+]
+},
+{
+"hash": "5d53841b25160bb3cf53dbc0ad6f6cd4",
+"n": 35,
+"m": 164,
+"path": "research/ai-agent-b/2026-12-07-one-guard-inequality-and-probe-ready-q-growth/actual-probe-ready-chain-65-311.json",
+"copies": 2,
+"chi_f": [
+"8",
+"8"
+]
+},
+{
+"hash": "541f957bbbcb6f44c2e9ffe5cd63f638",
+"n": 35,
+"m": 177,
+"path": "research/ai-agent-b/2026-12-07-overlapping-donor-aperture/control.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "34aba766555d7803532146de428bfb6a",
+"n": 35,
+"m": 155,
+"path": "research/ai-agent-b/2026-12-08-join-sparse-nine-donors-on-three-real-vertices/literal-sparse-nine-35-155.json",
+"copies": 1,
+"chi_f": [
+"65/8",
+"65/8"
+]
+},
+{
+"hash": "f38f948910689787c7d535a32330bf6b",
+"n": 35,
+"m": 184,
+"path": "research/ai-agent-b/2026-12-08-share-a-real-old-seam-in-the-fan-free-guard/actual-35-184-to-188.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "a877a5b337613e8eaadfd62312bde5c2",
+"n": 36,
+"m": 204,
+"path": "research/ai-agent-b/2026-12-06-compact-triple-saturated-scout/control.json",
+"copies": 2,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "8e402e9c6b77778958116313b272bd00",
+"n": 36,
+"m": 177,
+"path": "research/ai-agent-b/2026-12-07-cooperative-donor-edge/controls.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "e3d62598d8c95e148e972366d68f1828",
+"n": 36,
+"m": 180,
+"path": "research/ai-agent-b/2026-12-07-peel-the-terminal-rims/literal-36-180.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "52b8c8154f7d5e5b9507be29c08594f6",
+"n": 36,
+"m": 167,
+"path": "research/ai-agent-b/2026-12-07-sparse-paired-centre-donors/control-32.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "c0ab58217e0914808757627e20c96da6",
+"n": 37,
+"m": 210,
+"path": "research/ai-agent-b/2026-12-06-compact-independent-five-scout/control.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "28808a694e6e044d1122d646e2ed7bcd",
+"n": 37,
+"m": 210,
+"path": "research/ai-agent-b/2026-12-06-constructive-isolated-bank-relays/controls.json",
+"copies": 2,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "98cada9a3a8e32f1c0a318e931da17f4",
+"n": 37,
+"m": 210,
+"path": "research/ai-agent-b/2026-12-06-weighted-pocket-synthesis/controls.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "2c76df74ef63b30256bb2b4062bca389",
+"n": 37,
+"m": 170,
+"path": "research/ai-agent-b/2026-12-07-four-contacts-move-a-paired-donor-cut/control.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "1ff04cecbb816854a71b4ed03b5e90de",
+"n": 37,
+"m": 180,
+"path": "research/ai-agent-b/2026-12-07-use-real-terminal-rims/literal-37-180.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "4b425f7b6f64c1719b0dcf645be7b979",
+"n": 37,
+"m": 169,
+"path": "research/ai-agent-b/2026-12-08-close-the-quiet-comparison-ring-with-roomier-ends/quiet-donors.json",
+"copies": 2,
+"chi_f": [
+"8",
+"8"
+]
+},
+{
+"hash": "72fe724b81b93f5fe014b27b7d90a05d",
+"n": 37,
+"m": 187,
+"path": "research/ai-agent-b/2026-12-08-let-each-loosened-pair-have-its-own-dark-clique/visibility-3.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "ea1a5a88eb836c09644c7150a3cf489f",
+"n": 38,
+"m": 146,
+"path": "research/ai-agent-b/2026-12-07-backbone-apertures-and-ore-windows/control-27-chord.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "ef959926fe0f634e7606d822da2a5fbf",
+"n": 38,
+"m": 145,
+"path": "research/ai-agent-b/2026-12-07-backbone-apertures-and-ore-windows/control-27.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "6d1924e89c109e72956b7cff40de794f",
+"n": 38,
+"m": 148,
+"path": "research/ai-agent-b/2026-12-07-backbone-apertures-and-ore-windows/control-28.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "20dc89e825c23734c3a86d67f0ef5208",
+"n": 38,
+"m": 192,
+"path": "research/ai-agent-b/2026-12-08-make-two-real-bodies-omit-the-same-hue/38-204.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "2ab57eab07c4c14541cfcfc21e6c175c",
+"n": 38,
+"m": 198,
+"path": "research/ai-agent-b/2026-12-08-make-two-real-bodies-omit-the-same-hue/38-210.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "7a591f9c2ac54417bafbfd374b55601b",
+"n": 39,
+"m": 143,
+"path": "research/ai-agent-b/2026-12-06-fresh-nine-pressure-seeds/pages-39.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "4c760e66227d074c335dc8ead65dc2d0",
+"n": 39,
+"m": 204,
+"path": "research/ai-agent-b/2026-12-07-bridge-the-shared-gate-face/literal-39-204.json",
+"copies": 1,
+"chi_f": [
+"33/4",
+"33/4"
+]
+},
+{
+"hash": "86adbc6d1b096f3f56f463337e0aa7a9",
+"n": 39,
+"m": 202,
+"path": "research/ai-agent-b/2026-12-07-make-the-bridge-select-a-reserve/literal-three-input-switch.json",
+"copies": 1,
+"chi_f": [
+"8",
+"8"
+]
+},
+{
+"hash": "291e997a75f7f7cf88662801240e14b9",
+"n": 39,
+"m": 202,
+"path": "research/ai-agent-b/2026-12-07-reuse-one-bin-for-two-centres/literal-woven-39.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "65281080e0e84317a1db298e072764ec",
+"n": 39,
+"m": 183,
+"path": "research/ai-agent-b/2026-12-07-share-the-terminal-centre/literal-33-183-serial-terminal-knots.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "cdadca815a9e7aefc0ef93e8911c79ca",
+"n": 40,
+"m": 191,
+"path": "research/ai-agent-b/2026-12-07-fork-the-virtual-apex-frame/literal-35-191-forked-central-knots.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "d812b911c9f6ada3e4e709b561bd4f01",
+"n": 40,
+"m": 191,
+"path": "research/ai-agent-b/2026-12-07-fork-the-virtual-apex-frame/literal-35-191-serial-terminal-knots.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "c52f3edcf209a20cecc02230ccf69410",
+"n": 40,
+"m": 202,
+"path": "research/ai-agent-b/2026-12-07-four-realizations-woven-fold/literal-woven-40.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "beffa2e41b77abc6cd48209f9694d90c",
+"n": 40,
+"m": 187,
+"path": "research/ai-agent-b/2026-12-07-share-the-terminal-centre/literal-34-187-forked-central-knots.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "a961f9045cbda25cf99f17c33498e4e7",
+"n": 40,
+"m": 187,
+"path": "research/ai-agent-b/2026-12-07-share-the-terminal-centre/literal-34-187-serial-terminal-knots.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "6838c886bb83cff8c66690e1596dac17",
+"n": 41,
+"m": 204,
+"path": "research/ai-agent-b/2026-12-07-guard-centres-rim-omissions/control-37-204-preserved.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "9cc022982f9a3a504c6c5e19164d1da7",
+"n": 41,
+"m": 204,
+"path": "research/ai-agent-b/2026-12-07-guard-centres-rim-omissions/control-37-204-retargeted.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "616e8e8e0d75699c027ded913385351a",
+"n": 41,
+"m": 197,
+"path": "research/ai-agent-b/2026-12-07-hajos-hinge-per-layer/literal-hajos-fan-41.json",
+"copies": 2,
+"chi_f": [
+"65/8",
+"65/8"
+]
+},
+{
+"hash": "4ee1ada44165346bb2a7b0d2040bfdc2",
+"n": 41,
+"m": 205,
+"path": "research/ai-agent-b/2026-12-07-make-the-bridge-select-a-reserve/literal-switch.json",
+"copies": 1,
+"chi_f": [
+"33/4",
+"33/4"
+]
+},
+{
+"hash": "e7de5e6cbb9a62e6cf89d8a352021aef",
+"n": 41,
+"m": 202,
+"path": "research/ai-agent-b/2026-12-07-woven-donor-shared-labels/literal-lift-36-202.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "aebd9ec7f5757200285651b01451813d",
+"n": 41,
+"m": 200,
+"path": "research/ai-agent-b/2026-12-08-build-an-odd-ring-over-two-actual-reserves/rank9-aligned-86-490.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "b71c30083762dc22405e3f46dc15fc90",
+"n": 41,
+"m": 207,
+"path": "research/ai-agent-b/2026-12-08-make-two-real-bodies-omit-the-same-hue/41-223.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "7f2c1f004029eae5bc23118b65c43d6b",
+"n": 42,
+"m": 191,
+"path": "research/ai-agent-b/2026-12-07-drop-directly-guarded-donors/control-34.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "0daefed684d0b750e11dace4b238d9a5",
+"n": 42,
+"m": 199,
+"path": "research/ai-agent-b/2026-12-07-two-contacts-replace-a-packet/control.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "c5478d1466b1fd856b56712440bcc9bc",
+"n": 42,
+"m": 216,
+"path": "research/ai-agent-b/2026-12-08-replace-an-undrawn-contact-by-a-real-triple-cover/target-42-235-rerouted.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "967c05cab460ffab8b4e851f7abb9c28",
+"n": 42,
+"m": 214,
+"path": "research/ai-agent-b/2026-12-08-share-one-reserve-with-a-roomier-Ore-room/target-42-235.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "b908a63b698e3d3fef9602753716266d",
+"n": 43,
+"m": 204,
+"path": "research/ai-agent-b/2026-12-07-compact-disjoint-palette-skeletons/control-37-204.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "22aae1c69c0bb2a1d202fdefe78e2750",
+"n": 43,
+"m": 199,
+"path": "research/ai-agent-b/2026-12-07-open-k8free-root-with-two-physical-wings/native-hybrid-43-199.json",
+"copies": 1,
+"chi_f": [
+"8",
+"8"
+]
+},
+{
+"hash": "4ede88174da79007f64767929447290c",
+"n": 44,
+"m": 220,
+"path": "research/ai-agent-b/2026-12-07-guard-centres-rim-omissions/control-39-220-retargeted.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "39345b261597fa088485982fa8047cc5",
+"n": 45,
+"m": 215,
+"path": "research/ai-agent-b/2026-12-07-colour-safe-target-compaction/actual-compacted-43-40.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "88c03a23ed687bb4bbf02b4f108e905e",
+"n": 45,
+"m": 220,
+"path": "research/ai-agent-b/2026-12-07-compact-disjoint-palette-skeletons/control-39-220-a.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "9ec7bdac9a881c9c5d17af3c89ed09a0",
+"n": 45,
+"m": 226,
+"path": "research/ai-agent-b/2026-12-07-give-the-two-pockets-different-reserves/literal-40-226.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "01e47a7dc3fd14a2b8f2156979374205",
+"n": 45,
+"m": 228,
+"path": "research/ai-agent-b/2026-12-07-give-the-two-pockets-different-reserves/literal-41-228.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "e351ccc0db79b4967353a84fcded0c5d",
+"n": 45,
+"m": 250,
+"path": "research/ai-agent-b/2026-12-07-literal-hajos-palette-bridges/control-45.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "84738bdbe6a607068f8808a3ca29951e",
+"n": 45,
+"m": 241,
+"path": "research/ai-agent-b/2026-12-07-private-leaf-cone-reduction/actual-shared-hinge-42-238.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "aecb58776669f676752e12d91ed7743d",
+"n": 45,
+"m": 204,
+"path": "research/ai-agent-b/2026-12-08-enter-the-comparison-ring-in-the-middle/donors.json",
+"copies": 3,
+"chi_f": [
+"8",
+"8"
+]
+},
+{
+"hash": "4ad90fa4d01541d762b55f6fbb82ddd5",
+"n": 46,
+"m": 237,
+"path": "research/ai-agent-b/2026-12-07-cooperative-donor-edge/cycle6-refined.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "ec2835c0be834243f33bc7be109e8c9a",
+"n": 46,
+"m": 220,
+"path": "research/ai-agent-b/2026-12-07-guard-centres-rim-omissions/control-39-220-from-A.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "5a10ab1e5371605054d37fb427458ab9",
+"n": 46,
+"m": 228,
+"path": "research/ai-agent-b/2026-12-07-odd-two-spare-demand/actual-odd-spare-ring-3-7.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "188c7263a13a15365537c9e481f0a6de",
+"n": 46,
+"m": 241,
+"path": "research/ai-agent-b/2026-12-07-residual-hue-rings/crossed46.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "b1ca7dd4bf62ad84195fa1a6608ab3f4",
+"n": 47,
+"m": 220,
+"path": "research/ai-agent-b/2026-12-07-compact-disjoint-palette-skeletons/control-39-220-b.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "12a2c6c29444ad1ec3f0b7895f7bd107",
+"n": 47,
+"m": 241,
+"path": "research/ai-agent-b/2026-12-07-crossed-guard-hinges/controls.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "3983c47e05331699b7fb2fb42c48f141",
+"n": 47,
+"m": 241,
+"path": "research/ai-agent-b/2026-12-07-crossed-guard-hinges/controls.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "49bf873eb0b989286b336aeb0a0dc05b",
+"n": 47,
+"m": 241,
+"path": "research/ai-agent-b/2026-12-07-crossed-guard-hinges/controls.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "246986e16211a4f975cc1d076426c33c",
+"n": 47,
+"m": 244,
+"path": "research/ai-agent-b/2026-12-07-reseat-two-active-split-interfaces/literal-43-244.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "72b833fa430b88f36d5f8b19140d4764",
+"n": 47,
+"m": 231,
+"path": "research/ai-agent-b/2026-12-07-sparse-paired-centre-donors/control-43.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "4d08a40490a819d5630284a45cafc249",
+"n": 47,
+"m": 253,
+"path": "research/ai-agent-b/2026-12-08-grow-a-true-junction-between-the-rebuilt-donors/actual-47-253.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "b3acb3b0ffee44127cffefc76c3d5db6",
+"n": 48,
+"m": 276,
+"path": "research/ai-agent-b/2026-12-06-constructive-isolated-bank-relays/controls.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "c53dcd2ebc65de85dc425a055ba6f40f",
+"n": 48,
+"m": 276,
+"path": "research/ai-agent-b/2026-12-06-weighted-pocket-synthesis/controls.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "a0542720bdebe3b7dd2ff88df343ad9f",
+"n": 48,
+"m": 247,
+"path": "research/ai-agent-b/2026-12-07-choose-real-guards-for-each-gap/actual-distinct-guard-edges-44-247.json",
+"copies": 1,
+"chi_f": [
+"33/4",
+">33/4 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "fbcd0290f6182b16e15cf861d26b2dde",
+"n": 48,
+"m": 243,
+"path": "research/ai-agent-b/2026-12-07-only-one-split-pivot/control.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "f9ca5bf213fdd295bf2e943bc49e96ac",
+"n": 48,
+"m": 234,
+"path": "research/ai-agent-b/2026-12-07-spare-capacity-star/lighter-cycle.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "19188c59745dce404732f38baa96e0b2",
+"n": 49,
+"m": 244,
+"path": "research/ai-agent-b/2026-12-07-mixed-peer-donor/peer-44.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "90ed66f2f214bffe2f012a2e19e9081c",
+"n": 49,
+"m": 260,
+"path": "research/ai-agent-b/2026-12-07-reseat-two-active-split-interfaces/literal-46-260.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "6ba4c543348ea5d6664cd1f290e23863",
+"n": 49,
+"m": 231,
+"path": "research/ai-agent-b/2026-12-07-single-centre-spare-filters/control-3-spares-needed.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "f8e8b950c1db8d3f2663f98df185169f",
+"n": 49,
+"m": 264,
+"path": "research/ai-agent-b/2026-12-08-budget-for-real-separated-ports/host-49-264.json",
+"copies": 1,
+"chi_f": [
+"57/7",
+">57/7 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "b4847c4ad3ed7464cb394121f20fa8ad",
+"n": 50,
+"m": 261,
+"path": "research/ai-agent-b/2026-12-07-compactify-a-clipped-body-and-a-pinned-rail/literal-46-261.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "0202065dcd278e1ac416c90a1e975c89",
+"n": 50,
+"m": 232,
+"path": "research/ai-agent-b/2026-12-07-fork-the-virtual-apex-frame/literal-42-232-forked-central-knots.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "35d679cfea628e2f019d962014d16812",
+"n": 50,
+"m": 232,
+"path": "research/ai-agent-b/2026-12-07-fork-the-virtual-apex-frame/literal-42-232-serial-terminal-knots.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "74a9d547ed697efbf7d176d89b389fdc",
+"n": 50,
+"m": 251,
+"path": "research/ai-agent-b/2026-12-07-mixed-peer-donor/peer-45.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "48ff88989ef428b3e88037454b0d5edc",
+"n": 50,
+"m": 259,
+"path": "research/ai-agent-b/2026-12-07-one-quiet-branch-and-a-shared-terminal-bank/literal-46-259.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "2db10a780e303cda1418f5f92614f10f",
+"n": 50,
+"m": 246,
+"path": "research/ai-agent-b/2026-12-07-share-missed-donor-guards/control.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "c47e59bf6f9d0bed3ca65ae4a1c3e410",
+"n": 51,
+"m": 243,
+"path": "research/ai-agent-b/2026-12-07-odd-two-spare-demand/actual-odd-spare-ring-3-9.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "325bc44afc3b2b8499d374369433e6fb",
+"n": 51,
+"m": 262,
+"path": "research/ai-agent-b/2026-12-07-one-quiet-branch-and-a-shared-terminal-bank/literal-46-262.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "4e7d4f494801d0ef5f26868b7f870f3c",
+"n": 51,
+"m": 245,
+"path": "research/ai-agent-b/2026-12-07-ternary-residual-hinge/control.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "fb84c8a16ec29c6447948b79fc26e5b3",
+"n": 51,
+"m": 273,
+"path": "research/ai-agent-b/2026-12-08-mount-a-native-ternary-socket-on-one-essential-triple/a-socket-51-291.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "e9cf6dd28f7deac9446d4dde3797ff84",
+"n": 52,
+"m": 291,
+"path": "research/ai-agent-b/2026-12-06-shared-binary-phase-carrier/control.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "160f6e1261978544c87e2f13f5e84c40",
+"n": 52,
+"m": 262,
+"path": "research/ai-agent-b/2026-12-07-move-the-virtual-guard-gap/literal-moved-gap.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "8460db60a919086133f509c91aecb45c",
+"n": 52,
+"m": 267,
+"path": "research/ai-agent-b/2026-12-07-tie-two-probe-hue-outputs/docked-48-267.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "997a9703ce95d754720a388e38f0cb91",
+"n": 52,
+"m": 270,
+"path": "research/ai-agent-b/2026-12-07-tie-two-probe-hue-outputs/docked-48-270.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "b4c264724e30bdaa6b5945f64b23f01e",
+"n": 52,
+"m": 262,
+"path": "research/ai-agent-b/2026-12-07-two-menu-guard-and-a-split-probe-arm/two-virtual-guard-spokes.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "bbe3597fd1bbc607d26cc3b62e7c7942",
+"n": 54,
+"m": 278,
+"path": "research/ai-agent-b/2026-12-07-dock-the-nonadjacent-cut-roles/literal-49-278.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "64b81c23dc9315f0e6fcdc057141bcc5",
+"n": 54,
+"m": 279,
+"path": "research/ai-agent-b/2026-12-07-dock-the-nonadjacent-cut-roles/literal-49-279.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "61ffcbfcdd4c492e297940c90d255dce",
+"n": 54,
+"m": 292,
+"path": "research/ai-agent-b/2026-12-07-give-the-left-cap-a-real-centre-guard/literal-left-guard-and-mirrors.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "ffbc41b3a03bbca1e1a42d8de4d8dc91",
+"n": 54,
+"m": 251,
+"path": "research/ai-agent-b/2026-12-07-two-indirect-spare-supports/control-45.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "68c86d885ce709a2759af88624f0169d",
+"n": 55,
+"m": 270,
+"path": "research/ai-agent-b/2026-12-07-compactify-a-clipped-body-and-a-pinned-rail/literal-48-270.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "d8768393850090750eea2ede1bed07d2",
+"n": 55,
+"m": 281,
+"path": "research/ai-agent-b/2026-12-07-reuse-one-bin-for-two-centres/literal-wing-first-55.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "973fe1718911323adbb3712308d50910",
+"n": 55,
+"m": 279,
+"path": "research/ai-agent-b/2026-12-07-shrink-the-long-switches-to-one-real-guard/actual-one-guard-frame-49-279-at-55.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "da3863526026d46a15a70e9b599a7bf3",
+"n": 55,
+"m": 290,
+"path": "research/ai-agent-b/2026-12-08-mount-a-native-ternary-socket-on-one-essential-triple/hajos-55-316.json",
+"copies": 1,
+"chi_f": [
+"33/4",
+">33/4 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "bcfae18bf5fd4fb15e6d2bbdad0355d0",
+"n": 57,
+"m": 261,
+"path": "research/ai-agent-b/2026-12-07-colour-safe-target-compaction/actual-compacted-49-46.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "7d9eff1fc0b82981720d81f031d857b3",
+"n": 57,
+"m": 280,
+"path": "research/ai-agent-b/2026-12-07-relocate-open-nested-split/control.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "45d9dffda8ab115e9ad35ed7d82fe285",
+"n": 58,
+"m": 294,
+"path": "research/ai-agent-b/2026-12-07-diamond-shared-aperture/donor-fold.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "d8b19f5d2f171239bdabbfa8e3457bf4",
+"n": 58,
+"m": 291,
+"path": "research/ai-agent-b/2026-12-07-diamond-with-slack/control.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "6940e3410d6d833bbe9b759040910854",
+"n": 58,
+"m": 281,
+"path": "research/ai-agent-b/2026-12-07-guarded-wing-first-frame/literal-wing-first-49.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "66b72d0d5ab4c0075aff9916e4f5430b",
+"n": 58,
+"m": 303,
+"path": "research/ai-agent-b/2026-12-07-use-separated-ore-reserve-pairs/literal-docked-54-303.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "9bd8721970fe240dc0f89b311a193a5c",
+"n": 59,
+"m": 294,
+"path": "research/ai-agent-b/2026-12-07-diamond-shared-aperture/donor-lift.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "d3366b6c609b1f87e53679804da7bcbd",
+"n": 59,
+"m": 304,
+"path": "research/ai-agent-b/2026-12-07-sparse-ore-probe-output-bridge/literal-docked-53-304.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "b336467eb7c019b6cadb45a92998bdac",
+"n": 59,
+"m": 260,
+"path": "research/ai-agent-b/2026-12-08-build-a-sparse-three-donor-ring-without-common-apex/literal-sparse-nine-59-260.json",
+"copies": 2,
+"chi_f": [
+"113/14",
+">113/14 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "fa6f9f887c2a9471b5e30a3dc47aa646",
+"n": 59,
+"m": 298,
+"path": "research/ai-agent-b/2026-12-08-use-the-first-donors-reserve-as-an-actual-second-body-junction/chart-298.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "ae94ddce106c419d84672586522db60d",
+"n": 59,
+"m": 301,
+"path": "research/ai-agent-b/2026-12-08-use-the-first-donors-reserve-as-an-actual-second-body-junction/chart-301.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "dd8f49c72df05deeaed9f7a96d12cd94",
+"n": 59,
+"m": 302,
+"path": "research/ai-agent-b/2026-12-08-use-the-first-donors-reserve-as-an-actual-second-body-junction/chart-302.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "1d0eb5d2396e244497446590fc56a1b9",
+"n": 60,
+"m": 296,
+"path": "research/ai-agent-b/2026-12-07-odd-marker-palette-edge/control-52-296.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "4eaaafad07062fae9b0c1ad1c263fc53",
+"n": 61,
+"m": 295,
+"path": "research/ai-agent-b/2026-12-07-single-centre-spare-filters/control-4-spares-needed.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "d8bedad494411d6cc2627b2643c92204",
+"n": 61,
+"m": 294,
+"path": "research/ai-agent-b/2026-12-08-build-an-odd-ring-over-two-actual-reserves/rank9-aligned-142-816.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "ce448c603949a59bd9aecf4238cb43e5",
+"n": 61,
+"m": 274,
+"path": "research/ai-agent-b/2026-12-08-close-the-quiet-comparison-ring-with-roomier-ends/quiet-donors.json",
+"copies": 4,
+"chi_f": [
+"8",
+">8 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "1f2bad06570712a0af861aada050f118",
+"n": 62,
+"m": 355,
+"path": "research/ai-agent-b/2026-12-08-stitch-new-vertices-into-agent-as-routed-board/A-routed-62-355.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "ab98937f09b9e886b7c384ab34b860ce",
+"n": 63,
+"m": 290,
+"path": "research/ai-agent-b/2026-12-08-link-two-omitted-seats-across-sparse-nine-donors/native-63-290.json",
+"copies": 1,
+"chi_f": [
+"49/6",
+">49/6 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "239a3d94b59b6844bc27dee345b38d5e",
+"n": 65,
+"m": 311,
+"path": "research/ai-agent-b/2026-12-07-one-guard-inequality-and-probe-ready-q-growth/actual-probe-ready-chain-65-311.json",
+"copies": 1,
+"chi_f": [
+"8",
+">8 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "e47d9c3b00f2d3ef19c9514220537a4d",
+"n": 66,
+"m": 374,
+"path": "research/ai-agent-b/2026-12-06-colour-guided-polygon-pockets/control.json",
+"copies": 2,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "633480bb36edfe427b14b2d88e342a45",
+"n": 66,
+"m": 264,
+"path": "research/ai-agent-b/2026-12-07-drop-directly-guarded-donors/control-47.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "996f7bf174290bac75861711fd5e8b4c",
+"n": 66,
+"m": 311,
+"path": "research/ai-agent-b/2026-12-07-two-indirect-spare-supports/control-56.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "b7b34eb25d959e9e9e352d45981a93a7",
+"n": 66,
+"m": 323,
+"path": "research/ai-agent-b/2026-12-08-pin-a-real-hajos-residual-polarity/native-polarity.json",
+"copies": 1,
+"chi_f": [
+"8",
+">8 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "d093952142d036cc77c37ed53d9f0cc7",
+"n": 66,
+"m": 323,
+"path": "research/ai-agent-b/2026-12-08-pin-a-real-hajos-residual-polarity/native-polarity.json",
+"copies": 1,
+"chi_f": [
+"8",
+">8 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "2d318a79d15d1d053b42847df753c348",
+"n": 66,
+"m": 324,
+"path": "research/ai-agent-b/2026-12-08-pin-a-real-hajos-residual-polarity/native-polarity.json",
+"copies": 1,
+"chi_f": [
+"8",
+"8"
+]
+},
+{
+"hash": "fc3bfb2cd3116ed0addf6722bfb92758",
+"n": 67,
+"m": 322,
+"path": "research/ai-agent-b/2026-12-07-guarded-wing-first-frame/literal-wing-first-56.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "380df4bc6b4f0350db60a636b96a66d9",
+"n": 67,
+"m": 361,
+"path": "research/ai-agent-b/2026-12-07-private-leaf-cone-reduction/actual-shared-hinge-62-356.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "7fdea01c30b1b374353a012226a68b35",
+"n": 68,
+"m": 358,
+"path": "research/ai-agent-b/2026-12-08-glue-an-actual-six-cut-start-along-two-original-edges/native-68-358-r49-key2.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "916438d807f2cfde940a67be5f751e71",
+"n": 68,
+"m": 358,
+"path": "research/ai-agent-b/2026-12-08-glue-an-actual-six-cut-start-along-two-original-edges/native-68-358-r56-key1.json",
+"copies": 2,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "14a3098438b85e2a3e168d5727b09e97",
+"n": 69,
+"m": 335,
+"path": "research/ai-agent-b/2026-12-07-short-rooted-ore-frames/control-58-335.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "2d19b70a1ee72c9f69783159d746435e",
+"n": 70,
+"m": 377,
+"path": "research/ai-agent-b/2026-12-07-keep-the-compact-and-relax-three-q-wings/native-377.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "a000ad12c638cdb0cb4dd80d12bdb429",
+"n": 72,
+"m": 355,
+"path": "research/ai-agent-b/2026-12-07-odd-marker-palette-edge/control-62-355.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "a11ec99b3864112b8a6d3a545de9c5a3",
+"n": 73,
+"m": 426,
+"path": "research/ai-agent-b/2026-12-06-dual-cap-role-pressure/case.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "d9e9e93b65baa33f1577a6c56e46cc86",
+"n": 73,
+"m": 426,
+"path": "research/ai-agent-b/2026-12-06-dual-cap-role-pressure/case.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "8c531c0387323d58f6838617424e1f09",
+"n": 75,
+"m": 375,
+"path": "research/ai-agent-b/2026-12-07-residual-hue-rings/ring-5.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "a202d7223211afc55a08f1252c0d37b3",
+"n": 76,
+"m": 444,
+"path": "research/ai-agent-b/2026-12-06-three-active-palette-caps/control.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "973ba86c697ef080ebf66e702a76012c",
+"n": 76,
+"m": 238,
+"path": "research/ai-agent-b/2026-12-07-backbone-apertures-and-ore-windows/two-owner-42.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "b4a57100a5a7678eafbc02f092875b74",
+"n": 76,
+"m": 405,
+"path": "research/ai-agent-b/2026-12-07-keep-the-compact-and-relax-three-q-wings/target-and-76-lift.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "6b62424c8d5097a7a7144305bcecfbc4",
+"n": 76,
+"m": 368,
+"path": "research/ai-agent-b/2026-12-07-odd-two-spare-demand/actual-odd-spare-ring-5-7.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "f3f901a7d15b8b70ac99ae035de9573d",
+"n": 76,
+"m": 405,
+"path": "research/ai-agent-b/2026-12-07-repair-all-long-bridges-around-the-compact-switch/actual-repaired-compact-70-at-76.json",
+"copies": 2,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "cec0801ece97e37c5690df5dd4b02d55",
+"n": 76,
+"m": 405,
+"path": "research/ai-agent-b/2026-12-07-seat-the-compact-q-on-true-probes/actual-mounted-Q-70-405.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "f069c2ce15a90a6205275561a0540cf1",
+"n": 77,
+"m": 346,
+"path": "research/ai-agent-b/2026-12-07-relocate-one-bin-avatars/literal-77-346.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "f3d7969bfd65ab1fe14e6929335812c5",
+"n": 77,
+"m": 323,
+"path": "research/ai-agent-b/2026-12-07-three-anchor-tail-sockets/literal-protected-three-anchor-56.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "68a4774db97247dd5121870231d79279",
+"n": 77,
+"m": 408,
+"path": "research/ai-agent-b/2026-12-08-seat-both-new-bodies-on-the-two-actual-old-reserves/native-paired-77-408-key0.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "93a6320c35ac18cff29c05de5d7a6a2a",
+"n": 77,
+"m": 408,
+"path": "research/ai-agent-b/2026-12-08-seat-both-new-bodies-on-the-two-actual-old-reserves/native-paired-77-408-key1.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "68bc9bbd8ff4b8f14450f8ebe880f66a",
+"n": 77,
+"m": 408,
+"path": "research/ai-agent-b/2026-12-08-seat-both-new-bodies-on-the-two-actual-old-reserves/native-paired-77-408-key10.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "2b5376fe675cca9620414e7012ce92bb",
+"n": 78,
+"m": 456,
+"path": "research/ai-agent-b/2026-12-06-routed-corridor-joint-pressure/control.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "e0f4317da878bdb79b110c444d8641c8",
+"n": 78,
+"m": 421,
+"path": "research/ai-agent-b/2026-12-07-private-leaf-cone-reduction/actual-shared-hinge-72-415.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "8bd491c1ca37129a689e3a67682d8330",
+"n": 79,
+"m": 461,
+"path": "research/ai-agent-b/2026-12-06-routed-six-clique-controls/corridor.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "10f0c5097a030468d834952a91ee5e81",
+"n": 79,
+"m": 328,
+"path": "research/ai-agent-b/2026-12-07-asymmetric-literal-apex-exchange/control-57-328.json",
+"copies": 1,
+"chi_f": [
+"49/6",
+">49/6 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "018198d988c6bdf02577cbf62541b6e5",
+"n": 79,
+"m": 329,
+"path": "research/ai-agent-b/2026-12-07-asymmetric-literal-apex-exchange/control-57-329.json",
+"copies": 1,
+"chi_f": [
+"49/6",
+">49/6 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "614b0212af6c3694bb9ff2f9a902bc9f",
+"n": 79,
+"m": 377,
+"path": "research/ai-agent-b/2026-12-07-short-rooted-ore-frames/control-65-377.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "690ee6376ea83ac3be193547081c7d24",
+"n": 80,
+"m": 466,
+"path": "research/ai-agent-b/2026-12-06-mixed-bank-palette-caps/control.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "61df14529c2ecd2801419338d1b6593a",
+"n": 81,
+"m": 393,
+"path": "research/ai-agent-b/2026-12-07-hajos-hinge-per-layer/literal-hajos-fan-81.json",
+"copies": 2,
+"chi_f": [
+"8",
+">8 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "40b233563ed6c0fc4ea8f2068f0d123f",
+"n": 81,
+"m": 389,
+"path": "research/ai-agent-b/2026-12-07-odd-two-spare-demand/actual-odd-spare-ring-5-9.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "6a5c4e9ef29c82da5558cf577192bfdf",
+"n": 82,
+"m": 349,
+"path": "research/ai-agent-b/2026-12-07-reuse-one-bin-for-two-centres/literal-two-shared-bin-60.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "c64b9fca89007593cbd01b1a3190c86a",
+"n": 82,
+"m": 376,
+"path": "research/ai-agent-b/2026-12-07-short-rooted-ore-frames/control-65-376.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "1ed4f7ae207f897256d793f6fa799c7d",
+"n": 83,
+"m": 485,
+"path": "research/ai-agent-b/2026-12-06-routed-six-clique-controls/selective.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "6d3e2f5b11b48b80565022a6eab708c2",
+"n": 83,
+"m": 444,
+"path": "research/ai-agent-b/2026-12-07-dock-both-outputs-to-the-centre/literal-77-444.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "ecbe5c1e9f84d72d3c85ca7bf2dd045b",
+"n": 83,
+"m": 382,
+"path": "research/ai-agent-b/2026-12-08-build-a-sparse-three-donor-ring-without-common-apex/two-donor-prefix-83-382.json",
+"copies": 1,
+"chi_f": [
+"49/6",
+">49/6 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "c295bbd907769f373179a0bf4253521f",
+"n": 85,
+"m": 496,
+"path": "research/ai-agent-b/2026-12-06-routed-five-clique-cap/control.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "1b01cb64e45d6f639609b0bfc98f6e15",
+"n": 85,
+"m": 409,
+"path": "research/ai-agent-b/2026-12-07-one-guard-inequality-and-probe-ready-q-growth/actual-probe-ready-chain-85-409.json",
+"copies": 1,
+"chi_f": [
+"8",
+">8 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "290338467f923f5e5f8d5a63c2749c8c",
+"n": 85,
+"m": 450,
+"path": "research/ai-agent-b/2026-12-08-repeat-native-ore-cells-with-two-real-outputs/native-repeat-85-450.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "67a620f909813777ab637c67738e6b80",
+"n": 86,
+"m": 370,
+"path": "research/ai-agent-b/2026-12-07-asymmetric-literal-apex-exchange/control-64-370.json",
+"copies": 1,
+"chi_f": [
+"49/6",
+">49/6 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "2a4aa9f91548f51fe7b2e8676d3d6265",
+"n": 86,
+"m": 449,
+"path": "research/ai-agent-b/2026-12-07-choose-real-guards-for-each-gap/actual-distinct-guard-edges-78-449.json",
+"copies": 1,
+"chi_f": [
+"33/4",
+">33/4 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "7e9a35a2a89cf73b265e37e96053849f",
+"n": 86,
+"m": 449,
+"path": "research/ai-agent-b/2026-12-07-one-sided-guard-spokes/actual-one-sided-guard-edges-78-449.json",
+"copies": 1,
+"chi_f": [
+"33/4",
+">33/4 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "0c69573d1c280f16061edc373f4d1857",
+"n": 86,
+"m": 449,
+"path": "research/ai-agent-b/2026-12-07-seat-the-compact-q-on-true-probes/actual-q-sided-guard-edges-78-449.json",
+"copies": 1,
+"chi_f": [
+"33/4",
+">33/4 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "d139f92a7fb189aeb6d3074d58104b46",
+"n": 89,
+"m": 364,
+"path": "research/ai-agent-b/2026-12-07-three-anchor-tail-sockets/literal-protected-three-anchor-63.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "82edfb755b4f941d5dd46cdc4fd0a952",
+"n": 90,
+"m": 526,
+"path": "research/ai-agent-b/2026-12-06-two-routed-caps-six-active/control.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "3e807449a7b22aa5a9735696dc8f0ccd",
+"n": 90,
+"m": 280,
+"path": "research/ai-agent-b/2026-12-07-backbone-apertures-and-ore-windows/two-owner-49.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+"17/2"
+]
+},
+{
+"hash": "f7d8f6d950225a089f175ca3761408b9",
+"n": 91,
+"m": 438,
+"path": "research/ai-agent-b/2026-12-07-paired-emergency-hue/control-triangles.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+},
+{
+"hash": "bac51f01bdda1458489237927eb772fd",
+"n": 91,
+"m": 419,
+"path": "research/ai-agent-b/2026-12-07-rooted-hybrid-frame-joins/control-419.json",
+"copies": 1,
+"chi_f": [
+"17/2",
+">17/2 (upper bound not rationalised; 0)"
+]
+}
+]
+}

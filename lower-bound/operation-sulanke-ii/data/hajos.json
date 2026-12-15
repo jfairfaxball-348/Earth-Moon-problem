@@ -1,0 +1,563 @@
+{
+ "tau_profiles": {
+  "0": {
+   "edge": [
+    0,
+    1
+   ],
+   "chi_f_minus_e": "15/2",
+   "tau": {
+    "7.5": 1.0,
+    "7.75": 0.75,
+    "8": 0.5,
+    "8.25": 0.25,
+    "8.5": 0.0
+   }
+  },
+  "1": {
+   "edge": [
+    0,
+    6
+   ],
+   "chi_f_minus_e": "8",
+   "tau": {
+    "7.5": null,
+    "7.75": null,
+    "8": 1.0,
+    "8.25": 0.5,
+    "8.5": 0.0
+   }
+  },
+  "2": {
+   "edge": [
+    6,
+    8
+   ],
+   "chi_f_minus_e": "8",
+   "tau": {
+    "7.5": null,
+    "7.75": null,
+    "8": 1.0,
+    "8.25": 0.5,
+    "8.5": 0.0
+   }
+  }
+ },
+ "joins": [
+  {
+   "types": [
+    0,
+    0
+   ],
+   "e1": [
+    0,
+    1
+   ],
+   "e2": [
+    0,
+    1
+   ],
+   "n": 21,
+   "m": 99,
+   "chi_f": "8",
+   "exact": true,
+   "theorem_H": "8",
+   "agrees": true
+  },
+  {
+   "types": [
+    0,
+    0
+   ],
+   "e1": [
+    0,
+    1
+   ],
+   "e2": [
+    1,
+    0
+   ],
+   "n": 21,
+   "m": 99,
+   "chi_f": "8",
+   "exact": true,
+   "theorem_H": "8",
+   "agrees": true
+  },
+  {
+   "types": [
+    0,
+    0
+   ],
+   "e1": [
+    1,
+    0
+   ],
+   "e2": [
+    0,
+    1
+   ],
+   "n": 21,
+   "m": 99,
+   "chi_f": "8",
+   "exact": true,
+   "theorem_H": "8",
+   "agrees": true
+  },
+  {
+   "types": [
+    0,
+    0
+   ],
+   "e1": [
+    1,
+    0
+   ],
+   "e2": [
+    1,
+    0
+   ],
+   "n": 21,
+   "m": 99,
+   "chi_f": "8",
+   "exact": true,
+   "theorem_H": "8",
+   "agrees": true
+  },
+  {
+   "types": [
+    0,
+    1
+   ],
+   "e1": [
+    0,
+    1
+   ],
+   "e2": [
+    0,
+    6
+   ],
+   "n": 21,
+   "m": 99,
+   "chi_f": "49/6",
+   "exact": true,
+   "theorem_H": "49/6",
+   "agrees": true
+  },
+  {
+   "types": [
+    0,
+    1
+   ],
+   "e1": [
+    0,
+    1
+   ],
+   "e2": [
+    6,
+    0
+   ],
+   "n": 21,
+   "m": 99,
+   "chi_f": "49/6",
+   "exact": true,
+   "theorem_H": "49/6",
+   "agrees": true
+  },
+  {
+   "types": [
+    0,
+    1
+   ],
+   "e1": [
+    1,
+    0
+   ],
+   "e2": [
+    0,
+    6
+   ],
+   "n": 21,
+   "m": 99,
+   "chi_f": "49/6",
+   "exact": true,
+   "theorem_H": "49/6",
+   "agrees": true
+  },
+  {
+   "types": [
+    0,
+    1
+   ],
+   "e1": [
+    1,
+    0
+   ],
+   "e2": [
+    6,
+    0
+   ],
+   "n": 21,
+   "m": 99,
+   "chi_f": "49/6",
+   "exact": true,
+   "theorem_H": "49/6",
+   "agrees": true
+  },
+  {
+   "types": [
+    0,
+    2
+   ],
+   "e1": [
+    0,
+    1
+   ],
+   "e2": [
+    6,
+    8
+   ],
+   "n": 21,
+   "m": 99,
+   "chi_f": "49/6",
+   "exact": true,
+   "theorem_H": "49/6",
+   "agrees": true
+  },
+  {
+   "types": [
+    0,
+    2
+   ],
+   "e1": [
+    0,
+    1
+   ],
+   "e2": [
+    8,
+    6
+   ],
+   "n": 21,
+   "m": 99,
+   "chi_f": "49/6",
+   "exact": true,
+   "theorem_H": "49/6",
+   "agrees": true
+  },
+  {
+   "types": [
+    0,
+    2
+   ],
+   "e1": [
+    1,
+    0
+   ],
+   "e2": [
+    6,
+    8
+   ],
+   "n": 21,
+   "m": 99,
+   "chi_f": "49/6",
+   "exact": true,
+   "theorem_H": "49/6",
+   "agrees": true
+  },
+  {
+   "types": [
+    0,
+    2
+   ],
+   "e1": [
+    1,
+    0
+   ],
+   "e2": [
+    8,
+    6
+   ],
+   "n": 21,
+   "m": 99,
+   "chi_f": "49/6",
+   "exact": true,
+   "theorem_H": "49/6",
+   "agrees": true
+  },
+  {
+   "types": [
+    1,
+    1
+   ],
+   "e1": [
+    0,
+    6
+   ],
+   "e2": [
+    0,
+    6
+   ],
+   "n": 21,
+   "m": 99,
+   "chi_f": "33/4",
+   "exact": true,
+   "theorem_H": "33/4",
+   "agrees": true
+  },
+  {
+   "types": [
+    1,
+    1
+   ],
+   "e1": [
+    0,
+    6
+   ],
+   "e2": [
+    6,
+    0
+   ],
+   "n": 21,
+   "m": 99,
+   "chi_f": "33/4",
+   "exact": true,
+   "theorem_H": "33/4",
+   "agrees": true
+  },
+  {
+   "types": [
+    1,
+    1
+   ],
+   "e1": [
+    6,
+    0
+   ],
+   "e2": [
+    0,
+    6
+   ],
+   "n": 21,
+   "m": 99,
+   "chi_f": "33/4",
+   "exact": true,
+   "theorem_H": "33/4",
+   "agrees": true
+  },
+  {
+   "types": [
+    1,
+    1
+   ],
+   "e1": [
+    6,
+    0
+   ],
+   "e2": [
+    6,
+    0
+   ],
+   "n": 21,
+   "m": 99,
+   "chi_f": "33/4",
+   "exact": true,
+   "theorem_H": "33/4",
+   "agrees": true
+  },
+  {
+   "types": [
+    1,
+    2
+   ],
+   "e1": [
+    0,
+    6
+   ],
+   "e2": [
+    6,
+    8
+   ],
+   "n": 21,
+   "m": 99,
+   "chi_f": "33/4",
+   "exact": true,
+   "theorem_H": "33/4",
+   "agrees": true
+  },
+  {
+   "types": [
+    1,
+    2
+   ],
+   "e1": [
+    0,
+    6
+   ],
+   "e2": [
+    8,
+    6
+   ],
+   "n": 21,
+   "m": 99,
+   "chi_f": "33/4",
+   "exact": true,
+   "theorem_H": "33/4",
+   "agrees": true
+  },
+  {
+   "types": [
+    1,
+    2
+   ],
+   "e1": [
+    6,
+    0
+   ],
+   "e2": [
+    6,
+    8
+   ],
+   "n": 21,
+   "m": 99,
+   "chi_f": "33/4",
+   "exact": true,
+   "theorem_H": "33/4",
+   "agrees": true
+  },
+  {
+   "types": [
+    1,
+    2
+   ],
+   "e1": [
+    6,
+    0
+   ],
+   "e2": [
+    8,
+    6
+   ],
+   "n": 21,
+   "m": 99,
+   "chi_f": "33/4",
+   "exact": true,
+   "theorem_H": "33/4",
+   "agrees": true
+  },
+  {
+   "types": [
+    2,
+    2
+   ],
+   "e1": [
+    6,
+    8
+   ],
+   "e2": [
+    6,
+    8
+   ],
+   "n": 21,
+   "m": 99,
+   "chi_f": "33/4",
+   "exact": true,
+   "theorem_H": "33/4",
+   "agrees": true
+  },
+  {
+   "types": [
+    2,
+    2
+   ],
+   "e1": [
+    6,
+    8
+   ],
+   "e2": [
+    8,
+    6
+   ],
+   "n": 21,
+   "m": 99,
+   "chi_f": "33/4",
+   "exact": true,
+   "theorem_H": "33/4",
+   "agrees": true
+  },
+  {
+   "types": [
+    2,
+    2
+   ],
+   "e1": [
+    8,
+    6
+   ],
+   "e2": [
+    6,
+    8
+   ],
+   "n": 21,
+   "m": 99,
+   "chi_f": "33/4",
+   "exact": true,
+   "theorem_H": "33/4",
+   "agrees": true
+  },
+  {
+   "types": [
+    2,
+    2
+   ],
+   "e1": [
+    8,
+    6
+   ],
+   "e2": [
+    8,
+    6
+   ],
+   "n": 21,
+   "m": 99,
+   "chi_f": "33/4",
+   "exact": true,
+   "theorem_H": "33/4",
+   "agrees": true
+  }
+ ],
+ "stars": [
+  {
+   "r": 1,
+   "n": 21,
+   "m": 99,
+   "chi_f": "8",
+   "exact": true,
+   "formula": "8",
+   "agrees": true,
+   "non8_drat": "VERIFIED",
+   "nine_colouring_ok": true
+  },
+  {
+   "r": 2,
+   "n": 31,
+   "m": 148,
+   "chi_f": "47/6",
+   "exact": true,
+   "formula": "47/6",
+   "agrees": true,
+   "non8_drat": "VERIFIED",
+   "nine_colouring_ok": true
+  },
+  {
+   "r": 3,
+   "n": 41,
+   "m": 197,
+   "chi_f": "31/4",
+   "exact": true,
+   "formula": "31/4",
+   "agrees": true,
+   "non8_drat": "VERIFIED",
+   "nine_colouring_ok": true
+  }
+ ]
+}

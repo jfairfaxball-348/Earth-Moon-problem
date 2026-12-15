@@ -1,0 +1,101 @@
+{
+ "protocol": "tools/parity_anneal.py, A=4, heavy weight 2 / light weight 1, S = first five lights, W = 9A = 36; bounded pilots on a 4-core container; not exclusions",
+ "protected": {
+  "V1": {
+   "skeleton": "data/skeleton9-V1.json",
+   "H": 13,
+   "L": 10,
+   "seconds_per_seed": 300,
+   "seeds": [
+    {
+     "seed": 0,
+     "best": 47,
+     "iterations": 49529255
+    },
+    {
+     "seed": 1,
+     "best": 49,
+     "iterations": 48176964
+    }
+   ]
+  },
+  "V2": {
+   "skeleton": "data/skeleton9-V2.json",
+   "H": 12,
+   "L": 12,
+   "seconds_per_seed": 300,
+   "seeds": [
+    {
+     "seed": 0,
+     "best": 52,
+     "iterations": 41898870
+    },
+    {
+     "seed": 1,
+     "best": 77,
+     "iterations": 44908889
+    }
+   ]
+  },
+  "V3": {
+   "skeleton": "data/skeleton9-V3.json",
+   "H": 11,
+   "L": 14,
+   "seconds_per_seed": 300,
+   "seeds": [
+    {
+     "seed": 0,
+     "best": 97,
+     "iterations": 36709918
+    },
+    {
+     "seed": 1,
+     "best": 96,
+     "iterations": 37606158
+    }
+   ]
+  }
+ },
+ "unprotected": {
+  "12-12": {
+   "H": 12,
+   "L": 12,
+   "seconds_per_seed": 240,
+   "seeds": [
+    {
+     "seed": 0,
+     "best": 40,
+     "iterations": 34031582
+    }
+   ]
+  },
+  "13-10": {
+   "H": 13,
+   "L": 10,
+   "seconds_per_seed": 240,
+   "seeds": [
+    {
+     "seed": 0,
+     "best": 22,
+     "iterations": 39263901
+    }
+   ]
+  },
+  "14-8": {
+   "H": 14,
+   "L": 8,
+   "seconds_per_seed": 240,
+   "seeds": [
+    {
+     "seed": 0,
+     "best": 16,
+     "iterations": 44666435
+    }
+   ]
+  }
+ },
+ "k8_reference": {
+  "protected skeleton-21, H=11 L=10, 3 seeds x 180 s": "seeds 0 and 2 reached E=0 (certificates/parity-21-107-a, -b); seed 1 best E=2",
+  "unprotected H=11 L=10": "E=0 in 21 s but its non-8 core was K6 v C5 (chi_f = 17/2): the reason the skeleton exists"
+ }
+}
