@@ -7,7 +7,12 @@ import time
 import unittest
 
 from tools import earth_moon_certificate as evidence
-from tools import earth_moon_discovery as discovery
+try:
+    from tools import earth_moon_discovery as discovery
+except ModuleNotFoundError as exc:
+    if exc.name != "networkx":
+        raise
+    raise unittest.SkipTest("requires the offline NetworkX dependency") from exc
 
 ROOT = Path(__file__).resolve().parents[1]
 
