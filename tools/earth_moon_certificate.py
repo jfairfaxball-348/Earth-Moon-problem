@@ -564,6 +564,19 @@ def find_checker(explicit):
     return None
 
 
+def checker_accepts(process, clauses):
+    """Whether a drat-trim run verified the refutation of `clauses`.
+
+    When the formula itself contains the empty clause, drat-trim prints "c trivial UNSAT" and
+    "s VERIFIED" but exits with status 1. That run is accepted only if the regenerated formula does
+    contain an empty clause, which refutes it outright.
+    """
+    lines = process.stdout.splitlines()
+    if "s VERIFIED" not in lines:
+        return False
+    return process.returncode == 0 or ("c trivial UNSAT" in lines and any(not c for c in clauses))
+
+
 def check_proof(directory, name, formula, checker, seconds):
     cnf, proof = directory / f"{name}.cnf", directory / f"{name}.drat"
     result = {"cnf_sha256": check_dimacs(cnf, *formula)}
@@ -585,7 +598,7 @@ def check_proof(directory, name, formula, checker, seconds):
     statuses = process.stdout.splitlines()
     if "s TIMEOUT" in statuses:
         return dict(result, status="CHECKER_TIMEOUT")
-    verified = process.returncode == 0 and "s VERIFIED" in statuses
+    verified = checker_accepts(process, formula[1])
     return dict(result, status="VERIFIED" if verified else "REJECTED",
                 checker_exit=process.returncode)
 

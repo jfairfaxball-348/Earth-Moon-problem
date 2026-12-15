@@ -68,10 +68,15 @@ def replay(attempt, checker, cache, seconds):
                                   timeout=seconds)
         except subprocess.TimeoutExpired:
             return key, dict(result, status="CHECKER_TIMEOUT", limit=seconds)
-        if done.returncode or "s VERIFIED" not in done.stdout.splitlines():
+        if not evidence.checker_accepts(done, clauses):
             return key, dict(result, status="REJECTED")
         vertices = set()
-        for line in core.read_text().splitlines():
+        if done.returncode:  # an empty clause in the formula: its rule alone refutes the graph
+            empty = [used for clause, used in zip(clauses, places) if not clause]
+            vertices = min(empty, key=lambda used: len(used) if used is not None else n + 1)
+            if vertices is None:
+                vertices = {v for e in edges for v in e}
+        for line in core.read_text().splitlines() if not done.returncode else ():
             if not line or line[0] in "cp":
                 continue
             clause = frozenset(map(int, line.split()[:-1]))

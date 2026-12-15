@@ -298,6 +298,24 @@ class TestMergeAndRules(unittest.TestCase):
             with self.subTest(vertices), self.assertRaises(ValueError):
                 evidence.check_full(n, edges, {"kind": evidence.FULL, "vertices": vertices})
 
+    def test_an_empty_clause_counts_only_if_the_formula_has_one(self):
+        # drat-trim exits with 1 after "s VERIFIED" when the formula contains the empty clause.
+        checker = evidence.find_checker(None)
+        if checker is None:
+            self.skipTest("requires drat-trim")
+        with tempfile.TemporaryDirectory() as scratch:
+            scratch = Path(scratch)
+            for clauses, expected in (([[1], []], "VERIFIED"), ([[1], [-1]], "VERIFIED"), ([[1]], "REJECTED")):
+                with self.subTest(clauses):
+                    (scratch / "p.cnf").write_bytes(b"".join(evidence.dimacs_lines(1, clauses)))
+                    (scratch / "p.drat").write_text("0\n")
+                    report = evidence.check_proof(scratch, "p", (1, clauses), checker, 60)
+                    self.assertEqual(report["status"], expected)
+        claims = SimpleNamespace(stdout="c trivial UNSAT\ns VERIFIED\n", returncode=1)
+        self.assertTrue(evidence.checker_accepts(claims, [[2], []]))
+        self.assertFalse(evidence.checker_accepts(claims, [[2], [-2]]))
+        self.assertFalse(evidence.checker_accepts(SimpleNamespace(stdout="s VERIFIED\n", returncode=1), [[]]))
+
     def test_dropping_the_edge_counts_only_removes_clauses(self):
         n, edges = 16, evidence.normalize_edges(FULL_ONE + FULL_TWO, 16)
         _, every = evidence.partition_formula(n, edges, [])
