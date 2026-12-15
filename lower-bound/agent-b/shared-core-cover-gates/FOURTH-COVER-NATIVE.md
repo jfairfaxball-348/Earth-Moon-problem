@@ -35,3 +35,12 @@ python replay-fourth-cover-native.py triple-mixed.json fourth-cover-native.json 
 
 This is a checked four-group constraint on a common core, not a graph
 that requires ten colours.
+
+**Comparison-only limit.** All 39 initially missing pairs of the ten
+ports admit a full nine-word in which that pair is the only repeated
+port hue. If any edges are added solely between the ten ports and
+some pair remains nonadjacent, its archived word still works. If
+no pair remains nonadjacent, the ports themselves form a K10, so
+the graph is not biplanar. This rules out completing this fixed gate
+by port chords alone; it does not rule out other shared-core
+incidences or an exterior that itself forces colour equalities.
