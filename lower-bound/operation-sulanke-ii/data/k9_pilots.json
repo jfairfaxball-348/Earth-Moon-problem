@@ -97,5 +97,56 @@
  "k8_reference": {
   "protected skeleton-21, H=11 L=10, 3 seeds x 180 s": "seeds 0 and 2 reached E=0 (certificates/parity-21-107-a, -b); seed 1 best E=2",
   "unprotected H=11 L=10": "E=0 in 21 s but its non-8 core was K6 v C5 (chi_f = 17/2): the reason the skeleton exists"
+ },
+ "capacity3_unweighted": {
+  "protocol": "H=0 (all weights 1), A=3, S = five vertices, unprotected, 1 seed x 240 s",
+  "k8_n24": [
+   {
+    "seed": 0,
+    "best": 11,
+    "iterations": 30636636
+   }
+  ],
+  "k9_n27": [
+   {
+    "seed": 0,
+    "best": 250,
+    "iterations": 18662629
+   }
+  ],
+  "best_states": {
+   "24": {
+    "n": 24,
+    "m": 126,
+    "energy": 11,
+    "independent_4_sets": 0,
+    "independent_triples": 217,
+    "odd_triples": 11,
+    "alpha": 3,
+    "omega": 8,
+    "eight_colourable": false,
+    "nine_colourable": true,
+    "chi_f": [
+     "25/3",
+     "25/3"
+    ]
+   },
+   "27": {
+    "n": 27,
+    "m": 149,
+    "energy": 250,
+    "independent_4_sets": 129,
+    "independent_triples": 412,
+    "odd_triples": 121,
+    "alpha": 5,
+    "omega": 7,
+    "eight_colourable": true,
+    "nine_colourable": true,
+    "chi_f": [
+     "7",
+     "7"
+    ]
+   }
+  }
  }
 }

@@ -12,7 +12,7 @@ Lower-bound workstream ([AGENTS.md](../../AGENTS.md), [lower-bound/README.md](..
 | 4 | **Two new non-isomorphic biplanar graphs on 21 vertices and 107 edges with χ = 9 and χ_f = 8**. Both are vertex-critical and K8-free, with connectivity 7 and 5 (so not Hajós joins). They were designed by a parity-boundary annealer and certified without SAT (Theorem P), then again by DRAT. | checked, replayed | [certificates/parity-21-107-a](certificates/parity-21-107-a), [-b](certificates/parity-21-107-b) |
 | 5 | Exact fractional chromatic number of a Hajós join (Theorem H), with biplanarity. Sulanke stars and trees give χ_f → 15/2 at χ = 9. Hajós composition is an integer *preserver* and the strongest known gap-widener, not an amplifier. | proved + checked | Theorem H, [data/hajos.json](data/hajos.json) |
 | 6 | No nine-colour rigidity. In every certified core and in the new graphs, every non-adjacent pair {u, v} is coloured equal by some 9-colouring and distinct by another (explicit colourings of G + uv and G / uv). So no one-edge completion or identification of any of them reaches ten. | checked | [data/rigidity.json](data/rigidity.json) |
-| 7 | Ten-colour parity pilots (W = 9A, pentagon parity) on 22–25 vertices. Best energies were 16–97 in bounded runs, and the best states were 9-colourable. | heuristic, bounded; **not** an exclusion | [data/k9_pilots.json](data/k9_pilots.json) |
+| 7 | Ten-colour parity pilots (W = 9A, pentagon parity) on 22–27 vertices. Best energies were 16–250 in bounded runs, and the best states were 9-colourable. | heuristic, bounded; **not** an exclusion | [data/k9_pilots.json](data/k9_pilots.json) |
 
 ## 1. Sulanke's graph and its successors
 
@@ -139,6 +139,9 @@ This avoids clique blow-ups (no clique is inflated; the weights are 1 and 2), Ha
   - protected runs (V1–V3 skeletons, 2 × 300 s each) reached best energies 47, 52 and 96;
   - unprotected runs (240 s each) reached 16 (H = 14, L = 8), 22 (13, 10) and 40 (12, 12).
 - **Energy is misleading.** The energy-16 state is 8-colourable with χ_f = 8 ([data/k9_unprotected_best.json](data/k9_unprotected_best.json)). A few violated sets (4 heavy triples, 8 heavy-pair-plus-light sets, 4 odd tight sets) cost a whole colour.
+- **Unweighted capacity 3** (all weights 1, A = 3, unprotected, 240 s each):
+  - At k = 8, n = 24, the run reached energy 11. Its best state has α = 3, but its χ_f is 25/3, so it is of the weighted capacity-3 type, with 11 odd triples.
+  - At k = 9, n = 27, the run stalled at energy 250. Its best state (m = 149) still has α = 5 and 129 independent 4-sets. A W = 9A boundary there needs a biplanar graph of independence ratio 1/9; whether one exists on 27 vertices is UNKNOWN.
 - **Next step.** Bound the energy by the LP value instead of counting violations, or use larger A so that one violation costs less.
 
 *Why ten is hard (synthesis).*
