@@ -1,1 +1,156 @@
-IiIiVGVzdHMgZm9yIHRoZSBnZW9tZXRyeS1maXJzdCBzeW50aGVzaXMgZW5naW5lIGFuZCB0aGUgZXhhY3QgZnJhY3Rpb25hbCBjaHJvbWF0aWMgbnVtYmVyLiIiIgoKZnJvbSBmcmFjdGlvbnMgaW1wb3J0IEZyYWN0aW9uCmltcG9ydCBqc29uCmltcG9ydCBvcwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKaW1wb3J0IHJhbmRvbQppbXBvcnQgc3lzCmltcG9ydCB0ZW1wZmlsZQppbXBvcnQgdW5pdHRlc3QKCnRyeToKICAgIGltcG9ydCBuZXR3b3JreCBhcyBueApleGNlcHQgTW9kdWxlTm90Rm91bmRFcnJvciBhcyBleGM6CiAgICBpZiBleGMubmFtZSAhPSAibmV0d29ya3giOgogICAgICAgIHJhaXNlCiAgICByYWlzZSB1bml0dGVzdC5Ta2lwVGVzdCgicmVxdWlyZXMgdGhlIG9mZmxpbmUgTmV0d29ya1ggZGVwZW5kZW5jeSIpIGZyb20gZXhjCgpST09UID0gUGF0aChfX2ZpbGVfXykucmVzb2x2ZSgpLnBhcmVudHNbMV0Kc3lzLnBhdGguaW5zZXJ0KDAsIHN0cihST09UKSkKZnJvbSB0b29scyBpbXBvcnQgZWFydGhfbW9vbl9zeW50aGVzaXMgYXMgc3ludGhlc2lzICAjIG5vcWE6IEU0MDIKZnJvbSB0b29scy5mcmFjdGlvbmFsX2Nocm9tYXRpYyBpbXBvcnQgZnJhY3Rpb25hbF9jaHJvbWF0aWMsIG1heGltYWxfaW5kZXBlbmRlbnRfc2V0cyAgIyBub3FhOiBFNDAyCgoKZGVmIGNoZWNrZXIoKToKICAgIHBhdGggPSBvcy5lbnZpcm9uLmdldCgiRUFSVEhfTU9PTl9EUkFUX1RSSU0iKQogICAgcmV0dXJuIHBhdGggaWYgcGF0aCBhbmQgUGF0aChwYXRoKS5leGlzdHMoKSBlbHNlIE5vbmUKCgpkZWYgY3ljbGUobik6CiAgICByZXR1cm4gWyhpLCAoaSArIDEpICUgbikgZm9yIGkgaW4gcmFuZ2UobildCgoKZGVmIHN1bGFua2UoKToKICAgIGVkZ2VzID0gWyhpLCBqKSBmb3IgaSBpbiByYW5nZSg2KSBmb3IgaiBpbiByYW5nZShpICsgMSwgNildCiAgICBlZGdlcyArPSBbKGksIGopIGZvciBpIGluIHJhbmdlKDYpIGZvciBqIGluIHJhbmdlKDYsIDExKV0KICAgIHJldHVybiAxMSwgZWRnZXMgKyBbKDYgKyBpLCA2ICsgKGkgKyAxKSAlIDUpIGZvciBpIGluIHJhbmdlKDUpXQoKCmNsYXNzIEZyYWN0aW9uYWxDaHJvbWF0aWModW5pdHRlc3QuVGVzdENhc2UpOgogICAgZGVmIHRlc3Rfa25vd25fdmFsdWVzKHNlbGYpOgogICAgICAgIGdyb3R6c2NoID0gY3ljbGUoNSkgKyBbKDUgKyBpLCAoaSArIDEpICUgNSkgZm9yIGkgaW4gcmFuZ2UoNSldICsgWyg1ICsgaSwgKGkgLSAxKSAlIDUpIGZvciBpIGluIHJhbmdlKDUpXSBcCiAgICAgICAgICAgICsgWyg1ICsgaSwgMTApIGZvciBpIGluIHJhbmdlKDUpXQogICAgICAgIHBldGVyc2VuID0gY3ljbGUoNSkgKyBbKDUgKyBpLCA1ICsgKGkgKyAyKSAlIDUpIGZvciBpIGluIHJhbmdlKDUpXSArIFsoaSwgaSArIDUpIGZvciBpIGluIHJhbmdlKDUpXQogICAgICAgIGZvciAobiwgZWRnZXMpLCB2YWx1ZSBpbiBbKCg1LCBjeWNsZSg1KSksIEZyYWN0aW9uKDUsIDIpKSwgKCg3LCBjeWNsZSg3KSksIEZyYWN0aW9uKDcsIDMpKSwKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIChzdWxhbmtlKCksIEZyYWN0aW9uKDE3LCAyKSksICgoMTEsIGdyb3R6c2NoKSwgRnJhY3Rpb24oMjksIDEwKSksCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAoKDEwLCBwZXRlcnNlbiksIEZyYWN0aW9uKDUsIDIpKV06CiAgICAgICAgICAgIHJlc3VsdCA9IGZyYWN0aW9uYWxfY2hyb21hdGljKG4sIGVkZ2VzKQogICAgICAgICAgICBzZWxmLmFzc2VydFRydWUocmVzdWx0WyJleGFjdCJdKQogICAgICAgICAgICBzZWxmLmFzc2VydEVxdWFsKHJlc3VsdFsibG93ZXIiXSwgdmFsdWUpCgogICAgZGVmIHRlc3RfY2VydGlmaWNhdGVzX2NoZWNrX2luZGVwZW5kZW50bHkoc2VsZik6CiAgICAgICAgbiwgZWRnZXMgPSBzdWxhbmtlKCkKICAgICAgICByZXN1bHQgPSBmcmFjdGlvbmFsX2Nocm9tYXRpYyhuLCBlZGdlcykKICAgICAgICBncmFwaCA9IG54LkdyYXBoKGVkZ2VzKQogICAgICAgIGZvciBtZW1iZXJzLCBfIGluIHJlc3VsdFsiY29sb3VyaW5nIl06ICAjIGV2ZXJ5IHNldCBvZiB0aGUgZnJhY3Rpb25hbCBjb2xvdXJpbmcgaXMgaW5kZXBlbmRlbnQKICAgICAgICAgICAgc2VsZi5hc3NlcnRGYWxzZShhbnkoZ3JhcGguaGFzX2VkZ2UodSwgdikgZm9yIHUgaW4gbWVtYmVycyBmb3IgdiBpbiBtZW1iZXJzIGlmIHUgPCB2KSkKICAgICAgICBjb3ZlciA9IFtGcmFjdGlvbigwKV0gKiBuCiAgICAgICAgZm9yIG1lbWJlcnMsIHZhbHVlIGluIHJlc3VsdFsiY29sb3VyaW5nIl06CiAgICAgICAgICAgIGZvciB2IGluIG1lbWJlcnM6CiAgICAgICAgICAgICAgICBjb3Zlclt2XSArPSBGcmFjdGlvbih2YWx1ZSkKICAgICAgICBzZWxmLmFzc2VydFRydWUoYWxsKGMgPj0gMSBmb3IgYyBpbiBjb3ZlcikpCiAgICAgICAgc2V0cyA9IG1heGltYWxfaW5kZXBlbmRlbnRfc2V0cyhuLCBlZGdlcykKICAgICAgICBicnV0ZSA9IFtzIGZvciBzIGluIHJhbmdlKDEgPDwgbikgaWYgbm90IGFueShzID4+IHUgJiAxIGFuZCBzID4+IHYgJiAxIGZvciB1LCB2IGluIGVkZ2VzKV0KICAgICAgICBzZWxmLmFzc2VydEVxdWFsKG1heChzdW0ocmVzdWx0WyJ3ZWlnaHRzIl1bdl0gZm9yIHYgaW4gcmFuZ2UobikgaWYgcyA+PiB2ICYgMSkgZm9yIHMgaW4gYnJ1dGUpLAogICAgICAgICAgICAgICAgICAgICAgICAgcmVzdWx0WyJjYXBhY2l0eSJdKQogICAgICAgIHNlbGYuYXNzZXJ0VHJ1ZShhbGwoYW55KHMgJiB+bSA9PSAwIGZvciBtIGluIHNldHMpIGZvciBzIGluIGJydXRlKSkgICMgbWF4aW1hbCBzZXRzIGNvdmVyIGFsbAoKCmNsYXNzIFN5bnRoZXNpcyh1bml0dGVzdC5UZXN0Q2FzZSk6CiAgICBkZWYgdGVzdF9ib3RoX2xheWVyc19hcmVfc3RyYWlnaHRfbGluZV90cmlhbmd1bGF0aW9ucyhzZWxmKToKICAgICAgICBybmcgPSByYW5kb20uUmFuZG9tKDQpCiAgICAgICAgZm9yIG4gaW4gKDgsIDEzLCAxOCk6CiAgICAgICAgICAgIGdlb21ldHJpZXMgPSBbc3ludGhlc2lzLkdlb21ldHJ5KHN5bnRoZXNpcy5yYW5kb21fcG9pbnRzKG4sIHJuZykpIGZvciBfIGluIHJhbmdlKDIpXQogICAgICAgICAgICBmb3JtdWxhID0gc3ludGhlc2lzLkZvcm11bGEoZ2VvbWV0cmllcykKICAgICAgICAgICAgdmVyZGljdCwgbGF5ZXJzID0gZm9ybXVsYS5zb2x2ZSgzMCkKICAgICAgICAgICAgZm9ybXVsYS5jbG9zZSgpCiAgICAgICAgICAgIHNlbGYuYXNzZXJ0RXF1YWwodmVyZGljdCwgIlNBVCIpCiAgICAgICAgICAgIGZvciBnZW9tZXRyeSwgbGF5ZXIgaW4gemlwKGdlb21ldHJpZXMsIGxheWVycyk6CiAgICAgICAgICAgICAgICBzZWxmLmFzc2VydEVxdWFsKGxlbihsYXllciksIDMgKiBuIC0gNikKICAgICAgICAgICAgICAgIHNlbGYuYXNzZXJ0VHJ1ZShnZW9tZXRyeS5kcmF3bihsYXllcikpCiAgICAgICAgICAgICAgICBzZWxmLmFzc2VydFRydWUobnguY2hlY2tfcGxhbmFyaXR5KG54LkdyYXBoKGxheWVyKSlbMF0pCgogICAgZGVmIHRlc3RfY29sb3VyaW5nX2NsYXVzZXNfYW5kX2NvcmVfZXhjbHVzaW9uX2hvbGQoc2VsZik6CiAgICAgICAgcm5nID0gcmFuZG9tLlJhbmRvbSg5KQogICAgICAgIG4gPSAxMgogICAgICAgIGZvcm11bGEgPSBzeW50aGVzaXMuRm9ybXVsYShbc3ludGhlc2lzLkdlb21ldHJ5KHN5bnRoZXNpcy5yYW5kb21fcG9pbnRzKG4sIHJuZykpIGZvciBfIGluIHJhbmdlKDIpXSkKICAgICAgICBzdG9yZWQgPSBbXQogICAgICAgIGZvciBfIGluIHJhbmdlKDE1KToKICAgICAgICAgICAgdmVyZGljdCwgbGF5ZXJzID0gZm9ybXVsYS5zb2x2ZSgzMCkKICAgICAgICAgICAgaWYgdmVyZGljdCAhPSAiU0FUIjoKICAgICAgICAgICAgICAgIGJyZWFrCiAgICAgICAgICAgIHVuaW9uID0gc2V0KGxheWVyc1swXSkgfCBzZXQobGF5ZXJzWzFdKQogICAgICAgICAgICBmb3IgY29sb3VyaW5nIGluIHN0b3JlZDogICMgZXZlcnkgZWFybGllciBjb2xvdXJpbmcgbm93IGhhcyBhIG1vbm9jaHJvbWF0aWMgZWRnZQogICAgICAgICAgICAgICAgc2VsZi5hc3NlcnRUcnVlKGFueShjb2xvdXJpbmdbdV0gPT0gY29sb3VyaW5nW3ZdIGZvciB1LCB2IGluIHVuaW9uKSkKICAgICAgICAgICAgY29sb3VyaW5nID0gW3JuZy5yYW5kcmFuZ2UoOCkgZm9yIF8gaW4gcmFuZ2UobildCiAgICAgICAgICAgIHN0b3JlZC5hcHBlbmQoY29sb3VyaW5nKQogICAgICAgICAgICBmb3JtdWxhLmZvcmJpZChjb2xvdXJpbmcpCiAgICAgICAgdmVyZGljdCwgbGF5ZXJzID0gZm9ybXVsYS5zb2x2ZSgzMCkKICAgICAgICBpZiB2ZXJkaWN0ID09ICJTQVQiOgogICAgICAgICAgICBjb3JlID0gc29ydGVkKHNldChsYXllcnNbMF0pIHwgc2V0KGxheWVyc1sxXSkpWzoxMF0KICAgICAgICAgICAgZm9ybXVsYS5leGNsdWRlKGNvcmUpCiAgICAgICAgICAgIHZlcmRpY3QsIGxheWVycyA9IGZvcm11bGEuc29sdmUoMzApCiAgICAgICAgICAgIGlmIHZlcmRpY3QgPT0gIlNBVCI6CiAgICAgICAgICAgICAgICBzZWxmLmFzc2VydEZhbHNlKHNldChjb3JlKSA8PSBzZXQobGF5ZXJzWzBdKSB8IHNldChsYXllcnNbMV0pKQogICAgICAgIGZvcm11bGEuY2xvc2UoKQoKICAgIGRlZiB0ZXN0X2ZvbGRfY29uc3RyYWludF9ib3VuZHNfdGhlX2ZyYWN0aW9uYWxfY2hyb21hdGljX251bWJlcihzZWxmKToKICAgICAgICBybmcgPSByYW5kb20uUmFuZG9tKDIpCiAgICAgICAgbiwgY29sb3VycyA9IDEyLCAzCiAgICAgICAgZm9ybXVsYSA9IHN5bnRoZXNpcy5Gb3JtdWxhKFtzeW50aGVzaXMuR2VvbWV0cnkoc3ludGhlc2lzLnJhbmRvbV9wb2ludHMobiwgcm5nKSkgZm9yIF8gaW4gcmFuZ2UoMildLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBmb2xkPTIsIGNvbG91cnM9Y29sb3VycykKICAgICAgICB2ZXJkaWN0LCBsYXllcnMgPSBmb3JtdWxhLnNvbHZlKDYwKQogICAgICAgIGlmIHZlcmRpY3QgPT0gIlNBVCI6CiAgICAgICAgICAgIHVuaW9uID0gc29ydGVkKHNldChsYXllcnNbMF0pIHwgc2V0KGxheWVyc1sxXSkpCiAgICAgICAgICAgIGZvbGRlZCA9IGZvcm11bGEubGFzdF9mb2xkCiAgICAgICAgICAgIHNlbGYuYXNzZXJ0VHJ1ZShhbGwobGVuKGMpID09IDIgZm9yIGMgaW4gZm9sZGVkKSkKICAgICAgICAgICAgc2VsZi5hc3NlcnRUcnVlKGFsbChub3Qgc2V0KGZvbGRlZFt1XSkgJiBzZXQoZm9sZGVkW3ZdKSBmb3IgdSwgdiBpbiB1bmlvbikpCiAgICAgICAgICAgIHNlbGYuYXNzZXJ0TGVzc0VxdWFsKGZyYWN0aW9uYWxfY2hyb21hdGljKG4sIHVuaW9uKVsidXBwZXIiXSwgY29sb3VycykKICAgICAgICBmb3JtdWxhLmNsb3NlKCkKCiAgICBkZWYgdGVzdF9zZWVkZWRfc3ludGhlc2lzX2NlcnRpZmllc19zdWxhbmtlX2F0X2VpZ2h0X2NvbG91cnMoc2VsZik6CiAgICAgICAgaWYgY2hlY2tlcigpIGlzIE5vbmU6CiAgICAgICAgICAgIHNlbGYuc2tpcFRlc3QoInJlcXVpcmVzIHRoZSBsb2NhbCBEUkFUIGNoZWNrZXIiKQogICAgICAgIG4sIF8gPSBzdWxhbmtlKCkKICAgICAgICB3aXRoIHRlbXBmaWxlLlRlbXBvcmFyeURpcmVjdG9yeSgpIGFzIHNjcmF0Y2g6CiAgICAgICAgICAgIHNlZWRzID0gUGF0aChzY3JhdGNoKSAvICJzZWVkcy5qc29uIgogICAgICAgICAgICBzdWxhbmtlX2ZpbGUgPSBqc29uLmxvYWRzKChST09UIC8gInZhbGlkYXRpb24iIC8gInN1bGFua2UuanNvbiIpLnJlYWRfdGV4dCgpKQogICAgICAgICAgICBsYXllcnMgPSBbc3VsYW5rZV9maWxlWyJlZGdlc19wYXJ0MSJdLCBzdWxhbmtlX2ZpbGVbImVkZ2VzX3BhcnQyIl1dCiAgICAgICAgICAgIHNlZWRzLndyaXRlX3RleHQoanNvbi5kdW1wcyh7InNlZWRzIjogW3siaWQiOiAiUyIsICJuIjogbiwgImxheWVycyI6IGxheWVyc31dfSkpCiAgICAgICAgICAgIG91dGNvbWUgPSBzeW50aGVzaXMucnVuKFBhdGgoc2NyYXRjaCkgLyAib3V0IiwgOCwgInNlZWQ6UyIsIDAsIDMwLCAxLCBzdHIoc2VlZHMpLCBjaGVja2VyPWNoZWNrZXIoKSwKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgZ2VvbWV0cnlfc2Vjb25kcz0zMCwgZXhjbHVkZV9zZWVkcz1GYWxzZSkKICAgICAgICAgICAgcHJvZ3Jlc3MgPSBqc29uLmxvYWRzKChQYXRoKHNjcmF0Y2gpIC8gIm91dCIgLyAicHJvZ3Jlc3MuanNvbiIpLnJlYWRfdGV4dCgpKQogICAgICAgICAgICBzZWxmLmFzc2VydEVxdWFsKG91dGNvbWUsICJERUFETElORSIpICAjIGEgY29udHJvbCBpcyBuZXZlciBhIGJyZWFrdGhyb3VnaAogICAgICAgICAgICBzZWxmLmFzc2VydEdyZWF0ZXJFcXVhbChwcm9ncmVzc1siY2VydGlmaWVkIl0sIDEpCiAgICAgICAgICAgIHNlbGYuYXNzZXJ0RXF1YWwocHJvZ3Jlc3NbImZvdW5kIl1bMF1bInN0YXR1cyJdLCAiQ0VSVElGSUVEIikKICAgICAgICAgICAgc2VsZi5hc3NlcnRGYWxzZSgoUGF0aChzY3JhdGNoKSAvICJvdXQiIC8gIkJSRUFLVEhST1VHSC5qc29uIikuZXhpc3RzKCkpCgogICAgZGVmIHRlc3Rfc2VlZF9leGNsdXNpb25fa2VlcHNfdGhlX3NlZWRfb3V0X29mX2V2ZXJ5X2ZpbmQoc2VsZik6CiAgICAgICAgd2l0aCB0ZW1wZmlsZS5UZW1wb3JhcnlEaXJlY3RvcnkoKSBhcyBzY3JhdGNoOgogICAgICAgICAgICBzZWVkcyA9IFBhdGgoc2NyYXRjaCkgLyAic2VlZHMuanNvbiIKICAgICAgICAgICAgc3VsYW5rZV9maWxlID0ganNvbi5sb2FkcygoUk9PVCAvICJ2YWxpZGF0aW9uIiAvICJzdWxhbmtlLmpzb24iKS5yZWFkX3RleHQoKSkKICAgICAgICAgICAgbGF5ZXJzID0gW3N1bGFua2VfZmlsZVsiZWRnZXNfcGFydDEiXSwgc3VsYW5rZV9maWxlWyJlZGdlc19wYXJ0MiJdXQogICAgICAgICAgICBzZWVkcy53cml0ZV90ZXh0KGpzb24uZHVtcHMoeyJzZWVkcyI6IFt7ImlkIjogIlMiLCAibiI6IDExLCAibGF5ZXJzIjogbGF5ZXJzfV19KSkKICAgICAgICAgICAgc3ludGhlc2lzLnJ1bihQYXRoKHNjcmF0Y2gpIC8gIm91dCIsIDgsICJTIiwgMCwgMTUsIDMsIHN0cihzZWVkcyksIGNoZWNrZXI9Y2hlY2tlcigpLAogICAgICAgICAgICAgICAgICAgICAgICAgIGdlb21ldHJ5X3NlY29uZHM9MTUpCiAgICAgICAgICAgIHByb2dyZXNzID0ganNvbi5sb2FkcygoUGF0aChzY3JhdGNoKSAvICJvdXQiIC8gInByb2dyZXNzLmpzb24iKS5yZWFkX3RleHQoKSkKICAgICAgICAgICAgc2VlZCA9IHt0dXBsZShzb3J0ZWQoZSkpIGZvciBsYXllciBpbiBsYXllcnMgZm9yIGUgaW4gbGF5ZXJ9CiAgICAgICAgICAgIGZvciBlbnRyeSBpbiBwcm9ncmVzc1siZm91bmQiXToKICAgICAgICAgICAgICAgIHNlbGYuYXNzZXJ0RmFsc2UoZW50cnlbImNvbnRhaW5zX3NlZWQiXSkKICAgICAgICAgICAgICAgIHVuaW9uID0ganNvbi5sb2FkcygoUGF0aChlbnRyeVsiZGlyZWN0b3J5Il0pIC8gImdyYXBoLmpzb24iKS5yZWFkX3RleHQoKSlbImVkZ2VzIl0KICAgICAgICAgICAgICAgIHNlbGYuYXNzZXJ0RmFsc2Uoc2VlZCA8PSB7dHVwbGUoc29ydGVkKGUpKSBmb3IgZSBpbiB1bmlvbn0pCgoKaWYgX19uYW1lX18gPT0gIl9fbWFpbl9fIjoKICAgIHVuaXR0ZXN0Lm1haW4oKQo=
+"""Tests for the geometry-first synthesis engine and the exact fractional chromatic number."""
+
+from fractions import Fraction
+import json
+import os
+from pathlib import Path
+import random
+import sys
+import tempfile
+import unittest
+
+try:
+    import networkx as nx
+except ModuleNotFoundError as exc:
+    if exc.name != "networkx":
+        raise
+    raise unittest.SkipTest("requires the offline NetworkX dependency") from exc
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from tools import earth_moon_synthesis as synthesis  # noqa: E402
+from tools.fractional_chromatic import fractional_chromatic, maximal_independent_sets  # noqa: E402
+
+
+def checker():
+    path = os.environ.get("EARTH_MOON_DRAT_TRIM")
+    return path if path and Path(path).exists() else None
+
+
+def cycle(n):
+    return [(i, (i + 1) % n) for i in range(n)]
+
+
+def sulanke():
+    edges = [(i, j) for i in range(6) for j in range(i + 1, 6)]
+    edges += [(i, j) for i in range(6) for j in range(6, 11)]
+    return 11, edges + [(6 + i, 6 + (i + 1) % 5) for i in range(5)]
+
+
+class FractionalChromatic(unittest.TestCase):
+    def test_known_values(self):
+        grotzsch = cycle(5) + [(5 + i, (i + 1) % 5) for i in range(5)] + [(5 + i, (i - 1) % 5) for i in range(5)] \
+            + [(5 + i, 10) for i in range(5)]
+        petersen = cycle(5) + [(5 + i, 5 + (i + 2) % 5) for i in range(5)] + [(i, i + 5) for i in range(5)]
+        for (n, edges), value in [((5, cycle(5)), Fraction(5, 2)), ((7, cycle(7)), Fraction(7, 3)),
+                                  (sulanke(), Fraction(17, 2)), ((11, grotzsch), Fraction(29, 10)),
+                                  ((10, petersen), Fraction(5, 2))]:
+            result = fractional_chromatic(n, edges)
+            self.assertTrue(result["exact"])
+            self.assertEqual(result["lower"], value)
+
+    def test_certificates_check_independently(self):
+        n, edges = sulanke()
+        result = fractional_chromatic(n, edges)
+        graph = nx.Graph(edges)
+        for members, _ in result["colouring"]:  # every set of the fractional colouring is independent
+            self.assertFalse(any(graph.has_edge(u, v) for u in members for v in members if u < v))
+        cover = [Fraction(0)] * n
+        for members, value in result["colouring"]:
+            for v in members:
+                cover[v] += Fraction(value)
+        self.assertTrue(all(c >= 1 for c in cover))
+        sets = maximal_independent_sets(n, edges)
+        brute = [s for s in range(1 << n) if not any(s >> u & 1 and s >> v & 1 for u, v in edges)]
+        self.assertEqual(max(sum(result["weights"][v] for v in range(n) if s >> v & 1) for s in brute),
+                         result["capacity"])
+        self.assertTrue(all(any(s & ~m == 0 for m in sets) for s in brute))  # maximal sets cover all
+
+
+class Synthesis(unittest.TestCase):
+    def test_both_layers_are_straight_line_triangulations(self):
+        rng = random.Random(4)
+        for n in (8, 13, 18):
+            geometries = [synthesis.Geometry(synthesis.random_points(n, rng)) for _ in range(2)]
+            formula = synthesis.Formula(geometries)
+            verdict, layers = formula.solve(30)
+            formula.close()
+            self.assertEqual(verdict, "SAT")
+            for geometry, layer in zip(geometries, layers):
+                self.assertEqual(len(layer), 3 * n - 6)
+                self.assertTrue(geometry.drawn(layer))
+                self.assertTrue(nx.check_planarity(nx.Graph(layer))[0])
+
+    def test_colouring_clauses_and_core_exclusion_hold(self):
+        rng = random.Random(9)
+        n = 12
+        formula = synthesis.Formula([synthesis.Geometry(synthesis.random_points(n, rng)) for _ in range(2)])
+        stored = []
+        for _ in range(15):
+            verdict, layers = formula.solve(30)
+            if verdict != "SAT":
+                break
+            union = set(layers[0]) | set(layers[1])
+            for colouring in stored:  # every earlier colouring now has a monochromatic edge
+                self.assertTrue(any(colouring[u] == colouring[v] for u, v in union))
+            colouring = [rng.randrange(8) for _ in range(n)]
+            stored.append(colouring)
+            formula.forbid(colouring)
+        verdict, layers = formula.solve(30)
+        if verdict == "SAT":
+            core = sorted(set(layers[0]) | set(layers[1]))[:10]
+            formula.exclude(core)
+            verdict, layers = formula.solve(30)
+            if verdict == "SAT":
+                self.assertFalse(set(core) <= set(layers[0]) | set(layers[1]))
+        formula.close()
+
+    def test_fold_constraint_bounds_the_fractional_chromatic_number(self):
+        rng = random.Random(2)
+        n, colours = 12, 3
+        formula = synthesis.Formula([synthesis.Geometry(synthesis.random_points(n, rng)) for _ in range(2)],
+                                    fold=2, colours=colours)
+        verdict, layers = formula.solve(60)
+        if verdict == "SAT":
+            union = sorted(set(layers[0]) | set(layers[1]))
+            folded = formula.last_fold
+            self.assertTrue(all(len(c) == 2 for c in folded))
+            self.assertTrue(all(not set(folded[u]) & set(folded[v]) for u, v in union))
+            self.assertLessEqual(fractional_chromatic(n, union)["upper"], colours)
+        formula.close()
+
+    def test_seeded_synthesis_certifies_sulanke_at_eight_colours(self):
+        if checker() is None:
+            self.skipTest("requires the local DRAT checker")
+        n, _ = sulanke()
+        with tempfile.TemporaryDirectory() as scratch:
+            seeds = Path(scratch) / "seeds.json"
+            sulanke_file = json.loads((ROOT / "validation" / "sulanke.json").read_text())
+            layers = [sulanke_file["edges_part1"], sulanke_file["edges_part2"]]
+            seeds.write_text(json.dumps({"seeds": [{"id": "S", "n": n, "layers": layers}]}))
+            outcome = synthesis.run(Path(scratch) / "out", 8, "seed:S", 0, 30, 1, str(seeds), checker=checker(),
+                                    geometry_seconds=30, exclude_seeds=False)
+            progress = json.loads((Path(scratch) / "out" / "progress.json").read_text())
+            self.assertEqual(outcome, "DEADLINE")  # a control is never a breakthrough
+            self.assertGreaterEqual(progress["certified"], 1)
+            self.assertEqual(progress["found"][0]["status"], "CERTIFIED")
+            self.assertFalse((Path(scratch) / "out" / "BREAKTHROUGH.json").exists())
+
+    def test_seed_exclusion_keeps_the_seed_out_of_every_find(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            seeds = Path(scratch) / "seeds.json"
+            sulanke_file = json.loads((ROOT / "validation" / "sulanke.json").read_text())
+            layers = [sulanke_file["edges_part1"], sulanke_file["edges_part2"]]
+            seeds.write_text(json.dumps({"seeds": [{"id": "S", "n": 11, "layers": layers}]}))
+            synthesis.run(Path(scratch) / "out", 8, "S", 0, 15, 3, str(seeds), checker=checker(),
+                          geometry_seconds=15)
+            progress = json.loads((Path(scratch) / "out" / "progress.json").read_text())
+            seed = {tuple(sorted(e)) for layer in layers for e in layer}
+            for entry in progress["found"]:
+                self.assertFalse(entry["contains_seed"])
+                union = json.loads((Path(entry["directory"]) / "graph.json").read_text())["edges"]
+                self.assertFalse(seed <= {tuple(sorted(e)) for e in union})
+
+
+if __name__ == "__main__":
+    unittest.main()
