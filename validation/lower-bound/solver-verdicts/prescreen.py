@@ -175,7 +175,7 @@ def main():
     linear.add_argument("target", type=Path)
     guard = commands.add_parser("guard-reduction", help="structural reduction for annotated port-only modules")
     guard.add_argument("target", type=Path)
-    sparse = commands.add_parser("sparse-dual134", help="colour screen for two independent receivers on the labelled 29/134 donor")
+    sparse = commands.add_parser("sparse-dual134", help="colour screen for two receivers on the labelled 29/134 donor")
     sparse.add_argument("target", type=Path)
     args = parser.parse_args()
     if args.command == "sparse-dual134":

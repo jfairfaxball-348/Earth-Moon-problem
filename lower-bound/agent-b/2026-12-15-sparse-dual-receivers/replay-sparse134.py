@@ -60,24 +60,33 @@ def geometry(F):
  M={tuple(sorted(v))for i,v in enumerate(C)if not any(q<v for q in C[:i])}
  assert M==set(map(tuple,D['minimal_covers'])) and len(M)==6
  print('37/192: pages 94+98, exact nine by the Hajós source; six minimal guard covers')
-def theorem(F,cnf):
+def theorem(F,cnf,adjacent=False):
  from pysat.card import CardEnc
  from pysat.formula import IDPool
  V=IDPool();y=lambda u,j:V.id((u,j))
- C=[[-y(u,0),-y(u,1)]for u in range(29)]
- Q=sorted(tuple(sorted(c))for c in nx.find_cliques(nx.Graph(sorted(F)))if len(c)>=7)
- assert len(Q)==24 and all(len(c)==7 for c in Q)
- C += [[y(u,j)for u in q]for q in Q for j in (0,1)]
- C += CardEnc.atleast([y(u,j)for u in range(29)for j in (0,1)],18,vpool=V).clauses
+ M=sorted(tuple(sorted(c))for c in nx.find_cliques(nx.Graph(sorted(F)))if len(c)>=6)
+ assert len(M)==24 and all(len(c)==7 for c in M)
+ if adjacent:
+  sixes=sorted({t for q in M for t in combinations(q,6)})
+  # A K8 using both receivers would have a common K6 on the old body.
+  C=[[y(u,j)for u in t for j in (0,1)]for t in sixes]
+ else:
+  C=[[-y(u,0),-y(u,1)]for u in range(29)]
+ C += [[y(u,j)for u in q]for q in M for j in (0,1)]
+ C += CardEnc.atleast([y(u,j)for u in range(29)for j in (0,1)],19 if adjacent else 18,vpool=V).clauses
  with gzip.open(HERE/'sparse134-design-words.json.gz','rt')as f:D=json.load(f)
  assert D['closed'] and not D['deferred'] and len(D['words'])==8044
+ if adjacent:
+  with gzip.open(HERE/'sparse134-adjacent-extra.json.gz','rt')as f:Z=json.load(f)
+  assert Z['closed'] and not Z['deferred'] and len(Z['words'])==1932
+  D['words']+=Z['words']
  for s in D['words']:
   w=list(map(int,s));assert len(w)==29 and proper(w,F,9) and 0 in w and 1 in w
   C.append([-y(u,c)for u,c in enumerate(w)if c<2])
  v=max(abs(x)for q in C for x in q)
  cnf.write_text(f'p cnf {v} {len(C)}\n'+''.join(' '.join(map(str,q))+' 0\n'for q in C))
- print('8044 literal nine-word constraints verified. Check the RUP against the emitted CNF.')
+ print(len(D['words']),'literal nine-word constraints verified. Check the RUP against the emitted CNF.')
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--cnf',type=Path);o=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--cnf',type=Path);p.add_argument('--adjacent',action='store_true');o=p.parse_args()
  F=donor();geometry(F)
- if o.cnf:theorem(F,o.cnf)
+ if o.cnf:theorem(F,o.cnf,o.adjacent)
