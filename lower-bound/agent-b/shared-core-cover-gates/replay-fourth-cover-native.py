@@ -1,6 +1,7 @@
 """Verify the literal native split and two fundamentally different excluded keys."""
 import json,sys,networkx as nx
 from pathlib import Path
+import itertools as I
 b,g=(json.loads(Path(f).read_text())for f in sys.argv[1:3])
 n=g['n'];E=set(map(tuple,g['edges']));V=set(g['core']);S=g['groups']
 B=sorted(set(range(n))-V)
@@ -64,3 +65,13 @@ if len(sys.argv)>3 and sys.argv[3]=='--census':
   cuts[1 if search(L,sum(1<<k for k in set(z))) else 3]+=1
  assert cuts==[81231,32548,1933,262]
  print('Complete boundary census: comparison-forbidden, lifts, covers >=2, extra exclusions:',cuts)
+nn={e for e in I.combinations(B,2)if e not in E}
+seen=set()
+for z in g['single_repeat_lifts']:
+ e=tuple(z['pair'])
+ assert e in nn and e not in seen
+ w=z['word'];proper(w,E)
+ assert {p for p in I.combinations(B,2)if w[p[0]]==w[p[1]]}=={e}
+ seen.add(e)
+assert seen==nn and len(nn)==39
+print('Every missing boundary pair supports a nine-word with that sole repeated boundary hue.')
