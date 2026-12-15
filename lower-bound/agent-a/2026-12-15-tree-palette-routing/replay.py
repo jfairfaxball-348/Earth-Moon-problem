@@ -54,7 +54,8 @@ def label_tree(L,T):
 def lists(w,rows):
     return {u:set(range(9))-{w[v]for v in row}for u,row in rows.items()}
 
-def cuts(d,T,rows,L,F):
+def cuts(d,T,rows,L,F,w_override=None):
+    w=d['blocked_parent'] if w_override is None else w_override
     labels=label_tree(L,T)
     assert labels is not None
     for u in L:
@@ -69,7 +70,7 @@ def cuts(d,T,rows,L,F):
                 if v==-1 or v in x:continue
                 q.append(v);x[v]=labels[e(u,v)]
         assert set(x)==set(L) and all(x[u] in L[u] for u in x)
-        proper(w+[x[u] for u in range(59,63)],F-{edge},63,9)
+        proper(w+[x[u] for u in range(59,d['n'])],F-{edge},d['n'],9)
     return labels
 
 d=get('graft-59.json');F,DP=check(d)
@@ -90,7 +91,7 @@ for name,T in (
         assert all(any(e(a,b) not in A for a,b in combinations(C,2)) for C in combinations(N,7))
     modes={'construction':d['blocked_parent']}|m.get(name,{})
     for mode,w in modes.items():
-        proper(w,F,59,9);L=lists(w,rows);label=cuts(d,T,rows,L,A)
+        proper(w,F,59,9);L=lists(w,rows);label=cuts(d,T,rows,L,A,w)
         if mode=='equal_ends':assert L[59]==L[62]
         if mode=='distinct_ends':assert L[59]!=L[62]
         print(name,list(map(len,P)),mode,label)
