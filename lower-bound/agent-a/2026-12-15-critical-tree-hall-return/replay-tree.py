@@ -34,4 +34,11 @@ assert screen(dict(n=10,edges=sorted(F0),donor=list(H0)))['via']=='slack_at_tree
 F1={(u,9)for u in range(8)}|{(u,10)for u in range(1,9)}|{(9,10)}
 p=screen(dict(n=11,edges=sorted(F1),donor=list(range(9))))
 assert p['via']=='singleton_hue_without_perfect_matching' and p['missed']==[10]
+F2={tuple(sorted((u,v)))for u in range(7)for v in (9,10,11)}|{(7,9),(8,11),(9,10),(10,11)}
+r=screen(dict(n=12,edges=sorted(F2),donor=list(range(9))))
+assert r['via']=='independent_pair_hue_without_perfect_matching' and r['missed']==[10]
+from degree_contact_gate import screen as degree_screen
+assert degree_screen(dict(n=12,edges=sorted(F2),donor=list(range(9))))['via']=='monochromatic_independent_pair'
+G0={(u,8)for u in range(8)}|{(u,9)for u in range(8)}|{(8,9)}|set(itertools.combinations(range(8),2))
+assert degree_screen(dict(n=10,edges=sorted(G0),donor=list(range(8))))['result']=='HAS_K9'
 print('77/403 [195+208], native strict Hall path; fixed mode has 0 extensions, 1 after each edge cut.')
