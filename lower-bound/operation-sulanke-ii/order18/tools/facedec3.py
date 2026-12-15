@@ -102,6 +102,9 @@ DENSE_SLACK = -1
 K5_CLAUSES = True
 K33_CLAUSES = True
 AUT_LEX = False
+# (m)/(n): K9-contraction clauses (after Lemma C of S025, CLM-0091), used only
+# when the slack is at least LEMMA_C_MIN_S, so the s = 0 encoding is unchanged.
+LEMMA_C_MIN_S = 1
 DENSE_MAX = 60
 
 
@@ -192,6 +195,30 @@ class Enc:
                         if Q5 not in seen5:
                             seen5.add(Q5)
                             self.k5s.append(Q5)
+        self.lc2, self.lb2 = [], []
+        if self.s >= LEMMA_C_MIN_S:
+            gG = nx.Graph(self.gedges)
+            gG.add_nodes_from(range(n))
+            k8s = set()
+            for C in nx.find_cliques(gG):
+                if len(C) >= 8:
+                    for Q in itertools.combinations(sorted(C), 8):
+                        k8s.add(Q)
+            lb = set()
+            for Q in sorted(k8s):
+                Qs = set(Q)
+                out = [v for v in range(n) if v not in Qs]
+                for r in out:
+                    M = sorted(Qs - set(gG[r]))
+                    for r2 in out:
+                        if r2 == r or tuple(sorted((r, r2))) not in self.pidx:
+                            continue
+                        if all(tuple(sorted((r2, q))) in self.pidx for q in M) and \
+                                sum(not gG.has_edge(r2, q) for q in M) + (not gG.has_edge(r, r2)) <= 1:
+                            self.lc2.append((Q, r, r2, M))
+                        if r < r2 and all(gG.has_edge(r2, q) for q in M):
+                            lb.add((r, r2))
+            self.lb2 = sorted(lb)
         # closed twins of G: equal closed neighbourhoods; consecutive transpositions
         nbr = {v: {v} for v in range(n)}
         for (a, b) in self.gedges:
@@ -326,6 +353,17 @@ class Enc:
         for (A3, B3) in self.k33s:
             for i in (0, 1):
                 cls.append([-self.E(i, a, b) for a in A3 for b in B3])
+        # (m) K9 contraction in one layer.  Q a K8 of G, r, r' outside Q, M = Q - N(r).
+        # If rr' and every r'q (q in M) lie in layer i, contracting rr' in layer i and
+        # deleting r' from the other layer leaves two planar graphs on Q + r whose
+        # union contains K9: impossible.  (n) If {r, r'} dominates Q (Q in N(r) u N(r'))
+        # and rr' lies in both layers, contracting it in both gives the same K9.
+        if self.s >= LEMMA_C_MIN_S:
+            for (Q, r, r2, M) in self.lc2:
+                for i in (0, 1):
+                    cls.append([-self.E(i, r, r2)] + [-self.E(i, r2, q) for q in M])
+            for (r, r2) in self.lb2:
+                cls.append([-self.E(0, r, r2), -self.E(1, r, r2)])
         # (h) face count: each layer has exactly 2n-4 faces (Euler; valid for sphere triangulations)
         for i in (0, 1):
             fls = [self.F(i, *t) for t in self.triples]

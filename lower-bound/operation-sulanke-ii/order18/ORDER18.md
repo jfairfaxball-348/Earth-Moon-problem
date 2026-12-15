@@ -89,7 +89,8 @@ By (X2), G₀ is biplanar iff such T₀, T₁ exist. [tools/facedec3.py](tools/f
 - (h) at most 2n − 4 = 32 faces per layer;
 - (k) no layer contains a K₅ of G₀ (every 5-subset of every maximal clique of size ≥ 5);
 - (l) no layer contains K₃,₃ between three closed twins and three common neighbours;
-- (g, i) symmetry breaking: lex-max over the layer swap and the transpositions of consecutive closed twins.
+- (g, i) symmetry breaking: lex-max over the layer swap and the transpositions of consecutive closed twins;
+- (m, n) only when s ≥ 1, so the s = 0 encoding is unchanged: K₉-contraction clauses. Let Q be a K₈ of G₀, r ≠ r′ outside Q, and M = Q − N(r). Clause (m) states that layer i does not contain rr′ together with every r′q, q ∈ M; at most one of these pairs may be a non-edge of G₀. If Q ⊆ N(r) ∪ N(r′), clause (n) states that rr′ is not in both layers.
 
 Lazy cuts are Szeider's link cuts (the link of v is one cycle) and connectivity cuts. They are added until the CNF is UNSAT or a model forms two connected closed surfaces with every link a single cycle. Such a model has Euler characteristic 18 − 48 + 32 = 2, so it is two sphere triangulations; it is re-checked with networkx planarity.
 
@@ -97,13 +98,15 @@ Lazy cuts are Szeider's link cuts (the link of v is one cycle) and connectivity 
 - (c) and (h) are Euler's formula;
 - (k) and (l) are Kuratowski;
 - (f) is the slack identity;
-- every cut holds in every sphere triangulation.
+- every cut holds in every sphere triangulation;
+- (m) and (n) are K₉-minor arguments, after Lemmas B and C of S025 (CLM-0090/0091; novelty not claimed). If T_i contains rr′ and every r′q with q ∈ M, contract rr′ in T_i and delete r′ from T_{1−i}. Both stay planar on Q ∪ {r}, and their union contains K₉: pairs inside Q, and pairs rq with q ∈ N(r), are G₀-edges, so they lie in T₀ ∪ T₁, and contraction and deletion keep them. The pairs rq with q ∈ M come from r′q ∈ T_i. This contradicts (X3). For (n), contract rr′ in both layers.
 
 Every lex-leader clause is of the form "x ≥_lex g·x" for a group element g, which the lex-max member satisfies.
 
 *Controls.*
-- Positive: K₈, K₉ − e and Sulanke's K₆ ∨ C₅ are found biplanar (52 cuts, which exercises 6-twin symmetry breaking), as is the certified 15-vertex α ≤ 2 graph alpha2-s2-15-75 (90 cuts); returned layers are planar triangulations.
+- Positive: K₈, K₉ − e, K₉ − 2K₂, K₉ − P₃ and Sulanke's K₆ ∨ C₅ are found biplanar (exercising 6-twin symmetry breaking), as is the certified 15-vertex α ≤ 2 graph alpha2-s2-15-75. Returned layers are planar and cover G. They were rerun with (m) and (n) active: Sulanke's graph gets 30 (m) and 5 (n) clauses, alpha2-s2-15-75 gets 16 and 4, and both stay biplanar.
 - Randomised ([tools/soundness_test.py](tools/soundness_test.py)): for random pairs of triangulations on 7–14 vertices, possibly minus edges, the true assignment satisfies the CNF in 25/25 trials.
+- Randomised, for (m) and (n) ([tools/soundness_lc.py](tools/soundness_lc.py)): K₈ split into two triangulations, 2–6 vertices stacked into random faces of each layer, random flips off the K₈, and random deletions. The true assignment satisfies the CNF in all 14 trials in which (m)/(n) clauses are present. A deliberately unsound variant of (m) (the r′q literals dropped) is rejected in 6 of 7 such trials, so the test does detect unsound clauses.
 
 *Certification.* Every refutation is re-solved from DIMACS (base clauses plus the recorded cuts) by CaDiCaL 1.9.5 writing a DRAT proof, which drat-trim checks ([tools/certify.py](tools/certify.py), [tools/run_batch.py](tools/run_batch.py)).
 
