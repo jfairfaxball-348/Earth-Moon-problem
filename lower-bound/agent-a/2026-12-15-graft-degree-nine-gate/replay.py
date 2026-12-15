@@ -77,3 +77,18 @@ assert sorted(map(len,Y))==[1,2,2] and len(set.union(*Y))==2
 Y0=lifts(X);assert Y0 and not lifts(Y)
 proper(w+list(Y0[0]),E0,62,9)
 print('Native old triangle cut',L,'and new degree-ten cut',X,'=>',Y)
+if len(sys.argv)>1:
+    target=json.loads(Path(sys.argv[1]).read_text())
+    F=es(target);t=target['n']
+    assert len(F)==len(target['edges']) and all(0<=u<v<t for u,v in F)
+    assert t>n and {e for e in F if e[1]<n}==A, 'Expected the unchanged donor on labels 0–58'
+    Adj={v:set()for v in range(n,t)}
+    for u,v in F:
+        if v>=n:Adj[v].add(u)
+        if u>=n:Adj[u].add(v)
+    touched={n};todo=[n]
+    for v in todo:
+        for u in Adj[v]:
+            if u>=n and u not in touched:touched.add(u);todo.append(u)
+    passed=touched==set(Adj) and all(len(Tap)<=9 for Tap in Adj.values())
+    print('Gate certificate: either K9 or nine-colourable, so no biplanar ten-colour witness.' if passed else 'Outside scope: disconnected exterior or degree above nine.')
