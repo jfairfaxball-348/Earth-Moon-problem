@@ -63,6 +63,16 @@ guard an unused old hue. The all-different case also has a literal
 word. This gate therefore realizes exactly the non-monochromatic
 ternary relation on actual boundary labels.
 
+Deleting the middle comparison from the very same drawing gives the
+20/98 **conditional equality carrier** [50+48]. If the three guard hues
+agree in a nine-word, the donor is an eight-word of the cable, so
+1,4,11 must agree in another hue. The condition is actually realizable
+by giving the guards the ninth hue over the saved eight-word.
+The carrier itself admits eight; the equality is a nine-colour
+implication, not an unconditional nine-colour constraint. Its boundary
+can include both the guards and the three cable labels, unlike the
+pure ternary gate below.
+
 This routing part comes with a limitation. In this drawing the first
 page has a connected private component touching all three guards.
 If a larger graph glues copies only at guard labels and depends only
