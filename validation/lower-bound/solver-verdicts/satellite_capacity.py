@@ -43,8 +43,14 @@ def ledger(n, edges, board, keep=None):
     b = len(B)
     c = len(components(B, H))
     f = min(4*b-8 if b >= 3 else 2, len(H)-b+c+2)
+    required = 2*k-f
+    # lunar_structure, rStation Earth–Moon paper 11 v2, §5, Theorem 2.
+    # Edgeless board pages cost k; with at most one board edge at least
+    # 2-len(H) pages are edgeless and the other board is a forest.
+    if len(V) >= 4 and k >= 2 and len(H) <= 1:
+        required = max(required, 2*k-len(H))
     return dict(n=len(V), m=len(F), board_n=b, board_m=len(H), board_components=c,
-                satellites=k, face_upper=f, required_slack=2*k-f, slack=6*len(V)-12-len(F))
+                satellites=k, face_upper=f, required_slack=required, slack=6*len(V)-12-len(F))
 
 def verify(n, edges, proof):
     d = ledger(n, edges, proof["board"], proof.get("keep"))

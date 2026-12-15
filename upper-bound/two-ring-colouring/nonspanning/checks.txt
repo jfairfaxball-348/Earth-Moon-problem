@@ -1,0 +1,16 @@
+Hall thresholds, star savings and endpoint controls on 798 small cuts checked.
+Omitted 11 maximum incident edges 72 excess cap 3 need before excess 49 raw caps [34, 41, 48, 55]
+Omitted 12 maximum incident edges 78 excess cap 4 need before excess 54 raw caps [38, 45, 52, 59, 66]
+Omitted 13 maximum incident edges 83 excess cap 3 need before excess 60 raw caps [43, 50, 57, 64]
+Spanning candidates before strict gains, z = 0 [(81, 80, 22, 5, 1, 1, 11, 0)]
+Spanning candidates before strict gains, z = 1 [(80, 82, 22, 5, 1, 1, 11, 13), (80, 82, 22, 5, 2, 2, 18, 7), (89, 86, 24, 6, 0, 0, 0, 1), (89, 86, 24, 6, 1, 1, 12, 12)]
+Missing-edge patterns 24158 with cover number above two 8645
+Two incident faces, local patterns 248 maximum marks by R ends [0, 2, 2]
+First and second depth budgets checked. Last orders before matching [12, 13, 14, 15, 16, 17, 18, 19, 20]
+Order 102 small intersections (i, j, cap) [(1, 0, 11), (1, 1, 5), (2, 0, 7), (2, 1, 1), (3, 1, -2)]
+Order 103 small intersections (i, j, cap) [(1, 0, 11), (1, 1, 5), (2, 0, 7), (2, 1, 1), (3, 0, 4), (3, 1, -2), (4, 1, -4)]
+Minimum drop after protecting neighbours 14
+Order 102 upper limit on 42W from the last inequality alone 816
+Order 103 upper limit on 42W from the last inequality alone 828
+Order 104 upper limit on 42W from the last inequality alone 840
+Two-ring placements 20529 minimum 6f+5c by exception count [150, 120, 96, 60, 38]

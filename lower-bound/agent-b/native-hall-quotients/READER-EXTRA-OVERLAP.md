@@ -1,0 +1,13 @@
+# One extra overlap preserves nine-criticality
+
+Identify sites 3 and 14, the corresponding port in each cycle of the [21/99 reader coupling](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1416). This merges exactly the two reader-to-port edges; both were on the same page. The inherited page images give **20/98 [49+49]**, K8-free, with the two cycle plates sharing their reader and one real cycle site. All **75** allowed joint states still have full nine-word lifts. The graph is exactly nine by quotient pullback. Every single edge deletion has a checked eight-colouring (98 words included); minimum degree is positive, so it is also vertex-critical. This is a reusable nine-critical module, not a ten-colour witness.
+
+## General extra-overlap Hajós lemma
+
+Let (k\ge4). Let two disjoint edge-critical (k)-chromatic graphs have distinct designated vertices (x_i,a_i,r_i), with edges (x_i a_i) and (x_i r_i). Delete the two (x_i a_i) edges, identify the two (x_i), identify the two (r_i), simplify their duplicate (xr), and add (a_1a_2). Then the result is edge-critical (k)-chromatic. No embedding hypothesis is in this colour lemma.
+
+In any ((k-1))-colouring the deleted edge in each donor forces (x=a_i), contradicting the bridge. For a deletion of the bridge, colour each donor minus (x_i a_i) and permute hues so they agree at the distinct-coloured (x,r). For deletion of an edge private to donor (i), colour that original donor minus the deleted edge, keeping the original (x_i a_i) edge until after colouring. Thus (x\ne a_i). The other donor minus (x_j a_j) has (x=a_j). The still-present (xr) edges let us align both colours. For deletion of the single merged (xr), colour each original donor minus (x_i r_i): now (x_i=r_i) and (a_i\ne x_i). Align (x), but permute the two (a_i) hues to differ (at least two colours other than (x) are available). In each case we have a full ((k-1))-colouring of the edge deletion. Recolouring an endpoint of any restored edge with one extra hue supplies the upper bound (k).
+
+The donors here are (K_6\vee C_5), edge-critical nine: deleting a clique edge, a cycle edge, or a cross edge saves one hue, in the last case by sharing it between the clique endpoint and a singleton colour class at the cycle endpoint. The constructive lesson is to look for an extra **adjacent** overlap beside a shared Hajós root, with the two copies owning the merged spoke on the same page. Unlike an arbitrary quotient, this move preserves criticality on proofs, not just sampled colourings.
+
+Replay: `python replay-overlap-critical.py compact-reader-NAND.json compact-overlap-reader-NAND.json compact-overlap-reader-NAND-critical.json` (NetworkX). The first input is B #1416 (head bb883a41e87be938cfd8cdaaaf4a497b2a2c877a).
