@@ -41,7 +41,7 @@ All are impossible, so t = 1 and χ_f = s + (17−2s)/2 = 17/2. ∎
 *Consequences.*
 - In the α = 2 world the ninth colour is always one odd anti-component, always exactly half a colour above χ_f.
 - Euler gives ranges for e(F): s=6: e(F)=5 (Sulanke); s=5: 6–12; s=4: 12–20; s=3: 19–30; s=2: 27–42; s=1: 36–56; s=0: 46–72. The upper ends use Mantel.
-- The discovery engine's α=2 cores realise s = 6, 5, 4, 3, 1 (table in [AUTOPSY.md](AUTOPSY.md)). s = 2 and s = 0 (no universal vertex) were not observed; their biplanarity is **UNKNOWN**.
+- The discovery engine's α=2 cores realise s = 6, 5, 4, 3, 1 (table in [AUTOPSY.md](AUTOPSY.md)). **s = 2 and s = 0 are realised too (checked)**: [certificates/alpha2-s2-15-75](certificates/alpha2-s2-15-75) is K2 ∨ F̄ with F on 13 vertices and 30 edges. [certificates/alpha2-s0-17-88](certificates/alpha2-s0-17-88) has no universal vertex, F on 17 vertices with 48 edges, and is K8-free (ω = 7). Both are vertex-critical, DRAT-verified, have χ_f = 17/2 and pass the independent replay. So every case of Theorem B occurs, and the theorem is sharp.
 - Any χ_f ≤ 8 obstruction must have α ≥ 3, or else a non-critical α ≤ 2 graph whose cores are all K_s ∨ F̄. The latter is impossible because χ_f is monotone.
 
 ## Theorem H — the exact fractional number of a Hajós join (proved)
@@ -69,3 +69,45 @@ Suppose G is biplanar with χ(G) ≥ 10. Then:
 3. Hajós joins cannot supply this excess from nine-chromatic parts (they preserve χ). Ordinary Hajós joins of non-biplanar ten-chromatic parts are non-biplanar ([Critical Bridge](../../research/ai-agent-c/2026-12-08-operation-critical-bridge/README.md)).
 
 This motivates the search objective of the parity annealer: build the LP boundary W = 9A and a modular certificate simultaneously, rather than seeking χ_f > 9.
+
+## Theorem D — non-neighbourhood descent at the nine-colour boundary (proved)
+
+Let (w, A) be a dual weighting of G, and write N̄(v) = V \ N[v].
+1. For every vertex v, (w restricted to N̄(v), A − w(v)) is a dual weighting of G[N̄(v)]. Hence w(N̄(v)) ≤ (A − w(v))·χ_f(G[N̄(v)]) ≤ (A − w(v))·χ(G[N̄(v)]).
+2. Suppose w(V) = 9A. Then either every vertex lies in a tight set, or χ_f(G) > 9.
+3. Suppose w(V) = 9A and χ_f(H) ≤ 9 for every induced subgraph H of G (conjecture F9). Then **w(N(v)) ≥ 8·w(v) for every vertex v**.
+
+*Proof.*
+1. If I is independent in G[N̄(v)], then I ∪ {v} is independent in G, so w(I) ≤ A − w(v). The bound follows from weak duality applied to any fractional colouring of G[N̄(v)].
+2. If v lies in no tight set, every independent set containing v has weight at most A − 1. Raising w(v) by one keeps the weighting valid, and the new total 9A + 1 gives χ_f > 9.
+3. Write W = w(v) + w(N(v)) + w(N̄(v)). By part 1 and the hypothesis, w(N̄(v)) ≤ 9(A − w(v)). Substituting into W = 9A gives the bound. ∎
+
+So a nine-colour boundary is self-similar: every non-neighbourhood is itself a near-boundary instance at capacity A − w(v). Where that smaller instance has α ≤ 2, Szeider's theorem replaces F9, and the bound becomes unconditional (Lemmas T3 and T4).
+
+## Lemma T4 — the template with weights {1, 2} and capacity 4 (proved; (c) uses Szeider)
+
+Let G be biplanar with a dual weighting w: V → {1, 2}, A = 4 and W = 36. Weight-0 vertices may be deleted, which keeps the dual valid on the support. Let H and L be the vertices of weight 2 and 1 respectively.
+- (a) α(G[H]) ≤ 2, so the complement F of G[H] is triangle-free.
+- (b) For heavy x, C_x = H ∩ N̄(x) = N_F(x) is a clique, complete to U_x = L ∩ N̄(x), and α(G[U_x]) ≤ 2. So G[N̄(x)] = K_{|C_x|} ∨ G[U_x] has α ≤ 2.
+- (c) By Szeider's theorem G[N̄(x)] is 9-colourable, and each class weighs at most 2. So w(N̄(x)) = 2|C_x| + |U_x| ≤ 18 and **w(N(x)) ≥ 16 for every heavy x**. Likewise |H| ≤ 18, with equality only if L = ∅.
+- (d) Every independent heavy pair dominates G − {x, y}.
+- (e) If |C_x| ≥ 5 then |U_x| ≤ 4 + 8/(|C_x| − 4). This is the page bound (a−4)(b−4) ≤ 8 for the complete bipartite graph between C_x and U_x.
+- (f) *Parity filter.* Let S ⊆ L be odd and met evenly by every tight set. Then, for each heavy x, S ∩ U_x is complete to U_x \ S in G.
+
+*Proof.* Each statement compares an independent set with capacity 4:
+- three heavy vertices weigh 6;
+- x, together with a heavy vertex and any other vertex of N̄(x), weighs at least 5;
+- x with three independent lights weighs 5;
+- a heavy pair with a light weighs 5;
+- for (f), x with an independent light pair {a, b} is tight and must meet S evenly. ∎
+
+## Lemma T3 — the template with weights {1, 2} and capacity 3 (proved; (c) uses Szeider)
+
+Let G be biplanar with w: V → {1, 2}, A = 3 and W = 27.
+- (a) H is a clique, so |H| ≤ 8.
+- (b) For heavy x, N̄(x) is a clique of lights.
+- (c) For light z, every heavy vertex of N̄(z) is adjacent to all other vertices of N̄(z), and the lights of N̄(z) have α ≤ 2. So α(G[N̄(z)]) ≤ 2, and by Szeider w(N̄(z)) ≤ 18, that is **w(N(z)) ≥ 8**.
+- (d) α(G[L]) ≤ 3.
+- (e) *Parity filter.* If S ⊆ L is odd and met evenly by every tight set, then every heavy vertex is adjacent to all of S. The reason is that {x, z} with z ∈ S is tight whenever x and z are non-adjacent. If moreover G[S] = C5, then G ⊇ K_{|H|} ∨ C5, and Euler's bound C(h,2) + 5h + 5 ≤ 6(h+5) − 12 forces **|H| ≤ 6**, hence |L| ≥ 15 and n ≥ 21. ∎
+
+These lemmas are used below as structural filters. They do not by themselves exclude either template: the edge counts they give are satisfiable. See [BOUNDARY.md](BOUNDARY.md).

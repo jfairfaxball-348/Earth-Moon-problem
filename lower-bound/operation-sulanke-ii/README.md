@@ -40,7 +40,7 @@ Why does amplification to ten fail inside this family?
 
 Full table and method: [AUTOPSY.md](AUTOPSY.md). In short:
 - Every greedy core is vertex-critical; this is proved by explicit 8-colourings of every G − v, a DRAT-verified non-8 proof and a 9-colouring.
-- Eleven graphs are α = 2 joins K_s ∨ F̄ with χ_f = 17/2. They realise s = 6, 5, 4, 3, 1; s = 2 and s = 0 are unobserved, and their existence is UNKNOWN.
+- Eleven graphs are α = 2 joins K_s ∨ F̄ with χ_f = 17/2. They realise s = 6, 5, 4, 3, 1. s = 2 and s = 0 were later constructed and certified ([BOUNDARY.md](BOUNDARY.md)), so Theorem B is sharp in every case.
 - Five are α = 3 bodies with χ_f = 25/3. The dual has weights {1,2,3}, capacity 3 and W = 25 = 8A + 1.
 - Euler slack is 1–4. ω = 8 except for one class.
 
@@ -153,6 +153,16 @@ This avoids clique blow-ups (no clique is inflated; the weights are 1 and 2), Ha
 
 So ten requires a new parity defect at the χ_f = 9 boundary, not a sharper version of the old one. Whether biplanarity permits it is UNKNOWN.
 
+## 7. Follow-up: the nine-colour boundary question
+
+[BOUNDARY.md](BOUNDARY.md) asks whether any biplanar graph reaches χ_f = 9 with independent sets of size ≥ 3, which is the gate for the LP-boundary route to ten.
+- **Theory (proved):** Theorem D (non-neighbourhood descent) and the capacity-3 and capacity-4 template lemmas, including a pentagon parity filter.
+- **Positive control:** the search rediscovered K5 ∨ C8(2,3).
+- **Main search:** no α ≥ 3 boundary graph was found; every template stalls at 2–12 violations, all through heavy vertices.
+- **By-products (checked):**
+  - certified s = 2 (15/75) and s = 0 (17/88, K8-free, no universal vertex) nine-critical α = 2 graphs, so Theorem B is sharp;
+  - heuristic evidence that α ≤ 2 biplanar graphs stop at 17 vertices.
+
 ## Replay
 
 ```
@@ -175,6 +185,6 @@ Large proofs are gzipped as elsewhere in the repository.
 
 - `tools/` — `emk.py` (kernel: loading, planarity, SAT/DRAT, exact MWIS, rational χ_f certificates), `autopsy.py`, `tight.py`, `hajos.py`, `hajos_checks.py`, `parity_anneal.py`, `skeleton.py`, `verify_hit.py`, `scan_donors.py`, `recheck_donors.py`, `rigidity.py`, `replay.py`.
 - `certificates/` — per-graph cores, CNFs, DRAT proofs, colourings and fractional certificates. This includes the two new 21/107 graphs and Sulanke stars r = 1, 2, 3.
-- `data/` — `autopsy.json`, `isomorphism.json`, `hajos.json`, `skeleton*.json`, `pentagon_parity.json`, `donor_recheck.json`, `rigidity.json`, `k9_pilots.json`, `k9_unprotected_best.json`.
+- `data/` — `autopsy.json`, `isomorphism.json`, `hajos.json`, `skeleton*.json`, `pentagon_parity.json`, `donor_recheck.json`, `donor_scan.json`, `rigidity.json`, `k9_pilots.json`, `k9_unprotected_best.json`, `boundary_runs.json`, `boundary_stalled_states.json`, `alpha2-s0-17.json`, `alpha2-s2-15.json`.
 
 Dependencies: Python 3.12, python-sat (CaDiCaL 1.9.5), networkx 3.5, scipy/HiGHS (LP only; every reported value is re-proved by rational certificates), and the repository's native `cadical`/`drat-trim` builds.

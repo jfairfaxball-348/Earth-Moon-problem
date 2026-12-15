@@ -202,8 +202,17 @@ def run(n, w, A, S, seed, seconds, T0=1.0, T1=0.05, period=20.0, log=None, prote
     return best, best_layers, it
 
 
-def template(H, L, Ssize=5):
-    """Vertices 0..H-1 heavy (weight 2), H..H+L-1 light (weight 1); S = first Ssize lights."""
+def template(H, L, Ssize=5, spec=None):
+    """Vertices 0..H-1 heavy (weight 2), H..H+L-1 light (weight 1); S = first Ssize lights.
+
+    With spec = "w1:c1,w2:c2,..." the weights are c1 copies of w1, then c2 copies of w2, ...
+    (heaviest first) and S is the first Ssize vertices of the last (lightest) class."""
+    if spec:
+        w = []
+        for part in spec.split(","):
+            a, c = part.split(":"); w += [int(a)] * int(c)
+        last = len(w) - int(spec.split(",")[-1].split(":")[1])
+        return len(w), w, list(range(last, last + Ssize))
     w = [2] * H + [1] * L
     S = list(range(H, H + Ssize))
     return H + L, w, S
@@ -212,22 +221,25 @@ def template(H, L, Ssize=5):
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
-    ap.add_argument("--H", type=int, required=True)
-    ap.add_argument("--L", type=int, required=True)
+    ap.add_argument("--H", type=int, default=0)
+    ap.add_argument("--L", type=int, default=0)
+    ap.add_argument("--spec", default=None, help='weight classes "w:count,...", overrides --H/--L')
     ap.add_argument("--A", type=int, default=4)
     ap.add_argument("--S", type=int, default=5)
     ap.add_argument("--seeds", type=int, default=2)
+    ap.add_argument("--seed0", type=int, default=0, help="first seed (seeds seed0 .. seed0+seeds-1)")
     ap.add_argument("--seconds", type=float, default=60)
     ap.add_argument("--out", default=None)
     ap.add_argument("--skeleton", default=None, help="JSON with 'protect' pairs (fractional colouring)")
     ap.add_argument("--lam", type=int, default=2)
     a = ap.parse_args()
     protect = json.loads(Path(a.skeleton).read_text())["protect"] if a.skeleton else ()
-    n, w, S = template(a.H, a.L, a.S)
+    n, w, S = template(a.H, a.L, a.S, a.spec)
+    tag_hl = a.spec.replace(":", "x").replace(",", "_") if a.spec else f"{a.H}-{a.L}"
     W = sum(w)
     print(f"template n={n} W={W} A={a.A} k=W/A={W/a.A} S={S}", flush=True)
     results = []
-    for s in range(a.seeds):
+    for s in range(a.seed0, a.seed0 + a.seeds):
         best, (E0, E1), it = run(n, w, a.A, S, s, a.seconds, log=lambda m: print(m, flush=True),
                                  protect=protect, lam=a.lam)
         print(f"seed {s}: best E {best} after {it} proposals", flush=True)
@@ -235,10 +247,10 @@ if __name__ == "__main__":
         if a.out:
             Path(a.out).mkdir(parents=True, exist_ok=True)
             tag = "hit" if best == 0 else "best"
-            Path(a.out, f"{tag}-{a.H}-{a.L}-{s}.json").write_text(json.dumps(
+            Path(a.out, f"{tag}-{tag_hl}-{s}.json").write_text(json.dumps(
                 {"n": n, "weights": w, "A": a.A, "S": S, "E1": E0, "E2": E1,
                  "protected_nonedges": [list(e) for e in protect], "energy": best}))
     if a.out:
         Path(a.out).mkdir(parents=True, exist_ok=True)
-        Path(a.out, f"summary-{a.H}-{a.L}.json").write_text(json.dumps(
+        Path(a.out, f"summary-{tag_hl}-s{a.seed0}.json").write_text(json.dumps(
             [{k: r[k] for k in ("seed", "best", "iterations")} for r in results]))

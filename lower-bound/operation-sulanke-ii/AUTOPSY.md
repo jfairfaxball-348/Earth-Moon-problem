@@ -47,7 +47,7 @@ Notes on the table:
 1. **Every certified nine-chromatic control is fractionally nine-chromatic: χ_f > 8 for all 16 graphs.** None of them is an integer-only obstruction. In every case the ninth colour is already paid for by the LP.
 
 2. **Two fractional mechanisms, and only two, occur.**
-   - *Odd anti-component (α = 2, χ_f = 17/2).* Ten classes. By Theorem B every α ≤ 2 nine-critical biplanar graph has exactly this form, K_s ∨ F̄ with a single factor-critical triangle-free F, and the excess χ − χ_f is exactly 1/2. The controls realise s = 6, 5, 4, 3, 1. The values s = 2 and s = 0 do not occur; their biplanarity is UNKNOWN (the Euler/Mantel ranges allow them).
+   - *Odd anti-component (α = 2, χ_f = 17/2).* Ten classes. By Theorem B every α ≤ 2 nine-critical biplanar graph has exactly this form, K_s ∨ F̄ with a single factor-critical triangle-free F, and the excess χ − χ_f is exactly 1/2. The controls realise s = 6, 5, 4, 3, 1. The values s = 2 and s = 0 do not occur among the controls. Both were later constructed and certified ([BOUNDARY.md](BOUNDARY.md)), so every s from 0 to 6 occurs.
    - *Weighted capacity-3 boundary (α = 3, χ_f = 25/3).* Five classes. The dual has weights in {1, 2, 3}, W = 25 and capacity 3, so W = 8A + 1. That single unit of weight is the whole ninth colour.
    - No control has χ_f = 33/4, 49/6 or 8. Those values occur in the tracked research records (below) and in Hajós joins ([Theorem H](THEOREMS.md#theorem-h--the-exact-fractional-number-of-a-hajós-join-proved)).
 

@@ -1,0 +1,245 @@
+{
+ "protocol": "tools/parity_anneal.py with --S 0 (parity term off): energy = number of minimal independent sets of weight above capacity. Energy 0 means the template weighting is a valid dual with W = 9A, i.e. chi_f >= 9 (or, for the alpha<=2 runs, alpha <= 2). Bounded pilots, 1 seed per line unless stated; not exclusions.",
+ "calibration_K5vC8_2_3": {
+  "spec": "2:5,1:8",
+  "A": 2,
+  "seconds_per_seed": 40,
+  "runs": {
+   "2x5_1x8": [
+    {
+     "seed": 0,
+     "best": 1,
+     "iterations": 13355937
+    },
+    {
+     "seed": 1,
+     "best": 1,
+     "iterations": 13055016
+    },
+    {
+     "seed": 2,
+     "best": 0,
+     "iterations": 9825595
+    }
+   ]
+  },
+  "hit": "seed 2, isomorphic to K5 v C8(2,3) (n=13, m=66, chi_f=9)"
+ },
+ "A4_weights_2_1": {
+  "seconds_per_seed": 180,
+  "runs": {
+   "12-12": [
+    {
+     "seed": 0,
+     "best": 12,
+     "iterations": 24486751
+    }
+   ],
+   "13-10": [
+    {
+     "seed": 0,
+     "best": 12,
+     "iterations": 30440131
+    }
+   ],
+   "14-8": [
+    {
+     "seed": 0,
+     "best": 6,
+     "iterations": 35582742
+    }
+   ],
+   "15-6": [
+    {
+     "seed": 0,
+     "best": 6,
+     "iterations": 36966560
+    }
+   ],
+   "16-4": [
+    {
+     "seed": 0,
+     "best": 4,
+     "iterations": 40095987
+    }
+   ],
+   "17-2": [
+    {
+     "seed": 0,
+     "best": 3,
+     "iterations": 43772488
+    }
+   ],
+   "18-0": [
+    {
+     "seed": 0,
+     "best": 2,
+     "iterations": 46118921
+    }
+   ]
+  }
+ },
+ "A3_weights_2_1": {
+  "seconds_per_seed": 180,
+  "runs": {
+   "2x5_1x17": [
+    {
+     "seed": 0,
+     "best": 3,
+     "iterations": 30189445
+    }
+   ],
+   "2x6_1x15-s1": [
+    {
+     "seed": 1,
+     "best": 2,
+     "iterations": 34358857
+    }
+   ],
+   "2x6_1x15-s2": [
+    {
+     "seed": 2,
+     "best": 3,
+     "iterations": 33700872
+    }
+   ],
+   "2x6_1x15": [
+    {
+     "seed": 0,
+     "best": 2,
+     "iterations": 33845813
+    }
+   ],
+   "2x7_1x13": [
+    {
+     "seed": 0,
+     "best": 2,
+     "iterations": 38246003
+    }
+   ],
+   "2x8_1x11-s1": [
+    {
+     "seed": 1,
+     "best": 2,
+     "iterations": 41691890
+    }
+   ],
+   "2x8_1x11-s2": [
+    {
+     "seed": 2,
+     "best": 2,
+     "iterations": 42799989
+    }
+   ],
+   "2x8_1x11": [
+    {
+     "seed": 0,
+     "best": 2,
+     "iterations": 42090333
+    }
+   ]
+  }
+ },
+ "alpha_le_2_order": {
+  "seconds_per_seed": "120 (n=15..17), 120-150 (n=18)",
+  "runs": {
+   "15-0": [
+    {
+     "seed": 0,
+     "best": 0,
+     "iterations": 8998
+    }
+   ],
+   "16-0": [
+    {
+     "seed": 0,
+     "best": 0,
+     "iterations": 2931
+    }
+   ],
+   "17-0": [
+    {
+     "seed": 0,
+     "best": 1,
+     "iterations": 30541392
+    }
+   ],
+   "2x17-s1": [
+    {
+     "seed": 1,
+     "best": 0,
+     "iterations": 1278316
+    }
+   ],
+   "2x17-s2": [
+    {
+     "seed": 2,
+     "best": 1,
+     "iterations": 30800552
+    }
+   ],
+   "2x17-s3": [
+    {
+     "seed": 3,
+     "best": 1,
+     "iterations": 30656321
+    }
+   ],
+   "2x18-s2": [
+    {
+     "seed": 2,
+     "best": 2,
+     "iterations": 38360497
+    }
+   ],
+   "2x18-s3": [
+    {
+     "seed": 3,
+     "best": 2,
+     "iterations": 38302733
+    }
+   ],
+   "2x18-s4": [
+    {
+     "seed": 4,
+     "best": 2,
+     "iterations": 37847816
+    }
+   ],
+   "2x18": [
+    {
+     "seed": 0,
+     "best": 2,
+     "iterations": 29894373
+    },
+    {
+     "seed": 1,
+     "best": 2,
+     "iterations": 30305002
+    }
+   ]
+  },
+  "hits": "n=15, 16 at once; n=17 seed 1 (certificates/alpha2-s0-17-88); n=18 none in 6 seeds (best E 2 each)"
+ },
+ "s2_target": {
+  "spec": "4:2,2:13",
+  "A": 4,
+  "runs": {
+   "4x2_2x13-s0": [
+    {
+     "seed": 0,
+     "best": 0,
+     "iterations": 2360891
+    }
+   ],
+   "4x2_2x13-s1": [
+    {
+     "seed": 1,
+     "best": 0,
+     "iterations": 5371599
+    }
+   ]
+  },
+  "hit": "seed 0 (certificates/alpha2-s2-15-75)"
+ }
+}
