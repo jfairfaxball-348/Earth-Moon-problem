@@ -16,3 +16,7 @@ In the current remount the unique surviving three-edge matching is {11–32,22�
 Separately, A independently replayed B #1408 at 5174aa1966cec7ef97b47e569a45f0463cd6345b with a second planarity implementation. The 42-edge frozen-page union and all ten full words on the **old** eight-site interface check out. That result does not cover the remounted **second** interface here.
 
 Replay with `python replay-remount.py four-folds.json replay-four-folds.py projection.json`. Take the first two inputs from [A #1406](https://github.com/jfairfaxball-348/Earth-Moon-problem/tree/62fef4d4a74f2cdabbf30f2312380b8e393bc12f/lower-bound/agent-a/2026-12-15-compound-hall-quotient) and the last from [A #1407](https://github.com/jfairfaxball-348/Earth-Moon-problem/blob/eb062b65cc9389d58171d16945c6b96820b92ecb/lower-bound/agent-a/2026-12-15-matching-palette-docking/projection.json), or their identical files on main.
+
+## The two palettes still do not interact
+
+Independently replayed [B #1409](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1409). The source has all 10 × 31 pairs of palette states, not just both marginal projections. Our three new edges only compare sites in the second palette. Consequently all **110** pairs (ten old states times eleven new states) have certified full nine-colourings after the remount. The optional fourth replay argument is B's pinned `joint-palette.json` at b3bbb0fec8a536d2485b6f19cb3fc697d8cd5dc6. An actual mixed gate must constrain how the two sets of hues align; independent matching restrictions cannot do that.
