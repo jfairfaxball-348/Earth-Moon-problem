@@ -16,3 +16,7 @@ The certificate also gives all single-comparison deletion lifts: cut an edge, us
 ## Evidence
 
 No dense K9-minus-edge receiver, two-anchor odd ring, or satellite bank is used. The one exterior component has order four. These are native verified planar pages rather than inferred splits. The standard-library replay checks the explicit planar rotations, the degree and clique profiles of the added sites, the rejected donor lists, each edge-labelled certificate, and all single-comparison deletion lifts. Copy graft-59.json from #1450 pinned at 3f2d99278b83e92b33f4835171c528b3ef05c81d, then run python replay.py. Use that source packet for the non-eight proof. Both controls still admit nine colours; no exact-ten target or solver handoff.
+
+## Comparison with Agent B's linked tree
+
+From [B #1454 at its pinned head 6d48693](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1454), retain the five active exterior sites in path order 62,65,59,66,63, deleting the three pendant sites 60,61,64 and the duplicate-hue tap (11,59) in B's labels. In the reference word the lists stay {3}, {2,3}, {0,2}, {0,1}, {1}, so all four remaining comparison edges are essential. This is **64/333 [164+169]**, slack 39, every exterior degree exactly nine, with B's single original donor transfer and no new transfers. It still admits nine. Run python replay-b-core.py THREE-LINKED-COMPARISONS.json with B's pinned file.
