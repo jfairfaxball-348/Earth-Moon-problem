@@ -416,10 +416,14 @@ Added on 15 December 2026 ("Operation Sulanke"). The usage guide is [EARTH_MOON_
   - The pilots found and fixed one bottleneck: the 9-core collapsed under peeling cascades until the degree floor was added.
 - **Caveat on the weighted term:** it certifies through χ_f > K. For K = 9 that would need a biplanar graph with χ_f > 9, and none is known (conjecture F9). At ten colours the colouring-guided terms must do the work.
 
-**Recommended resource split (proposal, pending owner approval):**
+**Resource split (owner's decision, 15 December 2026):** half the machine each. Of the 16 logical CPUs, the queue solver keeps its 8 workers and the discovery engine has 8, at below-normal priority.
 
-- **Queue solver:** keep it at 8 workers. It has 35 open targets and is the only engine with verdicts on the agents' designs.
-- **Discovery engine:** up to 4 workers at below-normal priority, leaving 4 logical CPUs for the system. Run bounded campaigns of at most 24 hours, checked at each daily update. Split the time roughly equally between:
-  - a K = 9 campaign: `floor`, `seeded` and `hybrid`, from `diverse:` seeds and random starts at orders 20–60;
-  - a harder K = 8 control: nine-chromatic graphs that the weighted term cannot certify, such as χ_f ≤ 8 (the 29/134 donor class) or α ≥ 3 (`--alpha-floor 3`).
-- **Escalation:** add K = 9 time only if that harder control succeeds. If it fails, the colouring-guided objective needs redesign before it gets more CPU.
+Discovery runs as three bounded 24-hour campaigns, renewed by the hourly check-in (`artifacts/tmp/earth-moon-discovery/checkin.py --act`) when each reaches its deadline:
+
+| Campaign | Workers | Colours | What it runs |
+| --- | ---: | ---: | --- |
+| `c9-seeded` | 4 | 9 | `floor` and `seeded` evolution from 12 `diverse:` harvested seeds, at their own orders. |
+| `c9-random` | 2 | 9 | `floor` and `hybrid` from random starts at orders 24, 32 and 48. |
+| `c8-control` | 2 | 8 | The harder control: `floor` and `core` only, with no weighted-independence term, at orders 20–28. Each lineage stops at its first certificate. |
+
+If the control keeps failing, the colouring-guided objective needs redesign before nine-colour time is worth more.
