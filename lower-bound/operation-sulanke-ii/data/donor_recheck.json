@@ -1,0 +1,361 @@
+[
+ {
+  "path": "research/ai-agent-b/2026-12-07-draw-a-k8-free-quiet-equality-donor/actual-split-K8-free-D20-98.json",
+  "n": 20,
+  "m": 98,
+  "chi_f": [
+   "8",
+   "8"
+  ],
+  "alpha": 4,
+  "omega": 7,
+  "W": 32,
+  "A": 4,
+  "support": 20,
+  "weights": [
+   1,
+   2,
+   3
+  ],
+  "tight_sets": 72,
+  "gf2": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "gf3": null,
+  "gf5": null,
+  "gf7": null
+ },
+ {
+  "path": "lower-bound/agent-b/2026-12-10-real-edge-gap-banks/donor.json",
+  "n": 29,
+  "m": 134,
+  "chi_f": [
+   "8",
+   "8"
+  ],
+  "alpha": 5,
+  "omega": 7,
+  "W": 48,
+  "A": 6,
+  "support": 29,
+  "weights": [
+   1,
+   2
+  ],
+  "tight_sets": 720,
+  "gf2": [
+   1,
+   3,
+   4,
+   9,
+   10
+  ],
+  "gf3": null,
+  "gf5": null,
+  "gf7": null
+ },
+ {
+  "path": "research/ai-agent-b/2026-12-08-pin-a-real-hajos-residual-polarity/native-polarity.json",
+  "n": 34,
+  "m": 162,
+  "chi_f": [
+   "8",
+   "8"
+  ],
+  "alpha": 8,
+  "omega": 7,
+  "W": 48,
+  "A": 6,
+  "support": 29,
+  "weights": [
+   0,
+   1,
+   2
+  ],
+  "tight_sets": 692,
+  "gf2": [
+   1,
+   3,
+   4,
+   9,
+   10
+  ],
+  "gf3": null,
+  "gf5": null,
+  "gf7": null
+ },
+ {
+  "path": "research/ai-agent-b/2026-12-07-one-guard-inequality-and-probe-ready-q-growth/actual-probe-ready-chain-65-311.json",
+  "n": 35,
+  "m": 164,
+  "chi_f": [
+   "8",
+   "8"
+  ],
+  "alpha": 5,
+  "omega": 8,
+  "W": 8,
+  "A": 1,
+  "support": 8,
+  "weights": [
+   0,
+   1
+  ],
+  "tight_sets": 8,
+  "gf2": null,
+  "gf3": null,
+  "gf5": null,
+  "gf7": null
+ },
+ {
+  "path": "research/ai-agent-b/2026-12-08-close-the-quiet-comparison-ring-with-roomier-ends/quiet-donors.json",
+  "n": 37,
+  "m": 169,
+  "chi_f": [
+   "8",
+   "8"
+  ],
+  "alpha": 6,
+  "omega": 7,
+  "W": 64,
+  "A": 8,
+  "support": 37,
+  "weights": [
+   1,
+   2
+  ],
+  "tight_sets": 5141,
+  "gf2": [
+   1,
+   3,
+   4,
+   9,
+   10
+  ],
+  "gf3": null,
+  "gf5": null,
+  "gf7": null
+ },
+ {
+  "path": "research/ai-agent-b/2026-12-07-make-the-bridge-select-a-reserve/literal-three-input-switch.json",
+  "n": 39,
+  "m": 202,
+  "chi_f": [
+   "8",
+   "8"
+  ],
+  "alpha": 7,
+  "omega": 7,
+  "W": 64,
+  "A": 8,
+  "support": 36,
+  "weights": [
+   0,
+   1,
+   2,
+   4
+  ],
+  "tight_sets": 3921,
+  "gf2": [
+   1,
+   3,
+   4,
+   9,
+   10
+  ],
+  "gf3": null,
+  "gf5": null,
+  "gf7": null
+ },
+ {
+  "path": "research/ai-agent-b/2026-12-07-open-k8free-root-with-two-physical-wings/native-hybrid-43-199.json",
+  "n": 43,
+  "m": 199,
+  "chi_f": [
+   "8",
+   "8"
+  ],
+  "alpha": 6,
+  "omega": 8,
+  "W": 8,
+  "A": 1,
+  "support": 8,
+  "weights": [
+   0,
+   1
+  ],
+  "tight_sets": 8,
+  "gf2": null,
+  "gf3": null,
+  "gf5": null,
+  "gf7": null
+ },
+ {
+  "path": "research/ai-agent-b/2026-12-08-enter-the-comparison-ring-in-the-middle/donors.json",
+  "n": 45,
+  "m": 204,
+  "chi_f": [
+   "8",
+   "8"
+  ],
+  "alpha": 7,
+  "omega": 7,
+  "W": 80,
+  "A": 10,
+  "support": 45,
+  "weights": [
+   1,
+   2
+  ],
+  "tight_sets": 36707,
+  "gf2": [
+   1,
+   3,
+   4,
+   9,
+   10
+  ],
+  "gf3": null,
+  "gf5": null,
+  "gf7": null
+ },
+ {
+  "path": "research/ai-agent-b/2026-12-08-close-the-quiet-comparison-ring-with-roomier-ends/quiet-donors.json",
+  "n": 61,
+  "m": 274,
+  "chi_f": [
+   "8",
+   "1066888363072914989944056342042450710520866804057182011870329333273360113986116265076024750106876301446332405182097575382680682857141428659956651866053/133360997353666315538105115960623225742870684007819942656326883012399710860911800814130575742468300252784900384178416645404135417521543093661443346920"
+  ],
+  "alpha": 9,
+  "omega": 7,
+  "W": 112,
+  "A": 14,
+  "support": 61,
+  "weights": [
+   1,
+   2
+  ],
+  "tight_sets": 1871337,
+  "gf2": [
+   1,
+   3,
+   4,
+   9,
+   10
+  ],
+  "gf3": null,
+  "gf5": null,
+  "gf7": null
+ },
+ {
+  "path": "research/ai-agent-b/2026-12-07-one-guard-inequality-and-probe-ready-q-growth/actual-probe-ready-chain-65-311.json",
+  "n": 65,
+  "m": 311,
+  "chi_f": [
+   "8",
+   "7195275976758080996310617158960094430727572939678333425152474800892111767050275082411759048985803577096194895747727/899409381145170152874292510087487426687171722128555408373151874272990655534742434552426159851342649257040797522400"
+  ],
+  "alpha": 11,
+  "omega": 7,
+  "W": 8,
+  "A": 1,
+  "support": 8,
+  "weights": [
+   0,
+   1
+  ],
+  "tight_sets": 8,
+  "gf2": null,
+  "gf3": null,
+  "gf5": null,
+  "gf7": null
+ },
+ {
+  "path": "research/ai-agent-b/2026-12-08-pin-a-real-hajos-residual-polarity/native-polarity.json",
+  "n": 66,
+  "m": 323,
+  "chi_f": [
+   "8",
+   "8067543700529047869811564247876997400865428360872847955120963865140046724301628704420598004613125763/1008442776702025270456141066128848854552133984981071848697900261809979876942866940874802623450209800"
+  ],
+  "alpha": 15,
+  "omega": 7,
+  "W": 8,
+  "A": 1,
+  "support": 8,
+  "weights": [
+   0,
+   1
+  ],
+  "tight_sets": 8,
+  "gf2": null,
+  "gf3": null,
+  "gf5": null,
+  "gf7": null
+ },
+ {
+  "path": "research/ai-agent-b/2026-12-08-pin-a-real-hajos-residual-polarity/native-polarity.json",
+  "n": 66,
+  "m": 323,
+  "chi_f": [
+   "8",
+   "41875057587103510097319984429226724615759301262262786495705873591606143238384784454053273763/5234381884125952121463453787246115309415343870445079013918190851004683252914669659168505600"
+  ],
+  "alpha": 16,
+  "omega": 7,
+  "W": 48,
+  "A": 6,
+  "support": 29,
+  "weights": [
+   0,
+   1,
+   2
+  ],
+  "tight_sets": 720,
+  "gf2": [
+   20,
+   22,
+   23,
+   27,
+   28
+  ],
+  "gf3": null,
+  "gf5": null,
+  "gf7": null
+ },
+ {
+  "path": "research/ai-agent-b/2026-12-08-pin-a-real-hajos-residual-polarity/native-polarity.json",
+  "n": 66,
+  "m": 324,
+  "chi_f": [
+   "8",
+   "8"
+  ],
+  "alpha": 15,
+  "omega": 7,
+  "W": 48,
+  "A": 6,
+  "support": 29,
+  "weights": [
+   0,
+   1,
+   2
+  ],
+  "tight_sets": 692,
+  "gf2": [
+   1,
+   3,
+   4,
+   9,
+   10
+  ],
+  "gf3": null,
+  "gf5": null,
+  "gf7": null
+ }
+]
