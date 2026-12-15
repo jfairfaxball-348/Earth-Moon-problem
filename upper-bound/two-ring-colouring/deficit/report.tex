@@ -491,5 +491,59 @@ The sum of the boundary sizes is at most twenty plus the number of singletons. H
 Use the star on each side at its own isolated site. For any colour on either side the main pairs save at least six. This rises to nine for the centre's colour, and every other colour saves three more at its own isolated site. In either case the opposite isolated site saves at least two additional occurrences, since it is a single target of at least three crossings. Thus no colour is dangerous. Page 22 already excludes the two-colour obstruction.
 
 \result{Hall's theorem now joins the two colourings in every case. This proves the stronger cut lemma with overlaps counted separately.}
+\newpage
+\titleline{How many labels can survive?}
+\result{In the full critical minimum counterexample of page 21, suppose a two-sided drop at most 150 exists. For \emph{any} maximum-size $S$ with this property,
+\[
+     D_S\le2,\qquad 45\le p\le75 .
+\]
+In particular $S$ is connected in each page. A further identification can be forced inside the graph of colour labels, retaining at most one label.}
+
+Fix an eleven-colouring of $S$. Replace it by a clique of eleven labels, attaching each $P$ site to the colours it saw in $S$. In this graph $X$, call the $P$ sites ordinary. By K, pp. 4--5, $X$ itself is critical. Every critical choice contains all vertices and all edges, with no crossing collisions. Every label has an ordinary neighbour. Ordinary degrees are unchanged and $P$ is disconnected on at least one page (K, p. 1).
+
+At a low ordinary $v$ allow nonedges among its neighbours in $X$ with either two ordinary ends, or one label and one ordinary end. Delete $v$, identify the pair and choose a critical $Y$. For some permitted pair at some $v$, every choice omits at least one further ordinary vertex. Indeed otherwise repeat page 21 in $P$ using these choices. In the protection proof on page 17, a remaining ordinary neighbour must see all $b_0$ labels at $v$. This gives the same crossing count. The shortcuts and diamonds involve only ordinary sites. The cycles, transitions and edge budgets are all counted in $G$. Thus the very same contradiction applies. This argument works for each colouring separately.
+
+\sub{Account for the retained labels}
+For any such choice omitting at least two ordinary sites in total, undo the merge on its vertex set. Denote the retained ordinary set by $A$, the omitted one by $I=P-A$ and the number of retained labels by $i$, counting a label terminal if present. Put $k=|A|+i-1$, $\psi=\rho(Y)$, and let $a$ count the edges on this lifted set in $X$ in excess of $e(Y)$, plus all edges from $A$ to omitted labels. Then
+\[
+ \psi=\rho(K_i)-130+\Delta(S\cup A)-\Delta(S)+22a
+     \ge \rho(K_i)-128+22a .
+\]
+Indeed $A$ contains an ordinary terminal, so $\Delta(S\cup A)\ge152$ by maximality. For $2\le i\le10$ this gives $\psi\ge110$, impossible. For $i=11$ we need a 12-Ore graph and $a=0$. All labels still form a clique, including a possibly merged label.
+\newpage
+\titleline{Recovering a biplanar lift}
+If $i=11$, a nontrivial Ore composition has a ten-clique and an eleven-clique in its two strict interiors (K, p. 4). One would be wholly ordinary, since the labels form a clique. Even one ordinary merge leaves no ordinary ten-clique. For $K_{12}$ the twelfth vertex would need eleven label neighbours. A merged ordinary pair has at most ten, and an ordinary site in a mixed identification can see at most six. Hence $i\le1$.
+
+If $i=0$, $Y$ has a one-vertex split in $G[P]$, so $k\ge38$ by page 20. If $i=1$ then $Y$ has no eleven-clique since deleting the label and the merged vertex leaves a subgraph of $G$. Also $\psi\ge2$. Page 13 gives $k\ge23$. Thus $p\ge25$ and $D_S\le4$ by $p+11D_S\le75$.
+
+\sub{Choose the colouring again}
+With $D_S\le4$, the only possible disconnection in the two drawings of $S$ is a single extra isolated vertex on one page. Use the star of page 23 there. More explicitly, the isolate meets a single component $B$ of $P$. If $B$ also meets the main $S$ component, make the isolate adjacent to all main contacts of $B$ in the drawing on $S$, by contracting $B$. Leave the other page unchanged and colour by minimality.
+
+For \emph{each} label, the subgraph of $X$ consisting of $P$ and just that label is now biplanar. In each page and for each component of $P$, all contacts of that colour go to at most one $S$ component. Contract that component in the drawing restricted to it and the chosen $P$ component, retaining just the required label edges. These planar graphs can be joined at their one common label vertex. No simultaneous planar representation of the eleven labels is needed.
+
+Choose a forced pair afresh on page 25. Now $k\ge38$ also for $i=1$ by page 20. We have $p\ge40$ and hence $D_S\le3$. If $D_S\le2$ the stated result follows. For $D_S=3$ we have $40\le p\le42$, so $38\le k\le40$. Every such split lift is full and $\psi=132-2k\le56$.
+
+\sub{A pair with no label left}
+If $i=0$ then $G[A]$ is full and $|I|\le3$. Every vertex of $I$ has at least $11-5-2=4$ neighbours in $A$. Each page can supply at most three since $A$ triangulates it. Thus $P$ is connected in both pages, a contradiction.
+\newpage
+\titleline{Five contacts at each omitted site}
+Keep $D_S=3$. It remains to consider $i=1$. Write $\lambda$ for the retained label. Since $k=|A|$, we have $2\le |I|\le4$. The identity on page 25 yields
+\[
+  112|I|-22\binom{|I|}{2}\le\Delta(V-I)
+        =\Delta(S)+\psi-22a\le206-22a .
+\]
+Consequently $I=\{v,w\}$ consists of two adjacent low vertices and $a=0$. Indeed the two-site minimum of 202 rises by 22 for a missing adjacency or a unit of excess degree.
+
+All ten other labels need neighbours in $I$ since $a=0$. Each omitted vertex has at most five label neighbours. Hence each has exactly five, their label sets are disjoint, and neither sees $\lambda$. In particular a mixed identification was impossible, as its retained label would be adjacent to $v$.
+
+\sub{Force a mixed identification}
+The original pair therefore had two ordinary ends. Choose one of them, $x$. All its label neighbours lie in $\{\lambda\}$, so any label at $v$ makes a permitted nonedge with $x$. Delete $v$ and perform this mixed identification. In every critical choice $w$ is absent since it loses $v$ and has degree at most ten. Thus we may apply the bounds for \emph{any} choice omitting two ordinary sites. They give $i\le1$. The mixed terminal forces $i=1$, which we just proved impossible. This excludes $D_S=3$.
+
+\sub{Consequences and remaining cases}
+Now $D_S\le2$ and $67\le p+11D_S\le75$, as claimed. Since $S$ is connected in both pages the lift argument works for every colouring, simply by contraction. For any choice omitting a further ordinary vertex, page 20 gives $k\ge60$ if the terminals have a route through omitted vertices on one page. For two ordinary terminals this includes both spokes on the same page.
+
+For a mixed pair $x,\lambda$, keep the full contraction of $S$ on each page until choosing the route. If $x$ sees \emph{any} site of $S$, its edge to the contracted vertex can be used, regardless of the site's colour. Also if the page of $vx$ has \emph{any} crossing at $v$, route through $v$. Delete all unused edges. In either case the other page retains the split. Thus when $D_S=2$, $45\le p\le53$ forces a mixed pair omitting another site to use an $x$ with no crossing, with all crossings at $v$ on the other page.
+
+\result{This leaves the possibility of pairs on different pages and the rows $D_S=0,1$. The bounds on $p$ depend on a small potential drop. They put no upper bound on $n$, nor do they prove that such a drop exists.}
 \label{last}
 \end{document}

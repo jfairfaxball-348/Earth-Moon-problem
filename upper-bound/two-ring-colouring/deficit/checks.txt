@@ -19,3 +19,4 @@ Small lifts, depth two [(23, 64), (23, 86), (24, 62), (24, 84), (25, 82), (26, 8
 Pairing and intersection comparisons checked.
 Shortcut and consecutive-crossing tests on 20529 placements passed.
 Twenty crossing occurrences, possible extra components [(0, 0, 0), (0, 0, 1), (0, 1, 0), (1, 0, 0), (1, 1, 0), (2, 0, 0)]
+Label cases, deficit ceilings before and after contraction 4 3

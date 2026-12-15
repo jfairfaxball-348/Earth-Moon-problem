@@ -4,9 +4,9 @@ The target is to colour every finite simple union of two planar graphs with elev
 
 **[Read the six proof notes in one PDF](earth-moon-proof.pdf)** with a one-page guide and bookmarks. To rebuild the review copy, run `python3 collect-proof.py` in this directory with pdfLaTeX and pypdf 6 installed. These optional tools are separate from the finite checks.
 
-The [latest note](deficit/README.md) proposes eleven-colourability through order 105, giving a **minimum of 106 vertices** for any twelve-chromatic witness. The argument awaits independent mathematical review. The collected proof has 83 pages. The new note begins on page 60.
+The [latest note](deficit/README.md) proposes eleven-colourability through order 105, giving a **minimum of 106 vertices** for any twelve-chromatic witness. The argument awaits independent mathematical review. The collected proof has 86 pages. The new note begins on page 60.
 
-In a minimum-order obstruction with deficit D = 6n − 12 − e(G), each cut of size W with at least two vertices on each side satisfies **W + D ≥ 20**. The proposed bound rises to **21** if both sides have at least three vertices. See PDF pages 61 and 81–83. Pages 62–64 give the stronger spanning count without a common-neighbour assumption. Pages 79–80 treat one split vertex and an arbitrary-order cut comparison.
+In a minimum-order obstruction with deficit D = 6n − 12 − e(G), each cut of size W with at least two vertices on each side satisfies **W + D ≥ 20**. The proposed bound rises to **21** if both sides have at least three vertices. See PDF pages 61 and 81–83. Pages 62–64 give the stronger spanning count without a common-neighbour assumption. Pages 79–80 treat one split vertex and an arbitrary-order cut comparison. Pages 84–86 constrain the number of surviving colour labels and the deficit of a side with small potential drop.
 
 1. [Original potential and lifting arguments](twelve/report.pdf) on pages 2–11.
 2. [Eleven colours through order 99](through-99/report.pdf), including the two-cycle calculation and the exclusion of deficit one at order 100.
