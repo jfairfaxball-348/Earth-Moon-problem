@@ -1112,7 +1112,8 @@ class Lineage:
                      complete_layer(n0, seed["layers"][1], self.rng)]
             protected = [tuple(e) for part in seed["layers"] for e in part]
             n = n0
-        self.config = strategy_config(self.spec["strategy"], n, self.colours, self.campaign.get("alpha_floor"))
+        self.config = self.keep_floor(strategy_config(self.spec["strategy"], n, self.colours,
+                                                      self.campaign.get("alpha_floor")))
         self.state = Pair(n, faces[0], faces[1], self.colours, self.config, protected,
                           Bank(self.campaign.get("tau", 2), self.campaign.get("bank_cap", 192)),
                           independence_terms(self.config, n))
@@ -1129,7 +1130,7 @@ class Lineage:
     def retarget(self, name):
         """Rebuild the strategy terms for the current order (independence limits depend on n)."""
         st = self.state
-        self.config = strategy_config(name, st.n, self.colours, self.campaign.get("alpha_floor"))
+        self.config = self.keep_floor(strategy_config(name, st.n, self.colours, self.campaign.get("alpha_floor")))
         st.weights = self.config["weights"]
         st.floor = self.config.get("floor", False)
         terms = independence_terms(self.config, st.n)
@@ -1153,8 +1154,20 @@ class Lineage:
             return {"n": row["n"], "layers": [list(map(tuple, p)) for p in row["layers"]]}
         raise ValueError(f"unknown seed source {source}")
 
+    def keep_floor(self, config):
+        """A lineage that began with the degree floor keeps it, whatever strategy it switches to.
+
+        Without the floor the K-core collapses under peeling cascades (the K = 9 pilots and the
+        first hour of the 15 December campaigns), so a switch must not silently drop it.
+        """
+        if not STRATEGIES.get(self.spec["strategy"], {}).get("floor") or config.get("floor"):
+            return config
+        weights = dict(config["weights"])
+        weights["deficit"] = max(weights.get("deficit", 0.0), 1.0)
+        return dict(config, floor=True, core=True, weights=weights)
+
     def load(self, data):
-        self.config = data["config"]
+        self.config = self.keep_floor(data["config"])
         n = data["n"]
         bank = Bank.load(data["bank"], [tuple(e) for e in data["union"]])
         self.state = Pair(n, map(tuple, data["faces"][0]), map(tuple, data["faces"][1]), self.colours,

@@ -238,6 +238,25 @@ class TestCampaigns(unittest.TestCase):
             self.assertEqual(first.state.zhash, second.state.zhash)
             self.assertEqual(first.state.bank.state(), second.state.bank.state())
 
+    def test_a_strategy_switch_keeps_the_degree_floor(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            campaign = discovery.create_campaign(scratch, self.settings(colours=9, orders=[20], strategies=["floor"],
+                                                                        on_stagnation=["switch"]))
+            spec = campaign["specs"][0]
+            lineage = discovery.Lineage(Path(scratch) / "x", spec, campaign)
+            for _ in range(5):
+                lineage.stagnate()
+                self.assertTrue(lineage.config["floor"] and lineage.config["core"] and lineage.state.floor)
+                self.assertGreaterEqual(lineage.state.weights["deficit"], 1.0)
+            self.assertNotEqual(lineage.config["name"], "floor")
+            lineage.checkpoint()
+            again = discovery.Lineage(Path(scratch) / "x", spec, campaign)
+            self.assertTrue(again.state.floor and again.config["core"])
+            bank = discovery.create_campaign(Path(scratch) / "b", self.settings(colours=9, on_stagnation=["switch"]))
+            plain = discovery.Lineage(Path(scratch) / "y", bank["specs"][0], bank)
+            plain.stagnate()
+            self.assertFalse(plain.state.floor)  # lineages that began without the floor are unchanged
+
     def test_stop_file_ends_a_lineage_and_a_positive_control_certifies(self):
         if checker() is None:
             self.skipTest("requires the local DRAT checker")
