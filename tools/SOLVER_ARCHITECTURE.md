@@ -427,3 +427,65 @@ Discovery runs as three bounded 24-hour campaigns, renewed by the hourly check-i
 | `c8-control` | 2 | 8 | The harder control: `floor` and `core` only, with no weighted-independence term, at orders 20–28. Each lineage stops at its first certificate. |
 
 If the control keeps failing, the colouring-guided objective needs redesign before nine-colour time is worth more.
+
+## 12. Fractional diagnosis and the synthesis engine (`earth_moon_synthesis.py`)
+
+Added late on 15 December 2026, after the owner agreed to redesign the discovery engine's steering.
+
+**Why:** the discovery engine only finds graphs that a fractional argument already certifies.
+
+- All 26 distinct nine-chromatic graphs it has certified have χ_f = 17/2 or 25/3, so χ_f > 8 in every case.
+- `c8-control` has no weighted-independence term. It found nothing in its first 10 hours.
+- At ten colours this is the wrong class. F9 (χ_f ≤ 9 for biplanar graphs) means a ten-chromatic biplanar graph must have χ > χ_f.
+- Other agents' hand-built donors are different. Of the 721 harvested seeds with n ≤ 37, 61 have χ_f ≤ 8; 20 seeds were skipped as too large for the exact computation.
+  - Their values: 8 (40 seeds), 47/6 (12), 31/4 (8) and 159/20 (1).
+  - All 61 come from other agents' certificates, mostly Agent B's. Their sources record them as not 8-colourable. The harvest re-checked this by SAT without a replayed proof.
+
+**`tools/fractional_chromatic.py`** computes χ_f exactly, in pure Python (no numpy or scipy).
+
+- It enumerates maximal independent sets (Bron–Kerbosch on bitmasks) and solves the covering LP by a float dual simplex.
+- It then returns exact rational bounds with certificates:
+  - an upper bound: a fractional colouring, checked exactly;
+  - a lower bound: integer vertex weights with their exact capacity.
+- An optional cap on the number of sets stops it on large graphs.
+- Checked on C5, C7, Petersen, Grötzsch, K6∨C5 (17/2) and the 29/134 donor (exactly 8, matching Agent C).
+
+**`tools/earth_moon_synthesis.py`** chooses whole graphs by SAT instead of evolving them by moves.
+
+- **Encoding:** each layer is a set of non-crossing straight segments on a fixed integer point set in general position.
+  - Every crossing pair of segments gives a 2-clause.
+  - Maximality clauses force a full triangulation (3n − 6 edges).
+  - One variable per vertex pair marks the union.
+- **Counterexample loop:** every K-colouring of a proposed union adds a clause saying some same-class pair must become a union edge.
+  - These clauses hold on any geometry of that order, so they accumulate across point sets.
+  - If the formula becomes UNSAT, every union on those two point sets is K-colourable. This holds only relative to the unions blocked and cores excluded so far, and it is not a statement about all biplanar graphs.
+- **Steering:**
+  - an optional minimum degree, as a cardinality constraint;
+  - `--fold b`: the union must have a (bK : b)-colouring, so every find has χ_f ≤ K. This is the hard control, because it forbids fractional certificates;
+  - `seed:` sources draw a harvested seed's completed layers by Tutte embedding. The run then does large-neighbourhood repair: it pins a random share of the current pair (`--keep`, default 0.9) and widens the neighbourhood when that becomes UNSAT;
+  - after each certificate, the vertex-minimal core's labelled edges are excluded from later unions.
+- **Certification:** done by the discovery engine's own `certify`.
+  - It reuses the same split check and DRAT replay, and records χ_f of the union and of its core.
+  - At K ≥ 9 it uses the same `BREAKTHROUGH.json` / `UNCERTIFIED-*.json` and `STOP` rules.
+  - A colouring timeout is UNKNOWN. The run saves that union as `hard-*.json`, blocks it and moves on.
+
+**Results so far (K = 8):**
+
+- **Random point sets:**
+  - At 11 vertices it finds K6∨C5 in 14.5 s.
+  - At 14 vertices it certified 40 unions in 90 s, all with χ_f = 17/2.
+- **Seeded repair:**
+  - Around the 29/134 donor it certified two graphs, with χ_f = 17/2 and 33/4.
+  - Around S039 it certified one, with χ_f = 17/2.
+- **Hard control** (`--fold 2`, minimum degree 8): two 600 s runs at 16 and 20 vertices certified nothing.
+- **Overnight:** two longer control runs replace `c9-random`'s two workers until 10:30 UTC on 16 December. Discovery stays at 8 CPUs.
+  - `synth-hard-seeded`: repair around the 36 beyond-fractional seeds with n ≤ 30;
+  - `synth-hard-random`: 20 random vertices.
+
+The hourly check-in reports these runs. It raises a breakthrough or unchecked hit from them in the same way as for campaigns.
+
+```
+python tools/earth_moon_synthesis.py run OUT --colours 8 --fold 2 --source seed:S211,seed:S354 --seeds SEEDS.json \
+    --seconds 3600 --geometry-seconds 300 --drat-trim PATH/drat-trim.exe
+python tools/fractional_chromatic.py GRAPH.json
+```
