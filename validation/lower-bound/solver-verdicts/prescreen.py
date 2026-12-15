@@ -171,7 +171,16 @@ def main():
     degree.add_argument("target", type=Path)
     independent = commands.add_parser("independent-nine", help="screen independent receiver banks on two exact boards")
     independent.add_argument("target", type=Path)
+    linear = commands.add_parser("linear-hall", help="screen an annotated linear matching-port board")
+    linear.add_argument("target", type=Path)
     args = parser.parse_args()
+    if args.command == "linear-hall":
+        import runpy
+        script = (HERE.parents[2] / "lower-bound" / "agent-b" / "2026-12-15-linear-hall-face-budget" /
+                  "screen-linear-hall.py")
+        screen = runpy.run_path(str(script))["screen"]
+        print(screen(json.loads(args.target.read_text(encoding="utf-8"))))
+        return
     if args.command == "independent-nine":
         import subprocess
         import sys
