@@ -124,12 +124,27 @@ class Synthesis(unittest.TestCase):
             layers = [sulanke_file["edges_part1"], sulanke_file["edges_part2"]]
             seeds.write_text(json.dumps({"seeds": [{"id": "S", "n": n, "layers": layers}]}))
             outcome = synthesis.run(Path(scratch) / "out", 8, "seed:S", 0, 30, 1, str(seeds), checker=checker(),
-                                    geometry_seconds=30)
+                                    geometry_seconds=30, exclude_seeds=False)
             progress = json.loads((Path(scratch) / "out" / "progress.json").read_text())
             self.assertEqual(outcome, "DEADLINE")  # a control is never a breakthrough
             self.assertGreaterEqual(progress["certified"], 1)
             self.assertEqual(progress["found"][0]["status"], "CERTIFIED")
             self.assertFalse((Path(scratch) / "out" / "BREAKTHROUGH.json").exists())
+
+    def test_seed_exclusion_keeps_the_seed_out_of_every_find(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            seeds = Path(scratch) / "seeds.json"
+            sulanke_file = json.loads((ROOT / "validation" / "sulanke.json").read_text())
+            layers = [sulanke_file["edges_part1"], sulanke_file["edges_part2"]]
+            seeds.write_text(json.dumps({"seeds": [{"id": "S", "n": 11, "layers": layers}]}))
+            synthesis.run(Path(scratch) / "out", 8, "S", 0, 15, 3, str(seeds), checker=checker(),
+                          geometry_seconds=15)
+            progress = json.loads((Path(scratch) / "out" / "progress.json").read_text())
+            seed = {tuple(sorted(e)) for layer in layers for e in layer}
+            for entry in progress["found"]:
+                self.assertFalse(entry["contains_seed"])
+                union = json.loads((Path(entry["directory"]) / "graph.json").read_text())["edges"]
+                self.assertFalse(seed <= {tuple(sorted(e)) for e in union})
 
 
 if __name__ == "__main__":

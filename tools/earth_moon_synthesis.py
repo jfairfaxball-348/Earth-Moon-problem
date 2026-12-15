@@ -308,9 +308,10 @@ def core_hash(edges):
     return nx.weisfeiler_lehman_graph_hash(nx.Graph([tuple(e) for e in edges]), iterations=4)
 
 
-def minimal_core(n, edges, k, seconds=30.0):
-    """Vertex-minimal subgraph that still needs k + 1 colours (deletion while SAT says UNSAT; the
-    SAT answers here are unchecked, so the core only steers the search)."""
+def minimal_core(n, edges, k, seconds=30.0, edge_seconds=120.0):
+    """Subgraph that still needs k + 1 colours: vertex-minimal, then edges deleted greedily while SAT
+    says UNSAT, within `edge_seconds` (an edge whose query times out is kept). The SAT answers here are
+    unchecked, so the core only steers the search."""
     keep = list(range(n))
     degree = [0] * n
     for u, v in edges:
@@ -323,14 +324,25 @@ def minimal_core(n, edges, k, seconds=30.0):
         if discovery.sat_colour(len(trial), sub, k, seconds)[0] == "UNSAT":
             keep = trial
     inside = set(keep)
-    return [e for e in edges if e[0] in inside and e[1] in inside]
+    core = [e for e in edges if e[0] in inside and e[1] in inside]
+    index = {u: i for i, u in enumerate(sorted(inside))}
+    stop = time.time() + edge_seconds
+    for e in sorted(core, key=lambda x: -(degree[x[0]] + degree[x[1]])):
+        if time.time() > stop:
+            break
+        trial = [x for x in core if x != e]
+        sub = [(index[x], index[y]) for x, y in trial]
+        if discovery.sat_colour(len(index), sub, k, min(seconds, 5.0))[0] == "UNSAT":
+            core = trial
+    return core
 
 
 # the run ----------------------------------------------------------------------------------------
 
 def geometry_pair(source, n, rng, seeds):
+    """Two point sets, the order, the seed's completed layers (or None) and the seed's own edges (or None)."""
     if source == "random":
-        return [Geometry(random_points(n, rng)), Geometry(random_points(n, rng))], n, None
+        return [Geometry(random_points(n, rng)), Geometry(random_points(n, rng))], n, None, None
     kind, _, name = source.partition(":")
     if kind != "seed":
         raise ValueError(f"unknown source {source}")
@@ -347,12 +359,13 @@ def geometry_pair(source, n, rng, seeds):
             raise ValueError("the seed's drawing has crossings after rounding")
         geometries.append(geometry)
         preferred.append(sorted({tuple(sorted(e)) for f in faces for e in ((f[0], f[1]), (f[1], f[2]), (f[0], f[2]))}))
-    return geometries, m, preferred
+    known = sorted({tuple(sorted(e)) for layer in seed["layers"] for e in layer})
+    return geometries, m, preferred, known
 
 
 def run(out, colours, source, order, seconds, seed, seeds=None, min_degree=None, synth_seconds=120.0,
         sat_seconds=20.0, tries=4, checker=None, proof_seconds=600.0, max_certificates=50, geometry_seconds=60.0,
-        keep_fraction=0.9, fold=None):
+        keep_fraction=0.9, fold=None, exclude_seeds=True):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     if os.name == "nt":  # below-normal priority, like the discovery workers
@@ -387,7 +400,7 @@ def run(out, colours, source, order, seconds, seed, seeds=None, min_degree=None,
     while time.time() < deadline and not any(p.exists() for p in stop_paths):
         source_now = sources[counters["geometries"] % len(sources)]
         try:
-            geometries, n, preferred = geometry_pair(source_now, order, rng, seeds)
+            geometries, n, preferred, known = geometry_pair(source_now, order, rng, seeds)
         except ValueError as problem:  # a seed that cannot be drawn: skip it
             counters["undrawable"] = counters.get("undrawable", 0) + 1
             counters["geometries"] += 1
@@ -409,6 +422,9 @@ def run(out, colours, source, order, seconds, seed, seeds=None, min_degree=None,
         current = preferred  # large-neighbourhood search: pin part of the current pair, repair the rest
         keep = keep_fraction if current else 0.0
         sound = not cores
+        if known and exclude_seeds:  # the seed is already known: every find must leave out one of its edges
+            formula.exclude(known)
+            sound = False
         geometry_deadline = min(deadline, time.time() + geometry_seconds)
         while time.time() < geometry_deadline and not any(p.exists() for p in stop_paths):
             pinned = []
@@ -486,6 +502,7 @@ def run(out, colours, source, order, seconds, seed, seeds=None, min_degree=None,
                 entry["core_n"] = len({v for e in core for v in e})
                 entry["core_m"] = len(core)
                 entry["source"] = source_now
+                entry["contains_seed"] = bool(known) and set(known) <= set(union)
                 entry["core_wl_hash"] = core_hash(core)
                 core_frac = fractional_chromatic(n, core)
                 entry["core_chi_f"] = str(core_frac["upper"])
@@ -523,12 +540,14 @@ def main(argv=None):
     r.add_argument("--tries", type=int, default=4)
     r.add_argument("--geometry-seconds", type=float, default=60.0)
     r.add_argument("--keep", type=float, default=0.9, help="share of the current pair pinned in each repair")
+    r.add_argument("--keep-seeds", action="store_true", help="allow finds that contain the seed itself")
     r.add_argument("--fold", type=int, help="also require a (fold*K : fold)-colouring, so chi_f <= K (the hard control)")
     r.add_argument("--drat-trim")
     args = parser.parse_args(argv)
     outcome = run(args.out, args.colours, args.source, args.order, args.seconds, args.seed, args.seeds,
                   args.min_degree, args.synth_seconds, args.sat_seconds, args.tries, args.drat_trim,
-                  geometry_seconds=args.geometry_seconds, keep_fraction=args.keep, fold=args.fold)
+                  geometry_seconds=args.geometry_seconds, keep_fraction=args.keep, fold=args.fold,
+                  exclude_seeds=not args.keep_seeds)
     print(outcome)
     return 0
 
