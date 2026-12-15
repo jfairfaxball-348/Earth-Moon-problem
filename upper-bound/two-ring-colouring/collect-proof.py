@@ -10,7 +10,7 @@ parts = [('B. Minimum order for twelve', 'twelve', 10),
          ('C. Excluding order 100', 'through-100', 6),
          ('Cuts in two triangulations and order 101', 'critical-cuts', 14),
          ('Nonspanning identifications and orders 102 and 103', 'nonspanning', 16),
-         ('Deficit and eleven colours through order 105', 'deficit', 24)]
+         ('Deficit and eleven colours through order 105', 'deficit', 27)]
 writer = PdfWriter()
 with TemporaryDirectory() as tmp:
     run(['pdflatex', '-halt-on-error', '-interaction=batchmode',

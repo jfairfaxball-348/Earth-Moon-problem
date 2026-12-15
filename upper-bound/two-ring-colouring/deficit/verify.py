@@ -309,6 +309,46 @@ def twenty():
     print('Twenty crossing occurrences, possible extra components', sorted(extras))
 
 
+def label_cases():
+    def clique(i):
+        return 130*i-22*comb(i, 2)
+    assert min(clique(i)-128 for i in range(2, 11)) == 110 > 108
+    assert clique(11)-128 == 92 > 86
+    assert clique(1)-128 == 2
+    # An ordinary end is always retained and a further ordinary omission is forced.
+    before, after = set(), set()
+    for D in range(7):
+        for p in range(13, 76):
+            if not 67 <= p+11*D <= 75:
+                continue
+            for i in (0, 1):
+                for omitted in range(2, p):
+                    k = p-omitted+i-1
+                    if k < (38 if not i else 23):
+                        continue
+                    before.add(D)
+                    if k < 38:
+                        continue
+                    after.add(D)
+                    if D < 3:
+                        assert p >= 45
+                        if D == 2:
+                            assert k <= 51 < 60
+                        continue
+                    assert 40 <= p <= 42 and 38 <= k <= 40
+                    psi = 132-2*k
+                    if not i:
+                        assert omitted <= 3 and 11-5-omitted+1 > 3
+                    else:
+                        assert omitted <= 4
+                        minimum = 112*omitted-22*comb(omitted, 2)
+                        if minimum <= 2*p+22*D+psi:
+                            assert omitted == 2 and minimum == 202
+                            assert 2*p+22*D+psi < minimum+22
+    assert max(before) == 4 and max(after) == 3
+    print('Label cases, deficit ceilings before and after contraction', max(before), max(after))
+
+
 if __name__ == '__main__':
     capacity()
     omissions()
@@ -317,3 +357,4 @@ if __name__ == '__main__':
     comparison()
     cycles()
     twenty()
+    label_cases()
