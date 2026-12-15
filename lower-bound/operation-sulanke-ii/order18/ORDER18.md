@@ -129,7 +129,7 @@ Write **(17)** for the statement "every biplanar graph with α ≤ 2 has at most
 - (c′) For light z with no heavy vertex in N̄(z), G[N̄(z)] has α ≤ 2 and at most 17 vertices, so **w(N(z)) ≥ 9** (was 8).
 - If N̄(z) contains h′ ≥ 1 heavy vertices, then G[N̄(z)] = K_{h′} ∨ G[L′] and 2h′ + |L′| ≤ 18 already implies h′ + |L′| ≤ 17, so again nothing changes.
 
-*What survives even under (17).* Every T3/T4 configuration in which each relevant non-neighbourhood contains a heavy vertex is untouched by (17). Templates with L ≠ ∅ are not excluded by the degree gains above, since these are one-unit improvements in edge-count filters that the earlier bounded searches already satisfy with margin. The C₅-parity branch of T3(e) is unchanged (n ≥ 21). So (17), if proved, closes exactly the pure-heavy capacity-4 template and sharpens two degree filters by one unit. It does not close either template.
+*What survives even under (17).* For heavy x with C_x ≠ ∅ (T4), and for light z with a heavy vertex in N̄(z) (T3), (17) adds nothing. Templates with L ≠ ∅ are not excluded by the degree gains above: these are one-unit improvements of necessary conditions, and no argument here turns them into a contradiction. The C₅-parity branch of T3(e) is unchanged (n ≥ 21). So (17), if proved, closes exactly the pure-heavy capacity-4 template and sharpens two degree filters by one unit. It does not close either template.
 
 ## Replay
 
