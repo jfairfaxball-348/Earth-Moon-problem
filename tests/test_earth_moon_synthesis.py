@@ -9,7 +9,12 @@ import sys
 import tempfile
 import unittest
 
-import networkx as nx
+try:
+    import networkx as nx
+except ModuleNotFoundError as exc:
+    if exc.name != "networkx":
+        raise
+    raise unittest.SkipTest("requires the offline NetworkX dependency") from exc
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
