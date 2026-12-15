@@ -1,0 +1,7 @@
+# A density constraint on the distributed pentagon filter
+
+The three omitted-site receivers described in PENTAGON-LADDER.md are sufficient as a list-colouring rule, but **cannot all dock on the intact ten-site core**. The core K5 joined to C5 has 40 edges. With t independent degree-nine receivers fully attached to it, the induced chart has 10+t sites and 40+9t edges. Biplanarity requires 40+9t ≤ 6(10+t)−12, hence t≤2. With three receivers it would have 67 edges on 13 sites, one above Euler. This is assignment-independent.
+
+The two-receiver version is still a useful subgraph rung: two omitted sites adjacent on the rim would reject four of the five possible repeated diagonals. In the surviving four-hue pattern both omitted sites are singletons of different hues, so merely comparing the two receivers does not close that last case. Using the **same** omitted site and comparing the receivers instead is not a repair: there is an intact pentagon edge away from that site, and its ends together with the two adjacent receivers and the original K5 form a literal K9.
+
+A nontrivial final detector must therefore use genuinely different incidences. For example, a putative third nine-edge branch must route at least one of those edges outside the ten-site core plus the two earlier caps, or give up an old edge from that induced graph. The latter must preserve the colour constraint by another mechanism. The one direct universal receiver on the ten-site core is a different architecture, not ruled out by this calculation.
