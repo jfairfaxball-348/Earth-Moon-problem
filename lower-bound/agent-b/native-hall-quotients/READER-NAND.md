@@ -1,0 +1,7 @@
+# Two compact readers make a genuine nine-colour coupling
+
+Two 11/49 readers need not share a dense guard clique. Identify **only their output x**, and compare their two omitted guards (a,b) by a single edge. On page 0 each reader exposes x and its omitted guard in a common face, so the comparison draws there; page 1 only identifies x. The result is **21/99 [49+50]**, K8-free, with two verified planar layers and slack 15.
+
+Eight colours cannot work. Each five-cycle needs three colours disjoint from its five guard hues, leaving each module's output forced to its omitted guard. The common output would therefore make a and b equal despite their edge. In nine colours, if both cycles use four hues, the same contradiction holds. If either cycle uses three, that reader can use the spare hue, letting the shared output agree while the omitted guards differ. The packet checks every such combination independently, **75 of 100** normalized cycle-pattern pairs. Both marginals are intact, and nine suffices.
+
+This graph is exactly nine, not a ten-colour witness. It is a native two-module constraint with substantial slack, rather than the saturated comparison built by sharing the K5. Its natural use is to pair with a separate device that forces four hues on another cycle, or to build assemblies whose allowable four-hue patterns cannot all be avoided. Replay with `python replay-reader-NAND.py compact-active-core.json compact-reader-NAND.json` (NetworkX).
