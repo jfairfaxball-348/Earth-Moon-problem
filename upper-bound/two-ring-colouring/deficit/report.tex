@@ -1,0 +1,495 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{navy}{HTML}{123251}
+\definecolor{teal}{HTML}{006F65}
+\definecolor{pale}{HTML}{EFF6F5}
+\definecolor{rust}{HTML}{913B1F}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Earth-Moon. Deficit and eleven colours},pdfauthor={Research draft}}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\sffamily\bfseries\color{teal} EARTH--MOON\quad / \quad COLOURING}
+\rhead{\small\sffamily\color{navy} RESEARCH DRAFT\quad 15 DEC 2026}
+\lfoot{\small\sffamily\color{navy} Deficit and eleven colours}
+\rfoot{\small\sffamily\thepage\quad / \quad \pageref*{last}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\linespread{1.04}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\color{navy}\fontsize{21}{25}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\result}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt\relax}{\color{navy}#1}}\par\endgroup}
+\newcommand{\old}{\textit{Minimum order for twelve}}
+\newcommand{\N}{N_G}
+\begin{document}
+\titleline{Deficit and eleven colours}
+\result{\textbf{Proposed finite-order theorem.} Every biplanar graph on at most 105 vertices is eleven-colourable. The argument is a research draft for independent review. The universal interval remains nine through twelve.}
+
+\sub{Two bounds with no order limit}
+Throughout, graphs are finite and simple. Biplanar means the edges partition into two planar layers. Put $D=6n-12-e(G)$ for a graph on $n\ge3$ vertices. Call a vertex of degree eleven low. Critical means non-eleven-colourable with every proper subgraph eleven-colourable.
+
+\begin{enumerate}
+\item In a minimum-order biplanar counterexample, let $W$ count edges between two sides of at least two vertices each. Then
+\[
+                         W+D\ge20.
+\]
+Pages 22--24 raise this to 21 if each side has at least three vertices.
+\item In any critical biplanar graph, call a low vertex $v$ good if for \emph{each} nonadjacent pair $x,y$ in its neighbourhood, deleting $v$ and identifying $x,y$ admits a critical subgraph spanning the quotient. Let $b$ count the other low vertices. Then
+\[
+                 120n+411b\ge12744+414D.
+\]
+In particular if $b=0$ then $n\ge107$. The proposed $12672+376D$ lower bound for $120n$ follows in that case. No bound on the number of common neighbours is required.
+\end{enumerate}
+
+The second assertion applies even if some choices for a good vertex omit vertices. The order-105 proof needs only the case $b=0$. The remaining pages force a large induced set from a nonspanning choice, then count on its complement using a weaker local rule.
+
+\sub{Dependencies and review order}
+Use the local page numbers of B (\textit{Minimum order for twelve}), A (\textit{Through order 99}), K (\textit{Cuts in two triangulations}) and N (\textit{Nonspanning identifications}). We reuse lemmas from them. No earlier numerical exclusion of an order is required. The classical inputs are nonbiplanarity of $K_9$, Gallai's low-vertex and small-order theorems, and the Kostochka--Yancey bounds cited below. The checker uses exact integers. The arguments that reduce graphs to those integers need separate review.
+\newpage
+\titleline{Counting crossings with overlap}
+Let $G$ have minimum order among biplanar counterexamples. Complete the two layers of an edge partition separately to sphere triangulations, adding $D$ edge occurrences in total. Use their simple union $H$ when colouring. It contains $G$, has the same order, and is again a minimum-order counterexample. Write $w$ for the sum of the two completed cut sizes, counting a shared crossing twice. In fact
+\[
+                    20\le w = W+D_{\rm cross}\le W+D,
+\]
+where $D_{\rm cross}$ counts just the added crossings, even if both additions create the same edge. We prove the first inequality.
+
+Suppose $w\le19$. Both sides have at least eleven vertices by minimum degree eleven in $G$ and the two missing edges in any ten-set (N, p. 2). For each of the four induced drawings use the deficit $3m-6-e$ at order $m$. Their sum is $w-12\le7$. Each has a component of order at least three, each singleton costs three, and two nonsingleton components cost at least five, as in N.
+
+For an adjacent pair of nonsingleton components the two facing walks have lengths $a,b'$. They supply $a+b'$ crossings and at most that many endpoints in total (K, pp. 2--3). Singleton components are leaves in the component adjacency graph and add at most one extra endpoint each. Thus the sum of the two boundary sizes in $H$ is at most $w+2\le21$. Name the side with at most ten boundary sites $S$ and the other $P$. Hall failure for matching $j$ colours on $S$ needs $j(12-j)$ distinct forbidden pairs. Only $j=1$ remains possible.
+
+If $S$ is connected in each page, contract it separately to the same new label. Colour the smaller simple union and restrict to $P$, whose boundary now misses a colour. Otherwise use N, p. 3. A pair of large components on each page saves at least three each when bounding the distinct $P$ sites seen by one colour on $S$. On a disconnected $S$ page, $P$ has just one nonsingleton component. An additional large $S$ component saves three more. For an extra singleton or edge move its most exposed vertex to the contracted opposite component and join it to all main $S$ contacts there, reattaching its possible leaf. Colour this smaller graph on $S$ by minimality. The moved colour misses the whole main pair, saving at least six there. Every other colour misses at least three crossings at the extra component.
+
+Thus every colour sees at most $w-9\le10$ opposite sites. All savings were subtracted from the sum over page occurrences. Repeated sites only decrease the union, and a shared internal edge remains respected. Hall gives a colouring, a contradiction.
+\newpage
+\titleline{Cliques at a good vertex}
+Now take a critical biplanar graph of any order. Write $L,M,R$ for degrees eleven, twelve, and at least thirteen, $r=|R|$, $Q=\sum_R(d_G(x)-12)$. We have $|L|=24+2D+Q$. Let $A_0$ be the set of good vertices from page 1. A quotient as defined there cannot be eleven-coloured, since any colouring would lift and extend at the deleted vertex.
+
+\sub{Which edges must survive?}
+At $v\in A_0$ choose any nonedge of its neighbourhood avoiding up to three specified neighbours. Such a choice exists since eight neighbours cannot form a clique. Use a spanning critical choice for this pair. Every unmerged neighbour loses $v$, so none can have degree eleven in $G$. Varying the protected vertex shows $N(v)\cap L=\varnothing$. A common neighbour of the two terminals in $N(v)\cap M$ would lose two edges, also impossible.
+
+Consequently $G[N(v)\cap M]$ is a disjoint union of cliques. More generally a path inside $N(v)$ with internal vertices in $M$ is complete by successively shortcutting two-edge paths. Use all the clique components, including singletons. Each has size at most seven.
+
+If components for $v,w\in A_0$ share $a,b$, they coincide. For a third member $c$ at $v$, protect $a,b,c$ and identify at $v$. All four of $a,b,c,w$ now have degree at most eleven, so each is low and retains every incident quotient edge. If $w$ misses $c$ this gives a low diamond, impossible by Gallai's theorem or A, p. 4. Thus $w$ sees all the component, and symmetry gives equality. A third good vertex sharing the pair is impossible by protecting $a,b$ and using the other two good vertices as the nonadjacent tips of a low diamond.
+
+\sub{A budget at a degree-twelve vertex}
+At $a\in M$ let $t=\min(2,|N(a)\cap R|)$. For each occurrence of a size-$s$ component containing $a$, pay the following weight from $a$ to its good centre.
+\begin{center}
+\begin{tabular}{c|rrrrrrr}
+\toprule
+$t\backslash s$ &1&2&3&4&5&6&7\\
+\midrule
+0&0&0&10&16.5&30&43.5&50\\
+1&0&0&10&16.5&31&43.5&50\\
+2&10&14&21&30&31&43.5&50\\
+\bottomrule
+\end{tabular}
+\end{center}
+\newpage
+\titleline{Paying for gaps and high degrees}
+A component of size $s\ge2$ with multiplicity $j\in\{1,2\}$ uses $s-1+j$ neighbours outside $R$, disjoint from those used by every other component at $a$. Charge each singleton occurrence separately with cost one. At budget $i$ maximise zero and
+\[
+           j w_{t,s}+F_t(i-s+1-j)
+\]
+over the affordable types, with $j=1$ for $s=1$, starting at $F_t(0)=0$. The maxima at $i=12-t$ are $120,110,120$. Thus the payments total at most $120|M|$.
+
+Pay an additional 108 to each adjacent good vertex from a degree-thirteen vertex, and 147 from each vertex of degree at least fourteen. If $B_x=|N(x)\cap A_0|$, then
+\[
+       \sum_{x\in R} (B_x-\lfloor d_G(x)/2\rfloor)_+\le 2D .
+\]
+Indeed mark the original spokes to good vertices around the pre-existing sites in the completed pages. Twice the marks are bounded by the rotation lengths plus consecutive marked pairs. Such pairs require added opposite edges between good vertices. Added spokes at $R$ and these opposite-edge charges together cost at most $2D$, as on B, p. 8. A unit of the positive integer excess above the floor needs at least one such unit. Up to the floor the price at degree $12+q$ is at most $531q+120$, by $6\cdot108\le651$ and $147\lfloor(12+q)/2\rfloor\le531q+120$ for $q\ge2$.
+
+\sub{Incomplete rotations}
+Use the gaps of B, p. 6, between consecutive original spokes. Count one if an added spoke intervenes, or if the original spokes are consecutive in the completion but their opposite edge was added. Empty lists cost zero. The sum over good vertices is at most $2D$. An added edge with a good endpoint cannot pay for an opposite edge at another good centre, since the original spokes would join two lows.
+
+At a good $v$ write $h=|N(v)\cap R|$ and $g$ for its gap count. We claim the receipts are at least $411-177g$. For $g\ge3$ or $h\ge4$ this is immediate. With $g\ge1$ there are at most $1+g+h$ uninterrupted runs after deleting the high positions. Each lies in a clique component. The weights increase weakly with both indices. For $g=1$ and $h=0,1,2,3$, partition $11-h$ among at most $2+h$ runs of size at most seven. The row-zero minimum totals are $411,126,30,0$. For $g=2$ only $h=0$ needs checking, and at most three runs give at least 162.
+\newpage
+\titleline{The two high neighbours}
+When $g=0$ each nonempty list is an intact cycle. Write a circular word in $M,R$ on each. For a run of $s$ consecutive $M$ sites count $s w_{t,s}$ using $t$ equal to the number of high sites on \emph{that cycle}, capped at two. For a cycle entirely in $M$ use the whole cycle. Indeed each run sees both flanking high sites by shortcutting, with just one distinct site if there is only one high position. Larger clique components or more high neighbours only help.
+
+\sub{Exact short list}
+Enumerate splits $0+11,3+8,4+7,5+6$ and words with at most three high sites. Discard runs longer than seven. Of 875 retained words only the patterns below fall short using 108 for each high neighbour. All have $h=2$. One cycle is entirely in $M$, and the other has two high sites separated by the indicated runs.
+\begin{center}
+\begin{tabular}{crrr}
+\toprule
+First cycle & Second cycle runs & From $M$ & Needed from $R$\\
+\midrule
+3 & $2,4$ &178&233\\
+3 & $3,3$ &156&255\\
+4 & $2,3$ &157&254\\
+\bottomrule
+\end{tabular}
+\end{center}
+If either high vertex has degree at least fourteen, $108+147=255$ suffices. If the two runs belong to one component, its size is at least five and each member gets row two, giving enough together with the first cycle.
+
+Otherwise identify one vertex from each run at $v$. The two high sites are adjacent by shortcutting, and each sees both terminals. If both have degree thirteen they lose $v$ and one duplicate edge each, so both become low in a spanning critical choice. One remaining member from each run also becomes low. These four vertices retain all incident quotient edges and induce a forbidden diamond. This proves the receipt claim without controlling the other common neighbours.
+
+\sub{Sum over good vertices}
+Since $|A_0|=24+2D+Q-b$, we have
+\[
+ 411(24+2D+Q-b)-354D
+       \le120|M|+531Q+120r+294D .
+\]
+Substitute $|M|=n-24-2D-Q-r$ to obtain $120n+411b\ge12744+414D$. In particular, any graph violating the spanning bound must have at least $\lceil(12744+414D-120n)/411\rceil$ distinct low roots admitting a pair for which \emph{every} critical choice omits another vertex.
+\newpage
+\titleline{Potential and small omissions}
+Assume a counterexample on at most 105 vertices. Take one $G$ of minimum order $n$, then minimum size. It is critical. Write $V=V(G)$,
+\[
+ \rho(X)=130|V(X)|-22e(X),\quad \rho_X(S)=\rho(X[S]),\quad
+ \phi=\rho(G)=264-2n+22D .
+\]
+By \href{https://arxiv.org/abs/1408.0846}{Kostochka--Yancey, Theorem 6}, a critical graph has potential at most 108, and at most 86 unless 12-Ore. Every 12-Ore graph contains $K_{11}$, and unless $K_{12}$ contains two disjoint ones (B, p. 3). By the \href{https://jgaa.info/index.php/jgaa/article/view/paper582}{classical exclusion of biplanar $K_9$}, $54+22D\le\phi\le86$, so $D=0$ or 1. K, pp. 1--5, setting I, gives
+\[
+ \rho_G(S)\ge T=\phi+134\qquad(2\le|S|\le n-2).                 \tag{1}
+\]
+Recall why the deficit matters here. In K's single-label case the crossing edges repeat at most four opposite endpoints beyond their first occurrences. Each completed page requires at least three repeats, and removing the additions loses at most $D$ in total. The other label counts are handled by the potential identity on K, p. 4.
+
+\sub{An omission bound}
+For $P=V-S$, $p=|P|\ge2$, $|S|\ge2$ let $W=e(P,S)$, $m=e(G[P])+W$ and $\delta=\sum_{x\in P}(d_G(x)-11)$. Put
+\[
+ \Delta(S)=\rho_G(S)-\phi=22m-130p,\qquad l_D=162-22D .
+\]
+We first prove $p\ge13$ whenever $\Delta(S)\le2l_D-134$. For $p\le9$ use $m\ge11p-\binom p2$. Otherwise put $m_0=\lfloor(130p+2l_D-134)/22\rfloor$. By page 2,
+\[
+ \delta=2m-W-11p\le2m_0-20+D-11p,\qquad
+ e(G[P])-\delta\ge11p-m_0 .
+\]
+For $p=10,11,12$ we use a refinement of \textit{Vertex Squeeze II}, section 3, with the free-colour count of Agent 2's \textit{Light palettes and the heavy $C_5$ exclusion}, section 2. We give the full recurrence.
+\newpage
+\titleline{Complete and partial contacts}
+Suppose $P$ contains $h$ non-low vertices of degrees $12+q_i$ in $G$, with $j$ missing edges among them. For any clique of $s\ge2$ low vertices, colour its exterior. All lists on the clique must be identical of size $s-1$ by Hall, since their sizes are at least $s-1$. Thus each clique vertex sees the same $12-s$ colours outside, each once.
+
+A partial contact cannot change its colour alone, since this would change only some lists. It has at least ten exterior neighbours, so a partial contact of degree $12+q_i$ meets at most $2+q_i$ clique vertices. A complete contact must see the other $11-s$ used colours outside the clique, since switching to one would repeat a colour. It thus blocks at most $1+q_i$ of the $s-1$ unused colours at its exterior neighbours. For each unused colour the complete contacts free to take it form a clique, or two could switch simultaneously.
+
+Hence among our $h$ vertices the number of complete contacts is at most the largest $k\le h$ satisfying the following tests, with $r_0=8-s$.
+\begin{itemize}
+\item The $k$ contacts contain no $K_{r_0+1}$, so the balanced Turán graph on $k$ vertices with $r_0$ parts has at most $j$ missing edges. Require $k=0$ if $r_0=0$.
+\item $(s-1)(k-r_0)\le k+\sum q_i$. If $k>r_0$, a nonadjacent pair must together block all $s-1$ unused colours, so $s\le3+$ the sum of the two largest $q_i$ (pad with zeros).
+\end{itemize}
+For $a$ newly counted vertices of this block take $u_i=\min(a,s-1,2+q_i)$ and bound their contacts by $\sum u_i$ plus the $k$ largest gains $a-u_i$.
+
+\sub{The finite maximisation}
+The induced low graph is a Gallai forest. Start each component with a singleton or root block. Each further block of order $s$ adds $s-1$ new vertices. Add the block's internal edges and the preceding bound for the new vertices, using $ha$ instead for odd cycles of length at least five or a singleton. Maximise by remaining vertex budget, allowing arbitrary block sequences. Add $\binom h2-j$ and subtract $\delta=h+\sum q_i$. Over all sorted nonnegative excesses within the budget and all $j$, the maxima for $p=10,11,12$ are respectively $35,43,52$ at $D=0$ and $32,38,47$ at $D=1$. The requirements are $43,48,53$ and $45,50,55$. This proves the first bound.
+\newpage
+\titleline{Why fifteen omissions cannot suffice}
+\sub{First identifications}
+Delete a low $v$, identify nonadjacent neighbours $x,y$ and take any critical subgraph $Y$. It contains the merged vertex by criticality of $G$. Removing that vertex leaves a subgraph of $G$, so $Y$ has no $K_{10}$. Restore both terminals in its vertex set to form $S'$, let $P'=V-S'$, and write
+\[
+ k=|V(Y)|,\quad \psi=\rho(Y),\quad a=e(G[S'])-e(Y)\ge0,\qquad
+ \tau'=\rho_G(S')=\psi+130-22a\le216.                         \tag{2}
+\]
+In particular $|S'|\ge24$ since $264-2|S'|\le216$. If $|P'|\ge2$ call this a descent. Then $\Delta(S')\le l_D$ and $\psi\ge\phi+4+22a$. Pages 3--5 force some descent since $120n<12744$.
+
+\sub{A small side would force too many crossings}
+We claim $p\ge16$ for \emph{every} $S$ in (1) with $\Delta(S)\le l_D$. Otherwise choose such a set minimising $p$, so $13\le p\le15$. Every $P$ vertex meets at most five vertices of $S$, or adding it lowers the potential.
+
+Suppose a low $v\in P$ has a low neighbour $w\in P$ and a nonadjacent pair in $N(v)\cap P$ avoiding $w$. Identify the pair. Then $w$ cannot survive the loss of $v$, so this is a descent. Write $I=P\cap P'$, $J=S\cap S'$, $A=P-P'$, $B=P'-P$. We have $|I|\ge2$, $|J|\ge24-15$, and
+\[
+ \rho_G(S)+\tau'=\rho_G(J)+\rho_G(V-I)+22e(A,B).                \tag{3}
+\]
+Thus $\Delta(V-I)\le2l_D-134$ and $|I|\ge13$. This leaves exactly the two terminals in $A$. Adding them to $S$ raises potential by at least 40, yet (3) allows at most $l_D-134\le28$.
+
+Hence such a low $v$ has at most eight neighbours in $P$ by $K_9$ exclusion. Any other low vertex in $P$ sees at most $h\le\delta\le7$ there, since $m\le\lfloor(130p+l_D)/22\rfloor$ and $W\ge20-D$. Thus $3(p-h)\le W\le2m-11p-h$, impossible for $13\le p\le15$, $h\le7$.
+\newpage
+\titleline{Bounding the first quotient}
+Every first descent now has $k\le88$. We prove $\psi\le78$. Suppose $\psi\ge80$. The interior estimate of A, p. 2, gives
+\[
+ \rho_X(C)\ge\rho(X)+134\qquad(2\le|C|\le |V(X)|-2) .          \tag{4}
+\]
+It applies at potential 66 through 86 if deleting at most two designated sites leaves a $K_9$-free graph and there is no all-low $K_{10}$. This holds for $X=Y$.
+
+If $Y$ descends again, (2) and (4) in $Y$ give no edge loss, potential at least 84 and order at most 76 (A, p. 2). The new merged vertex has degree at least twelve. The two designated sites include it, so an all-low $K_{10}$ is excluded. By (4) this second graph cannot descend.
+
+\sub{Spanning estimates in a lift}
+For a current critical graph $X$ of order $k$ and potential $\psi$, lift back through identifications to a biplanar $Z$ by retaining exactly one original edge per edge. This works also with unused edges or duplicates in (2). Fibres are independent, with at most one extra vertex per step. Let $u=|V(Z)|-k$, $z$ count low vertices with nonsingleton fibres, and $r,Q,B_0$ count respectively the sites above twelve in $X$, their total excess above twelve and their edges to lows. Put
+\[
+ d=(2k+\psi)/11=12k-2e(X),\qquad D_Z=d/2+6u-12 .
+\]
+For $K_{11}$-free $X$, when all choices span and $\psi\ge62$, each loses at most one edge ($\psi+112>172$), none for $\psi\ge84$. B, pp. 6--8, gives
+\[
+ 6\psi-18d\le25z+10D_Z+C-E,\quad
+ E=48Q+12r-6B_0+\max(0,12r+Q-B_0-2\tbinom r2).              \tag{5}
+\]
+Here $2B_0\le12r+Q+2D_Z$, $E\ge\max(21Q-6D_Z,-18Q)$, and $C\le8D_Z$, improved to $6D_Z$ for $Q=1$ and zero for $Q=0$ or $\psi\ge84$. The extra term in $E$ counts edges from high sites to degree-twelve sites, since at most $\binom r2$ edges are internal to the high set.
+
+At depth two above, $z\le1,d\le20,D_Z\le10,E\ge-18$ (split at $Q=2$). Then (5) gives $144\le143$, impossible.
+\newpage
+\titleline{Strictness at potentials 80 and 82}
+So all choices in $Y$ span. Replace $25z$ in (5) by $15z$ as on N, p. 8. For clarity, the split low is read in at most four lists, with at least $10-5h-5g$ edges on its degree-twelve neighbours for $h$ high neighbours and $g$ gaps. Balance $11-h$ sites over at most $4+g+h$ cliques. The gap budget is shared. No edge has to be excepted since $Y$ has no $K_{10}$. Multiplicity at most two follows by protecting its two ends as in B.
+
+Use $u=1$, allow $z=1$ and take the maximum $C$. The complete nonnegative margins (right minus left) are
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$k$&$\psi$&$Q$&$r$&$B_0$&Margin\\
+\midrule
+80&82&1&1&11&3\\
+81&80&1&1&9&1\\
+81&80&1&1&10&8\\
+81&80&1&1&11&15\\
+81&80&2&2&18&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+The checker ranges over $23\le k\le88$, even $80\le\psi\le86$ with even integral $d$, $Q\le k-d$, $r\le\min(Q,k-d-Q)$ with $r=0$ iff $Q=0$, and all permitted $B_0$. Here $D_Z=5$.
+
+For $Q=1$, at least $B_0-1-5$ ordinary low neighbours of the high site have at most one gap. The list containing the high site has at most $13-B_0$ other members by shortcutting to it from both directions. With $i$ such members it gives at least the balanced edge sum over $1+g$ pieces, the other list at least $\binom{10-i}2$. Relative to $20-8g$ used in (5), the minimum gains for $B_0=9,10,11$ exceed the listed margins after multiplication by $B_0-6$.
+
+For $Q=2$, (5) allowed $25-5h-9g$ at ordinary lows. Two or more gaps gain at least four by balancing among $1+g+h$ pieces. Any unused gap or gap at the split low saves at least four. Thus ten ordinary lows each have one gap. Each gains at least one unless $h=2$ and just six edges occur. This needs four pieces of sizes $2,2,2,3$, so both high sites lie internally on the broken path, with a nonempty middle piece. Each sees at least four degree-twelve sites and the other high site by shortcutting. Then $B_0\le16$, impossible. This proves $\psi\le78$.
+\newpage
+\titleline{The first lift at lower potential}
+Since $\psi\ge\phi+4+22a$, we have excluded $D=1$ and $a>0$ for every first descent. Thus $G$ consists of two disjoint triangulations, $58\le\psi\le78$, $T\ge188$, $\tau'\le208$, and $Z=G[S']$ with an edge bijection. Every omitted vertex has at most six neighbours in $S'$ by (1), since $208+130-22\cdot7<188$.
+
+\sub{Recovering (4) in $Y$ for $58\le\psi\le64$}
+By integrality, $k\le88$ implies $D_Z\le4$ here. We extend N, pp. 10--12. Suppose $C$ is a minimum-potential violation of (4), with $\sigma=\rho_Y(C)\le\psi+132$ and $O=V(Y)-C$. The label argument of B, pp. 2--3, applies up to the single-label conclusion. It uses $\sigma\le218$, $\sigma-\psi\le132$ and the clique exclusions. In every eleven-colouring of $C$, some colour misses at most $t-1$ of the $w$ crossing edges, where
+\[
+ t=1+\lfloor(\sigma-\psi-44)/22\rfloor,\qquad
+ 1\le t\le5,\qquad \sigma\ge\psi+22t+22.
+\]
+Indeed a critical subgraph uses all of $O$ and one label, so $w\ge11$ and at most $t-1$ crossings repeat an $O$ endpoint beyond the first. Completing $Z$ forces at least $6-D_Z$ such repetitions (N, p. 10). The component hypotheses there hold unchanged since $\sigma\le196$. Thus $t\ge3$.
+
+For $x\in C$ let $w_x$ count its crossings. Minimality applied to $O+x$ gives
+\[
+ 22(w-w_x)\ge2\sigma-\psi-130\ge44t-28,\qquad w-w_x\ge2t-1.
+\]
+Pair $2t$ edge occurrences into $t$ pairs with distinct $C$ sites within each pair. Any first one or two prescribed pairs extend since at each step at most two edges outside each group disappear. Add the corresponding pairs within $C$. A colouring would make every colour miss at least $t$ crossings. Hence a critical subgraph $F$ uses $b'$ genuinely new edges with
+\[
+             \rho(F)\ge\sigma-22b'\ge80+22(t-b').
+\]
+\newpage
+\titleline{Paying for independent boundary sites}
+Thus $b'\ge t-1$ and equality requires a 12-Ore graph. A nontrivial one needs three additions on an eleven-clique avoiding the merged site and two on a disjoint eleven-clique, exceeding $t-1$. For $K_{12}$ the $t-1\le4$ missing edges cannot have a two-vertex cover since $Y$ has no $K_{10}$. Two are disjoint and on their four ends an alternative perfect matching consists of old edges. Otherwise blocking both alternatives uses two more missing edges with a common end, which also covers one original edge, giving a cover of size two. Reroute the corresponding two pairs to use these old edges. This leaves fewer than $t-1$ additions, impossible.
+
+Every pairing therefore uses $t$ distinct new edges. Prescribing one or two pairs shows the boundary on $C$ is independent and at most one vertex has multiple crossings. At least $2t-1$ sites have just one. Mark both incident faces of each such original crossing in the completed lift. Each mark needs an added edge. With third vertex over $O$ it needs an added crossing, and with third vertex over $C$ the other crossing or the internal edge must be added by independence. An added crossing pays at most once per incident face, and an internal addition at most once per endpoint because a singly incident endpoint cannot have the same third vertex on both sides of the edge. Hence $2t-1\le D_Z\le4$, a contradiction. This proves (4) throughout the first quotient range.
+
+\sub{Why a small lift needs another descent}
+Suppose $D_Z\le1$. Then $k\le48$, $d\le14$. We allow a split low throughout the following estimate.
+
+If all choices span, count the ordinary lows even when $\psi<62$. Independence, shortcuts through degree-twelve sites and edge multiplicity at most two still follow as on page 3. At least $25-8h-12g$ edges occur among the degree-twelve neighbours. Balance $11-h$ over at most $1+g+h$ pieces if $g>0$, otherwise $2+\max(0,h-1)$, using cyclic runs. As on B, p. 7, this gives
+\[
+ 6\psi-18d\le25z+24D_Z-(48Q+12r-9B_0)\le25z+33D_Z,
+\]
+using $2B_0\le12r+Q+2D_Z$. But $6\psi-18d\ge96>58$.
+\newpage
+\titleline{Two more identifications}
+Take a descent in $Y$, with new critical graph $X$ of order $l$ and potential $\eta$. Since $Y$ has no $K_{11}$, $X$ cannot be 12-Ore. By (4) and (2) applied in $Y$, $\eta\ge\psi+4\ge62$ and $l\le k-11\le37$. Indeed for two through nine omissions the minimum-degree lower bound $22(11p-\binom p2)-130p$ exceeds $216-58$. The newest merged vertex is non-low unless $\eta\ge\psi+24$, by removing each terminal from the lift as above. With a lost edge we already have $\eta\ge\psi+26$.
+
+Deleting the at most two exceptional sites leaves a subgraph of $G$. Thus $X$ has no $K_{11}$. An all-low $K_{10}$ would contain both exceptional sites. Its exterior lies in $G$ and remains eleven-colourable after any three additions. Otherwise a critical subgraph on at most 27 sites would have potential at least $264-2\cdot27-66>108$. Each clique vertex sees the same two distinct exterior colours in every colouring. Three different exterior contacts could be made a triangle, and only two give a forbidden $K_{11}$. Thus no such clique exists.
+
+\sub{Small critical graphs and independent triples}
+Use the \href{https://kostochk.web.illinois.edu/docs/2016/cca14-y.pdf}{Gallai edge bound} as on \textit{Through order 26}, p. 1. For a $j$-critical graph of order $j+s$, $2\le s\le j-2$, twice its edge count is at least $(j-1)(j+s)+s(j-s)-2$. Order $j+1$ is impossible. From order $2j-1$ use the ceiling of
+\[
+   ((j-2)(j+1)n-j(j-3))/(2(j-1)).
+\]
+Write $f_j$ for these integer bounds. In particular a 12-critical graph with potential in $[-2,86]$ has order at least 22, and at least 23 if its potential is positive.
+
+Consider a 12-critical graph of order $m$ with an independent triple meeting every eleven-clique. Deleting the triple leaves chromatic number eleven. A critical eleven-chromatic subgraph on $m-b$ vertices has $m-b\ge13$. Minimum degree in the original graph then gives the edge lower bound
+\[
+      \min_{3\le b\le m-13}\left(f_{11}(m-b)+11b-\binom b2+3\right).
+\]
+For $m=22,23,24$ these minima are $139,141,142$. In particular there is no $K_{10}$-free 12-critical graph in this range with potential at least $-2$. Without an independent triple the nonneighbours of each vertex form a clique of size at most nine, giving at least $m(m-10)/2$ edges, also too many.
+\newpage
+\titleline{An interior bound at depth two}
+We need (4) in $X$ before inferring the next quotient's order. For $\eta\ge66$ use A. Otherwise $\eta=62,64$ and integrality gives $l\le35$. Suppose (4) fails and take a minimum-potential violation $C$. Repeat the single-label argument of page 11 with $X,\eta$ replacing $Y,\psi$, and $O=V(X)-C$. The critical graph on $O$ and one label has potential at least $130-132=-2$ and cannot be 12-Ore by B, p. 3. Thus $|O|+1\ge22$, so $|C|\le14$.
+
+Perform the pairing on page 11. It needs only the potential comparison and $w\ge11$. Now $1\le t\le5$, and each pairing produces a critical graph on at most fourteen vertices of potential at least $80$. By Gallai this must be $K_{12}$, so $|C|\ge12$.
+
+If $C$ contains both exceptional sites, then $O$ lies in $G$. The single-label graph's critical subgraph is $K_{10}$-free and has order between 22 and $35-12+1=24$, impossible by page 13. Otherwise $X[C]$ has no $K_{10}$. The rerouting on page 12 forces $t$ distinct new edges and independent boundary sites. If $t\ge2$ at most one site has multiple crossings. Yet a $K_{12}$ needs at least three boundary sites, since otherwise ten nonboundary vertices form an old clique. All three pairs among them need additions, so $t\ge3$. Each of these sites needs at least two crossing occurrences, a contradiction. This proves (4).
+
+\sub{Excluding spanning at this depth}
+Put $d_2=(2l+\eta)/11\le14$. In (5) use $D_Z\le d_2/2$ and $z\le1+\mathbf1_{\eta\ge\psi+24}$. For $Q=0$ the correction beyond $25z$ is at most $5d_2$, otherwise at most $12d_2-21$. For $d_2\le12$, $6\eta-18d_2\ge156>25+144-21$, and $z=2$ would require $\eta\ge82$, giving still more room. For $d_2=14$, $\eta\ge80$ and $228>50+168-21$.
+
+Thus a third descent produces a critical graph $F$ with $f$ vertices and $\theta=\rho(F)\le86$, since deleting the newest merged site eliminates all eleven-cliques. Now (4) gives $\theta\ge\eta+4\ge66$. At least ten vertices are omitted as on page 13, so $23\le f\le l-11\le26$. For $f\ge25$, $l\ge36$ forces $\eta\ge80$, inconsistent with $2f+\theta\equiv0\pmod{22}$. Only $(23,86),(24,84)$ remain.
+\newpage
+\titleline{Three exceptional vertices}
+The two cases have 132 and 138 edges respectively. By the independent-triple calculation on page 13 every independent triple misses some eleven-clique. There must be an eleven-clique. Otherwise either a triple gives a contradiction or the nonneighbours of each vertex form a clique of size at most ten, giving at least $f(f-11)/2$ edges, too many.
+
+Deleting at most three exceptional sites leaves a subgraph of $G$, so every eleven-clique contains exactly these three and eight ordinary sites. No exceptional site is in an independent triple. Its nonneighbours are therefore an ordinary clique of size at most eight. Each exceptional degree is at least $f-9$.
+
+The total degree excess above eleven is $11$ or $12$, respectively. The three exceptional sites consume at least $3(f-20)$, leaving at most two units in the first case and zero in the second. At least one exceptional degree is exactly $f-9$. Its eight nonneighbours form an ordinary eight-clique disjoint from the eight ordinary members of a fixed eleven-clique.
+
+Outside these two eight-cliques and the exceptional sites are four or five ordinary vertices, including a low one. It sees at most one low member of each clique. Indeed two such contacts would force it to see all low members there by the low-diamond exclusion, and the clique contains at least six lows.
+
+If this happens, include the outside low vertex with these low members as a low clique. Any remaining member of the original eight-clique sees at least six members of this low clique and has degree at most thirteen. By the partial-contact lemma on page 7 it must see the whole low clique. This makes an ordinary nine-clique, impossible.
+
+Thus the chosen low vertex has at most three exceptional neighbours, two low contacts in the cliques, two further contacts to non-low ordinary vertices there, and at most three others in the first case. This totals at most ten. In the second case there are no non-low ordinary contacts, and at most four others. Both contradict degree eleven.
+
+\result{We have proved that every first descent has $a=0$, $\tau'\le208$ and $D_Z\ge2$. Hence
+\[
+ |S'|=28+(208-\tau')/2+11D_Z\ge50 .
+\]
+This argument used the large-potential exclusion before restricting to small lifts. It did not assume the third quotient was biplanar.}
+\newpage
+\titleline{Comparing two omissions}
+Choose $S$ of maximum size with $50\le|S|\le n-2$, $\tau=\rho_G(S)\le208$. It exists by pages 8 and 15. Write $P=V-S$. Then $p=|P|\ge16$ and each $P$ vertex sees at most five sites in $S$. Fix a low $v\in P$, and consider two kinds of nonedges in $N(v)$.
+\begin{itemize}
+\item Both ends are in $P$.
+\item Exactly one end $x$ is in $P$, with at most four neighbours in $S$.
+\end{itemize}
+For either kind, in any critical choice after identification, every $P$ vertex except $v$ and the terminals survives individually. For a descent, use the notation of (3) and write $i=|I|$, $j=|J|$, $e_*=e(A,B)$. We need only rule out $i\ge2$. Here $A$ contains a terminal and $j\ge i-5$.
+
+\sub{Disjoint or almost disjoint lifts}
+For $j=0$, $i\le5$. The two cuts of $S,S'$ together count $2e_*+e(I,V-I)\ge40$. Adding $\sum_{I}d_G\ge11i$ gives
+\[
+ \rho_G(V-I)+22e_*\ge\phi-130i+11(40+11i)
+                      \ge54+440-9i>416 ,
+\]
+contrary to (3).
+
+For $j=1$, $i\le6$ and
+\[
+ 22e_*\le416-130-54-112i+22\binom i2 .
+\]
+This leaves only $i=2$, $e_*\le1$. Apply K, p. 8. In the page with no such edge the three vertices of $I\cup J$ must form a triangle, since deleting an induced forest cannot disconnect a sphere triangulation. They are independent on the other page. Delete them there and if needed one endpoint of the sole edge between $A,B$. This still deletes an induced forest but separates the surviving parts, impossible. Both parts have at least 49 sites.
+
+\sub{Larger intersections}
+If $j\ge2$ and $|A|\ge3$, the image of $J$ in $Y$ is injective, misses at least two sites, and preserves all its edges since $a=0$. By (4), $\rho_G(J)\ge\tau'+4$. Then (3) contradicts maximality of $S$, since $V-I$ strictly contains $S$.
+\newpage
+\titleline{Protection with a restricted choice}
+If $|A|=2$ and both sites are terminals, adding them to $S$ raises its potential by at least 40 whereas (3) allows at most $208-T\le20$. For mixed terminals the nonterminal in $A$ would have degree at most six in the lift. With $|A|=1$ the sole site must be a mixed terminal with at most four neighbours in $S'$. But removing it from $S'$ gives $22d_{S'}(x)\ge T-\psi\ge110$. This proves survival.
+
+In particular, any two $P$ neighbours of $v$ with a common degree-twelve neighbour in $P\cap N(v)$ are adjacent. Otherwise it would survive and lose at least two edges.
+
+\sub{Protecting one or two neighbours in $P$}
+Write $a_0=|P\cap N(v)|\ge6$, $b_0=11-a_0$. Protect one or two $P$ neighbours, say $t$ of them. If no permitted nonedge avoids them, the other $P$ neighbours together with $v$ form a clique of order $m=a_0+1-t\le8$. Each of them has at least $b_0$ neighbours in $S$. Indeed a member other than $v$ with fewer than five sees every $S$ neighbour of $v$ by the mixed rule.
+
+For $6\le a_0\le11$, $t=1,2$, $m\le8$, we have
+\[
+       22\left(\binom m2+m b_0\right)>130m
+\]
+except when $(a_0,t)=(9,2)$. In all other cases adding this clique to $S$ contradicts maximality. Thus we may always protect one, and the low set $L$ in $P$ is independent by survival. Write $M,R$ for the degree-twelve and higher sites in $P$ respectively, using original degrees.
+
+Count edges among $M\cap N(v)$ only when both endpoints can be protected together. A counted edge occurs at most twice. Otherwise protect it at one of three low centres. The other two survive as low sites along with the two promoted ends, giving a low diamond.
+
+\sub{The exception costs at most one edge}
+Let $h=|N(v)\cap R|$, $k_v=h+b_0$. We need only $k_v\le4$. In the exceptional case $h\le2$. Each failed pair leaves a seven-clique in $P\cap N(v)$. Two distinct such cliques overlap in at least five sites, including one in $M$. Shortcutting through this site makes their union a clique, giving a nine-clique with $v$. Hence at most one edge is lost. The seven-clique itself gives at least $\binom{7-h}2>25-5k_v$ edges in $M$ before this loss.
+\newpage
+\titleline{The final count}
+Let $f_v$ count the protected edges at $v$ and $c_v$ count transitions between $P$ and $S$ on its two facial cycles. We need only
+\[
+                     2 f_v+3c_v\ge50-10k_v-6h .                \tag{6}
+\]
+The exception on page 17 already satisfies this. Otherwise count only complete runs of $M$ using the shortcut through degree-twelve sites in $P$. Sum $\binom s2$ for their lengths $s$, taking an intact all-$M$ cycle as one run. This proves (6) by the following finite check. For the three possible splits of eleven, place at most four letters other than $M$, each $R$ or $S$, on labelled cyclic positions. The checker tests all $3\sum_{i=0}^4\binom{11}i2^i=20529$ words. Larger $k_v$ is trivial. This calculation does not use mixed shortcuts or a bound on common neighbours.
+
+\sub{Keep the non-low crossings}
+Put $D_S=6|S|-12-e(G[S])$, $W=e(P,S)$, $U=e(M\cup R,S)$ and $W_R=e(R,S)$. As in A, pp. 9--10, put $r=|R|$, $Q=\sum_R(d_G-12)$ and $B_0=e(L,R)$. Then
+\[
+ |L|=W-2D_S+Q,\quad \sum_L k_v=B_0+W-U,\quad \sum_L c_v\le2U.
+\]
+Each transition uses a face opposite a non-low crossing. Independence and (6) give
+\begin{align*}
+ 25|L|-8B_0-5(W-U)-3U &\le \sum_L f_v\le 2e(G[M])\\
+ &\le12p+2D_S-2W-22|L|+2(W-U)\\
+ &\hspace{9mm}{}-12r-Q+B_0+W_R.
+\end{align*}
+Since $2B_0\le12r+Q$ by independence in the rotations and $B_0\le6$ per degree-thirteen site, $48Q+12r-9B_0\ge6Q$. Thus
+\[
+ H=12p+96D_S-42W\ge6Q+4U-W_R .
+\]
+Each page has a cyclic component on each side once $H\ge0$, as checked next. A cyclic component of $P$ facing a nonsingleton component on the other side supplies at least two non-low crossing sites by independence on the facial walk (K, pp. 9--10). Thus $U\ge4$. For $Q=0$ this gives $H\ge16$, otherwise $H\ge18$.
+\newpage
+\titleline{The contradiction and its scope}
+By (1), $|S|=28+(208-\tau)/2+11D_S\ge50$ and $\tau\ge188$, so $D_S\ge2$. The upper bound is
+\[
+ H\le12(n-28)-36D_S-42W\le12(105-28)-72-840=12 .
+\]
+Indeed page 2 gives $W\ge20$. Already $H\ge0$ forces $D_S=2$ and $W=20$, giving $D_P=W-12-D_S=6$. Both sides have at least 16 vertices and in each layer at least $3m-6-6>m-1$ edges on their $m$ sites, justifying the cycle condition on page 18. This contradicts $H\ge16$.
+
+\result{Subject to independent review, a twelve-chromatic biplanar graph would have at least 106 vertices. At order 104 the numerical equality $H=0$ fails. At 105 even the weakened shortcut estimate suffices.}
+
+\sub{Why the same proof does not settle all orders}
+The cut and charging results on pages 1--5 hold at arbitrary order. See also pages 20--21 for two consequences independent of the order of the original graph. Two obstacles remain. The spanning inequality allows $b=0$ from 107 onward at zero deficit. In the other case (2) gives an absolute upper bound of 216 on a lift's potential, but its difference from $\phi$ can grow with $n$. The small-omission and intersection arguments need control of that difference. In particular at order 106 the permitted first potential drops to 56, and a first descent losing one edge could have quotient potential 78. Page 10 no longer excludes it.
+
+Even granting the local hypotheses, the last upper estimate on $H$ grows by twelve per added vertex. A comparison independent of $n$ would have to constrain the size of the omitted side or raise the cost of a cut as that side grows. The checker verifies finite arithmetic and local counts, with no claim to certify those missing implications.
+
+\sub{Audit and reproduction}
+The companion \texttt{verify.py} checks the weights, block recurrence, quotient margins, order ranges and rotation inequalities. It uses no floating point or optional libraries. See the accompanying README for the audit of earlier hypotheses, links to sources and the exact replay commands.
+\newpage
+\titleline{A bound for a single identification}
+\result{\textbf{No bound on the ambient order.} Let $Y$ be critical on $k$ vertices. Suppose splitting one vertex into two nonadjacent sites, assigning each incident edge to exactly one site, gives a biplanar graph $Z$. Then
+\[
+ k\ge38,\qquad k\le88\ \Longrightarrow\ \rho(Y)\le78 .
+\]
+If $k<49$ then both pages of $Z$ are full.}
+
+Indeed $Y$ has no ten-clique, so $\psi=\rho(Y)\le86$. Put $d_Z=6(k+1)-12-e(Z)$. Then $\psi=132-2k+22d_Z$ and $k\ge23$. The proof on pages 9--10 works unchanged for $k\le88$. It starts with four properties, namely criticality, the one-site split with an edge bijection, the order bound and $\psi\ge80$ for contradiction. The designation of one exceptional site comes from the split itself.
+
+For $k\le37$, or for $k\le48$ with $d_Z\ge1$, the potential is at least 58. Hence $58\le\psi\le78$ and $d_Z\le1$. The argument from the interior estimate on page 11 through the contradiction on page 15 excludes precisely this situation. It uses only the two drawings of $Z$, with at most one split low. In particular the exterior of the all-low ten-clique on page 13 lies in $Z$ after both exceptions have been removed, and the ordinary-site arguments on page 15 use only $K_9$ exclusion there. This proves the assertion.
+
+\sub{One usable page}
+In a biplanar graph of any order take a critical subgraph of the quotient by a nonedge, containing the merged vertex. Undo the merge and retain one preimage per edge. If on one page the terminals can be joined through omitted sites, contracting that path on that page makes a planar graph on $k$ sites. The other page still has $k+1$ sites. Thus
+\[
+                  e(Y)\le6k-9,\qquad \rho(Y)\ge198-2k,
+                  \qquad k\ge60 .
+\]
+This improves the one-page bound of 56 in \textit{Vertex Squeeze}, section 2. In particular it holds when a deleted low root has both terminal spokes on one page. We do not assume a route on the other page. For $k<49$ a duplicate or unused edge in the induced lift is impossible, since the retained edges already exhaust the planar budgets.
+\newpage
+\titleline{A cut comparison at arbitrary order}
+Let $G$ be a minimum-order biplanar counterexample with $D=0$, also critical. Suppose some $S$ in (1) has $\Delta(S)\le150$. Choose one of maximum size. We show that for some low $v\in P$ and some permitted pair from page 16, \emph{every} critical choice omits at least one more vertex of $P$ besides $v$.
+
+Indeed $\Delta(S)=2p+22D_S$, so $p\le75$ and $|S|\ge31$ by page 19. Pages 6--7 give $p\ge13$ since (1) comes from K and that count uses just the drop and cut size. Each $P$ site has at most five neighbours in $S$ by maximality.
+
+Suppose every permitted pair admits a choice retaining the rest of $P$. Pages 17--18 from the protection step onward apply. They only use one such choice at a time, and adding up to eight sites still leaves at least two omitted sites. Using $W\ge21$ from pages 22--24 gives the order-independent comparison
+\[
+  18\ge 6\Delta(S)-36D_S-42W=H\ge6Q+4U-W_R\ge0 .
+\]
+Thus $D_S=0$, $W=21$, $D_P=9$. Each layer contains a cycle on either side by $3m-6-9>m-1$ for $m\ge13$. Again $U\ge4$. For $Q\ge1$ equality requires $Q=1$, $U=W_R=4$, impossible since each layer needs two distinct non-low sites. Thus $Q=0$, $U=4$, and the slack beyond $4U$ is at most two.
+
+\sub{A local cost of the triangular face}
+In either layer choose a cyclic component of $P$. Its contact with the triangulated $S$ uses a triangle on the $S$ side, so some vertex $v$ of this component sees two consecutive $S$ neighbours. It must be low since the two non-low sites in this layer each use just one crossing. Also $c_v>0$ since $v$ has a neighbour in its component. For $h=0$ the cycle check on page 18 gives
+\[
+      2f_v+3c_v-(50-10k_v)>4
+\]
+whenever $c_v>0$ and there are consecutive $S$ positions. For $k_v\ge5$ this is immediate. The protection exception on page 17 gives at least twenty counted edges for $k_v=2$, also enough. This costs more than the two units left, a contradiction.
+
+\result{Either all two-sided drops are at least 152, or a maximum-size side of drop at most 150 forces an additional omission for some permitted pair. The argument does not force such a drop or prevent that omission.}
+\newpage
+\titleline{Can twenty crossings suffice?}
+\result{\textbf{Stronger cut lemma.} In the setting of page 2, if both sides have at least three vertices then $w\ge21$. In particular $W+D\ge21$. Thus equality at twenty for the original bound requires a two-vertex side, adjacent lows there, and $D=0$.}
+
+We give a separate proof of the extra step, so the order-105 argument can be checked without it. Suppose $w=20$. As on page 2 both sides have at least eleven vertices. Indeed $p(12-p)>20$ for $3\le p\le9$ and a ten-set misses at least two edges. The four induced drawings have total deficit eight. Each contains a component of order at least three, called large. Choose one main large component in each drawing. Beyond the main one each isolated site costs three, each component of order two costs five and each further large component costs six, by the planar edge bound.
+
+On each page the two main components are adjacent. If there is just one extra nonsingleton it lies on a side whose opposite side has a unique nonsingleton. Singletons are leaves, and two extra nonsingletons already cost ten. Thus all nonsingleton contacts are main pairs or a further component against the opposite main component. A singleton contacts only a large component since its neighbours form a cycle.
+
+\sub{Hall failure with two colours}
+Hall failure is possible only for $j=1,2,10,11$. For $j=2$ or $10$ the twenty crossing occurrences represent precisely a $2$ by $10$ rectangle of distinct colour pairs. Call the two-colour side $P$. Then each site on $S$ has at most two crossing occurrences, including both pages.
+
+In this case $|\partial P|\le10$. Indeed for every nonsingleton contact pair, the walk on the $P$ side accounts for at most its length in distinct $P$ sites. Each step uses a triangle with two $P$ sites and one $S$ site. Their pairs of crossing edges are disjoint. Otherwise one $S$ site would need three crossing occurrences, or the same triangle would be facial on both sides. An isolated $S$ component is impossible by the two-edge limit. Each isolated $P$ component uses at least three further edges. Hence $2|\partial P|\le w$.
+
+Whenever a side has at most ten boundary sites we will use at least three colours on them. In isolation this is easy. Choose a two-edge path with distinct ends on a main facing walk and add the edge between its ends in that face if needed. Such a path exists since the walk has length at least three and cannot just go back and forth along one edge. Colour by minimum order. The three sites form a triangle. Only the one-colour obstructions remain.
+\newpage
+\titleline{Choose the contraction after colouring}
+If both boundaries have size at most ten, enforce the two triangles independently. No colour can see eleven colours. Suppose next that $|\partial S|\le10$ and $|\partial P|\ge11$.
+
+\sub{Only one colour can matter}
+First colour $S$ with three or more boundary colours. Call a colour dangerous if its sites see at least eleven distinct sites of $P$. There can be at most one, since $22>20$. It suffices to arrange that on each page, all crossings of that colour come from a single component of $S$ on that page. We can then keep $P$ and contract that component to one new vertex on each page, discarding the other components of $S$. Use the same vertex name in both drawings, isolated on a page with no such crossing. The smaller graph has an eleven-colouring, and the dangerous colour cannot see the colour of that vertex. This works immediately when $S$ is connected in both pages.
+
+\sub{Two useful observations}
+A fixed colour saves at least $a$ occurrences on a nonsingleton contact with walk lengths $a$ on $S$ and $b$ on $P$. At most $b$ distinct sites are seen there. Saving ten overall rules out danger. The two main contacts save at least six.
+
+If $a=3$ on a large pair, its three $S$ contacts form a triangle. At most one of them can reach $b$ distinct opposite sites. Two such vertices and the third would need $2b+1>b+3$ crossings. Call that site the apex if it exists. To save exactly three a colour must occur at the apex.
+
+For an additional singleton or edge in $S$, move one site $x$ of it into the face of the main component facing the opposite main component. Join $x$ to all the main contacts there by the contraction construction of page 2. This forces a boundary triangle. If there is a second site $y$ of the extra edge, or another singleton in this drawing, join $y$ to $x$ and, when present, the apex. Put $y$ beside that spoke, or attach it as a leaf if there is no apex. This preserves all edges on $S$ and planarity of the page.
+
+\sub{An extra large component in $S$}
+This is the only extra component. The three pairs save at least nine in total. For danger, all three $S$ walks must have length three, each with an apex. Join the two apices on the disconnected page by an edge between components, a planar addition. They now have different colours. In this case the walks already give triangles. If danger was impossible to begin with, just enforce a triangle as on page 22.
+\newpage
+\titleline{The remaining disconnected drawings}
+\sub{An extra edge component in $S$}
+Use the star of page 23 at the endpoint $x$ having more crossings, breaking ties arbitrarily. Write $y$ for its mate. Of their $u\ge5$ crossings the colour of $x$ misses at least two, since both ends have degree at least three in that page. It misses the entire main pair there, saving at least six more, plus three on the other page.
+
+Every other colour saves at least $\lceil u/2\rceil\ge3$ at the edge component. To be dangerous it must occur at $y$ and save exactly three on the main pair on this page. This is impossible by the edge to the apex. A possible further singleton on either page only adds nonnegative savings.
+
+\sub{Only isolated extra sites in $S$}
+With a single such site, use it as the centre of the star on its page. For every colour, the crossings on this page then come from just one $S$ component. With two isolated sites in different drawings of $S$, use a star on each page. The same property holds. In both cases use the contraction of page 23 if needed.
+
+With two in one drawing, use the construction with $x,y$ on page 23. The colour at $x$ misses the main pair and the crossings of $y$, already saving nine on that page. The colour at $y$ misses at least three at $x$ and saves at least four on the main pair by the apex argument. Other colours miss both isolated sites. Adding the other main pair's saving of three leaves no danger.
+
+\sub{Two boundaries of size at least eleven}
+The sum of the boundary sizes is at most twenty plus the number of singletons. Hence there are two, with no other extra components. They cannot both be on the same side. That side would have at most $20-6-6+2=10$ boundary sites, by subtracting the singleton crossings and the two opposite main walk lengths, then including the isolated sites.
+
+Use the star on each side at its own isolated site. For any colour on either side the main pairs save at least six. This rises to nine for the centre's colour, and every other colour saves three more at its own isolated site. In either case the opposite isolated site saves at least two additional occurrences, since it is a single target of at least three crossings. Thus no colour is dangerous. Page 22 already excludes the two-colour obstruction.
+
+\result{Hall's theorem now joins the two colourings in every case. This proves the stronger cut lemma with overlaps counted separately.}
+\label{last}
+\end{document}
