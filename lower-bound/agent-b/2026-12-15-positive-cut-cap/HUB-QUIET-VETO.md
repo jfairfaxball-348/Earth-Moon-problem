@@ -1,0 +1,16 @@
+# A quiet comparison tied to a real input signal
+
+In the **31/159 [81+78]** control, share three actual labels between the 21/99 hub and its detector: quiet-wing guard 12 becomes hub guard 17, quiet-wing guard 11 becomes hub guard 18, and quiet-wing root 0 becomes old hub site 1. The detector's output 3 is isolated on page 1 before the comparison. Its equality to root 1 whenever (17,18) agree follows from the detector's one-cut K6 join C5 obstruction. Add the real page-1 edge from that output to old hub site 15. Now **hub input A active implies (1,15) differs**. This is not an independent veto flag: it is physically the same two guards that cover the old hub. There is a literal previously valid word in which the active input and that old gap agree; the new edge excludes it. The old gap itself is hard on both fixed hub pages.
+
+Two extensions demonstrate different uses of the same geometry:
+
+- **31/161 [82+79]** adds (17,20) on page 0 and (18,19) on page 1. Each can be added to an otherwise isolated B input in its page. The 15 hub partitions reduce to the seven compatible with those two real edges. All seven keep their original exact cut minima, including 0011→3 and 0101→2. Therefore whenever the four guards use at most two hues, at least two old cut pairs must agree. In all cases active A still vetoes gap (1,15).
+- **46/248 [125+123]**, instead of the two cross comparisons, attaches a return arm's quiet inputs at (1,15) and its outgoing gap at the hub's B input (19,20). The page seams are (1,19) and (15,20). Now active A disables even the physical reciprocal return signal of B. Its two feedback identities and the added quiet edge are literal, not an assumed compatibility of gadget drawings. The saved fully inactive word makes all hub and arm cuts different; it is **not a ten-colour graph**.
+
+Neither drawing implies that the comparisons and the reciprocal arm can be added together. The separate controls specify their own checked pages.
+
+## Both conditional vetoes on one actual graph
+
+The **41/217 [110+107]** control opens one more guarded root by omitting the old edges (0,5) and (5,8). A second copy of the same quiet detector can now share old site 12 and hub guard pair (19,20), in addition to the first detector at old site 1. On page 1, the two quiet outputs get real edges to hub sites 15 and 1, respectively. Consequently active A cuts the return (1,15), and active B cuts the return (1,12). In the both-active mode neither of those two virtual signals can support itself, and all of the original 15 exact cut-count minima survive with the two newly omitted edges included in the count: distinct dual activation still requires three equal gaps. For the lower bounds, relax to the 21 old labels and enforce only the two conditional comparisons when they apply; the script independently checks all 198 relevant small restorations. Literal proper words certify the matching upper bounds in the full graph.
+
+This is a single drawing in which the two switch-controlled comparisons are real. It is **not** the 51-site reciprocal fork plus two detectors: neither original return arm can be inserted into the saved 41-site phases without modifying them. The four-distinct dormant state with no old equal gaps still exists.
