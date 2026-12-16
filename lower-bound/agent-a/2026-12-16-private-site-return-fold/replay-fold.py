@@ -61,6 +61,17 @@ def run(src):
  assert [stats[i,0]for i in range(3)]==[116,61,45]
  assert [stats[i,1]for i in range(3)]==[30,20,13]
  assert '0123456' in veto['words']
+ W=load(ROOT/'two-comparison-cover.json');assert len(W)==61
+ all_missing=set(combinations(range(50),2))-(Z[0]|Z[1])
+ for w in W:
+  proper(w,50,Z[0]|Z[1]);assert tuple(w[v]for v in veto['pins'])==tuple(range(7))
+ conflicts=[{e for e in all_missing if w[e[0]]==w[e[1]]}for w in W]
+ for e in conflicts[0]:
+  # If the first word fails, take one added edge e that it violates.
+  # Among all the words that avoid e, no second edge is a common conflict.
+  assert any(e not in c for c in conflicts)
+  assert not set.intersection(*(c for c in conflicts if e not in c))
+ print('VERIFIED: 61 literal words preserve seven distinct hues under any two edge additions.')
  print('VERIFIED: three originally hard comparisons; 116 -> 61 -> 45 partitions; 30 -> 20 -> 13 dormant.')
 
 if __name__=='__main__':

@@ -13,3 +13,7 @@ Both controls have explicit planar rotations, are K8-free (hence contain no K9-m
     python replay-fold.py path/to/2026-12-16-native-fork-guard-spokes
 
 Use A #1503 at [c226cdb](https://github.com/jfairfaxball-348/Earth-Moon-problem/tree/c226cdb5c8f2c0365256fb34fce99fb6150d1ecf/lower-bound/agent-a/2026-12-16-native-fork-guard-spokes). The standard-library checker rebuilds the labelled quotient, checks both face walks and all six subdivisions, and enumerates the colour projection separately on all three full graphs.
+
+## A literal two-comparison budget
+
+In fact no **one or two** additional edges anywhere among the 50 vertices can remove the seven-distinct mode, even without a planarity restriction. The 61 saved words all realize seven distinct terminal hues. Use the first word unless an added edge e conflicts. For each such e, the words satisfying e have no common conflicting second edge. The checker verifies this finite intersection assertion. Any successful additive repair of this exact labelled graph needs at least three edges; this does not restrict vertex identifications, edge replacements, or a different graph.
