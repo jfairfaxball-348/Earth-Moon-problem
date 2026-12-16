@@ -183,7 +183,16 @@ def main():
     sparse.add_argument("target", type=Path)
     double = commands.add_parser("double-apex-budget", help="exact labelled 19-site double-apex colour screen")
     double.add_argument("target", type=Path)
+    coface = commands.add_parser("fixed-coface-budget", help="fixed native charts with at most one old page omission")
+    coface.add_argument("target", type=Path)
     args = parser.parse_args()
+    if args.command == "fixed-coface-budget":
+        import runpy
+        path = (HERE.parents[2] / "lower-bound" / "agent-b" / "2026-12-15-positive-cut-cap" /
+                "screen-fixed-coface-budget.py")
+        screen = runpy.run_path(str(path))["screen"]
+        print(json.dumps(screen(json.loads(args.target.read_text(encoding="utf-8")))))
+        return
     if args.command == "double-apex-budget":
         import runpy
         path = (HERE.parents[2] / "lower-bound" / "agent-b" / "2026-12-15-positive-cut-cap" /
