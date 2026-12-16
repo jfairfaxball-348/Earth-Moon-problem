@@ -1,0 +1,120 @@
+{
+ "note": "Discovery campaigns the hourly check-in watches. Owner split, 15 Dec 2026: 8 of 16 logical CPUs for discovery, 8 for the queue solver.",
+ "python": "C:/Earth-Moon-problem/.venv/Scripts/python.exe",
+ "engine": "C:/Earth-Moon-problem/artifacts/tmp/intake-worktree/tools/earth_moon_discovery.py",
+ "cwd": "C:/Earth-Moon-problem/artifacts/tmp/intake-worktree",
+ "workers_allowed": 8,
+ "campaigns": [
+  {
+   "name": "c9-seeded",
+   "purpose": "nine colours (the real target): floor and seeded evolution from 12 diverse harvested nine-chromatic seeds",
+   "home": "C:/Earth-Moon-problem/artifacts/tmp/earth-moon-discovery/c9-seeded-20261215",
+   "hours": 24,
+   "seed": 61,
+   "argv": [
+    "run",
+    "{home}",
+    "--colours",
+    "9",
+    "--workers",
+    "4",
+    "--lineages",
+    "24",
+    "--orders",
+    "0",
+    "--strategies",
+    "floor,seeded",
+    "--sources",
+    "diverse:12",
+    "--seeds",
+    "C:/Earth-Moon-problem/artifacts/tmp/earth-moon-discovery/seeds2/seeds.json",
+    "--lineage-seconds",
+    "14400",
+    "--hours",
+    "24",
+    "--seed",
+    "{seed}",
+    "--drat-trim",
+    "C:/Earth-Moon-problem/artifacts/tmp/earth-moon-offline/drat-trim.exe",
+    "--detach"
+   ]
+  },
+  {
+   "name": "c9-random",
+   "purpose": "nine colours (the real target): floor and hybrid from random starts at orders 24, 32 and 48",
+   "home": "C:/Earth-Moon-problem/artifacts/tmp/earth-moon-discovery/c9-random-20261215",
+   "hours": 24,
+   "seed": 62,
+   "argv": [
+    "run",
+    "{home}",
+    "--colours",
+    "9",
+    "--workers",
+    "2",
+    "--lineages",
+    "12",
+    "--orders",
+    "24,32,48",
+    "--strategies",
+    "floor,hybrid",
+    "--sources",
+    "random",
+    "--lineage-seconds",
+    "14400",
+    "--hours",
+    "24",
+    "--seed",
+    "{seed}",
+    "--drat-trim",
+    "C:/Earth-Moon-problem/artifacts/tmp/earth-moon-offline/drat-trim.exe",
+    "--detach"
+   ],
+   "paused": "15 Dec 2026 ~19:00 UTC: stopped to give its 2 workers to the synthesis-redesign experiments (owner asked for the redesign to start now); discovery stays at 8 workers in total"
+  },
+  {
+   "name": "c8-control",
+   "purpose": "harder eight-colour control: colouring-guided strategies only (no weighted independence) at orders 20-28, each lineage stops at its first certificate",
+   "home": "C:/Earth-Moon-problem/artifacts/tmp/earth-moon-discovery/c8-control-20261215",
+   "hours": 24,
+   "seed": 63,
+   "argv": [
+    "bench",
+    "{home}",
+    "--colours",
+    "8",
+    "--workers",
+    "2",
+    "--lineages",
+    "12",
+    "--orders",
+    "20,24,28",
+    "--strategies",
+    "floor,core",
+    "--sources",
+    "random",
+    "--lineage-seconds",
+    "14400",
+    "--hours",
+    "24",
+    "--seed",
+    "{seed}",
+    "--drat-trim",
+    "C:/Earth-Moon-problem/artifacts/tmp/earth-moon-offline/drat-trim.exe",
+    "--detach"
+   ]
+  }
+ ],
+ "synthesis": [
+  {
+   "name": "synth-hard-random",
+   "purpose": "hard eight-colour control from scratch: random point sets at 20 vertices, minimum degree 8, 2-fold constraint (chi_f <= 8)",
+   "home": "C:/Earth-Moon-problem/artifacts/tmp/earth-moon-discovery/synth/synth-hard-random-20261215"
+  },
+  {
+   "name": "synth-hard-seeded",
+   "purpose": "hard eight-colour control: large-neighbourhood repair around the 36 beyond-fractional seeds (n <= 30), each seed's own edge set excluded, 2-fold constraint (chi_f <= 8), edge-minimal cores excluded",
+   "home": "C:/Earth-Moon-problem/artifacts/tmp/earth-moon-discovery/synth/synth-hard-seeded-20261215-c"
+  }
+ ]
+}

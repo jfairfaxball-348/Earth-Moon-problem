@@ -13,6 +13,8 @@ Updated 16 December 2026, 08:45 UTC.
 | All | 0 | 1109 | 22 | 343 | 311 |
 <!-- /counts -->
 
+**Paused.** The owner paused the solver at 09:10 UTC on 16 December 2026. The table above is final until it restarts, and new posts are not being searched. See [tools/solver-ops](../../../tools/solver-ops/README.md) for how to restart it.
+
 ## Looking up a design
 
 Search `verdicts.jsonl` for the path of your file, the fence number, or the labelled hash (SHA-256 of `[n, sorted edges]` as compact JSON). Isomorphic copies share a row, so also look at `origins`.

@@ -1,0 +1,7634 @@
+{
+ "computed_utc": "2026-12-15",
+ "tool": "tools/fractional_chromatic.py (exact, with certificates; limit 3000 maximal independent sets)",
+ "scope": "every harvested seed with n <= 37, in order of n; status of each seed as recorded by its source: not 8-colourable (re-checked by SAT without a replayed proof)",
+ "seeds": [
+  {
+   "id": "S210",
+   "source": "lower-bound/agent-b/2026-12-10-positive-pair-apertures/certificate.json#9",
+   "n": 11,
+   "m": 50,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-direct-rolling-rank9/donors.json",
+    "lower-bound/agent-b/2026-12-12-opposite-rank8-halo/graphs.json",
+    "lower-bound/agent-b/2026-12-12-thin-critical-rank9/certificate.json",
+    "research/ai-agent-b/2026-12-06-alternating-page-forest-carriers/parent-isolated-bank.json",
+    "research/ai-agent-b/2026-12-06-compact-rim-connectivity/bank-control.json",
+    "research/ai-agent-b/2026-12-06-constructive-promoted-ports/parent-isolated-bank.json",
+    "research/ai-agent-b/2026-12-06-eleven-label-nine-critical-control/control.json",
+    "research/ai-agent-b/2026-12-07-literal-hajos-palette-bridges/sources.json",
+    "research/ai-agent-b/2026-12-07-odd-marker-palette-edge/source-sulanke.json",
+    "validation/S003/splits/sulanke.split.json",
+    "validation/S007/strong_controls.json",
+    "validation/S008/strong_controls.json",
+    "validation/S009/pinned_positive_inputs.json",
+    "validation/S009/strong_controls.json",
+    "validation/S041/P3_BIPLANARITY.json",
+    "validation/sulanke.json"
+   ]
+  },
+  {
+   "id": "S018",
+   "source": "lower-bound/agent-b/2026-12-09-native-guard-hall/certificate.json#0",
+   "n": 12,
+   "m": 59,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-09-residual-palette-readers/certificate.json",
+    "lower-bound/agent-b/2026-12-09-thin-dual-watchers/certificate.json",
+    "lower-bound/agent-b/2026-12-11-native-selector-hajo-dock/ghost.json",
+    "lower-bound/agent-b/2026-12-11-quiet-matching-switch/charts.json",
+    "lower-bound/agent-b/2026-12-11-selector-private-return-dichotomy/certificate.json",
+    "lower-bound/agent-b/2026-12-12-cut-side-ore-apex/native-cut-cap.json",
+    "lower-bound/agent-b/2026-12-12-hybrid-folded-tail-twist/graphs.json",
+    "lower-bound/agent-b/2026-12-12-hybrid-repaired-hub-seam/native-spoke-cut-wing.json",
+    "lower-bound/agent-b/2026-12-12-rolling-hinge-donors/native-binary.json",
+    "lower-bound/agent-b/mixed-arity-flag-network/graph.json",
+    "lower-bound/agent-b/switch-ring-geometry/switch-12-59-control.json",
+    "research/ai-agent-b/2026-12-06-alternating-page-forest-carriers/parent-compact-or.json",
+    "research/ai-agent-b/2026-12-06-compact-nine-colour-control/control.json",
+    "research/ai-agent-b/2026-12-06-constructive-promoted-ports/parent-compact-or.json",
+    "research/ai-agent-b/2026-12-07-backbone-apertures-and-ore-windows/pole-rim-backbone.json"
+   ]
+  },
+  {
+   "id": "S085",
+   "source": "lower-bound/agent-b/2026-12-10-embedded-donor-readers/certificate.json#0",
+   "n": 12,
+   "m": 58,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-11-four-real-sites-and-shared-output/certificate.json",
+    "lower-bound/agent-b/2026-12-11-quiet-matching-switch/charts.json",
+    "lower-bound/agent-b/2026-12-12-all-triangle-returns/graphs.json",
+    "lower-bound/agent-b/2026-12-12-sealed-star-returns/graph.json",
+    "lower-bound/agent-b/2026-12-13-Moser-four-port-return/target.json",
+    "lower-bound/agent-b/native-unpinned-ordinary-gate-choices/graph.json"
+   ]
+  },
+  {
+   "id": "S129",
+   "source": "lower-bound/agent-b/2026-12-10-hard-quiet-nonclique/certificate.json#2",
+   "n": 12,
+   "m": 56,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-11-critical-split-donor/drawings.json",
+    "lower-bound/agent-b/2026-12-11-five-anchor-rank9/charts.json",
+    "research/ai-agent-b/2026-12-07-diamond-palette-donor/donor-12.json"
+   ]
+  },
+  {
+   "id": "S170",
+   "source": "lower-bound/agent-b/2026-12-10-opposed-rim-caps/switch-1257.json",
+   "n": 12,
+   "m": 57,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": []
+  },
+  {
+   "id": "S228",
+   "source": "lower-bound/agent-b/2026-12-10-shared-path-palette-clamp/certificate.json#0",
+   "n": 12,
+   "m": 53,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": []
+  },
+  {
+   "id": "S229",
+   "source": "lower-bound/agent-b/2026-12-10-shared-path-palette-clamp/certificate.json#1",
+   "n": 12,
+   "m": 58,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-10-shared-path-palette-clamp/certificate.json",
+    "lower-bound/agent-b/2026-12-12-unsealed-return-circuit/graphs.json",
+    "lower-bound/agent-b/2026-12-12-unsealed-return-circuit/graphs.json",
+    "lower-bound/agent-b/2026-12-12-unsealed-return-circuit/graphs.json",
+    "lower-bound/agent-b/2026-12-13-native-three-way-moser-selector/cert.json",
+    "lower-bound/agent-b/2026-12-13-three-role-list-capacity/native-A-three-site.json",
+    "lower-bound/agent-b/native-unpinned-ordinary-gate-choices/graph.json"
+   ]
+  },
+  {
+   "id": "S381",
+   "source": "lower-bound/agent-b/2026-12-11-five-anchor-rank9/charts.json#1",
+   "n": 12,
+   "m": 57,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-alternating-noncritical-rim-chain/graphs.json"
+   ]
+  },
+  {
+   "id": "S451",
+   "source": "lower-bound/agent-b/2026-12-11-quiet-matching-switch/charts.json#1",
+   "n": 12,
+   "m": 56,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/native-probe-isolated-six/graph.json"
+   ]
+  },
+  {
+   "id": "S452",
+   "source": "lower-bound/agent-b/2026-12-11-quiet-matching-switch/charts.json#3",
+   "n": 12,
+   "m": 58,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S876",
+   "source": "lower-bound/agent-b/native-open-four-selector/graph.json",
+   "n": 12,
+   "m": 57,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": [
+    "lower-bound/agent-b/native-unpinned-ordinary-gate-choices/graph.json"
+   ]
+  },
+  {
+   "id": "S883",
+   "source": "lower-bound/agent-b/native-probe-isolated-six/graph.json#1",
+   "n": 12,
+   "m": 55,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S1177",
+   "source": "research/ai-agent-b/2026-12-08-batch-a-profile-stars-real-holes-through-one-donor/profile-216-1273.json",
+   "n": 12,
+   "m": 57,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "research/ai-agent-b/2026-12-08-batch-four-real-gaps-at-one-original-tip/exact-63-364.json",
+    "research/ai-agent-b/2026-12-08-design-native-frames-around-actual-cut-profiles/native-profile-frames.json",
+    "research/ai-agent-b/2026-12-08-design-native-frames-around-actual-cut-profiles/native-profile-frames.json",
+    "research/ai-agent-b/2026-12-08-design-native-frames-around-actual-cut-profiles/native-profile-frames.json",
+    "research/ai-agent-b/2026-12-08-design-native-frames-around-actual-cut-profiles/native-profile-frames.json"
+   ]
+  },
+  {
+   "id": "S021",
+   "source": "lower-bound/agent-b/2026-12-09-ore-pentagon-selector/certificate.json#1",
+   "n": 13,
+   "m": 65,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S069",
+   "source": "lower-bound/agent-b/2026-12-10-conditional-mark-forks/certificate.json#0",
+   "n": 13,
+   "m": 65,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S083",
+   "source": "lower-bound/agent-b/2026-12-10-distributed-palette-hall/target-3.json",
+   "n": 13,
+   "m": 57,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-10-opposed-rim-caps/target-19102.json",
+    "lower-bound/agent-b/2026-12-10-opposed-rim-caps/triangle-1357.json"
+   ]
+  },
+  {
+   "id": "S084",
+   "source": "lower-bound/agent-b/2026-12-10-distributed-palette-hall/target-30.json",
+   "n": 13,
+   "m": 66,
+   "chi_f": "26/3",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-10-distributed-palette-hall/target-35.json",
+    "lower-bound/agent-b/2026-12-10-distributed-palette-hall/target-36.json"
+   ]
+  },
+  {
+   "id": "S109",
+   "source": "lower-bound/agent-b/2026-12-10-grouped-wide-reserve/certificate.json#0",
+   "n": 13,
+   "m": 62,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-11-critical-split-donor/drawings.json",
+    "lower-bound/agent-b/2026-12-11-critical-split-donor/drawings.json",
+    "lower-bound/agent-b/2026-12-11-four-anchor-plural-omissions/charts.json"
+   ]
+  },
+  {
+   "id": "S110",
+   "source": "lower-bound/agent-b/2026-12-10-grouped-wide-reserve/certificate.json#1",
+   "n": 13,
+   "m": 61,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-11-critical-split-donor/drawings.json",
+    "lower-bound/agent-b/2026-12-11-four-anchor-plural-omissions/charts.json",
+    "lower-bound/agent-b/2026-12-12-four-pad-critical-five/graphs.json"
+   ]
+  },
+  {
+   "id": "S111",
+   "source": "lower-bound/agent-b/2026-12-10-grouped-wide-reserve/certificate.json#2",
+   "n": 13,
+   "m": 63,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": []
+  },
+  {
+   "id": "S128",
+   "source": "lower-bound/agent-b/2026-12-10-guarded-palette-shared-pivot/certificate.json#4",
+   "n": 13,
+   "m": 59,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S144",
+   "source": "lower-bound/agent-b/2026-12-10-moser-named-borrow/certificate.json#0",
+   "n": 13,
+   "m": 63,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S145",
+   "source": "lower-bound/agent-b/2026-12-10-moser-named-borrow/certificate.json#1",
+   "n": 13,
+   "m": 63,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S146",
+   "source": "lower-bound/agent-b/2026-12-10-moser-named-borrow/certificate.json#2",
+   "n": 13,
+   "m": 64,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S172",
+   "source": "lower-bound/agent-b/2026-12-10-opposed-rim-caps/triangle-1366.json",
+   "n": 13,
+   "m": 66,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": []
+  },
+  {
+   "id": "S204",
+   "source": "lower-bound/agent-b/2026-12-10-path-gap-hit-banks/certificate.json#1",
+   "n": 13,
+   "m": 63,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S205",
+   "source": "lower-bound/agent-b/2026-12-10-path-gap-hit-banks/certificate.json#2",
+   "n": 13,
+   "m": 63,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S230",
+   "source": "lower-bound/agent-b/2026-12-10-shared-path-palette-clamp/certificate.json#3",
+   "n": 13,
+   "m": 64,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S231",
+   "source": "lower-bound/agent-b/2026-12-10-shared-path-palette-clamp/certificate.json#4",
+   "n": 13,
+   "m": 65,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": []
+  },
+  {
+   "id": "S232",
+   "source": "lower-bound/agent-b/2026-12-10-shared-path-palette-clamp/certificate.json#5",
+   "n": 13,
+   "m": 59,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S234",
+   "source": "lower-bound/agent-b/2026-12-10-shared-readout-thin-Hall/certificate.json",
+   "n": 13,
+   "m": 63,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": []
+  },
+  {
+   "id": "S235",
+   "source": "lower-bound/agent-b/2026-12-10-shared-reserve-positive-or/certificate.json#0",
+   "n": 13,
+   "m": 54,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S236",
+   "source": "lower-bound/agent-b/2026-12-10-shared-reserve-positive-or/certificate.json#1",
+   "n": 13,
+   "m": 66,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-10-shared-reserve-positive-or/certificate.json",
+    "lower-bound/agent-b/2026-12-10-shared-reserve-positive-or/certificate.json",
+    "lower-bound/agent-b/2026-12-13-native-positive-moser-slots/cert.json"
+   ]
+  },
+  {
+   "id": "S276",
+   "source": "lower-bound/agent-b/2026-12-10-split-authority-virtual-rainbows/certificate.json#0",
+   "n": 13,
+   "m": 62,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "research/ai-agent-b/2026-12-07-one-guard-inequality-and-probe-ready-q-growth/actual-fully-covered-Q-growth-unit-13-62.json"
+   ]
+  },
+  {
+   "id": "S277",
+   "source": "lower-bound/agent-b/2026-12-10-split-authority-virtual-rainbows/certificate.json#1",
+   "n": 13,
+   "m": 62,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-far-end-relay-reserves/graphs.json",
+    "lower-bound/agent-b/2026-12-12-open-relay-separator/graphs.json",
+    "lower-bound/agent-b/2026-12-12-sparse-aligned-demand/rooted.json",
+    "lower-bound/agent-b/2026-12-12-sparse-aligned-demand/rooted.json"
+   ]
+  },
+  {
+   "id": "S278",
+   "source": "lower-bound/agent-b/2026-12-10-split-authority-virtual-rainbows/certificate.json#2",
+   "n": 13,
+   "m": 62,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-far-end-relay-reserves/graphs.json",
+    "lower-bound/agent-b/2026-12-12-open-relay-separator/graphs.json"
+   ]
+  },
+  {
+   "id": "S314",
+   "source": "lower-bound/agent-b/2026-12-10-wide-reserve-nor/certificate.json#0",
+   "n": 13,
+   "m": 64,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-10-wide-reserve-nor/certificate.json"
+   ]
+  },
+  {
+   "id": "S315",
+   "source": "lower-bound/agent-b/2026-12-10-wide-reserve-nor/certificate.json#1",
+   "n": 13,
+   "m": 65,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S341",
+   "source": "lower-bound/agent-b/2026-12-11-cloneable-grouped-row-capacity/certificate.json#0",
+   "n": 13,
+   "m": 60,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S344",
+   "source": "lower-bound/agent-b/2026-12-11-common-isolate-and-path-switch/native-path-cap.json",
+   "n": 13,
+   "m": 66,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S349",
+   "source": "lower-bound/agent-b/2026-12-11-conditional-copy-weld/drawings.json#0",
+   "n": 13,
+   "m": 59,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S353",
+   "source": "lower-bound/agent-b/2026-12-11-coupled-capacity-cut/binary-source.json",
+   "n": 13,
+   "m": 62,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-11-native-two-hue-selector/certificate.json",
+    "lower-bound/agent-b/2026-12-11-palette-binary-splices/binary-source.json"
+   ]
+  },
+  {
+   "id": "S360",
+   "source": "lower-bound/agent-b/2026-12-11-critical-split-donor/drawings.json#1",
+   "n": 13,
+   "m": 62,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": []
+  },
+  {
+   "id": "S361",
+   "source": "lower-bound/agent-b/2026-12-11-critical-split-donor/drawings.json#3",
+   "n": 13,
+   "m": 62,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": []
+  },
+  {
+   "id": "S362",
+   "source": "lower-bound/agent-b/2026-12-11-critical-split-donor/drawings.json#4",
+   "n": 13,
+   "m": 61,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-11-four-anchor-plural-omissions/charts.json"
+   ]
+  },
+  {
+   "id": "S382",
+   "source": "lower-bound/agent-b/2026-12-11-five-anchor-rank9/receiver.json",
+   "n": 13,
+   "m": 64,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": []
+  },
+  {
+   "id": "S468",
+   "source": "lower-bound/agent-b/2026-12-11-shared-shield-cover/certificate.json#0",
+   "n": 13,
+   "m": 63,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": []
+  },
+  {
+   "id": "S482",
+   "source": "lower-bound/agent-b/2026-12-11-sparse-split-ended-ore-chains/certificate.json#8",
+   "n": 13,
+   "m": 63,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-two-layer-pinned-inequality/certificate.json",
+    "lower-bound/agent-b/2026-12-12-two-layer-pinned-inequality/certificate.json"
+   ]
+  },
+  {
+   "id": "S483",
+   "source": "lower-bound/agent-b/2026-12-11-split-apex-forest-lift/certificate.json",
+   "n": 13,
+   "m": 61,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S484",
+   "source": "lower-bound/agent-b/2026-12-11-sulanke-private-return-and-overlap/certificate.json#0",
+   "n": 13,
+   "m": 60,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "research/ai-agent-b/2026-12-08-overlap-a-real-private-seat-in-As-reserve-panels/single-panel-13-60.json"
+   ]
+  },
+  {
+   "id": "S519",
+   "source": "lower-bound/agent-b/2026-12-12-bare-seven-hue-cores/cores.json",
+   "n": 13,
+   "m": 61,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S634",
+   "source": "lower-bound/agent-b/2026-12-12-pinned-inequality-fold/certificate.json#0",
+   "n": 13,
+   "m": 64,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-pinned-inequality-fold/certificate.json"
+   ]
+  },
+  {
+   "id": "S639",
+   "source": "lower-bound/agent-b/2026-12-12-ranked-return-clients/graphs.json#3",
+   "n": 13,
+   "m": 62,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S660",
+   "source": "lower-bound/agent-b/2026-12-12-shared-reserve-reader/certificate.json#0",
+   "n": 13,
+   "m": 59,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S661",
+   "source": "lower-bound/agent-b/2026-12-12-shared-reserve-reader/certificate.json#1",
+   "n": 13,
+   "m": 59,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-shared-reserve-reader/certificate.json"
+   ]
+  },
+  {
+   "id": "S671",
+   "source": "lower-bound/agent-b/2026-12-12-six-pin-native-return/graphs.json#0",
+   "n": 13,
+   "m": 65,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-six-pin-native-return/graphs.json"
+   ]
+  },
+  {
+   "id": "S712",
+   "source": "lower-bound/agent-b/2026-12-12-two-layer-pinned-inequality/certificate.json#2",
+   "n": 13,
+   "m": 62,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-two-layer-pinned-inequality/certificate.json"
+   ]
+  },
+  {
+   "id": "S713",
+   "source": "lower-bound/agent-b/2026-12-12-two-layer-pinned-inequality/certificate.json#4",
+   "n": 13,
+   "m": 61,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-two-layer-pinned-inequality/certificate.json"
+   ]
+  },
+  {
+   "id": "S718",
+   "source": "lower-bound/agent-b/2026-12-12-wagner-leaf-selector/certificate.json#0",
+   "n": 13,
+   "m": 66,
+   "chi_f": "9",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-13-native-reciprocal-match-transfer/cert.json",
+    "lower-bound/agent-b/2026-12-13-pinned-palette-orbits/examples.json",
+    "lower-bound/agent-b/2026-12-13-quiet-reciprocal-triggers/cert.json",
+    "lower-bound/agent-b/native-small-spare-comparators/graphs.json",
+    "lower-bound/agent-b/native-weight-support-compression/graphs.json"
+   ]
+  },
+  {
+   "id": "S719",
+   "source": "lower-bound/agent-b/2026-12-12-wagner-leaf-selector/certificate.json#1",
+   "n": 13,
+   "m": 64,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S726",
+   "source": "lower-bound/agent-b/2026-12-13-native-positive-moser-slots/cert.json#1",
+   "n": 13,
+   "m": 66,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": []
+  },
+  {
+   "id": "S776",
+   "source": "lower-bound/agent-b/2026-12-14-native-cross-palette-relay/graph.json",
+   "n": 13,
+   "m": 61,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S784",
+   "source": "lower-bound/agent-b/2026-12-14-native-relay-composition/narrow.json",
+   "n": 13,
+   "m": 65,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S795",
+   "source": "lower-bound/agent-b/2026-12-14-split-rim-guard-prism/double-guard.json",
+   "n": 13,
+   "m": 62,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S797",
+   "source": "lower-bound/agent-b/2026-12-14-split-rim-guard-prism/wire.json",
+   "n": 13,
+   "m": 61,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S805",
+   "source": "lower-bound/agent-b/compact-guard-openings-and-native-scalar-rail/graph.json#0",
+   "n": 13,
+   "m": 60,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S806",
+   "source": "lower-bound/agent-b/compact-guard-openings-and-native-scalar-rail/graph.json#1",
+   "n": 13,
+   "m": 60,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S904",
+   "source": "lower-bound/agent-b/native-two-unpinned-colour-drivers/graph.json#0",
+   "n": 13,
+   "m": 65,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": []
+  },
+  {
+   "id": "S980",
+   "source": "research/ai-agent-b/2026-12-06-unconditional-virtual-distinction/double-clone.json",
+   "n": 13,
+   "m": 61,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S981",
+   "source": "research/ai-agent-b/2026-12-06-unconditional-virtual-distinction/one-sided.json",
+   "n": 13,
+   "m": 61,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "research/ai-agent-b/2026-12-08-native-13-61-pentagon-inequality-with-real-input-edge/actual-13-61.json"
+   ]
+  },
+  {
+   "id": "S1073",
+   "source": "research/ai-agent-b/2026-12-07-literal-hybrid-rim-donors/donor-1.json",
+   "n": 13,
+   "m": 65,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "research/ai-agent-b/2026-12-07-literal-hybrid-rim-donors/donor-12.json",
+    "research/ai-agent-b/2026-12-07-literal-hybrid-rim-donors/donor-2.json",
+    "research/ai-agent-b/2026-12-07-literal-hybrid-rim-donors/donor-20.json",
+    "research/ai-agent-b/2026-12-07-literal-hybrid-rim-donors/donor-24.json",
+    "research/ai-agent-b/2026-12-07-literal-hybrid-rim-donors/donor-4.json"
+   ]
+  },
+  {
+   "id": "S1124",
+   "source": "research/ai-agent-b/2026-12-07-rim-offset-donor-routing/a-crossed-donor-lift.json",
+   "n": 13,
+   "m": 60,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S028",
+   "source": "lower-bound/agent-b/2026-12-09-quiet-nand-fan-in/certificate.json#2",
+   "n": 14,
+   "m": 61,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-10-folded-star-common-root-fans/certificate.json"
+   ]
+  },
+  {
+   "id": "S086",
+   "source": "lower-bound/agent-b/2026-12-10-embedded-donor-readers/certificate.json#1",
+   "n": 14,
+   "m": 70,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S112",
+   "source": "lower-bound/agent-b/2026-12-10-grouped-wide-reserve/certificate.json#3",
+   "n": 14,
+   "m": 65,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": [
+    "research/ai-agent-b/2026-12-07-draw-the-six-ore-donor/literal-14-65.json"
+   ]
+  },
+  {
+   "id": "S126",
+   "source": "lower-bound/agent-b/2026-12-10-guarded-palette-shared-pivot/certificate.json#2",
+   "n": 14,
+   "m": 60,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S127",
+   "source": "lower-bound/agent-b/2026-12-10-guarded-palette-shared-pivot/certificate.json#3",
+   "n": 14,
+   "m": 59,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S147",
+   "source": "lower-bound/agent-b/2026-12-10-moser-named-borrow/certificate.json#3",
+   "n": 14,
+   "m": 71,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-10-moser-named-borrow/certificate.json"
+   ]
+  },
+  {
+   "id": "S148",
+   "source": "lower-bound/agent-b/2026-12-10-moser-named-borrow/certificate.json#5",
+   "n": 14,
+   "m": 71,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-10-moser-named-borrow/certificate.json"
+   ]
+  },
+  {
+   "id": "S149",
+   "source": "lower-bound/agent-b/2026-12-10-moser-named-borrow/certificate.json#6",
+   "n": 14,
+   "m": 71,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S150",
+   "source": "lower-bound/agent-b/2026-12-10-moser-named-borrow/certificate.json#8",
+   "n": 14,
+   "m": 71,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S169",
+   "source": "lower-bound/agent-b/2026-12-10-nested-spare-export-veto/certificate.json",
+   "n": 14,
+   "m": 69,
+   "chi_f": "26/3",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S233",
+   "source": "lower-bound/agent-b/2026-12-10-shared-path-palette-clamp/certificate.json#12",
+   "n": 14,
+   "m": 72,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-10-shared-path-palette-clamp/certificate.json",
+    "lower-bound/agent-b/2026-12-10-shared-path-palette-clamp/certificate.json",
+    "lower-bound/agent-b/2026-12-10-shared-path-palette-clamp/certificate.json",
+    "lower-bound/agent-b/2026-12-10-shared-path-palette-clamp/certificate.json",
+    "lower-bound/agent-b/2026-12-10-shared-path-palette-clamp/certificate.json"
+   ]
+  },
+  {
+   "id": "S237",
+   "source": "lower-bound/agent-b/2026-12-10-shared-small-hall-marker/certificate.json#0",
+   "n": 14,
+   "m": 66,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": []
+  },
+  {
+   "id": "S279",
+   "source": "lower-bound/agent-b/2026-12-10-split-authority-virtual-rainbows/certificate.json#3",
+   "n": 14,
+   "m": 69,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S280",
+   "source": "lower-bound/agent-b/2026-12-10-split-authority-virtual-rainbows/certificate.json#4",
+   "n": 14,
+   "m": 66,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-10-split-authority-virtual-rainbows/certificate.json"
+   ]
+  },
+  {
+   "id": "S299",
+   "source": "lower-bound/agent-b/2026-12-10-three-named-shortcut/certificate.json#0",
+   "n": 14,
+   "m": 64,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-native-double-rank-mouth/certificates.json",
+    "lower-bound/agent-b/2026-12-12-native-double-rank-mouth/certificates.json",
+    "lower-bound/agent-b/2026-12-12-native-double-rank-mouth/certificates.json"
+   ]
+  },
+  {
+   "id": "S300",
+   "source": "lower-bound/agent-b/2026-12-10-three-named-shortcut/certificate.json#1",
+   "n": 14,
+   "m": 65,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S377",
+   "source": "lower-bound/agent-b/2026-12-11-effective-native-pockets/drawings.json#0",
+   "n": 14,
+   "m": 65,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-11-effective-native-pockets/drawings.json"
+   ]
+  },
+  {
+   "id": "S395",
+   "source": "lower-bound/agent-b/2026-12-11-independent-triangle-anchors/certificate.json#0",
+   "n": 14,
+   "m": 72,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S432",
+   "source": "lower-bound/agent-b/2026-12-11-open-shared-copy-conflicts/certificate.json#0",
+   "n": 14,
+   "m": 67,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-11-seven-detector-copy-capacity/certificate.json"
+   ]
+  },
+  {
+   "id": "S439",
+   "source": "lower-bound/agent-b/2026-12-11-paired-singleton-receivers/receivers.json#0",
+   "n": 14,
+   "m": 71,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": []
+  },
+  {
+   "id": "S440",
+   "source": "lower-bound/agent-b/2026-12-11-paired-singleton-receivers/receivers.json#1",
+   "n": 14,
+   "m": 71,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": []
+  },
+  {
+   "id": "S441",
+   "source": "lower-bound/agent-b/2026-12-11-paired-singleton-receivers/receivers.json#2",
+   "n": 14,
+   "m": 69,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": []
+  },
+  {
+   "id": "S553",
+   "source": "lower-bound/agent-b/2026-12-12-fractional-signed-relay/certificates.json#3",
+   "n": 14,
+   "m": 72,
+   "chi_f": "9",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-13-native-reciprocal-match-transfer/cert.json",
+    "lower-bound/agent-b/2026-12-13-quiet-reciprocal-triggers/cert.json",
+    "lower-bound/agent-b/native-small-spare-comparators/graphs.json"
+   ]
+  },
+  {
+   "id": "S611",
+   "source": "lower-bound/agent-b/2026-12-12-native-double-rank-mouth/certificates.json#3",
+   "n": 14,
+   "m": 66,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "research/ai-agent-b/2026-12-07-spare-capacity-star/lighter-star.json"
+   ]
+  },
+  {
+   "id": "S638",
+   "source": "lower-bound/agent-b/2026-12-12-quiet-readout-comparison/certificate.json#0",
+   "n": 14,
+   "m": 69,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-quiet-readout-comparison/certificate.json",
+    "lower-bound/agent-b/2026-12-12-quiet-readout-comparison/certificate.json"
+   ]
+  },
+  {
+   "id": "S643",
+   "source": "lower-bound/agent-b/2026-12-12-real-spare-bank-overlap/distinct.json",
+   "n": 14,
+   "m": 70,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S645",
+   "source": "lower-bound/agent-b/2026-12-12-real-spare-bank-overlap/graphs.json#1",
+   "n": 14,
+   "m": 68,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S666",
+   "source": "lower-bound/agent-b/2026-12-12-shared-seam-inequality-fan/graphs.json#0",
+   "n": 14,
+   "m": 65,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-shared-seam-inequality-fan/graphs.json"
+   ]
+  },
+  {
+   "id": "S715",
+   "source": "lower-bound/agent-b/2026-12-12-two-pivot-shared-alias/graphs.json#0",
+   "n": 14,
+   "m": 67,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S716",
+   "source": "lower-bound/agent-b/2026-12-12-two-pivot-shared-alias/graphs.json#1",
+   "n": 14,
+   "m": 66,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S736",
+   "source": "lower-bound/agent-b/2026-12-13-quiet-reciprocal-triggers/cert.json#11",
+   "n": 14,
+   "m": 67,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-13-quiet-reciprocal-triggers/cert.json"
+   ]
+  },
+  {
+   "id": "S737",
+   "source": "lower-bound/agent-b/2026-12-13-quiet-reciprocal-triggers/cert.json#12",
+   "n": 14,
+   "m": 67,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-13-quiet-reciprocal-triggers/cert.json"
+   ]
+  },
+  {
+   "id": "S738",
+   "source": "lower-bound/agent-b/2026-12-13-quiet-reciprocal-triggers/cert.json#13",
+   "n": 14,
+   "m": 67,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S739",
+   "source": "lower-bound/agent-b/2026-12-13-quiet-reciprocal-triggers/cert.json#14",
+   "n": 14,
+   "m": 67,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S740",
+   "source": "lower-bound/agent-b/2026-12-13-quiet-reciprocal-triggers/cert.json#15",
+   "n": 14,
+   "m": 67,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S741",
+   "source": "lower-bound/agent-b/2026-12-13-quiet-reciprocal-triggers/cert.json#16",
+   "n": 14,
+   "m": 67,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S749",
+   "source": "lower-bound/agent-b/2026-12-13-real-moser-guard-reserve/reserve.json",
+   "n": 14,
+   "m": 70,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S807",
+   "source": "lower-bound/agent-b/compact-guard-openings-and-native-scalar-rail/graph.json#2",
+   "n": 14,
+   "m": 61,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S892",
+   "source": "lower-bound/agent-b/native-singleton-flag-interfaces/graph.json#0",
+   "n": 14,
+   "m": 63,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "lower-bound/agent-b/native-singleton-flag-interfaces/graph.json",
+    "lower-bound/agent-b/native-singleton-flag-interfaces/graph.json",
+    "lower-bound/agent-b/native-singleton-flag-interfaces/graph.json"
+   ]
+  },
+  {
+   "id": "S893",
+   "source": "lower-bound/agent-b/native-singleton-flag-interfaces/graph.json#3",
+   "n": 14,
+   "m": 63,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "lower-bound/agent-b/native-singleton-flag-interfaces/graph.json"
+   ]
+  },
+  {
+   "id": "S895",
+   "source": "lower-bound/agent-b/native-six-required-reference-hues/graph.json#0",
+   "n": 14,
+   "m": 71,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S902",
+   "source": "lower-bound/agent-b/native-three-distinct-probe-bank-and-graft-screen/graph.json#1",
+   "n": 14,
+   "m": 69,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S911",
+   "source": "lower-bound/agent-b/rainbow-port-singleton-flags/graph.json",
+   "n": 14,
+   "m": 72,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S914",
+   "source": "lower-bound/agent-b/reservoir-active-face/graph.json#0",
+   "n": 14,
+   "m": 66,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "lower-bound/agent-b/reservoir-active-face/graph.json"
+   ]
+  },
+  {
+   "id": "S915",
+   "source": "lower-bound/agent-b/reservoir-active-face/graph.json#1",
+   "n": 14,
+   "m": 66,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S917",
+   "source": "lower-bound/agent-b/sparse-singleton-flag-plates/graph.json#0",
+   "n": 14,
+   "m": 56,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S918",
+   "source": "lower-bound/agent-b/sparse-singleton-flag-plates/graph.json#1",
+   "n": 14,
+   "m": 63,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S1045",
+   "source": "research/ai-agent-b/2026-12-07-four-three-three-connector/literal-virtual-three-3-p0.json",
+   "n": 14,
+   "m": 65,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "research/ai-agent-b/2026-12-07-four-three-three-connector/literal-virtual-three-3-p1.json"
+   ]
+  },
+  {
+   "id": "S1129",
+   "source": "research/ai-agent-b/2026-12-07-separate-the-row-inlet/six-separate-inlets.json#0",
+   "n": 14,
+   "m": 61,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "research/ai-agent-b/2026-12-07-separate-the-row-inlet/six-separate-inlets.json"
+   ]
+  },
+  {
+   "id": "S1130",
+   "source": "research/ai-agent-b/2026-12-07-separate-the-row-inlet/six-separate-inlets.json#2",
+   "n": 14,
+   "m": 61,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "research/ai-agent-b/2026-12-07-separate-the-row-inlet/six-separate-inlets.json",
+    "research/ai-agent-b/2026-12-07-separate-the-row-inlet/six-separate-inlets.json",
+    "research/ai-agent-b/2026-12-07-separate-the-row-inlet/six-separate-inlets.json"
+   ]
+  },
+  {
+   "id": "S1176",
+   "source": "research/ai-agent-b/2026-12-08-batch-a-profile-stars-real-holes-through-one-donor/native-A-linked-reserve-fans.json#0",
+   "n": 14,
+   "m": 69,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "research/ai-agent-b/2026-12-08-batch-a-profile-stars-real-holes-through-one-donor/native-A-linked-reserve-fans.json"
+   ]
+  },
+  {
+   "id": "S1211",
+   "source": "research/ai-agent-b/2026-12-08-native-14-68-spindle-probe-inequality/actual-14-68.json",
+   "n": 14,
+   "m": 68,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S024",
+   "source": "lower-bound/agent-b/2026-12-09-pentagon-spare-veto/certificate.json#0",
+   "n": 15,
+   "m": 77,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S087",
+   "source": "lower-bound/agent-b/2026-12-10-embedded-donor-readers/certificate.json#2",
+   "n": 15,
+   "m": 75,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S113",
+   "source": "lower-bound/agent-b/2026-12-10-grouped-wide-reserve/certificate.json#4",
+   "n": 15,
+   "m": 68,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-two-anchor-rankseven-readers/graphs.json",
+    "lower-bound/agent-b/2026-12-12-two-anchor-shared-arm-readers/graphs.json"
+   ]
+  },
+  {
+   "id": "S114",
+   "source": "lower-bound/agent-b/2026-12-10-grouped-wide-reserve/certificate.json#5",
+   "n": 15,
+   "m": 70,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": []
+  },
+  {
+   "id": "S124",
+   "source": "lower-bound/agent-b/2026-12-10-guarded-palette-shared-pivot/certificate.json#0",
+   "n": 15,
+   "m": 66,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S125",
+   "source": "lower-bound/agent-b/2026-12-10-guarded-palette-shared-pivot/certificate.json#1",
+   "n": 15,
+   "m": 65,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S213",
+   "source": "lower-bound/agent-b/2026-12-10-remote-pair-hall-mix/certificate.json#0",
+   "n": 15,
+   "m": 63,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S240",
+   "source": "lower-bound/agent-b/2026-12-10-shared-small-hall-marker/certificate.json#3",
+   "n": 15,
+   "m": 75,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S281",
+   "source": "lower-bound/agent-b/2026-12-10-split-authority-virtual-rainbows/certificate.json#6",
+   "n": 15,
+   "m": 74,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S282",
+   "source": "lower-bound/agent-b/2026-12-10-split-authority-virtual-rainbows/certificate.json#7",
+   "n": 15,
+   "m": 74,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-13-rainbow-frame-growth/frame.json",
+    "lower-bound/agent-b/2026-12-13-rainbow-frame-growth/target.json"
+   ]
+  },
+  {
+   "id": "S283",
+   "source": "lower-bound/agent-b/2026-12-10-split-authority-virtual-rainbows/certificate.json#8",
+   "n": 15,
+   "m": 76,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S369",
+   "source": "lower-bound/agent-b/2026-12-11-crossed-guard-induced-core/path-origin.json",
+   "n": 15,
+   "m": 72,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-11-four-anchor-plural-omissions/charts.json"
+   ]
+  },
+  {
+   "id": "S374",
+   "source": "lower-bound/agent-b/2026-12-11-double-open-palette-valve/exact_target.json",
+   "n": 15,
+   "m": 78,
+   "chi_f": "9",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-fractional-signed-relay/certificates.json"
+   ]
+  },
+  {
+   "id": "S379",
+   "source": "lower-bound/agent-b/2026-12-11-effective-native-pockets/drawings.json#2",
+   "n": 15,
+   "m": 64,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S403",
+   "source": "lower-bound/agent-b/2026-12-11-mixed-apex-two-real-omissions/replay/right-native.json",
+   "n": 15,
+   "m": 75,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": []
+  },
+  {
+   "id": "S449",
+   "source": "lower-bound/agent-b/2026-12-11-pivot-folds-open-rims/certificate.json#1",
+   "n": 15,
+   "m": 74,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-11-pivot-folds-open-rims/certificate.json"
+   ]
+  },
+  {
+   "id": "S450",
+   "source": "lower-bound/agent-b/2026-12-11-pivot-folds-open-rims/certificate.json#2",
+   "n": 15,
+   "m": 74,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-11-pivot-folds-open-rims/certificate.json"
+   ]
+  },
+  {
+   "id": "S461",
+   "source": "lower-bound/agent-b/2026-12-11-selector-parity-network/drawings.json#1",
+   "n": 15,
+   "m": 65,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S472",
+   "source": "lower-bound/agent-b/2026-12-11-shared-shield-cover/certificate.json#4",
+   "n": 15,
+   "m": 72,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S473",
+   "source": "lower-bound/agent-b/2026-12-11-shared-shield-cover/certificate.json#5",
+   "n": 15,
+   "m": 72,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S474",
+   "source": "lower-bound/agent-b/2026-12-11-shared-shield-cover/certificate.json#6",
+   "n": 15,
+   "m": 72,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S475",
+   "source": "lower-bound/agent-b/2026-12-11-shared-shield-cover/certificate.json#7",
+   "n": 15,
+   "m": 72,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S485",
+   "source": "lower-bound/agent-b/2026-12-11-sulanke-private-return-and-overlap/certificate.json#2",
+   "n": 15,
+   "m": 71,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S551",
+   "source": "lower-bound/agent-b/2026-12-12-fractional-signed-relay/certificates.json#1",
+   "n": 15,
+   "m": 77,
+   "chi_f": "9",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S554",
+   "source": "lower-bound/agent-b/2026-12-12-fractional-signed-relay/certificates.json#4",
+   "n": 15,
+   "m": 77,
+   "chi_f": "9",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": [
+    "lower-bound/agent-b/native-small-spare-comparators/graphs.json",
+    "lower-bound/agent-b/native-weight-support-compression/graphs.json"
+   ]
+  },
+  {
+   "id": "S644",
+   "source": "lower-bound/agent-b/2026-12-12-real-spare-bank-overlap/graphs.json#0",
+   "n": 15,
+   "m": 74,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S652",
+   "source": "lower-bound/agent-b/2026-12-12-reserved-ore-return-slots/graphs.json#0",
+   "n": 15,
+   "m": 73,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": []
+  },
+  {
+   "id": "S653",
+   "source": "lower-bound/agent-b/2026-12-12-reserved-ore-return-slots/graphs.json#1",
+   "n": 15,
+   "m": 77,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": []
+  },
+  {
+   "id": "S667",
+   "source": "lower-bound/agent-b/2026-12-12-shared-seam-inequality-fan/graphs.json#1",
+   "n": 15,
+   "m": 68,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S690",
+   "source": "lower-bound/agent-b/2026-12-12-thin-ore-apex-donors/graphs.json#0",
+   "n": 15,
+   "m": 68,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-thin-ore-apex-donors/graphs.json",
+    "lower-bound/agent-b/2026-12-12-thin-ore-apex-donors/graphs.json",
+    "lower-bound/agent-b/2026-12-12-thin-ore-apex-donors/graphs.json",
+    "lower-bound/agent-b/2026-12-13-sparse-spare-bank-trade/graph.json"
+   ]
+  },
+  {
+   "id": "S714",
+   "source": "lower-bound/agent-b/2026-12-12-two-pivot-shared-alias/asymmetric.json",
+   "n": 15,
+   "m": 74,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S727",
+   "source": "lower-bound/agent-b/2026-12-13-native-two-pole-comparisons/data.json#0",
+   "n": 15,
+   "m": 59,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-13-native-two-pole-comparisons/data.json",
+    "lower-bound/agent-b/2026-12-13-native-two-pole-comparisons/data.json",
+    "lower-bound/agent-b/2026-12-13-native-two-pole-comparisons/data.json",
+    "lower-bound/agent-b/2026-12-13-native-two-pole-comparisons/data.json"
+   ]
+  },
+  {
+   "id": "S735",
+   "source": "lower-bound/agent-b/2026-12-13-pinned-palette-orbits/examples.json#0",
+   "n": 15,
+   "m": 60,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S742",
+   "source": "lower-bound/agent-b/2026-12-13-quiet-reciprocal-triggers/cert.json#19",
+   "n": 15,
+   "m": 73,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-13-quiet-reciprocal-triggers/cert.json"
+   ]
+  },
+  {
+   "id": "S743",
+   "source": "lower-bound/agent-b/2026-12-13-quiet-reciprocal-triggers/cert.json#20",
+   "n": 15,
+   "m": 73,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-13-quiet-reciprocal-triggers/cert.json"
+   ]
+  },
+  {
+   "id": "S744",
+   "source": "lower-bound/agent-b/2026-12-13-quiet-reciprocal-triggers/cert.json#21",
+   "n": 15,
+   "m": 73,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S745",
+   "source": "lower-bound/agent-b/2026-12-13-quiet-reciprocal-triggers/cert.json#22",
+   "n": 15,
+   "m": 73,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S746",
+   "source": "lower-bound/agent-b/2026-12-13-quiet-reciprocal-triggers/cert.json#23",
+   "n": 15,
+   "m": 73,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S747",
+   "source": "lower-bound/agent-b/2026-12-13-quiet-reciprocal-triggers/cert.json#24",
+   "n": 15,
+   "m": 73,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S753",
+   "source": "lower-bound/agent-b/2026-12-13-thin-native-match-veto/charts.json#0",
+   "n": 15,
+   "m": 69,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-13-true-slot-clause-gates/conditional/examples.json"
+   ]
+  },
+  {
+   "id": "S896",
+   "source": "lower-bound/agent-b/native-six-required-reference-hues/graph.json#1",
+   "n": 15,
+   "m": 77,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S1017",
+   "source": "research/ai-agent-b/2026-12-07-diamond-palette-donor/donor-15.json",
+   "n": 15,
+   "m": 76,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S1033",
+   "source": "research/ai-agent-b/2026-12-07-draw-the-six-ore-donor/guarded-15-74.json",
+   "n": 15,
+   "m": 74,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S1043",
+   "source": "research/ai-agent-b/2026-12-07-four-realizations-woven-fold/actual-capsule-3-1.json",
+   "n": 15,
+   "m": 70,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "research/ai-agent-b/2026-12-07-four-realizations-woven-fold/actual-capsule-3-8.json"
+   ]
+  },
+  {
+   "id": "S1280",
+   "source": "research/shared/2026-12-07-ore-seam-geometry/literal-15-68.json",
+   "n": 15,
+   "m": 68,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": []
+  },
+  {
+   "id": "S155",
+   "source": "lower-bound/agent-b/2026-12-10-named-rim-reader-banks/certificate.json#0",
+   "n": 16,
+   "m": 83,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-10-opposite-rim-hinge/certificate.json",
+    "lower-bound/agent-b/2026-12-10-pinned-three-reader-hinge/certificate.json"
+   ]
+  },
+  {
+   "id": "S284",
+   "source": "lower-bound/agent-b/2026-12-10-split-authority-virtual-rainbows/certificate.json#9",
+   "n": 16,
+   "m": 78,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S320",
+   "source": "lower-bound/agent-b/2026-12-11-adjacent-bank-watchers/certificate.json#0",
+   "n": 16,
+   "m": 78,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-11-native-foreign-hue-delivery/certificate.json",
+    "lower-bound/agent-b/2026-12-11-pivot-folds-open-rims/certificate.json",
+    "lower-bound/agent-b/2026-12-11-pivot-gate-first-retunes/certificate.json"
+   ]
+  },
+  {
+   "id": "S342",
+   "source": "lower-bound/agent-b/2026-12-11-cloneable-grouped-row-capacity/certificate.json#1",
+   "n": 16,
+   "m": 72,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S363",
+   "source": "lower-bound/agent-b/2026-12-11-crossed-effective-wires/drawings.json#0",
+   "n": 16,
+   "m": 67,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-11-crossed-effective-wires/drawings.json"
+   ]
+  },
+  {
+   "id": "S364",
+   "source": "lower-bound/agent-b/2026-12-11-crossed-effective-wires/drawings.json#1",
+   "n": 16,
+   "m": 67,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-11-crossed-effective-wires/drawings.json"
+   ]
+  },
+  {
+   "id": "S378",
+   "source": "lower-bound/agent-b/2026-12-11-effective-native-pockets/drawings.json#1",
+   "n": 16,
+   "m": 74,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S380",
+   "source": "lower-bound/agent-b/2026-12-11-effective-native-pockets/drawings.json#3",
+   "n": 16,
+   "m": 80,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S383",
+   "source": "lower-bound/agent-b/2026-12-11-five-port-cover/certificate.json#0",
+   "n": 16,
+   "m": 78,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S384",
+   "source": "lower-bound/agent-b/2026-12-11-five-port-cover/certificate.json#1",
+   "n": 16,
+   "m": 80,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S385",
+   "source": "lower-bound/agent-b/2026-12-11-five-port-cover/certificate.json#2",
+   "n": 16,
+   "m": 81,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S442",
+   "source": "lower-bound/agent-b/2026-12-11-pentagon-bank-donors/certificate.json#0",
+   "n": 16,
+   "m": 75,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": []
+  },
+  {
+   "id": "S443",
+   "source": "lower-bound/agent-b/2026-12-11-pentagon-bank-donors/certificate.json#1",
+   "n": 16,
+   "m": 80,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": []
+  },
+  {
+   "id": "S460",
+   "source": "lower-bound/agent-b/2026-12-11-selector-parity-network/drawings.json#0",
+   "n": 16,
+   "m": 75,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "lower-bound/agent-b/mixed-arity-flag-network/graph.json"
+   ]
+  },
+  {
+   "id": "S552",
+   "source": "lower-bound/agent-b/2026-12-12-fractional-signed-relay/certificates.json#2",
+   "n": 16,
+   "m": 81,
+   "chi_f": "9",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S654",
+   "source": "lower-bound/agent-b/2026-12-12-reserved-ore-return-slots/graphs.json#2",
+   "n": 16,
+   "m": 81,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S699",
+   "source": "lower-bound/agent-b/2026-12-12-two-anchor-rankseven-readers/graphs.json#2",
+   "n": 16,
+   "m": 77,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S754",
+   "source": "lower-bound/agent-b/2026-12-13-thin-native-match-veto/charts.json#1",
+   "n": 16,
+   "m": 69,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S787",
+   "source": "lower-bound/agent-b/2026-12-14-no-k8-ramsey-aperture/graph.json",
+   "n": 16,
+   "m": 80,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S816",
+   "source": "lower-bound/agent-b/even-bank-native-flag-plate/graph.json#1",
+   "n": 16,
+   "m": 80,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": []
+  },
+  {
+   "id": "S867",
+   "source": "lower-bound/agent-b/native-low-clique-alpha2-flags/graph.json#1",
+   "n": 16,
+   "m": 79,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": []
+  },
+  {
+   "id": "S868",
+   "source": "lower-bound/agent-b/native-low-clique-alpha2-flags/graph.json#2",
+   "n": 16,
+   "m": 79,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": []
+  },
+  {
+   "id": "S869",
+   "source": "lower-bound/agent-b/native-low-clique-alpha2-flags/graph.json#3",
+   "n": 16,
+   "m": 79,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": []
+  },
+  {
+   "id": "S870",
+   "source": "lower-bound/agent-b/native-low-clique-alpha2-flags/graph.json#4",
+   "n": 16,
+   "m": 79,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": []
+  },
+  {
+   "id": "S877",
+   "source": "lower-bound/agent-b/native-opposed-and-shared-named-returns/graph.json#0",
+   "n": 16,
+   "m": 78,
+   "chi_f": "9",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S897",
+   "source": "lower-bound/agent-b/native-six-required-reference-hues/graph.json#2",
+   "n": 16,
+   "m": 82,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S1167",
+   "source": "research/ai-agent-b/2026-12-07-two-menu-guard-and-a-split-probe-arm/literal-clipped-arm.json",
+   "n": 16,
+   "m": 78,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S1168",
+   "source": "research/ai-agent-b/2026-12-07-two-menu-guard-and-a-split-probe-arm/literal-full-arm.json",
+   "n": 16,
+   "m": 79,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S1279",
+   "source": "research/shared/2026-12-07-ore-completion/wide-star-frame.json",
+   "n": 16,
+   "m": 76,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S1281",
+   "source": "research/shared/2026-12-07-ore-seam-geometry/panel-native-ore.json",
+   "n": 16,
+   "m": 68,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S285",
+   "source": "lower-bound/agent-b/2026-12-10-split-authority-virtual-rainbows/certificate.json#10",
+   "n": 17,
+   "m": 83,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S343",
+   "source": "lower-bound/agent-b/2026-12-11-cloneable-grouped-row-capacity/certificate.json#2",
+   "n": 17,
+   "m": 83,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S357",
+   "source": "lower-bound/agent-b/2026-12-11-critical-nae-and-slim-switch/certificate.json#1",
+   "n": 17,
+   "m": 84,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": []
+  },
+  {
+   "id": "S365",
+   "source": "lower-bound/agent-b/2026-12-11-crossed-effective-wires/drawings.json#4",
+   "n": 17,
+   "m": 83,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S366",
+   "source": "lower-bound/agent-b/2026-12-11-crossed-effective-wires/drawings.json#5",
+   "n": 17,
+   "m": 83,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S367",
+   "source": "lower-bound/agent-b/2026-12-11-crossed-effective-wires/drawings.json#6",
+   "n": 17,
+   "m": 83,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S368",
+   "source": "lower-bound/agent-b/2026-12-11-crossed-effective-wires/drawings.json#7",
+   "n": 17,
+   "m": 83,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S373",
+   "source": "lower-bound/agent-b/2026-12-11-distributed-copy-covers/six.json",
+   "n": 17,
+   "m": 86,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S393",
+   "source": "lower-bound/agent-b/2026-12-11-guarded-palette-and-receiver/certificate.json#0",
+   "n": 17,
+   "m": 87,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S396",
+   "source": "lower-bound/agent-b/2026-12-11-independent-triangle-anchors/certificate.json#1",
+   "n": 17,
+   "m": 85,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S423",
+   "source": "lower-bound/agent-b/2026-12-11-native-selector-hajo-dock/ghost.json#1",
+   "n": 17,
+   "m": 82,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S549",
+   "source": "lower-bound/agent-b/2026-12-12-four-pad-critical-five/graphs.json#1",
+   "n": 17,
+   "m": 86,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S586",
+   "source": "lower-bound/agent-b/2026-12-12-hereditary-frontier-screens/certificates.json#0",
+   "n": 17,
+   "m": 70,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S618",
+   "source": "lower-bound/agent-b/2026-12-12-native-seam-readouts/three-pin-five.json",
+   "n": 17,
+   "m": 83,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S721",
+   "source": "lower-bound/agent-b/2026-12-13-bank-slot-reader/readers.json",
+   "n": 17,
+   "m": 84,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S734",
+   "source": "lower-bound/agent-b/2026-12-13-physical-palette-substitution/frame.json",
+   "n": 17,
+   "m": 83,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S755",
+   "source": "lower-bound/agent-b/2026-12-13-thin-native-match-veto/charts.json#2",
+   "n": 17,
+   "m": 69,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S851",
+   "source": "lower-bound/agent-b/native-alternating-cycle-cores/graphs.json#0",
+   "n": 17,
+   "m": 86,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": []
+  },
+  {
+   "id": "S852",
+   "source": "lower-bound/agent-b/native-alternating-cycle-cores/graphs.json#1",
+   "n": 17,
+   "m": 88,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": []
+  },
+  {
+   "id": "S853",
+   "source": "lower-bound/agent-b/native-alternating-cycle-cores/graphs.json#2",
+   "n": 17,
+   "m": 89,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": []
+  },
+  {
+   "id": "S898",
+   "source": "lower-bound/agent-b/native-six-required-reference-hues/graph.json#3",
+   "n": 17,
+   "m": 88,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S1072",
+   "source": "research/ai-agent-b/2026-12-07-literal-hybrid-guard-centres/control-17.json",
+   "n": 17,
+   "m": 89,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S1233",
+   "source": "research/ai-agent-b/2026-12-08-replace-the-closed-odd-bodies-with-verified-seventeen-vertex-sources/literal-owned-seventeen-vertex-bodies.json#0",
+   "n": 17,
+   "m": 82,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": [
+    "research/ai-agent-b/2026-12-08-replace-the-closed-odd-bodies-with-verified-seventeen-vertex-sources/literal-owned-seventeen-vertex-bodies.json"
+   ]
+  },
+  {
+   "id": "S1234",
+   "source": "research/ai-agent-b/2026-12-08-replace-the-closed-odd-bodies-with-verified-seventeen-vertex-sources/literal-owned-seventeen-vertex-bodies.json#2",
+   "n": 17,
+   "m": 88,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 2,
+   "duplicates": []
+  },
+  {
+   "id": "S006",
+   "source": "lower-bound/agent-b/2026-12-09-double-triple-spare/certificate.json#2",
+   "n": 18,
+   "m": 85,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S017",
+   "source": "lower-bound/agent-b/2026-12-09-native-controlled-return/compact-or-screen.json",
+   "n": 18,
+   "m": 94,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S238",
+   "source": "lower-bound/agent-b/2026-12-10-shared-small-hall-marker/certificate.json#1",
+   "n": 18,
+   "m": 95,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S239",
+   "source": "lower-bound/agent-b/2026-12-10-shared-small-hall-marker/certificate.json#2",
+   "n": 18,
+   "m": 95,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-10-triangle-to-list-path/certificate.json"
+   ]
+  },
+  {
+   "id": "S286",
+   "source": "lower-bound/agent-b/2026-12-10-split-authority-virtual-rainbows/certificate.json#11",
+   "n": 18,
+   "m": 89,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S301",
+   "source": "lower-bound/agent-b/2026-12-10-triangle-to-list-path/certificate.json#0",
+   "n": 18,
+   "m": 93,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S302",
+   "source": "lower-bound/agent-b/2026-12-10-triangle-to-list-path/certificate.json#1",
+   "n": 18,
+   "m": 94,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S303",
+   "source": "lower-bound/agent-b/2026-12-10-triangle-to-list-path/certificate.json#2",
+   "n": 18,
+   "m": 93,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S304",
+   "source": "lower-bound/agent-b/2026-12-10-triangle-to-list-path/certificate.json#3",
+   "n": 18,
+   "m": 93,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S305",
+   "source": "lower-bound/agent-b/2026-12-10-triangle-to-list-path/certificate.json#4",
+   "n": 18,
+   "m": 95,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S330",
+   "source": "lower-bound/agent-b/2026-12-11-apex-triples-and-named-exits/certificate.json#0",
+   "n": 18,
+   "m": 92,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S516",
+   "source": "lower-bound/agent-b/2026-12-12-asymmetric-four-port/graphs.json#1",
+   "n": 18,
+   "m": 86,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-native-five-name-reserved/certificates.json",
+    "lower-bound/agent-b/2026-12-12-native-five-name-reserved/certificates.json",
+    "lower-bound/agent-b/2026-12-12-native-five-name-reserved/certificates.json",
+    "lower-bound/agent-b/2026-12-13-third-virtual-mouth/evidence.json"
+   ]
+  },
+  {
+   "id": "S619",
+   "source": "lower-bound/agent-b/2026-12-12-native-seam-readouts/two-pin-six.json",
+   "n": 18,
+   "m": 86,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S646",
+   "source": "lower-bound/agent-b/2026-12-12-recursive-ore/certificate.json#0",
+   "n": 18,
+   "m": 84,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S906",
+   "source": "lower-bound/agent-b/native-unpinned-ordinary-gate-choices/graph.json#2",
+   "n": 18,
+   "m": 77,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S1256",
+   "source": "research/ai-agent-b/2026-12-09-expand-a-native-quiet-inequality/18-90.json",
+   "n": 18,
+   "m": 90,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S005",
+   "source": "lower-bound/agent-b/2026-12-09-double-triple-spare/certificate.json#1",
+   "n": 19,
+   "m": 97,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S041",
+   "source": "lower-bound/agent-b/2026-12-09-sparse-singleton-shuttles/certificate.json#0",
+   "n": 19,
+   "m": 100,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S071",
+   "source": "lower-bound/agent-b/2026-12-10-crossed-spare-shoulders/certificate.json#2",
+   "n": 19,
+   "m": 92,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-10-crossed-spare-shoulders/certificate.json"
+   ]
+  },
+  {
+   "id": "S171",
+   "source": "lower-bound/agent-b/2026-12-10-opposed-rim-caps/target-19102.json#1",
+   "n": 19,
+   "m": 50,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 10,
+   "duplicates": []
+  },
+  {
+   "id": "S226",
+   "source": "lower-bound/agent-b/2026-12-10-seven-room-rank-nine-marker/certificate.json#0",
+   "n": 19,
+   "m": 96,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-10-split-authority-virtual-rainbows/certificate.json",
+    "lower-bound/agent-b/2026-12-13-fixed-eight-mark-extensions/frame.json"
+   ]
+  },
+  {
+   "id": "S227",
+   "source": "lower-bound/agent-b/2026-12-10-seven-room-rank-nine-marker/certificate.json#1",
+   "n": 19,
+   "m": 98,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-10-seven-room-rank-nine-marker/certificate.json"
+   ]
+  },
+  {
+   "id": "S272",
+   "source": "lower-bound/agent-b/2026-12-10-sparse-positive-mark-cover/certificate.json",
+   "n": 19,
+   "m": 98,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S397",
+   "source": "lower-bound/agent-b/2026-12-11-independent-triangle-anchors/certificate.json#2",
+   "n": 19,
+   "m": 101,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S398",
+   "source": "lower-bound/agent-b/2026-12-11-independent-triangle-anchors/certificate.json#3",
+   "n": 19,
+   "m": 100,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S399",
+   "source": "lower-bound/agent-b/2026-12-11-independent-triangle-anchors/certificate.json#4",
+   "n": 19,
+   "m": 99,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S407",
+   "source": "lower-bound/agent-b/2026-12-11-native-bounded-exception-packing/certificate.json#1",
+   "n": 19,
+   "m": 97,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S458",
+   "source": "lower-bound/agent-b/2026-12-11-root-matching-apertures/certificate.json#0",
+   "n": 19,
+   "m": 98,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S580",
+   "source": "lower-bound/agent-b/2026-12-12-held-readers-intact-core/graphs.json#0",
+   "n": 19,
+   "m": 94,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S637",
+   "source": "lower-bound/agent-b/2026-12-12-quiet-nand-real-sockets/reciprocal.json#1",
+   "n": 19,
+   "m": 100,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S668",
+   "source": "lower-bound/agent-b/2026-12-12-shared-seam-inequality-fan/graphs.json#2",
+   "n": 19,
+   "m": 80,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 9,
+   "duplicates": []
+  },
+  {
+   "id": "S691",
+   "source": "lower-bound/agent-b/2026-12-12-three-disjoint-flags/certificate.json#0",
+   "n": 19,
+   "m": 99,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S692",
+   "source": "lower-bound/agent-b/2026-12-12-three-disjoint-flags/certificate.json#1",
+   "n": 19,
+   "m": 99,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S693",
+   "source": "lower-bound/agent-b/2026-12-12-three-disjoint-flags/certificate.json#2",
+   "n": 19,
+   "m": 99,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-three-disjoint-flags/certificate.json"
+   ]
+  },
+  {
+   "id": "S815",
+   "source": "lower-bound/agent-b/even-bank-native-flag-plate/graph.json#0",
+   "n": 19,
+   "m": 89,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S843",
+   "source": "lower-bound/agent-b/held-edge-split-probes-three-port-states/graph.json",
+   "n": 19,
+   "m": 89,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S884",
+   "source": "lower-bound/agent-b/native-shared-interior-nae/data.json#0",
+   "n": 19,
+   "m": 89,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S885",
+   "source": "lower-bound/agent-b/native-shared-interior-nae/data.json#1",
+   "n": 19,
+   "m": 98,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S899",
+   "source": "lower-bound/agent-b/native-six-required-reference-hues/graph.json#4",
+   "n": 19,
+   "m": 100,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S1152",
+   "source": "research/ai-agent-b/2026-12-07-spend-one-borrowed-right-hue/exact-borrowed-exception-135-788.json",
+   "n": 19,
+   "m": 85,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "research/ai-agent-b/2026-12-07-spend-one-borrowed-right-hue/exact-borrowed-exception-175-1003.json",
+    "research/ai-agent-c/mission-010-convergence-construction/donor19.json"
+   ]
+  },
+  {
+   "id": "S000",
+   "source": "exact-value/certificates/root.json",
+   "n": 20,
+   "m": 99,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S029",
+   "source": "lower-bound/agent-b/2026-12-09-quiet-nand-fan-in/certificate.json#3",
+   "n": 20,
+   "m": 61,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 9,
+   "duplicates": []
+  },
+  {
+   "id": "S042",
+   "source": "lower-bound/agent-b/2026-12-09-sparse-singleton-shuttles/certificate.json#1",
+   "n": 20,
+   "m": 106,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S131",
+   "source": "lower-bound/agent-b/2026-12-10-hard-quiet-nonclique/certificate.json#5",
+   "n": 20,
+   "m": 102,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S316",
+   "source": "lower-bound/agent-b/2026-12-10-widened-compact-marker-room/certificate.json#0",
+   "n": 20,
+   "m": 103,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S317",
+   "source": "lower-bound/agent-b/2026-12-10-widened-compact-marker-room/certificate.json#1",
+   "n": 20,
+   "m": 104,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-10-widened-compact-marker-room/certificate.json"
+   ]
+  },
+  {
+   "id": "S331",
+   "source": "lower-bound/agent-b/2026-12-11-apex-triples-and-named-exits/certificate.json#2",
+   "n": 20,
+   "m": 103,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S354",
+   "source": "lower-bound/agent-b/2026-12-11-critical-cone-and-three-site-weld/certificate.json",
+   "n": 20,
+   "m": 98,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-11-critical-cone-extension-closure/certificate.json"
+   ]
+  },
+  {
+   "id": "S356",
+   "source": "lower-bound/agent-b/2026-12-11-critical-nae-and-slim-switch/certificate.json#0",
+   "n": 20,
+   "m": 101,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-11-native-nonmonochromatic-triple/certificate.json"
+   ]
+  },
+  {
+   "id": "S358",
+   "source": "lower-bound/agent-b/2026-12-11-critical-nae-and-slim-switch/certificate.json#2",
+   "n": 20,
+   "m": 104,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S359",
+   "source": "lower-bound/agent-b/2026-12-11-critical-nae-and-slim-switch/certificate.json#3",
+   "n": 20,
+   "m": 103,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S394",
+   "source": "lower-bound/agent-b/2026-12-11-guarded-palette-and-receiver/certificate.json#1",
+   "n": 20,
+   "m": 104,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S404",
+   "source": "lower-bound/agent-b/2026-12-11-moving-guarded-spill/certificate.json",
+   "n": 20,
+   "m": 106,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S408",
+   "source": "lower-bound/agent-b/2026-12-11-native-bounded-exception-packing/certificate.json#2",
+   "n": 20,
+   "m": 103,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S422",
+   "source": "lower-bound/agent-b/2026-12-11-native-reader-escape/chart.json",
+   "n": 20,
+   "m": 105,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S453",
+   "source": "lower-bound/agent-b/2026-12-11-quiet-pentagon-quota/drawings.json#0",
+   "n": 20,
+   "m": 93,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-11-quiet-pentagon-quota/drawings.json"
+   ]
+  },
+  {
+   "id": "S454",
+   "source": "lower-bound/agent-b/2026-12-11-quiet-pentagon-quota/drawings.json#2",
+   "n": 20,
+   "m": 93,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-11-quiet-pentagon-quota/drawings.json"
+   ]
+  },
+  {
+   "id": "S459",
+   "source": "lower-bound/agent-b/2026-12-11-root-matching-apertures/certificate.json#1",
+   "n": 20,
+   "m": 106,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S487",
+   "source": "lower-bound/agent-b/2026-12-11-thin-guarded-two-sockets/certificate.json",
+   "n": 20,
+   "m": 95,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S488",
+   "source": "lower-bound/agent-b/2026-12-11-thin-reciprocal-nine-donors/certificate.json#1",
+   "n": 20,
+   "m": 97,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S489",
+   "source": "lower-bound/agent-b/2026-12-11-thin-reciprocal-nine-donors/certificate.json#2",
+   "n": 20,
+   "m": 97,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S581",
+   "source": "lower-bound/agent-b/2026-12-12-held-readers-intact-core/graphs.json#1",
+   "n": 20,
+   "m": 103,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S612",
+   "source": "lower-bound/agent-b/2026-12-12-native-equality-or/certificate.json",
+   "n": 20,
+   "m": 102,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S636",
+   "source": "lower-bound/agent-b/2026-12-12-quiet-nand-real-sockets/reciprocal.json#0",
+   "n": 20,
+   "m": 102,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S641",
+   "source": "lower-bound/agent-b/2026-12-12-real-noninduced-hue-covers/joined-covers.json#1",
+   "n": 20,
+   "m": 100,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S672",
+   "source": "lower-bound/agent-b/2026-12-12-sparse-sewn-reader-reserve/charts.json#0",
+   "n": 20,
+   "m": 98,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S748",
+   "source": "lower-bound/agent-b/2026-12-13-rank8-lunar-cone/cones.json",
+   "n": 20,
+   "m": 98,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S848",
+   "source": "lower-bound/agent-b/mixed-arity-flag-network/graph.json#0",
+   "n": 20,
+   "m": 93,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": [
+    "lower-bound/agent-b/native-low-clique-alpha2-flags/graph.json"
+   ]
+  },
+  {
+   "id": "S859",
+   "source": "lower-bound/agent-b/native-hall-quotients/compact-overlap-reader-NAND.json",
+   "n": 20,
+   "m": 98,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S879",
+   "source": "lower-bound/agent-b/native-opposed-and-shared-named-returns/graph.json#2",
+   "n": 20,
+   "m": 90,
+   "chi_f": "9",
+   "chi_f_exact": true,
+   "independence_number": 8,
+   "duplicates": []
+  },
+  {
+   "id": "S886",
+   "source": "lower-bound/agent-b/native-shared-interior-nae/data.json#2",
+   "n": 20,
+   "m": 98,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S894",
+   "source": "lower-bound/agent-b/native-singleton-flag-interfaces/graph.json#6",
+   "n": 20,
+   "m": 94,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": [
+    "lower-bound/agent-b/native-singleton-flag-interfaces/graph.json"
+   ]
+  },
+  {
+   "id": "S901",
+   "source": "lower-bound/agent-b/native-three-distinct-probe-bank-and-graft-screen/graph.json#0",
+   "n": 20,
+   "m": 98,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": [
+    "lower-bound/agent-b/native-three-distinct-probe-bank-and-graft-screen/graph.json",
+    "lower-bound/agent-b/native-three-distinct-probe-bank-and-graft-screen/graph.json"
+   ]
+  },
+  {
+   "id": "S1011",
+   "source": "research/ai-agent-b/2026-12-07-core-cut-wing-palette-bins/donor-48-50.json",
+   "n": 20,
+   "m": 98,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S1012",
+   "source": "research/ai-agent-b/2026-12-07-core-cut-wing-palette-bins/donor-49-49.json",
+   "n": 20,
+   "m": 98,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S1028",
+   "source": "research/ai-agent-b/2026-12-07-draw-a-k8-free-quiet-equality-donor/actual-split-K8-free-D20-98.json",
+   "n": 20,
+   "m": 98,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "research/ai-agent-c/mission-010-convergence-construction/donorB20.json"
+   ]
+  },
+  {
+   "id": "S1030",
+   "source": "research/ai-agent-b/2026-12-07-draw-the-four-hole-cell/grouped-82-478.json",
+   "n": 20,
+   "m": 100,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S1229",
+   "source": "research/ai-agent-b/2026-12-08-project-a-native-inequality-and-size-the-shared-seam/actual-20-102-and-A-anti-rainbow.json",
+   "n": 20,
+   "m": 102,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S039",
+   "source": "lower-bound/agent-b/2026-12-09-singleton-tip-path/certificate.json#0",
+   "n": 21,
+   "m": 111,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S043",
+   "source": "lower-bound/agent-b/2026-12-09-sparse-singleton-shuttles/certificate.json#2",
+   "n": 21,
+   "m": 109,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S058",
+   "source": "lower-bound/agent-b/2026-12-10-clique-seven-rigid-twin-banks/short.json",
+   "n": 21,
+   "m": 99,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-direct-rolling-rank9/donors.json",
+    "lower-bound/agent-b/2026-12-13-pinned-palette-orbits/examples.json"
+   ]
+  },
+  {
+   "id": "S061",
+   "source": "lower-bound/agent-b/2026-12-10-compact-intertip-reserve/certificate.json#2",
+   "n": 21,
+   "m": 109,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-10-compact-reserve-overlap/certificate.json"
+   ]
+  },
+  {
+   "id": "S063",
+   "source": "lower-bound/agent-b/2026-12-10-compact-intertip-reserve/certificate.json#4",
+   "n": 21,
+   "m": 105,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-10-compact-reserve-overlap/certificate.json"
+   ]
+  },
+  {
+   "id": "S065",
+   "source": "lower-bound/agent-b/2026-12-10-compact-reserve-overlap/certificate.json#0",
+   "n": 21,
+   "m": 104,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S066",
+   "source": "lower-bound/agent-b/2026-12-10-compact-reserve-overlap/certificate.json#1",
+   "n": 21,
+   "m": 102,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S067",
+   "source": "lower-bound/agent-b/2026-12-10-compact-reserve-overlap/certificate.json#2",
+   "n": 21,
+   "m": 104,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S068",
+   "source": "lower-bound/agent-b/2026-12-10-compact-reserve-overlap/certificate.json#3",
+   "n": 21,
+   "m": 104,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S098",
+   "source": "lower-bound/agent-b/2026-12-10-folded-star-common-root-fans/certificate.json#2",
+   "n": 21,
+   "m": 103,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S102",
+   "source": "lower-bound/agent-b/2026-12-10-forced-cold-positive/certificate.json#0",
+   "n": 21,
+   "m": 103,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S139",
+   "source": "lower-bound/agent-b/2026-12-10-mixed-native-Hall-fork/certificate.json#0",
+   "n": 21,
+   "m": 108,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-10-mixed-native-Hall-fork/certificate.json"
+   ]
+  },
+  {
+   "id": "S140",
+   "source": "lower-bound/agent-b/2026-12-10-mixed-native-Hall-fork/certificate.json#2",
+   "n": 21,
+   "m": 108,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S174",
+   "source": "lower-bound/agent-b/2026-12-10-opposite-rim-hinge/certificate.json#1",
+   "n": 21,
+   "m": 106,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-10-pinned-three-reader-hinge/certificate.json"
+   ]
+  },
+  {
+   "id": "S178",
+   "source": "lower-bound/agent-b/2026-12-10-paired-marker-dock/certificate.json#0",
+   "n": 21,
+   "m": 114,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S290",
+   "source": "lower-bound/agent-b/2026-12-10-split-leaf-routes/certificate.json#1",
+   "n": 21,
+   "m": 100,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S345",
+   "source": "lower-bound/agent-b/2026-12-11-compact-split-apex-xor/certificate.json",
+   "n": 21,
+   "m": 109,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-11-thin-reciprocal-nine-donors/certificate.json"
+   ]
+  },
+  {
+   "id": "S545",
+   "source": "lower-bound/agent-b/2026-12-12-double-thin-ore-donor/graph.json",
+   "n": 21,
+   "m": 100,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S582",
+   "source": "lower-bound/agent-b/2026-12-12-held-readers-intact-core/graphs.json#2",
+   "n": 21,
+   "m": 112,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S583",
+   "source": "lower-bound/agent-b/2026-12-12-held-readers-intact-core/graphs.json#3",
+   "n": 21,
+   "m": 112,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S584",
+   "source": "lower-bound/agent-b/2026-12-12-held-readers-intact-core/graphs.json#4",
+   "n": 21,
+   "m": 111,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S626",
+   "source": "lower-bound/agent-b/2026-12-12-opposite-rank8-halo/graphs.json#3",
+   "n": 21,
+   "m": 102,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-opposite-rank8-halo/graphs.json"
+   ]
+  },
+  {
+   "id": "S627",
+   "source": "lower-bound/agent-b/2026-12-12-opposite-rank8-halo/graphs.json#5",
+   "n": 21,
+   "m": 103,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-opposite-rank8-halo/graphs.json"
+   ]
+  },
+  {
+   "id": "S628",
+   "source": "lower-bound/agent-b/2026-12-12-opposite-rank8-halo/graphs.json#7",
+   "n": 21,
+   "m": 104,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-opposite-rank8-halo/graphs.json"
+   ]
+  },
+  {
+   "id": "S698",
+   "source": "lower-bound/agent-b/2026-12-12-two-anchor-rankseven-readers/graphs.json#1",
+   "n": 21,
+   "m": 100,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-two-anchor-shared-arm-readers/graphs.json"
+   ]
+  },
+  {
+   "id": "S860",
+   "source": "lower-bound/agent-b/native-hall-quotients/compact-reader-NAND.json",
+   "n": 21,
+   "m": 99,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S900",
+   "source": "lower-bound/agent-b/native-sparse-two-arm-reference-frame/graph.json",
+   "n": 21,
+   "m": 95,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S905",
+   "source": "lower-bound/agent-b/native-two-unpinned-colour-drivers/graph.json#1",
+   "n": 21,
+   "m": 112,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S947",
+   "source": "research/ai-agent-b/2026-12-06-disjoint-five-completions/root21.json",
+   "n": 21,
+   "m": 99,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S960",
+   "source": "research/ai-agent-b/2026-12-06-overlapping-isolated-seams/one-virtual-port.json",
+   "n": 21,
+   "m": 100,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S969",
+   "source": "research/ai-agent-b/2026-12-06-shared-donor-virtual-triangle/control.json",
+   "n": 21,
+   "m": 105,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S979",
+   "source": "research/ai-agent-b/2026-12-06-unconditional-virtual-distinction/binary-positive.json",
+   "n": 21,
+   "m": 103,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S1046",
+   "source": "research/ai-agent-b/2026-12-07-give-six-pairs-two-shared-outputs/exact-116-672.json#0",
+   "n": 21,
+   "m": 102,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "research/ai-agent-b/2026-12-07-give-six-pairs-two-shared-outputs/exact-116-672.json",
+    "research/ai-agent-b/2026-12-07-give-six-pairs-two-shared-outputs/live-two-hub-456-2692.json"
+   ]
+  },
+  {
+   "id": "S1047",
+   "source": "research/ai-agent-b/2026-12-07-give-six-pairs-two-shared-outputs/exact-116-672.json#1",
+   "n": 21,
+   "m": 102,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "research/ai-agent-b/2026-12-07-give-six-pairs-two-shared-outputs/exact-116-672.json"
+   ]
+  },
+  {
+   "id": "S1048",
+   "source": "research/ai-agent-b/2026-12-07-give-six-pairs-two-shared-outputs/exact-116-672.json#2",
+   "n": 21,
+   "m": 102,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S1049",
+   "source": "research/ai-agent-b/2026-12-07-give-six-pairs-two-shared-outputs/exact-116-672.json#4",
+   "n": 21,
+   "m": 102,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S1059",
+   "source": "research/ai-agent-b/2026-12-07-hajos-hinge-per-layer/literal-hajos-fan-21.json",
+   "n": 21,
+   "m": 99,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "research/shared/2026-12-07-sparse-donor-residual-transversals/donors.json"
+   ]
+  },
+  {
+   "id": "S1066",
+   "source": "research/ai-agent-b/2026-12-07-keep-two-output-faces-open/literal-binary-switch.json",
+   "n": 21,
+   "m": 103,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "research/ai-agent-b/2026-12-07-separate-the-two-output-hubs/literal-quiet-seam.json"
+   ]
+  },
+  {
+   "id": "S1067",
+   "source": "research/ai-agent-b/2026-12-07-literal-hajos-palette-bridges/control-21.json",
+   "n": 21,
+   "m": 108,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S1192",
+   "source": "research/ai-agent-b/2026-12-08-fill-actual-starter-holes-and-retarget-a-quiet-gate/A-with-2-11.json",
+   "n": 21,
+   "m": 109,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "research/ai-agent-b/2026-12-08-fill-actual-starter-holes-and-retarget-a-quiet-gate/A-with-5-11.json"
+   ]
+  },
+  {
+   "id": "S1208",
+   "source": "research/ai-agent-b/2026-12-08-mount-As-and-Bs-true-first-arms-on-sparse-profile-caps/A13-actual-first-branch-21-108.json",
+   "n": 21,
+   "m": 108,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S1212",
+   "source": "research/ai-agent-b/2026-12-08-one-actual-port-edge-makes-as-rainbow-relay/actual-rainbow-relay-21-108.json",
+   "n": 21,
+   "m": 108,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S1216",
+   "source": "research/ai-agent-b/2026-12-08-open-real-face-corridors-for-a-fourth-root/fan-21-114.json",
+   "n": 21,
+   "m": 114,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "research/ai-agent-b/2026-12-08-score-drawn-fans-by-the-matching-partitions-they-block/seed-21-114-31908.json"
+   ]
+  },
+  {
+   "id": "S1221",
+   "source": "research/ai-agent-b/2026-12-08-pass-the-one-face-gap-between-real-planar-sheets/native-21-114-from0-adds2-20.json",
+   "n": 21,
+   "m": 114,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S1222",
+   "source": "research/ai-agent-b/2026-12-08-pass-the-one-face-gap-between-real-planar-sheets/native-21-114-from1-adds11-17.json",
+   "n": 21,
+   "m": 114,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S1223",
+   "source": "research/ai-agent-b/2026-12-08-pass-the-one-face-gap-between-real-planar-sheets/native-21-114-from1-adds9-12.json",
+   "n": 21,
+   "m": 114,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S1240",
+   "source": "research/ai-agent-b/2026-12-08-route-private-palette-constraints-by-their-real-paths/a-four-port.json",
+   "n": 21,
+   "m": 99,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S1241",
+   "source": "research/ai-agent-b/2026-12-08-score-drawn-fans-by-the-matching-partitions-they-block/fan-21-114-25536.json",
+   "n": 21,
+   "m": 114,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S057",
+   "source": "lower-bound/agent-b/2026-12-10-clique-seven-rigid-twin-banks/ore.json",
+   "n": 22,
+   "m": 105,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S059",
+   "source": "lower-bound/agent-b/2026-12-10-compact-intertip-reserve/certificate.json#0",
+   "n": 22,
+   "m": 114,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S060",
+   "source": "lower-bound/agent-b/2026-12-10-compact-intertip-reserve/certificate.json#1",
+   "n": 22,
+   "m": 115,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S062",
+   "source": "lower-bound/agent-b/2026-12-10-compact-intertip-reserve/certificate.json#3",
+   "n": 22,
+   "m": 114,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-10-compact-reserve-overlap/certificate.json"
+   ]
+  },
+  {
+   "id": "S064",
+   "source": "lower-bound/agent-b/2026-12-10-compact-intertip-reserve/certificate.json#5",
+   "n": 22,
+   "m": 115,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-10-compact-reserve-overlap/certificate.json"
+   ]
+  },
+  {
+   "id": "S103",
+   "source": "lower-bound/agent-b/2026-12-10-forced-cold-positive/certificate.json#1",
+   "n": 22,
+   "m": 110,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S242",
+   "source": "lower-bound/agent-b/2026-12-10-single-trigger-spare-export/certificate.json",
+   "n": 22,
+   "m": 106,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S455",
+   "source": "lower-bound/agent-b/2026-12-11-renewable-split-k9-strip/base_and_first.json#0",
+   "n": 22,
+   "m": 104,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-hybrid-repaired-hub-seam/mixed-repair.json"
+   ]
+  },
+  {
+   "id": "S481",
+   "source": "lower-bound/agent-b/2026-12-11-sparse-rail-bicycles/exchanged_donor.json",
+   "n": 22,
+   "m": 104,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S533",
+   "source": "lower-bound/agent-b/2026-12-12-cross-supported-cut-relay/graphs.json#2",
+   "n": 22,
+   "m": 114,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S548",
+   "source": "lower-bound/agent-b/2026-12-12-four-mode-reader-budget/agent-a-export.json",
+   "n": 22,
+   "m": 118,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S633",
+   "source": "lower-bound/agent-b/2026-12-12-pentagon-reference-export/certificate.json",
+   "n": 22,
+   "m": 114,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S696",
+   "source": "lower-bound/agent-b/2026-12-12-transverse-palette-matching/graphs.json#0",
+   "n": 22,
+   "m": 118,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S697",
+   "source": "lower-bound/agent-b/2026-12-12-transverse-palette-matching/graphs.json#1",
+   "n": 22,
+   "m": 119,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S700",
+   "source": "lower-bound/agent-b/2026-12-12-two-anchor-rankseven-readers/graphs.json#3",
+   "n": 22,
+   "m": 109,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S935",
+   "source": "research/ai-agent-b/2026-12-06-compact-saturated-flip-scout/control.json",
+   "n": 22,
+   "m": 120,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S937",
+   "source": "research/ai-agent-b/2026-12-06-constructive-isolated-bank-relays/controls.json#0",
+   "n": 22,
+   "m": 115,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S941",
+   "source": "research/ai-agent-b/2026-12-06-constructive-nineteen-contact-relay/control.json",
+   "n": 22,
+   "m": 119,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S1018",
+   "source": "research/ai-agent-b/2026-12-07-diamond-palette-donor/positive-two.json",
+   "n": 22,
+   "m": 110,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S1029",
+   "source": "research/ai-agent-b/2026-12-07-draw-a-quiet-four-choice-hue-gate/actual-quiet-four-choice-gate.json",
+   "n": 22,
+   "m": 114,
+   "chi_f": "49/6",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S1071",
+   "source": "research/ai-agent-b/2026-12-07-literal-hajos-palette-bridges/sources.json#2",
+   "n": 22,
+   "m": 113,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": [
+    "research/ai-agent-b/2026-12-07-literal-hajos-palette-bridges/sources.json"
+   ]
+  },
+  {
+   "id": "S1282",
+   "source": "research/shared/2026-12-07-residual-path-extraction/shared-hinge-282-1654.json",
+   "n": 22,
+   "m": 107,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S130",
+   "source": "lower-bound/agent-b/2026-12-10-hard-quiet-nonclique/certificate.json#4",
+   "n": 23,
+   "m": 111,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S291",
+   "source": "lower-bound/agent-b/2026-12-10-split-leaf-routes/certificate.json#2",
+   "n": 23,
+   "m": 108,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S292",
+   "source": "lower-bound/agent-b/2026-12-10-split-leaf-routes/certificate.json#3",
+   "n": 23,
+   "m": 109,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S297",
+   "source": "lower-bound/agent-b/2026-12-10-split-rank7-square/certificate.json#7",
+   "n": 23,
+   "m": 122,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S298",
+   "source": "lower-bound/agent-b/2026-12-10-split-rank7-square/certificate.json#8",
+   "n": 23,
+   "m": 122,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S347",
+   "source": "lower-bound/agent-b/2026-12-11-compact-two-head-ore-gate/drawings.json#1",
+   "n": 23,
+   "m": 120,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S350",
+   "source": "lower-bound/agent-b/2026-12-11-conditional-copy-weld/drawings.json#1",
+   "n": 23,
+   "m": 119,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S351",
+   "source": "lower-bound/agent-b/2026-12-11-conditional-copy-weld/drawings.json#2",
+   "n": 23,
+   "m": 119,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-11-conditional-copy-weld/drawings.json"
+   ]
+  },
+  {
+   "id": "S352",
+   "source": "lower-bound/agent-b/2026-12-11-conditional-copy-weld/drawings.json#4",
+   "n": 23,
+   "m": 119,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S435",
+   "source": "lower-bound/agent-b/2026-12-11-open-shared-copy-conflicts/certificate.json#3",
+   "n": 23,
+   "m": 116,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S438",
+   "source": "lower-bound/agent-b/2026-12-11-opposite-isolate-relay/relays.json#0",
+   "n": 23,
+   "m": 117,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-11-opposite-isolate-relay/relays.json"
+   ]
+  },
+  {
+   "id": "S486",
+   "source": "lower-bound/agent-b/2026-12-11-thin-donor-triangle-receiver/certificate.json",
+   "n": 23,
+   "m": 117,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S512",
+   "source": "lower-bound/agent-b/2026-12-12-alternating-noncritical-rim-chain/graphs.json#1",
+   "n": 23,
+   "m": 115,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S531",
+   "source": "lower-bound/agent-b/2026-12-12-cross-supported-cut-relay/graphs.json#0",
+   "n": 23,
+   "m": 121,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S532",
+   "source": "lower-bound/agent-b/2026-12-12-cross-supported-cut-relay/graphs.json#1",
+   "n": 23,
+   "m": 123,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S546",
+   "source": "lower-bound/agent-b/2026-12-12-far-end-relay-reserves/graphs.json#3",
+   "n": 23,
+   "m": 121,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S547",
+   "source": "lower-bound/agent-b/2026-12-12-far-end-relay-reserves/graphs.json#4",
+   "n": 23,
+   "m": 121,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S595",
+   "source": "lower-bound/agent-b/2026-12-12-interlocking-banks/certificate.json#1",
+   "n": 23,
+   "m": 112,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S596",
+   "source": "lower-bound/agent-b/2026-12-12-interlocking-banks/certificate.json#2",
+   "n": 23,
+   "m": 112,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S598",
+   "source": "lower-bound/agent-b/2026-12-12-interlocking-banks/certificate.json#4",
+   "n": 23,
+   "m": 113,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S623",
+   "source": "lower-bound/agent-b/2026-12-12-open-relay-separator/graphs.json#3",
+   "n": 23,
+   "m": 121,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S624",
+   "source": "lower-bound/agent-b/2026-12-12-open-relay-separator/graphs.json#4",
+   "n": 23,
+   "m": 121,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S625",
+   "source": "lower-bound/agent-b/2026-12-12-opposite-leaf-return-relay/graphs.json#3",
+   "n": 23,
+   "m": 120,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-opposite-leaf-return-relay/graphs.json"
+   ]
+  },
+  {
+   "id": "S752",
+   "source": "lower-bound/agent-b/2026-12-13-split-pin-comparison/wire.json",
+   "n": 23,
+   "m": 120,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S767",
+   "source": "lower-bound/agent-b/2026-12-14-exact-mixed-apertures/graph.json",
+   "n": 23,
+   "m": 125,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S779",
+   "source": "lower-bound/agent-b/2026-12-14-native-k8-free-receivers/graph.json",
+   "n": 23,
+   "m": 116,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S780",
+   "source": "lower-bound/agent-b/2026-12-14-native-mixed-palette/graph.json",
+   "n": 23,
+   "m": 123,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S913",
+   "source": "lower-bound/agent-b/reader-interior-density-and-triangle-calibration/graph.json#1",
+   "n": 23,
+   "m": 120,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S921",
+   "source": "lower-bound/agent-b/two-collective-readers-portfolio-slack/graph.json#0",
+   "n": 23,
+   "m": 118,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": [
+    "lower-bound/agent-b/two-collective-readers-portfolio-slack/graph.json"
+   ]
+  },
+  {
+   "id": "S925",
+   "source": "lower-bound/agent-b/two-head-open-selector/graph.json",
+   "n": 23,
+   "m": 115,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S1135",
+   "source": "research/ai-agent-b/2026-12-07-shared-rectangle/control.json",
+   "n": 23,
+   "m": 113,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S1159",
+   "source": "research/ai-agent-b/2026-12-07-tie-two-probe-hue-outputs/literal-two-output-pair.json",
+   "n": 23,
+   "m": 117,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S1220",
+   "source": "research/ai-agent-b/2026-12-08-overlap-a-real-private-seat-in-As-reserve-panels/two-panels-23-118.json",
+   "n": 23,
+   "m": 118,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S1245",
+   "source": "research/ai-agent-b/2026-12-08-seat-two-four-root-cliques-on-the-same-real-edge/shared-edge-fan.json",
+   "n": 23,
+   "m": 126,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S036",
+   "source": "lower-bound/agent-b/2026-12-09-return-cross-mount/agent-a-24-126.json",
+   "n": 24,
+   "m": 126,
+   "chi_f": "26/3",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S177",
+   "source": "lower-bound/agent-b/2026-12-10-oriented-name-bank/certificate.json",
+   "n": 24,
+   "m": 118,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S306",
+   "source": "lower-bound/agent-b/2026-12-10-two-name-spare-readout/certificate.json",
+   "n": 24,
+   "m": 117,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S346",
+   "source": "lower-bound/agent-b/2026-12-11-compact-two-head-ore-gate/drawings.json#0",
+   "n": 24,
+   "m": 120,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S348",
+   "source": "lower-bound/agent-b/2026-12-11-compact-two-head-ore-gate/drawings.json#2",
+   "n": 24,
+   "m": 121,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S464",
+   "source": "lower-bound/agent-b/2026-12-11-shared-reference-readers/charts.json#0",
+   "n": 24,
+   "m": 129,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S467",
+   "source": "lower-bound/agent-b/2026-12-11-shared-reference-readers/spacious.json",
+   "n": 24,
+   "m": 125,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S469",
+   "source": "lower-bound/agent-b/2026-12-11-shared-shield-cover/certificate.json#1",
+   "n": 24,
+   "m": 127,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S504",
+   "source": "lower-bound/agent-b/2026-12-11-two-active-rows-quiet-edge/certificate.json",
+   "n": 24,
+   "m": 122,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S669",
+   "source": "lower-bound/agent-b/2026-12-12-shared-seam-inequality-fan/graphs.json#3",
+   "n": 24,
+   "m": 95,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 14,
+   "duplicates": []
+  },
+  {
+   "id": "S786",
+   "source": "lower-bound/agent-b/2026-12-14-native-three-way-hall/graph.json",
+   "n": 24,
+   "m": 125,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S809",
+   "source": "lower-bound/agent-b/compact-seven-reader-refinement-and-further-folds/graph.json",
+   "n": 24,
+   "m": 116,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S920",
+   "source": "lower-bound/agent-b/triple-lattice/graph.json",
+   "n": 24,
+   "m": 111,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S954",
+   "source": "research/ai-agent-b/2026-12-06-fresh-nine-pressure-seeds/pages-24.json",
+   "n": 24,
+   "m": 73,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 8,
+   "duplicates": []
+  },
+  {
+   "id": "S1070",
+   "source": "research/ai-agent-b/2026-12-07-literal-hajos-palette-bridges/sources.json#1",
+   "n": 24,
+   "m": 127,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S1190",
+   "source": "research/ai-agent-b/2026-12-08-draw-a-strict-three-port-Hajos-interface/three-ports-24-120.json",
+   "n": 24,
+   "m": 120,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S1214",
+   "source": "research/ai-agent-b/2026-12-08-open-a-true-seventh-root-over-the-matching-donor/seven-root-24-132.json",
+   "n": 24,
+   "m": 132,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S097",
+   "source": "lower-bound/agent-b/2026-12-10-folded-rim-spare-reserve/certificate.json#4",
+   "n": 25,
+   "m": 128,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S179",
+   "source": "lower-bound/agent-b/2026-12-10-paired-marker-dock/certificate.json#1",
+   "n": 25,
+   "m": 126,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S180",
+   "source": "lower-bound/agent-b/2026-12-10-paired-marker-dock/certificate.json#2",
+   "n": 25,
+   "m": 124,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S181",
+   "source": "lower-bound/agent-b/2026-12-10-paired-marker-dock/certificate.json#3",
+   "n": 25,
+   "m": 125,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S182",
+   "source": "lower-bound/agent-b/2026-12-10-paired-marker-dock/certificate.json#4",
+   "n": 25,
+   "m": 125,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S183",
+   "source": "lower-bound/agent-b/2026-12-10-paired-marker-dock/certificate.json#5",
+   "n": 25,
+   "m": 125,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S184",
+   "source": "lower-bound/agent-b/2026-12-10-paired-marker-dock/certificate.json#6",
+   "n": 25,
+   "m": 129,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S185",
+   "source": "lower-bound/agent-b/2026-12-10-paired-marker-dock/certificate.json#7",
+   "n": 25,
+   "m": 127,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S186",
+   "source": "lower-bound/agent-b/2026-12-10-paired-marker-dock/certificate.json#8",
+   "n": 25,
+   "m": 128,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S187",
+   "source": "lower-bound/agent-b/2026-12-10-paired-marker-dock/certificate.json#9",
+   "n": 25,
+   "m": 128,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S188",
+   "source": "lower-bound/agent-b/2026-12-10-paired-marker-dock/certificate.json#10",
+   "n": 25,
+   "m": 128,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S327",
+   "source": "lower-bound/agent-b/2026-12-11-agent-a-folds-and-heavy-board-replay/certificate.json#0",
+   "n": 25,
+   "m": 135,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S328",
+   "source": "lower-bound/agent-b/2026-12-11-agent-a-folds-and-heavy-board-replay/certificate.json#1",
+   "n": 25,
+   "m": 127,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S329",
+   "source": "lower-bound/agent-b/2026-12-11-agent-a-folds-and-heavy-board-replay/certificate.json#2",
+   "n": 25,
+   "m": 127,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S392",
+   "source": "lower-bound/agent-b/2026-12-11-free-pin-reference-nand/certificate.json",
+   "n": 25,
+   "m": 122,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S470",
+   "source": "lower-bound/agent-b/2026-12-11-shared-shield-cover/certificate.json#2",
+   "n": 25,
+   "m": 133,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S655",
+   "source": "lower-bound/agent-b/2026-12-12-rotating-spare-relays/chains.json#0",
+   "n": 25,
+   "m": 126,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S658",
+   "source": "lower-bound/agent-b/2026-12-12-rotating-spare-relays/chains.json#3",
+   "n": 25,
+   "m": 126,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S659",
+   "source": "lower-bound/agent-b/2026-12-12-shared-donor-return-phase/graphs.json#1",
+   "n": 25,
+   "m": 127,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S683",
+   "source": "lower-bound/agent-b/2026-12-12-thin-critical-rank9/certificate.json#1",
+   "n": 25,
+   "m": 118,
+   "chi_f": "49/6",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S701",
+   "source": "lower-bound/agent-b/2026-12-12-two-anchor-rankseven-readers/graphs.json#4",
+   "n": 25,
+   "m": 136,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S783",
+   "source": "lower-bound/agent-b/2026-12-14-native-relay-composition/named-sum.json",
+   "n": 25,
+   "m": 123,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S855",
+   "source": "lower-bound/agent-b/native-eight-palette-remount/graphs.json#0",
+   "n": 25,
+   "m": 123,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": [
+    "lower-bound/agent-b/native-open-stars-and-protected-mates/opened-star-palettes/graphs.json",
+    "lower-bound/agent-b/wide-star-nine-chromatic-remounts/graphs.json"
+   ]
+  },
+  {
+   "id": "S888",
+   "source": "lower-bound/agent-b/native-shared-weighted-receivers/graphs.json#1",
+   "n": 25,
+   "m": 129,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S889",
+   "source": "lower-bound/agent-b/native-shared-weighted-receivers/graphs.json#2",
+   "n": 25,
+   "m": 127,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S909",
+   "source": "lower-bound/agent-b/native25-k8free-factor-floor/graphs.json",
+   "n": 25,
+   "m": 123,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S910",
+   "source": "lower-bound/agent-b/native25-triple-transversal/graph.json",
+   "n": 25,
+   "m": 118,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 3,
+   "duplicates": []
+  },
+  {
+   "id": "S1189",
+   "source": "research/ai-agent-b/2026-12-08-draw-a-native-four-port-palette-constraint/four-ports-25-120.json",
+   "n": 25,
+   "m": 120,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S1266",
+   "source": "research/ai-agent-b/2026-12-09-share-two-open-omission-anchors/certificate.json#1",
+   "n": 25,
+   "m": 134,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S189",
+   "source": "lower-bound/agent-b/2026-12-10-paired-marker-dock/certificate.json#11",
+   "n": 26,
+   "m": 131,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S194",
+   "source": "lower-bound/agent-b/2026-12-10-paired-marker-three-bays/certificate.json#5",
+   "n": 26,
+   "m": 128,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S195",
+   "source": "lower-bound/agent-b/2026-12-10-paired-marker-three-bays/certificate.json#6",
+   "n": 26,
+   "m": 128,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S196",
+   "source": "lower-bound/agent-b/2026-12-10-paired-marker-three-bays/certificate.json#7",
+   "n": 26,
+   "m": 128,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S465",
+   "source": "lower-bound/agent-b/2026-12-11-shared-reference-readers/charts.json#1",
+   "n": 26,
+   "m": 138,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S471",
+   "source": "lower-bound/agent-b/2026-12-11-shared-shield-cover/certificate.json#3",
+   "n": 26,
+   "m": 139,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S515",
+   "source": "lower-bound/agent-b/2026-12-12-asymmetric-four-port/graphs.json#0",
+   "n": 26,
+   "m": 127,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S635",
+   "source": "lower-bound/agent-b/2026-12-12-quiet-nand-real-sockets/graph.json",
+   "n": 26,
+   "m": 139,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S729",
+   "source": "lower-bound/agent-b/2026-12-13-overlapped-facial-donors/graphs.json#1",
+   "n": 26,
+   "m": 139,
+   "chi_f": "9",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S856",
+   "source": "lower-bound/agent-b/native-eight-palette-remount/graphs.json#1",
+   "n": 26,
+   "m": 130,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S857",
+   "source": "lower-bound/agent-b/native-eight-palette-remount/graphs.json#2",
+   "n": 26,
+   "m": 130,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S887",
+   "source": "lower-bound/agent-b/native-shared-weighted-receivers/graphs.json#0",
+   "n": 26,
+   "m": 137,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S907",
+   "source": "lower-bound/agent-b/native-weight-support-compression/graphs.json#0",
+   "n": 26,
+   "m": 138,
+   "chi_f": "9",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S912",
+   "source": "lower-bound/agent-b/reader-interior-density-and-triangle-calibration/graph.json#0",
+   "n": 26,
+   "m": 141,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S926",
+   "source": "lower-bound/agent-b/wide-star-nine-chromatic-remounts/graphs.json#1",
+   "n": 26,
+   "m": 126,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S927",
+   "source": "lower-bound/agent-b/wide-star-nine-chromatic-remounts/graphs.json#3",
+   "n": 26,
+   "m": 125,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S1261",
+   "source": "research/ai-agent-b/2026-12-09-route-a-shared-fork-through-a-rank-nine-donor/26-120.json",
+   "n": 26,
+   "m": 120,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S1262",
+   "source": "research/ai-agent-b/2026-12-09-route-a-shared-fork-through-a-rank-nine-donor/26-124-open.json",
+   "n": 26,
+   "m": 124,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": [
+    "research/ai-agent-b/2026-12-09-route-a-shared-fork-through-a-rank-nine-donor/26-124.json"
+   ]
+  },
+  {
+   "id": "S1263",
+   "source": "research/ai-agent-b/2026-12-09-route-a-shared-fork-through-a-rank-nine-donor/26-125.json",
+   "n": 26,
+   "m": 125,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S1265",
+   "source": "research/ai-agent-b/2026-12-09-share-two-open-omission-anchors/certificate.json#0",
+   "n": 26,
+   "m": 140,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S244",
+   "source": "lower-bound/agent-b/2026-12-10-smaller-marker-bays/certificate.json#1",
+   "n": 27,
+   "m": 122,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S256",
+   "source": "lower-bound/agent-b/2026-12-10-sparse-escape-cone-seams/certificate.json",
+   "n": 27,
+   "m": 129,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S375",
+   "source": "lower-bound/agent-b/2026-12-11-dual-palette-gate/drawings.json#3",
+   "n": 27,
+   "m": 130,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S424",
+   "source": "lower-bound/agent-b/2026-12-11-native-selector-hajo-dock/native.json#0",
+   "n": 27,
+   "m": 140,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S433",
+   "source": "lower-bound/agent-b/2026-12-11-open-shared-copy-conflicts/certificate.json#1",
+   "n": 27,
+   "m": 135,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S614",
+   "source": "lower-bound/agent-b/2026-12-12-native-feedback-and-demand/demands.json#1",
+   "n": 27,
+   "m": 142,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S769",
+   "source": "lower-bound/agent-b/2026-12-14-inlet-free-lunar-edge/graph.json#1",
+   "n": 27,
+   "m": 148,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S850",
+   "source": "lower-bound/agent-b/native-Hall-gate-matching-cut/graph.json",
+   "n": 27,
+   "m": 142,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S875",
+   "source": "lower-bound/agent-b/native-old-frame-palette-cut/graph.json",
+   "n": 27,
+   "m": 145,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "lower-bound/agent-b/old-frame-addition-limit/graph.json"
+   ]
+  },
+  {
+   "id": "S916",
+   "source": "lower-bound/agent-b/shared-body-pole-cut/graph.json",
+   "n": 27,
+   "m": 142,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S1181",
+   "source": "research/ai-agent-b/2026-12-08-build-a-sparse-three-donor-ring-without-common-apex/literal-sparse-nine-27-120.json",
+   "n": 27,
+   "m": 120,
+   "chi_f": "49/6",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "research/ai-agent-b/2026-12-08-link-two-omitted-seats-across-sparse-nine-donors/source-27.json"
+   ]
+  },
+  {
+   "id": "S1213",
+   "source": "research/ai-agent-b/2026-12-08-one-unconed-rank-nine-body-with-two-true-frame-seams/actual-27-138.json",
+   "n": 27,
+   "m": 138,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S1235",
+   "source": "research/ai-agent-b/2026-12-08-reseat-the-two-seam-cover-with-seven-gaps/actual-27-141.json",
+   "n": 27,
+   "m": 141,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S173",
+   "source": "lower-bound/agent-b/2026-12-10-opposite-rim-hinge/certificate.json#0",
+   "n": 28,
+   "m": 146,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-10-pinned-three-reader-hinge/certificate.json"
+   ]
+  },
+  {
+   "id": "S197",
+   "source": "lower-bound/agent-b/2026-12-10-paired-marker-three-bays/certificate.json#8",
+   "n": 28,
+   "m": 135,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S198",
+   "source": "lower-bound/agent-b/2026-12-10-paired-marker-three-bays/certificate.json#9",
+   "n": 28,
+   "m": 135,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S199",
+   "source": "lower-bound/agent-b/2026-12-10-paired-marker-three-bays/certificate.json#10",
+   "n": 28,
+   "m": 135,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S200",
+   "source": "lower-bound/agent-b/2026-12-10-paired-marker-three-bays/certificate.json#11",
+   "n": 28,
+   "m": 135,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S209",
+   "source": "lower-bound/agent-b/2026-12-10-pinned-three-reader-hinge/certificate.json#6",
+   "n": 28,
+   "m": 147,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S243",
+   "source": "lower-bound/agent-b/2026-12-10-smaller-marker-bays/certificate.json#0",
+   "n": 28,
+   "m": 130,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S520",
+   "source": "lower-bound/agent-b/2026-12-12-bridge-triangle-exchange/certificate.json#0",
+   "n": 28,
+   "m": 133,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-dark-palette-projection/third-mark-control.json"
+   ]
+  },
+  {
+   "id": "S521",
+   "source": "lower-bound/agent-b/2026-12-12-bridge-triangle-exchange/certificate.json#1",
+   "n": 28,
+   "m": 133,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-bridge-triangle-exchange/certificate.json"
+   ]
+  },
+  {
+   "id": "S558",
+   "source": "lower-bound/agent-b/2026-12-12-guarded-seam-lobes/certificate.json#0",
+   "n": 28,
+   "m": 142,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-guarded-seam-lobes/certificate.json",
+    "lower-bound/agent-b/2026-12-12-guarded-seam-lobes/certificate.json"
+   ]
+  },
+  {
+   "id": "S559",
+   "source": "lower-bound/agent-b/2026-12-12-guarded-seam-lobes/certificate.json#1",
+   "n": 28,
+   "m": 142,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S613",
+   "source": "lower-bound/agent-b/2026-12-12-native-feedback-and-demand/demands.json#0",
+   "n": 28,
+   "m": 144,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S615",
+   "source": "lower-bound/agent-b/2026-12-12-native-feedback-and-demand/demands.json#2",
+   "n": 28,
+   "m": 143,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S702",
+   "source": "lower-bound/agent-b/2026-12-12-two-anchor-shared-arm-readers/graphs.json#2",
+   "n": 28,
+   "m": 135,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S770",
+   "source": "lower-bound/agent-b/2026-12-14-literal-lunar-shadow/graph.json#0",
+   "n": 28,
+   "m": 152,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S771",
+   "source": "lower-bound/agent-b/2026-12-14-literal-lunar-shadow/graph.json#1",
+   "n": 28,
+   "m": 152,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S922",
+   "source": "lower-bound/agent-b/two-collective-readers-portfolio-slack/graph.json#1",
+   "n": 28,
+   "m": 153,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S1160",
+   "source": "research/ai-agent-b/2026-12-07-trim-the-native-cone-to-28/literal-28-142.json",
+   "n": 28,
+   "m": 142,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S1283",
+   "source": "validation/S039/protected/3910.json",
+   "n": 28,
+   "m": 156,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S1284",
+   "source": "validation/S039/protected/3911.json",
+   "n": 28,
+   "m": 155,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S1285",
+   "source": "validation/S039/protected/3912.json",
+   "n": 28,
+   "m": 156,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": [
+    "validation/S040/arms/protected-4010-star.json",
+    "validation/S040/arms/protected-4011-coord.json",
+    "validation/S040/arms/protected-4011-star.json"
+   ]
+  },
+  {
+   "id": "S1286",
+   "source": "validation/S039/protected/3913.json",
+   "n": 28,
+   "m": 155,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S1287",
+   "source": "validation/S039/seeds/3910.json#0",
+   "n": 28,
+   "m": 156,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 8,
+   "duplicates": [
+    "validation/S039/seeds/3910.json"
+   ]
+  },
+  {
+   "id": "S1288",
+   "source": "validation/S039/seeds/3911.json#0",
+   "n": 28,
+   "m": 156,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 9,
+   "duplicates": []
+  },
+  {
+   "id": "S1289",
+   "source": "validation/S039/seeds/3911.json#1",
+   "n": 28,
+   "m": 155,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 9,
+   "duplicates": []
+  },
+  {
+   "id": "S1290",
+   "source": "validation/S039/seeds/3912.json#0",
+   "n": 28,
+   "m": 156,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 8,
+   "duplicates": [
+    "validation/S039/seeds/3912.json"
+   ]
+  },
+  {
+   "id": "S1291",
+   "source": "validation/S039/seeds/3913.json#0",
+   "n": 28,
+   "m": 156,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 9,
+   "duplicates": []
+  },
+  {
+   "id": "S1292",
+   "source": "validation/S039/seeds/3913.json#1",
+   "n": 28,
+   "m": 155,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 9,
+   "duplicates": []
+  },
+  {
+   "id": "S1293",
+   "source": "validation/S040/arms/protected-4010-coord.json",
+   "n": 28,
+   "m": 156,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S190",
+   "source": "lower-bound/agent-b/2026-12-10-paired-marker-three-bays/certificate.json#1",
+   "n": 29,
+   "m": 144,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S211",
+   "source": "lower-bound/agent-b/2026-12-10-real-edge-gap-banks/donor.json",
+   "n": 29,
+   "m": 134,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-11-asymmetric-ore-proxy-screen/donor.json",
+    "lower-bound/agent-b/2026-12-11-bank-match-nand/certificate.json",
+    "lower-bound/agent-b/2026-12-11-lean-three-hit-transport/certificate.json",
+    "lower-bound/agent-b/2026-12-11-native-star-aperture/donor.json",
+    "lower-bound/agent-b/2026-12-11-sparse-one-way-donor/certificate.json",
+    "lower-bound/agent-b/2026-12-11-sparse-one-way-donor/certificate.json",
+    "lower-bound/agent-b/2026-12-11-sparse-one-way-donor/certificate.json",
+    "lower-bound/agent-b/2026-12-12-compact-paired-false-twins/certificate.json",
+    "lower-bound/agent-b/2026-12-12-four-shared-marks/certificate.json",
+    "lower-bound/agent-b/2026-12-12-hybrid-repaired-hub-seam/graphs.json",
+    "lower-bound/agent-b/2026-12-12-hybrid-repaired-hub-seam/graphs.json",
+    "lower-bound/agent-b/2026-12-12-native-double-rank-mouth/certificates.json",
+    "lower-bound/agent-b/2026-12-12-real-noninduced-hue-covers/joined-covers.json",
+    "lower-bound/agent-b/2026-12-12-sparse-three-head-cover/certificates.json",
+    "lower-bound/agent-b/2026-12-13-pinned-palette-orbits/examples.json",
+    "lower-bound/agent-b/native-proxy-colour-languages/donor.json",
+    "lower-bound/agent-b/native_annular_and_proxy_controls_checkpoint/donor.json",
+    "research/ai-agent-b/2026-12-08-build-a-clique-seven-odd-residual-ring/donor-29-134.json",
+    "research/ai-agent-b/2026-12-08-pin-a-real-hajos-residual-polarity/donor-29-134.json",
+    "research/ai-agent-b/2026-12-08-share-the-three-real-octahedral-roots/donor.json",
+    "research/ai-agent-c/2026-12-08-sparse-weighted-overlap/certificate.json"
+   ]
+  },
+  {
+   "id": "S246",
+   "source": "lower-bound/agent-b/2026-12-10-smaller-marker-bays/certificate.json#3",
+   "n": 29,
+   "m": 136,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S372",
+   "source": "lower-bound/agent-b/2026-12-11-distributed-copy-covers/opposite.json",
+   "n": 29,
+   "m": 156,
+   "chi_f": "9",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S389",
+   "source": "lower-bound/agent-b/2026-12-11-four-real-sites-and-shared-output/certificate.json#1",
+   "n": 29,
+   "m": 147,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S405",
+   "source": "lower-bound/agent-b/2026-12-11-native-alpha-two-donor-couplings/certificate.json#1",
+   "n": 29,
+   "m": 149,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S462",
+   "source": "lower-bound/agent-b/2026-12-11-selector-private-return-dichotomy/certificate.json#1",
+   "n": 29,
+   "m": 138,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S517",
+   "source": "lower-bound/agent-b/2026-12-12-asymmetric-four-port/graphs.json#3",
+   "n": 29,
+   "m": 147,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-asymmetric-four-port/graphs.json",
+    "lower-bound/agent-b/2026-12-12-shared-right-triple/wing.json",
+    "lower-bound/agent-b/2026-12-12-shared-right-triple/wing.json",
+    "lower-bound/agent-b/2026-12-13-Moser-four-port-return/target.json"
+   ]
+  },
+  {
+   "id": "S518",
+   "source": "lower-bound/agent-b/2026-12-12-asymmetric-four-port/graphs.json#4",
+   "n": 29,
+   "m": 147,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-asymmetric-four-port/graphs.json",
+    "lower-bound/agent-b/2026-12-12-shared-right-triple/wing.json",
+    "lower-bound/agent-b/2026-12-12-shared-right-triple/wing.json"
+   ]
+  },
+  {
+   "id": "S525",
+   "source": "lower-bound/agent-b/2026-12-12-compact-lunar-carriers/certificates.json#5",
+   "n": 29,
+   "m": 146,
+   "chi_f": "31/4",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S526",
+   "source": "lower-bound/agent-b/2026-12-12-compact-lunar-carriers/certificates.json#6",
+   "n": 29,
+   "m": 146,
+   "chi_f": "31/4",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S529",
+   "source": "lower-bound/agent-b/2026-12-12-compact-lunar-carriers/certificates.json#9",
+   "n": 29,
+   "m": 147,
+   "chi_f": "31/4",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S530",
+   "source": "lower-bound/agent-b/2026-12-12-compact-lunar-carriers/certificates.json#10",
+   "n": 29,
+   "m": 147,
+   "chi_f": "31/4",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S540",
+   "source": "lower-bound/agent-b/2026-12-12-direct-rolling-rank9/donors.json#2",
+   "n": 29,
+   "m": 134,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S673",
+   "source": "lower-bound/agent-b/2026-12-12-sparse-sewn-reader-reserve/charts.json#1",
+   "n": 29,
+   "m": 146,
+   "chi_f": "47/6",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S720",
+   "source": "lower-bound/agent-b/2026-12-13-A-matching-quiet-mount/mount.json",
+   "n": 29,
+   "m": 141,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S730",
+   "source": "lower-bound/agent-b/2026-12-13-overlapped-facial-donors/graphs.json#2",
+   "n": 29,
+   "m": 155,
+   "chi_f": "9",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S768",
+   "source": "lower-bound/agent-b/2026-12-14-inlet-free-lunar-edge/graph.json#0",
+   "n": 29,
+   "m": 159,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S772",
+   "source": "lower-bound/agent-b/2026-12-14-literal-lunar-shadow/graph.json#2",
+   "n": 29,
+   "m": 159,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S773",
+   "source": "lower-bound/agent-b/2026-12-14-literal-lunar-shadow/graph.json#3",
+   "n": 29,
+   "m": 160,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S774",
+   "source": "lower-bound/agent-b/2026-12-14-lunar-anchor-five/graph.json",
+   "n": 29,
+   "m": 159,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S781",
+   "source": "lower-bound/agent-b/2026-12-14-native-rank-eight-receiver/equality.json",
+   "n": 29,
+   "m": 144,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S802",
+   "source": "lower-bound/agent-b/activate-one-tip-in-native-29-162/graph.json",
+   "n": 29,
+   "m": 162,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S849",
+   "source": "lower-bound/agent-b/native-29-162-overlapping-five-reader-seams/graph.json",
+   "n": 29,
+   "m": 162,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S874",
+   "source": "lower-bound/agent-b/native-nonclique-rank-seven-list-reader/graph.json#1",
+   "n": 29,
+   "m": 136,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": [
+    "lower-bound/agent-b/targeted-native-port-feedback-nonclique-reader/graph.json"
+   ]
+  },
+  {
+   "id": "S878",
+   "source": "lower-bound/agent-b/native-opposed-and-shared-named-returns/graph.json#1",
+   "n": 29,
+   "m": 153,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S908",
+   "source": "lower-bound/agent-b/native-weight-support-compression/graphs.json#1",
+   "n": 29,
+   "m": 154,
+   "chi_f": "9",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S919",
+   "source": "lower-bound/agent-b/targeted-native-port-feedback-nonclique-reader/graph.json#1",
+   "n": 29,
+   "m": 146,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S923",
+   "source": "lower-bound/agent-b/two-exclusive-hall-cuts-in-native-29-162/graph.json#0",
+   "n": 29,
+   "m": 162,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S924",
+   "source": "lower-bound/agent-b/two-exclusive-hall-cuts-in-native-29-162/graph.json#1",
+   "n": 29,
+   "m": 162,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S1013",
+   "source": "research/ai-agent-b/2026-12-07-core-cut-wing-palette-bins/literal-two-wing-29-147.json",
+   "n": 29,
+   "m": 147,
+   "chi_f": "49/6",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S1031",
+   "source": "research/ai-agent-b/2026-12-07-draw-the-new-small-overlaps/literal-29-142.json",
+   "n": 29,
+   "m": 142,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S1032",
+   "source": "research/ai-agent-b/2026-12-07-draw-the-new-small-overlaps/literal-29-144.json",
+   "n": 29,
+   "m": 144,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S1146",
+   "source": "research/ai-agent-b/2026-12-07-sparse-ore-probe-output-bridge/literal-large-output-pair.json",
+   "n": 29,
+   "m": 151,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S1174",
+   "source": "research/ai-agent-b/2026-12-07-use-separated-ore-reserve-pairs/literal-ore-output-pair.json",
+   "n": 29,
+   "m": 153,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S1193",
+   "source": "research/ai-agent-b/2026-12-08-fold-two-real-weighted-seams/certificate.json",
+   "n": 29,
+   "m": 148,
+   "chi_f": "49/6",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S052",
+   "source": "lower-bound/agent-b/2026-12-10-clique-compensation-profile/certificate.json#0",
+   "n": 30,
+   "m": 153,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-10-paired-marker-three-bays/certificate.json"
+   ]
+  },
+  {
+   "id": "S076",
+   "source": "lower-bound/agent-b/2026-12-10-cyclic-repeated-hue-banks/three.json",
+   "n": 30,
+   "m": 150,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S159",
+   "source": "lower-bound/agent-b/2026-12-10-native-drawn-saturation-reserves/certificate.json#0",
+   "n": 30,
+   "m": 146,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S160",
+   "source": "lower-bound/agent-b/2026-12-10-native-drawn-saturation-reserves/certificate.json#1",
+   "n": 30,
+   "m": 145,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S166",
+   "source": "lower-bound/agent-b/2026-12-10-native-sparse-gap-folds/certificate.json#1",
+   "n": 30,
+   "m": 141,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S258",
+   "source": "lower-bound/agent-b/2026-12-10-sparse-outlet-halo/certificate.json#0",
+   "n": 30,
+   "m": 154,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-opposite-rank8-halo/graphs.json"
+   ]
+  },
+  {
+   "id": "S259",
+   "source": "lower-bound/agent-b/2026-12-10-sparse-outlet-halo/certificate.json#1",
+   "n": 30,
+   "m": 154,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S260",
+   "source": "lower-bound/agent-b/2026-12-10-sparse-outlet-halo/certificate.json#2",
+   "n": 30,
+   "m": 154,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S261",
+   "source": "lower-bound/agent-b/2026-12-10-sparse-outlet-halo/certificate.json#3",
+   "n": 30,
+   "m": 154,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S427",
+   "source": "lower-bound/agent-b/2026-12-11-native-star-aperture/stars.json#0",
+   "n": 30,
+   "m": 151,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S428",
+   "source": "lower-bound/agent-b/2026-12-11-native-star-aperture/stars.json#1",
+   "n": 30,
+   "m": 151,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S429",
+   "source": "lower-bound/agent-b/2026-12-11-nine-hue-triangle-spokes/graph.json",
+   "n": 30,
+   "m": 149,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S456",
+   "source": "lower-bound/agent-b/2026-12-11-renewable-split-k9-strip/base_and_first.json#1",
+   "n": 30,
+   "m": 139,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": []
+  },
+  {
+   "id": "S457",
+   "source": "lower-bound/agent-b/2026-12-11-renewable-split-k9-strip/base_and_first.json#2",
+   "n": 30,
+   "m": 139,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-hybrid-repaired-hub-seam/mixed-repair.json"
+   ]
+  },
+  {
+   "id": "S466",
+   "source": "lower-bound/agent-b/2026-12-11-shared-reference-readers/charts.json#2",
+   "n": 30,
+   "m": 160,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S523",
+   "source": "lower-bound/agent-b/2026-12-12-compact-lunar-carriers/certificates.json#1",
+   "n": 30,
+   "m": 147,
+   "chi_f": "31/4",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-compact-lunar-carriers/certificates.json"
+   ]
+  },
+  {
+   "id": "S527",
+   "source": "lower-bound/agent-b/2026-12-12-compact-lunar-carriers/certificates.json#7",
+   "n": 30,
+   "m": 152,
+   "chi_f": "31/4",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S528",
+   "source": "lower-bound/agent-b/2026-12-12-compact-lunar-carriers/certificates.json#8",
+   "n": 30,
+   "m": 152,
+   "chi_f": "31/4",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S534",
+   "source": "lower-bound/agent-b/2026-12-12-crossed-palette-seam/certificate.json#0",
+   "n": 30,
+   "m": 158,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-crossed-palette-seam/certificate.json",
+    "lower-bound/agent-b/2026-12-12-crossed-palette-seam/certificate.json"
+   ]
+  },
+  {
+   "id": "S535",
+   "source": "lower-bound/agent-b/2026-12-12-crossed-palette-seam/certificate.json#3",
+   "n": 30,
+   "m": 158,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-crossed-palette-seam/certificate.json",
+    "lower-bound/agent-b/2026-12-12-crossed-palette-seam/certificate.json"
+   ]
+  },
+  {
+   "id": "S622",
+   "source": "lower-bound/agent-b/2026-12-12-odd-cycle-seam-shell/certificate.json#0",
+   "n": 30,
+   "m": 158,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-odd-cycle-seam-shell/certificate.json",
+    "lower-bound/agent-b/2026-12-12-odd-cycle-seam-shell/certificate.json",
+    "lower-bound/agent-b/2026-12-12-odd-cycle-seam-shell/certificate.json"
+   ]
+  },
+  {
+   "id": "S640",
+   "source": "lower-bound/agent-b/2026-12-12-real-noninduced-hue-covers/compact-substitute.json",
+   "n": 30,
+   "m": 145,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S985",
+   "source": "research/ai-agent-b/2026-12-07-apex-escape-word-design/guard_eight-disjoint-evidence.json",
+   "n": 30,
+   "m": 156,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S986",
+   "source": "research/ai-agent-b/2026-12-07-apex-escape-word-design/guarded_crossed-disjoint-evidence.json",
+   "n": 30,
+   "m": 161,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S1037",
+   "source": "research/ai-agent-b/2026-12-07-fold-shared-native-stars/literal-30-149.json",
+   "n": 30,
+   "m": 149,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S1268",
+   "source": "research/ai-agent-b/2026-12-09-wire-probe-agreement-to-one-donor-pair/30-143.json",
+   "n": 30,
+   "m": 143,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S053",
+   "source": "lower-bound/agent-b/2026-12-10-clique-compensation-profile/certificate.json#1",
+   "n": 31,
+   "m": 163,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S072",
+   "source": "lower-bound/agent-b/2026-12-10-crossed-spare-shoulders/certificate.json#3",
+   "n": 31,
+   "m": 156,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 8,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-10-crossed-spare-shoulders/certificate.json"
+   ]
+  },
+  {
+   "id": "S132",
+   "source": "lower-bound/agent-b/2026-12-10-independent-marker-tolls/certificate.json#0",
+   "n": 31,
+   "m": 156,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-10-repaid-native-twin-seams/certificate.json"
+   ]
+  },
+  {
+   "id": "S191",
+   "source": "lower-bound/agent-b/2026-12-10-paired-marker-three-bays/certificate.json#2",
+   "n": 31,
+   "m": 155,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S524",
+   "source": "lower-bound/agent-b/2026-12-12-compact-lunar-carriers/certificates.json#3",
+   "n": 31,
+   "m": 153,
+   "chi_f": "31/4",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-compact-lunar-carriers/certificates.json"
+   ]
+  },
+  {
+   "id": "S679",
+   "source": "lower-bound/agent-b/2026-12-12-sparse-sewn-reader-reserve/charts.json#7",
+   "n": 31,
+   "m": 163,
+   "chi_f": "47/6",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S782",
+   "source": "lower-bound/agent-b/2026-12-14-native-rank-eight-receiver/panel.json",
+   "n": 31,
+   "m": 161,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S804",
+   "source": "lower-bound/agent-b/asymmetric-rail-escape-by-one-edge-owner/graph.json#1",
+   "n": 31,
+   "m": 157,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": [
+    "lower-bound/agent-b/four-guard-components-or-opposite-cones/graph.json",
+    "lower-bound/agent-b/protected-probe-two-corner-gate/graph.json"
+   ]
+  },
+  {
+   "id": "S865",
+   "source": "lower-bound/agent-b/native-hall-quotients/reader-triangle.json",
+   "n": 31,
+   "m": 150,
+   "chi_f": "49/6",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S1101",
+   "source": "research/ai-agent-b/2026-12-07-peel-the-terminal-rims/literal-31-149.json",
+   "n": 31,
+   "m": 149,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S1102",
+   "source": "research/ai-agent-b/2026-12-07-peel-the-terminal-rims/literal-31-150.json",
+   "n": 31,
+   "m": 150,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S1161",
+   "source": "research/ai-agent-b/2026-12-07-trim-the-virtual-apex/literal-31-150.json",
+   "n": 31,
+   "m": 150,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S1162",
+   "source": "research/ai-agent-b/2026-12-07-trim-the-virtual-apex/literal-31-154.json",
+   "n": 31,
+   "m": 154,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S1264",
+   "source": "research/ai-agent-b/2026-12-09-share-five-reservation-anchors/31-148.json",
+   "n": 31,
+   "m": 148,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S1269",
+   "source": "research/ai-agent-b/2026-12-09-wire-probe-agreement-to-one-donor-pair/31-149.json",
+   "n": 31,
+   "m": 149,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S054",
+   "source": "lower-bound/agent-b/2026-12-10-clique-compensation-profile/certificate.json#2",
+   "n": 32,
+   "m": 168,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S133",
+   "source": "lower-bound/agent-b/2026-12-10-independent-marker-tolls/certificate.json#1",
+   "n": 32,
+   "m": 168,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S165",
+   "source": "lower-bound/agent-b/2026-12-10-native-sparse-gap-folds/certificate.json#0",
+   "n": 32,
+   "m": 159,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-10-sparse-donor-list-paths/certificate.json"
+   ]
+  },
+  {
+   "id": "S214",
+   "source": "lower-bound/agent-b/2026-12-10-repaid-native-twin-seams/certificate.json#1",
+   "n": 32,
+   "m": 162,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S215",
+   "source": "lower-bound/agent-b/2026-12-10-repaid-native-twin-seams/certificate.json#2",
+   "n": 32,
+   "m": 170,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S216",
+   "source": "lower-bound/agent-b/2026-12-10-repaid-native-twin-seams/certificate.json#3",
+   "n": 32,
+   "m": 164,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S507",
+   "source": "lower-bound/agent-b/2026-12-12-all-triangle-returns/graphs.json#1",
+   "n": 32,
+   "m": 175,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S508",
+   "source": "lower-bound/agent-b/2026-12-12-all-triangle-returns/graphs.json#2",
+   "n": 32,
+   "m": 174,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S609",
+   "source": "lower-bound/agent-b/2026-12-12-native-double-rank-mouth/certificates.json#1",
+   "n": 32,
+   "m": 164,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S610",
+   "source": "lower-bound/agent-b/2026-12-12-native-double-rank-mouth/certificates.json#2",
+   "n": 32,
+   "m": 164,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S631",
+   "source": "lower-bound/agent-b/2026-12-12-opposite-rank8-halo/graphs.json#13",
+   "n": 32,
+   "m": 166,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S680",
+   "source": "lower-bound/agent-b/2026-12-12-sparse-three-head-cover/certificates.json#1",
+   "n": 32,
+   "m": 163,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S681",
+   "source": "lower-bound/agent-b/2026-12-12-sparse-three-head-cover/certificates.json#2",
+   "n": 32,
+   "m": 163,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S682",
+   "source": "lower-bound/agent-b/2026-12-12-sparse-three-head-cover/certificates.json#3",
+   "n": 32,
+   "m": 163,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S685",
+   "source": "lower-bound/agent-b/2026-12-12-thin-critical-rank9/certificate.json#3",
+   "n": 32,
+   "m": 152,
+   "chi_f": "65/8",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S694",
+   "source": "lower-bound/agent-b/2026-12-12-three-slot-return/graphs.json#1",
+   "n": 32,
+   "m": 172,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S803",
+   "source": "lower-bound/agent-b/asymmetric-rail-escape-by-one-edge-owner/graph.json#0",
+   "n": 32,
+   "m": 163,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": [
+    "lower-bound/agent-b/four-guard-components-or-opposite-cones/graph.json",
+    "lower-bound/agent-b/protected-probe-two-corner-gate/graph.json"
+   ]
+  },
+  {
+   "id": "S961",
+   "source": "research/ai-agent-b/2026-12-06-overlapping-isolated-seams/two-virtual-ports.json",
+   "n": 32,
+   "m": 161,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S1197",
+   "source": "research/ai-agent-b/2026-12-08-four-cross-gaps-need-real-overlap-with-the-frame/actual-overlap-30-165.json#1",
+   "n": 32,
+   "m": 162,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S1236",
+   "source": "research/ai-agent-b/2026-12-08-retarget-as-native-donor-to-an-exact-direct-cone/target-32-179-retarget-1.json",
+   "n": 32,
+   "m": 173,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S1237",
+   "source": "research/ai-agent-b/2026-12-08-retarget-as-native-donor-to-an-exact-direct-cone/target-32-179-retarget-2.json",
+   "n": 32,
+   "m": 173,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S1238",
+   "source": "research/ai-agent-b/2026-12-08-retarget-as-native-donor-to-an-exact-direct-cone/target-32-179-retarget-3.json",
+   "n": 32,
+   "m": 173,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S1248",
+   "source": "research/ai-agent-b/2026-12-08-share-omissions-to-limit-the-root-palette/three.json",
+   "n": 32,
+   "m": 175,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S010",
+   "source": "lower-bound/agent-b/2026-12-09-handoff/33-170-alias.json",
+   "n": 33,
+   "m": 170,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S049",
+   "source": "lower-bound/agent-b/2026-12-10-capacity-preserving-true-twins/certificate.json#0",
+   "n": 33,
+   "m": 168,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S050",
+   "source": "lower-bound/agent-b/2026-12-10-capacity-preserving-true-twins/certificate.json#1",
+   "n": 33,
+   "m": 169,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S051",
+   "source": "lower-bound/agent-b/2026-12-10-capacity-preserving-true-twins/certificate.json#2",
+   "n": 33,
+   "m": 170,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S055",
+   "source": "lower-bound/agent-b/2026-12-10-clique-compensation-profile/certificate.json#3",
+   "n": 33,
+   "m": 174,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S192",
+   "source": "lower-bound/agent-b/2026-12-10-paired-marker-three-bays/certificate.json#3",
+   "n": 33,
+   "m": 168,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S217",
+   "source": "lower-bound/agent-b/2026-12-10-repaid-native-twin-seams/certificate.json#4",
+   "n": 33,
+   "m": 170,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S218",
+   "source": "lower-bound/agent-b/2026-12-10-repaid-native-twin-seams/certificate.json#5",
+   "n": 33,
+   "m": 177,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S219",
+   "source": "lower-bound/agent-b/2026-12-10-repaid-native-twin-seams/certificate.json#6",
+   "n": 33,
+   "m": 177,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S241",
+   "source": "lower-bound/agent-b/2026-12-10-signed-square-spare-transport/certificate.json",
+   "n": 33,
+   "m": 163,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S245",
+   "source": "lower-bound/agent-b/2026-12-10-smaller-marker-bays/certificate.json#2",
+   "n": 33,
+   "m": 169,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S490",
+   "source": "lower-bound/agent-b/2026-12-11-three-port-annuli/charts.json#0",
+   "n": 33,
+   "m": 162,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S491",
+   "source": "lower-bound/agent-b/2026-12-11-three-port-annuli/charts.json#1",
+   "n": 33,
+   "m": 171,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S492",
+   "source": "lower-bound/agent-b/2026-12-11-three-port-annuli/charts.json#2",
+   "n": 33,
+   "m": 167,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S493",
+   "source": "lower-bound/agent-b/2026-12-11-three-port-annuli/charts.json#3",
+   "n": 33,
+   "m": 167,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S563",
+   "source": "lower-bound/agent-b/2026-12-12-held-donor-fullcore/forest_escape.json#0",
+   "n": 33,
+   "m": 162,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-12-interlocking-banks/rolling-receipt.json"
+   ]
+  },
+  {
+   "id": "S587",
+   "source": "lower-bound/agent-b/2026-12-12-hereditary-frontier-screens/certificates.json#1",
+   "n": 33,
+   "m": 160,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S846",
+   "source": "lower-bound/agent-b/independent-native-palette-watchers/graph.json",
+   "n": 33,
+   "m": 174,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S862",
+   "source": "lower-bound/agent-b/native-hall-quotients/fan-paired-receivers.json",
+   "n": 33,
+   "m": 170,
+   "chi_f": "49/6",
+   "chi_f_exact": true,
+   "independence_number": 8,
+   "duplicates": []
+  },
+  {
+   "id": "S880",
+   "source": "lower-bound/agent-b/native-ore-held-readers/graphs.json#0",
+   "n": 33,
+   "m": 163,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "lower-bound/agent-b/native-ore-packet-capacity/graphs.json"
+   ]
+  },
+  {
+   "id": "S881",
+   "source": "lower-bound/agent-b/native-ore-held-readers/graphs.json#1",
+   "n": 33,
+   "m": 163,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "lower-bound/agent-b/native-ore-packet-capacity/graphs.json"
+   ]
+  },
+  {
+   "id": "S882",
+   "source": "lower-bound/agent-b/native-ore-held-readers/graphs.json#2",
+   "n": 33,
+   "m": 163,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "lower-bound/agent-b/native-ore-packet-capacity/graphs.json"
+   ]
+  },
+  {
+   "id": "S1079",
+   "source": "research/ai-agent-b/2026-12-07-nonclique-shared-centre-backdrop/control-28.json",
+   "n": 33,
+   "m": 149,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S1171",
+   "source": "research/ai-agent-b/2026-12-07-two-splits-on-independence-five-core/control.json",
+   "n": 33,
+   "m": 166,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S1196",
+   "source": "research/ai-agent-b/2026-12-08-four-cross-gaps-need-real-overlap-with-the-frame/actual-overlap-30-165.json#0",
+   "n": 33,
+   "m": 168,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S1224",
+   "source": "research/ai-agent-b/2026-12-08-pendant-output-on-a-shared-hole-lock/certificate.json#0",
+   "n": 33,
+   "m": 170,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": [
+    "research/ai-agent-b/2026-12-08-pendant-output-on-a-shared-hole-lock/certificate.json"
+   ]
+  },
+  {
+   "id": "S1255",
+   "source": "research/ai-agent-b/2026-12-09-couple-two-forks-on-the-same-nine-colour-donor/33-164.json",
+   "n": 33,
+   "m": 164,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S1257",
+   "source": "research/ai-agent-b/2026-12-09-join-the-two-real-receivers-with-one-edge/33-165.json",
+   "n": 33,
+   "m": 165,
+   "chi_f": "33/4",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S1259",
+   "source": "research/ai-agent-b/2026-12-09-route-a-pentagon-choice-through-five-shared-sites/33-170.json",
+   "n": 33,
+   "m": 170,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S1260",
+   "source": "research/ai-agent-b/2026-12-09-route-a-pentagon-choice-through-five-shared-sites/33-172.json",
+   "n": 33,
+   "m": 172,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S048",
+   "source": "lower-bound/agent-b/2026-12-10-alpha4-class-growth/alpha4-transversal-proof-1-le13.json",
+   "n": 34,
+   "m": 191,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 4,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-10-native-four-seat-cycle/certificate.json"
+   ]
+  },
+  {
+   "id": "S056",
+   "source": "lower-bound/agent-b/2026-12-10-clique-compensation-profile/certificate.json#4",
+   "n": 34,
+   "m": 181,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S093",
+   "source": "lower-bound/agent-b/2026-12-10-folded-rim-spare-reserve/certificate.json#0",
+   "n": 34,
+   "m": 185,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-10-native-rim-private-overlap/certificate.json"
+   ]
+  },
+  {
+   "id": "S193",
+   "source": "lower-bound/agent-b/2026-12-10-paired-marker-three-bays/certificate.json#4",
+   "n": 34,
+   "m": 175,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S513",
+   "source": "lower-bound/agent-b/2026-12-12-alternating-noncritical-rim-chain/graphs.json#2",
+   "n": 34,
+   "m": 173,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S570",
+   "source": "lower-bound/agent-b/2026-12-12-held-end-stars/certificate.json#0",
+   "n": 34,
+   "m": 171,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S684",
+   "source": "lower-bound/agent-b/2026-12-12-thin-critical-rank9/certificate.json#2",
+   "n": 34,
+   "m": 166,
+   "chi_f": null,
+   "note": "more than 3000 maximal independent sets",
+   "duplicates": []
+  },
+  {
+   "id": "S703",
+   "source": "lower-bound/agent-b/2026-12-12-two-anchor-shared-arm-readers/graphs.json#3",
+   "n": 34,
+   "m": 167,
+   "chi_f": null,
+   "note": "more than 3000 maximal independent sets",
+   "duplicates": []
+  },
+  {
+   "id": "S778",
+   "source": "lower-bound/agent-b/2026-12-14-native-k8-free-path/graph.json",
+   "n": 34,
+   "m": 173,
+   "chi_f": "47/6",
+   "chi_f_exact": true,
+   "independence_number": 8,
+   "duplicates": []
+  },
+  {
+   "id": "S821",
+   "source": "lower-bound/agent-b/face-docking/native-aperture-ladder.json",
+   "n": 34,
+   "m": 178,
+   "chi_f": "47/6",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S826",
+   "source": "lower-bound/agent-b/face-docking/native-exact-cut.json",
+   "n": 34,
+   "m": 173,
+   "chi_f": "47/6",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S839",
+   "source": "lower-bound/agent-b/face-docking/native-third-cut.json",
+   "n": 34,
+   "m": 174,
+   "chi_f": "47/6",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S841",
+   "source": "lower-bound/agent-b/face-docking/native-triangle.json",
+   "n": 34,
+   "m": 172,
+   "chi_f": "47/6",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S847",
+   "source": "lower-bound/agent-b/independent-native-palette-watchers/three.json",
+   "n": 34,
+   "m": 183,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S861",
+   "source": "lower-bound/agent-b/native-hall-quotients/fan-native-three-path.json",
+   "n": 34,
+   "m": 175,
+   "chi_f": "49/6",
+   "chi_f_exact": true,
+   "independence_number": 8,
+   "duplicates": []
+  },
+  {
+   "id": "S929",
+   "source": "research/ai-agent-b/2026-12-06-alternating-page-forest-carriers/parent-weighted.json",
+   "n": 34,
+   "m": 192,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 8,
+   "duplicates": [
+    "research/ai-agent-b/2026-12-06-constructive-promoted-ports/parent-weighted.json"
+   ]
+  },
+  {
+   "id": "S972",
+   "source": "research/ai-agent-b/2026-12-06-three-donor-palette-barrier/physical-scaffold.json",
+   "n": 34,
+   "m": 176,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S1068",
+   "source": "research/ai-agent-b/2026-12-07-literal-hajos-palette-bridges/control-34.json",
+   "n": 34,
+   "m": 183,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S1092",
+   "source": "research/ai-agent-b/2026-12-07-one-packet-pole-rim/control.json",
+   "n": 34,
+   "m": 123,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 11,
+   "duplicates": []
+  },
+  {
+   "id": "S1154",
+   "source": "research/ai-agent-b/2026-12-07-thinned-colour-cores/core-31.json",
+   "n": 34,
+   "m": 166,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S1170",
+   "source": "research/ai-agent-b/2026-12-07-two-pole-sewing/two-poles.json",
+   "n": 34,
+   "m": 123,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 11,
+   "duplicates": []
+  },
+  {
+   "id": "S1195",
+   "source": "research/ai-agent-b/2026-12-08-force-palette-by-two-actually-overlapping-donors/certificate.json",
+   "n": 34,
+   "m": 178,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S1215",
+   "source": "research/ai-agent-b/2026-12-08-open-and-orient-two-real-palette-exits/certificate.json",
+   "n": 34,
+   "m": 174,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S1225",
+   "source": "research/ai-agent-b/2026-12-08-pin-a-real-hajos-residual-polarity/native-polarity.json#0",
+   "n": 34,
+   "m": 162,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 8,
+   "duplicates": []
+  },
+  {
+   "id": "S1250",
+   "source": "research/ai-agent-b/2026-12-08-share-two-input-triples-at-one-real-exit/certificate.json",
+   "n": 34,
+   "m": 179,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S1267",
+   "source": "research/ai-agent-b/2026-12-09-thin-a-joint-exit/34-174.json",
+   "n": 34,
+   "m": 174,
+   "chi_f": "25/3",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S046",
+   "source": "lower-bound/agent-b/2026-12-09-thin-dual-watchers/certificate.json#1",
+   "n": 35,
+   "m": 185,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S094",
+   "source": "lower-bound/agent-b/2026-12-10-folded-rim-spare-reserve/certificate.json#1",
+   "n": 35,
+   "m": 187,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-10-native-rim-private-overlap/certificate.json",
+    "lower-bound/agent-b/2026-12-10-native-rim-private-overlap/certificate.json"
+   ]
+  },
+  {
+   "id": "S099",
+   "source": "lower-bound/agent-b/2026-12-10-folded-star-common-root-fans/certificate.json#3",
+   "n": 35,
+   "m": 183,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 8,
+   "duplicates": []
+  },
+  {
+   "id": "S104",
+   "source": "lower-bound/agent-b/2026-12-10-fresh-reserve-routes/certificate.json#0",
+   "n": 35,
+   "m": 189,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S115",
+   "source": "lower-bound/agent-b/2026-12-10-guarded-exterior-quartets/certificate.json#0",
+   "n": 35,
+   "m": 175,
+   "chi_f": null,
+   "note": "more than 3000 maximal independent sets",
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-10-paired-marker-three-bays/certificate.json"
+   ]
+  },
+  {
+   "id": "S161",
+   "source": "lower-bound/agent-b/2026-12-10-native-rim-private-overlap/certificate.json#3",
+   "n": 35,
+   "m": 193,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S162",
+   "source": "lower-bound/agent-b/2026-12-10-native-rim-private-overlap/certificate.json#4",
+   "n": 35,
+   "m": 193,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S164",
+   "source": "lower-bound/agent-b/2026-12-10-native-sparse-complete-receivers/certificate.json#1",
+   "n": 35,
+   "m": 173,
+   "chi_f": null,
+   "note": "more than 3000 maximal independent sets",
+   "duplicates": []
+  },
+  {
+   "id": "S201",
+   "source": "lower-bound/agent-b/2026-12-10-paired-marker-three-bays/certificate.json#12",
+   "n": 35,
+   "m": 175,
+   "chi_f": null,
+   "note": "more than 3000 maximal independent sets",
+   "duplicates": []
+  },
+  {
+   "id": "S202",
+   "source": "lower-bound/agent-b/2026-12-10-paired-marker-three-bays/certificate.json#13",
+   "n": 35,
+   "m": 175,
+   "chi_f": null,
+   "note": "more than 3000 maximal independent sets",
+   "duplicates": []
+  },
+  {
+   "id": "S203",
+   "source": "lower-bound/agent-b/2026-12-10-paired-marker-three-bays/certificate.json#14",
+   "n": 35,
+   "m": 175,
+   "chi_f": null,
+   "note": "more than 3000 maximal independent sets",
+   "duplicates": []
+  },
+  {
+   "id": "S220",
+   "source": "lower-bound/agent-b/2026-12-10-reserved-edge-search/certificate.json#2",
+   "n": 35,
+   "m": 198,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S307",
+   "source": "lower-bound/agent-b/2026-12-10-two-name-spare-readout/well-readout.json#0",
+   "n": 35,
+   "m": 172,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 8,
+   "duplicates": []
+  },
+  {
+   "id": "S390",
+   "source": "lower-bound/agent-b/2026-12-11-four-real-sites-and-shared-output/certificate.json#2",
+   "n": 35,
+   "m": 179,
+   "chi_f": null,
+   "note": "more than 3000 maximal independent sets",
+   "duplicates": []
+  },
+  {
+   "id": "S572",
+   "source": "lower-bound/agent-b/2026-12-12-held-probe-blocks/certificate.json#0",
+   "n": 35,
+   "m": 179,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S647",
+   "source": "lower-bound/agent-b/2026-12-12-recursive-ore/certificate.json#1",
+   "n": 35,
+   "m": 167,
+   "chi_f": "159/20",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S656",
+   "source": "lower-bound/agent-b/2026-12-12-rotating-spare-relays/chains.json#1",
+   "n": 35,
+   "m": 175,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S830",
+   "source": "lower-bound/agent-b/face-docking/native-joint-folds.json#2",
+   "n": 35,
+   "m": 184,
+   "chi_f": "47/6",
+   "chi_f_exact": true,
+   "independence_number": 8,
+   "duplicates": []
+  },
+  {
+   "id": "S831",
+   "source": "lower-bound/agent-b/face-docking/native-joint-folds.json#3",
+   "n": 35,
+   "m": 183,
+   "chi_f": "47/6",
+   "chi_f_exact": true,
+   "independence_number": 8,
+   "duplicates": []
+  },
+  {
+   "id": "S836",
+   "source": "lower-bound/agent-b/face-docking/native-pair-synergy.json",
+   "n": 35,
+   "m": 187,
+   "chi_f": "47/6",
+   "chi_f_exact": true,
+   "independence_number": 8,
+   "duplicates": []
+  },
+  {
+   "id": "S842",
+   "source": "lower-bound/agent-b/face-docking/native-triple-synergy.json",
+   "n": 35,
+   "m": 188,
+   "chi_f": "47/6",
+   "chi_f_exact": true,
+   "independence_number": 8,
+   "duplicates": []
+  },
+  {
+   "id": "S1098",
+   "source": "research/ai-agent-b/2026-12-07-overlapping-donor-aperture/control.json",
+   "n": 35,
+   "m": 177,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 8,
+   "duplicates": []
+  },
+  {
+   "id": "S1201",
+   "source": "research/ai-agent-b/2026-12-08-join-sparse-nine-donors-on-three-real-vertices/literal-sparse-nine-35-155.json",
+   "n": 35,
+   "m": 155,
+   "chi_f": null,
+   "note": "more than 3000 maximal independent sets",
+   "duplicates": []
+  },
+  {
+   "id": "S1246",
+   "source": "research/ai-agent-b/2026-12-08-share-a-real-old-seam-in-the-fan-free-guard/actual-35-184-to-188.json",
+   "n": 35,
+   "m": 184,
+   "chi_f": null,
+   "note": "more than 3000 maximal independent sets",
+   "duplicates": []
+  },
+  {
+   "id": "S008",
+   "source": "lower-bound/agent-b/2026-12-09-grounded-signed-selector/certificate.json#0",
+   "n": 36,
+   "m": 191,
+   "chi_f": null,
+   "note": "more than 3000 maximal independent sets",
+   "duplicates": [
+    "lower-bound/agent-b/2026-12-09-ore-pentagon-selector/certificate.json"
+   ]
+  },
+  {
+   "id": "S047",
+   "source": "lower-bound/agent-b/2026-12-09-thin-dual-watchers/certificate.json#2",
+   "n": 36,
+   "m": 190,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S096",
+   "source": "lower-bound/agent-b/2026-12-10-folded-rim-spare-reserve/certificate.json#3",
+   "n": 36,
+   "m": 196,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S116",
+   "source": "lower-bound/agent-b/2026-12-10-guarded-exterior-quartets/certificate.json#1",
+   "n": 36,
+   "m": 186,
+   "chi_f": null,
+   "note": "more than 3000 maximal independent sets",
+   "duplicates": []
+  },
+  {
+   "id": "S120",
+   "source": "lower-bound/agent-b/2026-12-10-guarded-exterior-quartets/certificate.json#5",
+   "n": 36,
+   "m": 185,
+   "chi_f": null,
+   "note": "more than 3000 maximal independent sets",
+   "duplicates": []
+  },
+  {
+   "id": "S121",
+   "source": "lower-bound/agent-b/2026-12-10-guarded-exterior-quartets/certificate.json#6",
+   "n": 36,
+   "m": 184,
+   "chi_f": null,
+   "note": "more than 3000 maximal independent sets",
+   "duplicates": []
+  },
+  {
+   "id": "S122",
+   "source": "lower-bound/agent-b/2026-12-10-guarded-exterior-quartets/certificate.json#7",
+   "n": 36,
+   "m": 186,
+   "chi_f": null,
+   "note": "more than 3000 maximal independent sets",
+   "duplicates": []
+  },
+  {
+   "id": "S123",
+   "source": "lower-bound/agent-b/2026-12-10-guarded-exterior-quartets/certificate.json#8",
+   "n": 36,
+   "m": 186,
+   "chi_f": null,
+   "note": "more than 3000 maximal independent sets",
+   "duplicates": []
+  },
+  {
+   "id": "S264",
+   "source": "lower-bound/agent-b/2026-12-10-sparse-outlet-halo/certificate.json#6",
+   "n": 36,
+   "m": 181,
+   "chi_f": null,
+   "note": "more than 3000 maximal independent sets",
+   "duplicates": []
+  },
+  {
+   "id": "S265",
+   "source": "lower-bound/agent-b/2026-12-10-sparse-outlet-halo/certificate.json#7",
+   "n": 36,
+   "m": 181,
+   "chi_f": null,
+   "note": "more than 3000 maximal independent sets",
+   "duplicates": []
+  },
+  {
+   "id": "S266",
+   "source": "lower-bound/agent-b/2026-12-10-sparse-outlet-halo/certificate.json#8",
+   "n": 36,
+   "m": 181,
+   "chi_f": null,
+   "note": "more than 3000 maximal independent sets",
+   "duplicates": []
+  },
+  {
+   "id": "S267",
+   "source": "lower-bound/agent-b/2026-12-10-sparse-outlet-halo/certificate.json#9",
+   "n": 36,
+   "m": 181,
+   "chi_f": null,
+   "note": "more than 3000 maximal independent sets",
+   "duplicates": []
+  },
+  {
+   "id": "S287",
+   "source": "lower-bound/agent-b/2026-12-10-split-binary-domain-wheels/certificate.json#5",
+   "n": 36,
+   "m": 177,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 9,
+   "duplicates": []
+  },
+  {
+   "id": "S308",
+   "source": "lower-bound/agent-b/2026-12-10-two-name-spare-readout/well-readout.json#1",
+   "n": 36,
+   "m": 173,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 9,
+   "duplicates": []
+  },
+  {
+   "id": "S406",
+   "source": "lower-bound/agent-b/2026-12-11-native-bounded-exception-packing/certificate.json#0",
+   "n": 36,
+   "m": 183,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 5,
+   "duplicates": []
+  },
+  {
+   "id": "S476",
+   "source": "lower-bound/agent-b/2026-12-11-sparse-conditional-frame/drawings.json#1",
+   "n": 36,
+   "m": 174,
+   "chi_f": "65/8",
+   "chi_f_exact": true,
+   "independence_number": 8,
+   "duplicates": []
+  },
+  {
+   "id": "S477",
+   "source": "lower-bound/agent-b/2026-12-11-sparse-conditional-frame/drawings.json#2",
+   "n": 36,
+   "m": 174,
+   "chi_f": "65/8",
+   "chi_f_exact": true,
+   "independence_number": 8,
+   "duplicates": []
+  },
+  {
+   "id": "S478",
+   "source": "lower-bound/agent-b/2026-12-11-sparse-conditional-frame/drawings.json#3",
+   "n": 36,
+   "m": 174,
+   "chi_f": "65/8",
+   "chi_f_exact": true,
+   "independence_number": 8,
+   "duplicates": []
+  },
+  {
+   "id": "S479",
+   "source": "lower-bound/agent-b/2026-12-11-sparse-conditional-frame/drawings.json#4",
+   "n": 36,
+   "m": 174,
+   "chi_f": "65/8",
+   "chi_f_exact": true,
+   "independence_number": 8,
+   "duplicates": []
+  },
+  {
+   "id": "S575",
+   "source": "lower-bound/agent-b/2026-12-12-held-probe-blocks/certificate.json#3",
+   "n": 36,
+   "m": 187,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S818",
+   "source": "lower-bound/agent-b/face-docking/native-annulus-k5.json",
+   "n": 36,
+   "m": 181,
+   "chi_f": "47/6",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S845",
+   "source": "lower-bound/agent-b/independent-native-palette-watchers/five.json",
+   "n": 36,
+   "m": 201,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 8,
+   "duplicates": []
+  },
+  {
+   "id": "S936",
+   "source": "research/ai-agent-b/2026-12-06-compact-triple-saturated-scout/control.json",
+   "n": 36,
+   "m": 204,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 6,
+   "duplicates": []
+  },
+  {
+   "id": "S1007",
+   "source": "research/ai-agent-b/2026-12-07-cooperative-donor-edge/controls.json",
+   "n": 36,
+   "m": 177,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 8,
+   "duplicates": []
+  },
+  {
+   "id": "S1103",
+   "source": "research/ai-agent-b/2026-12-07-peel-the-terminal-rims/literal-36-180.json",
+   "n": 36,
+   "m": 180,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 8,
+   "duplicates": []
+  },
+  {
+   "id": "S1148",
+   "source": "research/ai-agent-b/2026-12-07-sparse-paired-centre-donors/control-32.json",
+   "n": 36,
+   "m": 167,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 8,
+   "duplicates": []
+  },
+  {
+   "id": "S095",
+   "source": "lower-bound/agent-b/2026-12-10-folded-rim-spare-reserve/certificate.json#2",
+   "n": 37,
+   "m": 201,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  },
+  {
+   "id": "S105",
+   "source": "lower-bound/agent-b/2026-12-10-fresh-reserve-routes/certificate.json#1",
+   "n": 37,
+   "m": 204,
+   "chi_f": "17/2",
+   "chi_f_exact": true,
+   "independence_number": 7,
+   "duplicates": []
+  }
+ ]
+}

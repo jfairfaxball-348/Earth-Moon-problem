@@ -1,0 +1,56 @@
+{
+ "run": "synth-hard-seeded-20261215-c",
+ "finds": [
+  {
+   "status": "CERTIFIED",
+   "n": 21,
+   "m": 108,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "beyond_fractional": true,
+   "round": 1319269,
+   "seconds": 14493.3,
+   "core_n": 21,
+   "core_m": 99,
+   "source": "seed:S058",
+   "contains_seed": false,
+   "core_wl_hash": "0b6447b758bb104db8913321edec9907",
+   "core_chi_f": "8",
+   "folder": "21-108-1319269"
+  },
+  {
+   "status": "CERTIFIED",
+   "n": 29,
+   "m": 149,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "beyond_fractional": true,
+   "round": 1581989,
+   "seconds": 18200.7,
+   "core_n": 20,
+   "core_m": 98,
+   "source": "seed:S462",
+   "contains_seed": false,
+   "core_wl_hash": "16a47952606a71c71b87daeee852ca4c",
+   "core_chi_f": "8",
+   "folder": "29-149-1581989"
+  },
+  {
+   "status": "CERTIFIED",
+   "n": 23,
+   "m": 120,
+   "chi_f": "8",
+   "chi_f_exact": true,
+   "beyond_fractional": true,
+   "round": 2156108,
+   "seconds": 30640.9,
+   "core_n": 21,
+   "core_m": 99,
+   "source": "seed:S779",
+   "contains_seed": false,
+   "core_wl_hash": "dad17039e1714b8c0ab62e7abcc599a8",
+   "core_chi_f": "8",
+   "folder": "23-120-2156108"
+  }
+ ]
+}

@@ -489,3 +489,27 @@ python tools/earth_moon_synthesis.py run OUT --colours 8 --fold 2 --source seed:
     --seconds 3600 --geometry-seconds 300 --drat-trim PATH/drat-trim.exe
 python tools/fractional_chromatic.py GRAPH.json
 ```
+
+## 13. Paused on 16 December 2026
+
+The owner paused all local solver activity at about 09:10 UTC on 16 December 2026 and asked for a clean stop that can be resumed later.
+
+**What was stopped:**
+- **Queue runner:** stopped through `STOP`. It exited cleanly at 09:17 UTC after finishing a DRAT check, and its saved cuts are kept.
+  - At the pause, 31 graphs were still being searched, including 5 added that morning.
+  - The ledger as last pushed (08:45 UTC) is final: 0 SPLIT, 1,109 NOT-BIPLANAR, 22 NINE-COLOURABLE and 343 UNKNOWN, 311 of which are closed by a geometric proof.
+- **Discovery campaigns:**
+  - `c8-control` stopped through `STOP` and checkpointed.
+  - `c9-random` had been stopped since 15 December.
+  - In `c9-seeded`, four lineages had hung since the afternoon of 15 December, so its workers were killed. All lineage checkpoints are intact.
+- **Synthesis runs:** both stopped through `STOP` and wrote final progress.
+- **Scheduled jobs:** the hourly, daily and weekly session jobs were cancelled.
+
+**Results and known issues:** see [validation/lower-bound/discovery/2026-12-16-hard-control-and-pause](../validation/lower-bound/discovery/2026-12-16-hard-control-and-pause/README.md).
+- No lower-bound evidence.
+- The move engine finds only fractionally certified graphs.
+- Synthesis certified three nine-chromatic biplanar graphs with χ_f = 8. Each is a near variant of one of Agent B's seeds, and all three replay independently.
+- Also listed there: the `c9-seeded` hang, which needs a stack dump before resuming, and the synthesis novelty issue.
+
+**To resume:** see [tools/solver-ops](solver-ops/README.md). It holds the operating scripts, which normally live only in the gitignored `artifacts/tmp`, and the restart commands for each part.
+
