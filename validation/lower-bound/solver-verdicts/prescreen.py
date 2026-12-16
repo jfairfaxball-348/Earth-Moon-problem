@@ -181,7 +181,16 @@ def main():
     guard.add_argument("target", type=Path)
     sparse = commands.add_parser("sparse-dual134", help="colour screen for two receivers on the labelled 29/134 donor")
     sparse.add_argument("target", type=Path)
+    double = commands.add_parser("double-apex-budget", help="exact labelled 19-site double-apex colour screen")
+    double.add_argument("target", type=Path)
     args = parser.parse_args()
+    if args.command == "double-apex-budget":
+        import runpy
+        path = (HERE.parents[2] / "lower-bound" / "agent-b" / "2026-12-15-positive-cut-cap" /
+                "screen-double-apex-budget.py")
+        screen = runpy.run_path(str(path))["screen"]
+        print(json.dumps(screen(json.loads(args.target.read_text(encoding="utf-8")))))
+        return
     if args.command == "sparse-dual134":
         import runpy
         path = (HERE.parents[2] / "lower-bound" / "agent-b" / "2026-12-15-sparse-dual-receivers" /
