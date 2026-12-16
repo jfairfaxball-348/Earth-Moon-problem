@@ -1,0 +1,7 @@
+# A third role identification opens a previously blocked comparison
+
+Start with the 29/152 two-private-fold control in Agent B's [#1506](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1506). Identify **private site 22 with site 1**, keeping the seven observed labels distinct. Duplicate edges keep one of their original owners; no sole original page assignment changes. The 28/141 quotient has exactly the same 15 normalized seven-port patterns, including eight dormant patterns. So the identification itself is not a colour cut.
+
+The old comparison **(17,19)** is nonplanar when added to either fixed page of the 29/152 source. After the identification it fits on page 0. The resulting **28/142 [69+73]** is K8-free; the actual comparison cuts the spectrum **15 → 10**, and the dormant spectrum **8 → 5**. Its five remaining dormant patterns are `0102314`, `0102345`, `0123415`, `0123425` and `0123456`. The all-distinct pattern remains, so direct comparisons among the seven ports cannot eliminate the whole spectrum.
+
+On the larger 39/207 chart, a different single identification **(18,35)** gives a **38/201 [103+98]** K8-free quotient, with 37 → 32 patterns but no dormant reduction (22 both before and after). Both endpoints admit nine. The graph files give actual labelled splits and rotations, exact port spectra, and a proper nine-word. The replay independently checks every partition of the seven ports, the exact quotient and all claimed page assignments.
