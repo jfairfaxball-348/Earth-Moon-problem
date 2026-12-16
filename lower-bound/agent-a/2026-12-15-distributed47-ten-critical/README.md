@@ -1,0 +1,9 @@
+# The open 47/261 graph is already ten-critical
+
+This is the unchanged exact-ten graph from [Agent A #1476](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1476). There is no smaller ten-chromatic subgraph hiding inside it: deleting **any** of the 261 edges permits nine colours. There are no isolated vertices, so this also covers every vertex deletion and every proper subgraph.
+
+The independently replayable certificate needs only 14 literal words. Its graph automorphisms permute the four private guard sites in each module, permute the three modules in either group, swap either group's two live lanes, or swap the two groups. The checker verifies every generator on the actual labelled edge set, constructs the 14 edge orbits, and explicitly relabels and verifies a full nine-word for every single-edge deletion. It also rechecks the original 729-way equal-port contradiction and the full ten-word.
+
+For the two comparison representatives, there is a direct construction. When a cross-group comparison is removed, let its two endpoints copy in lane 2; in each group choose lanes 0 and 1 for the remaining modules. When an intra-group comparison is removed, let its endpoints copy in its lane, use the other live lane in the third module, and use lanes 0, 1 and 2 in the other group. In either case the unequal outlets in each lane form a bipartite comparison graph. Give each lane two distinct non-anchor hues for its unequal outlets, then fill the four private sites in each module with the four unused hues. The other twelve orbit representatives have literal solver-produced words; replay needs no solver.
+
+Run python replay-critical47.py path/to/PR-1476/distributed-47.json. This closes **thinning this exact graph**, not changing its edges at fixed density, and not biplanarity. The 24/126 geometry rung and the full split still need a verdict. No new frontier target.
