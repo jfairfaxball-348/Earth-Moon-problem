@@ -1,0 +1,13 @@
+# A feedback fork that cannot consume its own demand
+
+The native 21/99 two-demand donor can use **two different reciprocal links** to the 19/91 transfer. Use its missing pairs (12,1) and (1,15) in the indicated order, and connect each back along the corresponding two-demand input pair. On each page, each new block is an edge sum to a real hub spoke; the other two shared labels are isolated on one side of that sum. The blocks also share old vertex 1, but this is already a hub vertex and is on the designated spoke of one block on each page. The resulting **51/277 [138+139]**, with four common edges counted once, has two explicit planar rotations and is K8-free.
+
+Call a return active if the corresponding missing pair in the hub has equal colours. Suppose that **both** hub input pairs agree internally in **different** hues, and both return signals are active. Logically the two reciprocal interactions can now account for two cut-pair equalities, namely (1,12) and (1,15). But **at least two further hub cut pairs must agree**, even if both smaller units satisfy their demands wholly through their own return links.
+
+One further equality is (12,15) by transitivity. For the second, it suffices to listen to these eight old cuts:
+- (3,9), (4,9), (6,8), (7,9), (8,9);
+- (11,13), (13,14), (0,13).
+
+Indeed, the two active distinct guards exclude their two hues from every old site, leaving at most seven. If the eight listed cuts all differ, the left seven sites 3 through 9 form a colour clique and use all seven. Anchor 0 sees six of them and must copy site 3. On the right, sites (10,11,13,14,15,16) have six distinct colours. In this logical clique the pairs (10,15) and (15,16) are covered via 12=15 and the real (10,12) and (12,16) edges. The two listed right-clique cuts supply the only other missing comparisons. Anchor 0 must use the spare right hue: it may not copy 10 because it already copies 3 and (3,10) is real; it may not copy 13 because that is the third listed right-hand comparison; it sees the other four directly. Anchor 2 sees all six of the right sites and also needs the spare hue. The real edge (0,2) contradicts this.
+
+The saved active nine-word realizes exactly two additional equalities, (12,15) and (0,13), so the bound is sharp. A separate proper dormant word has both return signals off and all hub cuts different. **The fork still admits nine colours**, but unlike the simple reciprocal cycle it has an irreducible outgoing demand in the fully active, different-hue mode. A useful next mount must either enforce that mode or exploit the eight-way residual pressure without assuming cofacial access to the old gaps.
