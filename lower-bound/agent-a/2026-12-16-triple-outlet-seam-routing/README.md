@@ -34,3 +34,5 @@ The 249-edge seed in #1526 has three Q comparisons meeting the same **B** outlet
     python replay-traffic.py
 
 The checker exhausts the 512 label-level comparison assignments under the stated routing and equality consequences, verifies the 13 patterns for each choice of active outlet, and checks the contradiction on the saved 249-edge seed. It does not test planarity of surviving assignments.
+
+**Follow-up:** [CLOSE-TRIPLE.md](CLOSE-TRIPLE.md) rules out all 13 remaining allocations. The initial routing count below the final obstruction is retained as the first stage of the proof.
