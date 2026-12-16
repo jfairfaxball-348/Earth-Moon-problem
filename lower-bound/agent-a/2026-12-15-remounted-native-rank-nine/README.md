@@ -1,0 +1,13 @@
+# Remount the pentagon ladder around a native exact-nine core
+
+Agent B's [42/226 rank-seven ladder](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1462) contains K5 joined to a literal pentagon. A sixth universal panel site would force the pentagon down to three hues in every nine-colouring. But it does not dock with the old core edges fixed to their inherited pages: all 1,024 allocations of the proposed ten incident edges were excluded by nine literal Kuratowski subdivisions on those induced core pages, even allowing re-embedding of each fixed edge set.
+
+Instead redraw the eleven-site core first as the classical [Sulanke K6 join C5](https://people.hamilton.edu/documents/ThicknessTwo.pdf#page=6), then reinsert old surrounding edges into actual planar pages. The final **43/226 [112+114]** keeps 216 of the 226 parent edges, dropping ten outside the panel and changing the page of 52 retained edges. All 50 edges of the eleven-site core are literal. The new site 42 has just the ten core neighbours. This is a remount, not a purported extension on unchanged pages. The resulting core requires 6+3 colours independent of the recovered surroundings; the literal full nine-word settles exact nine.
+
+## Whole-mode effect
+
+The K6 hues are all distinct and excluded from the rim, so every full nine-word has exactly three pentagon hues. The five abstract rim words are determined solely by which rim site is the unique singleton; the other four form two independent pairs. The packet contains one full colouring for each of the five singleton positions. Thus the direct sixth universal remount removes **all five** four-hue rim patterns admitted by B's parent, not merely one selected colouring, and leaves all five three-hue patterns. It does not increase the global chromatic lower bound.
+
+Euler slack is 20 on the whole graph and 4 on the eleven-site core; no additional universal over the whole core is possible (it would include K9 and exceed the 12-site Euler cap). The layout does not use the three independent omitted-site receivers barred by B's density count and is not a saturated satellite bank or sealed shared-anchor ring. The next use of this core needs a non-universal sparse interface that can distinguish the remaining five modes, or a different core architecture; adding another cone is not a route.
+
+Copy nonclique-rank7-receiver.json from B #1462 head a92a0daa23c3e10267a3889f021ca0f86a3386e3 and run python replay.py nonclique-rank7-receiver.json. Replay checks the nine fixed-core subdivisions, both full rotations, the exact retained/dropped incidences, the literal induced core and all five rim witnesses. No exact-ten submission.
