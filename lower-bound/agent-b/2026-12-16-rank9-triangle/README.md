@@ -1,0 +1,9 @@
+# A native three-way colour constraint on a genuinely nine-chromatic donor
+
+The board is the existing literal K8-free 29/134 donor. Its two Hajós joins certify that eight hues do not suffice, independently of any split computation. Use its original 68+66 page assignment. The new construction attaches three real receivers and draws all three receiver comparisons on page 1. Each receiver has seven actual old contacts. No old edge was added, deleted or reassigned. The result is a **32/158** native control, with pages **78+80** and 22 edges of two-page Euler slack. The old proof transfers to this supergraph, and an explicit nine-word gives exact chromatic number nine.
+
+For the literal donor word in the packet, all three lists are `{3,4}`. Every two of the three receiver comparisons can be satisfied, but all three cannot. Thus the obstruction is genuinely ternary; an independent bank or a bank with just one comparison would not reject this word.
+
+Six additional old–receiver spokes preserve both splits and the same K8-free condition. The **32/164** endpoint has pages **83+81** and still admits nine. Ten explicit old nine-words that extended in 32/158 no longer extend in 32/164. For one, the new lists are `{7}, {5,7}, {5,7}`, so its new rejection again needs all three receiver comparisons. This is a lower bound of ten newly excluded literal words, not an exhaustive donor-colouring count, and neither graph is a ten-colour witness.
+
+`python replay-rank9-triangle.py` independently checks the donor certificate, both same-label splits and rotations, the proper nine-words, K8-freeness, and every listed rejection, including the edge-deletion tests for the two minimal triangle obstructions.
