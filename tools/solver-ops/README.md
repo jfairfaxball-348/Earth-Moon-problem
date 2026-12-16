@@ -4,6 +4,14 @@ These are copies of the scripts that ran the local solver routine from 10 to 16 
 
 The routine was paused by the owner at 09:10 UTC on 16 December 2026. The state at the pause, the results and the known issues are in [validation/lower-bound/discovery/2026-12-16-hard-control-and-pause](../../validation/lower-bound/discovery/2026-12-16-hard-control-and-pause/README.md). How everything works is in [SOLVER_ARCHITECTURE.md](../SOLVER_ARCHITECTURE.md), sections 11–13.
 
+## First: recreate the solver worktree
+
+`daily.py`, `run-ladders.py` and the discovery registry (`active.json`) run the tools from a separate git worktree at `artifacts/tmp/intake-worktree`. That worktree was removed in the December 2026 cleanup. Recreate it before restarting anything:
+
+```
+git worktree add artifacts/tmp/intake-worktree -b solver-intake origin/main
+```
+
 ## Queue solver (`queue/`, copy to `artifacts/tmp/earth-moon-queue/`)
 
 | Script | Purpose |
