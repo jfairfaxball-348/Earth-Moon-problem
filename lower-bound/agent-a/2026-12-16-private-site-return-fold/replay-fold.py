@@ -72,6 +72,15 @@ def run(src):
   assert any(e not in c for c in conflicts)
   assert not set.intersection(*(c for c in conflicts if e not in c))
  print('VERIFIED: 61 literal words preserve seven distinct hues under any two edge additions.')
+ T=load(ROOT/'three-comparison-cover.json');assert len(T)==447
+ for w in T:
+  proper(w,50,Z[0]|Z[1]);assert tuple(w[v]for v in veto['pins'])==tuple(range(7))
+ C=[{e for e in all_missing if w[e[0]]==w[e[1]]}for w in T]
+ for e in C[0]:
+  U=[c for c in C if e not in c];assert U
+  for f in U[0]:
+   V=[c for c in U if f not in c];assert V and not set.intersection(*V)
+ print('VERIFIED: 447 literal words preserve seven distinct hues under any three edge additions.')
  print('VERIFIED: three originally hard comparisons; 116 -> 61 -> 45 partitions; 30 -> 20 -> 13 dormant.')
 
 if __name__=='__main__':

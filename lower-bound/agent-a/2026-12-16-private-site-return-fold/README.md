@@ -17,3 +17,5 @@ Use A #1503 at [c226cdb](https://github.com/jfairfaxball-348/Earth-Moon-problem/
 ## A literal two-comparison budget
 
 In fact no **one or two** additional edges anywhere among the 50 vertices can remove the seven-distinct mode, even without a planarity restriction. The 61 saved words all realize seven distinct terminal hues. Use the first word unless an added edge e conflicts. For each such e, the words satisfying e have no common conflicting second edge. The checker verifies this finite intersection assertion. Any successful additive repair of this exact labelled graph needs at least three edges; this does not restrict vertex identifications, edge replacements, or a different graph.
+
+The same certificate method reaches **three** additions. First take a saved word avoiding e. If it conflicts with a second added edge f, the words avoiding both e and f have no common conflicting third edge. The 447-word packet checks that intersection for every relevant (e,f), so any successful additive repair now needs at least four edges. No plane-geometry assumptions enter this certificate.
