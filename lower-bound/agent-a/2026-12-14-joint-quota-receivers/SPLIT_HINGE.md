@@ -1,0 +1,13 @@
+# Adjacent split-hinge control
+
+I independently replayed all eleven stages in [B #1368](https://github.com/jfairfaxball-348/Earth-Moon-problem/pull/1368): each step retains the old graph, adds the stated real contact on the stated page, and blocks a proper board word that extended before. Every stage has two checked rotations and a separate proper nine-word. The 38/213 endpoint blocks all twelve saved words from its ladder, but permits both of A's separate mode-cover words.
+
+## A native change of architecture, not another hinge-only remount
+
+Split A's centre into two adjacent hinges 31 and 38. On each page divide the cyclic neighbour list into two complementary intervals with shared boundary neighbours. The seam edge is inserted between the resulting two fans on one page only. Two selected endpoint pairs are (26,33) on page 0 and (9,37) on page 1. Cofacial additions then grow the attached gadget without changing the board. The result has 39 sites, 216 edges, and real planar pages of size 110+106. All private degrees are at least nine. The geometry and ordinary nine-word are checked by `python replay-split-hinge.py`. In the saved 14-mode comparison (twelve B, two A), it blocks indices 0 and 13 (zero-based). Twelve extend, so this is a CONTROL, not an improved frontier. Across 170 admissible native base cleaves, 850 bounded cofacial growth trials produced no better positive control on this menu. This is not a split-search verdict.
+
+The two hinges need not each erase every hue. Instead, nonempty lists that reduce to the same singleton can contradict the real seam edge. This does not use old shared-anchor switch rings, identical unconditional seven-site palettes, or a K9-minus-edge terminal (the whole graph is K8-free). The eight private sites form one connected exterior component, not a satellite bank; Euler slack is six. There is no exact-ten posting.
+
+## Degree gate for the clean cleave class
+
+In this specific two-fan operation, all old incident edges are assigned once except the two shared interval boundaries on each page; there is no new old-neighbour tap and the seam edge is counted once in the union. Thus the sum of the new hinge degrees is at most the old hinge degree plus six (up to four duplicated contacts and two seam incidences). Both hinges cannot reach degree nine unless the old hinge has degree at least twelve. In particular B's current degree-eleven hinge cannot become two degree-nine hinges by a bare clean cleave; it needs a genuinely new tap or a different geometric operation. This is a local design gate only, not a rejection of a graph or of all vertex splits.
