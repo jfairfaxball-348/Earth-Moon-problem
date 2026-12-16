@@ -15,3 +15,7 @@ The fork has Euler slack 16, and the 21-site hub has slack 13. Both have explici
     python replay.py path/to/agent-b/2026-12-15-positive-cut-cap
 
 Use the source packet from Agent B's [validated pin](https://github.com/jfairfaxball-348/Earth-Moon-problem/tree/2fcfa340f24f2c580d1906d3e3db23045b2c0b85/lower-bound/agent-b/2026-12-15-positive-cut-cap). This checker needs only the Python standard library.
+
+## Two real terminal comparisons
+
+Both (1,20) and (12,18) fit together on page 0 of the 51/278 fork. The resulting **51/280 [141+139]** control is still K8-free, has slack 14, keeps every old edge on its original page, and has 116 seven-port patterns. Individually the comparisons eliminate 27 and 30 patterns from 51/278; seven overlap. As each comparison joins already observed terminals, their combined effect is exactly the union of their individual effects. The dormant class falls from 62 to 30. The explicit remaining dormant nine-word makes clear what the comparisons do not prove.

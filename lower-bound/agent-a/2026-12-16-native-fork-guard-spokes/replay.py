@@ -81,6 +81,7 @@ def proper(w,n,E):
 def replay(source,target):
  h=load(source/'two-demand-positive-transfer.json');t=load(source/'positive-transfer-module.json');f=load(source/'forked-positive-feedback.json')
  d=load(target/'hub-21-101.json');b=load(target/'fork-51-278.json')
+ c=load(target/'fork-51-280.json')
  H0=E(h['edges']);F0=E(f['edges']);H=E(d['edges']);F=E(b['edges']);C=E(d['missing'])
  assert C==E(h['missing']) and not H&C
  P=geometry(d);Q=geometry(b)
@@ -91,6 +92,10 @@ def replay(source,target):
  assert Q==[E(f['pages'][0])|{x},E(f['pages'][1])]
  assert len(H)==101 and list(map(len,P))==[51,50]
  assert len(F)==278 and list(map(len,Q))==[139,139]
+ VETO={(1,20),(12,18)};Q2=geometry(c)
+ assert len(E(c['edges']))==280 and list(map(len,Q2))==[141,139]
+ assert Q2==[Q[0]|VETO,Q[1]] and E(c['edges'])==F|VETO
+ assert c['pins']==b['pins'] and all(set(e)<=set(c['pins']) for e in VETO)
  assert set(d['minima'])=={''.join(map(str,p))for p in part(4)}
  old=load(source/'two-demand-minima.json')
  for z,r in d['minima'].items():
@@ -107,7 +112,7 @@ def replay(source,target):
  assert all(set(M[i].values())&(set(range(21))|set(M[1-i].values()))=={M[i][v]for v in tp}for i in range(2))
  V=b['pins'];assert V==[17,18,19,20,1,12,15]
  patterns={p:w for p in part(4)if (w:=colour(19,E(t['edges']),tp,p)) is not None}
- live=Counter();lost=Counter();checked=set()
+ live=Counter();lost=Counter();checked=set();fenced=Counter()
  for p in part(7):
   g=dict(zip(V,p));U=[canon(tuple(g[m[v]]for v in tp))for m in M]
   if not all(q in patterns for q in U):continue
@@ -120,9 +125,13 @@ def replay(source,target):
    assert w[1]==w[17];assert colour(21,H0|{y},V,p) is not None
    checked.add(k);lost[mode]+=1
   else:
-   proper(combine(after,[patterns[q]for q in U],M),51,F);live[mode]+=1
+   w=combine(after,[patterns[q]for q in U],M);proper(w,51,F);live[mode]+=1
+   if all(g[u]!=g[v]for u,v in VETO):
+    proper(w,51,E(c['edges']));fenced[mode]+=1
  assert checked==set(b['excluded_old_words']) and live==b['surviving'] and lost==b['lost']
  assert sum(live.values())==166 and lost=={'0000':35,'0100':7}
+ assert fenced==c['surviving'] and sum(fenced.values())==116 and fenced['0000']==30
+ print('51/280: double comparison removes another 50 whole port modes.')
  print('21/101: three sharper cut minima. 51/278: 42 fewer seven-port modes; 166 survive.')
 
 if __name__=='__main__':
