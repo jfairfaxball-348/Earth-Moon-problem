@@ -1,5 +1,7 @@
 # Registered campaigns
 
+> **Historical record.** This folder belongs to the numbered-session programme of October 2026 (S001–S046), which closed after S046; the queued S047 never ran. Nothing here is a current instruction. See the [README](../README.md) for the state of the work.
+
 | Campaign | Domain | Outcome |
 |---|---|---|
 | [CAM-0001](CAM-0001.md) | Fixed baseline/source examples; no graph-universe exhaustion | Sulanke actual layers and hand chi=9 proof checked; optional other examples not computed |

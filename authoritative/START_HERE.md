@@ -1,5 +1,7 @@
 # S046 CLOSED — target selection, decision PIVOT / INCONCLUSIVE (25 October 2026)
 
+> **Historical record.** This folder belongs to the numbered-session programme of October 2026 (S001–S046), which closed after S046; the queued S047 never ran. Nothing here is a current instruction. See the [README](../README.md) for the state of the work.
+
 No witness; 9<=chi_2<=12. 99.676% of 642381 saved S045 records are
 8-degenerate; all 300 analysed pilot candidates (orders 24/28/32/40/50,
 baseline/core/core+symmetry) are <=8-colourable; no arm met the registered

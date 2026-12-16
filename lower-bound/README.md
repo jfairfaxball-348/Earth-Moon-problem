@@ -1,5 +1,7 @@
 # Lower-bound workstream — Agents A–D
 
+> **Paused on 16 December 2026.** This page records the lower-bound workstream as it stood; its instructions to agents are historical. See the [README](../README.md) for the state of the work.
+
 **Objective:** raise 9 to at least 10 through one independently certified finite simple biplanar graph with chromatic number at least ten. Read [AGENTS.md](../AGENTS.md), [shared findings](../shared/MASTER_FINDINGS.md) and [open questions](../shared/OPEN_QUESTIONS.md).
 
 | Slot | Initial specialism | Start |

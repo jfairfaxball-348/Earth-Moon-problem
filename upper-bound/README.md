@@ -1,5 +1,7 @@
 # Upper-bound workstream — Agents 1–4
 
+> **Paused on 16 December 2026.** This page records the upper-bound workstream as it stood; its instructions to agents are historical. See the [README](../README.md) for the state of the work.
+
 **Primary target:** prove every finite simple biplanar graph is 11-colourable. **Ultimate target:** the best possible universal bound; direct proofs of 10 or 9 are welcome. Do not assume the true answer is nine. A rigorous all-order theorem is the deliverable, not merely a large enumeration.
 
 | Slot | Initial research emphasis | Start |

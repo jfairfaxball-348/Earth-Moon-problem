@@ -1,5 +1,7 @@
 # S047 — calibration-gated mechanism trial: seeded generation versus PAUSE
 
+> **Historical record.** This folder belongs to the numbered-session programme of October 2026 (S001–S046), which closed after S046; the queued S047 never ran. Nothing here is a current instruction. See the [README](../README.md) for the state of the work.
+
 FUTURE / UNEXECUTED. Written at S046 closeout. A subsequent owner invocation
 ("run next session" or supplying this prompt) authorises exactly S047 under
 D047. Never restart S045's expired campaign or any S035/S036 control. Do not
