@@ -185,7 +185,28 @@ def main():
     double.add_argument("target", type=Path)
     coface = commands.add_parser("fixed-coface-budget", help="fixed native charts with at most one old page omission")
     coface.add_argument("target", type=Path)
+    bipartite = commands.add_parser("bipartite-exterior", help="8-colour plus fixed-owner bipartite extension screen")
+    bipartite.add_argument("target", type=Path)
+    wheel = commands.add_parser("facial-wheel", help="exact unconstrained single-page facial cycle query")
+    wheel.add_argument("target", type=Path)
+    wheel.add_argument("--page", type=int, choices=(0, 1), default=0)
+    wheel.add_argument("--cycle", nargs="+", type=int, required=True)
     args = parser.parse_args()
+    if args.command in ("bipartite-exterior", "facial-wheel"):
+        import runpy
+        root = HERE.parents[2] / "lower-bound" / "agent-b" / "2026-12-15-positive-cut-cap"
+        d = json.loads(args.target.read_text(encoding="utf-8"))
+        if args.command == "bipartite-exterior":
+            screen = runpy.run_path(str(root / "screen-bipartite-exterior.py"))["screen"]
+            print(json.dumps(screen(d)))
+        else:
+            import networkx as nx
+            query = runpy.run_path(str(root / "facial-cycle-wheel.py"))["query"]
+            graph = nx.Graph()
+            graph.add_nodes_from(range(d["n"]))
+            graph.add_edges_from(d["pages"][args.page])
+            print(json.dumps({"facial": query(graph, args.cycle), "scope": "one page; unconstrained rotation"}))
+        return
     if args.command == "fixed-coface-budget":
         import runpy
         path = (HERE.parents[2] / "lower-bound" / "agent-b" / "2026-12-15-positive-cut-cap" /
