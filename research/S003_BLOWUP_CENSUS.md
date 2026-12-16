@@ -98,10 +98,11 @@ Each contains one of three 18-vertex cores J1-J3 and a K9 minus a 2- or
 3-edge star, but all of those are biplanar (CLM-0023). Biplanarity of the
 13 graphs: UNKNOWN after Schnyder v2/v3 (3600 s) and CEGAR v4 runs.
 
-Order 8: 828 survivors on 32 bases. 570 have alpha(B)=2 and N=19: exactly
+Order 8: 828 survivors on 31 bases. 570 have alpha(B)=2 and N=19: exactly
 the Gethner–Sulanke 19-vertex pocket, closed by Szeider (SOURCE_STATED) —
-an external consistency check of the census. The other 271 have
-alpha(B)∈{3,4}, N=22..32, on 30 bases (validation/S003/survivors_alpha_ge3.json);
+an external consistency check of the census. The other 258 order-8 survivors have alpha(B)∈{3,4}, on 29 bases.
+Together with the 13 order-7 survivors they form the 271-row alpha(B)>=3
+corpus (N=22..32, on 30 bases; validation/S003/survivors_alpha_ge3.json);
 chi=10 certified for the 90 survivors of part 1 only.
 
 Every survivor contains an induced C5 sub-blow-up. 235 of the 271 alpha>=3

@@ -701,7 +701,7 @@
   "drat_gz_sha256": "1611f54c71a5a4ba5240868ff651ca26db9cbb9a3d09a24a88c4b5d78633cfc2",
   "lemmas_gz_sha256": "5bfff525d3949538c9780fe1b4e4a916b1db4155238afcddcf948627a7dca1ba",
   "reproduce": "tools/s025_regen_cnf.py validation/S025/certs/C5-23444.edges validation/S025/certs/C5-23444.lemmas.json.gz OUT.cnf; gunzip drat; drat-trim OUT.cnf C5-23444.drat",
-  "drat_gz_stored": false,
+  "drat_gz_stored": true,
   "drat_note": "Proof verified by drat-trim on 2026-10-16 (hashes above); gz proof not committed for size. Reproduce: regenerate CNF from the committed lemma JSON, re-solve with native CaDiCaL, check with drat-trim. Not used for any corpus row."
  },
  {
@@ -790,7 +790,7 @@
   "drat_gz_sha256": "9c969e18fb877d28f42744b4a454515fef64eabbe4315e07d09273f72b31695e",
   "lemmas_gz_sha256": "6ca3cadb4ffd28543253b83f7010ed86c1065995fc18c51dc34a954414cab876",
   "reproduce": "tools/s025_regen_cnf.py validation/S025/certs/C5-33335.edges validation/S025/certs/C5-33335.lemmas.json.gz OUT.cnf; gunzip drat; drat-trim OUT.cnf C5-33335.drat",
-  "drat_gz_stored": false,
+  "drat_gz_stored": true,
   "drat_note": "Proof verified by drat-trim on 2026-10-16 (hashes above); gz proof not committed for size. Reproduce: regenerate CNF from the committed lemma JSON, re-solve with native CaDiCaL, check with drat-trim. Not used for any corpus row."
  },
  {
