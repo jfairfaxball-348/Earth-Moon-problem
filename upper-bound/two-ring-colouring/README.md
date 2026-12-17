@@ -4,7 +4,7 @@ The target is to colour every finite simple union of two planar graphs with elev
 
 **[Read the six proof notes in one PDF](earth-moon-proof.pdf)** with a one-page guide and bookmarks. To rebuild the review copy, run `python3 collect-proof.py` in this directory with pdfLaTeX and pypdf 6 installed. These optional tools are separate from the finite checks.
 
-The [latest note](deficit/README.md) proposes eleven-colourability through order 105, giving a **minimum of 106 vertices** for any twelve-chromatic witness. The argument awaits independent mathematical review. The collected proof has 86 pages. The new note begins on page 60.
+The [latest draft](interfaces/ORDERS.md) proposes eleven-colourability through order **114**, which would require at least **115 vertices** for a twelve-chromatic witness. The argument and its earlier inputs await independent mathematical review. The 86-page collection ends with the [order-105 draft](deficit/README.md) on pages 60–86. The two later drafts are available separately in Markdown.
 
 In a minimum-order obstruction with deficit D = 6n − 12 − e(G), each cut of size W with at least two vertices on each side satisfies **W + D ≥ 20**. The proposed bound rises to **21** if both sides have at least three vertices. See PDF pages 61 and 81–83. Pages 62–64 give the stronger spanning count without a common-neighbour assumption. Pages 79–80 treat one split vertex and an arbitrary-order cut comparison. Pages 84–86 constrain the number of surviving colour labels and the deficit of a side with small potential drop.
 
@@ -14,6 +14,8 @@ In a minimum-order obstruction with deficit D = 6n − 12 − e(G), each cut of 
 4. [Cuts in two triangulations](critical-cuts/report.pdf), including the order-101 argument, restrictions at 102 and 103, and a ten-site illustration of the recolouring step.
 5. [Nonspanning identifications](nonspanning/report.pdf), including the twenty-edge cut lemma and the proposed exclusions of 102 and 103.
 6. [Deficit and eleven colours](deficit/report.pdf), including orders 104 and 105, two cut bounds with overlaps, weighted clique counts and critical quotients.
+7. [Shared neighbourhoods and eleven colours](overlap/README.md), including the repeated-edge restriction, a count valid at every order, and the proposed exclusions through 111.
+8. [Repeated cliques and triangulated rotations](interfaces/README.md), with the proposed exclusions through 114, a stronger count at all orders and the [fixed-colour comparison](interfaces/ANCHOR.md).
 
 For the separate approach via reversible recolouring, start with [Moving the uncoloured vertex](moving-vertex/report.pdf). It gives sufficient conditions valid at arbitrary order. The 642-vertex example on pages 7 and 10 defeats two proof attempts even though it admits seven colours. One attempted proof freezes all vertices of degree thirteen. The other replaces the neighbours sharing a colour by a set chosen solely by size. The [three-slide proof](slides/README.md) now repairs every one-hole eleven-colouring on that example in at most seven slides.
 

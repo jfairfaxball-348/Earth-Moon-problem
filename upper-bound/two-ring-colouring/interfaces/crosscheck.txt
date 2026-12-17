@@ -1,0 +1,12 @@
+repeated size 4 total 1762/461
+repeated size 5 total 5
+repeated size 6 total 6
+repeated size 7 total 7
+gaps 0 minimum scaled payment with actual flanks 792176
+gaps 1 minimum scaled payment with actual flanks 543732
+gaps 2 minimum scaled payment with actual flanks 389704
+complete low profiles 11 upper 41 needed 45
+complete low profiles 12 upper 48 needed 51
+complete low profiles 13 upper 55 needed 56
+complete low profiles 14 upper 60 needed 62
+complete low profiles 15 upper 66 needed 67

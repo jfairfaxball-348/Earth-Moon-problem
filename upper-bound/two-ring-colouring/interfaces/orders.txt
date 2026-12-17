@@ -1,0 +1,10 @@
+Residual budget at least 73 [(32, 46, 10, 77), (33, 44, 10, 83)]
+Last critical orders and potentials [(23, 86), (24, 84)]
+First count before non-low crossings [(113, 23, 0, 6, 21), (113, 23, 1, 6, 20), (114, 13, 0, 7, 21), (114, 23, 0, 6, 21), (114, 23, 1, 6, 20), (114, 24, 0, 6, 21), (114, 24, 1, 6, 20), (114, 24, 2, 6, 19)]
+One common vertex [(2, 246), (3, 226), (4, 228), (5, 230), (6, 232), (7, 234), (8, 236), (9, 238), (10, 240), (11, 242), (12, 222), (13, 224), (14, 204), (15, 206)]
+Intersection 11 profiles 2375 upper 41 required 45
+Intersection 12 profiles 1956 upper 48 required 51
+Intersection 13 profiles 4015 upper 55 required 56
+Intersection 14 profiles 2843 upper 61 required 62
+Intersection 15 profiles 5623 upper 66 required 67
+Second count before non-low crossings [(112, 0, 50, 2, 21), (113, 0, 50, 2, 21), (113, 0, 51, 2, 21), (113, 1, 50, 2, 20), (114, 0, 50, 2, 21), (114, 0, 51, 2, 21), (114, 0, 52, 2, 21), (114, 0, 61, 3, 21), (114, 1, 50, 2, 20), (114, 1, 51, 2, 20), (114, 1, 61, 3, 20)]

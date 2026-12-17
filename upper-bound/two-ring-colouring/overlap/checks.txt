@@ -1,0 +1,10 @@
+Site capacities [1000, 978, 1000]
+Intact rotations 928 minima [3648, 3643, 3643, 3647]
+Gaps 1 minimum 2147
+Gaps 2 minimum 1474
+First lifts requiring a descent [(38, 56), (39, 54), (40, 52), (41, 50), (42, 48), (43, 46), (49, 78)]
+After independent lows, maximum edge budget 65
+After independent lows, maximum edge budget 55
+Disjoint cases before low-forest bound [(10, 0), (11, 0), (11, 1)]
+One common site before structural tests [2, 9, 10, 11, 12]
+Before two non-low crossings [(0, 2, 21, 109191), (0, 3, 21, 110905), (1, 2, 20, 109894)]

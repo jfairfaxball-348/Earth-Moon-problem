@@ -1,0 +1,7 @@
+Diamond list assignments after fixing one pair 21952 blocked 55
+Slot patterns 0 1096 peak 1000
+Slot patterns 1 735 peak 978
+Slot patterns 2 478 peak 1000
+Rotations with 0, 1, 2 gaps [905, 10120, 50930] minima with actual flanks [3643, 2414, 1474]
+Third choices before the three-exception argument [(49, 286, 36, 209, 23, 132)]
+Feasible deficit triples before the crossing correction [(0, 2, 7), (0, 3, 6), (1, 2, 7)]

@@ -1,0 +1,8 @@
+Fixed-matching candidates 19600 matching number two 9660
+Labelled graphs by edge count {2: 210, 3: 2520, 4: 12530, 5: 34692, 6: 58198, 7: 61656, 8: 44268, 9: 22540, 10: 8344, 11: 2184, 12: 364, 13: 28}
+Total labelled with matching number two 247534
+Maximum edges with a mandatory pair 8
+Maximum edges with all matchings confined to four sites 6
+Maximum edges with an unhit six-set containing a pair 5
+Positions 7 pairs 2 failure bound 3/7
+Positions 8 pairs 3 failure bound 11/15

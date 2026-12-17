@@ -1,0 +1,7 @@
+Order 30, edges 142, proper nine-colouring
+Page sizes [72, 70] faces per component [[12, 18, 18], [42]]
+Eight colours impossible with the full K8 and either copy
+All possible omissions [0, 1, 2, 3, 4, 5, 6, 7] all degree nine
+With the other seven colours fixed, each copy has 25200 assignments
+Eight-colourings per omission 25604812800000
+Reachable sites from every such colouring 8

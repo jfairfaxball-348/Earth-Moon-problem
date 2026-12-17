@@ -1,0 +1,12 @@
+s, unrestricted, two slots reserved at t=0, total bound, capacity
+4 197344 197344 789376 826112
+5 211148 203448 1032640 1032640
+6 218848 200368 1239168 1239168
+7 219288 201424 1445696 1445696
+exceptional neighbours 0 minimum 792176
+exceptional neighbours 1 minimum 851312
+exceptional neighbours 2 minimum 792176
+exceptional neighbours 3 minimum 792176
+gaps 1 minimum 496160 cost 296016
+gaps 2 minimum 389704 cost 201236
+gaps 3 minimum 200872 cost 197102

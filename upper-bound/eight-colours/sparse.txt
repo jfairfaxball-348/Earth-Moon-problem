@@ -1,0 +1,6 @@
+rainbow 1 21/25 71/125 181/625 309/3125 53/3125
+comparisons 177 needing two leaves 6 pairs 21
+full centre comparisons 101 plus the degree-one test
+centre charge at most 129/1000 per incidence
+extra edge charge 961/3125
+PASS

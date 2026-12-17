@@ -1,0 +1,4 @@
+Ordered quadruples covered 9150625
+Possible unused four-sets 150
+Most failures 105 fewest successes 45
+One worst case [[6, 7], [6, 7], [6, 7], [6, 7]]
