@@ -58,6 +58,12 @@ Milestone M1 has a planar analogue that holds at the top colour count. The two h
 | G − e contains a 9-forced pair for every edge e (milestone M1) | Proved above | This note |
 | On at most 18 vertices, even β(G) ≤ 1 forces G = K_a ∨ F, where F is a non-Ore critical graph in one of three narrow windows | Proved here, conditional on Kostochka–Yancey as in CLM-0142 | [m1-below-19](../validation/lower-bound/m1-below-19/) |
 | If F9 holds (χ_f ≤ 9 for every biplanar graph), then χ(G) − χ_f(G) ≥ 1 | Conjecture F9 | [discovery report](../validation/lower-bound/discovery/2026-12-16-hard-control-and-pause/README.md) |
+| χ_f(G) ≤ 11 | Szeider, 16 Dec 2026; the sparse-graph step is checked in Lean | [Zenodo 25297393](https://zenodo.org/records/25297393) |
+
+**Literature check, 17 Dec 2026.** No source reports a 10-chromatic biplanar graph, and the bounds 9 ≤ χ₂ ≤ 12 still stand. Two items were new to this map.
+
+- **Szeider's χ_f ≤ 11.** It holds for every K₉-free graph in which each set S of at least three vertices spans at most 6|S| − 12 edges. The eight route H candidates are in that class: none contains K₉, and the exact scan found no set over budget ([route-h](../validation/lower-bound/route-h/)). They also need ten colours, so the class contains 10-chromatic graphs. Counting edges, together with excluding K₉, therefore cannot prove χ₂ = 9. Any proof in either direction must use planarity itself.
+- **A 19-vertex survivor.** J. N. Beasley's manuscript ([github](https://github.com/dicipler-pixel/earth-moon-kakeya-certificates)) reports a 100-edge, 10-chromatic graph whose thickness is unknown, with no edge list. It has 19 vertices and no independent triple, so Szeider's independence-two theorem in the row above already rules out its biplanarity.
 
 ## 3. What the data says
 
@@ -138,7 +144,7 @@ Put briefly, the corpus tried to build the bipyramid analogue of §1 out of K₈
 | **C. Two adjacent apices over a planar graph plus a linear forest** (new reduction, below) | P ∪ L with χ = 8, where P is planar and L a linear forest or a Hamiltonian cycle | Open. Needs at least 22 vertices; such graphs never contain K₇. No member with χ = 7 is known |
 | **D. Two apices over a doubly outerplanar graph** | A union of two outerplanar graphs with χ = 8 | CLM-0018. The largest known value is only 6; Gethner–Sulanke place the maximum in {6, 7, 8} |
 | **E. One apex over planar ∪ outerplanar** | χ = 9 | CLM-0018 |
-| **F. Topological bound** | A biplanar graph whose box complex has ℤ₂-coindex at least 8 | Never tried in this repository. See below |
+| **F. Topological bound** | A biplanar graph whose box complex B(G) has ℤ₂-coindex at least 8, or more generally whose Hom(K₂, G) has Stiefel–Whitney height at least 8 | First test done ([route-f](../validation/lower-bound/route-f/)): no graph in the repository qualifies. All 61 non-fractional seeds are capped at 8, and every route H candidate at 7 or 8. Mycielski lifts of 9-chromatic graphs are never biplanar. See below |
 | **G. Fractional** | χ_f > 9, or independence ratio below 1/9 | Contradicts F9. 396 such designs failed. Gethner and Sulanke's open problem asks only for a ratio below 2/17 |
 | **H. The eight open K₈-free candidates** | Splits, or refutations | 0665-47-268, 0890-91-522, 0901-94-545, 1455-55-305, 1456-52-299, 1457-55-312, 1458-95-538, 1459-103-591. **All eight have verified proofs that they need ten colours** (1455's added 17 Dec), so a split of any one proves χ₂ ≥ 10. A ninth, 1412-82-441, is not biplanar by Euler's formula: 42 of its vertices induce 241 > 240 edges. An exact scan shows counting refutes none of the eight ([route-h](../validation/lower-bound/route-h/)). The solver's K₉ lemmas need a K₈, so here it has only Kuratowski cuts. Each candidate, and 0890's tight subgraph, survived 30 minutes with the native planarity library, at 165,000–208,000 Kuratowski cuts each. Of the corpus's 1,094 refutations, 1,091 are of graphs containing K₈. Their χ_f is unknown: the exact method in [fractional_chromatic.py](../tools/fractional_chromatic.py) lists maximal independent sets, and each has over 300,000 (0665 ran out of its 900 s first) |
 
@@ -229,12 +235,21 @@ Topological bounds are the classical tool for χ well above χ_f, as Kneser and 
 
 The Simonyi–Tardos zig-zag theorem gives a necessary condition: every proper colouring of such a graph contains a K₅,₅ whose ten vertices all have different colours, alternating between the two sides. K₅,₅ itself has thickness two, so this does not rule the route out.
 
-A cheap first step is to compute lower bounds on the ℤ₂-index for the 61 harvested nine-chromatic biplanar graphs with χ_f ≤ 8, most of them Agent B's ([table](../validation/lower-bound/discovery/2026-12-16-hard-control-and-pause/seed-fractional.json)). That would show whether their gap is topological.
+**First test, 17 Dec 2026** ([route-f](../validation/lower-bound/route-f/)). The proof map asked whether the 61 harvested nine-chromatic biplanar graphs with χ_f ≤ 8 owe their gap to topology. They do not.
+- **The bound tested.** It is χ ≥ h + 2, where h is the Stiefel–Whitney height of Hom(K₂, G). It covers Lovász's connectivity bound and both coindex bounds, and it is exactly what gives Sulanke's graph its 9.
+- **What caps it.** h can only sit in a dimension where Hom(K₂, G) has nonzero ℤ₂-homology. The homology was computed exactly on Lovász's lattice of closed sets.
+- **The 61 seeds.** None has homology above dimension 6, so topology certifies at most 8 colours for any of them. Their ninth colour is neither fractional nor topological.
+- **Route H.** The eight candidates are capped at 7 or 8, although each needs ten colours.
+- **The other seeds.** 293 of the other 660 seeds were tested. None is capped above 9. The 103 certified at exactly 9 are all joins of K₄, K₅ or K₆ with a small graph; 100 of them contain K₆ ∨ C₅ itself. A witness that is a join has a clique of at most three (CLM-0139), so this mechanism cannot reach ten.
+- **Classical controls.** Hajós sums lose a colour: the Moser spindle is capped at 3, and Hajós(K₈, K₈) at 7. The Grötzsch graph and K₆ ∨ C₅ keep theirs. The repository's forcing gadgets are Hajós-type (§3.2).
+- **Lemma.** No generalized Mycielskian of a 9-chromatic graph is biplanar, by Kostochka–Yancey and Euler. So the standard way of adding a topological colour is unavailable, and joins are limited by CLM-0139.
+
+A topological witness would need nonzero ℤ₂-homology of N(G) in some dimension ≥ 8, a cheap screen that [topo_bound.py](../validation/lower-bound/route-f/topo_bound.py) runs in seconds. The ℤ₂-index itself, which can exceed h, was not computed.
 
 ## 6. Suggested order of work
 
 1. **Aim at M1 first, not at full witnesses.** A forcing design can only work if some biplanar subgraph of it already has a 9-forced pair. Test that first, using the Kempe fingerprint or the 9-colourability of H + uv, before any geometry.
-2. **Within M1, try route A with K₈-light cores.** Then route C, whose class is small and concrete; settle first whether it reaches seven colours. Then route F, as an orthogonal check that needs no search.
+2. **Within M1, try route A with K₈-light cores.** Then route C, whose class is small and concrete; settle first whether it reaches seven colours. Route F's first test is done and found nothing to build on (§5); any new design should pass its homology screen before geometry is tried.
 3. **Finish the small windows** (§5, M1 on at most 18 vertices). Below 19 vertices this is the only place either M1 or a witness can occur. The 13-vertex window is closed. The 14- and 15-vertex searches ran for 30 minutes each. The larger windows need a stronger search, such as SAT modulo symmetries or a generator built on Gallai's low-vertex structure, because the balanced-partition cuts alone grow past 10⁷.
 4. **Attack the eight K₈-free candidates (route H) with K₇-based lemmas** before generating new designs, in line with the owner's preference for working one strong candidate hard. Counting cannot refute them, and the solver's K₉ cuts need a K₈. The two-branch lemma (CLM-0097) starts from a K₇. Its first test, with branch sets of size at most 3 on 1455 and 1456, ran 25 minutes each without a verdict (1.5 and 1.7 million clauses). So this needs either longer runs or a stronger K₇-based lemma ([route-h](../validation/lower-bound/route-h/#why-these-resist-the-solver)).
 5. **Stop generating K₈-based or fractionally certified designs** (χ_f > 9). Together they are 99% of the corpus, and the walls in §4 explain their failure.

@@ -1,0 +1,10 @@
+{"graph": "C5", "n": 5, "m": 5, "closed_sets": 10, "chains_by_dim": [10, 10], "reduced_betti": [0, 1], "bound_low": 3, "bound_high": 3, "seconds": 0.0}
+{"graph": "C7", "n": 7, "m": 7, "closed_sets": 14, "chains_by_dim": [14, 14], "reduced_betti": [0, 1], "bound_low": 3, "bound_high": 3, "seconds": 0.0}
+{"graph": "K4", "n": 4, "m": 6, "closed_sets": 14, "chains_by_dim": [14, 36, 24], "reduced_betti": [0, 0, 1], "bound_low": 4, "bound_high": 4, "seconds": 0.0}
+{"graph": "K6", "n": 6, "m": 15, "closed_sets": 62, "chains_by_dim": [62, 540, 1560, 1800, 720], "reduced_betti": [0, 0, 0, 0, 1], "bound_low": 6, "bound_high": 6, "seconds": 0.0}
+{"graph": "K8", "n": 8, "m": 28, "closed_sets": 254, "chains_by_dim": [254, 5796, 40824, 126000, 191520, 141120, 40320], "reduced_betti": [0, 0, 0, 0, 0, 0, 1], "bound_low": 8, "bound_high": 8, "seconds": 0.3}
+{"graph": "K6vC5", "n": 11, "m": 50, "closed_sets": 766, "chains_by_dim": [766, 29046, 305200, 1379000, 3165120, 3877440, 2419200, 604800], "reduced_betti": [0, 0, 0, 0, 0, 0, 0, 1], "bound_low": 9, "bound_high": 9, "seconds": 25.9}
+{"graph": "Groetzsch", "n": 11, "m": 20, "closed_sets": 42, "chains_by_dim": [42, 120, 80], "reduced_betti": [0, 0, 1], "bound_low": 4, "bound_high": 4, "seconds": 0.0}
+{"graph": "Hajos(K4,K4)", "n": 7, "m": 11, "closed_sets": 18, "chains_by_dim": [18, 38, 16], "reduced_betti": [0, 5, 0], "bound_low": 3, "bound_high": 3, "seconds": 0.0}
+{"graph": "Hajos(K5,K5)", "n": 9, "m": 19, "closed_sets": 34, "chains_by_dim": [34, 130, 144, 48], "reduced_betti": [0, 3, 2, 0], "bound_low": 3, "bound_high": 4, "seconds": 0.0}
+{"graph": "Hajos(K8,K8)", "n": 15, "m": 55, "closed_sets": 258, "chains_by_dim": [258, 4118, 21616, 50400, 57120, 30240, 5760], "reduced_betti": [0, 3, 0, 0, 0, 2, 0], "bound_low": 3, "bound_high": 7, "seconds": 0.1}
