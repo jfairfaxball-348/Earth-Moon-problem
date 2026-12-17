@@ -138,7 +138,7 @@ Put briefly, the corpus tried to build the bipyramid analogue of §1 out of K₈
 | **E. One apex over planar ∪ outerplanar** | χ = 9 | CLM-0018 |
 | **F. Topological bound** | A biplanar graph whose box complex has ℤ₂-coindex at least 8 | Never tried in this repository. See below |
 | **G. Fractional** | χ_f > 9, or independence ratio below 1/9 | Contradicts F9. 396 such designs failed. Gethner and Sulanke's open problem asks only for a ratio below 2/17 |
-| **H. The nine open K₈-free candidates** | Splits, or refutations | 0665-47-268, 0890-91-522, 0901-94-545, 1412-82-441, 1455-55-305, 1456-52-299, 1457-55-312, 1458-95-538, 1459-103-591. All but 1455 have verified non-9 proofs. 1412 and 1455–1459 had at most 6 minutes of split search |
+| **H. The nine open K₈-free candidates** | Splits, or refutations | 0665-47-268, 0890-91-522, 0901-94-545, 1412-82-441, 1455-55-305, 1456-52-299, 1457-55-312, 1458-95-538, 1459-103-591. All but 1455 have verified non-9 proofs. 1412 and 1455–1459 had at most 6 minutes of split search. Their χ_f is unknown: the exact method in [fractional_chromatic.py](../tools/fractional_chromatic.py) lists maximal independent sets, and each has over 300,000 (0665 ran out of its 900 s first) |
 
 ### Route A: the shape of a probe gadget
 
