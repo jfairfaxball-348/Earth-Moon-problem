@@ -1,0 +1,41 @@
+{
+  "vertices": 17,
+  "edges": 85,
+  "graph_sha256": "919525f36e469f275b621908afc51262e4fb086e9e01186957126a3f76754d08",
+  "proofs": {
+    "nonbiplanar": {
+      "cnf_sha256": "fce22aceb0cd537355dd06a590d25baf9b706040c64ca590e809af58afdb78ea",
+      "proof_sha256": "069fe6996a7489a7c57d80c7271515e9a60ddff9be4c3a0b3c51d06c7e8fabc2",
+      "status": "VERIFIED",
+      "checker_exit": 0
+    }
+  },
+  "checker_sha256": "970caaea97a15c8a27d4747e0e92e058ac1b1d9d4e04a95e3fc58b069ed4c03e",
+  "obstruction_counts": {
+    "kuratowski": 4,
+    "k9_contraction": 91,
+    "k9_merge": 8,
+    "twin_order": 11,
+    "full_layers": 0
+  },
+  "verdict": "NOT_BIPLANAR",
+  "source": "C:\\Users\\johnf\\AppData\\Local\\Temp\\claude\\s\\855545904780\\scratchpad\\probe-hajos88.json",
+  "search": "FINISHED",
+  "search_seconds": 1.781,
+  "budget_seconds": 1800.0,
+  "engine": "k9-merge-v2",
+  "progress": {
+    "phase": "certificate_replay",
+    "engine": "k9-merge-v2",
+    "kuratowski_cuts": 4,
+    "contraction_cuts": 16,
+    "merge_cuts": 8,
+    "static_contraction_cuts": 75,
+    "k8_subgraphs": 8,
+    "twin_orders": 11,
+    "full_layer_sets": 0,
+    "resumed_cuts": 0,
+    "iterations": 2,
+    "split_search": "PARTITION_PROOF_EXPORTED"
+  }
+}

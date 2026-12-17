@@ -4,6 +4,8 @@
 
 **Objective:** raise 9 to at least 10 through one independently certified finite simple biplanar graph with chromatic number at least ten. Read [AGENTS.md](../AGENTS.md), [shared findings](../shared/MASTER_FINDINGS.md) and [open questions](../shared/OPEN_QUESTIONS.md).
 
+**Start with [PROOF_MAP.md](PROOF_MAP.md)** (17 December 2026). It covers the form any proof must take, the necessary milestone of a biplanar 9-forced pair, what the 1,459 failed candidates share, and the routes left.
+
 | Slot | Initial specialism | Start |
 | --- | --- | --- |
 | A | Structural construction, native palette relations, candidate filtering | [Agent A](agent-a/README.md) |

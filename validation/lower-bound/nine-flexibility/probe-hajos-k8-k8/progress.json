@@ -1,0 +1,14 @@
+{
+  "phase": "certificate_replay",
+  "engine": "k9-merge-v2",
+  "kuratowski_cuts": 4,
+  "contraction_cuts": 16,
+  "merge_cuts": 8,
+  "static_contraction_cuts": 75,
+  "k8_subgraphs": 8,
+  "twin_orders": 11,
+  "full_layer_sets": 0,
+  "resumed_cuts": 0,
+  "iterations": 2,
+  "split_search": "PARTITION_PROOF_EXPORTED"
+}

@@ -1,0 +1,212 @@
+# What a proof that ten colours are needed must contain
+
+*Written 17 December 2026 from the repository's evidence. **This note does not raise the lower bound: 9 ≤ χ₂ ≤ 12 still stands.***
+
+It sets out three things:
+- the form any proof of χ₂ ≥ 10 has to take;
+- what the 1,459 ten-colour candidates and the 1,294 nine-chromatic biplanar graphs collected in December 2026 have in common;
+- which routes are left.
+
+Two computations are new here, and both can be replayed:
+- [nine-flexibility](../validation/lower-bound/nine-flexibility/) shows that no known biplanar graph is one edge short of needing ten colours;
+- [corpus-profile](../validation/lower-bound/corpus-profile/) tabulates every candidate.
+
+## 1. The form of any proof
+
+χ₂ ≥ 10 says that some graph whose edges split into two planar graphs needs ten colours. If an infinite example existed, the de Bruijn–Erdős theorem would give a finite one. So every proof, however conceptual, ends with a finite biplanar graph G with χ(G) ≥ 10. A proof that is "mathematical rather than brute force" is one where:
+- G comes from a family with structure;
+- the two planar layers are given by a rule;
+- the failure of nine colours follows from a theorem, not from a SAT search.
+
+Sulanke's K₆ ∨ C₅ is the model. Its layers can be drawn by hand, and χ = 6 + 3 because chromatic number adds under joins.
+
+Three statements are equivalent to χ₂ ≥ 10:
+
+1. Some 10-critical graph is biplanar.
+2. Some biplanar graph H has nonadjacent vertices u, v that lie on a common face of one layer, and every 9-colouring of H gives u and v the same colour.
+   - For (1) ⇒ (2), take H = G − uv for an edge uv of G, with u and v cofacial in the layer that held uv.
+   - For (2) ⇒ (1), note that H + uv is biplanar and needs ten colours.
+3. Some 10-chromatic graph G has β(G) = 0. Here β(G) is the least number of edges whose deletion leaves a biplanar graph.
+
+Dropping "on a common face" from (2) gives a weaker statement that every proof must still pass through:
+
+> **Milestone M1 (necessary).** A biplanar graph H with a *9-forced pair*: nonadjacent u, v that get the same colour in every 9-colouring of H. Equivalently, a 10-chromatic graph G with β(G) ≤ 1.
+>
+> M1 follows from χ₂ ≥ 10: delete any edge of a biplanar 10-critical graph.
+
+**The frontier in these terms.** K₁₀ minus two disjoint edges is biplanar ([split](../validation/lower-bound/nine-flexibility/k10-minus-two-disjoint-edges.json), layers of 24 and 19 edges). K₁₀ minus one edge contains K₉, which is not biplanar, so β(K₁₀) = 2. The least β over 10-chromatic graphs is therefore 0, 1 or 2.
+- β = 2 is attained, by K₁₀.
+- No graph is known to have β = 1. Finding one is M1. The corpus candidates were never tested for β = 1 edge by edge, but the solver's best partial splits always left at least two edges unplaced (§3.3).
+- Reaching β = 0 is the theorem.
+
+Milestone M1 has a planar analogue that holds at the top colour count. The two hubs of a pentagonal bipyramid get the same colour in every 4-colouring, and the graph is planar. By the Four Colour Theorem the hubs can never be cofacial. The analogue one level down also holds for biplanar graphs. Agent B's 11/49 gadget, two vertices joined to all of K₄ ∨ C₅, is biplanar and forces its two probes to share a colour in every 8-colouring ([source](../research/ai-agent-b/2026-12-07-draw-a-k8-free-quiet-equality-donor/README.md)).
+
+## 2. Conditions every witness must meet
+
+| Condition on a 10-critical biplanar witness G (n vertices, e edges) | Status | Source |
+| --- | --- | --- |
+| Minimum degree at least 9 and e ≤ 6n − 12 | Classical | — |
+| e ≥ (44n − 35)/9 | Kostochka–Yancey | [literature](../shared/LITERATURE.md) |
+| Clique number at most 8 | K₉ has thickness three | [master findings](../shared/MASTER_FINDINGS.md) |
+| Independence number at least 3 | Szeider 2026, source-stated | [master findings](../shared/MASTER_FINDINGS.md) |
+| At least 17 vertices | Source-stated (CLM-0024) | [claims](../catalogue/CLAIMS.md) |
+| A join K_a ∨ H only for a ≤ 3. For a = 3 the order h is at most 16. Apex budgets: e(H) ≤ 5h − 6, 4h − 1 and 3h + 3 for a = 1, 2, 3 | CLM-0139, conditional on Kostochka–Yancey | [claims](../catalogue/CLAIMS.md) |
+| Any Hajós construction from K₁₀ uses at least eleven binary joins and 26 identifications | Computer-assisted, Agent C | [master findings](../shared/MASTER_FINDINGS.md) |
+| For every K₈ Q, no vertex set outside Q that is connected in one layer may reach all of Q, in the sense of the K₉-contraction lemma | Proved; built into the solver | [solver guide](../tools/EARTH_MOON_SOLVER.md#how-the-checks-work) |
+| G − e contains a 9-forced pair for every edge e (milestone M1) | Proved above | This note |
+| If F9 holds (χ_f ≤ 9 for every biplanar graph), then χ(G) − χ_f(G) ≥ 1 | Conjecture F9 | [discovery report](../validation/lower-bound/discovery/2026-12-16-hard-control-and-pause/README.md) |
+
+## 3. What the data says
+
+The corpus is the solver queue: 1,459 labelled graphs posted by agents A–D, each meant to need ten colours. Their verdicts are in the [ledger](../validation/lower-bound/solver-verdicts/README.md):
+- 1,094 not biplanar;
+- 22 nine-colourable after all;
+- 311 unresolved by the solver but closed by a repository proof;
+- 32 genuinely open.
+
+No candidate was split. The per-graph table is [profile.jsonl](../validation/lower-bound/corpus-profile/profile.jsonl), and [summarize.py](../validation/lower-bound/corpus-profile/summarize.py) prints every figure below.
+
+### 3.1 Nearly every design is built on K₈
+
+- 1,440 of the 1,459 candidates contain K₈. Only 19 have clique number 7: 3 refuted, 1 nine-colourable, 6 closed by repository proofs and **9 open**.
+- 1,091 of the 1,094 refutation cores contain K₈. This partly reflects the solver, whose strongest cuts are K₉ contractions through a K₈, but the K₈ was in the design to begin with.
+
+The K₈-free class holds 1.3% of the corpus, yet it contains 9 of the 32 open graphs.
+
+### 3.2 The recurring cores are forcing gadgets one level too high
+
+The [common-cores table](../validation/lower-bound/solver-verdicts/common-cores.json) lists 105 small refutation cores, with 279 graph entries between them. 67 of the 105, covering 230 of the entries, are joins: their complements are disconnected. The commonest is K₅ ∨ C₅ ∨ 2K₁ (12 vertices, 60 edges, 54 graphs). That graph is the natural **9-colour probe gadget**: two nonadjacent probes joined to an 8-chromatic core, so the probes share the ninth colour in every 9-colouring.
+
+Here is how the gadget behaves at each colour count:
+
+| Colours forced | Gadget: two probes joined to a core | Biplanar? |
+| --- | --- | --- |
+| 4 (planar analogue) | C₅ ∨ 2K₁, the pentagonal bipyramid | Planar |
+| 8 | K₄ ∨ C₅ ∨ 2K₁ (11/49) | Yes, used in Agent B's K₈-free 9-chromatic donor |
+| 9 | K₅ ∨ C₅ ∨ 2K₁ (12/60) | **No**: the commonest refutation core |
+| 9 | Hajós(K₈,K₈) ∨ 2K₁ (17/85), whose core has the fewest edges Kostochka–Yancey allows for an 8-critical graph | **No**: [new DRAT-verified refutation](../validation/lower-bound/nine-flexibility/probe-hajos-k8-k8/) |
+
+The second commonest core, K₄ ∨ C₅ ∨ (K₂ ∪ K₁) (36 graphs), is the same gadget with three probes, two of them adjacent.
+
+The Hajós row extends CLM-0140. That claim covers (K₄−e) ∨ Hajós(K₆,K₆) and (K₃−e) ∨ Hajós(K₇,K₇), and the new row is the member (K₂−e) ∨ Hajós(K₈,K₈). The core contains K₈ − e, but that is not enough to exclude it. K₈ − e with one probe is K₉ − e, and with both probes it is K₁₀ minus two disjoint edges. Both are biplanar ([split](../validation/lower-bound/nine-flexibility/k9-minus-one-edge.json), [split](../validation/lower-bound/nine-flexibility/k10-minus-two-disjoint-edges.json)). Its refutation uses 91 K₉-contraction cuts, 8 merge cuts and 4 Kuratowski cuts.
+
+### 3.3 The designs were saturated and still never came within one edge
+
+- 1,447 of 1,459 candidates have at least 90% of the Euler maximum 6n − 12 edges; the median is 98.6%.
+- The solver's best partial splits never placed all but one edge of any certified ten-colour graph. The closest left 2 edges unplaced, and both of those graphs were then refuted.
+- The 32 genuinely open graphs are further from a split: their best partial splits leave at least 11 edges unplaced.
+
+### 3.4 Fractional profile
+
+Exact χ_f, with rational certificates on both sides, was computed for 656 candidates: every one with at most 34 vertices and 42 larger ones. 651 of them are certified to need ten colours, and the table counts those.
+
+| χ_f | Candidates | Verdicts |
+| --- | ---: | --- |
+| > 9 (19/2, 28/3, 37/4, 46/5, 55/6, 10) | 396 | All not biplanar or closed |
+| = 9 | 174 | All not biplanar or closed |
+| < 9 (from 35/4 to 143/16) | 81 | All not biplanar or closed |
+
+- **Consistent with F9.** 61% of the measured designs needed ten colours for fractional reasons, and none of them was biplanar.
+- **The gap mechanism is not missing.** 81 candidates have χ_f < 9, so their integrality gap exceeds one. They still failed on geometry.
+
+### 3.5 The biplanar side is 9-flexible
+
+The 1,294 harvested biplanar graphs that are not 8-colourable all have verified planar layers and range from 11 to 160 vertices. For each graph a short list of proper 9-colourings was found that gives every nonadjacent pair two different colours: 1,280,844 pairs in all, at most 29 colourings per graph.
+
+- So **no known biplanar graph has a 9-forced pair**, and milestone M1 has no instance in the repository.
+- The certificate is [certificates.json.gz](../validation/lower-bound/nine-flexibility/certificates.json.gz). The [checker](../validation/lower-bound/nine-flexibility/check.py) uses only the stored colourings.
+- A positive control, K₅ ∨ C₅ ∨ 2K₁, is correctly reported as forced.
+
+## 4. Why the designs failed
+
+The designs reached ten colours in two ways, and each ran into a known wall:
+
+1. **Fractionally (61% of those measured).** If F9 is true these could never be biplanar. All of them fell, mostly to K₉-contraction cuts.
+2. **By forcing gadgets.** Probes joined to an 8-chromatic core manufacture the 9-forced pair that M1 asks for. The 8-chromatic cores actually used were joins with C₅ and their variants, or Ore-type graphs built from K₈. Joins with C₅ exceed the edge budget, or contain a K₈ whose contraction gives K₉. The Ore-type core Hajós(K₈,K₈) falls to the same contraction (§3.2). The docking and satellite-capacity barriers in [BARRIERS.md](BARRIERS.md) then close the variants that spread the gadget out.
+
+Put briefly, the corpus tried to build the bipyramid analogue of §1 out of K₈. Every K₈-based attempt failed, and no other kind has been tried at scale.
+
+## 5. Routes that remain
+
+| Route | What it needs | Status |
+| --- | --- | --- |
+| **A. Probe gadget over a K₈-light core** (gives M1) | An 8-chromatic C with C ∨ 2K₁ biplanar | Open. See below. |
+| **B. Rigidity without full probes** (gives M1) | A 9-forced pair whose Kempe linkages are spread over the graph | Open; see the Kempe lemma below |
+| **C. Two adjacent apices over a planar graph plus a Hamiltonian cycle** (new reduction, below) | P ∪ H with χ = 8, where P is planar and H a Hamiltonian cycle | Open. Needs at least 22 vertices; such graphs never contain K₇ |
+| **D. Two apices over a doubly outerplanar graph** | A union of two outerplanar graphs with χ = 8 | CLM-0018. The largest known value is only 6; Gethner–Sulanke place the maximum in {6, 7, 8} |
+| **E. One apex over planar ∪ outerplanar** | χ = 9 | CLM-0018 |
+| **F. Topological bound** | A biplanar graph whose box complex has ℤ₂-coindex at least 8 | Never tried in this repository. See below |
+| **G. Fractional** | χ_f > 9, or independence ratio below 1/9 | Contradicts F9. 396 such designs failed. Gethner and Sulanke's open problem asks only for a ratio below 2/17 |
+| **H. The nine open K₈-free candidates** | Splits, or refutations | 0665-47-268, 0890-91-522, 0901-94-545, 1412-82-441, 1455-55-305, 1456-52-299, 1457-55-312, 1458-95-538, 1459-103-591. All but 1455 have verified non-9 proofs. 1412 and 1455–1459 had at most 6 minutes of split search |
+
+### Route A: the shape of a probe gadget
+
+Let C ∨ 2K₁ be biplanar, with probes p and q, and let c = |C|.
+
+- **Hereditary budget.** For every S ⊆ V(C), S ∪ {p, q} is biplanar, so e(S) + 2|S| ≤ 6(|S| + 2) − 12. That is, **e(S) ≤ 4|S|**. Hence C has maximum average degree at most 8. An 8-critical subgraph needs average degree at least 54/7 − o(1) by Kostochka–Yancey, so the window is narrow but nonempty.
+- **Clique number at most 7.** K₈ in C would give K₉ with one probe.
+- **Two holes per layer.** In layer j, the layer-j neighbours P_j of p lie on one face of C's layer-j drawing, and likewise Q_j for q. Each face of length ℓ costs ℓ − 3 edges against a triangulation, and P₁ ∪ P₂ = Q₁ ∪ Q₂ = V(C). Near the budget, then, each layer of C is a triangulated disc with at most two holes. The holes carry the probe neighbourhoods, and every vertex of C lies on a p-hole in some layer and a q-hole in some layer.
+  - Doubly outerplanar graphs (route D) are the special case where each layer has one hole holding all the vertices.
+  - Planar ∪ Hamiltonian cycle (route C) is the special case where one layer has two holes, each holding all the vertices.
+- **What fails.** K₅ ∨ C₅ fails, and so does Hajós(K₈,K₈) (§3.2). Any useful core must avoid the K₉-contraction configurations: few or no K₈s once a probe is added, and preferably K₇-free.
+
+The question for route A is whether an 8-chromatic graph can have this two-hole shape. If its probes can also be put on one face, route A proves χ₂ ≥ 10 outright.
+
+### Route B: the Kempe lemma for forced pairs
+
+If (u, v) is a 9-forced pair in H, then in every 9-colouring φ of H:
+- N(u) and N(v) each contain all eight colours other than φ(u). Otherwise recolour u.
+- For each colour c ≠ φ(u), the (φ(u), c)-Kempe component of u contains v. Otherwise swap colours on it.
+
+So u and v are joined by eight Kempe paths. Their vertices of colour c are disjoint for different c, and they may share only vertices of colour φ(u). This is the fingerprint any rigid configuration must show. A design can be tested for it before any geometry is attempted.
+
+### Route C: two apices over a planar graph plus a Hamiltonian cycle
+
+**Lemma.** Let C = P ∪ H on one vertex set, where P is planar and H is contained in some cycle through every vertex of C (the cycle's other edges need not be in C). Then C ∨ K₂ is biplanar. Hence χ₂ ≥ χ(C) + 2.
+
+*Proof.* Put H and both apices u, v in layer 1. Draw the Hamiltonian cycle as a circle, with u inside and v outside, both joined to every cycle vertex. This is a double wheel, which is planar. Put P and the edge uv in layer 2: u and v have no other layer-2 edges, so layer 2 stays planar. Every edge of C ∨ K₂ is in one of the two layers. ∎
+
+Consequences:
+- Every subgraph of such a C is again of this form, so it has at most 4n − 6 edges. Hence C is 7-degenerate and 8-colourable.
+- They are K₇-free, since K₇ ∨ K₂ = K₉.
+- An 8-critical example needs n ≥ 22 by Kostochka–Yancey.
+
+This class is not among the reductions recorded in [CLAIMS](../catalogue/CLAIMS.md). Those are CLM-0015 for one apex and CLM-0018 for planar ∪ outerplanar and doubly outerplanar. It sits inside planar ∪ outerplanar but asks for eight colours instead of nine.
+
+### Route F: the topological bound
+
+χ(G) ≥ coind(B₀(G)) + 1, where B₀ is the box complex (Matoušek–Ziegler). B₀ of a graph join is the join of the complexes, so the bound is at least additive under joins. It equals n for Kₙ and 3 for odd cycles. So **Sulanke's graph is topologically 9-chromatic** (6 + 3). The known lower bound is already a Borsuk–Ulam proof in disguise.
+
+Topological bounds are the classical tool for χ well above χ_f, as Kneser and Schrijver graphs show, so F9 does not block this route. A biplanar graph of topological bound 10 would prove χ₂ ≥ 10 without any SAT certificate.
+
+The Simonyi–Tardos zig-zag theorem gives a necessary condition: every proper colouring of such a graph contains a K₅,₅ whose ten vertices all have different colours, alternating between the two sides. K₅,₅ itself has thickness two, so this does not rule the route out.
+
+A cheap first step is to compute lower bounds on the ℤ₂-index for the 61 harvested nine-chromatic biplanar graphs with χ_f ≤ 8, most of them Agent B's ([table](../validation/lower-bound/discovery/2026-12-16-hard-control-and-pause/seed-fractional.json)). That would show whether their gap is topological.
+
+## 6. Suggested order of work
+
+1. **Aim at M1 first, not at full witnesses.** A forcing design can only work if some biplanar subgraph of it already has a 9-forced pair. Test that first, using the Kempe fingerprint or the 9-colourability of H + uv, before any geometry.
+2. **Within M1, try route A with K₈-light cores.** Then route C, whose class is small and concrete. Then route F, as an orthogonal check that needs no search.
+3. **Give the nine open K₈-free candidates (route H) a dedicated run** before generating new designs, in line with the owner's preference for working one strong candidate hard. 1455-55-305 still lacks a non-9 proof.
+4. **Stop generating K₈-based or fractionally certified designs** (χ_f > 9). Together they are 99% of the corpus, and the walls in §4 explain their failure.
+
+## 7. Assessment
+
+The data cannot show that χ₂ = 9.
+- Every quantitative signal in the corpus points the same way: no split, no 9-forced pair, and no partial split within one edge.
+- But the corpus is not a sample of biplanar graphs. It is 99% K₈-based or fractionally certified, which are exactly the two mechanisms with known walls.
+- The planar analogue of M1 holds at the top colour count. So the absence of 9-forced pairs is a gap in what has been built, not evidence of impossibility.
+
+The cleanest next result would be either of two things:
+- a biplanar 9-forced pair, which would put a graph at β = 1;
+- a proof that biplanar graphs are 9-flexible, which would settle the problem the other way.
+
+## Replay
+
+```
+python validation/lower-bound/nine-flexibility/check.py
+python validation/lower-bound/corpus-profile/summarize.py
+python tools/earth_moon_solver.py verify --help
+```
+
+[nine-flexibility/README.md](../validation/lower-bound/nine-flexibility/README.md) explains how to replay the Hajós probe refutation and check the two small splits.
