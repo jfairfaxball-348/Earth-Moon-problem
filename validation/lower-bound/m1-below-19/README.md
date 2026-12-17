@@ -87,9 +87,9 @@ So **the window a = 3, |F| = 13 is closed**, and the theorem's windows shrink to
 
 No window graph found anywhere gives β ≤ 1.
 
-**The hard candidates.** In five of the 170, K₂ ∨ F − e has 89 edges, one below 6n − 12. They came from three graphs F with 59 edges and independence number 2. One of them is a K₅ extended to two K₇s, plus a K₆ attached to the private vertices. These five took the solver 11–23 minutes each, with up to 44,422 Kuratowski cuts; every other candidate fell within about three minutes, most in seconds. They are the nearest misses the windows have produced.
+**The hard candidates.** In five of the 170, K₂ ∨ F − e has 89 edges, one below 6n − 12. They came from three graphs F with 59 edges and independence number 2. One of them is a K₅ extended to two K₇s, plus a K₆ attached to the private vertices. In the first runs these five took the solver 11–23 minutes each, with up to 44,422 Kuratowski cuts. Those runs used the NetworkX fallback, because the native planarity library (`tools/native/build.bat`) was not built. With it built, the five fall in 3.5–13.6 seconds each, every proof verified again. So solve time does not single them out. They are simply the deletions closest to the edge budget.
 
-**Where the evidence is.** The 170 proof bundles total 613 MB, so git holds only the inputs and [verdicts.jsonl](window-8-critical-15/verdicts.jsonl). That file pins each input, CNF and proof by SHA-256. The bundles themselves are in the gitignored `artifacts/tmp/m1-below-19/`, and rerunning `check` on an input rebuilds its bundle.
+**Where the evidence is.** The run directories and times in verdicts.jsonl are from the fallback runs. The 170 proof bundles total 613 MB, so git holds only the inputs and [verdicts.jsonl](window-8-critical-15/verdicts.jsonl). That file pins each input, CNF and proof by SHA-256. The bundles themselves are in the gitignored `artifacts/tmp/m1-below-19/`, and rerunning `check` on an input rebuilds its bundle.
 
 ## Replay
 

@@ -1,0 +1,101 @@
+[
+ {
+  "graph": "0665-47-268",
+  "n": 47,
+  "m": 268,
+  "verdict": "UNKNOWN",
+  "search_seconds": 1800.531,
+  "kuratowski_cuts": 198984,
+  "iterations": 49749,
+  "anneal_best_uncovered": 11,
+  "engine": "k9-merge-v2"
+ },
+ {
+  "graph": "0890-91-522",
+  "n": 91,
+  "m": 522,
+  "verdict": "UNKNOWN",
+  "search_seconds": 1800.312,
+  "kuratowski_cuts": 184190,
+  "iterations": 46048,
+  "anneal_best_uncovered": 25,
+  "engine": "k9-merge-v2"
+ },
+ {
+  "graph": "0890-91-522 tight 28-vertex subgraph",
+  "n": 28,
+  "m": 156,
+  "verdict": "UNKNOWN",
+  "search_seconds": 1801.172,
+  "kuratowski_cuts": 2244,
+  "iterations": 561,
+  "anneal_best_uncovered": 4,
+  "engine": "k9-merge-v2"
+ },
+ {
+  "graph": "0901-94-545",
+  "n": 94,
+  "m": 545,
+  "verdict": "UNKNOWN",
+  "search_seconds": 1800.218,
+  "kuratowski_cuts": 190894,
+  "iterations": 47724,
+  "anneal_best_uncovered": 54,
+  "engine": "k9-merge-v2"
+ },
+ {
+  "graph": "1455-55-305",
+  "n": 55,
+  "m": 305,
+  "verdict": "UNKNOWN",
+  "search_seconds": 1801.046,
+  "kuratowski_cuts": 200024,
+  "iterations": 50007,
+  "anneal_best_uncovered": 11,
+  "engine": "k9-merge-v2"
+ },
+ {
+  "graph": "1456-52-299",
+  "n": 52,
+  "m": 299,
+  "verdict": "UNKNOWN",
+  "search_seconds": 1800.687,
+  "kuratowski_cuts": 204410,
+  "iterations": 51105,
+  "anneal_best_uncovered": 16,
+  "engine": "k9-merge-v2"
+ },
+ {
+  "graph": "1457-55-312",
+  "n": 55,
+  "m": 312,
+  "verdict": "UNKNOWN",
+  "search_seconds": 1800.609,
+  "kuratowski_cuts": 207524,
+  "iterations": 51882,
+  "anneal_best_uncovered": 11,
+  "engine": "k9-merge-v2"
+ },
+ {
+  "graph": "1458-95-538",
+  "n": 95,
+  "m": 538,
+  "verdict": "UNKNOWN",
+  "search_seconds": 1800.484,
+  "kuratowski_cuts": 168796,
+  "iterations": 42201,
+  "anneal_best_uncovered": 28,
+  "engine": "k9-merge-v2"
+ },
+ {
+  "graph": "1459-103-591",
+  "n": 103,
+  "m": 591,
+  "verdict": "UNKNOWN",
+  "search_seconds": 1800.157,
+  "kuratowski_cuts": 164700,
+  "iterations": 41176,
+  "anneal_best_uncovered": 46,
+  "engine": "k9-merge-v2"
+ }
+]

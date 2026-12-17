@@ -140,7 +140,7 @@ Put briefly, the corpus tried to build the bipyramid analogue of §1 out of K₈
 | **E. One apex over planar ∪ outerplanar** | χ = 9 | CLM-0018 |
 | **F. Topological bound** | A biplanar graph whose box complex has ℤ₂-coindex at least 8 | Never tried in this repository. See below |
 | **G. Fractional** | χ_f > 9, or independence ratio below 1/9 | Contradicts F9. 396 such designs failed. Gethner and Sulanke's open problem asks only for a ratio below 2/17 |
-| **H. The eight open K₈-free candidates** | Splits, or refutations | 0665-47-268, 0890-91-522, 0901-94-545, 1455-55-305, 1456-52-299, 1457-55-312, 1458-95-538, 1459-103-591. **All eight have verified proofs that they need ten colours** (1455's added 17 Dec), so a split of any one proves χ₂ ≥ 10. A ninth, 1412-82-441, is not biplanar by Euler's formula: 42 of its vertices induce 241 > 240 edges. An exact scan shows counting refutes none of the eight ([route-h](../validation/lower-bound/route-h/)). The solver's K₉ lemmas need a K₈, so here it has only Kuratowski cuts. Of the corpus's 1,094 refutations, 1,091 are of graphs containing K₈. Their χ_f is unknown: the exact method in [fractional_chromatic.py](../tools/fractional_chromatic.py) lists maximal independent sets, and each has over 300,000 (0665 ran out of its 900 s first) |
+| **H. The eight open K₈-free candidates** | Splits, or refutations | 0665-47-268, 0890-91-522, 0901-94-545, 1455-55-305, 1456-52-299, 1457-55-312, 1458-95-538, 1459-103-591. **All eight have verified proofs that they need ten colours** (1455's added 17 Dec), so a split of any one proves χ₂ ≥ 10. A ninth, 1412-82-441, is not biplanar by Euler's formula: 42 of its vertices induce 241 > 240 edges. An exact scan shows counting refutes none of the eight ([route-h](../validation/lower-bound/route-h/)). The solver's K₉ lemmas need a K₈, so here it has only Kuratowski cuts. Each candidate, and 0890's tight subgraph, survived 30 minutes with the native planarity library, at 165,000–208,000 Kuratowski cuts each. Of the corpus's 1,094 refutations, 1,091 are of graphs containing K₈. Their χ_f is unknown: the exact method in [fractional_chromatic.py](../tools/fractional_chromatic.py) lists maximal independent sets, and each has over 300,000 (0665 ran out of its 900 s first) |
 
 ### Route A: the shape of a probe gadget
 
@@ -177,7 +177,7 @@ These are the windows CLM-0142 already lists as unresolved for biplanar joins, w
 - **7-critical graphs on 13 vertices with 42–43 edges.** The search is complete. There are exactly 2 up to isomorphism, and for both K₃ ∨ F with one edge deleted is not biplanar. **This window is closed.**
 - **7-critical graphs on 14 vertices with 46 edges.** The search is partial; it found 3 classes. **8-critical graphs on 15 vertices with 56–60 edges.** Also partial; it found 46 classes.
 - For all 49 graphs from the partial searches, every one-edge deletion of the join was tested: 173 graphs, none biplanar. drat-trim verified every proof.
-- **The nearest misses** are five deletions with 89 edges, one below the maximum. Each took the solver 11–23 minutes.
+- **The closest to the edge budget** are five deletions with 89 edges, one below the maximum. Natively each falls in under 14 seconds. The 11–23 minutes first measured came from the NetworkX fallback, used because the native planarity library was not built.
 
 What remains below 19 vertices is the rest of those two partial windows and three windows not yet searched: 7-critical on 15 vertices, 8-critical on 16 and 9-critical on 17.
 
