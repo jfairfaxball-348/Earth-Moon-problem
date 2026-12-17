@@ -225,6 +225,13 @@ This class is not among the reductions recorded in [CLAIMS](../catalogue/CLAIMS.
 - K₇ is not, as the lemma requires.
 - The 7-chromatic graphs Hajós(K₇,K₇), K₂ ∨ Hajós(K₅,K₅) and K₁ ∨ Hajós(K₆,K₆) are not in the class.
 
+**Shape of a route C witness.** Let C = P ∪ L be 8-critical on n vertices, with P planar, L a linear forest, and no edge in both.
+- Every vertex has degree at least 7 in C and at most 2 in L, so its degree in P is at least 5.
+- P has at most 3n − 6 edges, so Σ (deg_P(v) − 6) ≤ −12. Every term is at least −1, so at least 12 vertices have P-degree exactly 5. Each of them is an inner vertex of a path of L and has degree exactly 7 in C.
+- A matching is not enough. A planar graph plus a matching has at most 3n − 6 + n/2 edges, as does each of its subgraphs, so it is 6-degenerate and hence 7-colourable. The same count gives 8 for planar plus a linear forest, which is why route C needs the extreme case.
+
+A literature search on 17 Dec 2026, for planar graphs plus a matching, a path or a linear forest, found no study of their chromatic number.
+
 The first question for route C is therefore whether any member needs seven colours. That would give a new structured proof of χ₂ ≥ 9 one level below the target. If the class turns out to be 7-colourable, route C is closed.
 
 ### Route F: the topological bound
