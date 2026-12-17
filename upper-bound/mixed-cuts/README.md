@@ -3,6 +3,11 @@
 Research draft, 16 December 2026. These are necessary conditions at **all
 orders**. They do not change the unrestricted Earth–Moon interval.
 
+The [standalone note](NOTE.md) (17 December) restates the main
+inequality below with a complete proof, an independent check and a
+literature comparison. The refinements in [SMALL.md](SMALL.md) and the
+8-connectivity consequence remain drafts.
+
 ## Results
 
 Let $G$ be finite and simple, needing $q+1$ colours but admitting $q$
