@@ -181,6 +181,16 @@ If (u, v) is a 9-forced pair in H, then in every 9-colouring φ of H:
 
 So u and v are joined by eight Kempe paths. Their vertices of colour c are disjoint for different c, and they may share only vertices of colour φ(u). This is the fingerprint any rigid configuration must show. A design can be tested for it before any geometry is attempted.
 
+**Forced pairs cannot come from global rigidity.** No biplanar graph is uniquely 9-colourable.
+
+*Proof.*
+- In a uniquely k-colourable graph, any two colour classes induce a connected subgraph; otherwise swapping the colours on one component gives a second colouring. So the graph has at least (k − 1)n − k(k − 1)/2 edges. For k = 9 this is 8n − 36 ≤ 6n − 12, so n ≤ 12.
+- The same connectivity makes every singleton class adjacent to every other vertex. With 9 classes on at most 12 vertices there are at least 6 singletons.
+- With 7 or more singletons, they form K₇ and the rest contains an edge, which gives K₉.
+- Otherwise the graph is K₆ ∨ H, where H is uniquely 3-colourable with three classes of size 2. Adding the edge inside one class makes H 4-chromatic, so it contains a 4-critical graph on at most six vertices. By Gallai's theorem the only ones are K₄ and the 5-wheel. An exhaustive check of all 117 such H agrees. So (K₆ ∨ H) + e contains K₁₀ or K₇ ∨ C₅, and both have β ≥ 2 (§5, M1 on at most 18 vertices). Hence K₆ ∨ H is not biplanar. ∎
+
+So a biplanar 9-forced pair, if one exists, sits in a graph with many 9-colourings. The Kempe linkages must hold the pair together without fixing the rest of the colouring.
+
 ### Route C: two apices over a planar graph plus a linear forest
 
 **Lemma.** Let C = P ∪ H on one vertex set, where P is planar and H is contained in some cycle through every vertex of C (the cycle's other edges need not be in C). Then C ∨ K₂ is biplanar. Hence χ₂ ≥ χ(C) + 2.
