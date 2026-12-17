@@ -273,7 +273,7 @@ Snapshot at 08:30 UTC on 15 December 2026, from the run log (from 11 December 09
 | Attempts run | 3,715, using 574 worker-hours of search |
 | Lower-bound evidence, splits of a non-9-colourable graph | **none** |
 | Graphs still unresolved, with no repository proof either | 36, from 46 to 408 vertices |
-| Ledger, 1,469 rows | SPLIT 0, NOT-BIPLANAR 1,099, NINE-COLOURABLE 22, UNKNOWN 348. Of the UNKNOWN rows, 311 are closed by a geometric proof. One more, 1412-82-441, is excluded by a literal K9, which the owner's DRAT rule leaves UNKNOWN. |
+| Ledger, 1,469 rows | SPLIT 0, NOT-BIPLANAR 1,099, NINE-COLOURABLE 22, UNKNOWN 348. Of the UNKNOWN rows, 311 are closed by a geometric proof. One more, 1412-82-441, is excluded by Euler's formula: 42 of its vertices induce 241 > 6·42 − 12 edges ([route-h](../validation/lower-bound/route-h/)). It has no K9. The owner's DRAT rule leaves it UNKNOWN. |
 
 Search results by engine, from the run log:
 
