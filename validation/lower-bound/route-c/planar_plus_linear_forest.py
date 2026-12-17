@@ -114,6 +114,18 @@ if __name__ == "__main__":
         ("K2 + Hajos(K5,K5)", join(hajos(5), 2), 7),
         ("K1 + Hajos(K6,K6)", join(hajos(6), 1), 7),
     ]
+    # The 7-critical graphs found in the M1 windows (validation/lower-bound/m1-below-19).
+    import glob, json, os
+    m1 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "m1-below-19")
+    for i, E in enumerate(json.load(open(os.path.join(m1, "window-7-critical-13", "window-graphs.json")))):
+        cases.append((f"window 13, F{i}", nx.Graph([tuple(e) for e in E]), 7))
+    for d in sorted(glob.glob(os.path.join(m1, "window-7-critical-14", "K3-join-F*-minus-K3-edge"))):
+        g = json.load(open(os.path.join(d, "graph.json")))
+        n = g["num_vertices"]
+        J = nx.Graph([tuple(e) for e in g["edges"]])
+        F = J.subgraph(range(n - 3)).copy()
+        assert all(J.has_edge(a, v) for a in range(n - 3, n) for v in F)
+        cases.append((f"window 14, {os.path.basename(d)[8:10]}", F, 7))
     for name, G, chi in cases:
         r, L = decide(G)
         if r:

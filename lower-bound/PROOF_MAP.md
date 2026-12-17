@@ -237,6 +237,7 @@ This class is not among the reductions recorded in [CLAIMS](../catalogue/CLAIMS.
 - K₆, K₇ − e and Hajós(K₆,K₆) are in the class, so χ = 6 is attained.
 - K₇ is not, as the lemma requires.
 - The 7-chromatic graphs Hajós(K₇,K₇), K₂ ∨ Hajós(K₅,K₅) and K₁ ∨ Hajós(K₆,K₆) are not in the class.
+- Nor are the five 7-critical non-join graphs found in the M1 windows on 13 and 14 vertices, though each is 3 or 4 edges inside the class's budget.
 
 **Shape of a route C witness.** Let C = P ∪ L be 8-critical on n vertices, with P planar, L a linear forest, and no edge in both.
 - Every vertex has degree at least 7 in C and at most 2 in L, so its degree in P is at least 5.
