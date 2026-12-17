@@ -159,6 +159,13 @@ Let C ∨ 2K₁ be biplanar, with probes p and q, and let c = |C|.
   - Planar ∪ linear forest (route C) is the special case where one layer has two holes, each holding all the vertices.
 - **What fails.** K₅ ∨ C₅ fails, and so do all three 8-Ore cores on 15 vertices, Hajós(K₈,K₈) among them (§3.2). Any useful core must avoid the K₉-contraction configurations: few or no K₈s once a probe is added, and preferably K₇-free.
 
+**The tight case is exact.** Suppose e(C) = 4c, so that C ∨ 2K₁ has exactly 6(c + 2) − 12 edges. Then each layer T_j of C ∨ 2K₁ is a triangulation.
+- The probes are not adjacent, so deleting them from T_j leaves C's layer j with exactly two non-triangular faces. They are bounded by the link cycles of p and q, which pass through exactly P_j and Q_j.
+- Since P₁ ⊔ P₂ = Q₁ ⊔ Q₂ = V(C), the two holes of layer 2 span the complements of the two holes of layer 1. In particular C[P₁], C[P₂], C[Q₁] and C[Q₂] each contain a Hamiltonian cycle.
+- Euler's formula gives e(C₁) = 3c − |P₁| − |Q₁| and e(C₂) = c + |P₁| + |Q₁|.
+
+**This is where the small M1 windows lead.** At a = 3, deleting an edge of the K₃ from K₃ ∨ F leaves exactly this gadget, with probes the edge's two ends and C = K₁ ∨ F (8-chromatic). At |F| = 14 and |F| = 15 the deletion is Euler-tight (§5, M1 on at most 18 vertices), so C = K₁ ∨ F meets e(C) = 4c exactly: 60 = 4·15 and 64 = 4·16. For deletions in the K₃, then, the remaining a = 3 windows are tight route A gadgets. Deletions of an apex edge or an edge of F need separate treatment.
+
 The question for route A is whether an 8-chromatic graph can have this two-hole shape. If its probes can also be put on one face, route A proves χ₂ ≥ 10 outright.
 
 ### Milestone M1 on at most 18 vertices
