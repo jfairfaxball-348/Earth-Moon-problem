@@ -240,7 +240,7 @@ The Simonyi–Tardos zig-zag theorem gives a necessary condition: every proper c
 - **What caps it.** h can only sit in a dimension where Hom(K₂, G) has nonzero ℤ₂-homology. The homology was computed exactly on Lovász's lattice of closed sets.
 - **The 61 seeds.** None has homology above dimension 6, so topology certifies at most 8 colours for any of them. Their ninth colour is neither fractional nor topological.
 - **Route H.** The eight candidates are capped at 7 or 8, although each needs ten colours.
-- **The other seeds.** 293 of the other 660 seeds were tested. None is capped above 9. The 103 certified at exactly 9 are all joins of K₄, K₅ or K₆ with a small graph; 100 of them contain K₆ ∨ C₅ itself. A witness that is a join has a clique of at most three (CLM-0139), so this mechanism cannot reach ten.
+- **The other seeds.** All of the other 660 seeds were tested. None is capped above 9. The 106 certified at exactly 9 are all joins of K₄, K₅ or K₆ with a small graph; 103 of them contain K₆ ∨ C₅ itself. A witness that is a join has a clique of at most three (CLM-0139), so this mechanism cannot reach ten.
 - **Classical controls.** Hajós sums lose a colour: the Moser spindle is capped at 3, and Hajós(K₈, K₈) at 7. The Grötzsch graph and K₆ ∨ C₅ keep theirs. The repository's forcing gadgets are Hajós-type (§3.2).
 - **Lemma.** No generalized Mycielskian of a 9-chromatic graph is biplanar, by Kostochka–Yancey and Euler. So the standard way of adding a topological colour is unavailable, and joins are limited by CLM-0139.
 

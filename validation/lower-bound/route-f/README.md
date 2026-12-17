@@ -6,7 +6,7 @@
 - **The 61 seeds:** for all 61, every topological bound of the kind computed here stops at 8 or below. They are biplanar and need nine colours, so their ninth colour is neither fractional nor topological.
 - **Route H:** the eight candidates, each proven to need ten colours, are capped at 7 or 8.
 - **Hajós and Mycielski:** the Hajós construction loses a colour in classical examples, and the repository's gadgets are built that way. Mycielski-type lifts, which keep the topology, can never be biplanar over a 9-chromatic graph.
-- **The other seeds:** in the 293 of the other 660 seeds that finished, topology reaches 9 only through joins of K₄, K₅ or K₆ with a small graph. This is Sulanke's mechanism, and CLM-0139 rules it out for a ten-colour witness.
+- **The other 660 seeds:** none is capped above 9. Topology reaches exactly 9 only through joins of K₄, K₅ or K₆ with a small graph. This is Sulanke's mechanism, and CLM-0139 rules it out for a ten-colour witness.
 
 A topological proof of χ₂ ≥ 10 therefore needs a construction of a kind the repository has never built.
 
@@ -98,13 +98,13 @@ The forcing gadgets that recur in the corpus are built by Hajós and Ore gluing 
 
 ### The rest of the harvested seeds
 
-The same test was run on the other 660 harvested seeds with n ≤ 37, under a 25-minute cap per batch. It finished 293 of them: every seed up to 19 vertices, and some with 20 or 21. The graphs are in [seeds-survey.jsonl](seeds-survey.jsonl) and the results in [survey.jsonl](survey.jsonl).
+The same test was run on the other 660 harvested seeds with n ≤ 37, which have 11–37 vertices, in batches capped at 25 minutes. Every seed finished except S513, for which lattice_betti ran out of memory. Its lattice of closed sets is only 8 sets tall, so its homology vanishes from dimension 8 and it is capped at 9 anyway. The graphs are in [seeds-survey.jsonl](seeds-survey.jsonl) and the results in [survey.jsonl](survey.jsonl).
 
 - **No seed is capped above 9.** So no harvested seed is certified beyond 9 colours.
-- **103 are certified at exactly 9**, with both ends equal to 9. Their χ_f is 17/2 for 98 of them, and 25/3, 26/3 or 33/4 for the other five; none has χ_f ≤ 8.
-  - **100 of the 103 contain K₆ ∨ C₅ as a subgraph** ([sulanke_check.py](sulanke_check.py)).
+- **106 are certified at exactly 9**, with both ends equal to 9. Their χ_f is 17/2 for 101 of them, and 25/3, 26/3 or 33/4 for the other five; none has χ_f ≤ 8.
+  - **103 of the 106 contain K₆ ∨ C₅ as a subgraph** ([sulanke_check.py](sulanke_check.py)).
   - **The other three are also joins:** S314 and S315 are K₄ ∨ H, with H on 9 vertices and topologically 5-chromatic, and S381 is K₅ ∨ H, with H on 7 vertices and topologically 4-chromatic. All three are agent B's.
-- **The remaining 190 are capped at 7, 8 or 9.** Where the cap is 9, the lower end is below 9 and the value is undecided.
+- **The other 554:** 82 are capped at 7 and 205 at 8. The remaining 267 are capped at 9 but have a lower end below 9, so for them it is undecided.
 
 In the corpus, then, topology reaches nine colours only through a join of a clique of four or more vertices with a small topologically chromatic graph, Sulanke's mechanism. A ten-colour witness cannot work that way.
 - By CLM-0139, which is conditional on Kostochka–Yancey, a 10-critical biplanar join has a clique of at most three.
@@ -130,7 +130,7 @@ Topological lower bounds add under joins and rise by one under generalized Mycie
 - In particular, G contains complete bipartite subgraphs K_{i, 10−i} for every i = 1, …, 9, nested inside one another. A chain X₁ ⊂ … ⊂ X₉ of closed sets gives the pairs (X_i, CN(X_i)).
 - [topo_bound.py](topo_bound.py) checks this in seconds, or about 30 seconds for the densest small graphs, at up to about 100 vertices.
 
-This does not close route F, for two reasons. The ℤ₂-index can exceed the height h, and a sparse topologically 10-chromatic biplanar graph could come from a construction not considered here. It does show that none of the 363 graphs tested here, and no Mycielski lift of a 9-chromatic graph, is on that route.
+This does not close route F, for two reasons. The ℤ₂-index can exceed the height h, and a sparse topologically 10-chromatic biplanar graph could come from a construction not considered here. It does show that none of the 730 graphs tested here, and no Mycielski lift of a 9-chromatic graph, is on that route.
 
 ## Replay
 

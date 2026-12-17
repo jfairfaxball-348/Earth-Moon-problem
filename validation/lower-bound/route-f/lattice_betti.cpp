@@ -2,6 +2,7 @@
 // inclusion (here: Lovasz's closed sets, from topo_bound.py). Input on stdin: count, then one uint64 mask per
 // line, sorted by popcount. Each mask is W uint64 words (first line: count W). Output: chain counts per dimension, then reduced Betti numbers.
 #include <cstdio>
+#include <cstdlib>
 #include <cstdint>
 #include <vector>
 #include <array>
@@ -19,7 +20,10 @@ static void dfs(Chain &c) {
     int len = c[0];
     if ((int)by_dim.size() < len) by_dim.resize(len);
     by_dim[len - 1].push_back(c);
-    if (len >= 11) return;
+    if (len >= 11) {
+        if (!up[c[len]].empty()) { fprintf(stderr, "chain longer than 11: raise the Chain size\n"); exit(2); }
+        return;
+    }
     int last = c[len];
     for (int j : up[last]) {
         c[0] = len + 1; c[len + 1] = (uint16_t)j;
