@@ -1,0 +1,41 @@
+{
+  "vertices": 17,
+  "edges": 85,
+  "graph_sha256": "180a2c2808bb7f73cdb1ceff0dee73cd1ce26805c589a23506035e8b996531b1",
+  "proofs": {
+    "nonbiplanar": {
+      "cnf_sha256": "9d45629544079c415b28ba9d5c7974a08e692d1a3f0b1ac8ed558bf45fc62cd2",
+      "proof_sha256": "91ceb32c91cebd120f6a3ddff9168863e4a72930ce8ad0d872d94f4d5118254e",
+      "status": "VERIFIED",
+      "checker_exit": 0
+    }
+  },
+  "checker_sha256": "970caaea97a15c8a27d4747e0e92e058ac1b1d9d4e04a95e3fc58b069ed4c03e",
+  "obstruction_counts": {
+    "kuratowski": 6,
+    "k9_contraction": 78,
+    "k9_merge": 6,
+    "twin_order": 11,
+    "full_layers": 0
+  },
+  "verdict": "NOT_BIPLANAR",
+  "source": "C:\\Users\\johnf\\AppData\\Local\\Temp\\claude\\s\\855545904780\\scratchpad\\probe-ore88-s2.json",
+  "search": "FINISHED",
+  "search_seconds": 0.641,
+  "budget_seconds": 1800.0,
+  "engine": "k9-merge-v2",
+  "progress": {
+    "phase": "certificate_replay",
+    "engine": "k9-merge-v2",
+    "kuratowski_cuts": 6,
+    "contraction_cuts": 17,
+    "merge_cuts": 6,
+    "static_contraction_cuts": 61,
+    "k8_subgraphs": 6,
+    "twin_orders": 11,
+    "full_layer_sets": 0,
+    "resumed_cuts": 0,
+    "iterations": 3,
+    "split_search": "PARTITION_PROOF_EXPORTED"
+  }
+}

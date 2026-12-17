@@ -7,10 +7,11 @@ It sets out three things:
 - what the 1,459 ten-colour candidates and the 1,294 nine-chromatic biplanar graphs collected in December 2026 have in common;
 - which routes are left.
 
-Three computations are new here, and all can be replayed:
+Four computations are new here, and all can be replayed:
 - [nine-flexibility](../validation/lower-bound/nine-flexibility/) shows that no known biplanar graph is one edge short of needing ten colours;
 - [corpus-profile](../validation/lower-bound/corpus-profile/) tabulates every candidate;
-- [route-c](../validation/lower-bound/route-c/) tests small graphs against the new reduction of §5.
+- [route-c](../validation/lower-bound/route-c/) tests small graphs against the new reduction of §5;
+- [m1-below-19](../validation/lower-bound/m1-below-19/) settles milestone M1 on at most 18 vertices, except for three windows of non-Ore critical graphs (§5).
 
 ## 1. The form of any proof
 
@@ -55,6 +56,7 @@ Milestone M1 has a planar analogue that holds at the top colour count. The two h
 | Any Hajós construction from K₁₀ uses at least eleven binary joins and 26 identifications | Computer-assisted, Agent C | [master findings](../shared/MASTER_FINDINGS.md) |
 | For every K₈ Q, no vertex set outside Q that is connected in one layer may reach all of Q, in the sense of the K₉-contraction lemma | Proved; built into the solver | [solver guide](../tools/EARTH_MOON_SOLVER.md#how-the-checks-work) |
 | G − e contains a 9-forced pair for every edge e (milestone M1) | Proved above | This note |
+| On at most 18 vertices, even β(G) ≤ 1 forces G = K_a ∨ F, where F is a non-Ore critical graph in one of three narrow windows | Proved here, conditional on Kostochka–Yancey as in CLM-0142 | [m1-below-19](../validation/lower-bound/m1-below-19/) |
 | If F9 holds (χ_f ≤ 9 for every biplanar graph), then χ(G) − χ_f(G) ≥ 1 | Conjecture F9 | [discovery report](../validation/lower-bound/discovery/2026-12-16-hard-control-and-pause/README.md) |
 
 ## 3. What the data says
@@ -89,7 +91,7 @@ Here is how the gadget behaves at each colour count:
 
 The second commonest core, K₄ ∨ C₅ ∨ (K₂ ∪ K₁) (36 graphs), is the same gadget with three probes, two of them adjacent.
 
-The Hajós row extends CLM-0140. That claim covers (K₄−e) ∨ Hajós(K₆,K₆) and (K₃−e) ∨ Hajós(K₇,K₇), and the new row is the member (K₂−e) ∨ Hajós(K₈,K₈). The core contains K₈ − e, but that is not enough to exclude it. K₈ − e with one probe is K₉ − e, and with both probes it is K₁₀ minus two disjoint edges. Both are biplanar ([split](../validation/lower-bound/nine-flexibility/k9-minus-one-edge.json), [split](../validation/lower-bound/nine-flexibility/k10-minus-two-disjoint-edges.json)). Its refutation uses 91 K₉-contraction cuts, 8 merge cuts and 4 Kuratowski cuts.
+The Hajós row extends CLM-0140. That claim covers (K₄−e) ∨ Hajós(K₆,K₆) and (K₃−e) ∨ Hajós(K₇,K₇), and the new row is the member (K₂−e) ∨ Hajós(K₈,K₈). The core contains K₈ − e, but that is not enough to exclude it. K₈ − e with one probe is K₉ − e, and with both probes it is K₁₀ minus two disjoint edges. Both are biplanar ([split](../validation/lower-bound/nine-flexibility/k9-minus-one-edge.json), [split](../validation/lower-bound/nine-flexibility/k10-minus-two-disjoint-edges.json)). Its refutation uses 91 K₉-contraction cuts, 8 merge cuts and 4 Kuratowski cuts. Hajós(K₈,K₈) is one of three 8-Ore graphs on 15 vertices, the sparsest 8-critical graphs of that order. The other two fail the same way ([m1-below-19](../validation/lower-bound/m1-below-19/)).
 
 ### 3.3 The designs were saturated and still never came within one edge
 
@@ -123,7 +125,7 @@ The 1,294 harvested biplanar graphs that are not 8-colourable all have verified 
 The designs reached ten colours in two ways, and each ran into a known wall:
 
 1. **Fractionally (61% of those measured).** If F9 is true these could never be biplanar. All of them fell, mostly to K₉-contraction cuts.
-2. **By forcing gadgets.** Probes joined to an 8-chromatic core manufacture the 9-forced pair that M1 asks for. The 8-chromatic cores actually used were joins with C₅ and their variants, or Ore-type graphs built from K₈. Joins with C₅ exceed the edge budget, or contain a K₈ whose contraction gives K₉. The Ore-type core Hajós(K₈,K₈) falls to the same contraction (§3.2). The docking and satellite-capacity barriers in [BARRIERS.md](BARRIERS.md) then close the variants that spread the gadget out.
+2. **By forcing gadgets.** Probes joined to an 8-chromatic core manufacture the 9-forced pair that M1 asks for. The 8-chromatic cores actually used were joins with C₅ and their variants, or Ore-type graphs built from K₈. Joins with C₅ exceed the edge budget, or contain a K₈ whose contraction gives K₉. The Ore-type cores, Hajós(K₈,K₈) and the other two 8-Ore graphs on 15 vertices, fall to the same contraction (§3.2). The docking and satellite-capacity barriers in [BARRIERS.md](BARRIERS.md) then close the variants that spread the gadget out.
 
 Put briefly, the corpus tried to build the bipyramid analogue of §1 out of K₈. Every K₈-based attempt failed, and no other kind has been tried at scale.
 
@@ -149,9 +151,27 @@ Let C ∨ 2K₁ be biplanar, with probes p and q, and let c = |C|.
 - **Two holes per layer.** In layer j, the layer-j neighbours P_j of p lie on one face of C's layer-j drawing, and likewise Q_j for q. Each face of length ℓ costs ℓ − 3 edges against a triangulation, and P₁ ∪ P₂ = Q₁ ∪ Q₂ = V(C). Near the budget, then, each layer of C is a triangulated disc with at most two holes. The holes carry the probe neighbourhoods, and every vertex of C lies on a p-hole in some layer and a q-hole in some layer.
   - Doubly outerplanar graphs (route D) are the special case where each layer has one hole holding all the vertices.
   - Planar ∪ linear forest (route C) is the special case where one layer has two holes, each holding all the vertices.
-- **What fails.** K₅ ∨ C₅ fails, and so does Hajós(K₈,K₈) (§3.2). Any useful core must avoid the K₉-contraction configurations: few or no K₈s once a probe is added, and preferably K₇-free.
+- **What fails.** K₅ ∨ C₅ fails, and so do all three 8-Ore cores on 15 vertices, Hajós(K₈,K₈) among them (§3.2). Any useful core must avoid the K₉-contraction configurations: few or no K₈s once a probe is added, and preferably K₇-free.
 
 The question for route A is whether an 8-chromatic graph can have this two-hole shape. If its probes can also be put on one face, route A proves χ₂ ≥ 10 outright.
+
+### Milestone M1 on at most 18 vertices
+
+Gallai's theorem says that a 10-critical graph on at most 18 vertices is a join. This makes the small cases of M1 a finite question, and [m1-below-19](../validation/lower-bound/m1-below-19/) answers it apart from three windows.
+
+**Theorem.** Let G be 10-critical on at most 18 vertices with β(G) ≤ 1. Then G = K_a ∨ F, where F is (10 − a)-critical, has a connected complement and is not an Ore graph. It also lies in one of these windows:
+- a = 3: 13 ≤ |F| ≤ 15 and e(F) ≤ 3|F| + 4;
+- a = 2: |F| ∈ {15, 16} and e(F) ≤ 4|F|;
+- a = 1: |F| = 17 and e(F) ≤ 5|F| − 5.
+
+The theorem assumes Kostochka–Yancey and its non-Ore refinement, as CLM-0142 does.
+
+The proof runs as follows:
+- An enumeration shows that only 12 join types fit the budget of 6n − 11 edges.
+- In each Ore type, two K₉s share only the K_a, so the deleted edge must lie in K_a.
+- The edge-deleted graphs that result are certified not biplanar. Most were already certified (CLM-0140 and CLM-0143). The probe gadgets over the three 8-Ore graphs on 15 vertices are new: one is in [nine-flexibility](../validation/lower-bound/nine-flexibility/probe-hajos-k8-k8/), and two are new here.
+
+These are the windows CLM-0142 already lists as unresolved for biplanar joins, with one more edge allowed. **So a biplanar graph on at most 18 vertices with a 9-forced pair contains such a K_a ∨ F, with at most one edge removed.** Here F is a near-extremal critical graph that is not Ore, of the same kind a full witness would need. The repository has never enumerated such graphs, and they are now the sharpest small target.
 
 ### Route B: the Kempe lemma for forced pairs
 
@@ -197,8 +217,9 @@ A cheap first step is to compute lower bounds on the ℤ₂-index for the 61 har
 
 1. **Aim at M1 first, not at full witnesses.** A forcing design can only work if some biplanar subgraph of it already has a 9-forced pair. Test that first, using the Kempe fingerprint or the 9-colourability of H + uv, before any geometry.
 2. **Within M1, try route A with K₈-light cores.** Then route C, whose class is small and concrete; settle first whether it reaches seven colours. Then route F, as an orthogonal check that needs no search.
-3. **Give the nine open K₈-free candidates (route H) a dedicated run** before generating new designs, in line with the owner's preference for working one strong candidate hard. 1455-55-305 still lacks a non-9 proof.
-4. **Stop generating K₈-based or fractionally certified designs** (χ_f > 9). Together they are 99% of the corpus, and the walls in §4 explain their failure.
+3. **Find or exclude non-Ore critical graphs in the three small windows** (§5, M1 on at most 18 vertices). Below 19 vertices this is the only place either M1 or a witness can occur. For example, are there 7-critical graphs on 13 vertices with 42 or 43 edges whose complement is connected?
+4. **Give the nine open K₈-free candidates (route H) a dedicated run** before generating new designs, in line with the owner's preference for working one strong candidate hard. 1455-55-305 still lacks a non-9 proof.
+5. **Stop generating K₈-based or fractionally certified designs** (χ_f > 9). Together they are 99% of the corpus, and the walls in §4 explain their failure.
 
 ## 7. Assessment
 
@@ -217,6 +238,7 @@ The cleanest next result would be either of two things:
 python validation/lower-bound/nine-flexibility/check.py
 python validation/lower-bound/corpus-profile/summarize.py
 python validation/lower-bound/route-c/planar_plus_linear_forest.py
+python validation/lower-bound/m1-below-19/join_types.py
 python tools/earth_moon_solver.py verify --help
 ```
 
