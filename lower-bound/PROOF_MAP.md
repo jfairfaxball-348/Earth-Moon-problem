@@ -7,9 +7,10 @@ It sets out three things:
 - what the 1,459 ten-colour candidates and the 1,294 nine-chromatic biplanar graphs collected in December 2026 have in common;
 - which routes are left.
 
-Two computations are new here, and both can be replayed:
+Three computations are new here, and all can be replayed:
 - [nine-flexibility](../validation/lower-bound/nine-flexibility/) shows that no known biplanar graph is one edge short of needing ten colours;
-- [corpus-profile](../validation/lower-bound/corpus-profile/) tabulates every candidate.
+- [corpus-profile](../validation/lower-bound/corpus-profile/) tabulates every candidate;
+- [route-c](../validation/lower-bound/route-c/) tests small graphs against the new reduction of §5.
 
 ## 1. The form of any proof
 
@@ -132,7 +133,7 @@ Put briefly, the corpus tried to build the bipyramid analogue of §1 out of K₈
 | --- | --- | --- |
 | **A. Probe gadget over a K₈-light core** (gives M1) | An 8-chromatic C with C ∨ 2K₁ biplanar | Open. See below. |
 | **B. Rigidity without full probes** (gives M1) | A 9-forced pair whose Kempe linkages are spread over the graph | Open; see the Kempe lemma below |
-| **C. Two adjacent apices over a planar graph plus a Hamiltonian cycle** (new reduction, below) | P ∪ H with χ = 8, where P is planar and H a Hamiltonian cycle | Open. Needs at least 22 vertices; such graphs never contain K₇ |
+| **C. Two adjacent apices over a planar graph plus a linear forest** (new reduction, below) | P ∪ L with χ = 8, where P is planar and L a linear forest or a Hamiltonian cycle | Open. Needs at least 22 vertices; such graphs never contain K₇. No member with χ = 7 is known |
 | **D. Two apices over a doubly outerplanar graph** | A union of two outerplanar graphs with χ = 8 | CLM-0018. The largest known value is only 6; Gethner–Sulanke place the maximum in {6, 7, 8} |
 | **E. One apex over planar ∪ outerplanar** | χ = 9 | CLM-0018 |
 | **F. Topological bound** | A biplanar graph whose box complex has ℤ₂-coindex at least 8 | Never tried in this repository. See below |
@@ -147,7 +148,7 @@ Let C ∨ 2K₁ be biplanar, with probes p and q, and let c = |C|.
 - **Clique number at most 7.** K₈ in C would give K₉ with one probe.
 - **Two holes per layer.** In layer j, the layer-j neighbours P_j of p lie on one face of C's layer-j drawing, and likewise Q_j for q. Each face of length ℓ costs ℓ − 3 edges against a triangulation, and P₁ ∪ P₂ = Q₁ ∪ Q₂ = V(C). Near the budget, then, each layer of C is a triangulated disc with at most two holes. The holes carry the probe neighbourhoods, and every vertex of C lies on a p-hole in some layer and a q-hole in some layer.
   - Doubly outerplanar graphs (route D) are the special case where each layer has one hole holding all the vertices.
-  - Planar ∪ Hamiltonian cycle (route C) is the special case where one layer has two holes, each holding all the vertices.
+  - Planar ∪ linear forest (route C) is the special case where one layer has two holes, each holding all the vertices.
 - **What fails.** K₅ ∨ C₅ fails, and so does Hajós(K₈,K₈) (§3.2). Any useful core must avoid the K₉-contraction configurations: few or no K₈s once a probe is added, and preferably K₇-free.
 
 The question for route A is whether an 8-chromatic graph can have this two-hole shape. If its probes can also be put on one face, route A proves χ₂ ≥ 10 outright.
@@ -160,18 +161,27 @@ If (u, v) is a 9-forced pair in H, then in every 9-colouring φ of H:
 
 So u and v are joined by eight Kempe paths. Their vertices of colour c are disjoint for different c, and they may share only vertices of colour φ(u). This is the fingerprint any rigid configuration must show. A design can be tested for it before any geometry is attempted.
 
-### Route C: two apices over a planar graph plus a Hamiltonian cycle
+### Route C: two apices over a planar graph plus a linear forest
 
 **Lemma.** Let C = P ∪ H on one vertex set, where P is planar and H is contained in some cycle through every vertex of C (the cycle's other edges need not be in C). Then C ∨ K₂ is biplanar. Hence χ₂ ≥ χ(C) + 2.
 
 *Proof.* Put H and both apices u, v in layer 1. Draw the Hamiltonian cycle as a circle, with u inside and v outside, both joined to every cycle vertex. This is a double wheel, which is planar. Put P and the edge uv in layer 2: u and v have no other layer-2 edges, so layer 2 stays planar. Every edge of C ∨ K₂ is in one of the two layers. ∎
 
+Every linear forest lies in a Hamiltonian cycle on the same vertices, so the class is exactly the graphs that are **planar plus a linear forest**, together with those that are planar plus a Hamiltonian cycle.
+
 Consequences:
 - Every subgraph of such a C is again of this form, so it has at most 4n − 6 edges. Hence C is 7-degenerate and 8-colourable.
-- They are K₇-free, since K₇ ∨ K₂ = K₉.
+- Such graphs are K₇-free, since K₇ ∨ K₂ = K₉.
 - An 8-critical example needs n ≥ 22 by Kostochka–Yancey.
 
-This class is not among the reductions recorded in [CLAIMS](../catalogue/CLAIMS.md). Those are CLM-0015 for one apex and CLM-0018 for planar ∪ outerplanar and doubly outerplanar. It sits inside planar ∪ outerplanar but asks for eight colours instead of nine.
+This class is not among the reductions recorded in [CLAIMS](../catalogue/CLAIMS.md). Those are CLM-0015 for one apex and CLM-0018 for planar ∪ outerplanar and doubly outerplanar. It sits inside planar ∪ outerplanar but asks for eight colours instead of nine. A web search found no study of the chromatic number of planar graphs plus a matching or a linear forest.
+
+**Small cases** ([route-c](../validation/lower-bound/route-c/), exact membership by lazy SAT):
+- K₆, K₇ − e and Hajós(K₆,K₆) are in the class, so χ = 6 is attained.
+- K₇ is not, as the lemma requires.
+- The 7-chromatic graphs Hajós(K₇,K₇), K₂ ∨ Hajós(K₅,K₅) and K₁ ∨ Hajós(K₆,K₆) are not in the class.
+
+The first question for route C is therefore whether any member needs seven colours. That would give a new structured proof of χ₂ ≥ 9 one level below the target. If the class turns out to be 7-colourable, route C is closed.
 
 ### Route F: the topological bound
 
@@ -186,7 +196,7 @@ A cheap first step is to compute lower bounds on the ℤ₂-index for the 61 har
 ## 6. Suggested order of work
 
 1. **Aim at M1 first, not at full witnesses.** A forcing design can only work if some biplanar subgraph of it already has a 9-forced pair. Test that first, using the Kempe fingerprint or the 9-colourability of H + uv, before any geometry.
-2. **Within M1, try route A with K₈-light cores.** Then route C, whose class is small and concrete. Then route F, as an orthogonal check that needs no search.
+2. **Within M1, try route A with K₈-light cores.** Then route C, whose class is small and concrete; settle first whether it reaches seven colours. Then route F, as an orthogonal check that needs no search.
 3. **Give the nine open K₈-free candidates (route H) a dedicated run** before generating new designs, in line with the owner's preference for working one strong candidate hard. 1455-55-305 still lacks a non-9 proof.
 4. **Stop generating K₈-based or fractionally certified designs** (χ_f > 9). Together they are 99% of the corpus, and the walls in §4 explain their failure.
 
@@ -206,6 +216,7 @@ The cleanest next result would be either of two things:
 ```
 python validation/lower-bound/nine-flexibility/check.py
 python validation/lower-bound/corpus-profile/summarize.py
+python validation/lower-bound/route-c/planar_plus_linear_forest.py
 python tools/earth_moon_solver.py verify --help
 ```
 
