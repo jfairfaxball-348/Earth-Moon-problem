@@ -173,6 +173,14 @@ The proof runs as follows:
 
 These are the windows CLM-0142 already lists as unresolved for biplanar joins, with one more edge allowed. **So a biplanar graph on at most 18 vertices with a 9-forced pair contains such a K_a ∨ F, with at most one edge removed.** Here F is a near-extremal critical graph that is not Ore, of the same kind a full witness would need. The repository has never enumerated such graphs, and they are now the sharpest small target.
 
+**First windows searched** ([m1-below-19](../validation/lower-bound/m1-below-19/#the-windows), exact SAT enumeration without proof logging):
+- **7-critical graphs on 13 vertices with 42–43 edges.** The search is complete. There are exactly 2 up to isomorphism, and for both K₃ ∨ F with one edge deleted is not biplanar. **This window is closed.**
+- **7-critical graphs on 14 vertices with 46 edges.** The search is partial; it found 3 classes. **8-critical graphs on 15 vertices with 56–60 edges.** Also partial; it found 46 classes.
+- For all 49 graphs from the partial searches, every one-edge deletion of the join was tested: 173 graphs, none biplanar. drat-trim verified every proof.
+- **The nearest misses** are five deletions with 89 edges, one below the maximum. Each took the solver 11–23 minutes.
+
+What remains below 19 vertices is the rest of those two partial windows and three windows not yet searched: 7-critical on 15 vertices, 8-critical on 16 and 9-critical on 17.
+
 ### Route B: the Kempe lemma for forced pairs
 
 If (u, v) is a 9-forced pair in H, then in every 9-colouring φ of H:
@@ -227,7 +235,7 @@ A cheap first step is to compute lower bounds on the ℤ₂-index for the 61 har
 
 1. **Aim at M1 first, not at full witnesses.** A forcing design can only work if some biplanar subgraph of it already has a 9-forced pair. Test that first, using the Kempe fingerprint or the 9-colourability of H + uv, before any geometry.
 2. **Within M1, try route A with K₈-light cores.** Then route C, whose class is small and concrete; settle first whether it reaches seven colours. Then route F, as an orthogonal check that needs no search.
-3. **Find or exclude non-Ore critical graphs in the three small windows** (§5, M1 on at most 18 vertices). Below 19 vertices this is the only place either M1 or a witness can occur. For example, are there 7-critical graphs on 13 vertices with 42 or 43 edges whose complement is connected?
+3. **Finish the small windows** (§5, M1 on at most 18 vertices). Below 19 vertices this is the only place either M1 or a witness can occur. The 13-vertex window is closed. The 14- and 15-vertex searches ran for 30 minutes each. The larger windows need a stronger search, such as SAT modulo symmetries or a generator built on Gallai's low-vertex structure, because the balanced-partition cuts alone grow past 10⁷.
 4. **Give the nine open K₈-free candidates (route H) a dedicated run** before generating new designs, in line with the owner's preference for working one strong candidate hard. 1455-55-305 still lacks a non-9 proof.
 5. **Stop generating K₈-based or fractionally certified designs** (χ_f > 9). Together they are 99% of the corpus, and the walls in §4 explain their failure.
 

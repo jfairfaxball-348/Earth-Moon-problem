@@ -1,0 +1,41 @@
+{
+  "vertices": 16,
+  "edges": 84,
+  "graph_sha256": "7bff0c9409e36f5d3f41c5d7d983195b9dd53a7273736ab7165c022f8b79fb18",
+  "proofs": {
+    "nonbiplanar": {
+      "cnf_sha256": "1769c2f5aa6895a84b81c02d4fa1c0c8f39dc837ce8d4b2a030771e5c2891d2b",
+      "proof_sha256": "f96b1e09f6afa9c0e1bd91eb553af6cefca7e20a90681dd993975e1bd9d1ed66",
+      "status": "VERIFIED",
+      "checker_exit": 0
+    }
+  },
+  "checker_sha256": "970caaea97a15c8a27d4747e0e92e058ac1b1d9d4e04a95e3fc58b069ed4c03e",
+  "obstruction_counts": {
+    "kuratowski": 0,
+    "k9_contraction": 41,
+    "k9_merge": 0,
+    "twin_order": 9,
+    "full_layers": 1
+  },
+  "verdict": "NOT_BIPLANAR",
+  "source": "C:\\Users\\johnf\\AppData\\Local\\Temp\\claude\\s\\855545904780\\scratchpad\\m1-inputs\\F1-K3-minus-13-14.json",
+  "search": "FINISHED",
+  "search_seconds": 0.703,
+  "budget_seconds": 900.0,
+  "engine": "k9-merge-v2",
+  "progress": {
+    "phase": "certificate_replay",
+    "engine": "k9-merge-v2",
+    "kuratowski_cuts": 0,
+    "contraction_cuts": 0,
+    "merge_cuts": 0,
+    "static_contraction_cuts": 41,
+    "k8_subgraphs": 4,
+    "twin_orders": 9,
+    "full_layer_sets": 1,
+    "resumed_cuts": 0,
+    "iterations": 0,
+    "split_search": "PARTITION_PROOF_EXPORTED"
+  }
+}
