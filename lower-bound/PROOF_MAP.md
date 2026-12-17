@@ -187,6 +187,12 @@ These are the windows CLM-0142 already lists as unresolved for biplanar joins, w
 
 What remains below 19 vertices is the rest of those two partial windows and three windows not yet searched: 7-critical on 15 vertices, 8-critical on 16 and 9-critical on 17.
 
+**Two facts for finishing the windows.**
+- **In both remaining a = 3 windows, a deletion would be Euler-tight.** At |F| = 14 the only edge count is 46, and K₃ ∨ F has 91 = 6·17 − 11 edges. At |F| = 15 the only count is 49, and it has 97 = 6·18 − 11. So any M1 example there is the union of two triangulations, one per layer. The same holds at the top edge count of every other window: e(F) = 60 at a = 2, |F| = 15; 64 at a = 2, |F| = 16; 80 at a = 1. The geometric test is then the easy part, since the solver's full-layers rule applies to tight graphs. What is left is enumerating F.
+- **Independence number.** A k-critical F on n ≥ 2k vertices has α(F) ≥ 3.
+  - *Proof.* If α(F) = 2, then for an edge uv every independent set of F − uv has at most 3 vertices, and any 3-set contains both u and v. A (k − 1)-colouring of F − uv therefore has at most one class of size 3, so it covers at most 3 + 2(k − 2) = 2k − 1 vertices. ∎
+  - So F has α ≥ 3 in the a = 3 windows (k = 7, |F| ∈ {14, 15}) and at a = 2, |F| = 16 (k = 8, n = 2k). Only the windows with n = 2k − 1 (a = 2, |F| = 15 and a = 1, |F| = 17) allow α = 2. The three hard 59-edge graphs found at a = 2, |F| = 15 have α = 2, as this allows.
+
 ### Route B: the Kempe lemma for forced pairs
 
 If (u, v) is a 9-forced pair in H, then in every 9-colouring φ of H:
