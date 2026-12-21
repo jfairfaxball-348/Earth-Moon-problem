@@ -161,6 +161,7 @@ The queue stops and writes `LOWER-BOUND-EVIDENCE.json` on any of the first three
    - Euler bounds: at most 3|C| − 6 edges of each connected component in each layer, as sequential-counter cardinality constraints. These are left out (`no_edge_counts`) when n > 40, where they cost more than they prune.
    - **Twin order:** consecutive members of each class of twins get lexicographic symmetry breaking.
    - **Full layers:** up to six vertex sets S with exactly 6|S| − 12 edges inside. Both layers then triangulate S, so every inside edge lies in two triangles of its own layer and every vertex of S has an edge in each layer.
+   - **Tight separator:** if such a set S has a cut of at most four vertices, one row for that cut. The row alone refutes the graph.
    - **Single-edge K9-contraction cuts** for every K8.
 3. **Resumed cuts:** cuts from `cuts-v2.jsonl` are validated again and added.
 4. **Greedy split:** edges in decreasing order of degree sum, each into the emptier layer that stays planar. If every edge fits, the split is checked and saved. Otherwise it is used only as phase hints.
@@ -179,10 +180,11 @@ The queue stops and writes `LOWER-BOUND-EVIDENCE.json` on any of the first three
 | K9-merge (`check_merge`) | As above, but the layers may use different ninth vertices: zones of Q, with every cross-zone edge in B, each with its own A-connected set, and one B-connected set S. The A-side pieces are glued together at the merged vertex. This covers the link and fold arguments of `validation/lower-bound/2026-12-11-frontier-links`. |
 | Twin order (`check_twin_order`) | For twins u < v, the layer choices on u's edges are lexicographically at most those on v's. This is compatible with the layer-swap unit. |
 | Full layers (`check_full`) | See step 2. |
+| Tight separator (`check_separator`) | If B ⊂ S separates a full-layers set S, each layer has a cycle with all its vertices in B. The clauses say that each layer has an edge outside every spanning forest of G[B]. |
 
 The native helper [native/earth_moon_planar.cpp](native/earth_moon_planar.cpp) implements left-right planarity testing and Kuratowski extraction in C++, and finds the roots used by merge cuts. It is loaded through ctypes from [earth_moon_planar.py](earth_moon_planar.py). Without it, NetworkX and plain Python do the same job about 100 times more slowly. It only proposes cuts; Python validates each one.
 
-**Trust basis for a NOT-BIPLANAR verdict:** the lemmas above, the Python structural checks, and drat-trim. The contraction lemma was used by the earlier engine. The merge, twin-order and full-layers lemmas were added on 14 December. Their proofs are short docstrings, which no other agent has reviewed yet.
+**Trust basis for a NOT-BIPLANAR verdict:** the lemmas above, the Python structural checks, and drat-trim. The contraction lemma was used by the earlier engine. The merge, twin-order and full-layers lemmas were added on 14 December, and the tight-separator lemma on 21 December. Their proofs are short docstrings, which no other agent has reviewed yet.
 
 ### 4.3 Proof checking
 
@@ -339,7 +341,7 @@ All four have verified non-9 proofs. These scores are weak evidence: A-65-368 re
 
 **Limitations:**
 
-- **Unreviewed lemmas:** the merge, twin-order and full-layers lemmas need review by another agent (section 4.2).
+- **Unreviewed lemmas:** the merge, twin-order, full-layers and tight-separator lemmas need review by another agent (section 4.2).
 - **Large graphs:** they mostly time out; all 36 open graphs have 46 to 408 vertices. No method here scales to the largest designs within a few hours.
 - **Positive search:** annealing and `place.exe` have never found a split of a queue graph. A split, when it exists, may be found only by the exact search, which is slow at this size.
 - **Unpublished state:** the queue folder, attempt evidence over 20 MB, the run log and the operation scripts are only on the solver laptop.

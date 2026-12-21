@@ -1,6 +1,6 @@
 # A K₈ of low vertices is reducible
 
-*21 December 2026. Upper-bound note, proved here by hand and not yet independently reviewed. It does not change the bounds: 9 ≤ χ₂ ≤ 12 stands.*
+*21 December 2026. Upper-bound note, proved here by hand. A second session [rechecked it](#review-21-december-2026) and found no error; it has had no outside review. It does not change the bounds: 9 ≤ χ₂ ≤ 12 stands.*
 
 ## Setting
 
@@ -71,3 +71,16 @@ Let G = L₁ ∪ L₂ with each L_i planar, let Q be a K₈ and let s ∉ Q.
   - The same contraction is built into the lower-bound solver ([PROOF_MAP §2](../../lower-bound/PROOF_MAP.md)).
 - **The argument does not extend to K₇.** Contracting there produces K₈, which is biplanar, so step 1 of the identification fails.
 - **What a reviewer should check:** the contraction in step 1 of the identification, and the Hall count in step 3 of the proof when excesses are tied.
+
+## Review, 21 December 2026
+
+A second session of the same kind of agent checked every step by hand and found no error. This is a recheck, not an outside review.
+
+- **The contraction.** A path from s to x in L_i − (Q ∖ {x}) enters x from a vertex outside Q, and that vertex is in C_i. So contracting C_i into s joins s to x in layer i. Deleting everything else outside Q ∪ {s} leaves two planar graphs on Q ∪ {s} whose union contains K₈ on Q and every edge sx, which is K₉.
+- **The identification.** The same x works for both layers, because step 1 asks for one x that is cut off from s in both. Joining two components at one vertex keeps a graph planar.
+- **x ≠ q₀.** Step 4 of the proof gives it: φ(s) is in L(x) and not in L(q₀).
+- **Ties.** The t-th largest excess is e₉₋ₜ as an order statistic. If every vertex of a t-set S had excess above e₉₋ₜ, there would be t excesses larger than the t-th largest. So ties do no harm.
+- **By computer.** [check_low_k8.py](check_low_k8.py) runs in about 45 seconds.
+  - It built 2,086 random biplanar graphs with a K₈, on 9 to 16 vertices, some with the full 6n − 12 edges. For each of 9,264 outside vertices it found a valid x, and both identified layers were planar.
+  - It tried all 429 sorted excess vectors that satisfy e_j ≤ j − 2, with 400 random list families each. All had distinct representatives.
+  - For every other excess vector with entries 0 to 7 there is a list family without representatives. So the count cannot be improved from list sizes and one extra colour alone.

@@ -994,7 +994,7 @@ Post-hoc amendment A1, validation/S046/AMENDMENT_A1.json and calibration/A1.json
 
 For k>=8 let G be a minimum-order (then minimum-size) non-k-colourable biplanar graph. For every K8 Q of G with vertex excesses d(q)-k sorted e_1<=...<=e_8, some j in {2,...,8} has e_j>=j-1. Hence no K8 of G consists of degree-k vertices; if seven vertices of a K8 have degree k the eighth has degree >=k+7; and if Delta(G)<=k+1 every K8 has at most one vertex of degree k.
 
-Hand proof in upper-bound/low-k8/README.md: Szeider's K9-contraction identification (SRC-0074, property (iv), proof repeated there) colours G-Q via a smaller biplanar graph in which a neighbour s of a low vertex of Q inherits the outside neighbourhood of some x in Q; Hall's theorem then extends to Q. Minimum-order counterexamples only; not independently reviewed. For k=11 it excludes, for minimum counterexamples, the all-low K8 components treated in CLM-0044.
+Hand proof in upper-bound/low-k8/README.md: Szeider's K9-contraction identification (SRC-0074, property (iv), proof repeated there) colours G-Q via a smaller biplanar graph in which a neighbour s of a low vertex of Q inherits the outside neighbourhood of some x in Q; Hall's theorem then extends to Q. Minimum-order counterexamples only. Rechecked step by step in a second session on 21 December 2026, with computational checks in check_low_k8.py; no outside review. For k=11 it excludes, for minimum counterexamples, the all-low K8 components treated in CLM-0044.
 
 ## CLM-0153 — COMPUTED_EXACT
 
@@ -1007,3 +1007,15 @@ validation/lower-bound/flip-annealing/splits and verify_splits.py (networkx plan
 Flip annealing over labelled pairs of sphere triangulations found no ten-chromatic biplanar graph and no M1 witness. Best values found: beta>=2 for all 102 structured ten-chromatic graphs tried and for 20 graphs K1 v H with H a nine-chromatic biplanar core; fewest 9-colour partitions of a biplanar graph 2,3,5,6,7,21,63,189,504,1920 for n=9..18 (n=13: K5 v complement of the Wagner graph, then padding by degree-6 vertices); with a K7 cap at eight colours no nine-chromatic graph was found for n<=18, so the hard control (chi=9 with chi_f<=8) was not passed.
 
 validation/lower-bound/flip-annealing/README.md; sources in its src/. Best-found values, not optima; calibration cases listed there.
+
+## CLM-0155 — PROGRAMME_PROVED
+
+Let G be a biplanar graph with 6n-12 edges and S a vertex set with G-S disconnected. In every split of G each layer has a cycle with all its vertices in S, so G[S] contains two edge-disjoint cycles and |S|>=5. Hence every biplanar graph with 6n-12 edges is 5-connected.
+
+Hand proof in validation/lower-bound/route-h/README.md and in the docstring of check_separator (tools/earth_moon_certificate.py); not reviewed by anyone else. It is the tight case of the per-page satellite inequality (lower-bound/SATELLITE_CAPACITY.md), which that note credits to lunar_structure; no priority is claimed. Control: 104,239 random separators in random triangulations all contain a cycle.
+
+## CLM-0156 — COMPUTED_EXACT
+
+The route H candidate 0890-91-522 is not biplanar: 28 of its vertices induce 156=6*28-12 edges, and {2,3,6,7} separates them with only five edges inside, against CLM-0155. Seven route H candidates remain: 0665, 0901, 1455, 1456, 1457, 1458 and 1459.
+
+validation/lower-bound/route-h/evidence/0890-tight-separator (17-clause formula, DRAT proof verified by drat-trim, replayed by earth_moon_solver.py verify) and the solver-free brute-force check in route-h/tight_separators.py. Rests on the hand proof of CLM-0155. The solver-verdict ledger still lists 0890 as UNKNOWN because it is rebuilt from the owner's queue.

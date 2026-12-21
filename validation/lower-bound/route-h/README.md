@@ -1,6 +1,6 @@
 # Route H: the open K₈-free candidates
 
-The proof map's route H ([PROOF_MAP.md §5](../../../lower-bound/PROOF_MAP.md#5-routes-that-remain)) lists nine graphs from the queue. Each is K₈-free and within the edge budget 6n − 12, and none has a split or a refutation in the solver ledger. When the list was made, all but 1455 had verified proofs that they cannot be nine-coloured. This pass adds 1455's proof and shows that 1412 is not biplanar, so eight candidates remain, and a split of any one would prove χ₂ ≥ 10.
+The proof map's route H ([PROOF_MAP.md §5](../../../lower-bound/PROOF_MAP.md#5-routes-that-remain)) lists nine graphs from the queue. Each is K₈-free and within the edge budget 6n − 12, and none has a split or a refutation in the solver ledger. When the list was made, all but 1455 had verified proofs that they cannot be nine-coloured. This pass adds 1455's proof and shows that 1412 is not biplanar. On 21 December 2026 a small cut showed that [0890 is not biplanar](#0890-is-not-biplanar) either. **Seven candidates remain**, and a split of any one would prove χ₂ ≥ 10. The sections dated 17 December still count 0890 among the candidates.
 
 [graphs/](graphs/) holds the nine graphs exactly as the queue ran them. [budget_scan.py](budget_scan.py) checks each against its row in the [solver-verdict ledger](../solver-verdicts/verdicts.jsonl) by labelled SHA-256 before using it.
 
@@ -11,7 +11,7 @@ Every subgraph S of a biplanar graph with |S| ≥ 3 has at most 6|S| − 12 edge
 | Graph | n | m | Slack of the whole graph | Least slack over subgraphs | Tight subgraphs (slack 0) |
 | --- | --- | --- | --- | --- | --- |
 | 0665-47-268 | 47 | 268 | 2 | ≥ 0 | none |
-| 0890-91-522 | 91 | 522 | 12 | 0 | one maximal one, on 28 vertices with 156 edges |
+| **0890-91-522** | 91 | 522 | 12 | 0 | one maximal one, on 28 vertices with 156 edges; **it is not biplanar** |
 | 0901-94-545 | 94 | 545 | 7 | ≥ 0 | none |
 | **1412-82-441** | 82 | 441 | 39 | **−1** | **42 vertices induce 241 > 240 edges** |
 | 1455-55-305 | 55 | 305 | 13 | ≥ 0 | none |
@@ -25,11 +25,36 @@ Every subgraph S of a biplanar graph with |S| ≥ 3 has at most 6|S| − 12 edge
 So:
 - **1412-82-441 is not biplanar.** Its 42 listed vertices induce 241 edges, one more than Euler's formula allows. This needs no SAT solver. The ledger keeps 1412 as UNKNOWN only because the owner's rule asks for a DRAT refutation. [SOLVER_ARCHITECTURE.md](../../../tools/SOLVER_ARCHITECTURE.md) says a literal K₉ excludes it, but its clique number is 7: the edge count is the reason.
 - **No other candidate can be refuted by counting edges.** The search is exact, so this is settled, not a heuristic result.
-- **0890's tight subgraph** would have to split into two edge-disjoint triangulations of 28 vertices if 0890 were biplanar. It is tested below.
+- **0890's tight subgraph** would have to split into two edge-disjoint triangulations of 28 vertices if 0890 were biplanar. The next section shows that it does not.
+
+## 0890 is not biplanar
+
+*21 December 2026. The lemma is a hand proof that no one else has reviewed. Everything else here is checked by computer.*
+
+**Lemma.** Let G be a biplanar graph with 6n − 12 edges, and let S be a set of vertices with G − S disconnected. In every split of G, each layer has a cycle with all its vertices in S. So G[S] contains two edge-disjoint cycles, and S has at least five vertices.
+
+*Proof.* Both layers are triangulations. Let T be one of them, A one component of G − S, and F the set of faces of T that meet A. The vertices of a face are pairwise adjacent, so no face meets both A and another component. Let C be the edges that lie on exactly one face of F.
+- C is not empty, because F leaves out the faces at the other components.
+- Every vertex is on an even number of edges of C, so C contains a cycle.
+- An edge of C has no end in A, or both its faces would be in F. It has no end in another component, or neither face would be. So both ends are in S.
+
+Two edge-disjoint cycles do not fit on four vertices: a triangle of K₄ leaves only a star, and a 4-cycle leaves two disjoint edges. ∎
+
+**Application.** 0890's tight subgraph has exactly three cuts of at most four vertices: {2, 3, 6, 7}, {2, 6, 7, 15} and {4, 5, 6, 7} in 0890's labels. Any one of them shows that the subgraph is not biplanar, and so neither is 0890.
+
+**Evidence.**
+- [tight_separators.py](tight_separators.py) finds the cuts and tries all 32 ways to split the five edges inside each. None leaves a cycle in both layers. This check uses neither the solver, nor its certificate code, nor a SAT solver.
+- [evidence/0890-tight-separator/](evidence/0890-tight-separator/) holds a 17-clause formula with a DRAT proof that drat-trim verifies, and the map of the subgraph into 0890. `earth_moon_solver.py verify` returns `NOT_BIPLANAR` for 0890.
+- As a control on the lemma, 439,000 random vertex sets were drawn in random triangulations. All 104,239 that separate contain a cycle.
+- The [solver-verdict ledger](../solver-verdicts/verdicts.jsonl) still says UNKNOWN for 0890, as it does for 1412. It is rebuilt from the owner's queue, which has not run this rule.
+
+**The other seven.** The same idea gives a bound for graphs with spare edges: the [per-page form](../../../lower-bound/SATELLITE_CAPACITY.md#per-page-form) of the satellite bound. (The lemma is its tight case. That note credits the inequality to a paper by lunar_structure, which could not be opened from this session to compare the wording.) It refutes none of them so far.
+- *Exact.* Over all cuts of at most four vertices: 0665 and 1456–1459 have none. 1455 has 54, which need at most 4 of its 13 spare edges. 0901 has 184, which need at most 2 of its 7.
+- *Heuristic.* [separator_search.cpp](separator_search.cpp) anneals over boards of up to ten vertices and over subgraphs, for two runs of 240 s per graph. A positive score would be a certificate. The best scores were −1 for 0665, 0901 and 1456, −5 for 1455, and −6 for 1457–1459. On 0890 the same search finds a certificate within 20 s.
 
 ## What they have in common
 
-All eight remaining candidates have:
+All eight candidates that remained on 17 December have:
 - minimum degree 9;
 - clique number 7;
 - a few hub vertices of very high degree.
@@ -89,7 +114,7 @@ Neither run refuted its graph or found a split. The lemma does not decide these 
 
 ## Two more tests that did not bite
 
-**Satellite capacity.** [lower-bound/SATELLITE_CAPACITY.md](../../../lower-bound/SATELLITE_CAPACITY.md) bounds the deficit from below by 2k minus the board's face count, where k is the number of components left when a board B is removed. It refuted the K₈-free graph 1017-564-3371. [board_search.py](board_search.py) hill-climbs over boards and keeps exactly the components that raise the score, as the note allows. The repository checker's own `ledger` recomputes every score. Two minutes per graph found no certificate. The best scores were −1 for 1456 and −2 to −6 for the rest, where any positive score would be a certificate. Removing a few vertices never leaves the many small pieces the bound needs.
+**Satellite capacity (summed form).** [lower-bound/SATELLITE_CAPACITY.md](../../../lower-bound/SATELLITE_CAPACITY.md) bounds the deficit from below by 2k minus the board's face count, where k is the number of components left when a board B is removed. It refuted the K₈-free graph 1017-564-3371. [board_search.py](board_search.py) hill-climbs over boards and keeps exactly the components that raise the score, as the note allows. The repository checker's own `ledger` recomputes every score. Two minutes per graph found no certificate. The best scores were −1 for 1456 and −2 to −6 for the rest, where any positive score would be a certificate. Removing a few vertices never leaves the many small pieces the bound needs.
 
 **A lazy K₇ two-branch search.** [k7_branch.py](k7_branch.py) learns two-branch cuts from each solver model, with no cap on branch size. It uses the same-layer case of CLM-0097 and a cross-layer variant written for this pass. In the variant, R is contracted in one layer and S in the other, and each layer keeps only the other set's representative; the docstring gives the proof. [k7_controls.py](k7_controls.py) plants a split of a graph containing K₈ and checks every learned clause against it and its layer swap. Across four runs on three seeds, with more than 140,000 two-branch cuts in total, none excluded the planted split. As a solver it is weak. On 1272-37-210, a K₈-free graph the repository solver refutes in 3.7 seconds, it timed out after 300 seconds with or without the two-branch cuts. The repository solver wins there through its full-layers and twin-order rules, which apply to tight sets.
 
@@ -97,9 +122,10 @@ That is the pattern behind the only two K₈-free graphs the solver has refuted,
 
 ## What this leaves
 
-- Route H is now eight graphs. Each has a verified proof that it needs ten colours, and none has a split or a refutation.
+- Route H is now seven graphs: 0665, 0901, 1455, 1456, 1457, 1458 and 1459. Each has a verified proof that it needs ten colours, and none has a split or a refutation.
 - Counting arguments are exhausted: the Euler budget exactly, and the bipartite budget and satellite capacity by local search.
-- All eight survived 30 minutes each at native speed.
+- All seven survived 30 minutes each at native speed.
+- 0890 fell to a cut inside its tight subgraph. None of the seven has a tight subgraph, so the same rule does not apply to them.
 - Refuting them needs much longer runs, or a new structural rule that works without a K₈ and without tightness. The two-branch lemma, statically up to size 3 and lazily without a cap, did not decide them. Splitting any one of them would prove χ₂ ≥ 10.
 
 ## Replay
@@ -109,6 +135,9 @@ python validation/lower-bound/route-h/budget_scan.py OUT.json validation/lower-b
 python validation/lower-bound/route-h/bipartite_scan.py validation/lower-bound/route-h/graphs/*.json
 python validation/lower-bound/route-h/board_search.py 120 validation/lower-bound/route-h/graphs/*.json
 python validation/lower-bound/route-h/k7_controls.py 22 2 60
+python validation/lower-bound/route-h/tight_separators.py
+python validation/lower-bound/route-h/tight_separators.py control 60
+python tools/earth_moon_solver.py verify validation/lower-bound/route-h/evidence/0890-tight-separator/0890-91-522 --input validation/lower-bound/route-h/graphs/0890-91-522.json --drat-trim DRAT_TRIM
 tar xzf validation/lower-bound/route-h/evidence/1455-55-305-non9.tar.gz -C TMP
 python tools/earth_moon_solver.py verify TMP/1455-55-305-non9 --input validation/lower-bound/route-h/graphs/1455-55-305.json --drat-trim DRAT_TRIM
 ```
