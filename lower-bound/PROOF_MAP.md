@@ -59,11 +59,19 @@ Milestone M1 has a planar analogue that holds at the top colour count. The two h
 | On at most 18 vertices, even β(G) ≤ 1 forces G = K_a ∨ F, where F is a non-Ore critical graph in one of three narrow windows | Proved here, conditional on Kostochka–Yancey as in CLM-0142 | [m1-below-19](../validation/lower-bound/m1-below-19/) |
 | If F9 holds (χ_f ≤ 9 for every biplanar graph), then χ(G) − χ_f(G) ≥ 1 | Conjecture F9 | [discovery report](../validation/lower-bound/discovery/2026-12-16-hard-control-and-pause/README.md) |
 | χ_f(G) ≤ 11 | Szeider, 16 Dec 2026; the sparse-graph step is checked in Lean | [Zenodo 25297393](https://zenodo.org/records/25297393) |
+| χ_f(G) ≤ 53/5 = 10.6, superseding the row above | Szeider, version 3 of 21 Dec 2026, formalised in Lean; statement inspected, not replayed (SRC-0074) | [Zenodo 25481162](https://zenodo.org/records/25481162) |
+| A witness of minimum order has no K₈ of degree-9 vertices; if its maximum degree is at most 10, each K₈ has at most one | Proved here by hand, not yet reviewed (CLM-0152) | [low-k8](../upper-bound/low-k8/README.md) |
 
 **Literature check, 17 Dec 2026.** No source reports a 10-chromatic biplanar graph, and the bounds 9 ≤ χ₂ ≤ 12 still stand. Two items were new to this map.
 
 - **Szeider's χ_f ≤ 11.** It holds for every K₉-free graph in which each set S of at least three vertices spans at most 6|S| − 12 edges. The eight route H candidates are in that class: none contains K₉, and the exact scan found no set over budget ([route-h](../validation/lower-bound/route-h/)). They also need ten colours, so the class contains 10-chromatic graphs. Counting edges, together with excluding K₉, therefore cannot prove χ₂ = 9. Any proof in either direction must use planarity itself.
 - **A 19-vertex survivor.** J. N. Beasley's manuscript ([github](https://github.com/dicipler-pixel/earth-moon-kakeya-certificates)) reports a 100-edge, 10-chromatic graph whose thickness is unknown, with no edge list. It has 19 vertices and no independent triple, so Szeider's independence-two theorem in the row above already rules out its biplanarity.
+
+**Literature check, 21 Dec 2026.** Szeider's version 3 improves the fractional bound to χ_f ≤ 53/5. Its proof uses two more properties of biplanar graphs:
+- (iii) at most two vertices outside a K₇ are complete to it, because K₁₀ minus a triangle is not biplanar;
+- (iv) a K₈ identification lemma.
+
+These need actual biplanarity, not edge counts. So the remark above about the route H class concerns the 16 December version only. No K₇ in the route H graphs has even one common neighbour, so (iii) does not exclude any of them. Their best partial splits were improved, but none was split or refuted ([flip-annealing](../validation/lower-bound/flip-annealing/README.md)).
 
 ## 3. What the data says
 

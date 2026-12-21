@@ -989,3 +989,21 @@ validation/S046/pilots/E2.json, E3.json, E3_CERTS.json.gz and runs/. A statement
 With k=8 the S046 colouring-feedback generator found a non-8-colourable biplanar graph (exactly K6 v C5, chi=9, drat-trim verified) at n=11 in arms B and C, and found none within 40 s in arm C at n=13,15,17,20,24, arm B at n=15,20 and arm CS at n=15,20.
 
 Post-hoc amendment A1, validation/S046/AMENDMENT_A1.json and calibration/A1.json; certificates under validation/S046/certificates. Not-found rows are UNKNOWN for existence; a padded K6 v C5 lies in the B domain at n=15,20. Calibration of the mechanism only.
+
+## CLM-0152 — PROGRAMME_PROVED
+
+For k>=8 let G be a minimum-order (then minimum-size) non-k-colourable biplanar graph. For every K8 Q of G with vertex excesses d(q)-k sorted e_1<=...<=e_8, some j in {2,...,8} has e_j>=j-1. Hence no K8 of G consists of degree-k vertices; if seven vertices of a K8 have degree k the eighth has degree >=k+7; and if Delta(G)<=k+1 every K8 has at most one vertex of degree k.
+
+Hand proof in upper-bound/low-k8/README.md: Szeider's K9-contraction identification (SRC-0074, property (iv), proof repeated there) colours G-Q via a smaller biplanar graph in which a neighbour s of a low vertex of Q inherits the outside neighbourhood of some x in Q; Hall's theorem then extends to Q. Minimum-order counterexamples only; not independently reviewed. For k=11 it excludes, for minimum counterexamples, the all-low K8 components treated in CLM-0044.
+
+## CLM-0153 — COMPUTED_EXACT
+
+Each of the eight open route H candidates has beta(G) at most 10 (0665), 21 (0890), 35 (0901), 9 (1455), 13 (1456), 10 (1457), 20 (1458) and 34 (1459), and 0890's tight 28-vertex subgraph has beta at most 2: explicit partitions of each edge set into two planar layers and the listed unplaced edges.
+
+validation/lower-bound/flip-annealing/splits and verify_splits.py (networkx planarity; checks exact edge coverage; negative tests run). Improves the 30-minute native partial splits in route-h/native-runs.json. Upper bounds on beta only: no candidate is split or refuted.
+
+## CLM-0154 — HEURISTIC
+
+Flip annealing over labelled pairs of sphere triangulations found no ten-chromatic biplanar graph and no M1 witness. Best values found: beta>=2 for all 102 structured ten-chromatic graphs tried and for 20 graphs K1 v H with H a nine-chromatic biplanar core; fewest 9-colour partitions of a biplanar graph 2,3,5,6,7,21,63,189,504,1920 for n=9..18 (n=13: K5 v complement of the Wagner graph, then padding by degree-6 vertices); with a K7 cap at eight colours no nine-chromatic graph was found for n<=18, so the hard control (chi=9 with chi_f<=8) was not passed.
+
+validation/lower-bound/flip-annealing/README.md; sources in its src/. Best-found values, not optima; calibration cases listed there.

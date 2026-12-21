@@ -14,6 +14,7 @@ The existing [source catalogue](../catalogue/SOURCES.md), [machine-readable cata
 | Eppstein, [On the Biplanarity of Blowups](https://arxiv.org/abs/2301.09246) | Nonadjacent blowups, not automatically clique blowups; consult actual hypotheses. |
 | Kirchweger–Scheucher–Szeider (2023), [SAT-Based Generation of Planar Graphs](https://doi.org/10.4230/LIPIcs.SAT.2023.14) | SAT generation and symmetry; no universal EMP classification implied. |
 | Stefan Szeider (2026), [Biplanar graphs with independence number two are 9-colorable](https://arxiv.org/abs/2609.28102), [Lean and certificates](https://zenodo.org/records/22913639) | α≤2 theorem only. Source-stated verification; prior repo audit did not replay complete archive. |
+| Stefan Szeider (2026), [Every biplanar graph has fractional chromatic number at most 10.6](https://zenodo.org/records/25481162), version 3 of 21 Dec | χ_f ≤ 53/5 for every biplanar graph, formalised in Lean; statement inspected, not replayed (SRC-0074). It supersedes the χ_f ≤ 11 version of 16 Dec. Its properties (iii) and (iv) are reusable; [low-k8](../upper-bound/low-k8/README.md) uses (iv). |
 | [rStation Earth–Moon reports](https://rstation.ai/problems/earth_moon) | Exploratory recent research leads; treat as unrefereed until independently checked; record exact version/scope if used. |
 
 Refresh the literature as appropriate before claiming novelty or a headline result. Add a source and access grade to the existing catalogue or a linked research note when a result is used; avoid duplicating full bibliographies.

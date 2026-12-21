@@ -537,3 +537,7 @@ Michael Codish, Alice Miller, Patrick Prosser and Peter J. Stuckey, 2019; https:
 ## SRC-0073 — earth_moon_small_order: nine-colorability for biplanar graphs on at most 18 vertices
 
 EpsilonPhoenix (GitHub), 2026; https://github.com/EpsilonPhoenix/earth_moon_small_order; METADATA_ONLY, accessed 2026-10-25. S046: repository description only (computer-assisted n<=18 9-colourability with partial Lean 4 formalisation). Unrefereed; not inspected or replayed; not used as a filter.
+
+## SRC-0074 — STATEMENT_INSPECTED
+
+Stefan Szeider (2026-12-21), *Every biplanar graph has fractional chromatic number at most 10.6*, Version 3, Zenodo, https://doi.org/10.5281/zenodo.25481162 (accessed 2026-12-21). Abstract, the properties (i)-(iv) and the proof sketch of Lemma 1 were read; the counting proof of Lemma 2 and the Lean development were not audited or replayed. States chi_f<=53/5 for every biplanar graph, formalised in Lean 4 for graphs covered by two graphs without a K5 or K3,3 minor, with the non-biplanarity of K9 and of K10 minus a triangle derived from refutations checked by the Lean kernel. Supersedes the chi_f<=11 version of 16 December 2026 (https://zenodo.org/records/25297393) cited in lower-bound/PROOF_MAP.md. Property (iv), the K8 identification, is used in CLM-0152.
