@@ -1019,3 +1019,9 @@ Hand proof in validation/lower-bound/route-h/README.md and in the docstring of c
 The route H candidate 0890-91-522 is not biplanar: 28 of its vertices induce 156=6*28-12 edges, and {2,3,6,7} separates them with only five edges inside, against CLM-0155. Seven route H candidates remain: 0665, 0901, 1455, 1456, 1457, 1458 and 1459.
 
 validation/lower-bound/route-h/evidence/0890-tight-separator (17-clause formula, DRAT proof verified by drat-trim, replayed by earth_moon_solver.py verify) and the solver-free brute-force check in route-h/tight_separators.py. Rests on the hand proof of CLM-0155. The solver-verdict ledger still lists 0890 as UNKNOWN because it is rebuilt from the owner's queue.
+
+## CLM-0157 — PROGRAMME_PROVED
+
+For 8<=k<=11 let G be a minimum-order non-k-colourable biplanar graph. Then G has no K9-e whose nine vertices all have degree at most k+1. For k=11 and Delta=12, no two K8s share seven vertices, so the seven-overlap pairs of Agent 4's K8 classification do not occur.
+
+Hand proof in upper-bound/delta-twelve/README.md, not reviewed by anyone else. In every colouring of G-R the seven core vertices of R=K9-e have one common palette. An outside neighbour s of the core can be identified with a core vertex that its two layer components do not reach. Such a vertex exists because K10 minus a triangle is not biplanar: Agent 4's triangulation enumeration, replayed, and the repository solver with a DRAT proof checked by drat-trim (check_delta12.py --solver). The identification gives a colouring in which s misses that vertex's palette. Minimum order only. Lone K8s and three-overlap pairs remain open.
