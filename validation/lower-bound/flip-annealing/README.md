@@ -120,7 +120,7 @@ Each entry is the least T_k(U) found for a biplanar U on n vertices.
   - The 17-vertex graph found is different: it has χ_f = 9 and two universal vertices.
 - **K₈-free at eight colours.** The zeros at n = 14 and 15 are nine-chromatic graphs with χ_f = 17/2. They are fractionally forced, the class the repository's move engine already finds; the repository's positive controls include 14-vertex examples.
 - **The hard control was not passed on 21 December.** It asks for χ = 9 with χ_f ≤ 8, such as the hand-built 20/98 and 21/99 graphs. The K₇-free row never reached 0, and its values are not monotone in n, so they have not converged. [It was passed the next day](#the-hard-control-is-passed-22-december) by a run that imposed χ_f ≤ 8.
-- **J = 1.** T₉ = 0 would be M1. Below 19 vertices M1 is already confined to the narrow join windows of [m1-below-19](../m1-below-19/), so these small runs add little.
+- **J = 1.** T₉ = 0 would be M1. Below 19 vertices M1 is excluded by [m1-below-19](../m1-below-19/ONE_MISSING_EDGE.md) (unreviewed), so these small runs add little.
 
 ## The hard control is passed (22 December)
 
@@ -264,7 +264,7 @@ The window has n = 17 or 18 and k = 9, and one edge may lie outside both layers 
 - With no limit on χ_f or ω, every restart settled at T = 0 with one join edge missing. Such a graph has β ≤ 2, as K₁₀ has, so it is nothing new.
 - Seeds 201 and 203 ran before a gap was closed: the engine did not save a zero it rejected for χ_f > 9. Seeds 301 and 302 repeat those two runs with such zeros saved, and there were none with the join complete.
 
-**What was known already.** No biplanar graph lies in this window, by [CLOSED_WINDOWS.md](../m1-below-19/CLOSED_WINDOWS.md) (hand proof, unreviewed). So a zero could only have had β = 1 exactly.
+**What was known already.** No biplanar graph lies in this window, by [CLOSED_WINDOWS.md](../m1-below-19/CLOSED_WINDOWS.md) (hand proof, unreviewed). So a zero could only have had β = 1 exactly. A later exact search excludes that too ([ONE_MISSING_EDGE.md](../m1-below-19/ONE_MISSING_EDGE.md), unreviewed), which agrees with finding none here.
 
 ## Reproduction
 

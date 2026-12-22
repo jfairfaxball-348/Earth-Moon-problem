@@ -1072,10 +1072,22 @@ upper-bound/delta-twelve/README.md#the-smallest-configuration-the-rules-cannot-h
 
 Every biplanar graph on at most 18 vertices is 9-colourable. So a 10-chromatic biplanar graph has at least 19 vertices. This replaces the 17 of CLM-0024 and settles the windows of CLM-0142 on at most 18 vertices for biplanar joins.
 
-Hand proof in validation/lower-bound/m1-below-19/CLOSED_WINDOWS.md, unreviewed. Conditional on the Gallai join theorem (SRC-0027) and the Kostochka-Yancey bound (SRC-0011), both used as stated, and on CLM-0022. An edge count around an independent triple of the core F leaves two shapes, and both are coloured by hand and by finite checks (close_windows.py). With independence number 2, four graphs on 17 vertices are left. K1 v F is not biplanar for each of them, by the repository solver with drat-trim-checked proofs. The bounds 9<=chi_2<=12 do not change, and graphs that are one edge from biplanar are not covered.
+Hand proof in validation/lower-bound/m1-below-19/CLOSED_WINDOWS.md, unreviewed. Conditional on the Gallai join theorem (SRC-0027) and the Kostochka-Yancey bound (SRC-0011), both used as stated, and on CLM-0022. An edge count around an independent triple of the core F leaves two shapes, and both are coloured by hand and by finite checks (close_windows.py). With independence number 2, four graphs on 17 vertices are left. K1 v F is not biplanar for each of them, by the repository solver with drat-trim-checked proofs. The bounds 9<=chi_2<=12 do not change. CLM-0167 covers graphs that are one edge from biplanar. Unrefereed sources claim 9-colourability up to 20 vertices (SRC-0047, SRC-0062); they are not used here.
 
 ## CLM-0166 — COMPUTED_EXACT
 
 The file validation/lower-bound/flip-annealing/hard-control/two-apex-16.json holds 17 pairwise nonisomorphic biplanar graphs K2 v R on 16 vertices with omega=7, chi=9 and chi_f=8, none of them the core of CLM-0158. Sixteen have 84=6n-12 edges and one has 83. They were found from random starts by a flip search restricted to K2 v R (apex_anneal), which reached such a graph in 62 of 80 restarts of 20 s, so two-apex search passes its positive control at eight colours.
 
 verify_apex.py in the same folder checks the two planar layers, the join, a 9-colouring, a Glucose DRAT proof of no 8-colouring with drat-trim, rational certificates for chi_f, and nonisomorphism. An eight-colour control result, not lower-bound evidence. The same engine at ten colours, with one edge allowed outside both layers, found no ten-chromatic graph on 17 or 18 vertices; that part is heuristic.
+
+## CLM-0167 — PROGRAMME_PROVED
+
+If a graph on at most 18 vertices needs ten colours, at least two edges must be deleted to make it biplanar. So milestone M1 of lower-bound/PROOF_MAP.md, a 10-chromatic graph with beta<=1, needs at least 19 vertices, and so does a biplanar graph with a 9-forced pair. This contains CLM-0165 and closes the windows of CLM-0142 on at most 18 vertices with one more edge allowed.
+
+Hand proof with large computer-checked steps in validation/lower-bound/m1-below-19/ONE_MISSING_EDGE.md, unreviewed. Conditional on Gallai's join and low-vertex theorems (SRC-0027) and the Kostochka-Yancey bound (SRC-0011), all used as stated, on CLM-0022 and on the lists and refutations of CLM-0168. Edge counts leave joins K_a v F with F k-critical, k=10-a. If F has no K_(k-1), hand arguments leave only independence number 2. The other F come from an exhaustive search. If K_a v F has a K9, the missing edge lies in every K9. The bounds 9<=chi_2<=12 do not change.
+
+## CLM-0168 — COMPUTED_EXACT
+
+Let F be k-critical on h vertices with a K_(k-1) and no vertex adjacent to all others. For (k,h) = (6,11), (7,13), (7,14), (7,15), (8,15), (8,16), (9,17) and at most 29, 43, 46, 49, 60, 64, 80 edges there are exactly 2, 5, 3, 0, 67, 10, 256 such graphs. With C5 and the 32 graphs of independence number 2 without K_(k-1) they leave 2343 one-edge deletions of 10-critical joins on at most 18 vertices, up to isomorphism. None of the 2343 graphs is biplanar.
+
+validation/lower-bound/m1-below-19. attach.cpp and geng list the graphs (exhaustive, no proof log). search_tests.py tests the search against published counts of critical graphs (SRC-0076), without its pruning rules, and against random walks. one_missing_edge.py checks criticality and matches every deletion with a verdict in one-missing-edge/verdicts.jsonl: repository solver, one DRAT refutation each, verified by drat-trim. The hashes are stored, the proofs are not.

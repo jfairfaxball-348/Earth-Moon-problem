@@ -2,9 +2,13 @@
 
 *17 December 2026. Evidence for §5 of [lower-bound/PROOF_MAP.md](../../../lower-bound/PROOF_MAP.md). This does not raise the lower bound: 9 ≤ χ₂ ≤ 12 stands.*
 
-**Update, 22 December 2026.** [CLOSED_WINDOWS.md](CLOSED_WINDOWS.md) proves that every biplanar graph on at most 18 vertices is 9-colourable (hand proof with computer checks, unreviewed). So the windows below contain no graph with β(G) = 0. They remain open only for β(G) = 1.
+**Update, 22 December 2026: every window below is closed, so M1 needs at least 19 vertices.**
+- [ONE_MISSING_EDGE.md](ONE_MISSING_EDGE.md) proves that a ten-chromatic graph on at most 18 vertices has β(G) ≥ 2. It is a hand proof with large computer-checked steps, unreviewed.
+- [CLOSED_WINDOWS.md](CLOSED_WINDOWS.md) is a shorter proof of the weaker statement β(G) ≥ 1: every biplanar graph on at most 18 vertices is 9-colourable. Also unreviewed.
 
-Milestone M1 asks for a 10-chromatic graph G with β(G) ≤ 1, meaning one edge deletion leaves a biplanar graph. Any proof of χ₂ ≥ 10 passes through it. This folder settles every small case of M1 except a few families of non-Ore critical graphs. It closes one of those families completely and tests every graph found in two others.
+The rest of this page is the state of 17 December. Its searches now serve as cross-checks of the complete lists.
+
+Milestone M1 asks for a 10-chromatic graph G with β(G) ≤ 1, meaning one edge deletion leaves a biplanar graph. Any proof of χ₂ ≥ 10 passes through it. The work described below settled every small case of M1 except a few families of non-Ore critical graphs. It closed one of those families completely and tested every graph found in two others.
 
 ## Result
 
@@ -82,12 +86,12 @@ The script describes each of these in its own text.
 | a = 3: 7-critical, 14 vertices, 46 edges | Partial: stopped at the 30-minute cap | 3 classes, each with four K₆ | 3 | All not biplanar ([window-7-critical-14](window-7-critical-14/)) |
 | a = 2: 8-critical, 15 vertices, 56–60 edges | Partial: stopped at the 30-minute cap | 46 classes, all containing K₇ | 170 | All not biplanar, every proof verified by drat-trim ([window-8-critical-15](window-8-critical-15/verdicts.jsonl)) |
 
-So **the window a = 3, |F| = 13 is closed**, and the theorem's windows shrink to:
+So **the window a = 3, |F| = 13 is closed**, and on 17 December the theorem's windows shrank to:
 - a = 3 with |F| ∈ {14, 15};
 - a = 2 with |F| ∈ {15, 16};
 - a = 1 with |F| = 17.
 
-No window graph found anywhere gives β ≤ 1.
+No window graph found anywhere gives β ≤ 1. Since 22 December these windows are closed too. The complete lists show what the two partial searches had found: all 3 graphs on 14 vertices, and 46 of the 64 graphs on 15 vertices that contain K₇ and have 56–60 edges.
 
 **The hard candidates.** In five of the 170, K₂ ∨ F − e has 89 edges, one below 6n − 12. They came from three graphs F with 59 edges and independence number 2. One of them is a K₅ extended to two K₇s, plus a K₆ attached to the private vertices. In the first runs these five took the solver 11–23 minutes each, with up to 44,422 Kuratowski cuts. Those runs used the NetworkX fallback, because the native planarity library (`tools/native/build.bat`) was not built. With it built, the five fall in 3.5–13.6 seconds each, every proof verified again. So solve time does not single them out. They are simply the deletions closest to the edge budget.
 

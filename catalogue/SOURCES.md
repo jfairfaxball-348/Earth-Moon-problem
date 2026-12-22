@@ -545,3 +545,7 @@ Stefan Szeider (2026-12-21), *Every biplanar graph has fractional chromatic numb
 ## SRC-0075 — PROOF_INSPECTED
 
 Hongyang Wang (2026-12-20), *A proof of the Borodin–Kostochka conjecture*, https://arxiv.org/abs/2612.33470v1 (accessed 2026-12-22). Unrefereed preprint. Claims chi<=max(omega,Delta-1) whenever Delta>=9. The case Delta=9 was read line by line once and no gap was found; finite steps were tested by computer. This is not a review. The step from Delta>=10 to 9 and the density theorem it cites (SRC-0020) were not checked. The author reports ChatGPT assistance with Lemmas 3.4 and 8.4. Used only in the conditional claim CLM-0163; details in upper-bound/delta-twelve/BK_PREPRINT.md.
+
+## SRC-0076 — STATEMENT_INSPECTED
+
+Olivier Lalonde (2023-11-14), *On the Quantum Chromatic Numbers of Small Graphs*, https://arxiv.org/abs/2311.08194 (accessed 2026-12-22). Table 1 gives the number of k-critical graphs on n<=13 vertices, enumerated with geng. The author's lists, hosted by B. McKay, were not downloaded. Used only to test the search of CLM-0168: the numbers for k=4 on 7 to 10 vertices, k=5 on 9 and 10, and k=6 on 11 agree with it.

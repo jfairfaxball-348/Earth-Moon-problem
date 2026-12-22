@@ -4,7 +4,11 @@
 
 **Theorem 1.** Every biplanar graph on at most 18 vertices is 9-colourable. So a ten-chromatic biplanar graph has at least 19 vertices.
 
-The bound recorded before was 17 (CLM-0024). A quick web search on 22 December found no published bound above that.
+The bound recorded in this repository before was 17 (CLM-0024). Others have claimed Theorem 1 and more, without review, and this proof does not use their work:
+- [earth_moon_small_order](https://github.com/EpsilonPhoenix/earth_moon_small_order) by EpsilonPhoenix (September 2026) claims the same 18 vertices, by computer and with a partial Lean formalisation (SRC-0062);
+- rStation papers of October 2026 claim it for up to 20 vertices (SRC-0044, SRC-0047).
+
+[ONE_MISSING_EDGE.md](ONE_MISSING_EDGE.md) extends Theorem 1 to graphs that are one edge deletion away from biplanar.
 
 [close_windows.py](close_windows.py) runs every finite check below in about two minutes. It uses no solver and no graph generator except its own. The last step also needs four runs of the repository solver, stored in [alpha2-17/](alpha2-17/).
 
