@@ -1,0 +1,9 @@
+repairs-0 n 21 m 109 CERTIFIED chi 9 chi_f 8 exact
+repairs-1 n 21 m 110 CERTIFIED chi 9 chi_f 8 exact
+repairs-2 n 21 m 110 CERTIFIED chi 9 chi_f 8 exact
+repairs-3 n 21 m 109 CERTIFIED chi 9 chi_f 8 exact
+repairs-4 n 21 m 111 CERTIFIED chi 9 chi_f 8 exact
+repairs-5 n 21 m 109 CERTIFIED chi 9 chi_f 8 exact
+repairs-6 n 21 m 109 CERTIFIED chi 9 chi_f 8 exact
+repairs-7 n 21 m 109 CERTIFIED chi 9 chi_f 8 exact
+repairs-8 n 21 m 108 CERTIFIED chi 9 chi_f 8 exact
