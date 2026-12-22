@@ -1061,3 +1061,9 @@ Hand proof in upper-bound/delta-twelve/README.md#theorem-2, unreviewed. It build
 Suppose every graph with maximum degree at most 9 and no K9 is 8-colourable. Then for every j>=0 every biplanar graph with maximum degree at most 9+j is (8+j)-colourable. In particular a 12-chromatic biplanar graph has a vertex of degree at least 13, so the Delta=12 case, lone K8s included, does not occur.
 
 The implication is elementary: delete maximal independent sets one at a time. The hypothesis is the main case of the preprint SRC-0075 of 20 Dec 2026. One reading found no gap and tests of its finite steps passed, which is not a review: see upper-bound/delta-twelve/BK_PREPRINT.md. Until the preprint is reviewed, treat Delta=12 as open. The bounds 9<=chi_2<=12 do not change either way.
+
+## CLM-0164 — COMPUTED_EXACT
+
+If K8 is split into two planar layers, no face of either layer has seven of its vertices. So in a biplanar graph, a component of one layer minus a K8 is adjacent in that layer to at most six vertices of the K8. The merge rules of the Delta=12 note do not settle every lone K8: a biplanar graph with 60 vertices and maximum degree 12 has a K8 with all degrees 12 where, in the given split, no two identifications are possible at any one vertex of the K8.
+
+upper-bound/delta-twelve/README.md#the-smallest-configuration-the-rules-cannot-handle, lone-k8-example.json and check_lone_k8.py. The first statement is checked by 330 triangulated heptagons and again on all 1104 splits of K8. The example's 7520 pairs are tested by planarity. It is 8-colourable, so it limits the method only and says nothing about whether lone K8s occur.

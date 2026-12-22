@@ -13,7 +13,7 @@ This note proves the following.
 1. **Theorem 1.** Two K₈s never share seven vertices: G has no K₉ − e. The proof holds for every k from 8 to 11, provided the nine vertices have degree at most k + 1.
 2. **Theorem 2.** Two K₈s never share three vertices. So the K₈s of G are pairwise disjoint.
 3. **Lemma 2.** In a K₈ that contains a degree-11 vertex q₀, no outside neighbour of q₀ is adjacent to another vertex of the K₈.
-4. **Merge rules** (Section 5): conditions on a few vertex identifications that would rule out a lone K₈. They are sufficient conditions only.
+4. **Merge rules** (Section 5): conditions on a few vertex identifications that would rule out a lone K₈. They are sufficient conditions only. They cannot close the case by themselves: Section 5 gives a biplanar graph, with a split, where none of them applies to its K₈.
 
 What is still open: lone K₈s. A preprint of 20 December 2026 claims the Borodin–Kostochka conjecture, which would settle them and all of Δ = 12. It has not been refereed. [BK_PREPRINT.md](BK_PREPRINT.md) says what it would give and what we checked. Nothing in this note depends on it.
 
@@ -236,15 +236,48 @@ The following list facts are checked in [check_delta12.py](check_delta12.py). In
 
 In every rule, the vertices identified with one another must be pairwise non-adjacent, and each layer must stay planar.
 
-None of these rules has been shown to apply in every lone K₈. This is where the Δ = 12 case stands.
+### Links to vertices that are not free
+
+A link does not need x to be free for s.
+
+**Lemma 6.** Let s be an outside vertex and let x ∈ Q be not adjacent to s. Suppose that in each layer i
+- x ∉ Bᵢ(s), or
+- s has a layer-i neighbour in the component of Lᵢ[Q] that contains x.
+
+Then s and x can be identified as in Lemma 1(b), so J has a colouring with φ(s) ∉ P(x).
+
+*Proof.* As for Lemma 4. In a layer of the first kind, s and x lie in different components. In a layer of the second kind, contract the component of Lᵢ[Q] that contains x, together with one edge from s to it. ∎
+
+For example, suppose L₁[Q] is connected and s has a neighbour in Q in layer 1. Then only layer 2 matters: s can be linked to every x ∉ B₂(s) that it is not adjacent to. The rules above hold for these links too, because they use only the colourings.
+
+### The smallest configuration the rules cannot handle
+
+**It has three outside components.** Call the components of L₁ − Q and of L₂ − Q *outside components*. There are always at least three of them. If L₁ − Q and L₂ − Q were both connected, any outside vertex would reach every vertex of Q through its two components, because every vertex of Q has an outside neighbour. That is impossible, since K₉ is not biplanar. Three are enough to block all the rules, as follows.
+
+**It is biplanar.** [lone-k8-example.json](lone-k8-example.json) is a biplanar graph with 60 vertices, 334 edges and maximum degree 12. It contains a K₈ whose vertices all have degree 12.
+- In layer 1 the 52 outside vertices form one component, which reaches six vertices of the K₈. In layer 2 they form two components, with 47 and 5 vertices, which reach four vertices each.
+- No two identifications can be made at one vertex of the K₈. `check_lone_k8.py example` tries every such pair on its own, 7,520 in total, and tests whether both layers stay planar.
+- Each rule above for a K₈ without a degree-11 vertex contains such a pair. There is a reason. The rule has to exclude type (b), and in a colouring of that type the five outside neighbours of each vertex of Q show at least four colours. At most one of the five has a colour that is missing from another palette, and none has if a colour is repeated. To contradict this at one vertex takes two identifications there.
+
+So these rules cannot close the lone K₈ case by themselves, even with Lemma 6. A proof has to use something else, such as the low vertices, a second K₈ or the exchange arguments of Cranston and Rabern.
+
+*Limits of the example.*
+- It is 8-colourable, and some of its vertices have degree 8 to 10. So it is not a counterexample to anything. It only shows what the rules can and cannot do.
+- Only its two given layers were used. Another split of the same graph might allow more.
+- Pairs were tested, not larger sets. A larger set can keep a layer planar when the pair inside it does not. That cannot happen if the merging follows the faces of a drawing, meaning that the vertices are joined by new edges that cross nothing and the new edges are then contracted. Leaving out some of the new edges is always allowed, so such a set contains a possible pair. The merges in Lemmas 1, 4 and 6 can all be done this way.
+- The rules look at one vertex of Q at a time. A rule that combines several vertices of Q through the outside neighbours they share was not looked for.
+- The rules for a K₈ with a degree-11 vertex were not tested on an example.
+
+**A fact about K₈ found on the way.** Split K₈ into two planar layers. Then no face of a layer has seven of the eight vertices on it. So in one layer an outside component reaches at most six vertices of a K₈. An outside vertex reaches at most six in one layer and five in the other. This rules out the first configuration we expected to be a problem, one large component in each layer with both reaching the same seven vertices. `check_lone_k8.py face` proves the first statement by listing all 330 triangulated heptagons with one inner vertex, the number that Brown's formula gives. `check_lone_k8.py splits` checks all three statements on the 1,104 splits of K₈.
 
 ## Files
 
 - [review_clm0157.py](review_clm0157.py) holds the checks described in the review below. It takes about a minute.
 - [check_pair.py](check_pair.py) holds the checks for Theorem 2: `table` (about a minute), `layers`, `last` and `random [SECONDS]`. [pair_words.cpp](pair_words.cpp) is the second program for the table (6 seconds).
+- [check_lone_k8.py](check_lone_k8.py) holds the checks for Section 5: `face`, `splits` (seven minutes) and `example` (20 seconds), which reads [lone-k8-example.json](lone-k8-example.json).
 - [check_delta12.py](check_delta12.py) runs randomised exact checks of the list-colouring steps: Theorem 1 Step 1, the two failure types, Lemma 2, and the merge rules. Run it with `.venv/bin/python upper-bound/delta-twelve/check_delta12.py [SECONDS]`. The option `--solver` also rebuilds K₁₀ minus a triangle and runs the exact solver and drat-trim on it.
 - [BK_PREPRINT.md](BK_PREPRINT.md), with [check_bk.py](check_bk.py) and [bk_critical5.cpp](bk_critical5.cpp), covers the Borodin–Kostochka preprint.
-- Claims: [CLM-0157](../../catalogue/CLAIMS.md) for Theorem 1, [CLM-0162](../../catalogue/CLAIMS.md) for Theorem 2 and [CLM-0163](../../catalogue/CLAIMS.md) for the conditional result.
+- Claims: [CLM-0157](../../catalogue/CLAIMS.md) for Theorem 1, [CLM-0162](../../catalogue/CLAIMS.md) for Theorem 2, [CLM-0163](../../catalogue/CLAIMS.md) for the conditional result and [CLM-0164](../../catalogue/CLAIMS.md) for the lone K₈ example.
 
 ## Review, 22 December 2026
 

@@ -73,7 +73,10 @@ Lemma 8.2 has strong hypotheses, and only 4 of these 136 graphs meet them. That 
 - With no upper limit on the degree, the same filter finds 1, 0, 1, 2 and 21 5-critical graphs on 5 to 9 vertices.
 - Lemma 8.2 needs the density bound. Without it the statement is false: one of the 5-Ore graphs on 17 vertices is a counterexample, and the search finds it.
 
+*A direct attempt to refute the conjecture.* `check_bk.py stored` takes the graphs stored in this repository and colours those with Δ ≥ 9 with max{ω, Δ − 1} colours. It covered about 8,700 graphs and found no counterexample. This is weak evidence, because a greedy colouring is already enough for all but a handful of them.
+
 ## Replay
 
 - `.venv/bin/python upper-bound/delta-twelve/check_bk.py all` runs the first three rows in about three minutes.
+- `.venv/bin/python upper-bound/delta-twelve/check_bk.py stored` runs the attempted refutation in 20 seconds.
 - [bk_critical5.cpp](bk_critical5.cpp) tests the 5-critical graphs. It reads graph6 lines, either from nauty's `geng -q -c -d4 -D5 N` or, for the larger graphs, from `check_bk.py grow` (35 seconds). Order 13 took under three minutes on four cores, split with geng's `r/4` option.

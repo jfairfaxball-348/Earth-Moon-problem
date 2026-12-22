@@ -14,6 +14,8 @@ BK_PREPRINT.md for what was read by hand and what was tested.
     check_bk.py grow [N] print 5-critical graphs with at most N vertices (default
                          22) built by Ore compositions, one graph6 line each, as
                          input for bk_critical5.cpp
+    check_bk.py stored   try to refute the conjecture on the graphs stored in this
+                         repository (20 seconds)
 
 Needs networkx and python-sat.
 """
@@ -457,10 +459,80 @@ def grow(limit=22):
                             pool.setdefault(G.number_of_nodes(), []).append(G)
 
 
+def edge_lists(o, key=""):
+    """Every list of integer pairs inside a JSON value that looks like an edge list."""
+    if isinstance(o, dict):
+        for k, v in o.items():
+            yield from edge_lists(v, k.lower())
+    elif isinstance(o, list) and o:
+        pairs = all(isinstance(e, list) and len(e) == 2 and all(isinstance(x, int) for x in e) for e in o)
+        if pairs and ("edge" in key or len(o) >= 20):
+            yield o
+        elif not pairs:
+            for v in o:
+                if isinstance(v, (dict, list)):
+                    yield from edge_lists(v)
+
+
+def stored():
+    """Colour every stored graph with maximum degree D >= 9 with max(omega, D - 1) colours.
+    Left out: the compressed journals of old searches, and graphs with over 400 vertices."""
+    import gzip
+    import json
+    import pathlib
+    import subprocess
+    from collections import Counter
+
+    from pysat.solvers import Cadical153
+    root = pathlib.Path(__file__).resolve().parents[2]
+    names = subprocess.run(["git", "-C", root, "ls-files"], capture_output=True, text=True, check=True).stdout.split("\n")
+    seen, tally, bad = set(), Counter(), 0
+    for name in names:
+        if not name.endswith((".json", ".jsonl", ".jsonl.gz")) or (name.startswith("validation/S0") and name.endswith(".gz")):
+            continue
+        text = gzip.open(root / name, "rt").read() if name.endswith(".gz") else (root / name).read_text(encoding="utf-8")
+        try:
+            values = [json.loads(line) for line in text.split("\n") if line.strip()] if "jsonl" in name else [json.loads(text)]
+        except ValueError:
+            tally["files that are not JSON"] += 1
+            continue
+        for edges in edge_lists(values):
+            E = frozenset((min(e), max(e)) for e in edges if e[0] != e[1])
+            if E in seen or len(E) < 20:
+                continue
+            seen.add(E)
+            G = nx.Graph(list(E))
+            D = max(d for _, d in G.degree)
+            if D < 9 or len(G) > 400:
+                tally["left out: maximum degree below 9" if D < 9 else "left out: over 400 vertices"] += 1
+                continue
+            used = max(nx.greedy_color(G, strategy="DSATUR").values()) + 1
+            if used > D - 1:
+                clique = max(nx.find_cliques(G), key=len)
+                k = max(len(clique), D - 1)
+                var = {v: i * k + 1 for i, v in enumerate(G)}
+                with Cadical153() as sat:
+                    for v in G:
+                        sat.add_clause([var[v] + c for c in range(k)])
+                    for a, b in G.edges:
+                        for c in range(k):
+                            sat.add_clause([-var[a] - c, -var[b] - c])
+                    for c, v in enumerate(clique):
+                        sat.add_clause([var[v] + c])
+                    if not sat.solve():
+                        bad += 1
+                        print("  COUNTEREXAMPLE", name, len(G), len(E), D, len(clique))
+            tally["coloured"] += 1
+    print(f"  {len(seen)} distinct edge sets: {dict(tally)}; counterexamples: {bad}")
+    assert not bad
+
+
 def main(argv):
     modes = {"ore": ore, "pack": pack, "lists": lambda: (outside(), tips(), fourreps())}
     if argv[1:2] == ["grow"]:
         return grow(*map(int, argv[2:3]))
+    if argv[1:] == ["stored"]:
+        return stored()
     if len(argv) != 2 or argv[1] not in (*modes, "all"):
         raise SystemExit(__doc__)
     for name in modes if argv[1] == "all" else [argv[1]]:
