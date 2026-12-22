@@ -1,6 +1,6 @@
 # Δ = 12: two K₈s never share seven vertices
 
-*22 December 2026. Upper-bound note. The proofs are by hand and nobody else has reviewed them. One small fact is computer-checked, by two independent methods. The Δ = 12 case is not closed, and the bounds do not change: 9 ≤ χ₂ ≤ 12 stands.*
+*22 December 2026. Upper-bound note. The proofs are by hand. A second session [rechecked them](#review-22-december-2026) and found no error; they have had no outside review. One small fact is computer-checked, by three independent methods. The Δ = 12 case is not closed, and the bounds do not change: 9 ≤ χ₂ ≤ 12 stands.*
 
 ## Summary
 
@@ -150,5 +150,24 @@ None of these rules has been shown to apply in every lone K₈. This is where th
 
 ## Files
 
+- [review_clm0157.py](review_clm0157.py) holds the checks described in the review below. It takes about a minute.
 - [check_delta12.py](check_delta12.py) runs randomised exact checks of the list-colouring steps: Theorem 1 Step 1, the two failure types, Lemma 2, and the merge rules. Run it with `.venv/bin/python upper-bound/delta-twelve/check_delta12.py [SECONDS]`. The option `--solver` also rebuilds K₁₀ minus a triangle and runs the exact solver and drat-trim on it.
 - Claim: [CLM-0157](../../catalogue/CLAIMS.md).
+
+## Review, 22 December 2026
+
+A second session of the same kind of agent checked every step and found no error. This is a recheck, not an outside review.
+
+**By hand.**
+- *Lemma 1.* The component Kᵢ(s) is unchanged when x is put back, because x has no layer-i neighbour in it. So s and x lie in different components in both layers, and one identification works for both. It lowers the order by |R|, so minimality applies.
+- *Theorem 1, Step 1.* Both tip lists have at least 6 of at most 11 colours, so they meet. Hall's condition can fail only for all seven core vertices together, because each reduced list has at least six colours. That forces one common reduced list with six colours, and γ in every core list.
+- *Step 2.* If every core vertex is reached, the graph on C, t₁, t₂ and z contains K₇ joined to three independent vertices. The tips are not adjacent, because K₉ is not biplanar.
+- *Step 3.* The colouring from Lemma 1(c) is a colouring of J, so Step 1 applies to it, and the palettes of c₀ and x are equal.
+- *Lemma 2, its corollary and Lemma 3.* Each case was traced through the two failure types. Lemma 3 needs only the palettes that Agent 4 derives for the 13-vertex pair.
+- *The merge rules* in Section 5 were also traced, and each colouring they describe has neither failure type.
+
+**By computer.**
+- [review_clm0157.py](review_clm0157.py) tests the geometric steps on random biplanar graphs built around random splits of K₉ − e and of K₈. In a 30-second run it looked at 922 and 1,339 outside vertices. Each had a free vertex in the core, and all 6,536 identifications left both layers planar.
+- The same script checks Agent 4's description of the K₈ pair sharing three vertices with a direct colouring search: 36,342 palette families, of which 6,871 fail, each exactly as described.
+- `check_delta12.py --solver` was replayed: NOT_BIPLANAR for K₁₀ minus a triangle, confirmed by drat-trim.
+- K₁₀ minus a triangle was also tested with a third method. [review_clm0155.py](../../validation/lower-bound/route-h/review_clm0155.py) generates the 233 triangulations by edge flips, where Agent 4 used vertex splits. None of the 27,960 placements gives a planar second layer.

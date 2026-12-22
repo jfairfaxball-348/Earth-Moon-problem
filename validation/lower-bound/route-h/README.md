@@ -29,7 +29,7 @@ So:
 
 ## 0890 is not biplanar
 
-*21 December 2026. The lemma is a hand proof that no one else has reviewed. Everything else here is checked by computer.*
+*21 December 2026. The lemma is a hand proof. A second session [rechecked it](#review-22-december-2026) and found no error; it has had no outside review. Everything else here is checked by computer.*
 
 **Lemma.** Let G be a biplanar graph with 6n − 12 edges, and let S be a set of vertices with G − S disconnected. In every split of G, each layer has a cycle with all its vertices in S. So G[S] contains two edge-disjoint cycles, and S has at least five vertices.
 
@@ -47,6 +47,12 @@ Two edge-disjoint cycles do not fit on four vertices: a triangle of K₄ leaves 
 - [evidence/0890-tight-separator/](evidence/0890-tight-separator/) holds a 17-clause formula with a DRAT proof that drat-trim verifies, and the map of the subgraph into 0890. `earth_moon_solver.py verify` returns `NOT_BIPLANAR` for 0890.
 - As a control on the lemma, 439,000 random vertex sets were drawn in random triangulations. All 104,239 that separate contain a cycle.
 - The [solver-verdict ledger](../solver-verdicts/verdicts.jsonl) still says UNKNOWN for 0890, as it does for 1412. It is rebuilt from the owner's queue, which has not run this rule.
+
+<a id="review-22-december-2026"></a>**Review, 22 December 2026.** A second session of the same kind of agent rechecked the lemma, the solver rule and the application, and found no error. This is a recheck, not an outside review.
+- *The lemma, by hand.* The dual of a triangulation is connected, so some edge separates a face in F from a face outside it, and C is not empty. Going round a vertex, the faces change between F and its complement an even number of times, so every degree in C is even. An edge with an end in A has both its faces in F, and an edge with an end in another component has neither. So C lies inside S. The two layers have 3n − 6 edges each and share none, so the two cycles are edge-disjoint. Two triangles on four vertices share an edge, so S has at least five vertices.
+- *The lemma, by computer.* [review_clm0155.py](review_clm0155.py) checks every vertex set of every triangulation on 4 to 11 vertices. All 789,459 that separate contain a cycle. The earlier control was a random sample.
+- *The solver rule.* A layer has a cycle on S exactly when it has an edge outside every spanning forest of G[S], and that is what the clauses say. The same script compares the clauses with their meaning for all 208 graphs on at most six vertices and all 145,252 ways to split their edges. They agree. The validator also refused eleven malformed rows, including one whose set is not tight and one that does not separate.
+- *0890.* Recounted from the edge list with no repository code: 28 vertices, 156 edges, and the cut {2, 3, 6, 7} leaves parts of 9 and 15 vertices with five edges inside. The certificate replays with `verify`.
 
 **The other seven.** The same idea gives a bound for graphs with spare edges: the [per-page form](../../../lower-bound/SATELLITE_CAPACITY.md#per-page-form) of the satellite bound. (The lemma is its tight case. That note credits the inequality to a paper by lunar_structure, which could not be opened from this session to compare the wording.) It refutes none of them so far.
 - *Exact.* Over all cuts of at most four vertices: 0665 and 1456–1459 have none. 1455 has 54, which need at most 4 of its 13 spare edges. 0901 has 184, which need at most 2 of its 7.
@@ -137,6 +143,7 @@ python validation/lower-bound/route-h/board_search.py 120 validation/lower-bound
 python validation/lower-bound/route-h/k7_controls.py 22 2 60
 python validation/lower-bound/route-h/tight_separators.py
 python validation/lower-bound/route-h/tight_separators.py control 60
+python validation/lower-bound/route-h/review_clm0155.py 11
 python tools/earth_moon_solver.py verify validation/lower-bound/route-h/evidence/0890-tight-separator/0890-91-522 --input validation/lower-bound/route-h/graphs/0890-91-522.json --drat-trim DRAT_TRIM
 tar xzf validation/lower-bound/route-h/evidence/1455-55-305-non9.tar.gz -C TMP
 python tools/earth_moon_solver.py verify TMP/1455-55-305-non9 --input validation/lower-bound/route-h/graphs/1455-55-305.json --drat-trim DRAT_TRIM

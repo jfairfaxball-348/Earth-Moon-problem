@@ -1012,7 +1012,7 @@ validation/lower-bound/flip-annealing/README.md; sources in its src/. Best-found
 
 Let G be a biplanar graph with 6n-12 edges and S a vertex set with G-S disconnected. In every split of G each layer has a cycle with all its vertices in S, so G[S] contains two edge-disjoint cycles and |S|>=5. Hence every biplanar graph with 6n-12 edges is 5-connected.
 
-Hand proof in validation/lower-bound/route-h/README.md and in the docstring of check_separator (tools/earth_moon_certificate.py); not reviewed by anyone else. It is the tight case of the per-page satellite inequality (lower-bound/SATELLITE_CAPACITY.md), which that note credits to lunar_structure; no priority is claimed. Control: 104,239 random separators in random triangulations all contain a cycle.
+Hand proof in validation/lower-bound/route-h/README.md and in the docstring of check_separator (tools/earth_moon_certificate.py); rechecked step by step in a second session on 22 Dec 2026, no outside review. review_clm0155.py checks it for every vertex set of every triangulation on 4 to 11 vertices, and checks the solver rule's clauses against their meaning. It is the tight case of the per-page satellite inequality (lower-bound/SATELLITE_CAPACITY.md), which that note credits to lunar_structure; no priority is claimed. Control: 104,239 random separators in random triangulations all contain a cycle.
 
 ## CLM-0156 — COMPUTED_EXACT
 
@@ -1024,7 +1024,7 @@ validation/lower-bound/route-h/evidence/0890-tight-separator (17-clause formula,
 
 For 8<=k<=11 let G be a minimum-order non-k-colourable biplanar graph. Then G has no K9-e whose nine vertices all have degree at most k+1. For k=11 and Delta=12, no two K8s share seven vertices, so the seven-overlap pairs of Agent 4's K8 classification do not occur.
 
-Hand proof in upper-bound/delta-twelve/README.md, not reviewed by anyone else. In every colouring of G-R the seven core vertices of R=K9-e have one common palette. An outside neighbour s of the core can be identified with a core vertex that its two layer components do not reach. Such a vertex exists because K10 minus a triangle is not biplanar: Agent 4's triangulation enumeration, replayed, and the repository solver with a DRAT proof checked by drat-trim (check_delta12.py --solver). The identification gives a colouring in which s misses that vertex's palette. Minimum order only. Lone K8s and three-overlap pairs remain open.
+Hand proof in upper-bound/delta-twelve/README.md, rechecked step by step in a second session on 22 Dec 2026, no outside review. In every colouring of G-R the seven core vertices of R=K9-e have one common palette. An outside neighbour s of the core can be identified with a core vertex that its two layer components do not reach. Such a vertex exists because K10 minus a triangle is not biplanar: Agent 4's triangulation enumeration, replayed, and the repository solver with a DRAT proof checked by drat-trim (check_delta12.py --solver). The identification gives a colouring in which s misses that vertex's palette. Minimum order only. Lone K8s and three-overlap pairs remain open.
 
 ## CLM-0158 — COMPUTED_EXACT
 
