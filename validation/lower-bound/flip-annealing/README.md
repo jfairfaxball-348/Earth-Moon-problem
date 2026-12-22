@@ -59,7 +59,7 @@ Every candidate stays several to dozens of edges from a split under a search tha
 - [tri_split.py](src/tri_split.py) uses face variables, with lazy cuts for vertex links and connectivity. It stopped at UNKNOWN after 83 s and 4,916 cuts.
 - [schnyder_split.py](src/schnyder_split.py) encodes each layer's planarity with Schnyder's three orders. It splits K₆ ∨ C₅ and K₁₂ − 6K₂ in seconds. Within 50 s it did not refute even K₉ or K₁₀ − K₃, so it needs symmetry breaking before it can refute anything.
 
-**Settled later the same day.** The tight subgraph is not biplanar, because it has a four-vertex cut, so 0890 is not biplanar either ([route H](../route-h/README.md#0890-is-not-biplanar)). Its partial splits here stay valid as upper bounds on β.
+**Settled later the same day.** The tight subgraph is not biplanar, because it has a four-vertex cut, so 0890 is not biplanar either ([route H](../route-h/README.md#0890-is-not-biplanar)). Its partial splits here stay valid as upper bounds on β. On 22 December the other seven were shown not to be biplanar as well ([route H](../route-h/README.md)).
 
 Szeider's property (iii) was also checked exactly on all nine route H graphs, 1412 included. It says at most two vertices outside a K₇ can be complete to it. No K₇ in any of them has a single common neighbour, so the property does not apply.
 

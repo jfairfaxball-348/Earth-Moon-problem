@@ -1016,7 +1016,7 @@ Hand proof in validation/lower-bound/route-h/README.md and in the docstring of c
 
 ## CLM-0156 — COMPUTED_EXACT
 
-The route H candidate 0890-91-522 is not biplanar: 28 of its vertices induce 156=6*28-12 edges, and {2,3,6,7} separates them with only five edges inside, against CLM-0155. Seven route H candidates remain: 0665, 0901, 1455, 1456, 1457, 1458 and 1459.
+The route H candidate 0890-91-522 is not biplanar: 28 of its vertices induce 156=6*28-12 edges, and {2,3,6,7} separates them with only five edges inside, against CLM-0155. CLM-0159 and CLM-0160 exclude the other seven.
 
 validation/lower-bound/route-h/evidence/0890-tight-separator (17-clause formula, DRAT proof verified by drat-trim, replayed by earth_moon_solver.py verify) and the solver-free brute-force check in route-h/tight_separators.py. Rests on the hand proof of CLM-0155. The solver-verdict ledger still lists 0890 as UNKNOWN because it is rebuilt from the owner's queue.
 
@@ -1031,3 +1031,21 @@ Hand proof in upper-bound/delta-twelve/README.md, rechecked step by step in a se
 The graph validation/lower-bound/flip-annealing/hard-control/chi9-chif8-18-96.json is biplanar with 18 vertices, 96=6n-12 edges, omega=7, chi=9 and chi_f=8. Its 9-critical core is K2 v R with R 7-critical on 14 vertices and 55 edges, omega(R)=5, chi_f(R)=6; R is not a join. It was found from random starts by flip annealing with chi_f<=8 imposed (frac_anneal), so the hard control of CLM-0154 is passed. The 16-vertex core is smaller than every one of the 61 harvested seeds with chi_f<=8, the smallest of which have 20 vertices.
 
 verify_hard_control.py in the same folder checks the two planar layers, a 9-colouring, a Glucose DRAT proof of no 8-colouring with drat-trim, rational fractional colouring and fractional clique of weight 8, and with --core the criticality and the join structure (plain SAT without proofs, floating-point LP for chi_f(R)). An eight-colour control result, not lower-bound evidence.
+
+## CLM-0159 — COMPUTED_EXACT
+
+No biplanar graph contains three copies of K4 v K(2,2,2) that share one face of their octahedra and are otherwise disjoint; two such copies do have a split. The route H candidates 0665-47-268, 1455-55-305, 1456-52-299, 1457-55-312, 1458-95-538 and 1459-103-591 are not biplanar, each already on an induced subgraph with 24 to 43 vertices.
+
+validation/lower-bound/route-h/README.md#hub-triangles and evidence/hub-triangles. Thirteen facts about one copy, twelve with DRAT proofs and one from K9; then one unsatisfiable formula per graph, all rebuilt by hubs.py check and verified by drat-trim. That every clause holds for every split is a hand proof by the same session, unreviewed. The three-copy statement also has a short hand proof from facts 5, 9 and 11. Controls: 267 planted biplanar graphs, none refuted and no clause violated; every condition of every fact is needed.
+
+## CLM-0160 — COMPUTED_EXACT
+
+K3 v C4 v C5 (12 vertices, 59 edges) is not biplanar. Vertices 0-11 of the route H candidate 0901-94-545 induce it, so 0901 is not biplanar. With CLM-0156, CLM-0159 and the edge count of 1412, none of the nine K8-free route H candidates is biplanar.
+
+validation/lower-bound/route-h/centre_0901.cpp and centre_0901.py. One layer would be one of the 7595 triangulations on 12 vertices, and the other its complement without a five-cycle and two edges. The first program tests every choice that leaves minimum degree 2 (62,798,481 planarity tests); the second uses SAT with 1,078,167 Kuratowski cuts checked by networkx. No DRAT proof of the whole statement. Positive control: with one more edge dropped, splits are found.
+
+## CLM-0161 — PROGRAMME_PROVED
+
+Let Q be a K7 in a biplanar graph with planar layers L1, L2. Let X1, X2, X3 be disjoint vertex sets outside Q, each connected in L1, and Y1, Y2, Y3 disjoint sets outside Q, each connected in L2. Then for some j some vertex of Q has neither an L1-neighbour in Xj nor an L2-neighbour in Yj.
+
+Contraction would give a biplanar K10 minus a triangle, which is excluded by enumeration and by a DRAT proof (CLM-0157). Statement, proof and checker in validation/lower-bound/route-h/k7_branch.py; unreviewed. As a solver cut it excluded no planted split (15,900 cuts) and decided none of the seven route H candidates it was tried on.

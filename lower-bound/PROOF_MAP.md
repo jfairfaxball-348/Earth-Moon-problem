@@ -72,7 +72,7 @@ Milestone M1 has a planar analogue that holds at the top colour count. The two h
 - (iii) at most two vertices outside a K₇ are complete to it, because K₁₀ minus a triangle is not biplanar;
 - (iv) a K₈ identification lemma.
 
-These need actual biplanarity, not edge counts. So the remark above about the route H class concerns the 16 December version only. No K₇ in the route H graphs has even one common neighbour, so (iii) does not exclude any of them. Their best partial splits were improved, but none was split or refuted ([flip-annealing](../validation/lower-bound/flip-annealing/README.md)).
+These need actual biplanarity, not edge counts. So the remark above about the route H class concerns the 16 December version only. No K₇ in the route H graphs has even one common neighbour, so (iii) does not exclude any of them. Their best partial splits were improved ([flip-annealing](../validation/lower-bound/flip-annealing/README.md)), but by 22 December every one of them was shown not to be biplanar ([route-h](../validation/lower-bound/route-h/)).
 
 ## 3. What the data says
 
@@ -86,10 +86,10 @@ No candidate was split. The per-graph table is [profile.jsonl](../validation/low
 
 ### 3.1 Nearly every design is built on K₈
 
-- 1,440 of the 1,459 candidates contain K₈. Only 19 have clique number 7: 3 refuted, 1 nine-colourable, 6 closed by repository proofs and **9 open**.
+- 1,440 of the 1,459 candidates contain K₈. Only 19 have clique number 7: 3 refuted, 1 nine-colourable, 6 closed by repository proofs and 9 open on 17 December. All nine have since been shown not to be biplanar (route H).
 - 1,091 of the 1,094 refutation cores contain K₈. This partly reflects the solver, whose strongest cuts are K₉ contractions through a K₈, but the K₈ was in the design to begin with.
 
-The K₈-free class holds 1.3% of the corpus, yet it contains 9 of the 32 open graphs.
+The K₈-free class holds 1.3% of the corpus, yet it contained 9 of the 32 graphs that were open on 17 December.
 
 ### 3.2 The recurring cores are forcing gadgets one level too high
 
@@ -156,7 +156,7 @@ Put briefly, the corpus tried to build the bipyramid analogue of §1 out of K₈
 | **E. One apex over planar ∪ outerplanar** | χ = 9 | CLM-0018 |
 | **F. Topological bound** | A biplanar graph whose box complex B(G) has ℤ₂-coindex at least 8, or more generally whose Hom(K₂, G) has Stiefel–Whitney height at least 8 | First test done ([route-f](../validation/lower-bound/route-f/)): no graph in the repository qualifies. All 61 non-fractional seeds are capped at 8, and every route H candidate at 7 or 8. Mycielski lifts of 9-chromatic graphs are never biplanar. See below |
 | **G. Fractional** | χ_f > 9, or independence ratio below 1/9 | Contradicts F9. 396 such designs failed. Gethner and Sulanke's open problem asks only for a ratio below 2/17 |
-| **H. The seven open K₈-free candidates** | Splits, or refutations | 0665-47-268, 0901-94-545, 1455-55-305, 1456-52-299, 1457-55-312, 1458-95-538, 1459-103-591. **All seven have verified proofs that they need ten colours** (1455's added 17 Dec), so a split of any one proves χ₂ ≥ 10. Two more are not biplanar: 1412-82-441 by Euler's formula, since 42 of its vertices induce 241 > 240 edges, and 0890-91-522 (21 Dec) because its tight 28-vertex subgraph has a four-vertex cut (CLM-0155, CLM-0156). An exact scan shows counting refutes none of the seven ([route-h](../validation/lower-bound/route-h/)). The solver's K₉ lemmas need a K₈, so here it has only Kuratowski cuts. Each candidate survived 30 minutes with the native planarity library, at 165,000–208,000 Kuratowski cuts each. Of the corpus's 1,094 refutations, 1,091 are of graphs containing K₈. Their χ_f is unknown: the exact method in [fractional_chromatic.py](../tools/fractional_chromatic.py) lists maximal independent sets, and each has over 300,000 (0665 ran out of its 900 s first) |
+| **H. The nine K₈-free candidates** | Splits, or refutations | **Closed: none of the nine is biplanar** ([route-h](../validation/lower-bound/route-h/)). All had verified proofs that they need ten colours. 1412-82-441 breaks Euler's bound: 42 of its vertices induce 241 > 240 edges. 0890-91-522 has a tight 28-vertex subgraph with a four-vertex cut (CLM-0155, CLM-0156). 0665-47-268, 1455-55-305, 1456-52-299, 1457-55-312, 1458-95-538 and 1459-103-591 have too many copies of K₄ ∨ K₂,₂,₂ on overlapping hub triangles (CLM-0159, DRAT proofs). 0901-94-545 contains K₃ ∨ C₄ ∨ C₅, which is not biplanar (CLM-0160, enumeration). Counting could not refute the last seven, and general search, with K₇ two-branch and three-branch cuts, did not decide them |
 
 ### Route A: the shape of a probe gadget
 
@@ -282,7 +282,7 @@ A topological witness would need nonzero ℤ₂-homology of N(G) in some dimensi
 1. **Aim at M1 first, not at full witnesses.** A forcing design can only work if some biplanar subgraph of it already has a 9-forced pair. Test that first, using the Kempe fingerprint or the 9-colourability of H + uv, before any geometry.
 2. **Within M1, try route A with K₈-light cores.** Then route C, whose class is small and concrete; settle first whether it reaches seven colours. Route F's first test is done and found nothing to build on (§5); any new design should pass its homology screen before geometry is tried.
 3. **Finish the small windows** (§5, M1 on at most 18 vertices). Below 19 vertices this is the only place either M1 or a witness can occur. The 13-vertex window is closed. The 14- and 15-vertex searches ran for 30 minutes each. The larger windows need a stronger search, such as SAT modulo symmetries or a generator built on Gallai's low-vertex structure, because the balanced-partition cuts alone grow past 10⁷.
-4. **Attack the seven K₈-free candidates (route H) with K₇-based lemmas** before generating new designs, in line with the owner's preference for working one strong candidate hard. Counting cannot refute them, and the solver's K₉ cuts need a K₈. The two-branch lemma (CLM-0097) starts from a K₇. Its first test, with branch sets of size at most 3 on 1455 and 1456, ran 25 minutes each without a verdict (1.5 and 1.7 million clauses). So this needs either longer runs or a stronger K₇-based lemma ([route-h](../validation/lower-bound/route-h/#why-these-resist-the-solver)).
+4. **Find a new K₈-free design.** Route H is closed: all nine of its graphs failed, each on an induced piece of at most 43 vertices. So test small induced pieces first, before any long split search. The rules for K₄ ∨ K₂,₂,₂ gadgets ([route-h](../validation/lower-bound/route-h/README.md#hub-triangles)) reject any design with three of them on one hub triangle, and many with overlapping triangles.
 5. **Stop generating K₈-based or fractionally certified designs** (χ_f > 9). Together they are 99% of the corpus, and the walls in §4 explain their failure.
 
 ## 7. Assessment
