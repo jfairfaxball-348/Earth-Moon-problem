@@ -354,7 +354,10 @@ def run_random(seconds):
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "table"
     if mode == "table":
-        good = run_table(int(sys.argv[2]) if len(sys.argv) > 2 else 14)
+        top = int(sys.argv[2]) if len(sys.argv) > 2 else 14
+        if top < 14:
+            sys.exit("MAXLEN must be at least 14: the case list needs words of that length")
+        good = run_table(top)
     elif mode == "layers":
         good = run_layers()
     elif mode == "last":

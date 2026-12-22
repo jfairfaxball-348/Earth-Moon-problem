@@ -15,7 +15,7 @@ This note proves the following.
 3. **Lemma 2.** In a K₈ that contains a degree-11 vertex q₀, no outside neighbour of q₀ is adjacent to another vertex of the K₈.
 4. **Merge rules** (Section 5): conditions on a few vertex identifications that would rule out a lone K₈. They are sufficient conditions only.
 
-What is still open: lone K₈s.
+What is still open: lone K₈s. A preprint of 20 December 2026 claims the Borodin–Kostochka conjecture, which would settle them and all of Δ = 12. It has not been refereed. [BK_PREPRINT.md](BK_PREPRINT.md) says what it would give and what we checked. Nothing in this note depends on it.
 
 The tool throughout is the same. Delete a set R, identify an outside vertex with a vertex of R that it cannot reach in either layer, and colour the smaller graph. Szeider used this for a K₈ (property (iv) of [SRC-0074](../../catalogue/SOURCES.md)). The [low-K₈ note](../low-k8/README.md#the-identification-step) repeats his proof. The new point is to apply it to R = K₉ − e, where every outside colouring is rigid.
 
@@ -243,7 +243,8 @@ None of these rules has been shown to apply in every lone K₈. This is where th
 - [review_clm0157.py](review_clm0157.py) holds the checks described in the review below. It takes about a minute.
 - [check_pair.py](check_pair.py) holds the checks for Theorem 2: `table` (about a minute), `layers`, `last` and `random [SECONDS]`. [pair_words.cpp](pair_words.cpp) is the second program for the table (6 seconds).
 - [check_delta12.py](check_delta12.py) runs randomised exact checks of the list-colouring steps: Theorem 1 Step 1, the two failure types, Lemma 2, and the merge rules. Run it with `.venv/bin/python upper-bound/delta-twelve/check_delta12.py [SECONDS]`. The option `--solver` also rebuilds K₁₀ minus a triangle and runs the exact solver and drat-trim on it.
-- Claims: [CLM-0157](../../catalogue/CLAIMS.md) for Theorem 1 and [CLM-0162](../../catalogue/CLAIMS.md) for Theorem 2.
+- [BK_PREPRINT.md](BK_PREPRINT.md), with [check_bk.py](check_bk.py) and [bk_critical5.cpp](bk_critical5.cpp), covers the Borodin–Kostochka preprint.
+- Claims: [CLM-0157](../../catalogue/CLAIMS.md) for Theorem 1, [CLM-0162](../../catalogue/CLAIMS.md) for Theorem 2 and [CLM-0163](../../catalogue/CLAIMS.md) for the conditional result.
 
 ## Review, 22 December 2026
 

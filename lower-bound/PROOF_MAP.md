@@ -62,6 +62,7 @@ Milestone M1 has a planar analogue that holds at the top colour count. The two h
 | χ_f(G) ≤ 53/5 = 10.6, superseding the row above | Szeider, version 3 of 21 Dec 2026, formalised in Lean; statement inspected, not replayed (SRC-0074) | [Zenodo 25481162](https://zenodo.org/records/25481162) |
 | A witness of minimum order has no K₈ of degree-9 vertices; if its maximum degree is at most 10, each K₈ has at most one | Proved by hand (CLM-0152); rechecked step by step in a second session on 21 Dec, no outside review | [low-k8](../upper-bound/low-k8/README.md) |
 | A witness of minimum order has no K₉ − e whose vertices all have degree at most 10 | Proved by hand (CLM-0157); rechecked in a second session on 22 Dec, no outside review; uses the computer-checked fact that K₁₀ minus a triangle is not biplanar | [delta-twelve](../upper-bound/delta-twelve/README.md) |
+| Maximum degree at least 11 | Conditional on an unrefereed preprint of 20 Dec 2026 that claims the Borodin–Kostochka conjecture (CLM-0163) | [BK_PREPRINT](../upper-bound/delta-twelve/BK_PREPRINT.md) |
 
 **Literature check, 17 Dec 2026.** No source reports a 10-chromatic biplanar graph, and the bounds 9 ≤ χ₂ ≤ 12 still stand. Two items were new to this map.
 

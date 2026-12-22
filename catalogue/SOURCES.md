@@ -198,7 +198,7 @@ A Brooks-type result for sparse critical graphs (2014). Alexandr Kostochka, Matt
 
 https://arxiv.org/abs/1408.0846
 
-Abstract states the equality characterisation; the y_k-refined bound used by SRC-0017 for n>=89 not inspected.
+Abstract states the equality characterisation; the y_k-refined bound used by SRC-0017 for n>=89 not inspected. 22 December 2026: Theorem 6 with its constants y_k read in the arXiv source (y_5=4); proof not checked. Used by SRC-0075.
 
 Publication date: unspecified; accessed: 2026-10-12.
 
@@ -541,3 +541,7 @@ EpsilonPhoenix (GitHub), 2026; https://github.com/EpsilonPhoenix/earth_moon_smal
 ## SRC-0074 — STATEMENT_INSPECTED
 
 Stefan Szeider (2026-12-21), *Every biplanar graph has fractional chromatic number at most 10.6*, Version 3, Zenodo, https://doi.org/10.5281/zenodo.25481162 (accessed 2026-12-21). Abstract, the properties (i)-(iv) and the proof sketch of Lemma 1 were read; the counting proof of Lemma 2 and the Lean development were not audited or replayed. States chi_f<=53/5 for every biplanar graph, formalised in Lean 4 for graphs covered by two graphs without a K5 or K3,3 minor, with the non-biplanarity of K9 and of K10 minus a triangle derived from refutations checked by the Lean kernel. Supersedes the chi_f<=11 version of 16 December 2026 (https://zenodo.org/records/25297393) cited in lower-bound/PROOF_MAP.md. Property (iv), the K8 identification, is used in CLM-0152.
+
+## SRC-0075 — PROOF_INSPECTED
+
+Hongyang Wang (2026-12-20), *A proof of the Borodin–Kostochka conjecture*, https://arxiv.org/abs/2612.33470v1 (accessed 2026-12-22). Unrefereed preprint. Claims chi<=max(omega,Delta-1) whenever Delta>=9. The case Delta=9 was read line by line once and no gap was found; finite steps were tested by computer. This is not a review. The step from Delta>=10 to 9 and the density theorem it cites (SRC-0020) were not checked. The author reports ChatGPT assistance with Lemmas 3.4 and 8.4. Used only in the conditional claim CLM-0163; details in upper-bound/delta-twelve/BK_PREPRINT.md.

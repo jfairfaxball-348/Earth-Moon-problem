@@ -1055,3 +1055,9 @@ Contraction would give a biplanar K10 minus a triangle, which is excluded by enu
 Let G be a minimum-order non-11-colourable biplanar graph with maximum degree 12. Then no two K8s of G share three vertices. With CLM-0157 and Agent 4's K8 classification, all K8s of G are pairwise disjoint.
 
 Hand proof in upper-bound/delta-twelve/README.md#theorem-2, unreviewed. It builds on the palette rigidity in Agent 4's K8_OVERLAP_EXTERIOR_RIGIDITY.md. Each of the 200 ways to merge two disjoint A-B pairs must be blocked by an outside component in some layer. Blocking costs Euler slack, and the 13-vertex pair has 13 units. The table of how many ways one component can block is computed by two programs that agree (check_pair.py table, pair_words.cpp). One configuration meets the bound, and a degree argument excludes it; check_pair.py last excludes it again by planarity tests. The Delta=12 case is not closed: lone K8s remain.
+
+## CLM-0163 — PROGRAMME_PROVED (conditional on SRC-0075, an unrefereed preprint)
+
+Suppose every graph with maximum degree at most 9 and no K9 is 8-colourable. Then for every j>=0 every biplanar graph with maximum degree at most 9+j is (8+j)-colourable. In particular a 12-chromatic biplanar graph has a vertex of degree at least 13, so the Delta=12 case, lone K8s included, does not occur.
+
+The implication is elementary: delete maximal independent sets one at a time. The hypothesis is the main case of the preprint SRC-0075 of 20 Dec 2026. One reading found no gap and tests of its finite steps passed, which is not a review: see upper-bound/delta-twelve/BK_PREPRINT.md. Until the preprint is reviewed, treat Delta=12 as open. The bounds 9<=chi_2<=12 do not change either way.
