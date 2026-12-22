@@ -1004,7 +1004,7 @@ validation/lower-bound/flip-annealing/splits and verify_splits.py (networkx plan
 
 ## CLM-0154 — HEURISTIC
 
-Flip annealing over labelled pairs of sphere triangulations found no ten-chromatic biplanar graph and no M1 witness. Best values found: beta>=2 for all 102 structured ten-chromatic graphs tried and for 20 graphs K1 v H with H a nine-chromatic biplanar core; fewest 9-colour partitions of a biplanar graph 2,3,5,6,7,21,63,189,504,1920 for n=9..18 (n=13: K5 v complement of the Wagner graph, then padding by degree-6 vertices); with a K7 cap at eight colours no nine-chromatic graph was found for n<=18, so the hard control (chi=9 with chi_f<=8) was not passed.
+Flip annealing over labelled pairs of sphere triangulations found no ten-chromatic biplanar graph and no M1 witness. Best values found: beta>=2 for all 102 structured ten-chromatic graphs tried and for 20 graphs K1 v H with H a nine-chromatic biplanar core; fewest 9-colour partitions of a biplanar graph 2,3,5,6,7,21,63,189,504,1920 for n=9..18 (n=13: K5 v complement of the Wagner graph, then padding by degree-6 vertices); with a K7 cap at eight colours no nine-chromatic graph was found for n<=18, so the hard control (chi=9 with chi_f<=8) was not passed (it was passed on 22 December, CLM-0158).
 
 validation/lower-bound/flip-annealing/README.md; sources in its src/. Best-found values, not optima; calibration cases listed there.
 
@@ -1025,3 +1025,9 @@ validation/lower-bound/route-h/evidence/0890-tight-separator (17-clause formula,
 For 8<=k<=11 let G be a minimum-order non-k-colourable biplanar graph. Then G has no K9-e whose nine vertices all have degree at most k+1. For k=11 and Delta=12, no two K8s share seven vertices, so the seven-overlap pairs of Agent 4's K8 classification do not occur.
 
 Hand proof in upper-bound/delta-twelve/README.md, not reviewed by anyone else. In every colouring of G-R the seven core vertices of R=K9-e have one common palette. An outside neighbour s of the core can be identified with a core vertex that its two layer components do not reach. Such a vertex exists because K10 minus a triangle is not biplanar: Agent 4's triangulation enumeration, replayed, and the repository solver with a DRAT proof checked by drat-trim (check_delta12.py --solver). The identification gives a colouring in which s misses that vertex's palette. Minimum order only. Lone K8s and three-overlap pairs remain open.
+
+## CLM-0158 — COMPUTED_EXACT
+
+The graph validation/lower-bound/flip-annealing/hard-control/chi9-chif8-18-96.json is biplanar with 18 vertices, 96=6n-12 edges, omega=7, chi=9 and chi_f=8. Its 9-critical core is K2 v R with R 7-critical on 14 vertices and 55 edges, omega(R)=5, chi_f(R)=6; R is not a join. It was found from random starts by flip annealing with chi_f<=8 imposed (frac_anneal), so the hard control of CLM-0154 is passed. The 16-vertex core is smaller than every one of the 61 harvested seeds with chi_f<=8, the smallest of which have 20 vertices.
+
+verify_hard_control.py in the same folder checks the two planar layers, a 9-colouring, a Glucose DRAT proof of no 8-colouring with drat-trim, rational fractional colouring and fractional clique of weight 8, and with --core the criticality and the join structure. An eight-colour control result, not lower-bound evidence.

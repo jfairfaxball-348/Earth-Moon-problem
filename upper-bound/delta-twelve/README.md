@@ -70,6 +70,7 @@ For k = 11 and Δ = 12, this means no two K₈s of G share seven vertices. The *
 - Only minimum order is used, not minimum size.
 - The theorem is not vacuous: K₉ − e is biplanar, and the repo solver finds a split at once.
 - What makes it work is that the core palettes agree in *every* colouring of J. That is why an outside vertex cannot have a free core vertex.
+- The geometric part of Step 2 holds in every biplanar graph, in a more general form. Take a K₇ C and three outside vertices that lie in pairwise different components of Lᵢ − C, in each layer. Then at least one of the three does not reach all of C, through its components in the two layers. Otherwise contracting those components gives K₁₀ minus a triangle. This could become a solver cut for the K₈-free route H candidates. It has not been implemented.
 
 **The small fact: K₁₀ minus a triangle is not biplanar.** The graph is K₇ joined to three independent vertices, with 10 vertices and 42 edges. Counting edges does not exclude it, since the bound is 48. Two independent checks:
 1. Agent 4's enumeration, [check_small_biplanar_obstructions.py](../agent-4/check_small_biplanar_obstructions.py). It lists all 233 triangulations on 10 vertices and tests every placement of the triangle, 27,960 planarity tests in all. Replayed here with the same result.

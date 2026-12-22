@@ -9,6 +9,7 @@ Every biplanar graph lies in the union of two simple triangulations of the spher
 | Item | Status |
 | --- | --- |
 | The nine split certificates in [splits/](splits/), checked by [verify_splits.py](verify_splits.py) | **Exact.** Each one proves β(G) ≤ u for one route H candidate. |
+| The hard-control graph in [hard-control/](hard-control/), checked by [verify_hard_control.py](verify_hard_control.py) | **Exact.** A biplanar graph with χ = 9 and χ_f = 8 (CLM-0158). |
 | Every other number below | **Heuristic.** These are the best values the annealers found, not proved optima. |
 
 ## Engines
@@ -22,6 +23,11 @@ The sources are in [src/](src/). Build each with `g++ -O3 -march=native`.
 - Moves are flips, relocating a degree-3 vertex, and swapping two labels in one layer.
 - J extra edges outside the triangulations can be allowed. J = 1 is the milestone M1 search.
 - A clique cap W is optional.
+
+**[frac_anneal.cpp](src/frac_anneal.cpp)** (22 December) is `count_anneal3` with one more rule: χ_f(U) ≤ F at every step.
+- After each move that adds an edge, it lists the maximal independent sets of U by Bron–Kerbosch. It then solves max Σ w_v subject to w(I) ≤ 1 for each set, with a small floating-point simplex using Bland's rule. The move is rejected if the optimum exceeds F.
+- On 28 test graphs the LP agreed with scipy's HiGHS, among them K₆ ∨ C₅ (8.5), K₈ (8) and C₅ (2.5).
+- Optional extras: a move that masks or unmasks a layer edge (U is then the union minus the masked edges), and a cap above which counts are treated as equal.
 
 ## Results
 
@@ -112,8 +118,60 @@ Each entry is the least T_k(U) found for a biplanar U on n vertices.
   - The n = 14, 15 and 16 optima are that graph plus one, two and three vertices of degree 6, each of which triples the count. That is padding, not new structure.
   - The 17-vertex graph found is different: it has χ_f = 9 and two universal vertices.
 - **K₈-free at eight colours.** The zeros at n = 14 and 15 are nine-chromatic graphs with χ_f = 17/2. They are fractionally forced, the class the repository's move engine already finds; the repository's positive controls include 14-vertex examples.
-- **The hard control is not passed.** It asks for χ = 9 with χ_f ≤ 8, such as the hand-built 20/98 and 21/99 graphs. The K₇-free row never reached 0, and its values are not monotone in n, so they have not converged.
+- **The hard control was not passed on 21 December.** It asks for χ = 9 with χ_f ≤ 8, such as the hand-built 20/98 and 21/99 graphs. The K₇-free row never reached 0, and its values are not monotone in n, so they have not converged. [It was passed the next day](#the-hard-control-is-passed-22-december) by a run that imposed χ_f ≤ 8.
 - **J = 1.** T₉ = 0 would be M1. Below 19 vertices M1 is already confined to the narrow join windows of [m1-below-19](../m1-below-19/), so these small runs add little.
+
+## The hard control is passed (22 December)
+
+The hard control asks a search from random starts for a biplanar graph with χ = 9 and χ_f ≤ 8. If F9 holds, a ten-chromatic witness must have the same property one level up: χ − χ_f ≥ 1.
+
+**Result (exact).** One run found such a graph.
+- The command was `frac_anneal 18 8 8 2400 101 0.8 0.12 40 PREFIX 7`: n = 18, k = F = 8, ω ≤ 7, no mask moves.
+- It reached T₈ = 0 on its ninth restart, after about six minutes on one core.
+- The graph is [hard-control/chi9-chif8-18-96.json](hard-control/chi9-chif8-18-96.json).
+
+`verify_hard_control.py hard-control/chi9-chif8-18-96.json --drat-trim PATH --core` checks it exactly:
+- the two layers are planar and edge-disjoint, with 48 edges each, so the graph has 96 = 6n − 12 edges and both layers are triangulations;
+- ω = 7;
+- there is a 9-colouring, and the 8-colouring CNF is unsatisfiable, with a Glucose DRAT proof checked by drat-trim;
+- χ_f = 8: a rational fractional colouring and a rational fractional clique, each of weight 8, are checked exactly.
+
+**Structure.** The graph is not 9-critical. Its 9-critical core has 16 vertices and 84 = 6·16 − 12 edges, so the core alone is two triangulations. It is K₂ ∨ R:
+- two universal vertices over a 7-critical graph R with 14 vertices and 55 edges;
+- ω(R) = 5 and χ_f(R) = 6;
+- R is 6-connected, so it is not a Hajós join;
+- R is not a join, and its only symmetry is an involution that swaps six pairs of vertices.
+
+How the layers carry the join:
+- Each apex has 11 of R's 14 vertices as neighbours in one layer and the other 3 in the other layer.
+- The edge between the apices is in the first layer.
+- R has 55 = 4h − 1 edges, the most that a biplanar K₂ ∨ R allows (Euler).
+- So R is not in [route C](../../../lower-bound/PROOF_MAP.md#route-c-two-apices-over-a-planar-graph-plus-a-linear-forest)'s class, whose members have at most 4h − 6 edges. Route C places both apices in one layer, and this layout does not.
+
+**The ten-colour analogue.** The core is the nine-colour version of the shape K₂ ∨ H₈. CLM-0139 lists that shape as one form a ten-chromatic join could take. The proof map's a = 2 window (8-critical F on 15 or 16 vertices with e(F) ≤ 4|F|) is that shape on at most 18 vertices, with one edge of the join allowed to be missing. The analogue is harder in one respect:
+- R has 10 more edges than the Kostochka–Yancey minimum for a 7-critical graph on 14 vertices, which is 45.
+- An 8-critical H on 16 vertices must have between 59 (that minimum) and 63 (the Euler bound) edges, so it can exceed the minimum by at most 4.
+
+**What it changes.**
+- On 21 December, the K₈-free runs found only fractionally forced zeros (χ_f = 17/2, at n = 14 and 15), and their best at n = 18 was 11. The K₇-free runs found none, and they could not have found this graph, which contains K₇s.
+- With χ_f ≤ 8 imposed, flip search reaches a genuine example from random starts. It did so once, in the restarts listed below.
+- How much the χ_f test contributed is unclear. In the successful run it rejected 56 of the 359,317 moves it checked, so it rarely bound. The engine also differs from 21 December's.
+- It is smaller than the hand-built 20/98 (ω = 7) and 21/99 (ω = 8) controls. Whether smaller examples exist was not checked.
+- It is not lower-bound evidence. Nine-chromatic biplanar graphs are known.
+
+**The runs.** All are heuristic, with Thi 0.8 and Tlo 0.12. The k = 8 runs impose χ_f ≤ 8 (F = 8). Best is the fewest 8-colour partitions reached.
+
+| Seed | n | ω at most | Mask moves | Restart | Time | Best |
+| ---: | ---: | ---: | ---: | ---: | --- | ---: |
+| 101 | 18 | 7 | none | 40 s | 6 min, stopped at 0 on the ninth restart | **0** |
+| 102 | 20 | 7 | none | 40 s | 9 min, stopped by hand | 28 |
+| 104 | 20 | no cap | none | 40 s | 9 min, stopped by hand | 12 |
+| 105 | 20 | 7 | 6% | 40 s | 10 min, stopped by hand | 1,798 |
+| 106 | 18 | 6 | 6% | 40 s | 5 min, stopped by hand | 50,405 |
+| 103 | 22 | 7 | none | 40 s | stopped by hand before any state was recorded | — |
+
+- The two runs with mask moves did worse than the runs without.
+- The successful run's eight other restarts ended at 6, 8, 8, 8, 8, 8, 12 and 12.
 
 ## Reproduction
 
@@ -124,6 +182,12 @@ g++ -O3 -march=native -o beta_anneal src/beta_anneal.cpp
 ./beta_anneal graph.txt 26 101 0.8 0.12 6 layout.txt 0
 g++ -O3 -march=native -o pa2 src/pa2.cpp
 SW=4 ./pa2 17 9 40 31 0.25 0.05 15 out 0 0 99
+g++ -O3 -march=native -o frac_anneal src/frac_anneal.cpp
+./frac_anneal 18 8 8 2400 101 0.8 0.12 40 out 7          # the hard-control run
+./frac_anneal 18 9 9 1800 402 0.8 0.12 60 out 7 0 3000000 2   # two apices, ten colours
+python verify_hard_control.py hard-control/chi9-chif8-18-96.json --drat-trim PATH --core
 ```
+
+The hard-control run is seeded and deterministic in its moves. Its stopping time depends on the clock, so a replay on other hardware may follow a different path.
 
 Graph files have the form `n m` followed by `u v` lines.
