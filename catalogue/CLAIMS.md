@@ -1073,3 +1073,9 @@ upper-bound/delta-twelve/README.md#the-smallest-configuration-the-rules-cannot-h
 Every biplanar graph on at most 18 vertices is 9-colourable. So a 10-chromatic biplanar graph has at least 19 vertices. This replaces the 17 of CLM-0024 and settles the windows of CLM-0142 on at most 18 vertices for biplanar joins.
 
 Hand proof in validation/lower-bound/m1-below-19/CLOSED_WINDOWS.md, unreviewed. Conditional on the Gallai join theorem (SRC-0027) and the Kostochka-Yancey bound (SRC-0011), both used as stated, and on CLM-0022. An edge count around an independent triple of the core F leaves two shapes, and both are coloured by hand and by finite checks (close_windows.py). With independence number 2, four graphs on 17 vertices are left. K1 v F is not biplanar for each of them, by the repository solver with drat-trim-checked proofs. The bounds 9<=chi_2<=12 do not change, and graphs that are one edge from biplanar are not covered.
+
+## CLM-0166 — COMPUTED_EXACT
+
+The file validation/lower-bound/flip-annealing/hard-control/two-apex-16.json holds 17 pairwise nonisomorphic biplanar graphs K2 v R on 16 vertices with omega=7, chi=9 and chi_f=8, none of them the core of CLM-0158. Sixteen have 84=6n-12 edges and one has 83. They were found from random starts by a flip search restricted to K2 v R (apex_anneal), which reached such a graph in 62 of 80 restarts of 20 s, so two-apex search passes its positive control at eight colours.
+
+verify_apex.py in the same folder checks the two planar layers, the join, a 9-colouring, a Glucose DRAT proof of no 8-colouring with drat-trim, rational certificates for chi_f, and nonisomorphism. An eight-colour control result, not lower-bound evidence. The same engine at ten colours, with one edge allowed outside both layers, found no ten-chromatic graph on 17 or 18 vertices; that part is heuristic.

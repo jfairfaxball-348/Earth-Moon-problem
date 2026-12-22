@@ -10,6 +10,7 @@ Every biplanar graph lies in the union of two simple triangulations of the spher
 | --- | --- |
 | The nine split certificates in [splits/](splits/), checked by [verify_splits.py](verify_splits.py) | **Exact.** Each one proves β(G) ≤ u for one route H candidate. |
 | The hard-control graph in [hard-control/](hard-control/), checked by [verify_hard_control.py](verify_hard_control.py) | **Exact.** A biplanar graph with χ = 9 and χ_f = 8 (CLM-0158). |
+| The 17 two-apex graphs in [hard-control/two-apex-16.json](hard-control/two-apex-16.json), checked by [verify_apex.py](verify_apex.py) | **Exact.** Biplanar graphs K₂ ∨ R on 16 vertices with χ = 9 and χ_f = 8 (CLM-0166). |
 | Every other number below | **Heuristic.** These are the best values the annealers found, not proved optima. |
 
 ## Engines
@@ -158,7 +159,7 @@ How the layers carry the join:
 - On 21 December, the K₈-free runs found only fractionally forced zeros (χ_f = 17/2, at n = 14 and 15), and their best at n = 18 was 11. The K₇-free runs found none, and they could not have found this graph, which contains K₇s.
 - With χ_f ≤ 8 imposed, flip search reaches a genuine example from random starts. It did so once, in the restarts listed below.
 - How much the χ_f test contributed is unclear. In the successful run it rejected 56 of the 359,317 moves it checked, so it rarely bound. The engine also differs from 21 December's.
-- It is smaller than the hand-built 20/98 (ω = 7) and 21/99 (ω = 8) controls. Whether smaller examples exist was not checked.
+- It is smaller than the hand-built 20/98 (ω = 7) and 21/99 (ω = 8) controls. A later search of joins K₂ ∨ R on 15 vertices found no smaller one ([below](#second-engine-the-positive-control-passes)); that is a heuristic result.
 - It is not lower-bound evidence. Nine-chromatic biplanar graphs are known.
 
 **The runs.** All are heuristic, with Thi 0.8 and Tlo 0.12. The k = 8 runs impose χ_f ≤ 8 (F = 8). Best is the fewest 8-colour partitions reached.
@@ -181,9 +182,13 @@ How the layers carry the join:
 
 ## Two apices (22 December)
 
-**Mode.** `frac_anneal` with `apices = 2` keeps vertices n − 1 and n − 2 adjacent to every other vertex. Each state is then K₂ ∨ R, and T_k counts the partitions of R into k − 2 independent sets. At k = 9, a zero would be a biplanar K₂ ∨ H with χ(H) ≥ 8, the shape CLM-0139 allows, and would prove χ₂ ≥ 10.
+If χ(R) ≥ 8, then K₂ ∨ R needs at least ten colours. A biplanar one would prove χ₂ ≥ 10, and one with β = 1 would be milestone M1. This is the shape CLM-0139 allows with two universal vertices, and the a = 2 window of [m1-below-19](../m1-below-19/). Two engines search this shape only. One colour down, the hard-control core is a known answer, so it serves as the positive control.
 
-**Runs (heuristic).** All use F = k, Thi 0.8 and Tlo 0.12, with no mask moves.
+### First engine: the positive control fails
+
+`frac_anneal` with `apices = 2` keeps vertices n − 1 and n − 2 adjacent to every other vertex, and rejects any move that breaks this. T_k then counts the partitions of R into k − 2 independent sets.
+
+All runs are heuristic, with F = k, Thi 0.8, Tlo 0.12 and no mask moves.
 
 | Seeds | n | k | ω at most | Restarts | Best | R in the best state |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
@@ -193,12 +198,55 @@ How the layers carry the join:
 | 403 | 18 | 9 | 8 | 20 | 2,676 | 63 = 4h − 1 edges, ω = 6, χ_f = 13/2 |
 
 The χ_f values in the last column come from a floating-point LP.
+- The first row is the control. None of its 46 restarts of 60 s reached 0, and most stopped at exactly 1.
+- At nine colours on 17 and 18 vertices, the 21 December runs without the apex rule reached 504 and 1,920 (CLM-0154). The apex rule did not improve on them.
+- At F = 9 the χ_f test rejected no move in the three nine-colour runs, out of 1,008,540 checks. A rejection would have been a biplanar graph with χ_f > 9, contrary to F9. This is a weak check of F9, because every state is a two-apex graph.
 
-**The positive control failed.** The first row searches a space that contains the hard-control core, which has 16 vertices, two universal vertices, ω = 7 and χ_f = 8. Still, every one of its 46 restarts stopped at 1 or more, and most stopped at exactly 1. So this mode does not reliably find a known zero one level down, and its nine-colour values say little about ten colours.
+### Second engine: the positive control passes
 
-**Comparison.** At nine colours on 17 and 18 vertices, the 21 December runs without the apex rule reached 504 and 1,920 (CLM-0154). The apex rule did not improve on them.
+[apex_anneal.cpp](src/apex_anneal.cpp) searches the same graphs with two changes.
+- **A move may break the join, at a price.** The energy is log(1 + T) + λ · (join edges missing), where T counts the partitions of R into k − 2 independent sets.
+- **The partitions are kept as a list**, as in `pa2`. Adding an edge filters the list, and removing one adds only the partitions that put its ends together. In the control run this gives about 1.5 million moves a second.
 
-**Fractional side.** At F = 9, the χ_f test rejected no move in the three nine-colour runs, out of 1,008,540 checks. A rejection there would have been a biplanar graph with χ_f > 9, contrary to F9. The engine does not save rejected states, so it would have been lost; none occurred. This is a weak check of F9: every state is a two-apex graph, the class the search was restricted to.
+The χ_f test runs only when T = 0. While T ≥ 1, R has a (k − 2)-colouring, so the bound holds anyway.
+
+**The control.** From random starts, find a 16-vertex K₂ ∨ R with χ(R) = 7, ω ≤ 7 and χ_f ≤ 8. The setting was λ = 0.7 and temperature 0.2 → 0.14, with 20 s per restart.
+
+| Seed | Restarts | Reached 0 |
+| ---: | ---: | ---: |
+| 21 | 20 | 16 |
+| 22 | 20 | 17 |
+| 23 | 20 | 15 |
+| 24 | 20 | 14 |
+| All | 80 | **62** |
+
+**The graphs found are exact.** [verify_apex.py](verify_apex.py) checked all 62. Each has two planar layers, two universal vertices, ω = 7, χ = 9 (with a drat-trim-checked proof that eight colours are not enough) and χ_f = 8 exactly.
+- One has the hard-control R. The other 61 fall into 17 further isomorphism classes, one of each stored in [hard-control/two-apex-16.json](hard-control/two-apex-16.json) (CLM-0166).
+- Sixteen of the 17 have 84 edges and one has 83. All 17 are 9-critical (checked by SAT, without proof logging).
+- In ten of them R has a universal vertex, so the graph is K₃ joined to a graph on 13 vertices. In the other seven it has none.
+- Nine of the 18 classes were found only once, so there are probably more.
+- They are eight-colour control graphs, not lower-bound evidence.
+
+**No smaller control was found.** At n = 15, ten restarts with ω ≤ 7 and ten with no limit on ω all ended at T = 1. This is a heuristic result.
+
+### The two-apex window at ten colours
+
+The window has n = 17 or 18 and k = 9, and one edge may lie outside both layers (J = 1). A zero would be a ten-chromatic graph with β ≤ 1. **No run reached one.** All runs are heuristic, with ten restarts of 60 s of processor time per seed.
+
+| n | χ_f and ω at most | λ | Temperature | Seeds | Restarts | Fewest partitions, by restart |
+| ---: | --- | ---: | --- | --- | ---: | --- |
+| 17 | 9 and 9 | 1 | 0.3 → 0.12 | 201, 301 | 20 | 144 (4 times), 156 (2 times), 162 (14 times) |
+| 17 | no limit | 2 | 0.35 → 0.12 | 202 | 10 | 189 to 1,941 |
+| 18 | 9 and 9 | 1 | 0.3 → 0.12 | 203 | 10 | 432, 486 (7 times), 684, 943 |
+| 18 | no limit | 2 | 0.35 → 0.12 | 204 | 10 | 720 to 6,780 |
+
+- "Fewest partitions" counts only states with the join complete.
+- The best 18-vertex state is the best 17-vertex kind plus a vertex of degree 6, which triples the count. That is padding, not new structure.
+- Every best state contains K₉ and has χ_f = 9.
+- With no limit on χ_f or ω, every restart settled at T = 0 with one join edge missing. Such a graph has β ≤ 2, as K₁₀ has, so it is nothing new.
+- Seeds 201 and 203 ran before a gap was closed: the engine did not save a zero it rejected for χ_f > 9. Seed 301 repeats the 17-vertex run with such zeros saved, and there were none with the join complete.
+
+**What was known already.** No biplanar graph lies in this window, by [CLOSED_WINDOWS.md](../m1-below-19/CLOSED_WINDOWS.md) (hand proof, unreviewed). So a zero could only have had β = 1 exactly.
 
 ## Reproduction
 
@@ -211,7 +259,11 @@ g++ -O3 -march=native -o pa2 src/pa2.cpp
 SW=4 ./pa2 17 9 40 31 0.25 0.05 15 out 0 0 99
 g++ -O3 -march=native -o frac_anneal src/frac_anneal.cpp
 ./frac_anneal 18 8 8 2400 101 0.8 0.12 40 out 7          # the hard-control run
-./frac_anneal 18 9 9 1800 402 0.8 0.12 60 out 7 0 3000000 2   # two apices, ten colours
+./frac_anneal 18 9 9 1800 402 0.8 0.12 60 out 7 0 3000000 2   # two apices, first engine, ten colours
+g++ -O3 -march=native -std=c++17 -o apex_anneal src/apex_anneal.cpp
+./apex_anneal 16 8 8 7 0 0.7 0.2 0.14 20 20 21 out             # two apices, positive control
+./apex_anneal 17 9 9 9 1 1 0.3 0.12 60 10 301 out              # two apices, ten colours, one extra edge
+python verify_apex.py 8 hard-control/two-apex-16.json --known hard-control/chi9-chif8-18-96.json --drat-trim PATH
 python verify_hard_control.py hard-control/chi9-chif8-18-96.json --drat-trim PATH --core
 ```
 

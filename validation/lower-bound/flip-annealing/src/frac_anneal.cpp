@@ -9,12 +9,17 @@
 // the colours, so a further move masks or unmasks a layer edge: U is the union minus the masked
 // edges, and the output lists only the unmasked edges of each layer.
 //
-// usage: frac_anneal n k F seconds seed Thi Tlo perRunSeconds outprefix [W] [maskPercent] [cap] [apices]
+// usage: frac_anneal n k F seconds seed Thi Tlo perRunSeconds outprefix [W] [maskPercent] [cap] [apices] [mode] [runs]
 //   W caps the clique number (99 for none); maskPercent is the share of mask moves (default 0);
 //   counts above cap (default 3000000) are treated as equal.
 //   apices=2 keeps vertices n-1 and n-2 adjacent to every other vertex of U: each run starts with
 //   vertex n-1 joined to all others in layer 0 and n-2 in layer 1, and a move that breaks this is
 //   rejected. Then U = K2 v R, and T_k(U) is the number of partitions of R into k-2 independent sets.
+//   mode measures success rates (default 0: stop at the first zero, clock time). In modes 1 and 2 a
+//   restart ends at its first zero, the zero is saved to outprefix-<restart>.txt and the search goes on
+//   to the next restart, up to runs restarts in all; time is processor time. Mode 1 runs the chi_f test
+//   at every move that adds an edge, as mode 0 does. Mode 2 runs it only when the new count is 0. For
+//   F = k both make the same decisions: a graph with a k-colouring has chi_f <= k. F >= 99 skips the test.
 #include <cstdio>
 #include <cstdlib>
 #include <cstdint>
@@ -22,6 +27,7 @@
 #include <cmath>
 #include <vector>
 #include <chrono>
+#include <ctime>
 #include <algorithm>
 #include <string>
 using namespace std;
@@ -99,26 +105,28 @@ int main(int argc,char**argv){
   if(argc<10){ fprintf(stderr,"usage: n k F seconds seed Thi Tlo per prefix [W]\n"); return 1; }
   int n=atoi(argv[1]),k=atoi(argv[2]); double F=atof(argv[3]),secs=atof(argv[4]); u64 seed=strtoull(argv[5],0,10); double Thi=atof(argv[6]),Tlo=atof(argv[7]),per=atof(argv[8]); string pre=argv[9]; int W=argc>10?atoi(argv[10]):99;
   int MP=argc>11?atoi(argv[11]):0; const u64 cap=argc>12?strtoull(argv[12],0,10):3000000ULL; int AP=argc>13?atoi(argv[13]):0;
+  const int mode=argc>14?atoi(argv[14]):0, maxRuns=argc>15?atoi(argv[15]):1<<30; const bool noTest=mode&&F>=99; string outcomes;
   const u64 ALL=n==64?~0ULL:(1ULL<<n)-1; long long apexRejects=0;
   Rng r(seed); static Tri T[2]; static int8_t cnt[MAXN][MAXN]; static bool mk[MAXN][MAXN]; u64 adj[MAXN]; Counter C; Frac FR;
-  auto t0=chrono::steady_clock::now(); auto el=[&]{return chrono::duration<double>(chrono::steady_clock::now()-t0).count();};
+  auto t0=chrono::steady_clock::now(); auto el=[&]{ if(mode){ timespec t; clock_gettime(CLOCK_PROCESS_CPUTIME_ID,&t); return t.tv_sec+1e-9*t.tv_nsec; } return chrono::duration<double>(chrono::steady_clock::now()-t0).count();};
   u64 best=~0ULL; int runs=0; long long evals=0, fracRejects=0; vector<u64> bests;
   auto inc=[&](int a,int b){ if(cnt[a][b]==0&&!mk[a][b]){ adj[a]|=1ULL<<b; adj[b]|=1ULL<<a; } cnt[a][b]++; cnt[b][a]=cnt[a][b]; };
   auto dec=[&](int a,int b){ cnt[a][b]--; cnt[b][a]=cnt[a][b]; if(cnt[a][b]==0){ adj[a]&=~(1ULL<<b); adj[b]&=~(1ULL<<a); } };
   auto setmask=[&](int a,int b,bool on){ mk[a][b]=mk[b][a]=on; if(cnt[a][b]>0){ if(on){ adj[a]&=~(1ULL<<b); adj[b]&=~(1ULL<<a); } else { adj[a]|=1ULL<<b; adj[b]|=1ULL<<a; } } };
-  while(el()<secs){ runs++;
+  auto save=[&](const string&fn){ FILE*g=fopen(fn.c_str(),"w"); int m=0; for(int i=0;i<n;i++) m+=__builtin_popcountll(adj[i]); fprintf(g,"%d %d %llu\n",n,m/2,(unsigned long long)best); for(int L=0;L<2;L++) for(int q=0;q<T[L].m;q++) if(!mk[T[L].eu[q]][T[L].ev[q]]) fprintf(g,"%d %d %d\n",L,T[L].eu[q],T[L].ev[q]); fclose(g); };
+  while(el()<secs&&runs<maxRuns){ runs++;
     for(int l=0;l<2;l++){ int x=AP?n-1-l:-1;
       if(AP){ vector<int> p; for(int v=0;v<n;v++) if(v!=x) p.push_back(v); for(int i=(int)p.size()-1;i>0;i--) swap(p[i],p[r.below(i+1)]); int m=p.size(); T[l].clear(n);
         for(int i=0;i<m;i++) T[l].addtri(x,p[i],p[(i+1)%m]); for(int i=1;i<=m-2;i++) T[l].addtri(p[0],p[i+1],p[i]); T[l].edges(); }
       else T[l].build(n,r);
       for(int i=0;i<30*n;i++){ int e=r.below(T[l].m); int a=T[l].eu[e],b=T[l].ev[e],c=T[l].apex[a][b],d=T[l].apex[b][a]; if(a==x||b==x||c==d||T[l].has(c,d)) continue; T[l].flip(e,a,b,c,d);} }
     memset(cnt,0,sizeof cnt); memset(mk,0,sizeof mk); for(int i=0;i<n;i++) adj[i]=0; for(int l=0;l<2;l++) for(int e=0;e<T[l].m;e++) inc(T[l].eu[e],T[l].ev[e]);
-    if(!FR.ok(n,adj,F)) { runs--; continue; }
+    if(!noTest&&!FR.ok(n,adj,F)) { runs--; continue; }
     if(W<99){ bool big=false; for(int v=0;v<n&&!big;v++) big=hasClique(adj,adj[v],W); if(big){ runs--; continue; } }
     u64 cur=C.count(n,k,adj,cap); u64 rb=cur; double rs=el(); double Tc=Thi; long long it=0;
     auto cliqueBad=[&](int c,int d)->bool{ return W<99 && hasClique(adj,adj[c]&adj[d],W-1); };
     // adds: the move adds an edge to U, so chi_f may rise and must be rechecked
-    auto accept=[&](bool removes,bool adds)->bool{ evals++; if(AP&&removes&&(((adj[n-1]|1ULL<<(n-1))!=ALL)||((adj[n-2]|1ULL<<(n-2))!=ALL))){ apexRejects++; return false; } double lim=(double)(cur+1)*exp(-Tc*log(r.unit()+1e-300))-1; u64 L=lim>cap?cap:(u64)lim; if(!removes) L=max(L,cur); u64 nw=C.count(n,k,adj,L); if(nw>L && cur<cap) return false; if(adds && !FR.ok(n,adj,F)){ fracRejects++; return false; } cur=nw; return true; };
+    auto accept=[&](bool removes,bool adds)->bool{ evals++; if(AP&&removes&&(((adj[n-1]|1ULL<<(n-1))!=ALL)||((adj[n-2]|1ULL<<(n-2))!=ALL))){ apexRejects++; return false; } double lim=(double)(cur+1)*exp(-Tc*log(r.unit()+1e-300))-1; u64 L=lim>cap?cap:(u64)lim; if(!removes) L=max(L,cur); u64 nw=C.count(n,k,adj,L); if(nw>L && cur<cap) return false; if(adds && !noTest && (mode!=2||nw==0) && !FR.ok(n,adj,F)){ fracRejects++; return false; } cur=nw; return true; };
     while(true){ if((it&63)==0){ double x=(el()-rs)/per; if(x>=1||el()>secs) break; Tc=Thi*pow(Tlo/Thi,x); } it++;
       u32 mv=r.below(100);
       if((int)mv>=100-MP){ // mask or unmask an edge of one layer
@@ -142,11 +150,13 @@ int main(int argc,char**argv){
         else { for(int e=0;e<t.m;e++) if(t.eu[e]==u||t.eu[e]==v||t.ev[e]==u||t.ev[e]==v) dec(P(t.eu[e]),P(t.ev[e])); for(int e=0;e<t.m;e++) if(t.eu[e]==u||t.eu[e]==v||t.ev[e]==u||t.ev[e]==v) inc(t.eu[e],t.ev[e]); continue; } }
       else { int l=r.next()>>63; Tri&t=T[l]; int e=r.below(t.m); int a=t.eu[e],b=t.ev[e],c=t.apex[a][b],d=t.apex[b][a]; if(t.has(c,d)) continue;
         bool rem=cnt[a][b]==1&&!mk[a][b], add=cnt[c][d]==0&&!mk[c][d]; dec(a,b); inc(c,d); if((rem||add) && ((add&&cliqueBad(c,d)) || !accept(rem,add))){ dec(c,d); inc(a,b); continue; } t.flip(e,a,b,c,d); }
-      if(cur<rb){ rb=cur; if(cur<best){ best=cur; string fn=pre+".txt"; FILE*g=fopen(fn.c_str(),"w"); int m=0; for(int i=0;i<n;i++) m+=__builtin_popcountll(adj[i]); fprintf(g,"%d %d %llu\n",n,m/2,(unsigned long long)best); for(int L=0;L<2;L++) for(int q=0;q<T[L].m;q++) if(!mk[T[L].eu[q]][T[L].ev[q]]) fprintf(g,"%d %d %d\n",L,T[L].eu[q],T[L].ev[q]); fclose(g); if(best==0) goto done; } }
+      if(cur<rb){ rb=cur; if(cur<best){ best=cur; save(pre+".txt"); if(best==0&&!mode) goto done; } if(cur==0&&mode){ save(pre+"-"+to_string(runs)+".txt"); break; } }
     }
-    bests.push_back(rb);
+    bests.push_back(rb); if(mode){ char b[64]; snprintf(b,sizeof b,"%s[%llu,%.1f]",outcomes.empty()?"":",",(unsigned long long)rb,el()-rs); outcomes+=b; }
   }
 done:
   sort(bests.begin(),bests.end());
-  printf("{\"n\":%d,\"k\":%d,\"F\":%g,\"W\":%d,\"mask_percent\":%d,\"apices\":%d,\"apex_rejects\":%lld,\"best\":%llu,\"runs\":%d,\"evals\":%lld,\"frac_calls\":%lld,\"frac_rejects\":%lld,\"set_overflows\":%lld,\"run_bests\":[",n,k,F,W,MP,AP,apexRejects,(unsigned long long)best,runs,evals,FR.calls,fracRejects,FR.overflow); for(size_t i=0;i<bests.size()&&i<12;i++) printf("%s%llu",i?",":"",(unsigned long long)bests[i]); printf("]}\n");
+  printf("{\"n\":%d,\"k\":%d,\"F\":%g,\"W\":%d,\"mask_percent\":%d,\"apices\":%d,\"apex_rejects\":%lld,\"best\":%llu,\"runs\":%d,\"evals\":%lld,\"frac_calls\":%lld,\"frac_rejects\":%lld,\"set_overflows\":%lld,\"run_bests\":[",n,k,F,W,MP,AP,apexRejects,(unsigned long long)best,runs,evals,FR.calls,fracRejects,FR.overflow); for(size_t i=0;i<bests.size()&&i<12;i++) printf("%s%llu",i?",":"",(unsigned long long)bests[i]);
+  if(mode) printf("],\"mode\":%d,\"seed\":%s,\"seconds\":%.0f,\"best_and_seconds_by_restart\":[%s",mode,argv[5],el(),outcomes.c_str());
+  printf("]}\n");
 }

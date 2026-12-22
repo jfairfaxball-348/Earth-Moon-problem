@@ -127,7 +127,7 @@ Exact χ_f, with rational certificates on both sides, was computed for 656 candi
 
 - **Consistent with F9.** 61% of the measured designs needed ten colours for fractional reasons, and none of them was biplanar.
 - **The gap mechanism is not missing.** 81 candidates have χ_f < 9, so their integrality gap exceeds one. They still failed on geometry.
-- **Search can now find a gap one level down.** On 22 Dec, a flip search with χ_f ≤ 8 imposed found a biplanar graph with χ = 9 and χ_f = 8 from random starts (CLM-0158). Its 9-critical core is K₂ ∨ R on 16 vertices. The engines of 16 Dec found only fractionally forced graphs at eight colours ([discovery report](../validation/lower-bound/discovery/2026-12-16-hard-control-and-pause/README.md)).
+- **Search can now find a gap one level down.** On 22 Dec, a flip search with χ_f ≤ 8 imposed found a biplanar graph with χ = 9 and χ_f = 8 from random starts (CLM-0158). Its 9-critical core is K₂ ∨ R on 16 vertices. A search restricted to K₂ ∨ R reached such a graph in 62 of 80 restarts and gave 17 more (CLM-0166); at ten colours, with one edge allowed outside both layers, it found none. The engines of 16 Dec found only fractionally forced graphs at eight colours ([discovery report](../validation/lower-bound/discovery/2026-12-16-hard-control-and-pause/README.md)).
 
 ### 3.5 The biplanar side is 9-flexible
 
