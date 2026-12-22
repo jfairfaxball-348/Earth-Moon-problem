@@ -1030,7 +1030,7 @@ Hand proof in upper-bound/delta-twelve/README.md, rechecked step by step in a se
 
 The graph validation/lower-bound/flip-annealing/hard-control/chi9-chif8-18-96.json is biplanar with 18 vertices, 96=6n-12 edges, omega=7, chi=9 and chi_f=8. Its 9-critical core is K2 v R with R 7-critical on 14 vertices and 55 edges, omega(R)=5, chi_f(R)=6; R is not a join. It was found from random starts by flip annealing with chi_f<=8 imposed (frac_anneal), so the hard control of CLM-0154 is passed. The 16-vertex core is smaller than every one of the 61 harvested seeds with chi_f<=8, the smallest of which have 20 vertices.
 
-verify_hard_control.py in the same folder checks the two planar layers, a 9-colouring, a Glucose DRAT proof of no 8-colouring with drat-trim, rational fractional colouring and fractional clique of weight 8, and with --core the criticality and the join structure (plain SAT without proofs, floating-point LP for chi_f(R)). An eight-colour control result, not lower-bound evidence.
+verify_hard_control.py in the same folder checks the two planar layers, a 9-colouring, a Glucose DRAT proof of no 8-colouring with drat-trim, rational fractional colouring and fractional clique of weight 8, and with --core the criticality and the join structure (plain SAT without proofs, floating-point LP for chi_f(R)). An eight-colour control result, not lower-bound evidence. A second graph with the same numbers, chi9-chif8-18-96b.json, passes the same checks; its 9-critical core is K1 v R on 17 vertices with 90=6n-12 edges, R 8-critical with omega(R)=6 and chi_f(R)=7. Such finds are rare: 1 of 400 restarts with the chi_f test and 0 of 200 without it (heuristic rates).
 
 ## CLM-0159 — COMPUTED_EXACT
 

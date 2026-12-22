@@ -9,7 +9,7 @@ Every biplanar graph lies in the union of two simple triangulations of the spher
 | Item | Status |
 | --- | --- |
 | The nine split certificates in [splits/](splits/), checked by [verify_splits.py](verify_splits.py) | **Exact.** Each one proves β(G) ≤ u for one route H candidate. |
-| The hard-control graph in [hard-control/](hard-control/), checked by [verify_hard_control.py](verify_hard_control.py) | **Exact.** A biplanar graph with χ = 9 and χ_f = 8 (CLM-0158). |
+| The two hard-control graphs on 18 vertices in [hard-control/](hard-control/), checked by [verify_hard_control.py](verify_hard_control.py) | **Exact.** Biplanar graphs with χ = 9 and χ_f = 8 (CLM-0158). |
 | The 17 two-apex graphs in [hard-control/two-apex-16.json](hard-control/two-apex-16.json), checked by [verify_apex.py](verify_apex.py) | **Exact.** Biplanar graphs K₂ ∨ R on 16 vertices with χ = 9 and χ_f = 8 (CLM-0166). |
 | Every other number below | **Heuristic.** These are the best values the annealers found, not proved optima. |
 
@@ -158,7 +158,7 @@ How the layers carry the join:
 **What it changes.**
 - On 21 December, the K₈-free runs found only fractionally forced zeros (χ_f = 17/2, at n = 14 and 15), and their best at n = 18 was 11. The K₇-free runs found none, and they could not have found this graph, which contains K₇s.
 - With χ_f ≤ 8 imposed, flip search reaches a genuine example from random starts. It did so once, in the restarts listed below.
-- How much the χ_f test contributed is unclear. In the successful run it rejected 56 of the 359,317 moves it checked, so it rarely bound. The engine also differs from 21 December's.
+- The χ_f test rarely binds: in the successful run it rejected 56 of the 359,317 moves it checked. [What it contributes](#success-rates-with-and-without-the-χ_f-test) was measured afterwards.
 - It is smaller than the hand-built 20/98 (ω = 7) and 21/99 (ω = 8) controls. A later search of joins K₂ ∨ R on 15 vertices found no smaller one ([below](#second-engine-the-positive-control-passes)); that is a heuristic result.
 - It is not lower-bound evidence. Nine-chromatic biplanar graphs are known.
 
@@ -179,6 +179,24 @@ How the layers carry the join:
 - The two runs with mask moves did worse than the runs without.
 - The successful run's eight other restarts ended at 6, 8, 8, 8, 8, 8, 12 and 12.
 - Four runs at nine colours with F = 9, n = 20 to 24, never reached a state with fewer partitions than their count cap (3,000,000 or 200,000) in 4 to 15 minutes. They were stopped.
+
+### Success rates with and without the χ_f test
+
+The successful setting (n = 18, k = 8, ω ≤ 7, Thi 0.8, Tlo 0.12) was run again with seeds 601 to 620, ten restarts of 40 s of processor time per seed. A restart ends at its first zero. It succeeds if that zero has χ_f ≤ 8. The rates are heuristic measurements; the classification of the zeros is exact (rational certificates for χ_f, SAT for χ).
+
+| χ_f ≤ 8 imposed | Restarts | Zeros | χ_f of the zeros | Successes | Median of the fewest partitions |
+| --- | ---: | ---: | --- | ---: | ---: |
+| at every step (F = 8, mode 1) | 200 | 1 | 8 | **1** (seed 615, sixth restart) | 8 |
+| only when the count reaches 0 (F = 8, mode 2) | 200 | 0 | – | **0** | 8 |
+| never (F = 99) | 200 | 52, in 19 of the 20 seeds | 17/2 (42 times), 25/3 (4), 33/4 (6) | **0** | 6 |
+
+- **Without the test, the search finds nine-chromatic graphs easily, but all 52 are fractionally forced.** It never found a hard control.
+- **With the test, success stays rare**: 1 restart in 400 over the first two rows, which make the same decisions and differ only in speed. The 95% interval is 0.01% to 1.4% of restarts. The earlier runs of this setting had 1 success in 39 restarts.
+- **So the test is not shown to raise the success rate.** One success against none is no difference. What it does is remove the easy zeros that end the other runs.
+- The first row checked χ_f 8,152,571 times and rejected 12,645 moves. The second checked it 8,333 times and rejected 8,133.
+- The [two-apex engine](#second-engine-the-positive-control-passes) is far better at this: 62 zeros in 80 restarts of 20 s, all with χ_f = 8.
+
+**A second control graph.** The success of seed 615 is [hard-control/chi9-chif8-18-96b.json](hard-control/chi9-chif8-18-96b.json). It is not isomorphic to the first graph, and the same checks pass: two planar layers with 48 edges each, ω = 7, χ = 9 with a drat-trim-checked proof, χ_f = 8 exactly. Its 9-critical core has 17 vertices and 90 = 6·17 − 12 edges, and it is K₁ ∨ R. Here R is 8-critical on 16 vertices with 74 edges, ω(R) = 6 and χ_f(R) = 7. R is 6-connected and has no universal vertex, so this core has one universal vertex where the first graph's core has two.
 
 ## Two apices (22 December)
 
@@ -236,15 +254,15 @@ The window has n = 17 or 18 and k = 9, and one edge may lie outside both layers 
 | n | χ_f and ω at most | λ | Temperature | Seeds | Restarts | Fewest partitions, by restart |
 | ---: | --- | ---: | --- | --- | ---: | --- |
 | 17 | 9 and 9 | 1 | 0.3 → 0.12 | 201, 301 | 20 | 144 (4 times), 156 (2 times), 162 (14 times) |
-| 17 | no limit | 2 | 0.35 → 0.12 | 202 | 10 | 189 to 1,941 |
-| 18 | 9 and 9 | 1 | 0.3 → 0.12 | 203 | 10 | 432, 486 (7 times), 684, 943 |
-| 18 | no limit | 2 | 0.35 → 0.12 | 204 | 10 | 720 to 6,780 |
+| 17 | no limit | 2 | 0.35 → 0.12 | 202, 303 | 20 | 189 to 1,941 |
+| 18 | 9 and 9 | 1 | 0.3 → 0.12 | 203, 302 | 20 | 432, 468, 486 (10 times), 513 (2 times), 522, 540, 552, 572, 684, 943 |
+| 18 | no limit | 2 | 0.35 → 0.12 | 204, 304 | 20 | 540 to 6,780 |
 
 - "Fewest partitions" counts only states with the join complete.
 - The best 18-vertex state is the best 17-vertex kind plus a vertex of degree 6, which triples the count. That is padding, not new structure.
 - Every best state contains K₉ and has χ_f = 9.
 - With no limit on χ_f or ω, every restart settled at T = 0 with one join edge missing. Such a graph has β ≤ 2, as K₁₀ has, so it is nothing new.
-- Seeds 201 and 203 ran before a gap was closed: the engine did not save a zero it rejected for χ_f > 9. Seed 301 repeats the 17-vertex run with such zeros saved, and there were none with the join complete.
+- Seeds 201 and 203 ran before a gap was closed: the engine did not save a zero it rejected for χ_f > 9. Seeds 301 and 302 repeat those two runs with such zeros saved, and there were none with the join complete.
 
 **What was known already.** No biplanar graph lies in this window, by [CLOSED_WINDOWS.md](../m1-below-19/CLOSED_WINDOWS.md) (hand proof, unreviewed). So a zero could only have had β = 1 exactly.
 
@@ -260,11 +278,13 @@ SW=4 ./pa2 17 9 40 31 0.25 0.05 15 out 0 0 99
 g++ -O3 -march=native -o frac_anneal src/frac_anneal.cpp
 ./frac_anneal 18 8 8 2400 101 0.8 0.12 40 out 7          # the hard-control run
 ./frac_anneal 18 9 9 1800 402 0.8 0.12 60 out 7 0 3000000 2   # two apices, first engine, ten colours
+./frac_anneal 18 8 8 1e9 615 0.8 0.12 40 out 7 0 3000000 0 1 10   # success rates: F = 8 with the test, 99 without
 g++ -O3 -march=native -std=c++17 -o apex_anneal src/apex_anneal.cpp
 ./apex_anneal 16 8 8 7 0 0.7 0.2 0.14 20 20 21 out             # two apices, positive control
 ./apex_anneal 17 9 9 9 1 1 0.3 0.12 60 10 301 out              # two apices, ten colours, one extra edge
 python verify_apex.py 8 hard-control/two-apex-16.json --known hard-control/chi9-chif8-18-96.json --drat-trim PATH
 python verify_hard_control.py hard-control/chi9-chif8-18-96.json --drat-trim PATH --core
+python verify_hard_control.py hard-control/chi9-chif8-18-96b.json --drat-trim PATH --core
 ```
 
 The hard-control run is seeded and deterministic in its moves. Its stopping time depends on the clock, so a replay on other hardware may follow a different path.
