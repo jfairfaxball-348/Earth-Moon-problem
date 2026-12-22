@@ -70,7 +70,7 @@ class Mould(unittest.TestCase):
             self.assertEqual(found, same)
 
     def test_hits_are_two_triangulations_needing_nine(self):
-        out = subprocess.run([self.exe, "13", "8", "1", "20", "0.3", "0", "2"], check=True, capture_output=True, text=True).stdout
+        out = subprocess.run([self.exe, "run", "n=13", "k=8", "seconds=20", "temp=0.3", "hits=2"], check=True, capture_output=True, text=True).stdout
         hits = [r for r in map(json.loads, out.splitlines()) if r["kind"] == "hit"]
         self.assertEqual(len(hits), 2)
         for row in hits:
