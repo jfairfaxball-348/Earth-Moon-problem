@@ -1004,7 +1004,7 @@ validation/lower-bound/flip-annealing/splits and verify_splits.py (networkx plan
 
 ## CLM-0154 — HEURISTIC
 
-Flip annealing over labelled pairs of sphere triangulations found no ten-chromatic biplanar graph and no M1 witness. Best values found: beta>=2 for all 102 structured ten-chromatic graphs tried and for 20 graphs K1 v H with H a nine-chromatic biplanar core; fewest 9-colour partitions of a biplanar graph 2,3,5,6,7,21,63,189,504,1920 for n=9..18 (n=13: K5 v complement of the Wagner graph, then padding by degree-6 vertices); with a K7 cap at eight colours no nine-chromatic graph was found for n<=18, so the hard control (chi=9 with chi_f<=8) was not passed (it was passed on 22 December, CLM-0158).
+Flip annealing over labelled pairs of sphere triangulations found no ten-chromatic biplanar graph and no M1 witness. Best values found: beta>=2 for all 102 structured ten-chromatic graphs tried and for 20 graphs K1 v H with H a nine-chromatic biplanar core; fewest 9-colour partitions of a biplanar graph 2,3,5,6,7,21,63,189,504,1920 for n=9..18 (n=13: K5 v complement of the Wagner graph, then padding by degree-6 vertices); with a K7 cap at eight colours no nine-chromatic graph was found for n<=18, so the hard control (chi=9 with chi_f<=8) was not passed (it was passed on 22 December, CLM-0158). On 22 December, runs keeping two vertices universal reached 720 (n=17) and 2,676 (n=18) at nine colours. Their positive control at eight colours on 16 vertices did not reach 0.
 
 validation/lower-bound/flip-annealing/README.md; sources in its src/. Best-found values, not optima; calibration cases listed there.
 
@@ -1030,4 +1030,4 @@ Hand proof in upper-bound/delta-twelve/README.md, not reviewed by anyone else. I
 
 The graph validation/lower-bound/flip-annealing/hard-control/chi9-chif8-18-96.json is biplanar with 18 vertices, 96=6n-12 edges, omega=7, chi=9 and chi_f=8. Its 9-critical core is K2 v R with R 7-critical on 14 vertices and 55 edges, omega(R)=5, chi_f(R)=6; R is not a join. It was found from random starts by flip annealing with chi_f<=8 imposed (frac_anneal), so the hard control of CLM-0154 is passed. The 16-vertex core is smaller than every one of the 61 harvested seeds with chi_f<=8, the smallest of which have 20 vertices.
 
-verify_hard_control.py in the same folder checks the two planar layers, a 9-colouring, a Glucose DRAT proof of no 8-colouring with drat-trim, rational fractional colouring and fractional clique of weight 8, and with --core the criticality and the join structure. An eight-colour control result, not lower-bound evidence.
+verify_hard_control.py in the same folder checks the two planar layers, a 9-colouring, a Glucose DRAT proof of no 8-colouring with drat-trim, rational fractional colouring and fractional clique of weight 8, and with --core the criticality and the join structure (plain SAT without proofs, floating-point LP for chi_f(R)). An eight-colour control result, not lower-bound evidence.

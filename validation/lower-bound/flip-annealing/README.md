@@ -136,7 +136,9 @@ The hard control asks a search from random starts for a biplanar graph with χ =
 - there is a 9-colouring, and the 8-colouring CNF is unsatisfiable, with a Glucose DRAT proof checked by drat-trim;
 - χ_f = 8: a rational fractional colouring and a rational fractional clique, each of weight 8, are checked exactly.
 
-**Structure.** The graph is not 9-critical. Its 9-critical core has 16 vertices and 84 = 6·16 − 12 edges, so the core alone is two triangulations. It is K₂ ∨ R:
+**Structure.** These facts describe the graph and carry no weight in the result. `--core` checks them with plain SAT calls (no proof logging) and a floating-point LP for χ_f(R).
+
+The graph is not 9-critical. Its 9-critical core has 16 vertices and 84 = 6·16 − 12 edges, so the core alone is two triangulations. It is K₂ ∨ R:
 - two universal vertices over a 7-critical graph R with 14 vertices and 55 edges;
 - ω(R) = 5 and χ_f(R) = 6;
 - R is 6-connected, so it is not a Hajós join;
@@ -164,14 +166,39 @@ How the layers carry the join:
 | Seed | n | ω at most | Mask moves | Restart | Time | Best |
 | ---: | ---: | ---: | ---: | ---: | --- | ---: |
 | 101 | 18 | 7 | none | 40 s | 6 min, stopped at 0 on the ninth restart | **0** |
+| 302 | 18 | 7 | none | 60 s | 30 min, 30 restarts | 4 |
 | 102 | 20 | 7 | none | 40 s | 9 min, stopped by hand | 28 |
 | 104 | 20 | no cap | none | 40 s | 9 min, stopped by hand | 12 |
 | 105 | 20 | 7 | 6% | 40 s | 10 min, stopped by hand | 1,798 |
 | 106 | 18 | 6 | 6% | 40 s | 5 min, stopped by hand | 50,405 |
 | 103 | 22 | 7 | none | 40 s | stopped by hand before any state was recorded | — |
+| 301 | 20 | 6 | none | 60 s | 30 min, 30 restarts | 4,027 |
 
+- The successful setting was run twice. Seed 302 never reached 0, and 9 of its 12 best restarts ended at 4. So 1 restart in 39 reached 0.
 - The two runs with mask moves did worse than the runs without.
 - The successful run's eight other restarts ended at 6, 8, 8, 8, 8, 8, 12 and 12.
+- Four runs at nine colours with F = 9, n = 20 to 24, never reached a state with fewer partitions than their count cap (3,000,000 or 200,000) in 4 to 15 minutes. They were stopped.
+
+## Two apices (22 December)
+
+**Mode.** `frac_anneal` with `apices = 2` keeps vertices n − 1 and n − 2 adjacent to every other vertex. Each state is then K₂ ∨ R, and T_k counts the partitions of R into k − 2 independent sets. At k = 9, a zero would be a biplanar K₂ ∨ H with χ(H) ≥ 8, the shape CLM-0139 allows, and would prove χ₂ ≥ 10.
+
+**Runs (heuristic).** All use F = k, Thi 0.8 and Tlo 0.12, with no mask moves.
+
+| Seeds | n | k | ω at most | Restarts | Best | R in the best state |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 501, 502, 503 | 16 | 8 | 7 | 46 | 1 | Three different graphs, none isomorphic to the hard-control R. Each has 55 = 4h − 1 edges, ω = 5 and χ_f = 6, and exactly one 6-colouring up to the names of the colours. |
+| 401 | 17 | 9 | 8 | 30 | 720 | 59 = 4h − 1 edges, ω = 6, χ_f = 13/2 |
+| 402 | 18 | 9 | 7 | 30 | 9,258 | 63 = 4h − 1 edges, ω = 5, χ_f = 6 |
+| 403 | 18 | 9 | 8 | 20 | 2,676 | 63 = 4h − 1 edges, ω = 6, χ_f = 13/2 |
+
+The χ_f values in the last column come from a floating-point LP.
+
+**The positive control failed.** The first row searches a space that contains the hard-control core, which has 16 vertices, two universal vertices, ω = 7 and χ_f = 8. Still, every one of its 46 restarts stopped at 1 or more, and most stopped at exactly 1. So this mode does not reliably find a known zero one level down, and its nine-colour values say little about ten colours.
+
+**Comparison.** At nine colours on 17 and 18 vertices, the 21 December runs without the apex rule reached 504 and 1,920 (CLM-0154). The apex rule did not improve on them.
+
+**Fractional side.** At F = 9, the χ_f test rejected no move in the three nine-colour runs, out of 1,008,540 checks. A rejection there would have been a biplanar graph with χ_f > 9, contrary to F9. The engine does not save rejected states, so it would have been lost; none occurred. This is a weak check of F9: every state is a two-apex graph, the class the search was restricted to.
 
 ## Reproduction
 
