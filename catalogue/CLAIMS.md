@@ -1067,3 +1067,9 @@ The implication is elementary: delete maximal independent sets one at a time. Th
 If K8 is split into two planar layers, no face of either layer has seven of its vertices. So in a biplanar graph, a component of one layer minus a K8 is adjacent in that layer to at most six vertices of the K8. The merge rules of the Delta=12 note do not settle every lone K8: a biplanar graph with 60 vertices and maximum degree 12 has a K8 with all degrees 12 where, in the given split, no two identifications are possible at any one vertex of the K8.
 
 upper-bound/delta-twelve/README.md#the-smallest-configuration-the-rules-cannot-handle, lone-k8-example.json and check_lone_k8.py. The first statement is checked by 330 triangulated heptagons and again on all 1104 splits of K8. The example's 7520 pairs are tested by planarity. It is 8-colourable, so it limits the method only and says nothing about whether lone K8s occur.
+
+## CLM-0165 — PROGRAMME_PROVED
+
+Every biplanar graph on at most 18 vertices is 9-colourable. So a 10-chromatic biplanar graph has at least 19 vertices. This replaces the 17 of CLM-0024 and settles the windows of CLM-0142 on at most 18 vertices for biplanar joins.
+
+Hand proof in validation/lower-bound/m1-below-19/CLOSED_WINDOWS.md, unreviewed. Conditional on the Gallai join theorem (SRC-0027) and the Kostochka-Yancey bound (SRC-0011), both used as stated, and on CLM-0022. An edge count around an independent triple of the core F leaves two shapes, and both are coloured by hand and by finite checks (close_windows.py). With independence number 2, four graphs on 17 vertices are left. K1 v F is not biplanar for each of them, by the repository solver with drat-trim-checked proofs. The bounds 9<=chi_2<=12 do not change, and graphs that are one edge from biplanar are not covered.

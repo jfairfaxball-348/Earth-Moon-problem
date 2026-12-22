@@ -11,7 +11,7 @@ Four computations are new here, and all can be replayed:
 - [nine-flexibility](../validation/lower-bound/nine-flexibility/) shows that no known biplanar graph is one edge short of needing ten colours;
 - [corpus-profile](../validation/lower-bound/corpus-profile/) tabulates every candidate;
 - [route-c](../validation/lower-bound/route-c/) tests small graphs against the new reduction of §5;
-- [m1-below-19](../validation/lower-bound/m1-below-19/) settles milestone M1 on at most 18 vertices, except for three windows of non-Ore critical graphs (§5).
+- [m1-below-19](../validation/lower-bound/m1-below-19/) settles milestone M1 on at most 18 vertices, except for three windows of non-Ore critical graphs (§5). Since 22 December it also shows that no biplanar graph on at most 18 vertices needs ten colours.
 
 ## 1. The form of any proof
 
@@ -51,7 +51,7 @@ Milestone M1 has a planar analogue that holds at the top colour count. The two h
 | e ≥ (44n − 35)/9 | Kostochka–Yancey | [literature](../shared/LITERATURE.md) |
 | Clique number at most 8 | K₉ has thickness three | [master findings](../shared/MASTER_FINDINGS.md) |
 | Independence number at least 3 | Szeider 2026, source-stated | [master findings](../shared/MASTER_FINDINGS.md) |
-| At least 17 vertices | Source-stated (CLM-0024) | [claims](../catalogue/CLAIMS.md) |
+| At least 19 vertices | Hand proof with computer checks (CLM-0165), unreviewed, conditional on Kostochka–Yancey; 17 was source-stated (CLM-0024) | [m1-below-19](../validation/lower-bound/m1-below-19/CLOSED_WINDOWS.md) |
 | A join K_a ∨ H only for a ≤ 3. For a = 3 the order h is at most 16. Apex budgets: e(H) ≤ 5h − 6, 4h − 1 and 3h + 3 for a = 1, 2, 3 | CLM-0139, conditional on Kostochka–Yancey | [claims](../catalogue/CLAIMS.md) |
 | Any Hajós construction from K₁₀ uses at least eleven binary joins and 26 identifications | Computer-assisted, Agent C | [master findings](../shared/MASTER_FINDINGS.md) |
 | For every K₈ Q, no vertex set outside Q that is connected in one layer may reach all of Q, in the sense of the K₉-contraction lemma | Proved; built into the solver | [solver guide](../tools/EARTH_MOON_SOLVER.md#how-the-checks-work) |
@@ -205,6 +205,8 @@ These are the windows CLM-0142 already lists as unresolved for biplanar joins, w
 
 What remains below 19 vertices is the rest of those two partial windows and three windows not yet searched: 7-critical on 15 vertices, 8-critical on 16 and 9-critical on 17.
 
+**No witness lies in these windows** ([CLOSED_WINDOWS.md](../validation/lower-bound/m1-below-19/CLOSED_WINDOWS.md), 22 December, unreviewed). If β(G) = 0 then G has no K₉, so F has no K_{9−a}. Counting edges around an independent triple of F then leaves two shapes, and both can be coloured. If F has no independent triple, only four graphs are left, and none of their joins is biplanar. So the windows matter only for β(G) = 1.
+
 **Two facts for finishing the windows.**
 - **In both remaining a = 3 windows, a deletion would be Euler-tight.** At |F| = 14 the only edge count is 46, and K₃ ∨ F has 91 = 6·17 − 11 edges. At |F| = 15 the only count is 49, and it has 97 = 6·18 − 11. So any M1 example there is the union of two triangulations, one per layer. The same holds at the top edge count of every other window: e(F) = 60 at a = 2, |F| = 15; 64 at a = 2, |F| = 16; 80 at a = 1. The geometric test is then the easy part, since the solver's full-layers rule applies to tight graphs. What is left is enumerating F.
 - **Independence number.** A k-critical F on n ≥ 2k vertices has α(F) ≥ 3.
@@ -282,7 +284,7 @@ A topological witness would need nonzero ℤ₂-homology of N(G) in some dimensi
 
 1. **Aim at M1 first, not at full witnesses.** A forcing design can only work if some biplanar subgraph of it already has a 9-forced pair. Test that first, using the Kempe fingerprint or the 9-colourability of H + uv, before any geometry.
 2. **Within M1, try route A with K₈-light cores.** Then route C, whose class is small and concrete; settle first whether it reaches seven colours. Route F's first test is done and found nothing to build on (§5); any new design should pass its homology screen before geometry is tried.
-3. **Finish the small windows** (§5, M1 on at most 18 vertices). Below 19 vertices this is the only place either M1 or a witness can occur. The 13-vertex window is closed. The 14- and 15-vertex searches ran for 30 minutes each. The larger windows need a stronger search, such as SAT modulo symmetries or a generator built on Gallai's low-vertex structure, because the balanced-partition cuts alone grow past 10⁷.
+3. **Finish the small windows** (§5, M1 on at most 18 vertices). Below 19 vertices this is the only place M1 can occur; a witness cannot (CLM-0165). The 13-vertex window is closed. The 14- and 15-vertex searches ran for 30 minutes each. The larger windows need a stronger search, such as SAT modulo symmetries or a generator built on Gallai's low-vertex structure, because the balanced-partition cuts alone grow past 10⁷.
 4. **Find a new K₈-free design.** Route H is closed: all nine of its graphs failed, each on an induced piece of at most 43 vertices. So test small induced pieces first, before any long split search. The rules for K₄ ∨ K₂,₂,₂ gadgets ([route-h](../validation/lower-bound/route-h/README.md#hub-triangles)) reject any design with three of them on one hub triangle, and many with overlapping triangles.
 5. **Stop generating K₈-based or fractionally certified designs** (χ_f > 9). Together they are 99% of the corpus, and the walls in §4 explain their failure.
 

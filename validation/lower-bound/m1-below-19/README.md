@@ -2,6 +2,8 @@
 
 *17 December 2026. Evidence for §5 of [lower-bound/PROOF_MAP.md](../../../lower-bound/PROOF_MAP.md). This does not raise the lower bound: 9 ≤ χ₂ ≤ 12 stands.*
 
+**Update, 22 December 2026.** [CLOSED_WINDOWS.md](CLOSED_WINDOWS.md) proves that every biplanar graph on at most 18 vertices is 9-colourable (hand proof with computer checks, unreviewed). So the windows below contain no graph with β(G) = 0. They remain open only for β(G) = 1.
+
 Milestone M1 asks for a 10-chromatic graph G with β(G) ≤ 1, meaning one edge deletion leaves a biplanar graph. Any proof of χ₂ ≥ 10 passes through it. This folder settles every small case of M1 except a few families of non-Ore critical graphs. It closes one of those families completely and tests every graph found in two others.
 
 ## Result
