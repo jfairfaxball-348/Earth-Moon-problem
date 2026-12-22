@@ -19,7 +19,7 @@ For target k, a smallest non-k-colourable biplanar graph can be taken (k+1)-crit
 
 New research records live in each agent's directory. Record only substantive mathematical progress, not mandatory session paperwork. Shared code and legacy evidence remain at their established paths. No new computation is launched by this document.
 
-A short note, [a K₈ of low vertices is reducible](low-k8/README.md) (21 Dec), shows that a minimum counterexample has no K₈ made of degree-k vertices. A second note, [Δ = 12: two K₈s never share seven vertices](delta-twelve/README.md) (22 Dec), removes the seven-overlap pairs from the Δ = 12 case. Lone K₈s and pairs sharing three vertices remain.
+A short note, [a K₈ of low vertices is reducible](low-k8/README.md) (21 Dec), shows that a minimum counterexample has no K₈ made of degree-k vertices. A second note, [Δ = 12: two K₈s never meet](delta-twelve/README.md) (22 Dec), removes the pairs that share seven or three vertices from the Δ = 12 case. Lone K₈s remain.
 
 See also the [two-ring colouring investigation](two-ring-colouring/README.md) for the order-bound drafts, reversible recolouring arguments, examples and finite checks.
 

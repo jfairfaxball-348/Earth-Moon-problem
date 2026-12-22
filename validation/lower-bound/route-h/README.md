@@ -130,7 +130,7 @@ All these formulas are unsatisfiable:
 
 | Graph | Hub triangles of the gadgets used | Vertices, edges | Clauses | Cuts |
 | --- | --- | --- | --- | --- |
-| three gadgets alone (the theorem) | 012, three times | 24, 120 | 2,088 | 1 |
+| three gadgets alone (the theorem) | 012, three times | 24, 120 | 2,004 | 1 |
 | 1455 | 024, three times | 24, 127 | 2,200 | 1 |
 | 1456 | 012, three times | 24, 123 | 2,088 | 1 |
 | 1457 | 125, 124, 135, 134 | 33, 174 | 6,603 | 11 |
@@ -163,7 +163,7 @@ Vertices 0–11 of 0901 induce K₃ ∨ C₄ ∨ C₅, which has 12 vertices and
 - [centre_0901.cpp](centre_0901.cpp) lists the 7,595 triangulations on 12 vertices by edge flips. For each one it tries every five-cycle and pair of edges in the complement, 62,798,481 planarity tests in all. It skips only choices that leave a vertex with fewer than two edges, because no planar graph with 12 vertices and 29 edges has one. The second layer is never planar.
 - [centre_0901.py](centre_0901.py) uses a different method for the second step. It checks that the list holds 7,595 pairwise non-isomorphic triangulations, which is the known number. For each one a SAT solver chooses the seven edges, and Kuratowski cuts reject the choice. NetworkX checks every cut, 1,078,167 in all. No choice survives for any triangulation.
 - *Positive control.* If one more edge may be dropped, the same program finds a planar second layer for 11 of 102 sampled triangulations. So K₃ ∨ C₄ ∨ C₅ minus some edge is biplanar, and the method can find splits.
-- *No DRAT proof.* Direct attempts to refute the 12-vertex graph with Kuratowski cuts alone gave no verdict (121,000 cuts in 46 minutes for the longest).
+- *No DRAT proof.* Direct attempts to refute the 12-vertex graph with Kuratowski cuts alone gave no verdict (129,140 cuts in 90 minutes for the longest).
 
 ## What they have in common
 
@@ -241,12 +241,12 @@ That is the pattern behind the only two K₈-free graphs the solver has refuted,
 | Graph | Models tried | Kuratowski cuts | Two-branch cuts | Three-branch cuts | Verdict |
 | --- | --- | --- | --- | --- | --- |
 | 0665 | 2,865 | 11,456 | 91,648 | 14,011 | UNKNOWN |
-| 0901 | | | | | still running |
+| 0901 | 937 | 3,744 | 29,952 | 6,373 | UNKNOWN |
 | 1455 | 1,860 | 7,436 | 59,488 | 9,057 | UNKNOWN |
 | 1456 | 2,096 | 8,380 | 67,040 | 7,351 | UNKNOWN |
-| 1457 | | | | | still running |
-| 1458 | | | | | still running |
-| 1459 | | | | | still running |
+| 1457 | 1,586 | 6,340 | 50,720 | 15,560 | UNKNOWN |
+| 1458 | 520 | 2,076 | 16,608 | 9,509 | UNKNOWN |
+| 1459 | 457 | 1,824 | 14,592 | 10,401 | UNKNOWN |
 
 The hub-triangle rules and the enumeration above decided the seven instead.
 

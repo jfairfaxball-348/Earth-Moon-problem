@@ -1,6 +1,6 @@
-# Δ = 12: two K₈s never share seven vertices
+# Δ = 12: two K₈s never meet
 
-*22 December 2026. Upper-bound note. The proofs are by hand. A second session [rechecked them](#review-22-december-2026) and found no error; they have had no outside review. One small fact is computer-checked, by three independent methods. The Δ = 12 case is not closed, and the bounds do not change: 9 ≤ χ₂ ≤ 12 stands.*
+*22 December 2026. Upper-bound note. The proofs are by hand, with two computer-checked facts: K₁₀ minus a triangle is not biplanar (three independent methods), and a table of word crossings (two programs). A second session [rechecked](#review-22-december-2026) Theorem 1 and Lemmas 1–3 and found no error. **Theorem 2 is newer and nobody has rechecked it.** Nothing here has had outside review. The Δ = 12 case is not closed, and the bounds do not change: 9 ≤ χ₂ ≤ 12 stands.*
 
 ## Summary
 
@@ -11,11 +11,11 @@ Take a smallest biplanar graph G that is not 11-colourable, and suppose Δ(G) = 
 
 This note proves the following.
 1. **Theorem 1.** Two K₈s never share seven vertices: G has no K₉ − e. The proof holds for every k from 8 to 11, provided the nine vertices have degree at most k + 1.
-2. **Lemma 2.** In a K₈ that contains a degree-11 vertex q₀, no outside neighbour of q₀ is adjacent to another vertex of the K₈.
-3. **Lemma 3.** In a pair of K₈s sharing three vertices, three kinds of identification are impossible.
-4. **Merge rules** (last section): conditions on a few vertex identifications that would rule out a lone K₈. They are sufficient conditions only.
+2. **Theorem 2.** Two K₈s never share three vertices. So the K₈s of G are pairwise disjoint.
+3. **Lemma 2.** In a K₈ that contains a degree-11 vertex q₀, no outside neighbour of q₀ is adjacent to another vertex of the K₈.
+4. **Merge rules** (Section 5): conditions on a few vertex identifications that would rule out a lone K₈. They are sufficient conditions only.
 
-What is still open: lone K₈s, and pairs of K₈s that share three vertices.
+What is still open: lone K₈s.
 
 The tool throughout is the same. Delete a set R, identify an outside vertex with a vertex of R that it cannot reach in either layer, and colour the smaller graph. Szeider used this for a K₈ (property (iv) of [SRC-0074](../../catalogue/SOURCES.md)). The [low-K₈ note](../low-k8/README.md#the-identification-step) repeats his proof. The new point is to apply it to R = K₉ − e, where every outside colouring is rigid.
 
@@ -104,12 +104,15 @@ Moreover, for each such neighbour s, J has a colouring of type (a, q₀) in whic
 
 So if such an s′ exists, both failure types occur. A single biplanar graph in which both identifications, s ~ x and s′ ~ x′, are made would give a colouring of neither type, and so a contradiction. That is the first merge rule below.
 
-## 4. Pairs of K₈s that share three vertices
+<a id="theorem-2"></a>
+## 4. Theorem 2: no two K₈s share three vertices
 
-Agent 4 (§2–§3) proved the following for a pair of K₈s A ∪ C and B ∪ C with |C| = 3. Here R = A ∪ B ∪ C has 13 vertices, and there are no edges between A and B. In every colouring of J = G − R:
+Take a pair of K₈s A ∪ C and B ∪ C with |C| = 3. Here R = A ∪ B ∪ C has 13 vertices and 53 edges, and there are no edges between A and B. Put J = G − R. Agent 4 (§2, §3 and §5) proved the following for every colouring of J:
 - every a ∈ A has the palette U_A, and every b ∈ B has the palette U_B;
-- U_A and U_B are disjoint sets of 5 colours, each seen with no repeats;
-- C has no outside neighbours, and no outside vertex meets both A and B.
+- U_A and U_B are disjoint sets of 5 colours, each seen with no repeats. Call the eleventh colour e;
+- C has no outside neighbours, and no outside vertex meets both A and B;
+- an outside neighbour of R has at most two neighbours in R. If it has two, it has exactly ten neighbours in J, one in each other colour;
+- an outside neighbour of A and an outside neighbour of B are not adjacent if both have two neighbours in R. (Otherwise swapping their two colours changes the palettes of two vertices of A but not of the other three.)
 
 Call an outside neighbour of A an *A-site*, and similarly for B.
 
@@ -123,9 +126,96 @@ Call an outside neighbour of A an *A-site*, and similarly for B.
 2. Identifying s and t would give a smaller biplanar graph, hence a colouring of J with φ(s) = φ(t). But φ(s) ∈ U_A, φ(t) ∈ U_B, and the two sets are disjoint. Agent 4 already proves this (§6).
 3. Identifying s and s′ would repeat a colour among the five outside neighbours of that vertex. ∎
 
-Two vertices in different components of Lᵢ − R, or on a common face of it, can be identified within layer i. So each pair in items 2 and 3 lies, in at least one layer, in a single component of Lᵢ − R and on no common face of it. Two vertices joined in Lᵢ to the same component of Lᵢ[R] do share a face of Lᵢ − R, the one that contains that component. So such a pair must fail in the other layer.
+Two vertices in different components of Lᵢ − R, or on a common face of it, can be identified within layer i. Two outside vertices that both have layer-i neighbours in one component of Lᵢ[R] do share such a face, the one that contains that component.
 
-**These conditions do not finish the case.** Item 1 alone gives no contradiction: the 13-vertex pair with an extra vertex joined to all of A is biplanar, and the solver finds a split. Combining items 1–3 over all sites seems to need a description of the faces of Lᵢ[R]. That has not been done.
+**Lemma 4.** Let s be an A-site, and let a ∈ A be not adjacent to s. Then there is a layer i in which a has a neighbour in Kᵢ(s), and s has no neighbour in the component of Lᵢ[R] that contains a. The same holds for B.
+
+*Proof.* Otherwise a and s can be identified in both layers of G − (R − a):
+- in a layer where a has no neighbour in Kᵢ(s), they lie in different components;
+- in a layer where s has a neighbour in the component P of Lᵢ[R] that contains a, contract P and one edge from s to it. The new vertex has all the neighbours of a and of s outside R.
+
+So the identified graph is biplanar, and it is smaller than G. As in Lemma 1(c), J gets a colouring with φ(s) ∉ P(a) = U_A. But φ(s) ∈ U_A. ∎
+
+**Lemma 5.** No layer contains all ten edges between two vertices of C and A. The same holds for B.
+
+*Proof.* Suppose c, c′ ∈ C are joined to all of A in layer 1. This K₂,₅ has five faces. Each has two vertices of A on its boundary, and these are neighbours in the cyclic order round c.
+- So every K₁(s) has neighbours at no more than two vertices of A.
+- A layer-1 edge inside A also joins two such neighbours. So L₂[A] contains a K₅ minus a five-cycle, which is connected.
+
+Let s be an A-site. At least three vertices of A are not adjacent to s, and K₁(s) misses one of them, a. By Lemma 4, a has a layer-2 neighbour outside R, and s has no layer-2 neighbour in A. The second statement holds for every A-site. So no vertex of A has an outside neighbour in layer 2, against the first statement. ∎
+
+**Theorem 2.** Let G be as in the setting, with k = 11 and Δ(G) = 12. Then no two K₈s of G share three vertices.
+
+With Theorem 1 and Agent 4's classification, all K₈s of G are pairwise disjoint.
+
+*Proof.* Suppose A ∪ C and B ∪ C are such a pair. Put each edge of G in exactly one layer.
+
+**Step 1: every pairing is blocked.** A *pairing* {a b | a′ b′} takes two different vertices a, a′ of A and two different vertices b, b′ of B. There are 10 · 20 = 200 of them. In each layer:
+- delete R except these four vertices, and delete the edges among the four;
+- identify a with b, and call the result x; identify a′ with b′, and call the result x′;
+- add the edge xx′.
+
+If both results were planar, they would give a biplanar graph with |J| + 2 vertices. It is smaller than G, so it has an 11-colouring, and that colours J. The vertex x sees all of U_A ∪ U_B, so it has colour e. So does x′, but x and x′ are adjacent. So for every pairing the result is nonplanar in some layer. Say that the pairing is *blocked* in that layer.
+
+**Step 2: only a crossing word blocks.** Let P be a component of Lᵢ[R] that contains a, a′, b, b′, and let K be a component of Lᵢ − R. Since P is connected and disjoint from K, it lies in one face of K. So the edges from K to P have a cyclic order round K. Write down their ends in P in this order, and merge equal neighbours. This is the *word* of K.
+- Its letters are in A ∪ B, because C has no outside neighbours.
+- It has no pattern r s r s. The closed curve through K and r would separate the two places where s occurs.
+
+A word *crosses* the pairing if {a, b} and {a′, b′} alternate in it: a letter of the first set, one of the second, one of the first, one of the second. If the word of K does not cross, then x and x′, with their edges to K and the edge xx′, can be drawn in that face of K. The graphs obtained in this way for the various K share only the edge xx′, so together they are planar. So a pairing inside P that is blocked in layer i is crossed by some word in layer i.
+
+**Step 3: what a word costs.** Put slack(P) = 3|P| − 6 − |E(Lᵢ[P])|. Let K₁, …, K_m be the components of Lᵢ − R whose words cross some pairing, and let n₁, …, n_m be the lengths of those words. Then:
+- Σ (nⱼ − 2) ≤ slack(P);
+- if m = 1, then n₁ − 1 ≤ slack(P).
+
+To see this, contract each Kⱼ to a vertex zⱼ, and keep one edge for each letter of its word. With Lᵢ[P] this is a connected plane multigraph M. It has no face of length below 3, since a face of length 2 would be two equal neighbours in a word. Euler's formula gives
+
+  Σⱼ (nⱼ − 3) + Σ (|g| − 3) = slack(P),
+
+where g runs over the faces of M. A crossing word has letters from both A and B, so at least twice an A-letter stands next to a B-letter. Call the corner of M at zⱼ between those two edges a *switch*. The face at a switch is not a triangle, because A and B are not joined.
+- If m = 1, no face has two switches, because M − z₁ = Lᵢ[P] is connected. So Σ (|g| − 3) ≥ 2, which gives the second claim.
+- In general, a face g with t switches has |g| − 3 ≥ t/2. For t ≤ 2 this is |g| ≥ 4. For t ≥ 3, no two of the zⱼ are adjacent, so |g| ≥ 2t, and 2t − 3 ≥ t/2. There are at least 2m switches, so Σ (|g| − 3) ≥ m. This gives the first claim.
+
+**Step 4: layers that are not connected.** Suppose L₂[R] is not connected, and let X be a union of some of its components, with |X| ≤ 6. All edges between X and R − X lie in layer 1, so they form a planar graph. `check_pair.py layers` finds nine possible types (|X ∩ A|, |X ∩ B|, |X ∩ C|), up to exchanging A and B:
+- (0,0,2), (4,0,2) and (5,0,1). Here layer 1 contains all edges between two vertices of C and all of A, or all of B. Lemma 5 excludes this.
+- (0,0,1), (1,0,0), (1,0,1), (1,1,0), (1,1,1) and (2,0,0).
+
+So no union of components has between 4 and 9 vertices. Adding the components one at a time then shows that one of them, P₂, has at least ten vertices. The rest, X₂ = R − P₂, is empty or has one of the last six types. The same holds in layer 1, with P₁ and X₁.
+
+Suppose X₁ and X₂ are both non-empty. An edge from X₁ to its complement is in layer 2, and an edge from X₂ to its complement is in layer 1. So a vertex in both sets has all its neighbours in X₁ ∪ X₂. That is impossible, since it has at least seven neighbours in R. So the sets are disjoint, and for the same reason no edge joins them. Every vertex of C is joined to all of R, and A and B are cliques. So one of X₁, X₂ consists of one or two vertices of A, and the other of one or two vertices of B.
+
+**Step 5: counting.** Let S be the sum of slack(P₁) in layer 1 and slack(P₂) in layer 2. Since R has 53 edges,
+
+  S = 13 − 3(|X₁| + |X₂|) + (layer-1 edges inside X₁) + (layer-2 edges inside X₂).
+
+Consider the pairings with no vertex in X₁ ∪ X₂. By Steps 1 and 2 each is crossed by some word. By Step 3 the lengths of these words satisfy n − 1 ≤ S if there is one word, and Σ (nⱼ − 2) ≤ S if there are more. (Dropping the letters in X₁ ∪ X₂ only shortens a word.)
+
+`check_pair.py table` lists all words of length up to 14 and counts how many pairings each one crosses. [pair_words.cpp](pair_words.cpp) computes the same table with a different generator. The result:
+
+| Outside the main components | S | Pairings to cross | If one word crosses all: S must be at least | If there are more words: they cross at most |
+| --- | --- | --- | --- | --- |
+| nothing | 13 | 200 | **13** | 194 |
+| c | 10 | 200 | 13 | 104 |
+| a | 10 | 120 | 11 | 94 |
+| a, c | 8 | 120 | 11 | 49 |
+| a, b in one layer | 7 | 72 | 10 | 24 |
+| a, b, c | 6 | 72 | 10 | 16 |
+| a, a′ | 8 | 60 | 9 | 42 |
+| a in one layer, b in the other | 7 | 72 | 10 | 24 |
+| a, a′ in one layer, b in the other | 5 | 36 | 8 | 9 |
+| a, a′ in one layer, b, b′ in the other | 3 | 18 | 7 | 0 |
+
+The column S gives the largest possible value. Only the first line survives. There both layers of R are connected, and a single word of length 14, in layer 2 say, crosses all 200 pairings. It uses all 13 units of slack. So L₁[R] has none: it is a triangulation.
+
+**Step 6: the last word.**
+- *Each A-site has all its neighbours in R in one layer.* Otherwise Lemma 4 makes it adjacent to all of A, but it has at most two neighbours in R. Lemma 4 also shows that, in the other layer, its component has a neighbour at every vertex of A that is not adjacent to it.
+- *Some A-site s has its neighbours in R in layer 2.* Otherwise no vertex of A has an outside neighbour in layer 2, but the previous point needs one. In the same way, some B-site t has its neighbours in R in layer 2.
+- K₁(s) lies in a triangular face of L₁[R], and it has neighbours at three or more vertices of A. So it has neighbours at exactly three vertices of R, all in A, and s is adjacent to the other two vertices of A. In the same way K₁(t) has neighbours at three vertices of B only, and t is adjacent to two vertices of B.
+- So K₁(s) ≠ K₁(t), and in layer 2 both s and t have neighbours in the connected graph L₂[R]. If they were not adjacent, they could be identified in both layers, against Lemma 3(2). So they are adjacent. But both have two neighbours in R, which Agent 4's last fact excludes. ∎
+
+**Remarks.**
+- *A second way to do Step 6.* The only words of length 14 that cross all 200 pairings are a₁a₂a₁a₃a₄a₅b₁b₂b₃b₄b₅a₅a₄a₃ and the same word with A and B exchanged. The repeated letters close nested curves, so in layer 2 they separate most of R. All separated pairs that are adjacent in G are then joined in layer 1. `check_pair.py last` tries every placement of C, and layer 1 is never planar.
+- *Controls.* `check_pair.py random` builds random plane layers with the pair inside them. In a one-minute run it had 613 layers and 680 words. All 29,815 pairings that no word crosses gave a planar result in Step 2, and the inequalities of Step 3 held every time.
+- *Where the proof is tight.* One word of length 14 costs exactly 13. A pair with one more unit of slack would need another argument.
 
 ## 5. Merge rules for a lone K₈ (k = 11)
 
@@ -151,12 +241,13 @@ None of these rules has been shown to apply in every lone K₈. This is where th
 ## Files
 
 - [review_clm0157.py](review_clm0157.py) holds the checks described in the review below. It takes about a minute.
+- [check_pair.py](check_pair.py) holds the checks for Theorem 2: `table` (about a minute), `layers`, `last` and `random [SECONDS]`. [pair_words.cpp](pair_words.cpp) is the second program for the table (6 seconds).
 - [check_delta12.py](check_delta12.py) runs randomised exact checks of the list-colouring steps: Theorem 1 Step 1, the two failure types, Lemma 2, and the merge rules. Run it with `.venv/bin/python upper-bound/delta-twelve/check_delta12.py [SECONDS]`. The option `--solver` also rebuilds K₁₀ minus a triangle and runs the exact solver and drat-trim on it.
-- Claim: [CLM-0157](../../catalogue/CLAIMS.md).
+- Claims: [CLM-0157](../../catalogue/CLAIMS.md) for Theorem 1 and [CLM-0162](../../catalogue/CLAIMS.md) for Theorem 2.
 
 ## Review, 22 December 2026
 
-A second session of the same kind of agent checked every step and found no error. This is a recheck, not an outside review.
+A second session of the same kind of agent checked every step of Theorem 1, Lemmas 1–3 and the merge rules, and found no error. This is a recheck, not an outside review. Theorem 2 with Lemmas 4 and 5 was added afterwards by that second session, so this review does not cover it.
 
 **By hand.**
 - *Lemma 1.* The component Kᵢ(s) is unchanged when x is put back, because x has no layer-i neighbour in it. So s and x lie in different components in both layers, and one identification works for both. It lowers the order by |R|, so minimality applies.

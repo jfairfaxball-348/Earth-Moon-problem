@@ -1024,7 +1024,7 @@ validation/lower-bound/route-h/evidence/0890-tight-separator (17-clause formula,
 
 For 8<=k<=11 let G be a minimum-order non-k-colourable biplanar graph. Then G has no K9-e whose nine vertices all have degree at most k+1. For k=11 and Delta=12, no two K8s share seven vertices, so the seven-overlap pairs of Agent 4's K8 classification do not occur.
 
-Hand proof in upper-bound/delta-twelve/README.md, rechecked step by step in a second session on 22 Dec 2026, no outside review. In every colouring of G-R the seven core vertices of R=K9-e have one common palette. An outside neighbour s of the core can be identified with a core vertex that its two layer components do not reach. Such a vertex exists because K10 minus a triangle is not biplanar: Agent 4's triangulation enumeration, replayed, and the repository solver with a DRAT proof checked by drat-trim (check_delta12.py --solver). The identification gives a colouring in which s misses that vertex's palette. Minimum order only. Lone K8s and three-overlap pairs remain open.
+Hand proof in upper-bound/delta-twelve/README.md, rechecked step by step in a second session on 22 Dec 2026, no outside review. In every colouring of G-R the seven core vertices of R=K9-e have one common palette. An outside neighbour s of the core can be identified with a core vertex that its two layer components do not reach. Such a vertex exists because K10 minus a triangle is not biplanar: Agent 4's triangulation enumeration, replayed, and the repository solver with a DRAT proof checked by drat-trim (check_delta12.py --solver). The identification gives a colouring in which s misses that vertex's palette. Minimum order only. CLM-0162 excludes the three-overlap pairs; lone K8s remain open.
 
 ## CLM-0158 — COMPUTED_EXACT
 
@@ -1049,3 +1049,9 @@ validation/lower-bound/route-h/centre_0901.cpp and centre_0901.py. One layer wou
 Let Q be a K7 in a biplanar graph with planar layers L1, L2. Let X1, X2, X3 be disjoint vertex sets outside Q, each connected in L1, and Y1, Y2, Y3 disjoint sets outside Q, each connected in L2. Then for some j some vertex of Q has neither an L1-neighbour in Xj nor an L2-neighbour in Yj.
 
 Contraction would give a biplanar K10 minus a triangle, which is excluded by enumeration and by a DRAT proof (CLM-0157). Statement, proof and checker in validation/lower-bound/route-h/k7_branch.py; unreviewed. As a solver cut it excluded no planted split (15,900 cuts) and decided none of the seven route H candidates it was tried on.
+
+## CLM-0162 — PROGRAMME_PROVED
+
+Let G be a minimum-order non-11-colourable biplanar graph with maximum degree 12. Then no two K8s of G share three vertices. With CLM-0157 and Agent 4's K8 classification, all K8s of G are pairwise disjoint.
+
+Hand proof in upper-bound/delta-twelve/README.md#theorem-2, unreviewed. It builds on the palette rigidity in Agent 4's K8_OVERLAP_EXTERIOR_RIGIDITY.md. Each of the 200 ways to merge two disjoint A-B pairs must be blocked by an outside component in some layer. Blocking costs Euler slack, and the 13-vertex pair has 13 units. The table of how many ways one component can block is computed by two programs that agree (check_pair.py table, pair_words.cpp). One configuration meets the bound, and a degree argument excludes it; check_pair.py last excludes it again by planarity tests. The Delta=12 case is not closed: lone K8s remain.
