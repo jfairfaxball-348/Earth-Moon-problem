@@ -1,6 +1,6 @@
 # Current target: 11 colours when no vertex has degree above 12
 
-*Set 23 December 2026. This replaces the October prompt in [authoritative/](../authoritative/README.md), which was for a lower-bound search and is only a historical record.*
+*Set 23 December 2026. To start a session, use the [next-session prompt](NEXT_SESSION_PROMPT.md). This replaces the October prompt in [authoritative/](../authoritative/README.md), which was for a lower-bound search and is only a historical record.*
 
 **Goal.** Prove that every biplanar graph with maximum degree at most 12 is 11-colourable. This does not lower the general bound of 12. It is the first case of 12 → 11, chosen in [routes to nine](routes-to-nine/README.md). Working assumption: χ₂ = 9. A proof of 11 would not lead on to 10 or 9 by the same method.
 
@@ -29,6 +29,8 @@ It is also open on rStation. Their nearest work is [paper 99](https://rstation.a
 4. **Then the mixed overlap patterns.**
 
 **What cannot work alone.** The planar argument behind step 2 fails for K₇s, by the 15-vertex example in paper 98. Any proof of step 5 must use criticality.
+
+**If G is also a smallest counterexample, more is known.** Two notes of 21 and 22 December prove that its K₈s never share seven vertices, and that each has at most one vertex of degree 11. They are `upper-bound/low-k8` and `upper-bound/delta-twelve`, on branch `claude/awesome-hopper-ykr58u` and not merged when this was written. They have had no independent review. H need not be a smallest counterexample, so these facts apply to G only.
 
 **Stop and rethink if** a graph with maximum degree 12, no K₉ and chromatic number 12 turns up (this would also refute the Borodin–Kostochka conjecture), or if step 4 fails review and cannot be repaired.
 
