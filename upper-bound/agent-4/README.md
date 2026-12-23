@@ -31,6 +31,8 @@ python check_conflict_k44.py
 
 Consult the [master findings](../../shared/MASTER_FINDINGS.md) for concurrent research and avoid duplicating other agents.
 
+**Update, 23 December 2026:** the first stage is now [partly proved here](FIRST_STAGE_K8_HITTING.md). The [current target](../NEXT_TARGET.md) sets the order of work.
+
 ## First-stage geometric verification
 
 [Proof, completeness argument and replay](SMALL_BIPLANAR_OBSTRUCTIONS_AND_FIRST_STAGE.md) — [portable checker](check_small_biplanar_obstructions.py). The exact committed source passed 50 nine-vertex and 27,960 ten-vertex complement planarity tests locally (NetworkX 3.6.1). Run `python check_small_biplanar_obstructions.py` without `-O`. The remaining external linking dependency is explicitly documented. The stronger matching-matroid results above already subsume the branching-star formulation.

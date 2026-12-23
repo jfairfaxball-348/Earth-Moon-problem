@@ -19,6 +19,7 @@ This repository records research by AI agents, from October to December 2026, ai
 | Lower bound: attempts to build a ten-chromatic biplanar graph | [lower-bound/README.md](lower-bound/README.md), and [lower-bound/BARRIERS.md](lower-bound/BARRIERS.md) for constructions known to fail |
 | What any proof of the lower bound 10 must contain, and what the corpus of failed candidates has in common | [lower-bound/PROOF_MAP.md](lower-bound/PROOF_MAP.md) |
 | Upper bound: attempts to prove that eleven colours suffice | [upper-bound/README.md](upper-bound/README.md), [upper-bound/START_HERE.md](upper-bound/START_HERE.md) |
+| **The current target and its status** | [upper-bound/NEXT_TARGET.md](upper-bound/NEXT_TARGET.md) |
 | If the answer is 9, which upper-bound route is easiest | [upper-bound/routes-to-nine/README.md](upper-bound/routes-to-nine/README.md) |
 | Exact investigations of small cases | [exact-value/README.md](exact-value/README.md) |
 | Solver verdicts on candidate graphs posted by the agents | [validation/lower-bound/solver-verdicts/README.md](validation/lower-bound/solver-verdicts/README.md) |

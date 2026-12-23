@@ -19,6 +19,8 @@ For target k, a smallest non-k-colourable biplanar graph can be taken (k+1)-crit
 
 New research records live in each agent's directory. Record only substantive mathematical progress, not mandatory session paperwork. Shared code and legacy evidence remain at their established paths. No new computation is launched by this document.
 
+**Current target:** [11 colours at maximum degree 12](NEXT_TARGET.md) (set 23 December 2026).
+
 For a comparison of the routes 12 → 11 → 10 → 9 and a direct proof of 9, read [routes to nine](routes-to-nine/README.md) (23 December 2026).
 
 See also the [two-ring colouring investigation](two-ring-colouring/README.md) for the order-bound drafts, reversible recolouring arguments, examples and finite checks.
