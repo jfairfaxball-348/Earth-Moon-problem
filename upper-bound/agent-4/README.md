@@ -31,7 +31,7 @@ python check_conflict_k44.py
 
 Consult the [master findings](../../shared/MASTER_FINDINGS.md) for concurrent research and avoid duplicating other agents.
 
-**Update, 23 December 2026:** the first stage is now [partly proved here](FIRST_STAGE_K8_HITTING.md). The [current target](../NEXT_TARGET.md) sets the order of work.
+**Update, 23 December 2026:** the first stage is now [proved here in full](FIRST_STAGE_K8_HITTING.md). The [current target](../NEXT_TARGET.md) sets the order of work.
 
 ## First-stage geometric verification
 

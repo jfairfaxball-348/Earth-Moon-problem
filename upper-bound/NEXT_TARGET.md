@@ -10,24 +10,29 @@ Suppose G is a counterexample: 12-vertex-critical, maximum degree 12, no K₉.
 
 | Step | Claim | Status |
 | --- | --- | --- |
-| 1 | K₈s are disjoint, or in isolated pairs sharing 3 or 7 vertices | Proved in the repository, [not reviewed](agent-4/K8_OVERLAP_EXTERIOR_RIGIDITY.md) |
-| 2 | **Some independent set meets every K₈** | **Partly proved** ([first stage](agent-4/FIRST_STAGE_K8_HITTING.md)). Claimed in full by an [external paper](https://rstation.ai/problems/earth_moon/papers/98) we have not read |
+| 1 | K₈s are disjoint, or in isolated pairs sharing 3 or 7 vertices | Proved. [Sections 2 to 4](agent-4/K8_OVERLAP_EXTERIOR_RIGIDITY.md) rechecked on 23 December |
+| 2 | Some independent set meets every K₈ | **Proved** ([half-page proof](agent-4/FIRST_STAGE_K8_HITTING.md), after [rStation paper 98](https://rstation.ai/problems/earth_moon/papers/98)) |
 | 3 | Removing it, enlarged to a maximal independent set, leaves an 11-critical graph H with maximum degree at most 11 and no K₈ | Follows from step 2 |
 | 4 | The K₇s of H overlap in a forest pattern | Proved in the repository, [not reviewed](agent-4/RESIDUAL_K7_FOREST.md) |
 | 5 | **Some independent set meets every K₇ of H** | **Open.** [Proved for some patterns](agent-4/MATCHING_MATROID_CONFLICT_BOUND.md) |
 | 6 | Removing that set too leaves a graph that Cranston–Rabern colours with 9 colours. Total: 11 | Published theorem |
 
-**Steps 2 and 5 are the whole problem.** Both ask for one vertex from each clique with no two adjacent, where each vertex has at most five neighbours in other cliques. General theorems need cliques of ten vertices, and these have eight and seven.
+**Step 5 is the whole remaining problem.** It asks for one vertex from each K₇ with no two adjacent, where each vertex has at most five neighbours in other K₇s. General theorems need cliques of ten vertices, and these have seven.
+
+It is also open on rStation. Their nearest work is [paper 99](https://rstation.ai/problems/earth_moon/papers/99), on how large cliques overlap after any maximal independent set is removed.
 
 ## Order of work
 
-1. **Settle step 2.** Read and check the external paper. If it fails or stays unavailable, close the remaining case in the first-stage note.
-2. **Review steps 1 and 4 line by line.** Everything else rests on them.
-3. **Step 5, using planarity.** So far no part of steps 4 and 5 uses the two layers. The simplest unsolved case is H with all its K₇s disjoint: failure needs at least five of them and at least four vertices whose neighbours all lie in other K₇s. Look for a contradiction with the two planar layers there first.
+1. **Review step 4 line by line**, and compare it with paper 98, Proposition 5, which has a weaker overlap structure by a different proof.
+2. **Step 5 with all K₇s disjoint.** This is the simplest unsolved case. Failure needs at least five K₇s and at least four vertices whose neighbours all lie in other K₇s.
+3. **Use what the first stage leaves behind.** H is not an arbitrary graph: every vertex of H also has a neighbour in the removed set, and that set can be chosen in many ways. Step 5 so far uses neither fact.
+4. **Then the mixed overlap patterns.**
 
-**Stop and rethink if** a graph with maximum degree 12, no K₉ and chromatic number 12 turns up (this would also refute the Borodin–Kostochka conjecture), or if step 1 or 4 fails review and cannot be repaired.
+**What cannot work alone.** The planar argument behind step 2 fails for K₇s, by the 15-vertex example in paper 98. Any proof of step 5 must use criticality.
 
-**Fallback.** The [eight-colours](eight-colours/README.md) drafts attack the same case by exchanging vertices. They do not need step 2.
+**Stop and rethink if** a graph with maximum degree 12, no K₉ and chromatic number 12 turns up (this would also refute the Borodin–Kostochka conjecture), or if step 4 fails review and cannot be repaired.
+
+**Fallback.** The [eight-colours](eight-colours/README.md) drafts attack the same case by exchanging vertices. They do not need step 5.
 
 ## What would survive for higher degrees
 
@@ -36,10 +41,11 @@ Read from the stated hypotheses, not re-proved.
 | Result | Allows vertices of degree 13 or more? |
 | --- | --- |
 | [Separator inequality](mixed-cuts/NOTE.md), [nine-neighbour property](eight-colours/README.md), [reachable excess](eight-colours/REACHABLE.md) | Yes |
+| [Independent choice from disjoint K₈s](agent-4/FIRST_STAGE_K8_HITTING.md) | Yes |
 | Charge counts of agents 2, 3 and 4 written in terms of D and Q | Yes, with high degrees priced in |
 | [Degree excess](eight-colours/EXCESS.md) | Two of degree 13, or one of degree 14 |
 | [Selection by a matching or star](eight-colours/WEIGHTS.md) | Degree 13 only, under conditions |
-| Excluded local configurations (steps 1, 2, 4, 5) | Those certified for arbitrary lists: yes, if the configuration's own vertices have degree at most 12 |
+| Excluded local configurations (steps 1, 4, 5) | Those certified for arbitrary lists: yes, if the configuration's own vertices have degree at most 12 |
 | Step 6 and the two-stage removal | **No.** Each stage relies on the maximum degree falling by one |
 
-So the two-stage plan is a route to this target only. For all degrees, the results in the first two rows are the ones to build on.
+So the two-stage plan is a route to this target only. For all degrees, the results in the first three rows are the ones to build on.
