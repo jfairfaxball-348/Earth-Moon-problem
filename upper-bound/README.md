@@ -19,6 +19,8 @@ For target k, a smallest non-k-colourable biplanar graph can be taken (k+1)-crit
 
 New research records live in each agent's directory. Record only substantive mathematical progress, not mandatory session paperwork. Shared code and legacy evidence remain at their established paths. No new computation is launched by this document.
 
+For a comparison of the routes 12 → 11 → 10 → 9 and a direct proof of 9, read [routes to nine](routes-to-nine/README.md) (23 December 2026).
+
 See also the [two-ring colouring investigation](two-ring-colouring/README.md) for the order-bound drafts, reversible recolouring arguments, examples and finite checks.
 
 The later research drafts cover [orders through 114](two-ring-colouring/interfaces/ORDERS.md), [separators in critical graphs](mixed-cuts/README.md) and [exchanges with an eight-colourable set](eight-colours/README.md). The numerical checks are reproducible. The proofs need independent review and the unrestricted interval remains 9–12.

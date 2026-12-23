@@ -1,0 +1,8 @@
+density test agrees with brute force [48, 352] and with G_12 / G_11
+n=1560 m=9348=6n-12, clique number 8, every |S|>=3 has e(S)<=6|S|-12, 11-colouring proper
+recurrent single types ['4', 'U', 'a'] edges 12 mode L
+recurrent single types ['1', '2'] edges 14 mode R
+mode L : W = aU45 meets every colour class
+mode R : W = 125 meets every colour class
+LEMMA OK: every closed walk is all-L or all-R; both are killed by the long edges
+ALL OK
