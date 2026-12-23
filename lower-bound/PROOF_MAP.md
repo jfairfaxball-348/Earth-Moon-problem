@@ -11,7 +11,7 @@ Four computations are new here, and all can be replayed:
 - [nine-flexibility](../validation/lower-bound/nine-flexibility/) shows that no known biplanar graph is one edge short of needing ten colours;
 - [corpus-profile](../validation/lower-bound/corpus-profile/) tabulates every candidate;
 - [route-c](../validation/lower-bound/route-c/) tests small graphs against the new reduction of §5;
-- [m1-below-19](../validation/lower-bound/m1-below-19/) settles milestone M1 on at most 18 vertices, except for three windows of non-Ore critical graphs (§5).
+- [m1-below-19](../validation/lower-bound/m1-below-19/) settles milestone M1 on at most 18 vertices (§5): since 22 December it shows that no ten-chromatic graph there is within one edge of biplanar.
 
 ## 1. The form of any proof
 
@@ -38,7 +38,7 @@ Dropping "on a common face" from (2) gives a weaker statement that every proof m
 
 **The frontier in these terms.** K₁₀ minus two disjoint edges is biplanar ([split](../validation/lower-bound/nine-flexibility/k10-minus-two-disjoint-edges.json), layers of 24 and 19 edges). K₁₀ minus one edge contains K₉, which is not biplanar, so β(K₁₀) = 2. The least β over 10-chromatic graphs is therefore 0, 1 or 2.
 - β = 2 is attained, by K₁₀.
-- No graph is known to have β = 1. Finding one is M1. The corpus candidates were never tested for β = 1 edge by edge, but the solver's best partial splits always left at least two edges unplaced (§3.3).
+- No graph is known to have β = 1. Finding one is M1, and it needs at least 19 vertices (§5). The corpus candidates were never tested for β = 1 edge by edge, but the solver's best partial splits always left at least two edges unplaced (§3.3).
 - Reaching β = 0 is the theorem.
 
 Milestone M1 has a planar analogue that holds at the top colour count. The two hubs of a pentagonal bipyramid get the same colour in every 4-colouring, and the graph is planar. By the Four Colour Theorem the hubs can never be cofacial. The analogue one level down also holds for biplanar graphs. Agent B's 11/49 gadget, two vertices joined to all of K₄ ∨ C₅, is biplanar and forces its two probes to share a colour in every 8-colouring ([source](../research/ai-agent-b/2026-12-07-draw-a-k8-free-quiet-equality-donor/README.md)).
@@ -51,19 +51,29 @@ Milestone M1 has a planar analogue that holds at the top colour count. The two h
 | e ≥ (44n − 35)/9 | Kostochka–Yancey | [literature](../shared/LITERATURE.md) |
 | Clique number at most 8 | K₉ has thickness three | [master findings](../shared/MASTER_FINDINGS.md) |
 | Independence number at least 3 | Szeider 2026, source-stated | [master findings](../shared/MASTER_FINDINGS.md) |
-| At least 17 vertices | Source-stated (CLM-0024) | [claims](../catalogue/CLAIMS.md) |
+| At least 19 vertices | Hand proof with computer checks (CLM-0165), unreviewed, conditional on Kostochka–Yancey; 17 was source-stated (CLM-0024). Unrefereed sources claim 21 (SRC-0047) | [m1-below-19](../validation/lower-bound/m1-below-19/CLOSED_WINDOWS.md) |
 | A join K_a ∨ H only for a ≤ 3. For a = 3 the order h is at most 16. Apex budgets: e(H) ≤ 5h − 6, 4h − 1 and 3h + 3 for a = 1, 2, 3 | CLM-0139, conditional on Kostochka–Yancey | [claims](../catalogue/CLAIMS.md) |
 | Any Hajós construction from K₁₀ uses at least eleven binary joins and 26 identifications | Computer-assisted, Agent C | [master findings](../shared/MASTER_FINDINGS.md) |
 | For every K₈ Q, no vertex set outside Q that is connected in one layer may reach all of Q, in the sense of the K₉-contraction lemma | Proved; built into the solver | [solver guide](../tools/EARTH_MOON_SOLVER.md#how-the-checks-work) |
 | G − e contains a 9-forced pair for every edge e (milestone M1) | Proved above | This note |
-| On at most 18 vertices, even β(G) ≤ 1 forces G = K_a ∨ F, where F is a non-Ore critical graph in one of three narrow windows | Proved here, conditional on Kostochka–Yancey as in CLM-0142 | [m1-below-19](../validation/lower-bound/m1-below-19/) |
+| At least 19 vertices even for β(G) = 1 | Hand proof with large computer-checked steps (CLM-0167), unreviewed, conditional on Kostochka–Yancey | [m1-below-19](../validation/lower-bound/m1-below-19/ONE_MISSING_EDGE.md) |
 | If F9 holds (χ_f ≤ 9 for every biplanar graph), then χ(G) − χ_f(G) ≥ 1 | Conjecture F9 | [discovery report](../validation/lower-bound/discovery/2026-12-16-hard-control-and-pause/README.md) |
 | χ_f(G) ≤ 11 | Szeider, 16 Dec 2026; the sparse-graph step is checked in Lean | [Zenodo 25297393](https://zenodo.org/records/25297393) |
+| χ_f(G) ≤ 53/5 = 10.6, superseding the row above | Szeider, version 3 of 21 Dec 2026, formalised in Lean; statement inspected, not replayed (SRC-0074) | [Zenodo 25481162](https://zenodo.org/records/25481162) |
+| A witness of minimum order has no K₈ of degree-9 vertices; if its maximum degree is at most 10, each K₈ has at most one | Proved by hand (CLM-0152); rechecked step by step in a second session on 21 Dec, no outside review | [low-k8](../upper-bound/low-k8/README.md) |
+| A witness of minimum order has no K₉ − e whose vertices all have degree at most 10 | Proved by hand (CLM-0157); rechecked in a second session on 22 Dec, no outside review; uses the computer-checked fact that K₁₀ minus a triangle is not biplanar | [delta-twelve](../upper-bound/delta-twelve/README.md) |
+| Maximum degree at least 11 | Conditional on an unrefereed preprint of 20 Dec 2026 that claims the Borodin–Kostochka conjecture (CLM-0163) | [BK_PREPRINT](../upper-bound/delta-twelve/BK_PREPRINT.md) |
 
 **Literature check, 17 Dec 2026.** No source reports a 10-chromatic biplanar graph, and the bounds 9 ≤ χ₂ ≤ 12 still stand. Two items were new to this map.
 
 - **Szeider's χ_f ≤ 11.** It holds for every K₉-free graph in which each set S of at least three vertices spans at most 6|S| − 12 edges. The eight route H candidates are in that class: none contains K₉, and the exact scan found no set over budget ([route-h](../validation/lower-bound/route-h/)). They also need ten colours, so the class contains 10-chromatic graphs. Counting edges, together with excluding K₉, therefore cannot prove χ₂ = 9. Any proof in either direction must use planarity itself.
 - **A 19-vertex survivor.** J. N. Beasley's manuscript ([github](https://github.com/dicipler-pixel/earth-moon-kakeya-certificates)) reports a 100-edge, 10-chromatic graph whose thickness is unknown, with no edge list. It has 19 vertices and no independent triple, so Szeider's independence-two theorem in the row above already rules out its biplanarity.
+
+**Literature check, 21 Dec 2026.** Szeider's version 3 improves the fractional bound to χ_f ≤ 53/5. Its proof uses two more properties of biplanar graphs:
+- (iii) at most two vertices outside a K₇ are complete to it, because K₁₀ minus a triangle is not biplanar;
+- (iv) a K₈ identification lemma.
+
+These need actual biplanarity, not edge counts. So the remark above about the route H class concerns the 16 December version only. No K₇ in the route H graphs has even one common neighbour, so (iii) does not exclude any of them. Their best partial splits were improved ([flip-annealing](../validation/lower-bound/flip-annealing/README.md)), but by 22 December every one of them was shown not to be biplanar ([route-h](../validation/lower-bound/route-h/)).
 
 ## 3. What the data says
 
@@ -77,10 +87,10 @@ No candidate was split. The per-graph table is [profile.jsonl](../validation/low
 
 ### 3.1 Nearly every design is built on K₈
 
-- 1,440 of the 1,459 candidates contain K₈. Only 19 have clique number 7: 3 refuted, 1 nine-colourable, 6 closed by repository proofs and **9 open**.
+- 1,440 of the 1,459 candidates contain K₈. Only 19 have clique number 7: 3 refuted, 1 nine-colourable, 6 closed by repository proofs and 9 open on 17 December. All nine have since been shown not to be biplanar (route H).
 - 1,091 of the 1,094 refutation cores contain K₈. This partly reflects the solver, whose strongest cuts are K₉ contractions through a K₈, but the K₈ was in the design to begin with.
 
-The K₈-free class holds 1.3% of the corpus, yet it contains 9 of the 32 open graphs.
+The K₈-free class holds 1.3% of the corpus, yet it contained 9 of the 32 graphs that were open on 17 December.
 
 ### 3.2 The recurring cores are forcing gadgets one level too high
 
@@ -117,6 +127,7 @@ Exact χ_f, with rational certificates on both sides, was computed for 656 candi
 
 - **Consistent with F9.** 61% of the measured designs needed ten colours for fractional reasons, and none of them was biplanar.
 - **The gap mechanism is not missing.** 81 candidates have χ_f < 9, so their integrality gap exceeds one. They still failed on geometry.
+- **Search can now find a gap one level down.** On 22 Dec, a flip search with χ_f ≤ 8 imposed found a biplanar graph with χ = 9 and χ_f = 8 from random starts (CLM-0158). Its 9-critical core is K₂ ∨ R on 16 vertices. A search restricted to K₂ ∨ R reached such a graph in 62 of 80 restarts and gave 17 more (CLM-0166); at ten colours, with one edge allowed outside both layers, it found none. The engines of 16 Dec found only fractionally forced graphs at eight colours ([discovery report](../validation/lower-bound/discovery/2026-12-16-hard-control-and-pause/README.md)).
 
 ### 3.5 The biplanar side is 9-flexible
 
@@ -146,7 +157,7 @@ Put briefly, the corpus tried to build the bipyramid analogue of §1 out of K₈
 | **E. One apex over planar ∪ outerplanar** | χ = 9 | CLM-0018 |
 | **F. Topological bound** | A biplanar graph whose box complex B(G) has ℤ₂-coindex at least 8, or more generally whose Hom(K₂, G) has Stiefel–Whitney height at least 8 | First test done ([route-f](../validation/lower-bound/route-f/)): no graph in the repository qualifies. All 61 non-fractional seeds are capped at 8, and every route H candidate at 7 or 8. Mycielski lifts of 9-chromatic graphs are never biplanar. See below |
 | **G. Fractional** | χ_f > 9, or independence ratio below 1/9 | Contradicts F9. 396 such designs failed. Gethner and Sulanke's open problem asks only for a ratio below 2/17 |
-| **H. The eight open K₈-free candidates** | Splits, or refutations | 0665-47-268, 0890-91-522, 0901-94-545, 1455-55-305, 1456-52-299, 1457-55-312, 1458-95-538, 1459-103-591. **All eight have verified proofs that they need ten colours** (1455's added 17 Dec), so a split of any one proves χ₂ ≥ 10. A ninth, 1412-82-441, is not biplanar by Euler's formula: 42 of its vertices induce 241 > 240 edges. An exact scan shows counting refutes none of the eight ([route-h](../validation/lower-bound/route-h/)). The solver's K₉ lemmas need a K₈, so here it has only Kuratowski cuts. Each candidate, and 0890's tight subgraph, survived 30 minutes with the native planarity library, at 165,000–208,000 Kuratowski cuts each. Of the corpus's 1,094 refutations, 1,091 are of graphs containing K₈. Their χ_f is unknown: the exact method in [fractional_chromatic.py](../tools/fractional_chromatic.py) lists maximal independent sets, and each has over 300,000 (0665 ran out of its 900 s first) |
+| **H. The nine K₈-free candidates** | Splits, or refutations | **Closed: none of the nine is biplanar** ([route-h](../validation/lower-bound/route-h/)). All had verified proofs that they need ten colours. 1412-82-441 breaks Euler's bound: 42 of its vertices induce 241 > 240 edges. 0890-91-522 has a tight 28-vertex subgraph with a four-vertex cut (CLM-0155, CLM-0156). 0665-47-268, 1455-55-305, 1456-52-299, 1457-55-312, 1458-95-538 and 1459-103-591 have too many copies of K₄ ∨ K₂,₂,₂ on overlapping hub triangles (CLM-0159, DRAT proofs). 0901-94-545 contains K₃ ∨ C₄ ∨ C₅, which is not biplanar (CLM-0160, enumeration). Counting could not refute the last seven, and general search, with K₇ two-branch and three-branch cuts, did not decide them |
 
 ### Route A: the shape of a probe gadget
 
@@ -164,13 +175,15 @@ Let C ∨ 2K₁ be biplanar, with probes p and q, and let c = |C|.
 - Since P₁ ⊔ P₂ = Q₁ ⊔ Q₂ = V(C), the two holes of layer 2 span the complements of the two holes of layer 1. In particular C[P₁], C[P₂], C[Q₁] and C[Q₂] each contain a Hamiltonian cycle.
 - Euler's formula gives e(C₁) = 3c − |P₁| − |Q₁| and e(C₂) = c + |P₁| + |Q₁|.
 
-**This is where the small M1 windows lead.** At a = 3, deleting an edge of the K₃ from K₃ ∨ F leaves exactly this gadget, with probes the edge's two ends and C = K₁ ∨ F (8-chromatic). At |F| = 14 and |F| = 15 the deletion is Euler-tight (§5, M1 on at most 18 vertices), so C = K₁ ∨ F meets e(C) = 4c exactly: 60 = 4·15 and 64 = 4·16. For deletions in the K₃, then, the remaining a = 3 windows are tight route A gadgets. Deletions of an apex edge or an edge of F need separate treatment.
+**This is where the small M1 windows lead.** At a = 3, deleting an edge of the K₃ from K₃ ∨ F leaves exactly this gadget, with probes the edge's two ends and C = K₁ ∨ F (8-chromatic). At |F| = 14 and |F| = 15 the deletion is Euler-tight (§5, M1 on at most 18 vertices), so C = K₁ ∨ F meets e(C) = 4c exactly: 60 = 4·15 and 64 = 4·16. For deletions in the K₃, then, these a = 3 windows are tight route A gadgets. Both windows have since been closed (CLM-0167), so no such gadget exists with |C| ≤ 16.
 
 The question for route A is whether an 8-chromatic graph can have this two-hole shape. If its probes can also be put on one face, route A proves χ₂ ≥ 10 outright.
 
 ### Milestone M1 on at most 18 vertices
 
-Gallai's theorem says that a 10-critical graph on at most 18 vertices is a join. This makes the small cases of M1 a finite question, and [m1-below-19](../validation/lower-bound/m1-below-19/) answers it apart from three windows.
+Gallai's theorem says that a 10-critical graph on at most 18 vertices is a join. This makes the small cases of M1 a finite question, and [m1-below-19](../validation/lower-bound/m1-below-19/) answers it.
+
+**Closed on 22 December.** A ten-chromatic graph on at most 18 vertices has β(G) ≥ 2, so M1 needs at least 19 vertices ([ONE_MISSING_EDGE.md](../validation/lower-bound/m1-below-19/ONE_MISSING_EDGE.md), CLM-0167). It is a hand proof with large computer-checked steps, unreviewed. The rest of this section is the earlier analysis, which led to that proof.
 
 **Theorem.** Let G be 10-critical on at most 18 vertices with β(G) ≤ 1. Then G = K_a ∨ F, where F is (10 − a)-critical, has a connected complement and is not an Ore graph. It also lies in one of these windows:
 - a = 3: 13 ≤ |F| ≤ 15 and e(F) ≤ 3|F| + 4;
@@ -184,18 +197,20 @@ The proof runs as follows:
 - In each Ore type, two K₉s share only the K_a, so the deleted edge must lie in K_a.
 - The edge-deleted graphs that result are certified not biplanar. Most were already certified (CLM-0140 and CLM-0143). The probe gadgets over the three 8-Ore graphs on 15 vertices are new: one is in [nine-flexibility](../validation/lower-bound/nine-flexibility/probe-hajos-k8-k8/), and two are new here.
 
-These are the windows CLM-0142 already lists as unresolved for biplanar joins, with one more edge allowed. **So a biplanar graph on at most 18 vertices with a 9-forced pair contains such a K_a ∨ F, with at most one edge removed.** Here F is a near-extremal critical graph that is not Ore, of the same kind a full witness would need. The repository has never enumerated such graphs, and they are now the sharpest small target.
+These are the windows CLM-0142 already lists as unresolved for biplanar joins, with one more edge allowed. **So a biplanar graph on at most 18 vertices with a 9-forced pair contains such a K_a ∨ F, with at most one edge removed.** Here F is a near-extremal critical graph that is not Ore, of the same kind a full witness would need.
 
-**First windows searched** ([m1-below-19](../validation/lower-bound/m1-below-19/#the-windows), exact SAT enumeration without proof logging):
+**First windows searched, 17 December** ([m1-below-19](../validation/lower-bound/m1-below-19/#the-windows), exact SAT enumeration without proof logging):
 - **7-critical graphs on 13 vertices with 42–43 edges.** The search is complete. There are exactly 2 up to isomorphism, and for both K₃ ∨ F with one edge deleted is not biplanar. **This window is closed.**
 - **7-critical graphs on 14 vertices with 46 edges.** The search is partial; it found 3 classes. **8-critical graphs on 15 vertices with 56–60 edges.** Also partial; it found 46 classes.
 - For all 49 graphs from the partial searches, every one-edge deletion of the join was tested: 173 graphs, none biplanar. drat-trim verified every proof.
 - **The closest to the edge budget** are five deletions with 89 edges, one below the maximum. Natively each falls in under 14 seconds. The 11–23 minutes first measured came from the NetworkX fallback, used because the native planarity library was not built.
 
-What remains below 19 vertices is the rest of those two partial windows and three windows not yet searched: 7-critical on 15 vertices, 8-critical on 16 and 9-critical on 17.
+What remained was the rest of those two partial windows and three windows not searched at all: 7-critical on 15 vertices, 8-critical on 16 and 9-critical on 17.
+
+**No witness lies in these windows** ([CLOSED_WINDOWS.md](../validation/lower-bound/m1-below-19/CLOSED_WINDOWS.md), 22 December, unreviewed). If β(G) = 0 then G has no K₉, so F has no K_{9−a}. Counting edges around an independent triple of F then leaves two shapes, and both can be coloured. If F has no independent triple, only four graphs are left, and none of their joins is biplanar. So the windows mattered only for β(G) = 1.
 
 **Two facts for finishing the windows.**
-- **In both remaining a = 3 windows, a deletion would be Euler-tight.** At |F| = 14 the only edge count is 46, and K₃ ∨ F has 91 = 6·17 − 11 edges. At |F| = 15 the only count is 49, and it has 97 = 6·18 − 11. So any M1 example there is the union of two triangulations, one per layer. The same holds at the top edge count of every other window: e(F) = 60 at a = 2, |F| = 15; 64 at a = 2, |F| = 16; 80 at a = 1. The geometric test is then the easy part, since the solver's full-layers rule applies to tight graphs. What is left is enumerating F.
+- **In both of the a = 3 windows left then, a deletion would be Euler-tight.** At |F| = 14 the only edge count is 46, and K₃ ∨ F has 91 = 6·17 − 11 edges. At |F| = 15 the only count is 49, and it has 97 = 6·18 − 11. So any M1 example there is the union of two triangulations, one per layer. The same holds at the top edge count of every other window: e(F) = 60 at a = 2, |F| = 15; 64 at a = 2, |F| = 16; 80 at a = 1. The geometric test is then the easy part, since the solver's full-layers rule applies to tight graphs. What is left is enumerating F.
 - **Independence number.** A k-critical F on n ≥ 2k vertices has α(F) ≥ 3.
   - *Proof.* If α(F) = 2, then for an edge uv every independent set of F − uv has at most 3 vertices, and any 3-set contains both u and v. A (k − 1)-colouring of F − uv therefore has at most one class of size 3, so it covers at most 3 + 2(k − 2) = 2k − 1 vertices. ∎
   - So F has α ≥ 3 in the a = 3 windows (k = 7, |F| ∈ {14, 15}) and at a = 2, |F| = 16 (k = 8, n = 2k). Only the windows with n = 2k − 1 (a = 2, |F| = 15 and a = 1, |F| = 17) allow α = 2. The three hard 59-edge graphs found at a = 2, |F| = 15 have α = 2, as this allows.
@@ -271,8 +286,8 @@ A topological witness would need nonzero ℤ₂-homology of N(G) in some dimensi
 
 1. **Aim at M1 first, not at full witnesses.** A forcing design can only work if some biplanar subgraph of it already has a 9-forced pair. Test that first, using the Kempe fingerprint or the 9-colourability of H + uv, before any geometry.
 2. **Within M1, try route A with K₈-light cores.** Then route C, whose class is small and concrete; settle first whether it reaches seven colours. Route F's first test is done and found nothing to build on (§5); any new design should pass its homology screen before geometry is tried.
-3. **Finish the small windows** (§5, M1 on at most 18 vertices). Below 19 vertices this is the only place either M1 or a witness can occur. The 13-vertex window is closed. The 14- and 15-vertex searches ran for 30 minutes each. The larger windows need a stronger search, such as SAT modulo symmetries or a generator built on Gallai's low-vertex structure, because the balanced-partition cuts alone grow past 10⁷.
-4. **Attack the eight K₈-free candidates (route H) with K₇-based lemmas** before generating new designs, in line with the owner's preference for working one strong candidate hard. Counting cannot refute them, and the solver's K₉ cuts need a K₈. The two-branch lemma (CLM-0097) starts from a K₇. Its first test, with branch sets of size at most 3 on 1455 and 1456, ran 25 minutes each without a verdict (1.5 and 1.7 million clauses). So this needs either longer runs or a stronger K₇-based lemma ([route-h](../validation/lower-bound/route-h/#why-these-resist-the-solver)).
+3. **The small windows are finished** (§5, M1 on at most 18 vertices): M1 needs at least 19 vertices (CLM-0167). From 19 vertices on, a 10-critical graph need not be a join. The same method would then have to list the 10-critical graphs on 19 vertices with 89 to 103 edges, a much larger search.
+4. **Find a new K₈-free design.** Route H is closed: all nine of its graphs failed, each on an induced piece of at most 43 vertices. So test small induced pieces first, before any long split search. The rules for K₄ ∨ K₂,₂,₂ gadgets ([route-h](../validation/lower-bound/route-h/README.md#hub-triangles)) reject any design with three of them on one hub triangle, and many with overlapping triangles.
 5. **Stop generating K₈-based or fractionally certified designs** (χ_f > 9). Together they are 99% of the corpus, and the walls in §4 explain their failure.
 
 ## 7. Assessment

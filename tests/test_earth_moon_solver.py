@@ -298,6 +298,35 @@ class TestMergeAndRules(unittest.TestCase):
             with self.subTest(vertices), self.assertRaises(ValueError):
                 evidence.check_full(n, edges, {"kind": evidence.FULL, "vertices": vertices})
 
+    def test_tight_separator_keeps_a_real_split_and_refutes_0890(self):
+        import networkx as nx
+        from pysat.solvers import Cadical153
+
+        n, edges = 16, evidence.normalize_edges(FULL_ONE + FULL_TWO, 16)
+        row = {"kind": evidence.SEPARATOR, "vertices": [0, 3, 5, 10, 11, 13], "within": list(range(n))}
+        self.assertEqual(evidence.validate_obstruction(n, edges, row), row)
+        _, clauses = evidence.partition_formula(n, edges, [{"kind": evidence.NO_COUNTS}, row])
+        one, board = set(map(tuple, FULL_ONE)), set(row["vertices"])
+        split = [i if e in one else -i for i, e in enumerate(edges, 1)]
+        with Cadical153(bootstrap_with=clauses[1:]) as sat:  # without the unit that orders the layers
+            self.assertTrue(sat.solve(assumptions=split))
+            self.assertTrue(sat.solve(assumptions=[-x for x in split]))
+            self.assertFalse(sat.solve(assumptions=[i for i, e in enumerate(edges, 1) if board.issuperset(e)]))
+        for change in ({"vertices": [0, 3, 5, 10, 11]}, {"vertices": [3, 0, 5, 10, 11, 13]},
+                       {"vertices": [0, 1, 2, 3, 5, 10, 11, 13]}, {"within": list(range(15))}):
+            with self.subTest(change), self.assertRaises(ValueError):
+                evidence.check_separator(n, edges, dict(row, **change))
+
+        home = (Path(__file__).resolve().parents[1]
+                / "validation/lower-bound/route-h/evidence/0890-tight-separator/tight-28-156")
+        n, edges, _ = evidence.read_graph(home / "graph.json")
+        full = self.solver.full_rows(n, evidence.adjacency(n, edges), [])
+        (row,) = self.solver.separator_rows(nx, n, edges, full)
+        evidence.check_separator(n, edges, row)
+        _, clauses = evidence.partition_formula(n, edges, [{"kind": evidence.NO_COUNTS}, row])
+        with Cadical153(bootstrap_with=clauses[1:]) as sat:
+            self.assertFalse(sat.solve())
+
     def test_an_empty_clause_counts_only_if_the_formula_has_one(self):
         # drat-trim exits with 1 after "s VERIFIED" when the formula contains the empty clause.
         checker = evidence.find_checker(None)

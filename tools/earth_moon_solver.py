@@ -175,6 +175,20 @@ def full_rows(n, neighbors, cliques):
     return [{"kind": evidence.FULL, "vertices": sorted(s)} for s in ranked[:FULL_SETS]]
 
 
+def separator_rows(nx, n, edges, full):
+    """A tight-separator row for each full-layers set with a cut of at most four vertices.
+
+    Such a row alone refutes the graph (see check_separator).
+    """
+    rows, graph = [], load_graph(nx, n, edges)
+    for row in full:
+        part = graph.subgraph(row["vertices"])
+        cut = [] if not nx.is_connected(part) else nx.minimum_node_cut(part)
+        if len(cut) <= 4:
+            rows.append({"kind": evidence.SEPARATOR, "vertices": sorted(cut), "within": row["vertices"]})
+    return rows
+
+
 def row_key(row):
     if isinstance(row, dict):
         return (frozenset(map(tuple, row["first"])), frozenset(map(tuple, row["second"])))
@@ -504,7 +518,8 @@ def search_split(nx, directory, n, edges, hint, seed, budget=None):
     positions = {edge: i for i, edge in enumerate(edges, 1)}
     twins = twin_rows(n, neighbors)
     full = full_rows(n, neighbors, cliques)
-    rules = [{"kind": evidence.NO_COUNTS}] * (n > COUNTED_VERTICES) + twins + full
+    cuts = separator_rows(nx, n, edges, full)
+    rules = [{"kind": evidence.NO_COUNTS}] * (n > COUNTED_VERTICES) + twins + full + cuts
     static = edge_contraction_rows(edges, neighbors, cliques)
     log = directory / CUT_LOG
     learned = read_cut_log(log, n, edges)
@@ -514,7 +529,7 @@ def search_split(nx, directory, n, edges, hint, seed, budget=None):
                                       for row in learned),
               "merge_cuts": sum(isinstance(row, dict) and row["kind"] == evidence.MERGE for row in learned),
               "static_contraction_cuts": len(static), "k8_subgraphs": len(cliques),
-              "twin_orders": len(twins), "full_layer_sets": len(full),
+              "twin_orders": len(twins), "full_layer_sets": len(full), "tight_separators": len(cuts),
               "resumed_cuts": len(learned), "iterations": 0}
     report = {"phase": "partition_search", "engine": ENGINE, **counts}
     evidence.write_json(directory / "progress.json", report)

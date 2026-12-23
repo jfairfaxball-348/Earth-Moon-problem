@@ -27,7 +27,7 @@ Let mad be the maximum average degree and ω the clique number. A biplanar graph
 **How much of it is needed.** For a 12-critical graph with no K₉ the conjecture predicts average degree above 13. We need only 12, and Kostochka–Yancey gives about 11.82. So 11 needs roughly 15% of the predicted improvement. [S003](../../research/S003_UPPER_BOUND.md) already noted the link in terms of Kelly and Postle's ε, where ε ≥ 2/3 would do. Their theorem has a tiny ε and very large k, so it does not apply at k = 12. S003 also names Postle's conjecture on K_{k−2}-free graphs. That one only promises some ε_k > 0, and we would need ε₁₂ ≥ 1/11.
 
 **Evidence that 11 is true for counting reasons.**
-- Szeider proved, with a Lean proof of the main step, that every K₉-free graph with e(S) ≤ 6|S| for all S has fractional chromatic number at most 76/7 ≈ 10.86 ([version 2, 16 December 2026](https://zenodo.org/records/25306810)). This is newer than the bound 11 quoted in the [proof map](../../lower-bound/PROOF_MAP.md).
+- Szeider proved, with a Lean proof of the main step, that every K₉-free graph with e(S) ≤ 6|S| for all S has fractional chromatic number at most 76/7 ≈ 10.86 ([version 2, 16 December 2026](https://zenodo.org/records/25306810)). For biplanar graphs, his [version of 21 December](https://zenodo.org/records/25481162) gives 53/5 = 10.6.
 - At maximum degree 13, [Cranston and Rabern](https://arxiv.org/abs/1305.3526) (Theorem 3) give 12 colours unless there is a K₁₀. At maximum degree 12 the same theorem gives 11 colours unless there is a K₈. Biplanar graphs can contain K₈ but not K₉, so the published result misses by exactly one.
 
 ## Theorem: counting cannot prove 10
@@ -70,7 +70,7 @@ A plain SAT run for "no 10-colouring" on smaller rings timed out, so that part r
 
 ## Suggested order of work
 
-1. **11 at maximum degree 12.** Show that a K₉-free graph with maximum degree 12 is 11-colourable. This is the case Cranston and Rabern miss by one, and the drafts of [agent 4](../agent-4/README.md) and [eight-colours](../eight-colours/README.md) are aimed at it. *Stop if:* a K₉-free counterexample appears. It would also refute the Borodin–Kostochka conjecture.
+1. **11 at maximum degree 12.** Show that a K₉-free graph with maximum degree 12 is 11-colourable. This is the case Cranston and Rabern miss by one, and the drafts of [agent 4](../agent-4/README.md) and [eight-colours](../eight-colours/README.md) are aimed at it. *Stop if:* a K₉-free counterexample appears. It would also refute the Borodin–Kostochka conjecture. *Update:* an unrefereed [preprint of 20 December](../delta-twelve/BK_PREPRINT.md) would settle this step. Check it first.
 2. **11 in general.** Show that every 12-critical K₉-free graph has average degree at least 12. Allow vertices of high degree by discharging or by the Kostochka–Yancey potential method. *Stop if:* someone finds a 12-chromatic K₉-free graph with e(S) ≤ 6|S| − 12. That would refute Kelly–Postle and close the counting route.
 3. **Test the next counting tool for 10.** Add the triangle-free count 4s − 8 to the hypotheses and look for an 11-chromatic graph that survives. If one exists, 10 needs the drawings themselves. If none turns up, this is the natural conjecture to attack for 10.
 4. **Leave 9 until 10 has a method.**

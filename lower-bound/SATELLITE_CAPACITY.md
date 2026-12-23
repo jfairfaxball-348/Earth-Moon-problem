@@ -34,3 +34,15 @@ The same paper's §5, Theorem 2, yields an inexpensive stronger screen when the 
 If a completion adds aᵢ≥1 edges inside the edgeless board, its board cycle rank is at most aᵢ−1. Its complement therefore has at most aᵢ components, requiring at least k−aᵢ outside merges. If no board edge is added, B remains independent in the triangulation. The outside graph is connected by the face argument above. Every outside edge lies on a cycle of the outside graph: either a facial triangle not meeting B, or the link cycle of the third vertex of one of its incident triangular faces when that third vertex is in B. The link is a simple cycle at n≥4. Contract each outside block to one vertex and discard loops; this connected quotient multigraph is still bridgeless, since a cut with only one crossing edge there would have only one crossing edge in the original. It has at least k crossing edges. All came from the completion, because the original outside components are anticomplete.
 
 So if the board has no edges, the two-page deficit is at least 2k. If it has exactly one edge, one page has an edgeless board and the other an acyclic board, giving at least 2k−1. This strengthening does not apply to n=3 or k≤1, and does not affect the existing quiet-grid verdicts. Regression: take K(7,11) minus the two edges (0,7),(0,8), and let B be the seven-site side. Its deficit is 21, exceeding the old lower requirement 20, but short of the refined requirement 22.
+
+## Per-page form
+
+*Added 21 December 2026.* The proof above bounds each page by itself: aᵢ+zᵢ ≥ k−fᵢ, and aᵢ+zᵢ ≥ 0. So
+
+`6n−12−m ≥ max(0, k−f₁) + max(0, k−f₂).`
+
+This is stronger than `2k−f₁−f₂` when one page has more than k board faces, because its surplus cannot pay for the other page's shortage. By the edgeless-page refinement, a page without board edges counts k instead of k−1 (for n≥4, k≥2). To test a graph rather than a given split, take the least value over all ways to divide E(G[B]) between the two pages, with fᵢ one more than the cycle rank of page i's share.
+
+The per-page inequality is the one in the paper cited above, before summing. No priority is claimed for anything in this section.
+
+**The tight case.** If m = 6n−12 and k ≥ 2, both pages have a cycle inside B. So G[B] contains two edge-disjoint cycles, and B has at least five vertices. This excludes 0890-91-522: its 28-vertex subgraph with 156 edges has a four-vertex cut with five inside edges. The summed form gives only 0 ≥ 0 there. See [route H](../validation/lower-bound/route-h/README.md#0890-is-not-biplanar).

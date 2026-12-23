@@ -340,6 +340,8 @@ def check_twin_order(n, edges, row):
 
 
 FULL = "full_layers"
+SEPARATOR = "tight_separator"
+SEPARATOR_VERTICES = 6  # K6 has 1,296 spanning trees, K7 16,807.
 NO_COUNTS = "no_edge_counts"
 
 
@@ -357,6 +359,70 @@ def check_full(n, edges, row):
             or chosen != sorted(set(chosen)) or len(chosen) < 4
             or sum(set(chosen).issuperset(e) for e in edges) != 6 * len(chosen) - 12):
         raise ValueError("full-layers row does not match the graph")
+
+
+def check_separator(n, edges, row):
+    """Validate a tight-separator row: S inside a full-layers set X, with G[X] - S disconnected.
+
+    In a planar split both layers are triangulations of X (see check_full). Each has a cycle
+    with all its vertices in S. Proof: let T be a layer, A one component of G[X] - S and B the
+    rest of X - S. The vertices of a face of T are pairwise adjacent, so no face meets both A
+    and B. Let F be the faces that meet A, and C the edges on exactly one face of F. F misses
+    the faces at B, and any two faces are joined by a path of faces that share edges, so C is
+    not empty. Every vertex is on an even number of edges of C, so C contains a cycle. An edge
+    of C has no end in A, or both its faces would be in F, and none in B, or neither would.
+
+    So G[S] contains two edge-disjoint cycles. In particular a tight biplanar graph has no
+    separator of four or fewer vertices: two such cycles would use all six edges of K4, and
+    a triangle of K4 leaves only a star.
+    """
+    if (not isinstance(row, dict) or set(row) != {"kind", "vertices", "within"}
+            or row["kind"] != SEPARATOR):
+        raise ValueError("invalid separator row")
+    check_full(n, edges, {"kind": FULL, "vertices": row["within"]})
+    board, within = row["vertices"], set(row["within"])
+    if (not isinstance(board, list) or any(type(v) is not int for v in board)
+            or board != sorted(set(board)) or not within.issuperset(board)
+            or len(board) > SEPARATOR_VERTICES):
+        raise ValueError("invalid separator row")
+    rest = within.difference(board)
+    if separated(adjacency(n, edges), rest) is None:
+        raise ValueError("the board does not separate the full-layers set")
+
+
+def separated(neighbors, rest):
+    """The component of the least vertex of `rest` in G[rest], or None if that is all of it."""
+    if not rest:
+        return None
+    seen, stack = {min(rest)}, [min(rest)]
+    while stack:
+        for u in neighbors[stack.pop()] & rest - seen:
+            seen.add(u)
+            stack.append(u)
+    return None if seen == rest else seen
+
+
+def coforests(inside):
+    """The complement of every spanning forest: the edge sets that meet every cycle, minimally."""
+    def joins(chosen):
+        parent, count = {}, 0
+
+        def root(v):
+            while parent.setdefault(v, v) != v:
+                v = parent[v]
+            return v
+
+        for u, v in chosen:
+            u, v = root(u), root(v)
+            if u != v:
+                parent[u] = v
+                count += 1
+        return count
+
+    rank = joins(inside)
+    for forest in combinations(inside, rank):
+        if joins(forest) == rank:
+            yield [e for e in inside if e not in forest]
 
 
 def cut_vertices(row):
@@ -379,14 +445,17 @@ def validate_obstruction(n, edges, row, universe=None):
     """Return a normalized obstruction row after an independent structural check.
 
     A list is a Kuratowski subdivision inside G. A dict is a K9-contraction or K9-merge
-    record, a twin order, a full-layers row, or a request to leave out the
-    whole-graph edge counts, which only weakens the formula.
+    record, a twin order, a full-layers row, a tight separator, or a request to leave out
+    the whole-graph edge counts, which only weakens the formula.
     """
     if isinstance(row, dict) and row.get("kind") == TWINS:
         check_twin_order(n, edges, row)
         return row
     if isinstance(row, dict) and row.get("kind") == FULL:
         check_full(n, edges, row)
+        return row
+    if isinstance(row, dict) and row.get("kind") == SEPARATOR:
+        check_separator(n, edges, row)
         return row
     if row == {"kind": NO_COUNTS}:
         return row
@@ -467,6 +536,16 @@ def partition_formula(n, edges, obstructions, supports=None):
                 at = [positions[tuple(sorted((u, v)))] for u in sorted(neighbors[v] & chosen)]
                 rows += [at, [-x for x in at]]
             add(rows, chosen)
+            continue
+        if kind == SEPARATOR:
+            # A layer has a cycle on the board unless some spanning forest of G[S] contains all
+            # its edges there, so each layer has an edge outside every spanning forest.
+            board = set(obstruction["vertices"])
+            rows = []
+            for rest in coforests([e for e in edges if board.issuperset(e)]):
+                at = [positions[e] for e in rest]
+                rows += [at, [-x for x in at]]
+            add(rows, set(obstruction["within"]))
             continue
         if kind == TWINS:
             # `equal` means the two lists agree up to here. Then u's next bit is at most v's.
@@ -672,7 +751,7 @@ def replay(directory, checker, proof_seconds):
         result["obstruction_counts"] = {
             "kuratowski": sum(not isinstance(row, dict) for row in obstructions),
             **{kind: sum(isinstance(row, dict) and row["kind"] == kind for row in obstructions)
-               for kind in (CONTRACTION, MERGE, TWINS, FULL)}}
+               for kind in (CONTRACTION, MERGE, TWINS, FULL, SEPARATOR)}}
         result["proofs"]["nonbiplanar"] = check_proof(
             directory, "nonbiplanar", partition_formula(n, edges, obstructions), checker, proof_seconds)
 

@@ -1,10 +1,23 @@
-# Current target: 11 colours when no vertex has degree above 12
+# Current target: 11 colours
 
 *Set 23 December 2026. To start a session, use the [next-session prompt](NEXT_SESSION_PROMPT.md). This replaces the October prompt in [authoritative/](../authoritative/README.md), which was for a lower-bound search and is only a historical record.*
 
-**Goal.** Prove that every biplanar graph with maximum degree at most 12 is 11-colourable. This does not lower the general bound of 12. It is the first case of 12 → 11, chosen in [routes to nine](routes-to-nine/README.md). Working assumption: χ₂ = 9. A proof of 11 would not lead on to 10 or 9 by the same method.
+**Goal.** Prove that every biplanar graph is 11-colourable, starting with maximum degree 12. See [routes to nine](routes-to-nine/README.md) for why. Working assumption: χ₂ = 9. A proof of 11 would not lead on to 10 or 9 by the same method.
 
-## The plan and where it stands
+## Do this first: a preprint may already settle maximum degree 12
+
+A [preprint of 20 December 2026](https://arxiv.org/abs/2612.33470) by Hongyang Wang claims the Borodin–Kostochka conjecture. If it is right, every biplanar graph with maximum degree at most 12 is 11-colourable, and everything under "The plan" below is unnecessary. The [short derivation and our checks](delta-twelve/BK_PREPRINT.md) use only its degree-9 case.
+
+**Status:** version 1, not refereed. One agent read the proof once and found no gap. It has not been treated as proved here.
+
+| Outcome of a second, independent check | Next work |
+| --- | --- |
+| No gap found | Treat maximum degree 12 as closed *if the preprint holds*, and move to vertices of degree 13 or more |
+| A gap that cannot be repaired | Return to the plan below, at step 5 |
+
+**Degree 13 and above is the real obstacle to 11.** A 12-critical biplanar graph has average degree below 12, so Σ(12 − d(v)) ≥ 24 over its vertices, and at least 24 of them have degree 11. If the preprint holds, it also has a vertex of degree at least 13. No argument here yet handles such vertices in general. The last section lists what could help.
+
+## The plan for maximum degree 12, if the preprint fails
 
 Suppose G is a counterexample: 12-vertex-critical, maximum degree 12, no K₉.
 
@@ -21,7 +34,7 @@ Suppose G is a counterexample: 12-vertex-critical, maximum degree 12, no K₉.
 
 It is also open on rStation. Their nearest work is [paper 99](https://rstation.ai/problems/earth_moon/papers/99), on how large cliques overlap after any maximal independent set is removed.
 
-## Order of work
+## Order of work within this plan
 
 1. **Review step 4 line by line**, and compare it with paper 98, Proposition 5, which has a weaker overlap structure by a different proof.
 2. **Step 5 with all K₇s disjoint.** This is the simplest unsolved case. Failure needs at least five K₇s and at least four vertices whose neighbours all lie in other K₇s.
@@ -30,7 +43,7 @@ It is also open on rStation. Their nearest work is [paper 99](https://rstation.a
 
 **What cannot work alone.** The planar argument behind step 2 fails for K₇s, by the 15-vertex example in paper 98. Any proof of step 5 must use criticality.
 
-**If G is also a smallest counterexample, more is known.** Two notes of 21 and 22 December prove that its K₈s never share seven vertices, and that each has at most one vertex of degree 11. They are `upper-bound/low-k8` and `upper-bound/delta-twelve`, on branch `claude/awesome-hopper-ykr58u` and not merged when this was written. They have had no independent review. H need not be a smallest counterexample, so these facts apply to G only.
+**If G is also a smallest counterexample, more is known.** [All its K₈s are disjoint](delta-twelve/README.md), and [each has at most one vertex of degree 11](low-k8/README.md). These notes have had no outside review, and the proof that no two K₈s share three vertices has not been rechecked at all. H need not be a smallest counterexample, so these facts apply to G only.
 
 **Stop and rethink if** a graph with maximum degree 12, no K₉ and chromatic number 12 turns up (this would also refute the Borodin–Kostochka conjecture), or if step 4 fails review and cannot be repaired.
 

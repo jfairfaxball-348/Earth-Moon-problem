@@ -989,3 +989,105 @@ validation/S046/pilots/E2.json, E3.json, E3_CERTS.json.gz and runs/. A statement
 With k=8 the S046 colouring-feedback generator found a non-8-colourable biplanar graph (exactly K6 v C5, chi=9, drat-trim verified) at n=11 in arms B and C, and found none within 40 s in arm C at n=13,15,17,20,24, arm B at n=15,20 and arm CS at n=15,20.
 
 Post-hoc amendment A1, validation/S046/AMENDMENT_A1.json and calibration/A1.json; certificates under validation/S046/certificates. Not-found rows are UNKNOWN for existence; a padded K6 v C5 lies in the B domain at n=15,20. Calibration of the mechanism only.
+
+## CLM-0152 — PROGRAMME_PROVED
+
+For k>=8 let G be a minimum-order (then minimum-size) non-k-colourable biplanar graph. For every K8 Q of G with vertex excesses d(q)-k sorted e_1<=...<=e_8, some j in {2,...,8} has e_j>=j-1. Hence no K8 of G consists of degree-k vertices; if seven vertices of a K8 have degree k the eighth has degree >=k+7; and if Delta(G)<=k+1 every K8 has at most one vertex of degree k.
+
+Hand proof in upper-bound/low-k8/README.md: Szeider's K9-contraction identification (SRC-0074, property (iv), proof repeated there) colours G-Q via a smaller biplanar graph in which a neighbour s of a low vertex of Q inherits the outside neighbourhood of some x in Q; Hall's theorem then extends to Q. Minimum-order counterexamples only. Rechecked step by step in a second session on 21 December 2026, with computational checks in check_low_k8.py; no outside review. For k=11 it excludes, for minimum counterexamples, the all-low K8 components treated in CLM-0044.
+
+## CLM-0153 — COMPUTED_EXACT
+
+Each of the eight open route H candidates has beta(G) at most 10 (0665), 21 (0890), 35 (0901), 9 (1455), 13 (1456), 10 (1457), 20 (1458) and 34 (1459), and 0890's tight 28-vertex subgraph has beta at most 2: explicit partitions of each edge set into two planar layers and the listed unplaced edges.
+
+validation/lower-bound/flip-annealing/splits and verify_splits.py (networkx planarity; checks exact edge coverage; negative tests run). Improves the 30-minute native partial splits in route-h/native-runs.json. Upper bounds on beta only: no candidate is split or refuted.
+
+## CLM-0154 — HEURISTIC
+
+Flip annealing over labelled pairs of sphere triangulations found no ten-chromatic biplanar graph and no M1 witness. Best values found: beta>=2 for all 102 structured ten-chromatic graphs tried and for 20 graphs K1 v H with H a nine-chromatic biplanar core; fewest 9-colour partitions of a biplanar graph 2,3,5,6,7,21,63,189,504,1920 for n=9..18 (n=13: K5 v complement of the Wagner graph, then padding by degree-6 vertices); with a K7 cap at eight colours no nine-chromatic graph was found for n<=18, so the hard control (chi=9 with chi_f<=8) was not passed (it was passed on 22 December, CLM-0158). On 22 December, runs keeping two vertices universal reached 720 (n=17) and 2,676 (n=18) at nine colours. Their positive control at eight colours on 16 vertices did not reach 0.
+
+validation/lower-bound/flip-annealing/README.md; sources in its src/. Best-found values, not optima; calibration cases listed there.
+
+## CLM-0155 — PROGRAMME_PROVED
+
+Let G be a biplanar graph with 6n-12 edges and S a vertex set with G-S disconnected. In every split of G each layer has a cycle with all its vertices in S, so G[S] contains two edge-disjoint cycles and |S|>=5. Hence every biplanar graph with 6n-12 edges is 5-connected.
+
+Hand proof in validation/lower-bound/route-h/README.md and in the docstring of check_separator (tools/earth_moon_certificate.py); rechecked step by step in a second session on 22 Dec 2026, no outside review. review_clm0155.py checks it for every vertex set of every triangulation on 4 to 11 vertices, and checks the solver rule's clauses against their meaning. It is the tight case of the per-page satellite inequality (lower-bound/SATELLITE_CAPACITY.md), which that note credits to lunar_structure; no priority is claimed. Control: 104,239 random separators in random triangulations all contain a cycle.
+
+## CLM-0156 — COMPUTED_EXACT
+
+The route H candidate 0890-91-522 is not biplanar: 28 of its vertices induce 156=6*28-12 edges, and {2,3,6,7} separates them with only five edges inside, against CLM-0155. CLM-0159 and CLM-0160 exclude the other seven.
+
+validation/lower-bound/route-h/evidence/0890-tight-separator (17-clause formula, DRAT proof verified by drat-trim, replayed by earth_moon_solver.py verify) and the solver-free brute-force check in route-h/tight_separators.py. Rests on the hand proof of CLM-0155. The solver-verdict ledger still lists 0890 as UNKNOWN because it is rebuilt from the owner's queue.
+
+## CLM-0157 — PROGRAMME_PROVED
+
+For 8<=k<=11 let G be a minimum-order non-k-colourable biplanar graph. Then G has no K9-e whose nine vertices all have degree at most k+1. For k=11 and Delta=12, no two K8s share seven vertices, so the seven-overlap pairs of Agent 4's K8 classification do not occur.
+
+Hand proof in upper-bound/delta-twelve/README.md, rechecked step by step in a second session on 22 Dec 2026, no outside review. In every colouring of G-R the seven core vertices of R=K9-e have one common palette. An outside neighbour s of the core can be identified with a core vertex that its two layer components do not reach. Such a vertex exists because K10 minus a triangle is not biplanar: Agent 4's triangulation enumeration, replayed, and the repository solver with a DRAT proof checked by drat-trim (check_delta12.py --solver). The identification gives a colouring in which s misses that vertex's palette. Minimum order only. CLM-0162 excludes the three-overlap pairs; lone K8s remain open.
+
+## CLM-0158 — COMPUTED_EXACT
+
+The graph validation/lower-bound/flip-annealing/hard-control/chi9-chif8-18-96.json is biplanar with 18 vertices, 96=6n-12 edges, omega=7, chi=9 and chi_f=8. Its 9-critical core is K2 v R with R 7-critical on 14 vertices and 55 edges, omega(R)=5, chi_f(R)=6; R is not a join. It was found from random starts by flip annealing with chi_f<=8 imposed (frac_anneal), so the hard control of CLM-0154 is passed. The 16-vertex core is smaller than every one of the 61 harvested seeds with chi_f<=8, the smallest of which have 20 vertices.
+
+verify_hard_control.py in the same folder checks the two planar layers, a 9-colouring, a Glucose DRAT proof of no 8-colouring with drat-trim, rational fractional colouring and fractional clique of weight 8, and with --core the criticality and the join structure (plain SAT without proofs, floating-point LP for chi_f(R)). An eight-colour control result, not lower-bound evidence. A second graph with the same numbers, chi9-chif8-18-96b.json, passes the same checks; its 9-critical core is K1 v R on 17 vertices with 90=6n-12 edges, R 8-critical with omega(R)=6 and chi_f(R)=7. Such finds are rare: 1 of 400 restarts with the chi_f test and 0 of 200 without it (heuristic rates).
+
+## CLM-0159 — COMPUTED_EXACT
+
+No biplanar graph contains three copies of K4 v K(2,2,2) that share one face of their octahedra and are otherwise disjoint; two such copies do have a split. The route H candidates 0665-47-268, 1455-55-305, 1456-52-299, 1457-55-312, 1458-95-538 and 1459-103-591 are not biplanar, each already on an induced subgraph with 24 to 43 vertices.
+
+validation/lower-bound/route-h/README.md#hub-triangles and evidence/hub-triangles. Thirteen facts about one copy, twelve with DRAT proofs and one from K9; then one unsatisfiable formula per graph, all rebuilt by hubs.py check and verified by drat-trim. That every clause holds for every split is a hand proof by the same session, unreviewed. The three-copy statement also has a short hand proof from facts 5, 9 and 11. Controls: 267 planted biplanar graphs, none refuted and no clause violated; every condition of every fact is needed.
+
+## CLM-0160 — COMPUTED_EXACT
+
+K3 v C4 v C5 (12 vertices, 59 edges) is not biplanar. Vertices 0-11 of the route H candidate 0901-94-545 induce it, so 0901 is not biplanar. With CLM-0156, CLM-0159 and the edge count of 1412, none of the nine K8-free route H candidates is biplanar.
+
+validation/lower-bound/route-h/centre_0901.cpp and centre_0901.py. One layer would be one of the 7595 triangulations on 12 vertices, and the other its complement without a five-cycle and two edges. The first program tests every choice that leaves minimum degree 2 (62,798,481 planarity tests); the second uses SAT with 1,078,167 Kuratowski cuts checked by networkx. No DRAT proof of the whole statement. Positive control: with one more edge dropped, splits are found.
+
+## CLM-0161 — PROGRAMME_PROVED
+
+Let Q be a K7 in a biplanar graph with planar layers L1, L2. Let X1, X2, X3 be disjoint vertex sets outside Q, each connected in L1, and Y1, Y2, Y3 disjoint sets outside Q, each connected in L2. Then for some j some vertex of Q has neither an L1-neighbour in Xj nor an L2-neighbour in Yj.
+
+Contraction would give a biplanar K10 minus a triangle, which is excluded by enumeration and by a DRAT proof (CLM-0157). Statement, proof and checker in validation/lower-bound/route-h/k7_branch.py; unreviewed. As a solver cut it excluded no planted split (15,900 cuts) and decided none of the seven route H candidates it was tried on.
+
+## CLM-0162 — PROGRAMME_PROVED
+
+Let G be a minimum-order non-11-colourable biplanar graph with maximum degree 12. Then no two K8s of G share three vertices. With CLM-0157 and Agent 4's K8 classification, all K8s of G are pairwise disjoint.
+
+Hand proof in upper-bound/delta-twelve/README.md#theorem-2, unreviewed. It builds on the palette rigidity in Agent 4's K8_OVERLAP_EXTERIOR_RIGIDITY.md. Each of the 200 ways to merge two disjoint A-B pairs must be blocked by an outside component in some layer. Blocking costs Euler slack, and the 13-vertex pair has 13 units. The table of how many ways one component can block is computed by two programs that agree (check_pair.py table, pair_words.cpp). One configuration meets the bound, and a degree argument excludes it; check_pair.py last excludes it again by planarity tests. The Delta=12 case is not closed: lone K8s remain.
+
+## CLM-0163 — PROGRAMME_PROVED (conditional on SRC-0075, an unrefereed preprint)
+
+Suppose every graph with maximum degree at most 9 and no K9 is 8-colourable. Then for every j>=0 every biplanar graph with maximum degree at most 9+j is (8+j)-colourable. In particular a 12-chromatic biplanar graph has a vertex of degree at least 13, so the Delta=12 case, lone K8s included, does not occur.
+
+The implication is elementary: delete maximal independent sets one at a time. The hypothesis is the main case of the preprint SRC-0075 of 20 Dec 2026. One reading found no gap and tests of its finite steps passed, which is not a review: see upper-bound/delta-twelve/BK_PREPRINT.md. Until the preprint is reviewed, treat Delta=12 as open. The bounds 9<=chi_2<=12 do not change either way.
+
+## CLM-0164 — COMPUTED_EXACT
+
+If K8 is split into two planar layers, no face of either layer has seven of its vertices. So in a biplanar graph, a component of one layer minus a K8 is adjacent in that layer to at most six vertices of the K8. The merge rules of the Delta=12 note do not settle every lone K8: a biplanar graph with 60 vertices and maximum degree 12 has a K8 with all degrees 12 where, in the given split, no two identifications are possible at any one vertex of the K8.
+
+upper-bound/delta-twelve/README.md#the-smallest-configuration-the-rules-cannot-handle, lone-k8-example.json and check_lone_k8.py. The first statement is checked by 330 triangulated heptagons and again on all 1104 splits of K8. The example's 7520 pairs are tested by planarity. It is 8-colourable, so it limits the method only and says nothing about whether lone K8s occur.
+
+## CLM-0165 — PROGRAMME_PROVED
+
+Every biplanar graph on at most 18 vertices is 9-colourable. So a 10-chromatic biplanar graph has at least 19 vertices. This replaces the 17 of CLM-0024 and settles the windows of CLM-0142 on at most 18 vertices for biplanar joins.
+
+Hand proof in validation/lower-bound/m1-below-19/CLOSED_WINDOWS.md, unreviewed. Conditional on the Gallai join theorem (SRC-0027) and the Kostochka-Yancey bound (SRC-0011), both used as stated, and on CLM-0022. An edge count around an independent triple of the core F leaves two shapes, and both are coloured by hand and by finite checks (close_windows.py). With independence number 2, four graphs on 17 vertices are left. K1 v F is not biplanar for each of them, by the repository solver with drat-trim-checked proofs. The bounds 9<=chi_2<=12 do not change. CLM-0167 covers graphs that are one edge from biplanar. Unrefereed sources claim 9-colourability up to 18 (SRC-0062) and up to 20 vertices (SRC-0047); they are not used here.
+
+## CLM-0166 — COMPUTED_EXACT
+
+The file validation/lower-bound/flip-annealing/hard-control/two-apex-16.json holds 17 pairwise nonisomorphic biplanar graphs K2 v R on 16 vertices with omega=7, chi=9 and chi_f=8, none of them the core of CLM-0158. Sixteen have 84=6n-12 edges and one has 83. They were found from random starts by a flip search restricted to K2 v R (apex_anneal), which reached such a graph in 62 of 80 restarts of 20 s, so two-apex search passes its positive control at eight colours.
+
+verify_apex.py in the same folder checks the two planar layers, the join, a 9-colouring, a Glucose DRAT proof of no 8-colouring with drat-trim, rational certificates for chi_f, and nonisomorphism. An eight-colour control result, not lower-bound evidence. The same engine at ten colours, with one edge allowed outside both layers, found no ten-chromatic graph on 17 or 18 vertices; that part is heuristic.
+
+## CLM-0167 — PROGRAMME_PROVED
+
+If a graph on at most 18 vertices needs ten colours, at least two edges must be deleted to make it biplanar. So milestone M1 of lower-bound/PROOF_MAP.md, a 10-chromatic graph with beta<=1, needs at least 19 vertices, and so does a biplanar graph with a 9-forced pair. This contains CLM-0165 and closes the windows of CLM-0142 on at most 18 vertices with one more edge allowed.
+
+Hand proof with large computer-checked steps in validation/lower-bound/m1-below-19/ONE_MISSING_EDGE.md, unreviewed. Conditional on Gallai's join and low-vertex theorems (SRC-0027) and the Kostochka-Yancey bound (SRC-0011), all used as stated, on CLM-0022 and on the lists and refutations of CLM-0168. Edge counts leave joins K_a v F with F k-critical, k=10-a. If F has no K_(k-1), hand arguments leave only independence number 2. The other F come from an exhaustive search. If K_a v F has a K9, the missing edge lies in every K9. The bounds 9<=chi_2<=12 do not change.
+
+## CLM-0168 — COMPUTED_EXACT
+
+Let F be k-critical on h vertices with a K_(k-1) and no vertex adjacent to all others. For (k,h) = (6,11), (7,13), (7,14), (7,15), (8,15), (8,16), (9,17) and at most 29, 43, 46, 49, 60, 64, 80 edges there are exactly 2, 5, 3, 0, 67, 10, 256 such graphs. With C5 and the 32 graphs of independence number 2 without K_(k-1) they leave 2343 one-edge deletions of 10-critical joins on at most 18 vertices, up to isomorphism. None of the 2343 graphs is biplanar.
+
+validation/lower-bound/m1-below-19. attach.cpp and geng list the graphs (exhaustive, no proof log). search_tests.py tests the search against published counts of critical graphs (SRC-0076), without its pruning rules, and against random walks. one_missing_edge.py checks criticality and matches every deletion with a verdict in one-missing-edge/verdicts.jsonl: repository solver, one DRAT refutation each, verified by drat-trim. The hashes are stored, the proofs are not.

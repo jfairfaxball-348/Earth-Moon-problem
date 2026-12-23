@@ -3,30 +3,36 @@
 *Written 23 December 2026. It replaces the October prompt in [authoritative/](../authoritative/README.md). Update it, or replace it, at the end of each session.*
 
 ```text
-Work on the upper bound of the Earth–Moon problem in this repository. Do not run a search for a 10-colour graph: that runs separately on my laptop.
+Work on the upper bound of the Earth–Moon problem in this repository. Do not run a search for a 10-colour graph: that runs separately on my laptop. Leave the branches moulding-windows-launch and claude/clever-gates-bd0d20 alone.
 
-Working assumption: the answer is 9. Current target: every biplanar graph with maximum degree at most 12 is 11-colourable. This is a special case and will not by itself lower the general bound of 12.
+Working assumption: the answer is 9. Current goal: prove that 11 colours always suffice.
 
 Read first:
-1. upper-bound/NEXT_TARGET.md (the plan, what is proved, what is open)
-2. upper-bound/agent-4/FIRST_STAGE_K8_HITTING.md (step 2, proved)
-3. upper-bound/agent-4/RESIDUAL_K7_FOREST.md (step 4)
-4. upper-bound/agent-4/MATCHING_MATROID_CONFLICT_BOUND.md (step 5, partial)
-5. upper-bound/low-k8/README.md and upper-bound/delta-twelve/README.md. If they are not on main, read them with: git fetch origin claude/awesome-hopper-ykr58u, then git show FETCH_HEAD:<path>
+1. upper-bound/NEXT_TARGET.md (the decision this session makes, and the fallback plan)
+2. upper-bound/delta-twelve/BK_PREPRINT.md (what the preprint would give and what was checked)
+3. upper-bound/routes-to-nine/README.md (why 11 first)
 
-Do, in this order:
-A. Check step 4 line by line. Compare it with Proposition 5 of https://rstation.ai/problems/earth_moon/papers/98. Record any gap, and repair it if you can. If it cannot be repaired, stop and tell me.
-B. Attack step 5 in its simplest open case: the graph H left after the first stage is 11-critical with maximum degree 11 and no K8, and all its K7s are disjoint. Show that some independent set meets every K7. A failure needs at least five K7s and at least four vertices whose neighbours outside their own K7 all lie in other K7s.
-C. Use facts that step 5 has not used yet: every vertex of H has a neighbour in the removed set; that set can be chosen in many ways; and G can be taken as a smallest counterexample, which restricts its K8s (item 5 above). H itself is not a smallest counterexample, so those restrictions apply to G, not to H.
-D. If B resists, look for the smallest configuration that survives every known restriction, and say exactly what it is. That is a useful result too.
+A. Check the preprint. arXiv:2612.33470 claims the Borodin–Kostochka conjecture. If its degree-9 case is right, every biplanar graph with maximum degree at most 12 is 11-colourable.
+   - First look for a newer version, a withdrawal, or public comments.
+   - Then check the degree-9 proof (Sections 2 to 8) from scratch. Do not rely on our earlier reading. Try to break it: test each lemma at its boundary cases, and look hardest at Lemma 3.4 and Lemma 8.4, where the author used ChatGPT.
+   - Find exactly where the proof uses degree 9, since the statement is false at degree 8 (Catlin's graph).
+   - Record the verdict lemma by lemma: checked, not checked, or gap. Finding no gap is not the same as proved. Say so.
+
+B. If no gap is found, move to vertices of degree 13 or more, labelling results that depend on the preprint as conditional.
+   - Write down what a smallest biplanar graph needing 12 colours must look like: average degree below 12, minimum degree 11, at least 24 vertices of degree 11, and some vertex of degree at least 13.
+   - Start with the smallest case: exactly one vertex of degree 13 and all others of degree 11 or 12. Try to colour it with 11, or say exactly what blocks it.
+   - Then see which existing tools allow high degrees (last section of NEXT_TARGET.md), and whether the preprint's method can be adapted.
+
+C. If there is a gap that cannot be repaired, tell me, then go back to the plan in NEXT_TARGET.md: check step 4 line by line, then attack step 5 with all K7s disjoint.
 
 Known dead ends:
-- The planar argument of step 2 fails for K7s. Paper 98 has a 15-vertex example. Criticality must be used.
 - Edge counting with "no K9" cannot prove even 10 colours (upper-bound/routes-to-nine/README.md).
+- The planar argument that hits every K8 fails for K7s (upper-bound/agent-4/FIRST_STAGE_K8_HITTING.md).
+- The merge rules alone cannot remove a lone K8 (upper-bound/delta-twelve/README.md, section 5).
 
 Rules:
-- Separate what is proved, computer-checked, imported and conjectured. Call nothing reviewed unless someone independent reviewed it.
-- Check rStation and arXiv for new work on step 5 before claiming anything is new, and credit it.
+- Separate what is proved, computer-checked, imported, conditional and conjectured. Call nothing reviewed unless someone independent reviewed it.
+- Check arXiv and rStation before claiming anything is new, and credit what you use.
 - Keep checking scripts to about a minute each and commit them with the result.
 - Update upper-bound/NEXT_TARGET.md, shared/MASTER_FINDINGS.md and this prompt at the end. Commit and push to your session branch, then tell me in plain language what changed and what is still open.
 ```

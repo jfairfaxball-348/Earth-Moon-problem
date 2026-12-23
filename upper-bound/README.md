@@ -19,9 +19,11 @@ For target k, a smallest non-k-colourable biplanar graph can be taken (k+1)-crit
 
 New research records live in each agent's directory. Record only substantive mathematical progress, not mandatory session paperwork. Shared code and legacy evidence remain at their established paths. No new computation is launched by this document.
 
-**Current target:** [11 colours at maximum degree 12](NEXT_TARGET.md) (set 23 December 2026).
+**Current target:** [11 colours: check the new preprint, then degree 13 and above](NEXT_TARGET.md) (set 23 December 2026).
 
 For a comparison of the routes 12 → 11 → 10 → 9 and a direct proof of 9, read [routes to nine](routes-to-nine/README.md) (23 December 2026).
+
+A short note, [a K₈ of low vertices is reducible](low-k8/README.md) (21 Dec), shows that a minimum counterexample has no K₈ made of degree-k vertices. A second note, [Δ = 12: two K₈s never meet](delta-twelve/README.md) (22 Dec), removes the pairs that share seven or three vertices from the Δ = 12 case. Lone K₈s remain. An [explicit example](delta-twelve/README.md#the-smallest-configuration-the-rules-cannot-handle) shows that the note's merge rules alone cannot remove them. An unrefereed preprint of 20 December 2026 would [close Δ = 12 completely](delta-twelve/BK_PREPRINT.md) if it is right.
 
 See also the [two-ring colouring investigation](two-ring-colouring/README.md) for the order-bound drafts, reversible recolouring arguments, examples and finite checks.
 
