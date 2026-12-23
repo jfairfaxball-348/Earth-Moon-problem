@@ -402,10 +402,13 @@ def run(args):
     if args.detach:  # started outside this console, so it survives the app that launched it
         words = [sys.executable, "-u", str(Path(__file__).resolve())] + [a for a in sys.argv[1:] if a != "--detach"] + ["--log"]
         line = subprocess.list2cmdline(words)
-        if os.name == "nt":
+        if os.name == "nt":  # hidden, because closing a visible console window would kill the run
             escaped = line.replace("'", "''")
-            subprocess.run(["powershell", "-NoProfile", "-Command", "Invoke-CimMethod -ClassName Win32_Process -MethodName Create "
-                            f"-Arguments @{{CommandLine = '{escaped}'; CurrentDirectory = '{ROOT}'}} | Out-Null"], check=True)
+            subprocess.run(["powershell", "-NoProfile", "-Command", "$ErrorActionPreference = 'Stop'; $hidden = New-CimInstance "
+                            "-CimClass (Get-CimClass Win32_ProcessStartup) -ClientOnly -Property @{ShowWindow = 0}; "
+                            "exit (Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments "
+                            f"@{{CommandLine = '{escaped}'; CurrentDirectory = '{ROOT}'; ProcessStartupInformation = $hidden}}"
+                            ").ReturnValue"], check=True)
         else:
             subprocess.Popen(words, cwd=str(ROOT), stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                              stderr=subprocess.DEVNULL, start_new_session=True)
