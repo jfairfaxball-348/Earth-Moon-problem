@@ -2,22 +2,33 @@
 
 *Set 23 December 2026. To start a session, use the [next-session prompt](NEXT_SESSION_PROMPT.md). This replaces the October prompt in [authoritative/](../authoritative/README.md), which was for a lower-bound search and is only a historical record.*
 
-**Goal.** Prove that every biplanar graph is 11-colourable, starting with maximum degree 12. See [routes to nine](routes-to-nine/README.md) for why. Working assumption: χ₂ = 9. A proof of 11 would not lead on to 10 or 9 by the same method.
+**Goal.** Prove that every biplanar graph is 11-colourable. See [routes to nine](routes-to-nine/README.md) for why. A proof of 11 would not lead on to 10 or 9 by the same method.
 
-## Do this first: a preprint may already settle maximum degree 12
+**Working assumptions, set by the owner on 23 December 2026:**
+1. χ₂ = 9.
+2. The [preprint of 20 December 2026](https://arxiv.org/abs/2612.33470) by Hongyang Wang, claiming the Borodin–Kostochka conjecture, is correct. We proceed on that basis and do not re-check it. It is not refereed, so results that use it are labelled *conditional on the preprint*.
 
-A [preprint of 20 December 2026](https://arxiv.org/abs/2612.33470) by Hongyang Wang claims the Borodin–Kostochka conjecture. If it is right, every biplanar graph with maximum degree at most 12 is 11-colourable, and everything under "The plan" below is unnecessary. The [short derivation and our checks](delta-twelve/BK_PREPRINT.md) use only its degree-9 case.
+## Where that leaves the problem
 
-**Status:** version 1, not refereed. One agent read the proof once and found no gap. It has not been treated as proved here.
+Under assumption 2, **maximum degree 12 is closed**: every biplanar graph with maximum degree at most 12 is 11-colourable ([derivation](delta-twelve/BK_PREPRINT.md)).
 
-| Outcome of a second, independent check | Next work |
-| --- | --- |
-| No gap found | Treat maximum degree 12 as closed *if the preprint holds*, and move to vertices of degree 13 or more |
-| A gap that cannot be repaired | Return to the plan below, at step 5 |
+**What remains is degree 13 and above.** Let G be a smallest biplanar graph that is not 11-colourable. Then:
+- G is 12-critical, so every degree is at least 11;
+- Σ(12 − d(v)) ≥ 24, so at least 24 vertices have degree 11;
+- the vertices of degree at least 13 cannot be coloured with three colours among themselves ([proof](high-degree/README.md), conditional on the preprint);
+- there are at least five such vertices, or exactly four that are mutually adjacent with one of degree at least 14 (same note).
 
-**Degree 13 and above is the real obstacle to 11.** A 12-critical biplanar graph has average degree below 12, so Σ(12 − d(v)) ≥ 24 over its vertices, and at least 24 of them have degree 11. If the preprint holds, it also has a vertex of degree at least 13. No argument here yet handles such vertices in general. The last section lists what could help.
+## Order of work
 
-## The plan for maximum degree 12, if the preprint fails
+1. **Four mutually adjacent high vertices, one of degree 14 or more**, then **five high vertices**. Extend the argument in the note: choose three independent sets so that each high vertex is removed or loses enough neighbours.
+2. **High vertices that are 4-colourable among themselves**, any number of them.
+3. **The general case.** Use the two planar layers, since high vertices can induce any biplanar graph as far as we know.
+
+**Stop and rethink if** a 12-chromatic K₉-free graph with e(S) ≤ 6|S| − 12 for every S turns up (counting alone then cannot prove 11), or if the preprint is withdrawn or found wrong.
+
+## Set aside: the earlier plan for maximum degree 12
+
+Needed only if the preprint fails.
 
 Suppose G is a counterexample: 12-vertex-critical, maximum degree 12, no K₉.
 
@@ -44,8 +55,6 @@ It is also open on rStation. Their nearest work is [paper 99](https://rstation.a
 **What cannot work alone.** The planar argument behind step 2 fails for K₇s, by the 15-vertex example in paper 98. Any proof of step 5 must use criticality.
 
 **If G is also a smallest counterexample, more is known.** [All its K₈s are disjoint](delta-twelve/README.md), and [each has at most one vertex of degree 11](low-k8/README.md). These notes have had no outside review, and the proof that no two K₈s share three vertices has not been rechecked at all. H need not be a smallest counterexample, so these facts apply to G only.
-
-**Stop and rethink if** a graph with maximum degree 12, no K₉ and chromatic number 12 turns up (this would also refute the Borodin–Kostochka conjecture), or if step 4 fails review and cannot be repaired.
 
 **Fallback.** The [eight-colours](eight-colours/README.md) drafts attack the same case by exchanging vertices. They do not need step 5.
 

@@ -2,6 +2,8 @@
 
 *22 December 2026. **Conditional.** Everything here depends on a preprint submitted on 20 December 2026, which nobody has refereed. We read its proof once and tested parts of it by computer, and found no error. That is not enough to treat it as proved. Until it has been reviewed, Δ = 12 stays open in this repository, and lone K₈s stay on the [list of open cases](README.md#summary).*
 
+*23 December 2026: the owner has chosen to proceed as if the preprint is correct. The [current target](../NEXT_TARGET.md) is set on that basis, and results that use it stay labelled conditional.*
+
 ## The preprint
 
 Hongyang Wang, *A proof of the Borodin–Kostochka conjecture*, [arXiv:2612.33470v1](https://arxiv.org/abs/2612.33470v1), submitted 20 December 2026 ([SRC-0075](../../catalogue/SOURCES.md)). It claims, for every graph G with Δ(G) ≥ 9, that χ(G) ≤ max{ω(G), Δ(G) − 1}.

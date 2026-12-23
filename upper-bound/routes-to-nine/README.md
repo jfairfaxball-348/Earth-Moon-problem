@@ -70,7 +70,7 @@ A plain SAT run for "no 10-colouring" on smaller rings timed out, so that part r
 
 ## Suggested order of work
 
-1. **11 at maximum degree 12.** Show that a K₉-free graph with maximum degree 12 is 11-colourable. This is the case Cranston and Rabern miss by one, and the drafts of [agent 4](../agent-4/README.md) and [eight-colours](../eight-colours/README.md) are aimed at it. *Stop if:* a K₉-free counterexample appears. It would also refute the Borodin–Kostochka conjecture. *Update:* an unrefereed [preprint of 20 December](../delta-twelve/BK_PREPRINT.md) would settle this step. Check it first.
+1. **11 at maximum degree 12.** Show that a K₉-free graph with maximum degree 12 is 11-colourable. This is the case Cranston and Rabern miss by one, and the drafts of [agent 4](../agent-4/README.md) and [eight-colours](../eight-colours/README.md) are aimed at it. *Stop if:* a K₉-free counterexample appears. It would also refute the Borodin–Kostochka conjecture. *Update:* an unrefereed [preprint of 20 December](../delta-twelve/BK_PREPRINT.md) would settle this step. The owner has chosen to proceed as if it is correct, so work now starts at step 2.
 2. **11 in general.** Show that every 12-critical K₉-free graph has average degree at least 12. Allow vertices of high degree by discharging or by the Kostochka–Yancey potential method. *Stop if:* someone finds a 12-chromatic K₉-free graph with e(S) ≤ 6|S| − 12. That would refute Kelly–Postle and close the counting route.
 3. **Test the next counting tool for 10.** Add the triangle-free count 4s − 8 to the hypotheses and look for an 11-chromatic graph that survives. If one exists, 10 needs the drawings themselves. If none turns up, this is the natural conjecture to attack for 10.
 4. **Leave 9 until 10 has a method.**

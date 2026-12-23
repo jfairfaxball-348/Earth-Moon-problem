@@ -5,30 +5,30 @@
 ```text
 Work on the upper bound of the Earth–Moon problem in this repository. Do not run a search for a 10-colour graph: that runs separately on my laptop. Leave the branches moulding-windows-launch and claude/clever-gates-bd0d20 alone.
 
-Working assumption: the answer is 9. Current goal: prove that 11 colours always suffice.
+Goal: prove that 11 colours always suffice.
+
+Work on these assumptions:
+- The answer is 9.
+- The Borodin–Kostochka preprint arXiv:2612.33470 is correct. Do not spend time checking it. So every biplanar graph with maximum degree at most 12 is 11-colourable, and that case is closed. Label any result that uses it "conditional on the preprint".
 
 Read first:
-1. upper-bound/NEXT_TARGET.md (the decision this session makes, and the fallback plan)
-2. upper-bound/delta-twelve/BK_PREPRINT.md (what the preprint would give and what was checked)
-3. upper-bound/routes-to-nine/README.md (why 11 first)
+1. upper-bound/NEXT_TARGET.md (what remains and the order of work)
+2. upper-bound/delta-twelve/BK_PREPRINT.md (how the preprint closes maximum degree 12)
+3. upper-bound/high-degree/README.md (what is already settled for degree 13 and above)
+4. upper-bound/routes-to-nine/README.md (why 11 first)
 
-A. Check the preprint. arXiv:2612.33470 claims the Borodin–Kostochka conjecture. If its degree-9 case is right, every biplanar graph with maximum degree at most 12 is 11-colourable.
-   - First look for a newer version, a withdrawal, or public comments.
-   - Then check the degree-9 proof (Sections 2 to 8) from scratch. Do not rely on our earlier reading. Try to break it: test each lemma at its boundary cases, and look hardest at Lemma 3.4 and Lemma 8.4, where the author used ChatGPT.
-   - Find exactly where the proof uses degree 9, since the statement is false at degree 8 (Catlin's graph).
-   - Record the verdict lemma by lemma: checked, not checked, or gap. Finding no gap is not the same as proved. Say so.
+What remains: a smallest biplanar graph G that needs 12 colours. It is 12-critical with average degree below 12, every degree is at least 11, and at least 24 vertices have degree 11. Call a vertex high if its degree is at least 13. The high vertices cannot be 3-coloured among themselves. There are at least five of them, or exactly four that are mutually adjacent with one of degree at least 14.
 
-B. If no gap is found, move to vertices of degree 13 or more, labelling results that depend on the preprint as conditional.
-   - Write down what a smallest biplanar graph needing 12 colours must look like: average degree below 12, minimum degree 11, at least 24 vertices of degree 11, and some vertex of degree at least 13.
-   - Start with the smallest case: exactly one vertex of degree 13 and all others of degree 11 or 12. Try to colour it with 11, or say exactly what blocks it.
-   - Then see which existing tools allow high degrees (last section of NEXT_TARGET.md), and whether the preprint's method can be adapted.
+The method so far: remove three independent sets, each maximal in what is left, so that every remaining vertex has degree at most 9. The preprint then gives 8 colours, 11 in total. A high vertex of degree d must be removed or lose at least d - 9 neighbours.
 
-C. If there is a gap that cannot be repaired, tell me, then go back to the plan in NEXT_TARGET.md: check step 4 line by line, then attack step 5 with all K7s disjoint.
+A. Check the proofs in upper-bound/high-degree/README.md. They are short and new.
+B. Settle four mutually adjacent high vertices with one of degree 14 or more, then five high vertices.
+C. Settle the case where the high vertices are 4-colourable among themselves, for any number of them. Use the average degree below 12, criticality and the two planar layers.
+D. If this resists, describe the smallest configuration where no choice of three independent sets works. Then try other tools: the last section of upper-bound/NEXT_TARGET.md, or the preprint's own method.
 
 Known dead ends:
 - Edge counting with "no K9" cannot prove even 10 colours (upper-bound/routes-to-nine/README.md).
-- The planar argument that hits every K8 fails for K7s (upper-bound/agent-4/FIRST_STAGE_K8_HITTING.md).
-- The merge rules alone cannot remove a lone K8 (upper-bound/delta-twelve/README.md, section 5).
+- Vertices of high degree that are 3-colourable among themselves are already settled. Do not redo that case.
 
 Rules:
 - Separate what is proved, computer-checked, imported, conditional and conjectured. Call nothing reviewed unless someone independent reviewed it.

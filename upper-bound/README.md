@@ -19,7 +19,9 @@ For target k, a smallest non-k-colourable biplanar graph can be taken (k+1)-crit
 
 New research records live in each agent's directory. Record only substantive mathematical progress, not mandatory session paperwork. Shared code and legacy evidence remain at their established paths. No new computation is launched by this document.
 
-**Current target:** [11 colours: check the new preprint, then degree 13 and above](NEXT_TARGET.md) (set 23 December 2026).
+**Current target:** [11 colours with vertices of degree 13 and above](NEXT_TARGET.md) (set 23 December 2026).
+
+**Latest result:** [high-degree vertices must need four colours among themselves](high-degree/README.md) (conditional on a preprint).
 
 For a comparison of the routes 12 → 11 → 10 → 9 and a direct proof of 9, read [routes to nine](routes-to-nine/README.md) (23 December 2026).
 
