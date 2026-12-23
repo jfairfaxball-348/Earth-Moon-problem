@@ -1091,3 +1091,27 @@ Hand proof with large computer-checked steps in validation/lower-bound/m1-below-
 Let F be k-critical on h vertices with a K_(k-1) and no vertex adjacent to all others. For (k,h) = (6,11), (7,13), (7,14), (7,15), (8,15), (8,16), (9,17) and at most 29, 43, 46, 49, 60, 64, 80 edges there are exactly 2, 5, 3, 0, 67, 10, 256 such graphs. With C5 and the 32 graphs of independence number 2 without K_(k-1) they leave 2343 one-edge deletions of 10-critical joins on at most 18 vertices, up to isomorphism. None of the 2343 graphs is biplanar.
 
 validation/lower-bound/m1-below-19. attach.cpp and geng list the graphs (exhaustive, no proof log). search_tests.py tests the search against published counts of critical graphs (SRC-0076), without its pruning rules, and against random walks. one_missing_edge.py checks criticality and matches every deletion with a verdict in one-missing-edge/verdicts.jsonl: repository solver, one DRAT refutation each, verified by drat-trim. The hashes are stored, the proofs are not.
+
+## CLM-0169 — PROGRAMME_PROVED (conditional on SRC-0075, an unrefereed preprint)
+
+Suppose every graph with maximum degree at most 9 and no K9 is 8-colourable. Then a biplanar graph is (8+j)-colourable whenever its vertices of degree at least 10+j induce a j-colourable graph. It is also 11-colourable if it has exactly four vertices of degree above 12, all of degree 13.
+
+Hand proofs in upper-bound/high-degree/README.md (23 Dec 2026). Rechecked once by hand by a second session of the same kind, which is not an independent review. Biplanarity is used only to exclude K9.
+
+## CLM-0170 — PROGRAMME_PROVED (conditional on SRC-0075, an unrefereed preprint)
+
+Let G be biplanar with exactly four vertices of degree at least 13, mutually adjacent. If at most two of them have degree at least 14, or all four have degree at most 14, then G is 11-colourable. So a smallest biplanar graph needing 12 colours, if it has exactly four such vertices, has three of degree at least 14 and one of degree at least 15.
+
+Hand proof in upper-bound/high-degree/FOUR_HIGH.md, unreviewed. It goes through a cores lemma: three disjoint independent sets that leave maximum degree 9 exist exactly when three disjoint independent cores give each high vertex outside them enough surplus. Only K9-freeness is used. check_four_high.py tests the proposition on 2,000 random configurations within its hypotheses, which is not a proof. The bounds 9<=chi_2<=12 do not change.
+
+## CLM-0171 — COMPUTED_EXACT
+
+K4 joined to seven disjoint K4s (32 vertices, 160 edges) is biplanar. When its four hubs have no other neighbours, no three disjoint independent sets leave every hub removed or of degree at most 9. With six K4s such sets exist.
+
+upper-bound/high-degree/check_four_high.py builds two planar layers, checks their union, and decides each case by SAT, with every solution re-checked without the solver. A hand count proves the same. The graph is 8-colourable and not critical. It shows only that the three-set method cannot by itself settle four mutually adjacent high vertices, or high vertices that are 4-colourable among themselves.
+
+## CLM-0172 — PROGRAMME_PROVED
+
+Let G be a smallest biplanar graph that is not 11-colourable, and suppose that deleting some high vertex v (degree at least 13) leaves the high vertices 3-colourable. Then four disjoint independent sets containing every high vertex leave a graph F with maximum degree at most 8, no K8 and chi(F)=8. So F contains an 8-critical graph of maximum degree at most 8 and clique number at most 7, which breaks the Borodin-Kostochka bound at Delta=8.
+
+Hand proof in upper-bound/high-degree/FOUR_HIGH.md, unreviewed. Not conditional on SRC-0075. It rests on CLM-0157, the two-clique list lemma of upper-bound/agent-4/K8_OVERLAP_EXTERIOR_RIGIDITY.md, Section 2, and Lemma 2 of upper-bound/agent-4/FIRST_STAGE_K8_HITTING.md, from the linking lemma of rStation paper 13. It covers exactly four high vertices, and five that do not form a K5. Such graphs F exist in general: C5[K3] is the one known to SRC-0077.

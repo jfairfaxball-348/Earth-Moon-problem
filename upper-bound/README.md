@@ -21,7 +21,7 @@ New research records live in each agent's directory. Record only substantive mat
 
 **Current target:** [11 colours with vertices of degree 13 and above](NEXT_TARGET.md) (set 23 December 2026).
 
-**Latest result:** [high-degree vertices must need four colours among themselves](high-degree/README.md) (conditional on a preprint).
+**Latest result:** [four high vertices](high-degree/FOUR_HIGH.md) (23 Dec, evening). Three independent sets plus the preprint cannot finish degree 13 and above, by a 32-vertex biplanar configuration. A fourth set reduces four high vertices to a question at maximum degree 8. Before that: [high-degree vertices must need four colours among themselves](high-degree/README.md) (conditional on a preprint).
 
 For a comparison of the routes 12 → 11 → 10 → 9 and a direct proof of 9, read [routes to nine](routes-to-nine/README.md) (23 December 2026).
 

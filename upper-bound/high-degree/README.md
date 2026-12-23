@@ -37,3 +37,8 @@ So one vertex of degree 13, or any number of high-degree vertices whose graph is
 ## What is left
 
 In general, 11 colours suffice if there are three disjoint independent sets, chosen one after another and each maximal in what remains, after which every vertex has degree at most 9. A vertex of degree d ≥ 13 must be removed or lose at least d − 9 neighbours. The open problem is to find such sets when the high vertices need four or more colours among themselves.
+
+**Later the same day: [four high vertices](FOUR_HIGH.md).**
+- The proposition above extends to four high vertices with at most two of degree 14 or more, or all of degree at most 14 (conditional on the preprint).
+- Such sets do not always exist. Four mutually adjacent vertices of degree 31 joined to seven disjoint K₄s defeat every choice, and that graph is biplanar.
+- A fourth independent set reduces four high vertices, and five not forming a K₅, to a question at maximum degree 8 (not conditional).

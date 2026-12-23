@@ -549,3 +549,7 @@ Hongyang Wang (2026-12-20), *A proof of the Borodin–Kostochka conjecture*, htt
 ## SRC-0076 — STATEMENT_INSPECTED
 
 Olivier Lalonde (2023-11-14), *On the Quantum Chromatic Numbers of Small Graphs*, https://arxiv.org/abs/2311.08194 (accessed 2026-12-22). Table 1 gives the number of k-critical graphs on n<=13 vertices, enumerated with geng. The author's lists, hosted by B. McKay, were not downloaded. Used only to test the search of CLM-0168: the numbers for k=4 on 7 to 10 vertices, k=5 on 9 and 10, and k=6 on 11 agree with it.
+
+## SRC-0077 — STATEMENT_INSPECTED
+
+Daniel W. Cranston, Landon Rabern (2012), *Coloring a graph with Δ−1 colors: Conjectures equivalent to the Borodin–Kostochka conjecture that appear weaker*, https://arxiv.org/abs/1203.5380 (accessed 2026-12-23). The arXiv source was read for one sentence: for Δ=8 "the one known counterexample M_8", Catlin's C5⊠K3 = C5[K3], to χ≤max(ω,Δ−1). Proofs not inspected. Used in CLM-0172 and upper-bound/high-degree/FOUR_HIGH.md.

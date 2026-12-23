@@ -16,13 +16,20 @@ Under assumption 2, **maximum degree 12 is closed**: every biplanar graph with m
 - G is 12-critical, so every degree is at least 11;
 - Σ(12 − d(v)) ≥ 24, so at least 24 vertices have degree 11;
 - the vertices of degree at least 13 cannot be coloured with three colours among themselves ([proof](high-degree/README.md), conditional on the preprint);
-- there are at least five such vertices, or exactly four that are mutually adjacent with one of degree at least 14 (same note).
+- there are at least five such vertices, or exactly four that are mutually adjacent, with at least three of degree 14 or more and one of degree 15 or more ([four high vertices](high-degree/FOUR_HIGH.md), conditional on the preprint).
+
+## What the session of 23 December found
+
+All new results are hand proofs by one agent. None has been independently reviewed.
+- **Three independent sets are not enough.** The method so far removes three independent sets and then applies the preprint. That is impossible for four mutually adjacent high vertices of degree 31 joined to seven disjoint K₄s, a biplanar configuration on 32 vertices. So the three-set method alone cannot finish four high vertices, five, or high vertices that are 4-colourable among themselves. Computer-checked and proved by hand ([Section 3](high-degree/FOUR_HIGH.md)). Whether a 12-critical biplanar graph can contain this pattern is open.
+- **A fourth set changes the question.** Suppose some high vertex v leaves the others 3-colourable. This holds for four high vertices, and for five not forming a K₅. Then a smallest counterexample would contain an 8-critical graph of maximum degree 8 with no K₈. That is a counterexample to the Borodin–Kostochka bound at Δ = 8, a degree where such graphs exist, for example C₅[K₃]. This reduction does not use the preprint ([Section 4](high-degree/FOUR_HIGH.md#4-a-fourth-set-reduction-to-maximum-degree-8)).
 
 ## Order of work
 
-1. **Four mutually adjacent high vertices, one of degree 14 or more**, then **five high vertices**. Extend the argument in the note: choose three independent sets so that each high vertex is removed or loses enough neighbours.
-2. **High vertices that are 4-colourable among themselves**, any number of them.
-3. **The general case.** Use the two planar layers, since high vertices can induce any biplanar graph as far as we know.
+1. **The degree-8 question from the fourth set.** Use the freedom in choosing the four sets, and the fact that every vertex of the leftover F has degree 11 or 12 in G and a neighbour in each set, to make F 7-colourable. Start with C₅[K₃] as the leftover.
+2. **Criticality against the K₄ ∨ 7K₄ pattern.** Show that a 12-critical biplanar graph cannot have four mutually adjacent high vertices whose other neighbours lie in disjoint K₄s. More generally, find which local patterns three sets cannot handle (none below hub degree 31 has been found).
+3. **Five mutually adjacent high vertices (K₅)** and 4-colourings of the high vertices with no one-vertex colour class. Neither the fourth set nor the linking lemma covers them yet. Five mutually adjacent vertices have at most 12 common neighbours.
+4. **The general case.** Use the two planar layers, since high vertices can induce any biplanar graph as far as we know.
 
 **Stop and rethink if** a 12-chromatic K₉-free graph with e(S) ≤ 6|S| − 12 for every S turns up (counting alone then cannot prove 11), or if the preprint is withdrawn or found wrong.
 
