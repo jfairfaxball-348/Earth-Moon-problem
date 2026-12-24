@@ -32,10 +32,10 @@ So one vertex of degree 13, or any number of high-degree vertices whose graph is
 - *Some other neighbour x of d is not adjacent to one of a, b, c, say a.* Take I₁ containing a and x, I₂ containing b, and I₃ containing c. Then d has lost a, x, b and c. By symmetry the same works with any of the four in place of d.
 - *Otherwise* a, b, c and d have the same ten other neighbours. These are not all mutually adjacent, as G has no K₉. Let x and y be two that are not. Take I₁ containing x and y, I₂ containing a, and I₃ containing b. Then c and d have each lost x, y, a and b. ∎
 
-**So a biplanar graph needing 12 colours has at least five vertices of degree 13 or more, or exactly four that are mutually adjacent with one of degree at least 14.** [The second note](FOUR_HIGH_VERTICES.md) raises 14 to 16, and shows that five such vertices cannot all have degree 13.
+**So a biplanar graph needing 12 colours has at least five vertices of degree 13 or more, or exactly four that are mutually adjacent with one of degree at least 14.** [The second note](FOUR_HIGH_VERTICES.md) raises 14 to 16, and shows that if there are exactly five, one of them has degree at least 15.
 
 ## What is left
 
 In general, 11 colours suffice if there are three disjoint independent sets, chosen one after another and each maximal in what remains, after which every vertex has degree at most 9. A vertex of degree d ≥ 13 must be removed or lose at least d − 9 neighbours. The open problem is to find such sets when the high vertices need four or more colours among themselves.
 
-[The second note](FOUR_HIGH_VERTICES.md) shows how far this goes for four and five high vertices. It also removes four sets instead of three. That reduces every case with at most seven high vertices, 4-colourable among themselves, to an 8-chromatic graph of maximum degree 8 inside G.
+[The second note](FOUR_HIGH_VERTICES.md) shows how far this goes for four and five high vertices. It also removes four sets instead of three, without using the preprint. If there are at most six high vertices and no five of them are mutually adjacent, that works unless G contains an irregular 8-critical graph with maximum degree 8. None is known, and Rabern conjectured in 2012 that there is none.

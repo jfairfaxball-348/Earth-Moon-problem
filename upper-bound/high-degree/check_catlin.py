@@ -1,5 +1,5 @@
 """Checks on Catlin's graph C5[K3] (a five-cycle with each vertex replaced by a triangle),
-used in Theorem 6 of FOUR_HIGH_VERTICES.md.
+used in the addition to Theorem 4 of FOUR_HIGH_VERTICES.md.
 
     python3 check_catlin.py
 

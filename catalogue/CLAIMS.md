@@ -264,7 +264,7 @@ C5[K3] is exactly 8-chromatic and its universal apex is exactly 9-chromatic.
 
 Sources: None; programme proof/computation..
 
-Alpha=2 on 15 vertices forces chi>=8; checked explicit 8-colouring. Universal join adds exactly one, with explicit 9-colouring checked. Biplanarity UNKNOWN; this calibration cannot lift the lower bound to ten.
+Alpha=2 on 15 vertices forces chi>=8; checked explicit 8-colouring. Universal join adds exactly one, with explicit 9-colouring checked. Biplanarity UNKNOWN when recorded; CLM-0169 shows that the universal apex graph is not biplanar. This calibration cannot lift the lower bound to ten.
 
 ## CLM-0034 — COMPUTED_EXACT
 
@@ -1091,3 +1091,21 @@ Hand proof with large computer-checked steps in validation/lower-bound/m1-below-
 Let F be k-critical on h vertices with a K_(k-1) and no vertex adjacent to all others. For (k,h) = (6,11), (7,13), (7,14), (7,15), (8,15), (8,16), (9,17) and at most 29, 43, 46, 49, 60, 64, 80 edges there are exactly 2, 5, 3, 0, 67, 10, 256 such graphs. With C5 and the 32 graphs of independence number 2 without K_(k-1) they leave 2343 one-edge deletions of 10-critical joins on at most 18 vertices, up to isomorphism. None of the 2343 graphs is biplanar.
 
 validation/lower-bound/m1-below-19. attach.cpp and geng list the graphs (exhaustive, no proof log). search_tests.py tests the search against published counts of critical graphs (SRC-0076), without its pruning rules, and against random walks. one_missing_edge.py checks criticality and matches every deletion with a verdict in one-missing-edge/verdicts.jsonl: repository solver, one DRAT refutation each, verified by drat-trim. The hashes are stored, the proofs are not.
+
+## CLM-0169 — COMPUTED_EXACT
+
+K1 v C5[K3], Catlin's graph with one more vertex joined to everything (16 vertices, 75 edges, 9-chromatic by CLM-0033), is not biplanar. Deleting any one of its edges makes it biplanar.
+
+upper-bound/high-degree/catlin-cone. There are 68 cases, by which edges at the apex are in the first layer. In each case a SAT solver refutes clauses that check_catlin_cone.py builds itself, together with stored cuts that it checks from their definitions (contractions to K9 and nonplanar subgraphs). No DRAT proofs are stored. The checker also holds the three splits with one edge deleted, and its clauses allow real splits of the graph with a few edges deleted. Not independently reviewed. The bounds 9<=chi_2<=12 do not change.
+
+## CLM-0170 — PROGRAMME_PROVED
+
+Let G be a biplanar graph that is not 11-colourable, with as few vertices as possible. Suppose at most six of its vertices have degree at least 13, and no five of these are mutually adjacent. Then G has an induced 8-critical subgraph F with maximum degree 8 that is not regular, and all vertices of F have degree at most 12 in G. This covers every G with exactly four vertices of degree at least 13. No such F is known; Conjecture 4.5 of SRC-0078 says that there is none. F has at least 17 vertices.
+
+Theorem 4 and its addition in upper-bound/high-degree/FOUR_HIGH_VERTICES.md. Unreviewed, not using SRC-0075. For at most five vertices of degree at least 13 the proof is by hand. It rests on the partition theorem of Borodin, Kostochka and Toft (SRC-0077), sections 2 to 4 of the K8 overlap note, the linking lemma of rStation paper 13, and Gallai's join theorem (SRC-0027). check_partition.py tests its main lemma on random small graphs. For six it also rests on CLM-0169, the search of CLM-0168, and the theorem of Alon and Tarsi with a finite check (check_catlin.py). The number 17 rests on the search of CLM-0168. The bounds 9<=chi_2<=12 do not change.
+
+## CLM-0171 — PROGRAMME_PROVED (conditional on SRC-0075, an unrefereed preprint)
+
+Suppose every graph with maximum degree at most 9 and no K9 is 8-colourable. If a 12-chromatic biplanar graph has exactly four vertices of degree at least 13, they are mutually adjacent and one of them has degree at least 16. If it has exactly five, one of them has degree at least 15.
+
+Propositions 1 to 3 of the same note, unreviewed. The proofs are by hand, except that raising 15 to 16 for four vertices is a computer search (check_small_degrees.py). The method removes three independent sets and then uses the hypothesis. For four vertices it cannot give a full answer: on a biplanar graph with 30 vertices and largest degree 19 no choice of the three sets works (check_limits.py). The bounds 9<=chi_2<=12 do not change either way.

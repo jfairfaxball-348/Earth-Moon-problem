@@ -549,3 +549,11 @@ Hongyang Wang (2026-12-20), *A proof of the Borodin–Kostochka conjecture*, htt
 ## SRC-0076 — STATEMENT_INSPECTED
 
 Olivier Lalonde (2023-11-14), *On the Quantum Chromatic Numbers of Small Graphs*, https://arxiv.org/abs/2311.08194 (accessed 2026-12-22). Table 1 gives the number of k-critical graphs on n<=13 vertices, enumerated with geng. The author's lists, hosted by B. McKay, were not downloaded. Used only to test the search of CLM-0168: the numbers for k=4 on 7 to 10 vertices, k=5 on 9 and 10, and k=6 on 11 agree with it.
+
+## SRC-0077 — STATEMENT_INSPECTED
+
+O. V. Borodin, A. V. Kostochka, B. Toft (2000), *Variable degeneracy: extensions of Brooks' and Gallai's theorems*, Discrete Mathematics 214, 101-112, https://doi.org/10.1016/S0012-365X(99)00221-6. The original was not opened. The partition theorem was read as Theorem 2, with the definition of hard pairs, in T. Schweser and M. Stiebitz, *Partitions of hypergraphs under variable degeneracy constraints*, https://arxiv.org/abs/1804.04894 (accessed 2026-12-24); its proof was not checked. Used by CLM-0170.
+
+## SRC-0078 — PROOF_INSPECTED
+
+Landon Rabern (2012), *Coloring graphs with dense neighborhoods*, https://arxiv.org/abs/1209.3646 (accessed 2026-12-24). Theorem 4.4 with its proof and Conjecture 4.5 ("Every critical graph with chi >= Delta = 8 is regular") were read; the results it builds on were not checked. Conjecture 4.5 is what would settle four high vertices by CLM-0170.
