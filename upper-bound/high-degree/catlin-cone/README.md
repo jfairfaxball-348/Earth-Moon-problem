@@ -6,7 +6,7 @@
 
 C₅[K₃] is Catlin's graph: a five-cycle with each vertex replaced by a triangle. It has 15 vertices and 60 edges, every degree is 8, and it needs eight colours. It is biplanar. Joining one more vertex v to all of it gives 16 vertices and 75 edges, below the limit of 84. The larger graph has no K₉ and needs nine colours ([CLM-0033](../../../catalogue/CLAIMS.md)). None of the usual quick tests decides whether it is biplanar.
 
-**Why it matters.** C₅[K₃] is the only 8-critical graph with maximum degree 8 that anyone knows. With this fact, the [addition to Theorem 4](../FOUR_HIGH_VERTICES.md#addition) can treat its induced copies exactly like K₈s: one independent set, containing any given high vertex, meets all of them. That is needed when there are six or more high vertices. With four or five, the main note excludes C₅[K₃] by hand.
+**Why it matters.** C₅[K₃] is the only 8-critical graph with maximum degree 8 that anyone knows. Let G be a smallest biplanar graph that needs 12 colours. With the theorem above, [Proposition 5](../FOUR_HIGH_VERTICES.md#no-low-catlin-graph) of the main note shows that G contains no C₅[K₃] whose vertices all have degree at most 12, however many vertices of higher degree there are. Most later results of that note use this.
 
 **Earlier status.** Digvijay Patil's [repository](https://github.com/Volkopat/earth-moon-biplanar) lists the graph as probably not biplanar, unproven, and so did the lower-bound sessions here since S003. rStation papers [135](https://rstation.ai/problems/earth_moon/papers/135) and [136](https://rstation.ai/problems/earth_moon/papers/136) settle which 15-vertex graphs with independence number 2 and at most 59 edges stay biplanar when such a vertex v is added. This one has 60. rStation papers [13](https://rstation.ai/problems/earth_moon/papers/13) and [119](https://rstation.ai/problems/earth_moon/papers/119) give other non-biplanar graphs that lose this property when any edge is deleted. We found no earlier decision for this graph, but our search was short.
 
@@ -35,8 +35,8 @@ The R and S cuts are stored in [cuts.txt.gz](cuts.txt.gz), one from each symmetr
 ```
 python3 check_catlin_cone.py cuts            # every stored cut, from its definition: 8 seconds
 python3 check_catlin_cone.py control         # splits of the graph with one or more edges deleted: a few minutes
-python3 check_catlin_cone.py 3,3,1,0,0       # one case: 1 to 25 minutes
-python3 check_catlin_cone.py all 4           # everything, four cases at a time: a few hours
+python3 check_catlin_cone.py 3,3,1,0,0       # one case: 1 to 33 minutes
+python3 check_catlin_cone.py all 4           # everything, four cases at a time: about three hours
 ```
 
 It needs numpy, networkx and python-sat. The whole check takes longer than the usual minute, so it is split by case.
@@ -44,7 +44,7 @@ It needs numpy, networkx and python-sat. The whole check takes longer than the u
 - The checker does not trust the program that found the cuts. It rebuilds the formula itself, tests every cut from its definition, and uses another SAT solver (CaDiCaL 1.5.3 through python-sat).
 - If the stored cuts were not enough, it would print a split of M that violates none of them and report failure.
 - As a control, the same clauses and cuts are applied to real splits of the graph with one, two or four edges deleted. They must allow them, and they do. We ran the same test on 22 such splits.
-- **Status on 24 December 2026, 15:30 UTC.** The search program has refuted all 68 cases. The replay with this checker is still running. It has confirmed 15 of the 68 cases, and nothing has failed.
+- **The check is complete.** The checker has confirmed all 68 cases (24 December 2026).
 
 The solver's word is taken for the contradiction in each case; no DRAT proofs are stored. For one case, 3,3,1,0,0, the complete formula was also refuted by a third solver, Kissat.
 

@@ -1,5 +1,5 @@
-"""Examples showing where the methods stop (section 3 of FOUR_HIGH_VERTICES.md), and the order of
-the unknown graph F (after Theorem 4).
+"""Examples showing where the methods stop (sections 3 and 4 of FOUR_HIGH_VERTICES.md), and the order
+of the unknown graph F (after Theorem 4).
 
     python3 check_limits.py
 
@@ -16,7 +16,10 @@ vertex v outside it. It is enough to test maximal independent sets, as larger se
 3. Four sets. A chain of four K4s, consecutive ones completely joined, has two planar layers. Let the
    first and the last K4 be the high vertices. In every 4-colouring of them, every vertex of the K8
    in the middle has neighbours of all four colours, so four sets containing the high vertices miss it.
-4. None of the 8-critical graphs with a K7 on 15 vertices (at most 60 edges) or 16 vertices (at most
+4. K2 v C5[3,2,3,3,2], a five-cycle with its vertices replaced by cliques of these sizes and two more
+   vertices joined to everything, is biplanar and needs nine colours. The two extra vertices have
+   degree 14, and all others have degree at most 9.
+5. None of the 8-critical graphs with a K7 on 15 vertices (at most 60 edges) or 16 vertices (at most
    64 edges) listed in validation/lower-bound/m1-below-19 has maximum degree at most 8.
 """
 
@@ -179,6 +182,28 @@ def chain_example():
     print(f"3. chain of four K4s, {len(edges)} edges, {planar(layers)}: the middle K8 sees every colour in all 24 colourings")
 
 
+TWO_LARGE = """0-1 0-4 0-5 0-6 0-7 0-8 0-9 0-10 0-11 0-12 0-13 0-14 1-3 1-5 1-6 1-7 1-8 2-3 2-4 2-5 2-6 3-5 3-6 4-5 4-6
+5-9 6-7 7-8 7-10 7-12 8-12 10-12 10-13 11-13 11-14 12-13 12-14 13-14
+| 0-2 0-3 1-2 1-4 1-9 1-10 1-11 1-12 1-13 1-14 2-13 2-14 3-4 3-13 3-14 4-13 4-14 5-6 5-7 5-8 6-8 6-9 7-9
+7-11 8-9 8-10 8-11 9-10 9-11 9-12 10-11 10-14 11-12"""
+
+
+def two_large_vertices():
+    layers = read_layers(TWO_LARGE)
+    bag = [x for x, size in enumerate((3, 2, 3, 3, 2)) for _ in range(size)]
+    edges = [(u, v) for u, v in itertools.combinations(range(15), 2)
+             if u < 2 or (bag[u - 2] - bag[v - 2]) % 5 in (0, 1, 4)]
+    assert sorted(layers[0] + layers[1]) == edges
+    near = neighbourhoods(15, edges)
+    degree = [x.bit_count() for x in near]
+    assert degree[:2] == [14, 14] and max(degree[2:]) == 9
+    # No three of the other 13 vertices are pairwise nonadjacent. So they need seven colours, and the two need two more.
+    assert not any(all((u, v) not in edges for u, v in itertools.combinations(t, 2))
+                   for t in itertools.combinations(range(2, 15), 3))
+    print(f"4. K2 v C5[3,2,3,3,2]: 15 vertices, {len(edges)} edges, {planar(layers)}, needs nine colours; "
+          f"two vertices of degree 14, all others at most 9")
+
+
 def small_critical_graphs():
     folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "validation", "lower-bound",
                           "m1-below-19", "one-missing-edge")
@@ -194,11 +219,12 @@ def small_critical_graphs():
             lowest = min(lowest, max(near.bit_count() for near in neighbourhoods(n, edges)))
         assert len(graphs) == count and lowest >= 9
         out.append(f"{count} graphs on {n} vertices, maximum degree at least {lowest}")
-    print("4. listed 8-critical graphs with a K7: " + "; ".join(out))
+    print("5. listed 8-critical graphs with a K7: " + "; ".join(out))
 
 
 if __name__ == "__main__":
     clique_examples()
     small_example()
     chain_example()
+    two_large_vertices()
     small_critical_graphs()

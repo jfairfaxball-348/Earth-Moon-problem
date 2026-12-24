@@ -1,4 +1,4 @@
-# Exactly four or five high-degree vertices
+# Few vertices of high degree
 
 *24 December 2026. Continues [the first note](README.md). **Not independently reviewed.** The proved interval stays 9 ≤ χ₂ ≤ 12.*
 
@@ -11,14 +11,24 @@ Throughout, G is a smallest biplanar graph that needs 12 colours: fewest vertice
 | If | then | Status |
 | --- | --- | --- |
 | \|H\| ≤ 6 and no five vertices of H are mutually adjacent | G contains an **irregular** low 8-critical graph F with maximum degree 8 | Not using the preprint. Hand proof for \|H\| ≤ 5 ([Theorem 4](#theorem-4)); for \|H\| = 6 it needs two computer proofs as well ([addition](#addition)) |
-| \|H\| = 5, all mutually adjacent, and one of them, w, has degree 13 | the same, but w may be a vertex of F; or all nine neighbours of w outside H are adjacent to all of H | Hand proof, not using the preprint ([Proposition 6](#proposition-6)) |
+| \|H\| ≤ 4 | G contains two different low 8-critical graphs with maximum degree 8 that share at least four vertices. Neither is a known graph | Not using the preprint. Computer-assisted ([Theorem 6](#theorem-6)) |
+| \|H\| = 5, all mutually adjacent, and one of them, w, has degree 13 | the conclusion of the first row holds, but w may be a vertex of F; or all nine neighbours of w outside H are adjacent to all of H | Not using the preprint. Hand proof ([Proposition 8](#proposition-8)) |
 | \|H\| = 4 | some vertex of H has degree at least 16 | Conditional. Computer check ([Proposition 2](#proposition-2)), with a hand proof up to degree 14 |
 | \|H\| = 4 and one of them has degree 13 | the other three have degrees at least 14, 15 and 16 | Conditional. Hand proof ([Proposition 1](#proposition-1)) |
 | \|H\| = 5 | some vertex of H has degree at least 15 | Conditional. Hand proof ([Proposition 3](#proposition-3)) |
+| H − w is 3-colourable for some w, for example \|H\| ≤ 7 and H is 4-colourable | G contains an **unknown** low 8-critical graph: maximum degree 8, at least 17 vertices, not C₅[K₃] | Not using the preprint. Computer-assisted ([Theorem 4](#theorem-4) with Proposition 5) |
+| \|H\| = 8 and H is 4-colourable | the same, or some low K₈ sees all four colours at each of its vertices in every 4-colouring of H. The second is excluded if H is two disjoint K₄s with at most one edge between them | Not using the preprint. Computer-assisted ([Theorem 11](#theorem-11)) |
+| H is 4-colourable, with any number of vertices | G contains an unknown low 8-critical graph, or for every 4-colouring of H some low K₈ sends at least 23 edges to H, out of at most 40 that leave it. The second is excluded if H has at least 6\|H\| − 23 edges | Not using the preprint. Computer-assisted, through Proposition 5 ([Theorem 13](#theorem-13)) |
+| *no assumption on H* | G has no low C₅[K₃], Catlin's graph | Not using the preprint. Computer-assisted ([Proposition 5](#no-low-catlin-graph)) |
+| *no assumption on H* | G has no four disjoint K₄s, each joined completely to the next, with the middle two low | Not using the preprint. Computer-assisted ([Theorem 10](#theorem-10)) |
 
 **Why F matters.** Nobody knows an irregular 8-critical graph with maximum degree 8, and [Rabern conjectured in 2012](https://arxiv.org/abs/1209.3646) (Conjecture 4.5) that there is none. If he is right, then H contains five mutually adjacent vertices, or it has at least seven vertices.
 
 So four high vertices are not settled. They are reduced to a conjecture about colouring that does not mention planarity.
+
+**Any number of high vertices.** If they are 4-colourable among themselves, two obstacles are left ([Theorem 13](#theorem-13)): an unknown 8-critical graph, and a K₈ of low vertices that sends more than half of its outside edges to high vertices.
+
+**A question that would settle much more.** Suppose that every biplanar graph is 8-colourable if its vertices of degree 10 or more are pairwise nonadjacent. Then the high vertices of G are not 4-colourable among themselves, however many there are. See [section 4](#4-a-question-that-would-settle-the-4-colourable-case).
 
 ## 1. Removing three sets
 
@@ -80,7 +90,7 @@ Take four independent sets that contain all high vertices, and let R be the rest
 > - D is complete and every f_i is constant on it, or
 > - D is an odd cycle, two of the f_i are 1 and the others are 0.
 
-This is a theorem of Borodin, Kostochka and Toft ([2000](https://doi.org/10.1016/S0012-365X(99)00221-6)). We use the statement in [Schweser and Stiebitz](https://arxiv.org/abs/1804.04894), Theorem 2.
+This is a theorem of Borodin, Kostochka and Toft ([2000](https://doi.org/10.1016/S0012-365X%2899%2900221-6)). We use the statement in [Schweser and Stiebitz](https://arxiv.org/abs/1804.04894), Theorem 2.
 
 ### Lemma 2
 
@@ -124,25 +134,27 @@ Let A₂, A₃, A₄ be the classes of a colouring of H − I₁ with as few col
 - *At most 14 vertices.* By Gallai's theorem F′ would be a join.
 - *15 or 16 vertices.* F′ is not a join, and it has at most 60 or 64 edges. An [earlier search](../../validation/lower-bound/m1-below-19/ONE_MISSING_EDGE.md) lists all 8-critical graphs that satisfy this: C₅[K₃], and 67 + 10 graphs that contain a K₇. Those 77 all have a vertex of degree 9 or more ([check_limits.py](check_limits.py)). The search is an unreviewed exhaustive computation. Theorem 4 needs only the bound 15, which does not depend on it.
 
-<a id="addition"></a>
-### Addition to Theorem 4: C₅[K₃] and six high vertices
+<a id="no-low-catlin-graph"></a>
+### No low C₅[K₃]
 
-C₅[K₃] is regular, and it is the only 8-critical graph with maximum degree 8 that anyone knows ([Haxell and Naserasr 2023](https://doi.org/10.1007/s00373-023-02696-y)). It can be excluded as well, with a computer proof.
+C₅[K₃] is regular, and it is the only 8-critical graph with maximum degree 8 that anyone knows ([Haxell and Naserasr 2023](https://doi.org/10.1007/s00373-023-02696-y)). It does not occur among the low vertices of G, however many high vertices there are.
 
-> In Theorem 4, F can be chosen different from C₅[K₃]. If G has exactly six high vertices, F can be chosen irregular.
+> **Proposition 5** (computer-assisted). G has no induced C₅[K₃] whose vertices are all low.
 
-*Proof.* We show that the set I₁ in the proof of Theorem 4 can be chosen such that it also meets every induced C₅[K₃] of low vertices. Let M be one of these. It has 15 vertices, all of degree 8 in M, and 60 edges.
+*Proof.* Let M be one. It has 15 vertices, all of degree 8 in M.
 
 1. *In every 11-colouring of G − M, each vertex of M has exactly four neighbours outside M, and these have the same four colours for every vertex of M.* Each vertex of M has at most four outside neighbours, so at least seven colours are free at it. G is not 11-colourable, so M cannot be coloured from these lists. The claim follows from this fact: **C₅[K₃] can be coloured from any lists of at least seven colours, unless all lists are the same 7-set.**
    - To prove the fact, shrink the lists to seven colours each, not all equal. Then some neighbours x and y have different lists. Give x a colour that is not in the list of y. It remains to colour M − x, where y and the non-neighbours of x still have seven colours and the other neighbours of x at least six.
    - By the theorem of Alon and Tarsi this is possible if the product of (x_u − x_v) over the edges uv of M − x contains a monomial with nonzero coefficient whose exponents are less than these list sizes. [check_catlin.py](check_catlin.py) confirms this for both kinds of edge xy.
-2. *A low vertex y outside M has at most two neighbours in M.* It has degree at most 12, so it is not adjacent to all of M. Suppose it has a neighbour in M, and suppose that in some 11-colouring of G − M its colour could be changed while the others are kept. That would change the colours seen by its neighbours in M but not those seen by the rest of M, which contradicts step 1. So y has neighbours of all ten other colours outside M, and at most 12 − 10 = 2 neighbours in M.
-3. *Two such subgraphs M ≠ M′ are disjoint.* Suppose Y = M ∩ M′ is not empty. A vertex of Y has eight neighbours in M′ and at most four of them are outside M, so it has at least four neighbours in Y. By step 2, a vertex of M′ outside Y has at most two neighbours in Y. All three vertices of a triangle of M′ have the same neighbours apart from each other, so no triangle of M′ meets Y in one or two vertices. So Y consists of whole triangles, and some triangle of M′ outside Y is joined to one inside Y. Its vertices have three neighbours in Y. Contradiction.
-4. *M is disjoint from every K₈ of low vertices.* Let Q be such a K₈ meeting M. M has no K₇, so Q has a vertex outside M, and by step 2 it has at most two neighbours in M. So |Q ∩ M| ≤ 2. A vertex of Q ∩ M then has eight neighbours in M and at least six in Q outside M, more than 12 in all.
+2. *K₁ ∨ C₅[K₃] would be biplanar.* Take a vertex s outside M with a neighbour y in M. We use the [identification step](../delta-twelve/README.md#1-the-identification-step) with R = M. Suppose some x in M is free for s. Then G − M has an 11-colouring in which no neighbour of x has the colour of s. But s is a neighbour of y, so this contradicts step 1. So no vertex of M is free, and part (a) of the identification step says that M with a new vertex joined to all of it is biplanar.
+3. *It is not biplanar,* by a separate [computer proof](catlin-cone/README.md). ∎
 
-So these graphs and the K₈s can be treated together. K₁ ∨ C₅[K₃] is not biplanar ([computer proof](catlin-cone/README.md)), just like K₉. That is all that [Lemma 2 of the K₈-hitting note](../agent-4/FIRST_STAGE_K8_HITTING.md) needs in order to choose one vertex from each.
+<a id="addition"></a>
+### Addition to Theorem 4: six high vertices
 
-*Six high vertices.* Choose I₁ in this way, and suppose that there is no irregular F. Then n ≥ 17. By (1), H − I₁ has five vertices and at most four edges. It is not 2-colourable, so it consists of a triangle abc, two more vertices, and at most one more edge.
+> If G has exactly six high vertices, F can be chosen irregular in Theorem 4.
+
+*Proof.* Suppose that there is no irregular F. By Proposition 5 and the [order of F](#order-of-f), n ≥ 17. By (1), H − I₁ has five vertices and at most four edges. It is not 2-colourable, so it consists of a triangle abc, two more vertices, and at most one more edge.
 - *All 3-colourings of H − I₁ lead to the same F.* The graph L does not depend on the colouring. In Lemma 2, F lies in a block D of L and contains D − z. The vertices of D − z have eight neighbours in D, so if F is regular it cannot be D − z, and F = D. Suppose two colourings lead to different blocks, with n₁ and n₂ vertices. They share at most one vertex and no edge. As in (1), all their vertices but at most two have three neighbours in H − I₁, and counting gives n₁ + n₂ ≤ 21. But both numbers are at least 17.
 - *So the three neighbours in H − I₁ of a vertex v of F − z have different colours in every 3-colouring of H − I₁.* Suppose that one of them is d, not in the triangle. It has at most one neighbour in H − I₁, so it is not adjacent to one of the other two, say p. Identify d and p. The result has four vertices and at most four edges, so it is 3-colourable. Contradiction.
 - So all vertices of F − z are adjacent to a, b and c. Then (1) holds with A = {a, b, c}, and n ≤ 6. Contradiction. ∎
@@ -150,11 +162,26 @@ So these graphs and the K₈s can be treated together. K₁ ∨ C₅[K₃] is no
 **With seven high vertices** a regular F is not excluded in this way. If it exists, (1) gives n ≤ 24, so it is an unknown graph on 17 to 24 vertices. If K₈ and C₅[K₃] are the only 8-critical graphs with maximum degree at most 8, then H contains K₅ or the join of K₂ and a five-cycle, or it has at least eight vertices.
 
 <a id="cone-or-overlap"></a>
-**Another property of the unknown graphs.** The set containing w can also be chosen last. Let I₂, I₃, I₄ be disjoint independent sets that contain the three colour classes of H − w, but not w. Suppose they cannot be enlarged: every low vertex outside them has a neighbour in each. Let 𝓕 be the set of all induced 8-critical subgraphs with maximum degree at most 8 in the rest without w. If the members of 𝓕 were pairwise disjoint, and K₁ ∨ F were not biplanar for any of them, then Lemma 2 of the K₈-hitting note would give an independent set that contains w and meets them all. So for every choice of the three sets,
-- *either* two members of 𝓕 overlap, and at least one of them is unknown. The K₈s and C₅[K₃]s among them are disjoint: K₈s sharing 7 vertices do not occur in G ([Theorem 1 here](../delta-twelve/README.md)), and of two K₈s sharing 3 vertices at least one loses a vertex, because a shared vertex has all its neighbours in the pair and one of them in I₂;
+### Theorem 6: two unknown graphs that overlap
+
+Call a low 8-critical graph with maximum degree 8 **unknown** if it is not C₅[K₃]. It then has at least 17 vertices. By Proposition 5, all of them in G are unknown.
+
+<a id="theorem-6"></a>
+> **Theorem 6** (computer-assisted, through Proposition 5). If G has at most four high vertices, then G contains two different induced 8-critical graphs of low vertices with maximum degree 8 that share at least four vertices.
+
+*Proof.* As in Theorem 4, let I₁ be a maximal independent set that meets every low K₈ and contains a high vertex if there is one. Let 𝓕 be the set of all induced 8-critical subgraphs of G − I₁ that consist of low vertices and have maximum degree at most 8. They are all unknown. Colour H − I₁, which has at most three vertices, with the colours 2, 3 and 4, using as few as possible, and let H₂, H₃, H₄ be the classes. For a vertex v of a member of 𝓕, call the pair (v, j) *open* if v has no neighbour in H_j.
+
+1. *Every member F of 𝓕 has at least eight open pairs.* This is clear if some H_j is empty. Otherwise H − I₁ is a triangle. If F had n vertices and at most seven open pairs, then F and the triangle would span at least e(F) + 3n − 7 + 3 edges, and at most 6(n + 3) − 12. By Kostochka and Yancey, e(F) ≥ (27n − 20)/7. Together this gives n ≤ 15, but n ≥ 17.
+2. *Two members share a vertex.* Suppose not. Join the open pairs (v, j) and (v′, j) if v and v′ are adjacent and lie in different members. A vertex v of a member has at most 11 neighbours in G − I₁, and at least 7 of them in its own member. So each open pair is joined to at most four others. Each member has at least 2 · 4 open pairs. By Haxell's theorem we can choose one open pair from each member such that no two are joined. For each chosen pair (v, j) add v to H_j. The three sets stay independent. Extend them one after the other to maximal independent sets I₂, I₃, I₄. The rest consists of low vertices and has maximum degree at most 8, and it contains no member of 𝓕. So it is 7-colourable, and G is 11-colourable. Contradiction.
+3. A shared vertex has at least 7 + 7 − 11 = 3 neighbours in both graphs. So they share at least four vertices. ∎
+
+**With more high vertices.** Suppose only that H − w is 3-colourable for some w, as in Theorem 4. If two members of 𝓕 overlap, nothing changes. If not, then some F in 𝓕 has fewer than eight open pairs. The same count gives 6n ≤ 42h − 15 − 7e, where H − I₁ has h vertices and e edges. For h = 4 this is n ≤ 22.
+
+**The sets in another order.** The set containing w can also be chosen last. Let I₂, I₃, I₄ be disjoint independent sets that contain the three colour classes of H − w, but not w, and suppose that every low vertex outside them has a neighbour in each. Let 𝓕 now be the set of all induced 8-critical subgraphs with maximum degree at most 8 in the rest without w. If they were pairwise disjoint, and K₁ ∨ F were not biplanar for any of them, then Lemma 2 of the K₈-hitting note would give an independent set that contains w and meets them all. So for every choice of the three sets,
+- *either* two members of 𝓕 overlap, and at least one of them is unknown. The K₈s among them are disjoint: K₈s sharing 7 vertices do not occur in G ([Theorem 1 here](../delta-twelve/README.md)), and of two K₈s sharing 3 vertices at least one loses a vertex, because a shared vertex has all its neighbours in the pair and one of them in I₂;
 - *or* K₁ ∨ F is biplanar for some F in 𝓕. Then F is unknown, and K₁ ∨ F is a nine-chromatic biplanar graph with at least 18 vertices.
 
-### Theorem 5
+### Theorem 7
 
 > Suppose G has at most four high vertices. Then every vertex u of degree 11 lies in an induced 8-critical subgraph F of low vertices with maximum degree at most 8, and u has degree 7 in F. So F is a K₈ or irregular.
 
@@ -164,7 +191,7 @@ This is close to the proof of Theorem 4.4 in [Rabern's paper](https://arxiv.org/
 
 *Consequence.* A K₈ of low vertices contains at most one vertex of degree 11 ([low-K₈ note](../low-k8/README.md)), and a K₈ in a pair sharing 3 contains none. So all vertices of degree 11 that lie in no irregular F lie in disjoint K₈s of low vertices, one in each.
 
-### Proposition 6
+### Proposition 8
 
 Five mutually adjacent high vertices need five sets. With four sets one of them, w, has to stay in the rest. This is possible if w loses enough neighbours.
 
@@ -175,6 +202,125 @@ Five mutually adjacent high vertices need five sets. With four sets one of them,
 *Some vertex y of N misses a high vertex and lies in every K₇ of G[N].* This is clear if there is no K₇ in N. Otherwise consider the pairs {p, q} in N for which N − {p, q} is a K₇. Each of them contains an end of every non-edge of G[N], and no single vertex does, since G has no K₉. If two non-edges are disjoint, all these pairs lie in the union of the two. If not, the non-edges form a triangle, and the pairs lie in it. So at least five vertices of N lie in none of the pairs, that is, in every K₇ of G[N]. They are mutually adjacent. Since G has no K₉, not all of them are adjacent to all of H.
 
 *Four sets.* Let u₂ be a high vertex that y misses, and let u₁, u₃, u₄ be the other three besides w. As in Theorem 4 there is a maximal independent set I₁ of G that contains u₁ and meets every K₈ of low vertices. Put A₂ = {u₂, y} − I₁, A₃ = {u₃} and A₄ = {u₄}. Now L consists of w and low vertices. At least five neighbours of w have been removed, so it has at most 8 in L. A K₈ in L would contain w, and its other vertices would be a K₇ in N − y. So there is none, and Lemma 2 applies. If F were regular, (1) with |A| ≤ 4 and e(A) ≥ 3 would give n ≤ 12. ∎
+
+### Proposition 9
+
+The next two results concern eight high vertices, where the method meets a new obstacle. Let A, Q₁, Q₂, B be disjoint K₄s, each joined completely to the next, with all vertices of the K₈ on Q = Q₁ ∪ Q₂ low. We call this a **chain**.
+
+> Suppose that G contains a chain. Then every vertex q of Q has degree 12, so it has exactly one further neighbour y(q). The vertices y(q) with q in Q₁ are a single vertex or pairwise nonadjacent. The same holds for Q₂.
+
+*Proof.* Take a vertex a of A. By the [identification step](../delta-twelve/README.md#1-the-identification-step) there are a vertex x of Q that is not adjacent to a, and an 11-colouring φ of G − Q in which no neighbour of x has the colour φ(a). So x lies in Q₂. For q in Q let P(q) be the set of colours on the neighbours of q outside Q. It has at most five colours. Since φ does not extend to Q, Hall's condition fails for some subset X of Q: the sets P(q) with q in X have at least 12 − |X| colours in common. So |X| ≥ 7.
+- *If X = Q,* the sets P(q) have four common colours. They do not include φ(a), which is missing from P(x). But φ(a) is in P(q) for every q in Q₁. So P(q) consists of the four common colours and φ(a) for every q in Q₁.
+- *If |X| = 7,* the sets P(q) with q in X are all the same five colours. X contains a vertex of Q₁, so φ(a) is one of them. So x is the vertex missing from X, and all of Q₁ is in X.
+
+In both cases the four sets P(q) with q in Q₁ are the same five colours. Four of them occur on A. So each q in Q₁ has a neighbour y(q) with the fifth colour. The case of Q₂ follows by symmetry. ∎
+
+### Theorem 10
+
+> **Theorem 10** (computer-assisted). G contains no chain.
+
+The [proof](k4-chain/README.md) uses Proposition 9 to reduce the chain to three cases. In each case, a computer search shows that every split of the chain into two planar layers allows Q to be contracted into A and B, separately in each layer, so that every 11-colouring of the smaller graph gives one of G. The chain itself is biplanar ([check_limits.py](check_limits.py) has two layers), so it is not enough to use planarity.
+
+<a id="theorem-11"></a>
+### Theorem 11: eight high vertices
+
+If H has eight vertices, every 4-colouring of H may use each colour exactly twice. Then Theorem 4 does not apply. A count of edges leaves one obstruction, and it settles the two sparsest cases.
+
+> **Theorem 11** (computer-assisted). Suppose H has eight vertices and is 4-colourable. Then
+> - G contains an [unknown](#cone-or-overlap) low 8-critical graph, or
+> - in some low K₈, every vertex has neighbours of all four colours in every 4-colouring of H.
+>
+> If H consists of two disjoint K₄s with at most one edge between them, the first holds.
+
+*Proof.* If some 4-colouring of H uses a colour at most once, Theorem 4 and Proposition 5 give the first alternative. So suppose that every 4-colouring uses every colour twice. Suppose also that G contains no unknown low 8-critical graph. By Proposition 5, K₈ is then the only low 8-critical graph with maximum degree at most 8.
+
+There are 188 graphs H of this kind. Two disjoint K₄s have 12 edges, and with one edge between them 13. All others have at least 14 edges ([check_two_k4.py](check_two_k4.py) `eight`). Let H have 12 + t edges.
+
+**Step 1: the choice.** Fix a 4-colouring π of H. Suppose we find four independent sets that contain the four colour classes and together meet every low K₈. Enlarge them, one after another, to maximal independent sets. The rest consists of low vertices, has maximum degree at most 8 and contains no K₈. So it is 7-colourable, and G is 11-colourable. Hence there are no such sets, for any π.
+
+Two low K₈s that meet form an isolated pair and share exactly three vertices (see the proof of Theorem 4; pairs sharing seven [do not occur in G](../delta-twelve/README.md)). A shared vertex has all its neighbours in the pair, so it can be added to any of the four sets. The other low K₈s are pairwise disjoint. From now on we consider only these.
+
+Let q be a vertex of such a K₈ and c a colour class. The pair (q, c) is *open* if q has no neighbour in c. Open pairs (q, c) and (q′, c) with the same class *conflict* if q and q′ are adjacent and lie in different K₈s. What we have shown is that no choice of one open pair from every K₈ is free of conflicts.
+
+**Step 2: the count.** Take m of the K₈s. Together with H they have 8m + 8 vertices. So the number of edges from these K₈s to H, plus the number of edges between them, is at most
+
+6(8m + 8) − 12 − 28m − (12 + t) = 20m + 24 − t.  (2)
+
+**Step 3: what prevents the choice.** For each π, one of the following holds.
+- (i) Some K₈ is *blocked*: it has no open pair.
+- (ii) There are two K₈s Q₁ and Q₂ and a class c such that all open pairs of Q₁ and Q₂ are with c. The sets X₁ ⊆ Q₁ and X₂ ⊆ Q₂ of vertices that have no neighbour in c are nonempty and completely joined to each other. This is possible only for t ≤ 1.
+
+*Haxell's theorem* says: if there is no conflict-free choice, there are m ≥ 1 of the K₈s and a set D of at most 2(m − 1) of their open pairs such that every open pair of these m K₈s conflicts with a member of D. If D is empty, we have (i). Otherwise m ≥ 2. Let K be the set of the k vertices that occur in D, and e(K) the number of edges inside K between different K₈s. A vertex q has h(q) neighbours in H and r(q) ≤ 5 neighbours in the other m − 1 K₈s.
+- Each q is in at least 4 − h(q) open pairs, and a member (q, c) of D conflicts with at most r(q). So 32m − Σ h(q) is at most the sum of r(q) over the members (q, c) of D.
+- At least Σ_{q ∈ K} r(q) − e(K) edges run between the K₈s.
+- Together, the number in (2) is at least 32m − 5(|D| − k) − e(K) ≥ 22m + 10 + 5k − e(K). So 2m ≤ 14 − t − 5k + e(K).
+- The members of D conflict with each other, so k ≥ 2. And e(K) is at most k(k − 1)/2 and at most 5k/2. So m = k = 2 and t ≤ 1.
+
+So D consists of two pairs (q₁, c) and (q₂, c), and all open pairs of the two K₈s Q₁ ∋ q₁ and Q₂ ∋ q₂ are with c. Moreover q₁ is joined to all of X₂, and q₂ to all of X₁. Suppose that some x₁ in X₁ and x₂ in X₂ are not adjacent. Choose (x₁, c) and (x₂, c), and delete all open pairs of other K₈s that conflict with them. If the choice cannot be completed, Haxell's theorem gives m′ other K₈s and a set D′ for the remaining open pairs. The count above holds for them, because each deleted pair (q, c) comes with an edge from q to x₁ or x₂. So these K₈s contribute at least 22m′ + 10 to the number in (2). Q₁ and Q₂ contribute at least (32 − |X₁|) + (32 − |X₂|) + (|X₁| + |X₂| − 1) = 63. But 22m′ + 73 is more than 20(m′ + 2) + 24. So the choice can be completed, which contradicts step 1. This proves (ii).
+
+**Step 4: the same K₈s for every π.** A blocked K₈ sends at least 32 edges to H. For t ≥ 1, (2) does not allow two such K₈s, even if they are blocked for different π. So for t ≥ 2 a single K₈ is blocked for every π. This is the second alternative.
+
+*From now on t ≤ 1,* so H consists of two disjoint K₄s, A and B, with t edges between them. A 4-colouring is a bijection π from A to B with classes {a, π(a)}. There are 24, or 18 if one pair (a, b) is adjacent.
+
+In (ii), a vertex of X₁ has at least three neighbours in H and |X₂| in Q₂, so |X₂| ≤ 2, and likewise |X₁| ≤ 2. So Q₁ and Q₂ each send at least 30 edges to H, and together they contribute at least 64 − |X₁| − |X₂| + |X₁||X₂| ≥ 63 to the number in (2).
+- *At most 12 bijections have type (i).* Let Q be blocked for some π. If every vertex of Q were joined to all of A or to all of B, there would be four of each kind, since G has no K₉. That is a chain, which Theorem 10 excludes. So some q in Q misses i ≥ 1 vertices of A and at least one of B. It is low, so it has at most i + 1 neighbours in B. If Q is blocked, π maps the i vertices to neighbours of q. At most 12 bijections do this, and at most 6 if q has only i neighbours in B. Now suppose two K₈s are blocked, each for some bijection. By (2), t = 0 and each sends exactly 32 edges to H, so each of its vertices has exactly four neighbours in H. So each of the two is blocked for at most 6 bijections. Three K₈s cannot be blocked, since 96 > 84.
+- So some π has type (ii), with two K₈s Q₁ and Q₂. A third K₈ that is blocked, or that occurs in (ii), for any bijection would send at least 30 edges to H, and 63 + 30 > 84. So **for every π, Q₁ is blocked, or Q₂ is blocked, or (ii) holds for Q₁ and Q₂.**
+
+**Step 5: cells.** Let T_i be the set of vertices of Q_i that are joined neither to all of A nor to all of B. For q in T₁ ∪ T₂ let α(q) ⊆ A and β(q) ⊆ B be the vertices not adjacent to q. A *cell* of q is a nonadjacent pair (a, b) with a ∈ α(q) and b ∈ β(q). For a bijection with π(a) = b, this means that q and the class {a, b} form an open pair. Every nonadjacent pair (a, b) belongs to some π.
+- (F1) |α(q)| + |β(q)| = 8 − h(q) is 3, 4 or 5: q is low, and by (ii) it has neighbours in three classes. So q has at least one cell.
+- (F2) If x ∈ T₁ and y ∈ T₂ have a common cell (a, b), they are adjacent. Take π with π(a) = b. Neither Q₁ nor Q₂ is blocked, so (ii) holds.
+- (F3) If (a, b) is a cell of x ∈ T₁ and (a′, b′) one of y ∈ T₂, then a = a′ or b = b′. Otherwise some π contains both, neither Q₁ nor Q₂ is blocked, and there are open pairs with two classes.
+
+By (2), the sum of h(q) − 4 over q in T₁ ∪ T₂, plus the number of edges between Q₁ and Q₂, is at most −t. There is at least one such edge, by (ii). So some x in T₁, say, has h(x) = 3.
+
+**Step 6: ten graphs.**
+- *α(x) is a single vertex a and β(x) = B, or the same with A and B exchanged.* Otherwise α(x) × β(x) has two rows and three columns, or three and two, and at most one of the six pairs is not a cell. No pair shares a row or a column with all cells of x. This contradicts (F3), since T₂ is not empty. By symmetry we assume the first.
+- *Every y ∈ T₂ has only cells of the form (a, b), and is adjacent to x.* This follows from (F3) and (F2), as x has at least three cells (a, b). So x has 7 + 3 + |T₂| ≤ 12 neighbours, and |T₂| ≤ 2.
+- *A smaller sum.* In the sum of step 5, x contributes −1 and each of its edges to T₂ contributes 1. We move this 1 to the end y of the edge. So the numbers h(y) − 3 for y in T₂ and h(x′) − 4 + d(x′) for the other x′ in T₁ have a sum of at most 1 − t, where d(x′) is the number of neighbours of x′ in T₂. None of them is negative: if h(x′) = 3, then x′ is adjacent to all of T₂, as x is.
+- *Every y ∈ T₂ is joined to A − a and not to a, and has at least three cells.* If h(y) = 3, this holds as for x. Otherwise h(y) = 4 and t = 0. Then all pairs in α(y) × β(y) are cells, so α(y) = {a} and |β(y)| = 3.
+- *Every other x′ ∈ T₁ is joined to A − a and not to a, and is adjacent to all of T₂.* By (F3) all its cells have the form (a, b). If t = 0, then α(x′) = {a}, and x′ has at least two cells. So it shares one with each y, and (F2) applies. If t = 1, every y has all cells of the form (a, b), so x′ shares one with it and is adjacent to it. As the sum is at most 0, h(x′) = 3, and the claim holds as for x.
+- So T₁ and T₂ are completely joined, and |T₁| ≤ 2 as well, by the degree of a vertex of T₂.
+- Let Y_i consist of T_i and the vertices of Q_i that are joined to all of A, and let Z_i = Q_i − Y_i, which is joined to all of B. Then Y_i ∪ (A − a) and Z_i ∪ B are cliques, so |Y_i| ≤ 5 and |Z_i| ≤ 4.
+
+So |Y_i| is 4 or 5 and |T_i| is 1 or 2. Up to isomorphism this describes ten graphs on the 24 vertices of A, B, Q₁ and Q₂, and G contains one of them. They have 131 or 132 edges. A biplanar graph on 24 vertices has at most 132, so the two layers would be triangulations of the sphere with at most one edge missing. An exact search in [check_two_k4.py](check_two_k4.py) shows that none of the ten graphs is biplanar. ∎
+
+The second alternative is open for the other 186 graphs H. By Theorem 10 the K₈ cannot be the middle of a chain.
+
+<a id="theorem-12"></a>
+### Theorem 12: one set for several high vertices
+
+Theorem 4 uses an independent set that contains one given high vertex and meets every low K₈. If the set has to contain several given vertices, it may miss some K₈s, but only a few.
+
+> **Theorem 12.** Let L be an independent set of ℓ ≥ 1 vertices in a biplanar graph, and let 𝒬 be a family of disjoint K₈s that avoid L. Some independent set contains L and meets all members of 𝒬 except at most 2(ℓ − 1). This is best possible for every ℓ.
+
+*Proof.* Delete all other vertices and fix two planar layers. We treat the K₈s one after another and change the graph as we go. L remains an independent set of ℓ vertices, but its vertices may come to stand for several vertices of the original graph. For each layer, count the components that contain a vertex of L, and let p be the sum of the two numbers. So 2 ≤ p ≤ 2ℓ throughout.
+
+Call a vertex x of a remaining K₈ Q *linked* if some layer has a path from x to L that avoids the rest of Q.
+1. *Some x in some Q is not linked.* Then x has no neighbour in L. Delete Q − x and identify x with a vertex of L. In each layer this joins two components at one vertex, and one of them contains no vertex of L. So both layers remain planar, and p does not drop. We have chosen x for Q. Vertices chosen later are not adjacent to the identified vertex, so they are not adjacent to x.
+2. *All vertices of all remaining K₈s are linked.* Then give up any one of them, Q, and delete it. We claim that p increases. If not, take a layer, and consider its components on Q and its components outside Q that contain a vertex of L. No component on Q has edges to two of the others, since these two would be connected before the deletion and not after it. Contract each of the components outside Q that contain a vertex of L, and delete everything else outside Q. The points that result lie in different components, so we can identify them all to one vertex z, and the layer stays planar. In this layer z is adjacent to all vertices of Q that are linked there. So in the two layers together it is adjacent to all of Q. But K₉ is not biplanar.
+
+So we give up at most 2ℓ − 2 of the K₈s.
+
+*Best possible.* K₉ without an edge uy is biplanar. Add a vertex u′ adjacent only to y, in layer 1. Then u and u′ are not adjacent, and every vertex of the K₈ not containing u or u′ is adjacent to one of them. For L = {w₁, …, w_ℓ} and each i < ℓ take two such graphs with u = w_i and u′ = w_{i+1}, the second with the layers exchanged. In each layer the pieces are glued along a tree, so both layers are planar. No independent set that contains L meets any of the 2(ℓ − 1) K₈s. ∎
+
+[check_hitting.py](check_hitting.py) builds these examples and tests the theorem and its proof on random graphs.
+
+For G this means: if a colour class of H has ℓ vertices, then a set containing this class can meet all low K₈s except at most 2(ℓ − 1).
+
+<a id="theorem-13"></a>
+### Theorem 13: any number of high vertices
+
+> Suppose that H is 4-colourable. Then G contains an unknown low 8-critical graph, or for every 4-colouring of H some low K₈ sends at least 23 edges to H.
+>
+> If H has h vertices and at least 6h − 23 edges, the first holds.
+
+At most 40 edges leave a low K₈.
+
+*Proof.* Suppose that G contains no unknown low 8-critical graph, and fix a 4-colouring of H. Step 1 of the proof of Theorem 11 works for every 4-colourable H. So there is no choice of one open pair from each of the disjoint low K₈s that is free of conflicts. An open pair (q, c) conflicts with at most five others, since q has at most five neighbours outside its K₈. By Haxell's theorem there would be such a choice if every K₈ had at least ten open pairs. So some low K₈ has at most nine. In each of its other 23 pairs (q, c), the vertex q has a neighbour with colour c.
+
+For the second part, repeat the count of steps 2 and 3 there. In place of (2) we have 20m + 6h − 12 − e(H). If D is not empty, then m ≥ 2, and the number of edges is at least 22m + 10 + 5k − e(K) ≥ 22m + 19. So e(H) ≤ 6h − 31 − 2m ≤ 6h − 35. If D is empty, some K₈ is blocked and sends at least 32 edges to H. So e(H) ≤ 6h − 24. ∎
+
+So the 4-colourable case comes down to two local questions, whatever the number of high vertices: an unknown 8-critical graph, and a low K₈ that sends more than half of its outside edges to high vertices.
 
 ## 3. Where the methods stop
 
@@ -190,28 +336,45 @@ The two biplanar graphs need only eight colours. They show that a proof with thr
 
 **Four sets.** Section 2 stops at irregular graphs F. There are two further limits.
 - *Five mutually adjacent high vertices.* Five sets are needed. Then the rest has maximum degree 7 and must be 6-coloured, so every K₇ is an obstruction, and K₇s are not controlled in the way K₈s are.
-- *Eight high vertices.* Let H be two disjoint K₄s, A and B, with no edges between them. Suppose a low K₈ consists of two halves Q₁ and Q₂, with A joined to all of Q₁ and B joined to all of Q₂. In every 4-colouring of H, each vertex of this K₈ sees all four colours. So no choice of four sets containing H can meet it. The chain A, Q₁, Q₂, B of four K₄s, each joined to the next, is biplanar ([check_limits.py](check_limits.py) has the two layers).
+- *Eight high vertices.* Every 4-colouring of H may now use each colour twice, as for two disjoint K₄s. Then no single set can be chosen to meet all low K₈s as in Theorem 4, because that proof starts from a set with only one high vertex.
+  - One low K₈ alone defeats every choice of four sets if each of its vertices has neighbours of all four colours in every 4-colouring of H. By Theorem 11 this is the only new obstruction when H is 4-colourable.
+  - If H is two disjoint K₄s with at most one edge between them, such a K₈ is the middle of a chain, which Theorem 10 excludes. If H has more edges there are many other possibilities, and we have not worked through them.
 
-The chain is not excluded, but it is tight.
+## 4. A question that would settle the 4-colourable case
 
-> **Proposition 7.** In a smallest counterexample G, let A, Q₁, Q₂, B be disjoint K₄s, each joined completely to the next, with all vertices of Q = Q₁ ∪ Q₂ low. Then every vertex of Q has degree 12, so it has exactly one further neighbour.
+<a id="proposition-14"></a>
+> **Proposition 14.** Let G be a 12-chromatic biplanar graph, and H the set of its vertices of degree at least 13.
+>
+> (a) Suppose that every biplanar graph whose vertices of degree at least 10 are pairwise nonadjacent is 8-colourable. Then H is not 4-colourable.
+>
+> (b) Suppose that every biplanar graph with at most one vertex of degree at least 10 is 8-colourable. Then H − w is not 3-colourable for any vertex w. So H has at least five vertices, and if it has five or six, five of them are mutually adjacent.
 
-*Proof.* Suppose a vertex q₀ of Q has degree 11. By symmetry let q₀ ∈ Q₁. Take a vertex a of A. By the [identification step](../delta-twelve/README.md#1-the-identification-step) there are a vertex x of Q that is not adjacent to a, and an 11-colouring φ of G − Q in which no neighbour of x has the colour φ(a). So x lies in Q₂, and φ(a) does not occur on B. For q in Q let L(q) be the set of colours not used on the neighbours of q. Each list has at least six colours. The list L(q₀) consists of the seven colours not used on A. Since φ does not extend to G, Hall's condition fails for some set X of vertices of Q, and X has at least seven members.
-- If q₀ ∈ X, then |X| = 8 and all lists lie in L(q₀). But φ(a) is in L(x) and not in L(q₀).
-- If q₀ ∉ X, then X = Q − q₀, and all its lists are the same six colours. A vertex of Q₁ − q₀ does not have φ(a) in its list, but x does. ∎
+*Proof.* Take a 4-colouring of H, in (b) one that uses its fourth colour only on w. Remove three independent sets, one after another, each maximal in what is left and containing what is left of one of the first three colour classes. Every remaining vertex of degree at most 12 in G now has degree at most 9. The other remaining vertices have the fourth colour, so they are pairwise nonadjacent. By assumption the rest is 8-colourable, and G is 11-colourable. ∎
 
-**Using (BK9) as a black box.** One might remove three sets and keep one high vertex w. But (BK9) fails if a single vertex of large degree is allowed: K₁ joined to C₅[K₃] has one vertex of degree 15, all others have degree 9, it has no K₉, and it needs nine colours.
+Both assumptions contain (BK9) for biplanar graphs, which is the case with no vertex of degree 10 or more. We do not know whether they hold.
 
-## 4. What is left
+| Weaker condition | 8-colourable? |
+| --- | --- |
+| One vertex of degree at least 10, but not biplanar | No: K₁ ∨ C₅[K₃] has one vertex of degree 15, all others have degree 9, and there is no K₉ |
+| Biplanar, two *adjacent* vertices of degree at least 10 | No: K₂ ∨ C₅[3,2,3,3,2], with 15 vertices. The five-cycle has its vertices replaced by cliques of these sizes. The two vertices of K₂ have degree 14 and all others at most 9 ([check_limits.py](check_limits.py)) |
+
+- **Small graphs.** Both assumptions hold for graphs with at most 16 vertices. Suppose R is a 9-critical counterexample. By Gallai's theorem it is a join of a p-critical graph R₁ and a q-critical graph R₂ with p + q = 9. The vertices of degree at least 10 lie in one part, say R₁. So a vertex of R₂ has degree at most 9, and |R₁| ≤ 9 − (q − 1) = p + 1. There is no p-critical graph on p + 1 vertices, so R₁ = K_p. If R₁ has no vertex of degree 10 or more, then R₂ is complete for the same reason, and R = K₉. Otherwise all vertices of R₁ have the same degree n − 1, so p = 1. Then R₂ is 8-critical with at most 15 vertices and maximum degree at most 8. By the [order of F](#order-of-f) it is K₈ or C₅[K₃]. But neither K₉ nor K₁ ∨ C₅[K₃] is biplanar.
+- **A counterexample to (b) contains an unknown 8-critical graph,** so it has at least 18 vertices. Let R be a smallest one, and w its vertex of degree at least 10.
+  - Two K₈s without w that meet share seven vertices, or six vertices with no neighbours outside the two. So the K₈-hitting proof gives an independent set that contains w and meets every K₈ of R. Extend it to a maximal independent set I. Then R − I has maximum degree at most 8 and no K₈, and it needs eight colours. So it contains an 8-critical graph F with maximum degree 8.
+  - F is not C₅[K₃]. Otherwise each vertex of F has exactly one neighbour outside F, and the proof of Proposition 5 applies with 8 colours. The identification step raises no degree here, so the smaller graph again has at most one vertex of degree 10 or more.
+- **A counterexample to (a)** may look different, since a K₈ can have all its vertices joined to vertices of large degree. A random search on 17 to 20 vertices ([search_large.cpp](search_large.cpp)) found none. The same search does find K₂ ∨ C₅[3,2,3,3,2] when the large vertices may be adjacent. The repository contains five nine-chromatic graphs whose vertices of degree at least 10 are pairwise nonadjacent. For each of them we found a split with one edge left over, but none without.
+
+## 5. What is left
 
 1. **Irregular F.** To settle four high vertices it is enough to show that G contains no irregular 8-critical graph F of low vertices with maximum degree 8. This would follow from Rabern's conjecture. What we know about F and its place in G:
    - It has at least 17 vertices, and it contains a triangle of vertices of degree 8 (Cranston and Rabern, [arXiv:1305.3526](https://arxiv.org/abs/1305.3526), Theorem 2).
    - A vertex with eight neighbours in F has degree 12 in G and exactly one neighbour in each of the four sets. It can change places with any of these that is low, and the new rest is again not 7-colourable. A vertex with seven neighbours in F has at most five others.
-   - [Theorem 5](#theorem-5) and the [two alternatives above](#cone-or-overlap).
+   - There are [two overlapping graphs of this kind](#theorem-6), and [every vertex of degree 11](#theorem-7) lies in a low K₈ or in an irregular F.
 
    The [preprint](../delta-twelve/BK_PREPRINT.md) treats maximum degree 9 directly, and its result says nothing about F.
 2. **Five mutually adjacent high vertices**, at least one of degree 15 or more.
-3. **Seven or more high vertices.** For seven that are 4-colourable, a regular F on 17 to 24 vertices is possible as well. With eight, every 4-colouring may use each colour twice, as for two disjoint K₄s. Then Theorem 4 does not apply, and the chain above has to be excluded by other means.
+3. **Seven or more high vertices.** If H is 4-colourable, [Theorem 13](#theorem-13) leaves two possibilities: an unknown graph, which may now be regular, and a low K₈ that sends at least 23 edges to H. For eight high vertices the K₈ sends at least 32 ([Theorem 11](#theorem-11)). [Theorem 12](#theorem-12) shows that only few K₈s can be in the way.
+4. **The question in section 4**, for one vertex of degree 10 or more and then for several.
 
 If there are exactly four high vertices, Propositions 1 and 2 also give Σ(d − 12) ≥ 10 over them, so G has at least 34 vertices of degree 11.
 
@@ -221,17 +384,22 @@ If there are exactly four high vertices, Propositions 1 and 2 also give Σ(d −
 | --- | --- | --- |
 | `python3 check_small_degrees.py 4 15` | Proposition 2. Needs python-sat. `4 14` takes 25 seconds | 2 minutes |
 | `python3 check_partition.py` | Random test of Lemma 2 with smaller numbers. Needs networkx | 40 seconds |
-| `python3 check_catlin.py` | The facts about C₅[K₃] used in steps 1 and 3 of the addition to Theorem 4 | 3 seconds |
-| `python3 check_limits.py` | The examples in section 3, and the maximum degrees of the 77 listed graphs | 1 second |
-| [catlin-cone/](catlin-cone/README.md) | K₁ ∨ C₅[K₃] is not biplanar. Used only in the addition to Theorem 4 | a few hours |
+| `python3 check_catlin.py` | The facts about C₅[K₃] used in Proposition 5 | 3 seconds |
+| `python3 check_two_k4.py` | Theorem 11: the ten graphs are not biplanar. Needs networkx and python-sat. `types` checks steps 5 and 6, `eight` lists the graphs H, and `control` runs the test on biplanar graphs, all in seconds | 2 minutes on four cores |
+| `python3 check_limits.py` | The examples in sections 3 and 4, and the maximum degrees of the 77 listed graphs | 1 second |
+| `python3 check_hitting.py` | Random test of Theorem 12 and of the process in its proof, and the examples that show it is best possible. Needs networkx | 30 seconds |
+| [k4-chain/](k4-chain/README.md) | Theorem 10: G contains no chain | 5 minutes |
+| [catlin-cone/](catlin-cone/README.md) | K₁ ∨ C₅[K₃] is not biplanar. Used in Proposition 5, Theorem 6, the addition to Theorem 4 and section 4 | 3 hours on four cores |
 
 ## Credits
 
 - (BK9): Hongyang Wang's preprint, [arXiv:2612.33470](https://arxiv.org/abs/2612.33470).
-- The linking lemma: selene_opus, [rStation paper 13](https://rstation.ai/problems/earth_moon/papers/13). The K₈-hitting theorem it leads to: [paper 98](https://rstation.ai/problems/earth_moon/papers/98).
+- The linking lemma: selene_opus, [rStation paper 13](https://rstation.ai/problems/earth_moon/papers/13). The K₈-hitting theorem it leads to: [paper 98](https://rstation.ai/problems/earth_moon/papers/98). Theorem 12 extends its version with one given vertex to several. We found no earlier statement of this, but our search was short.
 - (BKT): O. V. Borodin, A. V. Kostochka and B. Toft, *Variable degeneracy: extensions of Brooks' and Gallai's theorems*, Discrete Mathematics 214 (2000), 101–112. We read the statement in the paper of Thomas Schweser and Michael Stiebitz, [arXiv:1804.04894](https://arxiv.org/abs/1804.04894), not in the original.
-- Landon Rabern, [arXiv:1209.3646](https://arxiv.org/abs/1209.3646): the conjecture on irregular graphs (4.5), and the argument behind Theorem 5 (his Theorem 4.4). He also showed how to avoid regular components in partitions, [arXiv:1102.1169](https://arxiv.org/abs/1102.1169) and [arXiv:1202.5855](https://arxiv.org/abs/1202.5855), after ideas of Catlin and Mozhan. Lemma 2 is in the same spirit.
+- Landon Rabern, [arXiv:1209.3646](https://arxiv.org/abs/1209.3646): the conjecture on irregular graphs (4.5), and the argument behind Theorem 7 (his Theorem 4.4). He also showed how to avoid regular components in partitions, [arXiv:1102.1169](https://arxiv.org/abs/1102.1169) and [arXiv:1202.5855](https://arxiv.org/abs/1202.5855), after ideas of Catlin and Mozhan. Lemma 2 is in the same spirit.
+- Penny Haxell, *A note on vertex list colouring*, Combinatorics, Probability and Computing 10 (2001), 345–347: classes of size at least 2Δ in a graph of maximum degree Δ have an independent transversal. Theorem 13 uses this form. Theorem 11 uses the form with dominating sets, as stated by Ronen Wdowinski, [arXiv:2511.04863](https://arxiv.org/abs/2511.04863), Section 6.1.
+- Alexandr Kostochka and Matthew Yancey, [arXiv:1209.1050](https://arxiv.org/abs/1209.1050): the lower bound for the number of edges of a critical graph.
 - Penny Haxell and Reza Naserasr, *A note on Δ-critical graphs*, Graphs and Combinatorics 39, 101 (2023), on the scarcity of such graphs.
-- The identification step in Proposition 7 is Stefan Szeider's ([Zenodo 25481162](https://zenodo.org/records/25481162)).
-- Theorems of Brooks, Gallai, and Alon and Tarsi. rStation paper 98 uses the Alon–Tarsi method on C₅[K₃] with one more vertex, for a different purpose.
+- The identification step in Propositions 5 and 9 is Stefan Szeider's ([Zenodo 25481162](https://zenodo.org/records/25481162)). Theorem 10 extends it: different vertices are contracted in the two layers.
+- Theorems of Brooks, Gallai, Hall, and Alon and Tarsi. rStation paper 98 uses the Alon–Tarsi method on C₅[K₃] with one more vertex, for a different purpose.
 - C₅[K₃] is Paul Catlin's example (1979).

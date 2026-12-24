@@ -1,5 +1,5 @@
 """Checks on Catlin's graph C5[K3] (a five-cycle with each vertex replaced by a triangle),
-used in the addition to Theorem 4 of FOUR_HIGH_VERTICES.md.
+used in Proposition 5 of FOUR_HIGH_VERTICES.md.
 
     python3 check_catlin.py
 
@@ -15,9 +15,7 @@ Standard library only, a few seconds. It checks that
    x at least 6. By Alon and Tarsi, the rest can be coloured if the polynomial
    prod (z_u - z_v) over its edges has a monomial with nonzero coefficient and exponents
    below the list sizes. We evaluate the sum of all such monomials at random points
-   modulo two primes. A nonzero value proves that one of the coefficients is not zero;
-3. the only vertex sets Y for which every vertex of Y has at least four neighbours in Y
-   and every other vertex has at most two are the empty set and the whole graph.
+   modulo two primes. A nonzero value proves that one of the coefficients is not zero.
 """
 
 import itertools
@@ -133,11 +131,6 @@ def main():
         cap = {v: 6 if v == y or not joined(v, x) else 5 for v in rest}
         assert all(nonzero(rest, [e for e in EDGES if x not in e], cap))
         print(f"2. lists differing on an edge {kind}: colourable (nonzero modulo both primes)")
-
-    kept = [Y for Y in range(1 << 15)
-            if all(bin(NEAR[v] & Y).count("1") >= 4 if Y >> v & 1 else bin(NEAR[v] & Y).count("1") <= 2 for v in V)]
-    assert kept == [0, (1 << 15) - 1]
-    print("3. no proper nonempty vertex set satisfies the two degree conditions")
 
 
 if __name__ == "__main__":
