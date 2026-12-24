@@ -1096,16 +1096,52 @@ validation/lower-bound/m1-below-19. attach.cpp and geng list the graphs (exhaust
 
 K1 v C5[K3], Catlin's graph with one more vertex joined to everything (16 vertices, 75 edges, 9-chromatic by CLM-0033), is not biplanar. Deleting any one of its edges makes it biplanar.
 
-upper-bound/high-degree/catlin-cone. There are 68 cases, by which edges at the apex are in the first layer. In each case a SAT solver refutes clauses that check_catlin_cone.py builds itself, together with stored cuts that it checks from their definitions (contractions to K9 and nonplanar subgraphs). No DRAT proofs are stored. The checker also holds the three splits with one edge deleted, and its clauses allow real splits of the graph with a few edges deleted. Not independently reviewed. The bounds 9<=chi_2<=12 do not change.
+upper-bound/high-degree/catlin-cone. There are 68 cases, by which edges at the apex are in the first layer. In each case a SAT solver refutes clauses that check_catlin_cone.py builds itself, together with stored cuts that it checks from their definitions (contractions to K9 and nonplanar subgraphs). No DRAT proofs are stored. The checker has confirmed all 68 cases (24 December 2026, about 10 hours of processor time). It also holds the three splits with one edge deleted, and its clauses allow real splits of the graph with a few edges deleted. Not independently reviewed. The bounds 9<=chi_2<=12 do not change.
 
 ## CLM-0170 — PROGRAMME_PROVED
 
 Let G be a biplanar graph that is not 11-colourable, with as few vertices as possible. Suppose at most six of its vertices have degree at least 13, and no five of these are mutually adjacent. Then G has an induced 8-critical subgraph F with maximum degree 8 that is not regular, and all vertices of F have degree at most 12 in G. This covers every G with exactly four vertices of degree at least 13. No such F is known; Conjecture 4.5 of SRC-0078 says that there is none. F has at least 17 vertices.
 
-Theorem 4 and its addition in upper-bound/high-degree/FOUR_HIGH_VERTICES.md. Unreviewed, not using SRC-0075. For at most five vertices of degree at least 13 the proof is by hand. It rests on the partition theorem of Borodin, Kostochka and Toft (SRC-0077), sections 2 to 4 of the K8 overlap note, the linking lemma of rStation paper 13, and Gallai's join theorem (SRC-0027). check_partition.py tests its main lemma on random small graphs. For six it also rests on CLM-0169, the search of CLM-0168, and the theorem of Alon and Tarsi with a finite check (check_catlin.py). The number 17 rests on the search of CLM-0168. The bounds 9<=chi_2<=12 do not change.
+Theorem 4 and its addition in upper-bound/high-degree/FOUR_HIGH_VERTICES.md. Unreviewed, not using SRC-0075. For at most five vertices of degree at least 13 the proof is by hand. It rests on the partition theorem of Borodin, Kostochka and Toft (SRC-0077), sections 2 to 4 of the K8 overlap note, the linking lemma of rStation paper 13, and Gallai's join theorem (SRC-0027). check_partition.py tests its main lemma on random small graphs. For six it also rests on CLM-0172 and the search of CLM-0168. The number 17 rests on the search of CLM-0168. The bounds 9<=chi_2<=12 do not change.
 
 ## CLM-0171 — PROGRAMME_PROVED (conditional on SRC-0075, an unrefereed preprint)
 
 Suppose every graph with maximum degree at most 9 and no K9 is 8-colourable. If a 12-chromatic biplanar graph has exactly four vertices of degree at least 13, they are mutually adjacent and one of them has degree at least 16. If it has exactly five, one of them has degree at least 15.
 
-Propositions 1 to 3 of the same note, unreviewed. The proofs are by hand, except that raising 15 to 16 for four vertices is a computer search (check_small_degrees.py). The method removes three independent sets and then uses the hypothesis. For four vertices it cannot give a full answer: on a biplanar graph with 30 vertices and largest degree 19 no choice of the three sets works (check_limits.py). The bounds 9<=chi_2<=12 do not change either way.
+Propositions 1 to 3 of upper-bound/high-degree/FOUR_HIGH_VERTICES.md, unreviewed. The proofs are by hand, except that raising 15 to 16 for four vertices is a computer search (check_small_degrees.py). The method removes three independent sets and then uses the hypothesis. For four vertices it cannot give a full answer: on a biplanar graph with 30 vertices and largest degree 19 no choice of the three sets works (check_limits.py). The bounds 9<=chi_2<=12 do not change either way.
+
+## CLM-0172 — PROGRAMME_PROVED
+
+Let G be a biplanar graph that is not 11-colourable, with as few vertices as possible. Then G has no induced C5[K3], Catlin's graph, in which all 15 vertices have degree at most 12 in G. There is no condition on the number of vertices of larger degree.
+
+Proposition 5 of upper-bound/high-degree/FOUR_HIGH_VERTICES.md, unreviewed, not using SRC-0075. It rests on CLM-0169, on the identification step of SRC-0074, and on a list-colouring property of C5[K3] that follows from the theorem of Alon and Tarsi with a finite check (check_catlin.py). C5[K3] is the only 8-critical graph with maximum degree 8 that is known. The bounds 9<=chi_2<=12 do not change.
+
+## CLM-0173 — PROGRAMME_PROVED
+
+Let G be as in CLM-0172 with at most four vertices of degree at least 13. Then G has two different induced 8-critical subgraphs with maximum degree 8 that share at least four vertices, and all their vertices have degree at most 12 in G. Neither is C5[K3]. Also, every vertex of degree 11 lies in a K8 or in an irregular 8-critical graph of this kind.
+
+Theorems 6 and 7 of the same note, unreviewed, not using SRC-0075. Theorem 6 rests on CLM-0172, the search of CLM-0168, Haxell's theorem on independent transversals (SRC-0079) and the Kostochka-Yancey bound (SRC-0011). The bounds 9<=chi_2<=12 do not change.
+
+## CLM-0174 — PROGRAMME_PROVED
+
+Let G be as in CLM-0172. Then G does not contain four disjoint K4s A, Q1, Q2, B, each joined completely to the next, in which the vertices of Q1 and Q2 have degree at most 12 in G. This graph itself is biplanar.
+
+Theorem 10 of the same note; proof in upper-bound/high-degree/k4-chain, unreviewed, not using SRC-0075. A hand argument leaves three cases. In each case a SAT solver refutes clauses that check_chain.py builds itself, with stored cuts that it checks from their definitions. The cuts are nonplanar graphs and contractions that give a smaller biplanar graph. CaDiCaL refuted the same three formulas with proofs that drat-trim verified; the proofs are not stored. Real splits of the graph pass all other clauses. The bounds 9<=chi_2<=12 do not change.
+
+## CLM-0175 — PROGRAMME_PROVED
+
+Let L be an independent set of l>=1 vertices in a biplanar graph, and take any disjoint K8s that avoid L. Some independent set contains L and meets all of these K8s except at most 2(l-1). For every l there is a biplanar graph in which exactly 2(l-1) K8s must be missed.
+
+Theorem 12 of the same note, a hand proof, unreviewed. For l=1 it is the theorem of rStation paper 98 for disjoint K8s, and the method is the linking lemma of rStation paper 13. We found no earlier statement for l>=2; the search was short. check_hitting.py builds the extremal graphs and tests the theorem and its proof on random graphs.
+
+## CLM-0176 — PROGRAMME_PROVED
+
+Let G be as in CLM-0172, and suppose that its vertices of degree at least 13 induce a 4-colourable graph H. Call an 8-critical graph unknown if its maximum degree is 8 and it is not C5[K3]. Then G has an unknown induced 8-critical subgraph on vertices of degree at most 12, or for every 4-colouring of H there is a K8 of such vertices with at least 23 edges to H. The first holds if H has at most seven vertices, if H-w is 3-colourable for some w, if H has h vertices and at least 6h-23 edges, or if H is two disjoint K4s with at most one edge between them. For eight vertices the K8 has a neighbour of every colour at each vertex, for every 4-colouring.
+
+Theorems 4, 11 and 13 of the same note, unreviewed, not using SRC-0075. They rest on CLM-0172 and Haxell's theorem (SRC-0079). The case of two disjoint K4s also rests on CLM-0174 and on ten graphs with 24 vertices and 131 or 132 edges that are not biplanar, by an exact search without a proof log (check_two_k4.py). The bounds 9<=chi_2<=12 do not change.
+
+## CLM-0177 — PROGRAMME_PROVED (conditional on an open question)
+
+If every biplanar graph whose vertices of degree at least 10 are pairwise nonadjacent is 8-colourable, then in every 12-chromatic biplanar graph the vertices of degree at least 13 induce a graph that is not 4-colourable. The assumption holds for graphs on at most 16 vertices. A counterexample with only one vertex of degree at least 10 has at least 18 vertices and contains an unknown 8-critical graph in the sense of CLM-0176. K2 v C5[3,2,3,3,2] is biplanar and needs nine colours, so the word nonadjacent cannot be dropped.
+
+Proposition 14 and section 4 of the same note, unreviewed. A random search on 17 to 20 vertices found no counterexample (search_large.cpp), which proves nothing. The bounds 9<=chi_2<=12 do not change.

@@ -557,3 +557,7 @@ O. V. Borodin, A. V. Kostochka, B. Toft (2000), *Variable degeneracy: extensions
 ## SRC-0078 — PROOF_INSPECTED
 
 Landon Rabern (2012), *Coloring graphs with dense neighborhoods*, https://arxiv.org/abs/1209.3646 (accessed 2026-12-24). Theorem 4.4 with its proof and Conjecture 4.5 ("Every critical graph with chi >= Delta = 8 is regular") were read; the results it builds on were not checked. Conjecture 4.5 is what would settle four high vertices by CLM-0170.
+
+## SRC-0079 — STATEMENT_INSPECTED
+
+Penny Haxell (2001), *A note on vertex list colouring*, Combinatorics, Probability and Computing 10, 345-347: in a graph of maximum degree D with vertex classes of size at least 2D there is an independent set with one vertex from each class. The original was not opened. The stronger form with dominating sets was read in Ronen Wdowinski, https://arxiv.org/abs/2511.04863, section 6.1 (accessed 2026-12-24), which credits Haxell (1995, 2001); its proof was not checked. Used by CLM-0173 and CLM-0176.

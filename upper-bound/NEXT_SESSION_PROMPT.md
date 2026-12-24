@@ -17,20 +17,21 @@ Read first:
 3. upper-bound/high-degree/FOUR_HIGH_VERTICES.md (what is known for degree 13 and above), after the short upper-bound/high-degree/README.md
 4. upper-bound/routes-to-nine/README.md (why 11 first)
 
-What remains: a smallest biplanar graph G that needs 12 colours. It is 12-critical with average degree below 12, every degree is at least 11, and at least 24 vertices have degree 11. Call a vertex high if its degree is at least 13, low otherwise. The high vertices cannot be 3-coloured among themselves. If there are exactly four, they are mutually adjacent and one has degree at least 16. If there are exactly five, one has degree at least 15.
+What remains: a smallest biplanar graph G that needs 12 colours. It is 12-critical with average degree below 12, every degree is at least 11, and at least 24 vertices have degree 11. Call a vertex high if its degree is at least 13, low otherwise. Let H be the graph on the high vertices. H is not 3-colourable. If H has exactly four vertices, they are mutually adjacent and one has degree at least 16. If H has exactly five, one has degree at least 15.
 
-The new handle: if there are at most six high vertices and no five of them are mutually adjacent, then G contains an irregular 8-critical graph F of low vertices with maximum degree 8 (Theorem 4 of FOUR_HIGH_VERTICES.md, not using the preprint). Irregular means that its degrees, 7 and 8, both occur. Nobody knows such a graph, and Rabern conjectured in 2012 that there is none (arXiv:1209.3646, Conjecture 4.5). F has at least 17 vertices.
+What the last session found, not using the preprint: if H is 4-colourable, then G contains an unknown 8-critical graph F, or a K8 of low vertices with at least 23 edges to H (Theorem 13 of FOUR_HIGH_VERTICES.md). F consists of low vertices, has maximum degree 8 and at least 17 vertices, and is not C5[K3]. Nobody knows such a graph. If H has at most seven vertices, there is always an F. With at most six it is irregular (degrees 7 and 8 both occur), and Rabern conjectured in 2012 that no irregular one exists (arXiv:1209.3646, Conjecture 4.5).
 
-A. Check Lemma 2, Theorem 4 and Proposition 6 of FOUR_HIGH_VERTICES.md. They are short, new, and nobody has reviewed them. Compare the statement of the Borodin–Kostochka–Toft theorem with the source.
-B. Exclude irregular F, in general or inside G. Regular graphs are already dealt with, so look at the vertices of degree 7 in F. Try exchanging a vertex of degree 8 in F with its only neighbour in one of the four removed sets, and follow the graphs F that arise.
-C. If B resists, take five mutually adjacent high vertices, one of degree 15 or more. Proposition 6 shows how four sets can leave one of them in place.
-D. Then two disjoint K4s of high vertices. Try to exclude the chain of four K4s, each joined to the next, with the high ones at the ends (Proposition 7).
+A. Check the new proofs in FOUR_HIGH_VERTICES.md: Lemma 2, Theorem 4, Proposition 5, Theorems 11 to 13 and Proposition 14. Nobody has reviewed them. Compare the theorems of Borodin–Kostochka–Toft and of Haxell with the sources.
+B. Take the question in section 4 of that note: is every biplanar graph 8-colourable if its vertices of degree 10 or more are pairwise nonadjacent? A yes settles every case where H is 4-colourable. Start with a single such vertex. Also look for a counterexample. That is a nine-chromatic graph, so it is not the search that runs on my laptop.
+C. Exclude F inside G when there are exactly four high vertices. G then contains two such graphs that share at least four vertices (Theorem 6), and every vertex of degree 11 lies in a low K8 or in an irregular F (Theorem 7).
+D. Take five mutually adjacent high vertices, one of degree 15 or more. This is the smallest H that is not 4-colourable. Proposition 8 shows how four sets can leave one of them in place.
+E. If all that resists, take the low K8 with many edges to H. With eight high vertices, 186 graphs H are left (Theorem 11).
 
 Known dead ends:
 - Edge counting with "no K9" cannot prove even 10 colours (upper-bound/routes-to-nine/README.md).
-- Vertices of high degree that are 3-colourable among themselves are already settled. Do not redo that case.
+- H that is 3-colourable is already settled. So are C5[K3] on low vertices and the chain of four K4s. Do not redo them.
 - Removing three sets cannot settle four high vertices by itself: there is a biplanar graph with largest degree 19 where no choice works.
-- Removing four sets that contain all high vertices cannot get past the chain of four K4s.
+- Removing four sets that contain all high vertices gets no further than Theorem 13. It needs something new about F or about the K8.
 
 Rules:
 - Separate what is proved, computer-checked, imported, conditional and conjectured. Call nothing reviewed unless someone independent reviewed it.

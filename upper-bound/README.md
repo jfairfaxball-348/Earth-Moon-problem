@@ -21,7 +21,10 @@ New research records live in each agent's directory. Record only substantive mat
 
 **Current target:** [11 colours with vertices of degree 13 and above](NEXT_TARGET.md) (set 23 December 2026).
 
-**Latest results:** if a smallest graph needing 12 colours has at most six vertices of degree 13 or more, and no five of them are mutually adjacent, it [contains an irregular 8-critical graph with maximum degree 8](high-degree/FOUR_HIGH_VERTICES.md). Rabern conjectured in 2012 that there is no such graph. The vertices of degree 13 or more [need four colours among themselves](high-degree/README.md) (conditional on a preprint).
+**Latest results** (24 December 2026, not reviewed), for a smallest graph needing 12 colours. Call a vertex high if its degree is at least 13.
+- The high vertices [need four colours among themselves](high-degree/README.md) (conditional on a preprint).
+- If four colours are enough for them, the graph [contains an unknown 8-critical graph with maximum degree 8, or a K₈ of other vertices with at least 23 edges to high ones](high-degree/FOUR_HIGH_VERTICES.md#theorem-13). With at most seven high vertices the first holds.
+- With at most six, that 8-critical graph is irregular. Rabern conjectured in 2012 that there is no such graph.
 
 For a comparison of the routes 12 → 11 → 10 → 9 and a direct proof of 9, read [routes to nine](routes-to-nine/README.md) (23 December 2026).
 

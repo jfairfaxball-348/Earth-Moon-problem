@@ -12,31 +12,36 @@
 
 Under assumption 2, **maximum degree 12 is closed**: every biplanar graph with maximum degree at most 12 is 11-colourable ([derivation](delta-twelve/BK_PREPRINT.md)).
 
-**What remains is degree 13 and above.** Let G be a smallest biplanar graph that is not 11-colourable. Call a vertex high if its degree is at least 13 and low otherwise. Then:
+**What remains is degree 13 and above.** Let G be a smallest biplanar graph that is not 11-colourable. Call a vertex high if its degree is at least 13 and low otherwise. Let H be the graph on the high vertices. Then:
 - G is 12-critical, so every degree is at least 11;
 - Σ(12 − d(v)) ≥ 24, so at least 24 vertices have degree 11;
-- the high vertices cannot be coloured with three colours among themselves ([proof](high-degree/README.md), conditional on the preprint);
-- there are at least four high vertices. If there are four, they are mutually adjacent and one has degree at least 16. If there are exactly five, one has degree at least 15 ([second note](high-degree/FOUR_HIGH_VERTICES.md), conditional on the preprint);
-- **if there are at most six high vertices and no five of them are mutually adjacent, G contains an irregular 8-critical graph F with maximum degree 8** (same note, [Theorem 4](high-degree/FOUR_HIGH_VERTICES.md#theorem-4)). This does not use the preprint. The proof is by hand, except that six high vertices need two computer proofs.
+- H is not 3-colourable ([proof](high-degree/README.md), conditional on the preprint);
+- if H has exactly four vertices, they are mutually adjacent and one has degree at least 16. If H has exactly five, one has degree at least 15 ([second note](high-degree/FOUR_HIGH_VERTICES.md), conditional on the preprint);
+- **if H is 4-colourable, G contains one of two things** ([Theorem 13](high-degree/FOUR_HIGH_VERTICES.md#theorem-13), not using the preprint): an unknown 8-critical graph F, or a low K₈ that sends at least 23 edges to H. If H has at most seven vertices, there is always an F.
 
-**The unknown graph F.** "Irregular" means that its degrees are not all equal. It consists of low vertices of G and has at least 17 vertices. No such graph is known, and Rabern conjectured in 2012 that there is none ([arXiv:1209.3646](https://arxiv.org/abs/1209.3646), Conjecture 4.5). If he is right, G has five mutually adjacent high vertices or at least seven high vertices. So the case of four high vertices is reduced to a colouring question, but not settled.
+**The unknown graph F.** It is an 8-critical graph of low vertices with maximum degree 8, other than C₅[K₃]. It has at least 17 vertices. No such graph is known.
+- If H has at most six vertices, F is irregular: its degrees 7 and 8 both occur. Rabern conjectured in 2012 that there is no irregular one ([arXiv:1209.3646](https://arxiv.org/abs/1209.3646), Conjecture 4.5).
+- So if he is right, G has five mutually adjacent high vertices or at least seven high vertices.
+
+The case of four high vertices is therefore reduced to a colouring question, but not settled.
 
 ## Order of work
 
-1. **Exclude irregular F.** This would settle four high vertices for every degree, and also five and six unless five of them are mutually adjacent. Either prove Rabern's conjecture, or use where F sits in G:
-   - regular graphs, including Catlin's C₅[K₃], are already excluded, by a partition theorem of Borodin, Kostochka and Toft. So a new argument has to concern the vertices of degree 7 in F;
-   - a vertex with eight neighbours in F has exactly one neighbour in each of the four removed sets. It can change places with it, if that neighbour is low. For regular graphs such exchanges never return to where they started. For irregular ones they can return through a vertex of degree 7. This has not been worked out;
-   - [either two such graphs overlap, or K₁ ∨ F is biplanar](high-degree/FOUR_HIGH_VERTICES.md#cone-or-overlap), whatever three sets are removed first;
-   - with four high vertices, [every vertex of degree 11 lies in a low K₈ or in an irregular F](high-degree/FOUR_HIGH_VERTICES.md#theorem-5).
-
-   The preprint's result says nothing about F: it treats maximum degree 9 directly.
-2. **Five mutually adjacent high vertices**, one of degree at least 15. If one of them has degree 13 and there is no irregular F, its nine other neighbours are [adjacent to all five](high-degree/FOUR_HIGH_VERTICES.md#proposition-6).
-3. **Eight or more high vertices, 4-colourable among themselves.** The first case is two disjoint K₄s. There, one configuration defeats every choice of four sets: a [chain of four K₄s](high-degree/FOUR_HIGH_VERTICES.md#3-where-the-methods-stop), each joined to the next, with the high ones at the ends.
-4. **The general case.** Use the two planar layers, since high vertices can induce any biplanar graph as far as we know.
+1. **The question about large vertices.** Is every biplanar graph 8-colourable if its vertices of degree 10 or more are pairwise nonadjacent? A yes would show that [H is not 4-colourable](high-degree/FOUR_HIGH_VERTICES.md#proposition-14), however many high vertices there are.
+   - It is open even for a single such vertex. A counterexample of that kind has at least 18 vertices and contains an unknown 8-critical graph.
+   - A counterexample would close this route, so it is worth looking for one. Random searches on up to 20 vertices found none.
+2. **Exclude F inside G.** This would settle four high vertices for every degree, and up to seven if H is 4-colourable.
+   - C₅[K₃] is [excluded](high-degree/FOUR_HIGH_VERTICES.md#no-low-catlin-graph) for any number of high vertices. Other regular graphs are excluded only for at most six.
+   - A vertex with eight neighbours in F has exactly one neighbour in each of the four removed sets. It can change places with it, if that neighbour is low. For regular graphs such exchanges never return to where they started. For irregular ones they can return through a vertex of degree 7. This has not been worked out.
+   - With at most four high vertices, G contains [two such graphs that share at least four vertices](high-degree/FOUR_HIGH_VERTICES.md#theorem-6), and [every vertex of degree 11 lies in a low K₈ or in an irregular F](high-degree/FOUR_HIGH_VERTICES.md#theorem-7).
+   - The preprint's result says nothing about F: it treats maximum degree 9 directly.
+3. **Five mutually adjacent high vertices**, one of degree at least 15. This is the smallest case where H is not 4-colourable. If one of them has degree 13 and there is no irregular F, its nine other neighbours are [adjacent to all five](high-degree/FOUR_HIGH_VERTICES.md#proposition-8).
+4. **The low K₈ with many edges to H.** The smallest case has eight high vertices. There each vertex of the K₈ has neighbours of all four colours in every 4-colouring of H ([Theorem 11](high-degree/FOUR_HIGH_VERTICES.md#theorem-11)). Two disjoint K₄s with at most one edge between them are settled, and 186 graphs H are left. In general, [a set that contains ℓ given vertices](high-degree/FOUR_HIGH_VERTICES.md#theorem-12) needs to miss at most 2(ℓ − 1) of the low K₈s.
+5. **H that is not 4-colourable, in general.** Nothing is known beyond item 3. Use the two planar layers, since H can be any biplanar graph as far as we know.
 
 **Do not expect three sets to finish the case of four high vertices.** On a biplanar graph with 30 vertices and largest degree 19, no choice of three sets works ([example](high-degree/FOUR_HIGH_VERTICES.md#3-where-the-methods-stop)).
 
-**Stop and rethink if** a 12-chromatic K₉-free graph with e(S) ≤ 6|S| − 12 for every S turns up (counting alone then cannot prove 11), if an irregular 8-critical graph with maximum degree 8 is found (item 1 then needs planarity), or if the preprint is withdrawn or found wrong.
+**Stop and rethink if** a 12-chromatic K₉-free graph with e(S) ≤ 6|S| − 12 for every S turns up (counting alone then cannot prove 11), if an unknown 8-critical graph with maximum degree 8 is found (items 1 and 2 then need planarity), or if the preprint is withdrawn or found wrong.
 
 ## Set aside: the earlier plan for maximum degree 12
 
@@ -77,7 +82,7 @@ Read from the stated hypotheses, not re-proved.
 | Result | Allows vertices of degree 13 or more? |
 | --- | --- |
 | [Separator inequality](mixed-cuts/NOTE.md), [nine-neighbour property](eight-colours/README.md), [reachable excess](eight-colours/REACHABLE.md) | Yes |
-| [Independent choice from disjoint K₈s](agent-4/FIRST_STAGE_K8_HITTING.md) | Yes |
+| [Independent choice from disjoint K₈s](agent-4/FIRST_STAGE_K8_HITTING.md), also [with several given vertices](high-degree/FOUR_HIGH_VERTICES.md#theorem-12) | Yes |
 | Charge counts of agents 2, 3 and 4 written in terms of D and Q | Yes, with high degrees priced in |
 | [Degree excess](eight-colours/EXCESS.md) | Two of degree 13, or one of degree 14 |
 | [Selection by a matching or star](eight-colours/WEIGHTS.md) | Degree 13 only, under conditions |
