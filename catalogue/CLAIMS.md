@@ -1142,6 +1142,12 @@ Theorems 4, 11 and 13 of the same note, unreviewed, not using SRC-0075. They res
 
 ## CLM-0177 — PROGRAMME_PROVED (conditional on an open question)
 
-If every biplanar graph whose vertices of degree at least 10 are pairwise nonadjacent is 8-colourable, then in every 12-chromatic biplanar graph the vertices of degree at least 13 induce a graph that is not 4-colourable. The assumption holds for graphs on at most 16 vertices. A counterexample with only one vertex of degree at least 10 has at least 18 vertices and contains an unknown 8-critical graph in the sense of CLM-0176. K2 v C5[3,2,3,3,2] is biplanar and needs nine colours, so the word nonadjacent cannot be dropped.
+If every biplanar graph with at most one vertex of degree at least 10 is 8-colourable, then in every 12-chromatic biplanar graph the vertices of degree at least 13 are not 3-colourable among themselves after deleting any one of them. A counterexample to the assumption has at least 18 vertices and contains an unknown 8-critical graph in the sense of CLM-0176.
 
-Proposition 14 and section 4 of the same note, unreviewed. A random search on 17 to 20 vertices found no counterexample (search_large.cpp), which proves nothing. The bounds 9<=chi_2<=12 do not change.
+Proposition 15 of upper-bound/high-degree/FOUR_HIGH_VERTICES.md, unreviewed. Until 25 December 2026 this claim also had a version for several pairwise nonadjacent vertices of degree at least 10. Its assumption is false (CLM-0178). The bounds 9<=chi_2<=12 do not change.
+
+## CLM-0178 — PROGRAMME_PROVED (computer-checked)
+
+There is a biplanar graph with 23 vertices and 106 edges that needs nine colours and has only two vertices of degree at least 10, which are not adjacent. Every such graph has at least 17 vertices.
+
+Proposition 14 of the same note, unreviewed. It is K2 v C5[3,2,3,3,2] with two edges replaced through a K8 that passes on a colour. check_limits.py checks the two layers and the steps of the proof.

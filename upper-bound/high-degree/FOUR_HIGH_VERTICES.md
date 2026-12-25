@@ -28,7 +28,7 @@ So four high vertices are not settled. They are reduced to a conjecture about co
 
 **Any number of high vertices.** If they are 4-colourable among themselves, two obstacles are left ([Theorem 13](#theorem-13)): an unknown 8-critical graph, and a K₈ of low vertices that sends more than half of its outside edges to high vertices.
 
-**A question that would settle much more.** Suppose that every biplanar graph is 8-colourable if its vertices of degree 10 or more are pairwise nonadjacent. Then the high vertices of G are not 4-colourable among themselves, however many there are. See [section 4](#4-a-question-that-would-settle-the-4-colourable-case).
+**A shortcut that fails.** If H is 4-colourable, three maximal sets can be removed so that all remaining vertices of degree 10 or more are pairwise nonadjacent. That does not give an 8-colouring of the rest: [Proposition 14](#proposition-14) is a biplanar graph on 23 vertices where it fails.
 
 ## 1. Removing three sets
 
@@ -340,29 +340,39 @@ The two biplanar graphs need only eight colours. They show that a proof with thr
   - One low K₈ alone defeats every choice of four sets if each of its vertices has neighbours of all four colours in every 4-colouring of H. By Theorem 11 this is the only new obstruction when H is 4-colourable.
   - If H is two disjoint K₄s with at most one edge between them, such a K₈ is the middle of a chain, which Theorem 10 excludes. If H has more edges there are many other possibilities, and we have not worked through them.
 
-## 4. A question that would settle the 4-colourable case
-
 <a id="proposition-14"></a>
-> **Proposition 14.** Let G be a 12-chromatic biplanar graph, and H the set of its vertices of degree at least 13.
->
-> (a) Suppose that every biplanar graph whose vertices of degree at least 10 are pairwise nonadjacent is 8-colourable. Then H is not 4-colourable.
->
-> (b) Suppose that every biplanar graph with at most one vertex of degree at least 10 is 8-colourable. Then H − w is not 3-colourable for any vertex w. So H has at least five vertices, and if it has five or six, five of them are mutually adjacent.
+## 4. Degrees alone are not enough
 
-*Proof.* Take a 4-colouring of H, in (b) one that uses its fourth colour only on w. Remove three independent sets, one after another, each maximal in what is left and containing what is left of one of the first three colour classes. Every remaining vertex of degree at most 12 in G now has degree at most 9. The other remaining vertices have the fourth colour, so they are pairwise nonadjacent. By assumption the rest is 8-colourable, and G is 11-colourable. ∎
+Remove three maximal independent sets that contain three colour classes of a 4-colourable H. In the rest, every vertex of degree 10 or more has the fourth colour, so these vertices are pairwise nonadjacent. If that were enough for eight colours, the 4-colourable case would be settled. It is not enough.
 
-Both assumptions contain (BK9) for biplanar graphs, which is the case with no vertex of degree 10 or more. We do not know whether they hold.
+> **Proposition 14.** Some biplanar graph with 23 vertices needs nine colours, although it has only two vertices of degree at least 10 and these are not adjacent.
+
+*Proof.* A K₈ can pass on a colour. Let b be a vertex and Q a K₈ with vertices q₁, …, q₇ and y, and join b to q₁, …, q₇. In an 8-colouring Q shows all eight colours, and no q_i has the colour of b. So y has the colour of b.
+
+K₂ ∨ C₅[3,2,3,3,2] has 15 vertices and needs nine colours. The five-cycle has its vertices replaced by cliques of these sizes. The two vertices b and v of K₂ have degree 14, all others at most 9. Let a be a third vertex. Add Q, joined to b as above, and replace the edges bv and ba by yv and ya. In an 8-colouring of the new graph y and b would have the same colour. This would be an 8-colouring of the old graph, which has none. Now b has degree 19, v has degree 14, y has degree 9, and b and v are not adjacent.
+
+[check_limits.py](check_limits.py) has the two planar layers, with 59 and 47 edges, and checks each step. ∎
+
+So the sets have to be chosen with care. In the example, y is the only vertex of Q that is not adjacent to b, and y is adjacent to v. So no independent set that contains b and v meets Q. This is a small version of the K₈ in Theorem 13, which is why that K₈ cannot be ignored.
+
+**One large vertex.** With one vertex of degree 10 or more the question is open.
+
+> **Proposition 15.** Suppose that every biplanar graph with at most one vertex of degree at least 10 is 8-colourable. Let H be the set of vertices of degree at least 13 in a 12-chromatic biplanar graph. Then H − w is not 3-colourable for any vertex w. So H has at least five vertices, and if it has five or six, five of them are mutually adjacent.
+
+*Proof.* Otherwise remove three independent sets, one after another, each maximal in what is left and containing what is left of one of the three colour classes of H − w. Every remaining vertex other than w has degree at most 9. By assumption the rest is 8-colourable, so the whole graph is 11-colourable. ∎
+
+The assumption contains (BK9) for biplanar graphs, which is the case with no vertex of degree 10 or more.
 
 | Weaker condition | 8-colourable? |
 | --- | --- |
 | One vertex of degree at least 10, but not biplanar | No: K₁ ∨ C₅[K₃] has one vertex of degree 15, all others have degree 9, and there is no K₉ |
-| Biplanar, two *adjacent* vertices of degree at least 10 | No: K₂ ∨ C₅[3,2,3,3,2], with 15 vertices. The five-cycle has its vertices replaced by cliques of these sizes. The two vertices of K₂ have degree 14 and all others at most 9 ([check_limits.py](check_limits.py)) |
+| Biplanar, two *adjacent* vertices of degree at least 10 | No: K₂ ∨ C₅[3,2,3,3,2], with 15 vertices |
+| Biplanar, two *nonadjacent* vertices of degree at least 10 | No: Proposition 14, with 23 vertices |
 
-- **Small graphs.** Both assumptions hold for graphs with at most 16 vertices. Suppose R is a 9-critical counterexample. By Gallai's theorem it is a join of a p-critical graph R₁ and a q-critical graph R₂ with p + q = 9. The vertices of degree at least 10 lie in one part, say R₁. So a vertex of R₂ has degree at most 9, and |R₁| ≤ 9 − (q − 1) = p + 1. There is no p-critical graph on p + 1 vertices, so R₁ = K_p. If R₁ has no vertex of degree 10 or more, then R₂ is complete for the same reason, and R = K₉. Otherwise all vertices of R₁ have the same degree n − 1, so p = 1. Then R₂ is 8-critical with at most 15 vertices and maximum degree at most 8. By the [order of F](#order-of-f) it is K₈ or C₅[K₃]. But neither K₉ nor K₁ ∨ C₅[K₃] is biplanar.
-- **A counterexample to (b) contains an unknown 8-critical graph,** so it has at least 18 vertices. Let R be a smallest one, and w its vertex of degree at least 10.
+- **Small graphs.** A biplanar graph with at most 16 vertices is 8-colourable if its vertices of degree at least 10 are pairwise nonadjacent. So the smallest example for Proposition 14 has between 17 and 23 vertices. (A [random search](search_large.cpp) on 17 to 20 vertices found none.) Suppose R is a 9-critical counterexample. By Gallai's theorem it is a join of a p-critical graph R₁ and a q-critical graph R₂ with p + q = 9. The vertices of degree at least 10 lie in one part, say R₁. So a vertex of R₂ has degree at most 9, and |R₁| ≤ 9 − (q − 1) = p + 1. There is no p-critical graph on p + 1 vertices, so R₁ = K_p. If R₁ has no vertex of degree 10 or more, then R₂ is complete for the same reason, and R = K₉. Otherwise all vertices of R₁ have the same degree n − 1, so p = 1. Then R₂ is 8-critical with at most 15 vertices and maximum degree at most 8. By the [order of F](#order-of-f) it is K₈ or C₅[K₃]. But neither K₉ nor K₁ ∨ C₅[K₃] is biplanar.
+- **A counterexample with one large vertex contains an unknown 8-critical graph,** so it has at least 18 vertices. Let R be a smallest one, and w its vertex of degree at least 10.
   - Two K₈s without w that meet share seven vertices, or six vertices with no neighbours outside the two. So the K₈-hitting proof gives an independent set that contains w and meets every K₈ of R. Extend it to a maximal independent set I. Then R − I has maximum degree at most 8 and no K₈, and it needs eight colours. So it contains an 8-critical graph F with maximum degree 8.
   - F is not C₅[K₃]. Otherwise each vertex of F has exactly one neighbour outside F, and the proof of Proposition 5 applies with 8 colours. The identification step raises no degree here, so the smaller graph again has at most one vertex of degree 10 or more.
-- **A counterexample to (a)** may look different, since a K₈ can have all its vertices joined to vertices of large degree. A random search on 17 to 20 vertices ([search_large.cpp](search_large.cpp)) found none. The same search does find K₂ ∨ C₅[3,2,3,3,2] when the large vertices may be adjacent. The repository contains five nine-chromatic graphs whose vertices of degree at least 10 are pairwise nonadjacent. For each of them we found a split with one edge left over, but none without.
 
 ## 5. What is left
 
@@ -374,7 +384,7 @@ Both assumptions contain (BK9) for biplanar graphs, which is the case with no ve
    The [preprint](../delta-twelve/BK_PREPRINT.md) treats maximum degree 9 directly, and its result says nothing about F.
 2. **Five mutually adjacent high vertices**, at least one of degree 15 or more.
 3. **Seven or more high vertices.** If H is 4-colourable, [Theorem 13](#theorem-13) leaves two possibilities: an unknown graph, which may now be regular, and a low K₈ that sends at least 23 edges to H. For eight high vertices the K₈ sends at least 32 ([Theorem 11](#theorem-11)). [Theorem 12](#theorem-12) shows that only few K₈s can be in the way.
-4. **The question in section 4**, for one vertex of degree 10 or more and then for several.
+4. **One large vertex.** Is every biplanar graph with at most one vertex of degree 10 or more 8-colourable? A counterexample contains an unknown 8-critical graph ([section 4](#proposition-14)), so this question is close to item 1.
 
 If there are exactly four high vertices, Propositions 1 and 2 also give Σ(d − 12) ≥ 10 over them, so G has at least 34 vertices of degree 11.
 

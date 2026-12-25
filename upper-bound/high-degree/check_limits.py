@@ -19,7 +19,9 @@ vertex v outside it. It is enough to test maximal independent sets, as larger se
 4. K2 v C5[3,2,3,3,2], a five-cycle with its vertices replaced by cliques of these sizes and two more
    vertices joined to everything, is biplanar and needs nine colours. The two extra vertices have
    degree 14, and all others have degree at most 9.
-5. None of the 8-critical graphs with a K7 on 15 vertices (at most 60 edges) or 16 vertices (at most
+5. A biplanar graph on 23 vertices that needs nine colours, although its vertices of degree at least 10 are
+   not adjacent.  It comes from example 4: a K8 takes over two edges of one of the two extra vertices.
+6. None of the 8-critical graphs with a K7 on 15 vertices (at most 60 edges) or 16 vertices (at most
    64 edges) listed in validation/lower-bound/m1-below-19 has maximum degree at most 8.
 """
 
@@ -204,6 +206,30 @@ def two_large_vertices():
           f"two vertices of degree 14, all others at most 9")
 
 
+CLONE = """0-2 0-3 0-4 0-6 0-7 0-8 0-9 0-10 0-11 0-12 0-13 0-14 0-15 0-17 0-19 1-4 1-11 1-13 1-14 2-3 2-13 3-13 3-14
+4-13 5-6 5-7 5-8 5-9 6-8 6-9 7-8 7-9 7-11 9-10 9-11 10-11 10-12 10-14 11-14 12-14 13-14 15-17 15-18 15-19 15-21
+15-22 16-17 16-21 16-22 17-19 17-20 17-21 17-22 18-19 18-21 19-20 19-21 20-21 21-22
+| 0-16 0-18 0-20 0-21 1-2 1-3 1-5 1-6 1-7 1-8 1-9 1-10 1-12 1-22 2-4 2-5 2-6 2-14 3-4 3-5 3-6 4-5 4-6 4-14 5-22 6-7
+7-10 7-12 8-9 8-10 8-11 8-12 9-12 10-13 11-12 11-13 12-13 15-16 15-20 16-18 16-19 16-20 17-18 18-20 18-22 19-22
+20-22"""
+
+
+def nonadjacent_large_vertices():
+    layers = read_layers(CLONE)
+    edges, old = sorted(layers[0] + layers[1]), read_layers(TWO_LARGE)
+    b, v, a, q, y = 0, 1, 5, range(15, 22), 22
+    near = neighbourhoods(23, edges)
+    degree = [x.bit_count() for x in near]
+    assert degree[:2] == [19, 14] and max(degree[2:]) == 9 and (b, v) not in edges
+    # The K8 on q and y uses all eight colours, and b is joined to all of it except y. So y has the colour of b.
+    assert all(e in edges for e in itertools.combinations([*q, y], 2)) and all((b, x) in edges for x in q)
+    # So an 8-colouring would colour the graph in which y is identified with b. That contains example 4.
+    merged = {tuple(sorted(b if x == y else x for x in e)) for e in edges if not set(e) & set(q)}
+    assert merged == set(old[0] + old[1]) and near[y].bit_count() == 9 and near[y] >> v & near[y] >> a & 1
+    print(f"5. 23 vertices, {len(edges)} edges, {planar(layers)}, needs nine colours; two nonadjacent vertices of degrees "
+          f"19 and 14, all others at most 9")
+
+
 def small_critical_graphs():
     folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "validation", "lower-bound",
                           "m1-below-19", "one-missing-edge")
@@ -219,7 +245,7 @@ def small_critical_graphs():
             lowest = min(lowest, max(near.bit_count() for near in neighbourhoods(n, edges)))
         assert len(graphs) == count and lowest >= 9
         out.append(f"{count} graphs on {n} vertices, maximum degree at least {lowest}")
-    print("5. listed 8-critical graphs with a K7: " + "; ".join(out))
+    print("6. listed 8-critical graphs with a K7: " + "; ".join(out))
 
 
 if __name__ == "__main__":
@@ -227,4 +253,5 @@ if __name__ == "__main__":
     small_example()
     chain_example()
     two_large_vertices()
+    nonadjacent_large_vertices()
     small_critical_graphs()

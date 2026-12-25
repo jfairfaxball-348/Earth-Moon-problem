@@ -1,6 +1,6 @@
 # Current target: 11 colours
 
-*Set 23 December 2026, updated 24 December. To start a session, use the [next-session prompt](NEXT_SESSION_PROMPT.md). This replaces the October prompt in [authoritative/](../authoritative/README.md), which was for a lower-bound search and is only a historical record.*
+*Set 23 December 2026, updated 25 December. To start a session, use the [next-session prompt](NEXT_SESSION_PROMPT.md). This replaces the October prompt in [authoritative/](../authoritative/README.md), which was for a lower-bound search and is only a historical record.*
 
 **Goal.** Prove that every biplanar graph is 11-colourable. See [routes to nine](routes-to-nine/README.md) for why. A proof of 11 would not lead on to 10 or 9 by the same method.
 
@@ -27,21 +27,20 @@ The case of four high vertices is therefore reduced to a colouring question, but
 
 ## Order of work
 
-1. **The question about large vertices.** Is every biplanar graph 8-colourable if its vertices of degree 10 or more are pairwise nonadjacent? A yes would show that [H is not 4-colourable](high-degree/FOUR_HIGH_VERTICES.md#proposition-14), however many high vertices there are.
-   - It is open even for a single such vertex. A counterexample of that kind has at least 18 vertices and contains an unknown 8-critical graph.
-   - A counterexample would close this route, so it is worth looking for one. Random searches on up to 20 vertices found none.
-2. **Exclude F inside G.** This would settle four high vertices for every degree, and up to seven if H is 4-colourable.
+1. **Exclude F inside G.** This would settle four high vertices for every degree, and up to seven if H is 4-colourable.
    - C₅[K₃] is [excluded](high-degree/FOUR_HIGH_VERTICES.md#no-low-catlin-graph) for any number of high vertices. Other regular graphs are excluded only for at most six.
    - A vertex with eight neighbours in F has exactly one neighbour in each of the four removed sets. It can change places with it, if that neighbour is low. For regular graphs such exchanges never return to where they started. For irregular ones they can return through a vertex of degree 7. This has not been worked out.
    - With at most four high vertices, G contains [two such graphs that share at least four vertices](high-degree/FOUR_HIGH_VERTICES.md#theorem-6), and [every vertex of degree 11 lies in a low K₈ or in an irregular F](high-degree/FOUR_HIGH_VERTICES.md#theorem-7).
    - The preprint's result says nothing about F: it treats maximum degree 9 directly.
+2. **The low K₈ with many edges to H.** The smallest case has eight high vertices. There each vertex of the K₈ has neighbours of all four colours in every 4-colouring of H ([Theorem 11](high-degree/FOUR_HIGH_VERTICES.md#theorem-11)). Two disjoint K₄s with at most one edge between them are settled, and 186 graphs H are left. In general, [a set that contains ℓ given vertices](high-degree/FOUR_HIGH_VERTICES.md#theorem-12) needs to miss at most 2(ℓ − 1) of the low K₈s.
 3. **Five mutually adjacent high vertices**, one of degree at least 15. This is the smallest case where H is not 4-colourable. If one of them has degree 13 and there is no irregular F, its nine other neighbours are [adjacent to all five](high-degree/FOUR_HIGH_VERTICES.md#proposition-8).
-4. **The low K₈ with many edges to H.** The smallest case has eight high vertices. There each vertex of the K₈ has neighbours of all four colours in every 4-colouring of H ([Theorem 11](high-degree/FOUR_HIGH_VERTICES.md#theorem-11)). Two disjoint K₄s with at most one edge between them are settled, and 186 graphs H are left. In general, [a set that contains ℓ given vertices](high-degree/FOUR_HIGH_VERTICES.md#theorem-12) needs to miss at most 2(ℓ − 1) of the low K₈s.
-5. **H that is not 4-colourable, in general.** Nothing is known beyond item 3. Use the two planar layers, since H can be any biplanar graph as far as we know.
+4. **H that is not 4-colourable, in general.** Nothing is known beyond item 3. Use the two planar layers, since H can be any biplanar graph as far as we know.
+
+**Answered on 25 December: no.** The question whether every biplanar graph is 8-colourable if its vertices of degree 10 or more are pairwise nonadjacent stood first on this list. A graph with [23 vertices](high-degree/FOUR_HIGH_VERTICES.md#proposition-14) shows that it is not. So the removed sets must be chosen with care, and the low K₈ of item 2 cannot be avoided. With only one such vertex the question is open, but a counterexample contains an unknown F.
 
 **Do not expect three sets to finish the case of four high vertices.** On a biplanar graph with 30 vertices and largest degree 19, no choice of three sets works ([example](high-degree/FOUR_HIGH_VERTICES.md#3-where-the-methods-stop)).
 
-**Stop and rethink if** a 12-chromatic K₉-free graph with e(S) ≤ 6|S| − 12 for every S turns up (counting alone then cannot prove 11), if an unknown 8-critical graph with maximum degree 8 is found (items 1 and 2 then need planarity), or if the preprint is withdrawn or found wrong.
+**Stop and rethink if** a 12-chromatic K₉-free graph with e(S) ≤ 6|S| − 12 for every S turns up (counting alone then cannot prove 11), if an unknown 8-critical graph with maximum degree 8 is found (item 1 then needs planarity), or if the preprint is withdrawn or found wrong.
 
 ## Set aside: the earlier plan for maximum degree 12
 
