@@ -1,4 +1,4 @@
-"""Theorems 17 and 18 of FOUR_HIGH_VERTICES.md: at most eight high vertices, and five mutually adjacent ones.
+"""Theorems 17 and 18 of FOUR_HIGH_VERTICES.md: at most nine high vertices, and five mutually adjacent ones.
 
     python3 check_five.py
 
@@ -20,32 +20,34 @@ from fractions import Fraction
 def few_high_vertices():
     """n: vertices of F, h and e: vertices and edges of H, which has chromatic number 4 and so at least six edges.
     In each condition the left side grows faster with n or N than the right side.  So the smallest order is enough."""
-    def regular(n, h, e, classes):              # all vertices of F but one have a neighbour in each of the classes
-        return 4 * n + classes * (n - 1) + e <= 6 * (n + h) - 12
+    def regular(n, h, e, classes, exits):        # n vertices in regular graphs F, and all but some of them, the exits,
+        return 4 * n + classes * (n - exits) + e <= 6 * (n + h) - 12      # have a neighbour in each of the classes
 
-    def disjoint(N, m, h, e):                   # m critical graphs with N vertices and at most 10(m - 1) open pairs
+    def disjoint(N, m, h, e):                    # m critical graphs with N vertices and at most 10(m - 1) open pairs
         return Fraction(27 * N - 20 * m, 7) + 4 * N - 10 * (m - 1) + e <= 6 * (N + h) - 12
+
+    def three_classes(edges, h):                 # fewest vertices in three classes of a 4-colouring; 0, 1, 2, 3 are a K4
+        return min(h - max((0, 1, 2, 3, *rest).count(c) for c in range(4))
+                   for rest in itertools.product(range(4), repeat=h - 4)
+                   if all((0, 1, 2, 3, *rest)[u] != (0, 1, 2, 3, *rest)[v] for u, v in edges))
     left_a, left_b = set(), set()
     for h in range(4, 40):
         for e in range(6, 6 * h - 11):
-            if regular(17, h, e, 4):
-                left_a.add((h, e))
+            left_a |= {(h, e, k) for k in (1, 2) if regular(17 * k, h, e, 4, 0 if k == 1 else 2)}
             left_b |= {(h, e, m) for m in range(1, 2 * h) if disjoint(17 * m, m, h, e)}
-    assert min(h for h, _ in left_a) == 8 and all(e <= 6 * h - 42 for h, e in left_a)
-    assert {x for x in left_a if x[0] == 8} == {(8, 6)}
+    # (a): one F without exits, or two with one exit each
+    assert all(e <= 6 * h - 46 for h, e, _ in left_a)
+    assert {x for x in left_a if x[0] <= 9} == {(9, 6, 1), (9, 7, 1), (9, 8, 1)}
+    new = [e for e in itertools.combinations(range(9), 2) if e[1] > 3]
+    assert max(three_classes(two, 9) for two in itertools.combinations(new, 2)) <= 5
+    assert not regular(17, 5, 3, 3, 0)
+    # (b): all vertices have a neighbour in each class if m = 1
     assert all(e < 6 * h - 40 for h, e, _ in left_b)
     assert {x for x in left_b if x[0] <= 8} == {(8, 6, 1), (8, 7, 1)}
-    # these cases: K4 with four more vertices and at most one more edge
-    k4 = list(itertools.combinations(range(4), 2))
-    for extra in [()] + [(e,) for e in itertools.combinations(range(8), 2) if e not in k4]:
-        size = 8
-        for rest in itertools.product(range(4), repeat=4):
-            colour = (0, 1, 2, 3) + rest
-            if all(colour[u] != colour[v] for u, v in extra):
-                size = min(size, 8 - max(colour.count(c) for c in range(4)))
-        assert size == 3 if not extra else size <= 4                       # vertices in the three smallest classes
-    assert not regular(17, 3, 3, 3) and Fraction(27 * 17 - 20, 7) + 3 * 17 + 3 > 6 * (17 + 4) - 12
-    print("Theorem 17: the counts exclude h <= 8, and at least 6h - 41 edges in (a), 6h - 40 in (b)")
+    new = [e for e in itertools.combinations(range(8), 2) if e[1] > 3]
+    assert max(three_classes([one], 8) for one in new) <= 4
+    assert Fraction(27 * 17 - 20, 7) + 3 * 17 + 3 > 6 * (17 + 4) - 12
+    print("Theorem 17: the counts exclude h <= 9 and at least 6h - 45 edges in (a), h <= 8 and at least 6h - 40 in (b)")
 
 
 def numbers():

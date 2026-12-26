@@ -14,7 +14,8 @@ Throughout, G is a biplanar graph that needs 12 colours and has as few vertices 
 | --- | --- | --- |
 | *no assumption on H* | G has no K₈ of low vertices | [Theorem 16](#theorem-16) |
 | **H is 4-colourable** | **G contains an unknown low 8-critical graph** | [Corollary](#theorem-16) |
-| H is 4-colourable and has at most eight vertices | G contains an irregular one, and it contains two different unknown ones that share at least three vertices | [Theorem 17](#theorem-17) |
+| H is 4-colourable and has at most nine vertices | G contains an irregular one | [Theorem 17](#theorem-17) |
+| H is 4-colourable and has at most eight vertices | G contains two different unknown ones that share at least three vertices | [Theorem 17](#theorem-17) |
 | \|H\| ≤ 4 | every vertex of degree 11 lies in an irregular one | [Theorem 17](#theorem-17) |
 | \|H\| = 5, all mutually adjacent | for each w in H, G contains two different 8-critical graphs that share at least three vertices. They contain no high vertex except perhaps w, and one of them has a low vertex of degree 8 | [Theorem 18](#theorem-18) |
 
@@ -34,7 +35,7 @@ Throughout, G is a biplanar graph that needs 12 colours and has as few vertices 
 
 **Why this matters.** Take the G with as many edges as possible. If four independent sets contain all high vertices, the rest needs eight colours, and its maximum degree is at most 8 if the sets are maximal. Only two 8-critical graphs with maximum degree at most 8 are known, K₈ and C₅[K₃], and G has neither on low vertices.
 - If there are no others, H is not 4-colourable.
-- [Rabern conjectured in 2012](https://arxiv.org/abs/1209.3646) (Conjecture 4.5) that no irregular one exists. If he is right, then H is not 4-colourable or has at least nine vertices.
+- [Rabern conjectured in 2012](https://arxiv.org/abs/1209.3646) (Conjecture 4.5) that no irregular one exists. If he is right, then H is not 4-colourable or has at least ten vertices.
 
 So the case of a 4-colourable H, however large, is not settled. It is reduced to a question about colouring that does not mention planarity.
 
@@ -407,7 +408,7 @@ The [proof](no-low-k8/README.md) deletes a K₈ of low vertices and draws new ed
 ### Theorem 17: few high vertices
 
 > **Theorem 17** (computer-assisted, through Theorem 16). Let H be 4-colourable with h vertices.
-> - (a) Take any 4-colouring of H, with classes A₁, …, A₄. Then G contains an irregular low 8-critical graph with maximum degree 8, or a regular one, F, in which every vertex except at most one has exactly four neighbours outside F, one in each A_j. If h ≤ 8, or if H has at least 6h − 41 edges, there is an irregular one.
+> - (a) Take any 4-colouring of H, with classes A₁, …, A₄. Then G contains an irregular low 8-critical graph with maximum degree 8; or a regular one in which every vertex has four high neighbours, one in each A_j; or two disjoint regular ones in which all vertices but one have this property. If h ≤ 9, or if H has at least 6h − 45 edges, there is an irregular one.
 > - (b) If h ≤ 8, or if H has at least 6h − 40 edges, G contains two different unknown low 8-critical graphs that share at least three vertices.
 > - (c) If h ≤ 4, every vertex of degree 11 has degree 7 in some irregular low 8-critical graph with maximum degree 8.
 
@@ -421,9 +422,13 @@ Take disjoint independent sets I₁, …, I₄ with A_j ⊂ I_j and a set V₀ o
    - *u_{k+1} is not v_i.* The vertices that came in after step i are u_{i+1}, …, u_k. By induction v_k is none of them, so it was in R_i, but not in the component F_i. So v_k is not adjacent to v_i. But it is adjacent to u_{k+1}.
    - *u_{k+1} has no neighbour in F_i − v_i.* Otherwise F_{k+1} = F_i − v_i + u_{k+1}, because F_{k+1} − u_{k+1} is connected and F_i − v_i is a component of G[R_k − v_k]. By the degrees, u_{k+1} is adjacent to all eight neighbours of v_i in F_i. But at step i it was a low vertex outside F_i. This contradicts 3.
    - By 3, u_{k+1} has no neighbour in F_k − v_k either. So the claim holds for k + 1.
-5. *The end.* All the sets F_i − v_i are disjoint, so the sequence ends. It ends with a place F in which no vertex, except perhaps the last one that came in, has a low neighbour outside F. All others have four high neighbours, one in each A_j.
+5. *The ends.* All the sets F_i − v_i are disjoint, so the sequence ends, with some place F. No vertex of F, except perhaps the last one that came in, has a low neighbour outside F. All others have four high neighbours, one in each A_j. If the last one, u, does have a low neighbour outside F, start again from this choice and move u out first. The new sequence ends with a second place, which is disjoint from F.
 
-It remains to exclude such an F in the cases listed. Let n be its order. By Proposition 5, F is not C₅[K₃], so n ≥ 17. F has 4n edges, and at least n − 1 edges go to each A_j. If H is 3-colourable, we can take A₄ empty, a contradiction. So let H have chromatic number 4. Counting the edges on F ∪ H gives 4n + 4(n − 1) + e(H) ≤ 6(n + h) − 12. So e(H) ≤ 6h − 8 − 2n ≤ 6h − 42. As e(H) ≥ 6, this leaves h ≥ 8, and for h = 8 only the case that H is a K₄ and four more vertices without edges. Then choose the colouring in which three classes are single vertices. The edges on F and these three vertices give 4n + 3(n − 1) + 3 ≤ 6(n + 3) − 12, so n ≤ 6, a contradiction.
+It remains to exclude the regular graphs in the cases listed. By Proposition 5 such an F is not C₅[K₃], so it has n ≥ 17 vertices and 4n edges. If H is 3-colourable, we can take A₄ empty, a contradiction. So let H have chromatic number 4, and so at least six edges.
+- One F, with four high neighbours at every vertex: the edges on F ∪ H give 8n + e(H) ≤ 6(n + h) − 12, so e(H) ≤ 6h − 46.
+- Two, with n and n′ vertices: 8(n + n′ − 1) + e(H) ≤ 6(n + n′ + h) − 12, so e(H) ≤ 6h − 72.
+
+So H has at most 6h − 46 edges, and h ≥ 9. If h = 9, there is one F, and H has at most eight edges. The only 4-critical graph with so few edges is K₄. So H is a K₄ and five more vertices, with at most two more edges, and three of the five are on no edge. Give these three the colour of one vertex of the K₄. Then the other three classes have at most five vertices together, with at least three edges between them. The edges on F and these three classes give 4n + 3n + 3 ≤ 6(n + 5) − 12, so n ≤ 15, a contradiction.
 
 *Proof of (b).* Let 𝓕 be the set of all induced low 8-critical subgraphs of G with maximum degree 8. Suppose that no two of them share a vertex. Fix a colouring of H with classes A₁, …, A₄, where A₄ is empty if H is 3-colourable. If h = 8 and H has at most seven edges but is not 3-colourable, then H is a K₄ with at most one more edge and with isolated vertices. In this case choose a colouring in which three classes have together at most four vertices. As before, a pair (v, j) is open if v is a vertex of a member of 𝓕 and has no neighbour in A_j. Two open pairs (v, j) and (v′, j) conflict if v and v′ are adjacent and lie in different members. A vertex has at least 7 neighbours in its own member, so an open pair has at most five conflicts.
 - *There is no choice of one open pair from every member without conflicts.* Otherwise add v to A_j for every chosen pair (v, j), and enlarge the four sets to maximal independent sets. The rest contains no member of 𝓕, no K₈ and no high vertex, and has maximum degree at most 8. So it is 7-colourable, and G is 11-colourable.
@@ -482,7 +487,7 @@ F₁ need not be unknown. For example, K₁ ∨ C₅[3,2,3,3,2] is 8-critical, w
 
 ## 6. What is left
 
-1. **Unknown 8-critical graphs.** To settle every 4-colourable H, it is enough to show that G contains no unknown 8-critical graph F of low vertices. For at most eight high vertices it is enough to exclude irregular ones, and this would follow from Rabern's conjecture. For more, a regular one is also possible, but then all its vertices except at most one have [four high neighbours](#theorem-17). What we know about F and its place in G:
+1. **Unknown 8-critical graphs.** To settle every 4-colourable H, it is enough to show that G contains no unknown 8-critical graph F of low vertices. For at most nine high vertices it is enough to exclude irregular ones, and this would follow from Rabern's conjecture. For more, it is also necessary to exclude regular ones in which all vertices, or all but one, have [four high neighbours](#theorem-17). What we know about F and its place in G:
    - It has at least 17 vertices, and it contains a triangle of vertices of degree 8 (Cranston and Rabern, [arXiv:1305.3526](https://arxiv.org/abs/1305.3526), Theorem 2).
    - A vertex with eight neighbours in F has degree 12 in G and exactly one neighbour in each of the four sets. It can change places with any of these that is low, and the new rest is again not 7-colourable. A vertex with seven neighbours in F has at most five others.
    - With at most eight high vertices there are two overlapping graphs of this kind, and with at most four [every vertex of degree 11](#theorem-17) lies in an irregular one.
