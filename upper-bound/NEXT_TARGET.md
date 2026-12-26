@@ -24,8 +24,8 @@ Under assumption 2, **maximum degree 12 is closed**: every biplanar graph with m
 - if H consists of five mutually adjacent vertices, G contains for each of them, w, two overlapping 8-critical graphs with no high vertex except perhaps w ([Theorem 18](high-degree/FOUR_HIGH_VERTICES.md#theorem-18), not using the preprint).
 
 **The unknown graph F.** It is an 8-critical graph of low vertices with maximum degree 8, other than C₅[K₃]. It has at least 17 vertices. No such graph is known.
-- If H has at most seven vertices, G contains an irregular F: its degrees 7 and 8 both occur ([Theorem 17](high-degree/FOUR_HIGH_VERTICES.md#theorem-17)). Rabern conjectured in 2012 that there is no irregular one ([arXiv:1209.3646](https://arxiv.org/abs/1209.3646), Conjecture 4.5).
-- So if he is right, H contains five mutually adjacent vertices or the join of K₂ and a five-cycle, or it has at least eight vertices.
+- If H has at most eight vertices, G contains an irregular F: its degrees 7 and 8 both occur ([Theorem 17](high-degree/FOUR_HIGH_VERTICES.md#theorem-17)). With more, F may also be regular, but then all its vertices except at most one have four high neighbours. Rabern conjectured in 2012 that there is no irregular one ([arXiv:1209.3646](https://arxiv.org/abs/1209.3646), Conjecture 4.5).
+- So if he is right, H is not 4-colourable or has at least nine vertices.
 - If K₈ and C₅[K₃] are the only 8-critical graphs with maximum degree at most 8, H is not 4-colourable at all.
 
 So every 4-colourable H is reduced to one colouring question, but none is settled. That includes four high vertices.
@@ -34,9 +34,9 @@ So every 4-colourable H is reduced to one colouring question, but none is settle
 
 1. **Have Theorem 16 reviewed.** Everything above for 4-colourable H rests on it. The [note](high-degree/no-low-k8/README.md) says what has to be trusted: six lemmas, sixteen facts and four rules proved by hand, the list of drawings, and one checking program.
 2. **Exclude F inside G.** This would settle every 4-colourable H.
-   - C₅[K₃] is [excluded](high-degree/FOUR_HIGH_VERTICES.md#no-low-catlin-graph) for any number of high vertices. Other regular graphs are not excluded, but for at most seven high vertices there is also an irregular F.
-   - A vertex with eight neighbours in F has exactly one neighbour in each of the four removed sets. It can change places with it, if that neighbour is low. For regular graphs such exchanges never return to where they started. For irregular ones they can return through a vertex of degree 7. This has not been worked out.
-   - With at most seven high vertices, G contains two different graphs F that share at least three vertices. With at most four, every vertex of degree 11 lies in an irregular one ([Theorem 17](high-degree/FOUR_HIGH_VERTICES.md#theorem-17)).
+   - C₅[K₃] is [excluded](high-degree/FOUR_HIGH_VERTICES.md#no-low-catlin-graph) for any number of high vertices. Other regular graphs are not excluded, but for at most eight high vertices there is also an irregular F.
+   - A vertex with eight neighbours in F has exactly one neighbour in each of the four removed sets. It can change places with it, if that neighbour is low. For regular graphs such exchanges never return to where they started, and [Theorem 17](high-degree/FOUR_HIGH_VERTICES.md#theorem-17) uses this. For irregular ones they can return through a vertex of degree 7. This has not been worked out.
+   - With at most eight high vertices, G contains two different graphs F that share at least three vertices. With at most four, every vertex of degree 11 lies in an irregular one ([Theorem 17](high-degree/FOUR_HIGH_VERTICES.md#theorem-17)).
    - The preprint's result says nothing about F: it treats maximum degree 9 directly.
    - The method of Theorem 16 needs a dense part of F to delete. So far we only know that F contains a triangle of vertices of degree 8.
 3. **Five mutually adjacent high vertices**, one of degree at least 15. This is the smallest case where H is not 4-colourable.

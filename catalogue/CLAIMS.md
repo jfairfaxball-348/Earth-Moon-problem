@@ -1102,7 +1102,7 @@ upper-bound/high-degree/catlin-cone. There are 68 cases, by which edges at the a
 
 Let G be a biplanar graph that is not 11-colourable, with as few vertices as possible. Suppose at most six of its vertices have degree at least 13, and no five of these are mutually adjacent. Then G has an induced 8-critical subgraph F with maximum degree 8 that is not regular, and all vertices of F have degree at most 12 in G. This covers every G with exactly four vertices of degree at least 13. No such F is known; Conjecture 4.5 of SRC-0078 says that there is none. F has at least 17 vertices.
 
-Theorem 4 and its addition in upper-bound/high-degree/FOUR_HIGH_VERTICES.md. Unreviewed, not using SRC-0075. For at most five vertices of degree at least 13 the proof is by hand. It rests on the partition theorem of Borodin, Kostochka and Toft (SRC-0077), sections 2 to 4 of the K8 overlap note, the linking lemma of rStation paper 13, and Gallai's join theorem (SRC-0027). check_partition.py tests its main lemma on random small graphs. For six it also rests on CLM-0172 and the search of CLM-0168. The number 17 rests on the search of CLM-0168. CLM-0180 has a version for seven. The bounds 9<=chi_2<=12 do not change.
+Theorem 4 and its addition in upper-bound/high-degree/FOUR_HIGH_VERTICES.md. Unreviewed, not using SRC-0075. For at most five vertices of degree at least 13 the proof is by hand. It rests on the partition theorem of Borodin, Kostochka and Toft (SRC-0077), sections 2 to 4 of the K8 overlap note, the linking lemma of rStation paper 13, and Gallai's join theorem (SRC-0027). check_partition.py tests its main lemma on random small graphs. For six it also rests on CLM-0172 and the search of CLM-0168. The number 17 rests on the search of CLM-0168. CLM-0180 has a version for up to eight. The bounds 9<=chi_2<=12 do not change.
 
 ## CLM-0171 — PROGRAMME_PROVED (conditional on SRC-0075, an unrefereed preprint)
 
@@ -1162,9 +1162,9 @@ Theorem 16 in upper-bound/high-degree/no-low-k8, unreviewed, not using SRC-0075.
 
 ## CLM-0180 — PROGRAMME_PROVED (computer-assisted)
 
-Let G be as in CLM-0179, and suppose that its vertices of degree at least 13 induce a 4-colourable graph H. Then G has an unknown induced 8-critical subgraph, in the sense of CLM-0176, on vertices of degree at most 12. If H has at most seven vertices, G has one that is not regular, and it has two different unknown ones that share at least three vertices. If H has at most four vertices, every vertex of degree 11 has degree 7 in one that is not regular.
+Let G be as in CLM-0179, and suppose that its vertices of degree at least 13 induce a 4-colourable graph H. Then G has an unknown induced 8-critical subgraph, in the sense of CLM-0176, on vertices of degree at most 12. If H has at most eight vertices, G has one that is not regular, and it has two different unknown ones that share at least three vertices. In general, for every 4-colouring of H, G has one that is not regular or an 8-regular one in which every vertex except at most one has a neighbour in each colour class of H. If H has at most four vertices, every vertex of degree 11 has degree 7 in one that is not regular.
 
-Corollary and Theorem 17 in upper-bound/high-degree/FOUR_HIGH_VERTICES.md, hand proofs from CLM-0179, unreviewed. They also rest on CLM-0172, the search of CLM-0168, SRC-0077, SRC-0079 and SRC-0011. So Conjecture 4.5 of SRC-0078 would imply that H contains K5 or K2 v C5 or has at least eight vertices. The bounds 9<=chi_2<=12 do not change.
+Corollary and Theorem 17 in upper-bound/high-degree/FOUR_HIGH_VERTICES.md, hand proofs from CLM-0179, unreviewed. They also rest on CLM-0172, the search of CLM-0168, SRC-0079 and SRC-0011. So Conjecture 4.5 of SRC-0078 would imply that H is not 4-colourable or has at least nine vertices. The bounds 9<=chi_2<=12 do not change.
 
 ## CLM-0181 — PROGRAMME_PROVED (computer-assisted)
 

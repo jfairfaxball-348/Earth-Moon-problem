@@ -1,11 +1,12 @@
-"""Theorem 18 of FOUR_HIGH_VERTICES.md: five mutually adjacent high vertices.
+"""Theorems 17 and 18 of FOUR_HIGH_VERTICES.md: at most eight high vertices, and five mutually adjacent ones.
 
     python3 check_five.py
 
 Standard library only.  About half a minute.
 
-1. The numbers in step 4 of the proof.
-2. A random test of steps 3 and 5.  It builds graphs of low vertices with many overlapping K7s, no K8 and degrees at most 12
+1. The counts of edges in Theorem 17(a) and (b), for all orders and all possible numbers of edges of H.
+2. The numbers in step 4 of the proof of Theorem 18.
+3. A random test of steps 3 and 5 of that proof.  It builds graphs of low vertices with many overlapping K7s, no K8 and degrees at most 12
    (counting w and a1, ..., a4), takes some of the K7s that have at most one vertex not adjacent to w, and forms the stars.
    Then it tests the statements (a), (b), (c), gives arbitrary colours to vertices of the single and tight stars and to
    vertices that belong to no star, and checks that a colour is left for every wide star in the order of the proof.
@@ -14,6 +15,37 @@ import collections
 import itertools
 import random
 from fractions import Fraction
+
+
+def few_high_vertices():
+    """n: vertices of F, h and e: vertices and edges of H, which has chromatic number 4 and so at least six edges.
+    In each condition the left side grows faster with n or N than the right side.  So the smallest order is enough."""
+    def regular(n, h, e, classes):              # all vertices of F but one have a neighbour in each of the classes
+        return 4 * n + classes * (n - 1) + e <= 6 * (n + h) - 12
+
+    def disjoint(N, m, h, e):                   # m critical graphs with N vertices and at most 10(m - 1) open pairs
+        return Fraction(27 * N - 20 * m, 7) + 4 * N - 10 * (m - 1) + e <= 6 * (N + h) - 12
+    left_a, left_b = set(), set()
+    for h in range(4, 40):
+        for e in range(6, 6 * h - 11):
+            if regular(17, h, e, 4):
+                left_a.add((h, e))
+            left_b |= {(h, e, m) for m in range(1, 2 * h) if disjoint(17 * m, m, h, e)}
+    assert min(h for h, _ in left_a) == 8 and all(e <= 6 * h - 42 for h, e in left_a)
+    assert {x for x in left_a if x[0] == 8} == {(8, 6)}
+    assert all(e < 6 * h - 40 for h, e, _ in left_b)
+    assert {x for x in left_b if x[0] <= 8} == {(8, 6, 1), (8, 7, 1)}
+    # these cases: K4 with four more vertices and at most one more edge
+    k4 = list(itertools.combinations(range(4), 2))
+    for extra in [()] + [(e,) for e in itertools.combinations(range(8), 2) if e not in k4]:
+        size = 8
+        for rest in itertools.product(range(4), repeat=4):
+            colour = (0, 1, 2, 3) + rest
+            if all(colour[u] != colour[v] for u, v in extra):
+                size = min(size, 8 - max(colour.count(c) for c in range(4)))
+        assert size == 3 if not extra else size <= 4                       # vertices in the three smallest classes
+    assert not regular(17, 3, 3, 3) and Fraction(27 * 17 - 20, 7) + 3 * 17 + 3 > 6 * (17 + 4) - 12
+    print("Theorem 17: the counts exclude h <= 8, and at least 6h - 41 edges in (a), 6h - 40 in (b)")
 
 
 def numbers():
@@ -25,7 +57,7 @@ def numbers():
     # at most 5 (mu - 1/2) for a vertex that occurs in mu <= 4 pairs of D, and |D| <= 2(m - 1)
     share = max(5 * (mu - Fraction(1, 2)) / mu for mu in range(1, 5))
     assert share == Fraction(35, 8) and all(2 * (m - 1) * share < 9 * m - 8 for m in range(1, 1000))
-    print(f"open pairs of a class, before the edges to other classes: single {single}, tight {tight}, "
+    print(f"Theorem 18: open pairs of a class, before the edges to other classes: single {single}, tight {tight}, "
           f"second kind at least {float(with_w):.1f} (with w) and {float(without_w):.1f} (without w)")
 
 
@@ -173,6 +205,7 @@ def test(rng, seen):
 
 
 def main():
+    few_high_vertices()
     numbers()
     rng, seen = random.Random(18), collections.Counter()
     rounds = 40000
