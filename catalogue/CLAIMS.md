@@ -1102,7 +1102,7 @@ upper-bound/high-degree/catlin-cone. There are 68 cases, by which edges at the a
 
 Let G be a biplanar graph that is not 11-colourable, with as few vertices as possible. Suppose at most six of its vertices have degree at least 13, and no five of these are mutually adjacent. Then G has an induced 8-critical subgraph F with maximum degree 8 that is not regular, and all vertices of F have degree at most 12 in G. This covers every G with exactly four vertices of degree at least 13. No such F is known; Conjecture 4.5 of SRC-0078 says that there is none. F has at least 17 vertices.
 
-Theorem 4 and its addition in upper-bound/high-degree/FOUR_HIGH_VERTICES.md. Unreviewed, not using SRC-0075. For at most five vertices of degree at least 13 the proof is by hand. It rests on the partition theorem of Borodin, Kostochka and Toft (SRC-0077), sections 2 to 4 of the K8 overlap note, the linking lemma of rStation paper 13, and Gallai's join theorem (SRC-0027). check_partition.py tests its main lemma on random small graphs. For six it also rests on CLM-0172 and the search of CLM-0168. The number 17 rests on the search of CLM-0168. The bounds 9<=chi_2<=12 do not change.
+Theorem 4 and its addition in upper-bound/high-degree/FOUR_HIGH_VERTICES.md. Unreviewed, not using SRC-0075. For at most five vertices of degree at least 13 the proof is by hand. It rests on the partition theorem of Borodin, Kostochka and Toft (SRC-0077), sections 2 to 4 of the K8 overlap note, the linking lemma of rStation paper 13, and Gallai's join theorem (SRC-0027). check_partition.py tests its main lemma on random small graphs. For six it also rests on CLM-0172 and the search of CLM-0168. The number 17 rests on the search of CLM-0168. CLM-0180 has a version for seven. The bounds 9<=chi_2<=12 do not change.
 
 ## CLM-0171 — PROGRAMME_PROVED (conditional on SRC-0075, an unrefereed preprint)
 
@@ -1138,7 +1138,7 @@ Theorem 12 of the same note, a hand proof, unreviewed. For l=1 it is the theorem
 
 Let G be as in CLM-0172, and suppose that its vertices of degree at least 13 induce a 4-colourable graph H. Call an 8-critical graph unknown if its maximum degree is 8 and it is not C5[K3]. Then G has an unknown induced 8-critical subgraph on vertices of degree at most 12, or for every 4-colouring of H there is a K8 of such vertices with at least 23 edges to H. The first holds if H has at most seven vertices, if H-w is 3-colourable for some w, if H has h vertices and at least 6h-23 edges, or if H is two disjoint K4s with at most one edge between them. For eight vertices the K8 has a neighbour of every colour at each vertex, for every 4-colouring.
 
-Theorems 4, 11 and 13 of the same note, unreviewed, not using SRC-0075. They rest on CLM-0172 and Haxell's theorem (SRC-0079). The case of two disjoint K4s also rests on CLM-0174 and on ten graphs with 24 vertices and 131 or 132 edges that are not biplanar, by an exact search without a proof log (check_two_k4.py). The bounds 9<=chi_2<=12 do not change.
+Theorems 4, 11 and 13 of the same note, unreviewed, not using SRC-0075. They rest on CLM-0172 and Haxell's theorem (SRC-0079). The case of two disjoint K4s also rests on CLM-0174 and on ten graphs with 24 vertices and 131 or 132 edges that are not biplanar, by an exact search without a proof log (check_two_k4.py). For G with as many edges as possible, CLM-0179 excludes the K8. The bounds 9<=chi_2<=12 do not change.
 
 ## CLM-0177 — PROGRAMME_PROVED (conditional on an open question)
 
@@ -1151,3 +1151,17 @@ Proposition 15 of upper-bound/high-degree/FOUR_HIGH_VERTICES.md, unreviewed. Unt
 There is a biplanar graph with 23 vertices and 106 edges that needs nine colours and has only two vertices of degree at least 10, which are not adjacent. Every such graph has at least 17 vertices.
 
 Proposition 14 of the same note, unreviewed. It is K2 v C5[3,2,3,3,2] with two edges replaced through a K8 that passes on a colour. check_limits.py checks the two layers and the steps of the proof.
+
+## CLM-0179 — PROGRAMME_PROVED (computer-assisted)
+
+Let G be a biplanar graph that is not 11-colourable, with as few vertices as possible and, among these, as many edges as possible. Then every K8 in G has a vertex of degree at least 13.
+
+> **Draft.** The computation behind Theorem 16 is still running. Until it is complete, everything here about K₈s of low vertices, and what follows from it for 4-colourable high vertices, is only a conjecture.
+
+Theorem 16 in upper-bound/high-degree/no-low-k8, unreviewed, not using SRC-0075. Deleting the K8 and drawing new edges among its outside neighbours, in both layers, gives a smaller biplanar graph whose 11-colourings extend to the K8. The facts about the layers and the rules for new edges are proved by hand. search_k8.cpp finds enough reductions for each of the 27,560 ways to draw K8 in two layers. check_k8.cpp checks every reduction by the rules, builds the clauses itself and checks every step of the refutations by CaDiCaL. The reductions are not stored; run_k8.py makes and checks them again. The list of drawings was made by two scripts. The method, for nine colours, is in the papers of SRC-0080. The bounds 9<=chi_2<=12 do not change.
+
+## CLM-0180 — PROGRAMME_PROVED (computer-assisted)
+
+Let G be as in CLM-0179, and suppose that its vertices of degree at least 13 induce a 4-colourable graph H. Then G has an unknown induced 8-critical subgraph, in the sense of CLM-0176, on vertices of degree at most 12. If H has at most seven vertices, G has one that is not regular, and it has two different unknown ones that share at least three vertices. If H has at most four vertices, every vertex of degree 11 has degree 7 in one that is not regular.
+
+Corollary and Theorem 17 in upper-bound/high-degree/FOUR_HIGH_VERTICES.md, hand proofs from CLM-0179, unreviewed. They also rest on CLM-0172, the search of CLM-0168, SRC-0077, SRC-0079 and SRC-0011. So Conjecture 4.5 of SRC-0078 would imply that H contains K5 or K2 v C5 or has at least eight vertices. The bounds 9<=chi_2<=12 do not change.

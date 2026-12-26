@@ -21,14 +21,17 @@ New research records live in each agent's directory. Record only substantive mat
 
 **Current target:** [11 colours with vertices of degree 13 and above](NEXT_TARGET.md) (set 23 December 2026).
 
-**Latest results** (24 December 2026, not reviewed), for a smallest graph needing 12 colours. Call a vertex high if its degree is at least 13.
+> **Draft.** The computation behind Theorem 16 is still running. Until it is complete, everything here about K₈s of low vertices, and what follows from it for 4-colourable high vertices, is only a conjecture.
+
+**Latest results** (26 December 2026, not reviewed), for a graph needing 12 colours with as few vertices as possible and, among these, as many edges as possible. Call a vertex high if its degree is at least 13.
 - The high vertices [need four colours among themselves](high-degree/README.md) (conditional on a preprint).
-- If four colours are enough for them, the graph [contains an unknown 8-critical graph with maximum degree 8, or a K₈ of other vertices with at least 23 edges to high ones](high-degree/FOUR_HIGH_VERTICES.md#theorem-13). With at most seven high vertices the first holds.
-- With at most six, that 8-critical graph is irregular. Rabern conjectured in 2012 that there is no such graph.
+- Every K₈ [has a high vertex](high-degree/no-low-k8/README.md). This rests on a computation of several hours.
+- So if four colours are enough for the high vertices, the graph [contains an unknown 8-critical graph with maximum degree 8](high-degree/FOUR_HIGH_VERTICES.md#theorem-16).
+- If there are also at most seven high vertices, it contains an irregular one. Rabern conjectured in 2012 that no irregular one exists.
 
 For a comparison of the routes 12 → 11 → 10 → 9 and a direct proof of 9, read [routes to nine](routes-to-nine/README.md) (23 December 2026).
 
-A short note, [a K₈ of low vertices is reducible](low-k8/README.md) (21 Dec), shows that a minimum counterexample has no K₈ made of degree-k vertices. A second note, [Δ = 12: two K₈s never meet](delta-twelve/README.md) (22 Dec), removes the pairs that share seven or three vertices from the Δ = 12 case. Lone K₈s remain. An [explicit example](delta-twelve/README.md#the-smallest-configuration-the-rules-cannot-handle) shows that the note's merge rules alone cannot remove them. An unrefereed preprint of 20 December 2026 would [close Δ = 12 completely](delta-twelve/BK_PREPRINT.md) if it is right.
+A short note, [a K₈ of low vertices is reducible](low-k8/README.md) (21 Dec), shows that a minimum counterexample has no K₈ made of degree-k vertices. A second note, [Δ = 12: two K₈s never meet](delta-twelve/README.md) (22 Dec), removes the pairs that share seven or three vertices from the Δ = 12 case. Lone K₈s remain. An [explicit example](delta-twelve/README.md#the-smallest-configuration-the-rules-cannot-handle) shows that the note's merge rules alone cannot remove them. [New edges in both layers](high-degree/no-low-k8/README.md) (26 Dec) do remove them, by a large computation. An unrefereed preprint of 20 December 2026 would [close Δ = 12 completely](delta-twelve/BK_PREPRINT.md) if it is right.
 
 See also the [two-ring colouring investigation](two-ring-colouring/README.md) for the order-bound drafts, reversible recolouring arguments, examples and finite checks.
 

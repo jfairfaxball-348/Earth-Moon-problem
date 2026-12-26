@@ -8,7 +8,7 @@ Throughout, G is a biplanar graph that needs 12 colours and has as few vertices 
 
 ## Results
 
-**If G also has as many edges as possible** among the graphs with the same number of vertices. These results do not use the preprint, but they rest on a [large computation](no-low-k8/README.md).
+**If G also has as many edges as possible** among all graphs of this kind. These results do not use the preprint, but they rest on a [large computation](no-low-k8/README.md).
 
 | If | then | Proof |
 | --- | --- | --- |
@@ -31,7 +31,9 @@ Throughout, G is a biplanar graph that needs 12 colours and has as few vertices 
 | *no assumption on H* | G has no low C₅[K₃], Catlin's graph | Not using the preprint. Computer-assisted ([Proposition 5](#no-low-catlin-graph)) |
 | *no assumption on H* | G has no four disjoint K₄s, each joined completely to the next, with the middle two low | Not using the preprint. Computer-assisted ([Theorem 10](#theorem-10)) |
 
-**Why this matters.** Four independent sets that contain all high vertices leave a graph that needs eight colours and has maximum degree at most 8. Only two such critical graphs are known, K₈ and C₅[K₃], and neither occurs on low vertices of G. So if there are no others, H is not 4-colourable. [Rabern conjectured in 2012](https://arxiv.org/abs/1209.3646) (Conjecture 4.5) that there is no irregular one. If he is right, then H contains five mutually adjacent vertices or the join of K₂ and a five-cycle, or it has at least eight vertices.
+**Why this matters.** Take the G with as many edges as possible. If four independent sets contain all high vertices, the rest needs eight colours, and its maximum degree is at most 8 if the sets are maximal. Only two 8-critical graphs with maximum degree at most 8 are known, K₈ and C₅[K₃], and G has neither on low vertices.
+- If there are no others, H is not 4-colourable.
+- [Rabern conjectured in 2012](https://arxiv.org/abs/1209.3646) (Conjecture 4.5) that no irregular one exists. If he is right, then H contains five mutually adjacent vertices or the join of K₂ and a five-cycle, or it has at least eight vertices.
 
 So the case of a 4-colourable H, however large, is not settled. It is reduced to a question about colouring that does not mention planarity.
 

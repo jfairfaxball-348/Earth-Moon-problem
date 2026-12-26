@@ -1,6 +1,6 @@
 # Current target: 11 colours
 
-*Set 23 December 2026, updated 25 December. To start a session, use the [next-session prompt](NEXT_SESSION_PROMPT.md). This replaces the October prompt in [authoritative/](../authoritative/README.md), which was for a lower-bound search and is only a historical record.*
+*Set 23 December 2026, updated 26 December. To start a session, use the [next-session prompt](NEXT_SESSION_PROMPT.md). This replaces the October prompt in [authoritative/](../authoritative/README.md), which was for a lower-bound search and is only a historical record.*
 
 **Goal.** Prove that every biplanar graph is 11-colourable. See [routes to nine](routes-to-nine/README.md) for why. A proof of 11 would not lead on to 10 or 9 by the same method.
 
@@ -10,37 +10,42 @@
 
 ## Where that leaves the problem
 
+> **Draft.** The computation behind Theorem 16 is still running. Until it is complete, everything here about K₈s of low vertices, and what follows from it for 4-colourable high vertices, is only a conjecture.
+
 Under assumption 2, **maximum degree 12 is closed**: every biplanar graph with maximum degree at most 12 is 11-colourable ([derivation](delta-twelve/BK_PREPRINT.md)).
 
-**What remains is degree 13 and above.** Let G be a smallest biplanar graph that is not 11-colourable. Call a vertex high if its degree is at least 13 and low otherwise. Let H be the graph on the high vertices. Then:
+**What remains is degree 13 and above.** Let G be a biplanar graph that is not 11-colourable, with as few vertices as possible and, among these, with as **many** edges as possible. Call a vertex high if its degree is at least 13 and low otherwise. Let H be the graph on the high vertices. Then:
 - G is 12-critical, so every degree is at least 11;
 - Σ(12 − d(v)) ≥ 24, so at least 24 vertices have degree 11;
 - H is not 3-colourable ([proof](high-degree/README.md), conditional on the preprint);
 - if H has exactly four vertices, they are mutually adjacent and one has degree at least 16. If H has exactly five, one has degree at least 15 ([second note](high-degree/FOUR_HIGH_VERTICES.md), conditional on the preprint);
-- **if H is 4-colourable, G contains one of two things** ([Theorem 13](high-degree/FOUR_HIGH_VERTICES.md#theorem-13), not using the preprint): an unknown 8-critical graph F, or a low K₈ that sends at least 23 edges to H. If H has at most seven vertices, there is always an F.
+- G has no K₈ of low vertices ([Theorem 16](high-degree/no-low-k8/README.md), computer-assisted, not using the preprint);
+- **if H is 4-colourable, G contains an unknown 8-critical graph F** ([corollary](high-degree/FOUR_HIGH_VERTICES.md#theorem-16), not using the preprint).
 
 **The unknown graph F.** It is an 8-critical graph of low vertices with maximum degree 8, other than C₅[K₃]. It has at least 17 vertices. No such graph is known.
-- If H has at most six vertices, F is irregular: its degrees 7 and 8 both occur. Rabern conjectured in 2012 that there is no irregular one ([arXiv:1209.3646](https://arxiv.org/abs/1209.3646), Conjecture 4.5).
-- So if he is right, G has five mutually adjacent high vertices or at least seven high vertices.
+- If H has at most seven vertices, G contains an irregular F: its degrees 7 and 8 both occur ([Theorem 17](high-degree/FOUR_HIGH_VERTICES.md#theorem-17)). Rabern conjectured in 2012 that there is no irregular one ([arXiv:1209.3646](https://arxiv.org/abs/1209.3646), Conjecture 4.5).
+- So if he is right, H contains five mutually adjacent vertices or the join of K₂ and a five-cycle, or it has at least eight vertices.
+- If K₈ and C₅[K₃] are the only 8-critical graphs with maximum degree at most 8, H is not 4-colourable at all.
 
-The case of four high vertices is therefore reduced to a colouring question, but not settled.
+So every 4-colourable H is reduced to one colouring question, but none is settled. That includes four high vertices.
 
 ## Order of work
 
-1. **Exclude F inside G.** This would settle four high vertices for every degree, and up to seven if H is 4-colourable.
-   - C₅[K₃] is [excluded](high-degree/FOUR_HIGH_VERTICES.md#no-low-catlin-graph) for any number of high vertices. Other regular graphs are excluded only for at most six.
+1. **Have Theorem 16 reviewed.** Everything above for 4-colourable H rests on it. The [note](high-degree/no-low-k8/README.md) says what has to be trusted: six lemmas, sixteen facts and four rules proved by hand, the list of drawings, and one checking program.
+2. **Exclude F inside G.** This would settle every 4-colourable H.
+   - C₅[K₃] is [excluded](high-degree/FOUR_HIGH_VERTICES.md#no-low-catlin-graph) for any number of high vertices. Other regular graphs are not excluded, but for at most seven high vertices there is also an irregular F.
    - A vertex with eight neighbours in F has exactly one neighbour in each of the four removed sets. It can change places with it, if that neighbour is low. For regular graphs such exchanges never return to where they started. For irregular ones they can return through a vertex of degree 7. This has not been worked out.
-   - With at most four high vertices, G contains [two such graphs that share at least four vertices](high-degree/FOUR_HIGH_VERTICES.md#theorem-6), and [every vertex of degree 11 lies in a low K₈ or in an irregular F](high-degree/FOUR_HIGH_VERTICES.md#theorem-7).
+   - With at most seven high vertices, G contains two different graphs F that share at least three vertices. With at most four, every vertex of degree 11 lies in an irregular one ([Theorem 17](high-degree/FOUR_HIGH_VERTICES.md#theorem-17)).
    - The preprint's result says nothing about F: it treats maximum degree 9 directly.
-2. **The low K₈ with many edges to H.** The smallest case has eight high vertices. There each vertex of the K₈ has neighbours of all four colours in every 4-colouring of H ([Theorem 11](high-degree/FOUR_HIGH_VERTICES.md#theorem-11)). Two disjoint K₄s with at most one edge between them are settled, and 186 graphs H are left. In general, [a set that contains ℓ given vertices](high-degree/FOUR_HIGH_VERTICES.md#theorem-12) needs to miss at most 2(ℓ − 1) of the low K₈s.
-3. **Five mutually adjacent high vertices**, one of degree at least 15. This is the smallest case where H is not 4-colourable. If one of them has degree 13 and there is no irregular F, its nine other neighbours are [adjacent to all five](high-degree/FOUR_HIGH_VERTICES.md#proposition-8).
+   - The method of Theorem 16 needs a dense part of F to delete. So far we only know that F contains a triangle of vertices of degree 8.
+3. **Five mutually adjacent high vertices**, one of degree at least 15. This is the smallest case where H is not 4-colourable. If one of them has degree 13 and there is no irregular F, its nine other neighbours are [adjacent to all five](high-degree/FOUR_HIGH_VERTICES.md#proposition-8). Theorem 16 does not cover a K₈ that contains a high vertex. Its method might extend to a K₈ with one high vertex, if that vertex is kept.
 4. **H that is not 4-colourable, in general.** Nothing is known beyond item 3. Use the two planar layers, since H can be any biplanar graph as far as we know.
 
-**Answered on 25 December: no.** The question whether every biplanar graph is 8-colourable if its vertices of degree 10 or more are pairwise nonadjacent stood first on this list. A graph with [23 vertices](high-degree/FOUR_HIGH_VERTICES.md#proposition-14) shows that it is not. So the removed sets must be chosen with care, and the low K₈ of item 2 cannot be avoided. With only one such vertex the question is open, but a counterexample contains an unknown F.
+**Answered on 25 December: no.** The question whether every biplanar graph is 8-colourable if its vertices of degree 10 or more are pairwise nonadjacent stood first on this list. A graph with [23 vertices](high-degree/FOUR_HIGH_VERTICES.md#proposition-14) shows that it is not. So the removed sets must be chosen with care. With only one such vertex the question is open, but a counterexample contains an unknown F.
 
 **Do not expect three sets to finish the case of four high vertices.** On a biplanar graph with 30 vertices and largest degree 19, no choice of three sets works ([example](high-degree/FOUR_HIGH_VERTICES.md#3-where-the-methods-stop)).
 
-**Stop and rethink if** a 12-chromatic K₉-free graph with e(S) ≤ 6|S| − 12 for every S turns up (counting alone then cannot prove 11), if an unknown 8-critical graph with maximum degree 8 is found (item 1 then needs planarity), or if the preprint is withdrawn or found wrong.
+**Stop and rethink if** a 12-chromatic K₉-free graph with e(S) ≤ 6|S| − 12 for every S turns up (counting alone then cannot prove 11), if an unknown 8-critical graph with maximum degree 8 is found (item 2 then needs planarity), or if the preprint is withdrawn or found wrong.
 
 ## Set aside: the earlier plan for maximum degree 12
 
@@ -70,7 +75,7 @@ It is also open on rStation. Their nearest work is [paper 99](https://rstation.a
 
 **What cannot work alone.** The planar argument behind step 2 fails for K₇s, by the 15-vertex example in paper 98. Any proof of step 5 must use criticality.
 
-**If G is also a smallest counterexample, more is known.** [All its K₈s are disjoint](delta-twelve/README.md), and [each has at most one vertex of degree 11](low-k8/README.md). These notes have had no outside review, and the proof that no two K₈s share three vertices has not been rechecked at all. H need not be a smallest counterexample, so these facts apply to G only.
+**If G is also a smallest counterexample, more is known.** If it has as many edges as possible, it has [no K₈ at all](high-degree/no-low-k8/README.md). Then step 2 is not needed, and any maximal independent set can be removed first. For the others, [all K₈s are disjoint](delta-twelve/README.md), and [each has at most one vertex of degree 11](low-k8/README.md). These notes have had no outside review, and the proof that no two K₈s share three vertices has not been rechecked at all. H need not be a smallest counterexample, so these facts apply to G only.
 
 **Fallback.** The [eight-colours](eight-colours/README.md) drafts attack the same case by exchanging vertices. They do not need step 5.
 

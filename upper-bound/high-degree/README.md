@@ -38,6 +38,8 @@ So one vertex of degree 13, or any number of high-degree vertices whose graph is
 
 In general, 11 colours suffice if there are three disjoint independent sets, chosen one after another and each maximal in what remains, after which every vertex has degree at most 9. A vertex of degree d ≥ 13 must be removed or lose at least d − 9 neighbours. The open problem is to find such sets when the high vertices need four or more colours among themselves.
 
-[The second note](FOUR_HIGH_VERTICES.md) shows how far this goes for four and five high vertices. It also removes four sets instead of three, without using the preprint. This covers high vertices that are 4-colourable among themselves, and two obstacles are left:
-- an 8-critical graph with maximum degree 8 other than C₅[K₃]. None is known. With at most six high vertices it would have to be irregular, and Rabern conjectured in 2012 that no irregular one exists;
-- a K₈ of vertices of degree at most 12 that sends at least 23 edges to high vertices. This needs at least eight high vertices.
+> **Draft.** The computation behind Theorem 16 is still running. Until it is complete, everything here about K₈s of low vertices, and what follows from it for 4-colourable high vertices, is only a conjecture.
+
+[The second note](FOUR_HIGH_VERTICES.md) shows how far this goes for four and five high vertices. It also removes four sets instead of three, without using the preprint. This covers high vertices that are 4-colourable among themselves, and one obstacle is left: an 8-critical graph with maximum degree 8 other than C₅[K₃]. None is known. With at most seven high vertices there would even be an irregular one, and Rabern conjectured in 2012 that no irregular one exists.
+
+A second obstacle, a K₈ of vertices of degree at most 12, is excluded in [a separate note](no-low-k8/README.md) with a large computation.

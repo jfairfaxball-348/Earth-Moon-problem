@@ -1,6 +1,8 @@
 # Prompt for the next upper-bound session
 
-*Written 23 December 2026, updated 25 December. It replaces the October prompt in [authoritative/](../authoritative/README.md). Update it, or replace it, at the end of each session.*
+*Written 23 December 2026, updated 26 December. It replaces the October prompt in [authoritative/](../authoritative/README.md). Update it, or replace it, at the end of each session.*
+
+> **Draft.** The computation behind Theorem 16 is still running. Until it is complete, everything here about K₈s of low vertices, and what follows from it for 4-colourable high vertices, is only a conjecture.
 
 ```text
 Work on the upper bound of the Earth–Moon problem in this repository. Do not run a search for a 10-colour graph: that runs separately on my laptop. Leave the branches moulding-windows-launch and claude/clever-gates-bd0d20 alone.
@@ -15,23 +17,24 @@ Read first:
 1. upper-bound/NEXT_TARGET.md (what remains and the order of work)
 2. upper-bound/delta-twelve/BK_PREPRINT.md (how the preprint closes maximum degree 12)
 3. upper-bound/high-degree/FOUR_HIGH_VERTICES.md (what is known for degree 13 and above), after the short upper-bound/high-degree/README.md
-4. upper-bound/routes-to-nine/README.md (why 11 first)
+4. upper-bound/high-degree/no-low-k8/README.md (the newest and largest proof)
+5. upper-bound/routes-to-nine/README.md (why 11 first)
 
-What remains: a smallest biplanar graph G that needs 12 colours. It is 12-critical with average degree below 12, every degree is at least 11, and at least 24 vertices have degree 11. Call a vertex high if its degree is at least 13, low otherwise. Let H be the graph on the high vertices. H is not 3-colourable. If H has exactly four vertices, they are mutually adjacent and one has degree at least 16. If H has exactly five, one has degree at least 15.
+What remains: a biplanar graph G that needs 12 colours, with as few vertices as possible and, among these, with as MANY edges as possible. It is 12-critical with average degree below 12, every degree is at least 11, and at least 24 vertices have degree 11. Call a vertex high if its degree is at least 13, low otherwise. Let H be the graph on the high vertices. H is not 3-colourable. If H has exactly four vertices, they are mutually adjacent and one has degree at least 16. If H has exactly five, one has degree at least 15.
 
-What the last session found, not using the preprint: if H is 4-colourable, then G contains an unknown 8-critical graph F, or a K8 of low vertices with at least 23 edges to H (Theorem 13 of FOUR_HIGH_VERTICES.md). F consists of low vertices, has maximum degree 8 and at least 17 vertices, and is not C5[K3]. Nobody knows such a graph. If H has at most seven vertices, there is always an F. With at most six it is irregular (degrees 7 and 8 both occur), and Rabern conjectured in 2012 that no irregular one exists (arXiv:1209.3646, Conjecture 4.5).
+What the last session found, not using the preprint: G has no K8 of low vertices (Theorem 16, a hand proof with a computation of several hours). So if H is 4-colourable, however large, G contains an unknown 8-critical graph F. F consists of low vertices, has maximum degree 8 and at least 17 vertices, and is not C5[K3]. Nobody knows such a graph. If H has at most seven vertices, G contains an irregular F (degrees 7 and 8 both occur), and Rabern conjectured in 2012 that no irregular one exists (arXiv:1209.3646, Conjecture 4.5).
 
-A. Check the new proofs in FOUR_HIGH_VERTICES.md: Lemma 2, Theorem 4, Proposition 5, Theorems 11 to 13 and Propositions 14 and 15. Nobody has reviewed them. Compare the theorems of Borodin–Kostochka–Toft and of Haxell with the sources.
-B. Exclude F inside G when there are exactly four high vertices. G then contains two such graphs that share at least four vertices (Theorem 6), and every vertex of degree 11 lies in a low K8 or in an irregular F (Theorem 7).
-C. Take the low K8 with many edges to H. With eight high vertices, 186 graphs H are left (Theorem 11).
-D. Take five mutually adjacent high vertices, one of degree 15 or more. This is the smallest H that is not 4-colourable. Proposition 8 shows how four sets can leave one of them in place.
+A. Check the proof of Theorem 16 in upper-bound/high-degree/no-low-k8/README.md, as a referee would: Lemmas 1 to 6, facts F1 to F16, rules 1 to 4, and whether check_k8.cpp does what they say. Nobody has reviewed it. Then check Theorem 17 in FOUR_HIGH_VERTICES.md. If you can, write a second checker from the README alone.
+B. Exclude F inside G. This would settle every 4-colourable H. Start with four high vertices: then every vertex of degree 11 lies in an irregular F, and G has two different graphs F that overlap (Theorem 17).
+C. Take five mutually adjacent high vertices, one of degree 15 or more. This is the smallest H that is not 4-colourable. Proposition 8 shows how four sets can leave one of them in place. One tool may be a version of Theorem 16 for a K8 with one high vertex, where this vertex is kept and only the other seven are deleted.
+D. If this resists, describe the smallest configuration with five mutually adjacent high vertices that no known argument excludes.
 
 Known dead ends:
 - Edge counting with "no K9" cannot prove even 10 colours (upper-bound/routes-to-nine/README.md).
-- H that is 3-colourable is already settled. So are C5[K3] on low vertices and the chain of four K4s. Do not redo them.
+- H that is 3-colourable is already settled. So are a K8 or C5[K3] on low vertices and the chain of four K4s. Do not redo them.
 - Removing three sets cannot settle four high vertices by itself: there is a biplanar graph with largest degree 19 where no choice works.
 - Degrees alone do not decide what is left after three sets: a biplanar graph on 23 vertices needs nine colours although its only two vertices of degree 10 or more are not adjacent (Proposition 14).
-- Removing four sets that contain all high vertices gets no further than Theorem 13. It needs something new about F or about the K8.
+- Removing four sets that contain all high vertices always ends at an unknown F. It needs something new about F.
 
 Rules:
 - Separate what is proved, computer-checked, imported, conditional and conjectured. Call nothing reviewed unless someone independent reviewed it.
