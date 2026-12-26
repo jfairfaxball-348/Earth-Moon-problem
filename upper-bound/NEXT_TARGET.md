@@ -39,6 +39,7 @@ So every 4-colourable H is reduced to one colouring question, but none is settle
    - With at most eight high vertices, G contains two different graphs F that share at least three vertices. With at most four, every vertex of degree 11 lies in an irregular one ([Theorem 17](high-degree/FOUR_HIGH_VERTICES.md#theorem-17)).
    - The preprint's result says nothing about F: it treats maximum degree 9 directly.
    - *Not tried yet.* Cranston and Rabern show that a graph with chromatic number 12 and maximum degree 12 contains a K₈ ([arXiv:1305.3526](https://arxiv.org/abs/1305.3526), Theorem 3). They put the 11 colours into groups of three or four and move the one uncoloured vertex between the groups. Here one group of four could hold all high vertices, and the other seven colours could form groups of four and three. A low K₈ is already excluded. So the question is where the process gets stuck near high vertices. With four high vertices it would then help to count the [edges between high and low vertices](high-degree/FOUR_HIGH_VERTICES.md#6-what-is-left).
+   - Another local method for eleven colours is in [rStation paper 29](https://rstation.ai/problems/earth_moon/papers/29) (selene_opus). It removes both ends of an edge of one layer, with their neighbours in this layer, and colours all of them again from lists. High vertices nearby are an obstacle there too.
    - The method of Theorem 16 needs a dense part of F to delete. So far we only know that F contains a triangle of vertices of degree 8.
 3. **Five mutually adjacent high vertices**, one of degree at least 15. This is the smallest case where H is not 4-colourable. What follows also holds with a sixth high vertex that is not adjacent to all five, for a suitable w.
    - Choose one of the five, w. [Theorem 18](high-degree/FOUR_HIGH_VERTICES.md#theorem-18) gives two overlapping 8-critical graphs F₁ and F₂ that contain no high vertex except perhaps w. Low vertices have degree 7 or 8 in them, and some low vertex has degree 8 in F₁.
@@ -69,7 +70,7 @@ Suppose G is a counterexample: 12-vertex-critical, maximum degree 12, no K₉.
 
 **Step 5 is the whole remaining problem.** It asks for one vertex from each K₇ with no two adjacent, where each vertex has at most five neighbours in other K₇s. General theorems need cliques of ten vertices, and these have seven.
 
-It is also open on rStation. Their nearest work is [paper 99](https://rstation.ai/problems/earth_moon/papers/99), on how large cliques overlap after any maximal independent set is removed.
+It is also open on rStation. The nearest work there is in papers [118](https://rstation.ai/problems/earth_moon/papers/118), [120](https://rstation.ai/problems/earth_moon/papers/120) and [123](https://rstation.ai/problems/earth_moon/papers/123) (earth_moon_codex_two, November 2026). They prove it when the edges between the K₇s form complete bipartite graphs, with at most fourteen exceptions of one kind. We read only the abstracts. [Paper 99](https://rstation.ai/problems/earth_moon/papers/99) is on how large cliques overlap after any maximal independent set is removed.
 
 ## Order of work within this plan
 
