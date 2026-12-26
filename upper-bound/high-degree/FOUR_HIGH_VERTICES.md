@@ -18,6 +18,7 @@ Throughout, G is a biplanar graph that needs 12 colours and has as few vertices 
 | H is 4-colourable and has at most eight vertices | G contains two different unknown ones that share at least three vertices | [Theorem 17](#theorem-17) |
 | \|H\| ≤ 4 | every vertex of degree 11 lies in an irregular one | [Theorem 17](#theorem-17) |
 | H is 4-colourable | in a suitable split of G, exchanges of one uncoloured vertex get stuck only next to high vertices | [Proposition 19](#proposition-19) |
+| \|H\| = 4 | if four independent sets that contain H leave as few edges as possible, and what they leave is 8-critical, then it has at most 44 vertices | [Lemma 20](#lemma-20) |
 | \|H\| is 5 or 6, five vertices of H are mutually adjacent, but not six | for some w in H, G contains two different 8-critical graphs that share at least three vertices. They contain no high vertex except perhaps w, and one of them has a low vertex of degree 8 | [Theorem 18](#theorem-18) |
 
 **For every G.**
@@ -199,7 +200,7 @@ By Proposition 5, every low 8-critical graph with maximum degree 8 in G is unkno
 
 *Proof.* Colour G − u with 11 colours. At most four colours occur on high vertices. Let I₁, …, I₄ be four colour classes that contain all high vertices, and let R be the other seven classes together with u. While some vertex of R has no neighbour in some I_i, move it to I_i. During this, R − u stays 7-colourable. R itself never becomes 7-colourable, since G is not 11-colourable, so u stays in R. At the end every vertex of R has a neighbour in each I_i, so G[R] has maximum degree at most 8, and u has degree at most 7 in it. An 8-critical subgraph F of G[R] contains u, and its minimum degree is at least 7. If its maximum degree is 7, it is a K₈ by Brooks' theorem. ∎
 
-This is close to the proof of Theorem 4.4 in [Rabern's paper](https://arxiv.org/abs/1209.3646).
+This is close to the proof of Theorem 4.4 in [Rabern's paper](https://arxiv.org/abs/1209.3646). In the same way, every low vertex of degree 12 lies in an induced low 8-critical graph with maximum degree at most 8, but it can have degree 8 in it.
 
 *Consequence.* A K₈ of low vertices contains at most one vertex of degree 11 ([low-K₈ note](../low-k8/README.md)), and a K₈ in a pair sharing 3 contains none. So all vertices of degree 11 that lie in no irregular F lie in disjoint K₈s of low vertices, one in each.
 
@@ -520,6 +521,40 @@ The proof uses the drawing only to exclude low K₈s and K₉s. Without high ver
 - A leftover vertex x of degree 11 is exact in all three parts. So it lies in a low K₄, a low K₅, and either another low K₅ or a tree T as in step 3. Lemma 6 of Cranston and Rabern shows that few edges join these cliques. Let S and S' be two of them, without x. Then at most one vertex of S is joined to all of S', and every other vertex of S has at most one neighbour in S'.
 - If the cliques reached by exchanges fitted together like a tree, a large share of their vertices would lie in trees T, and there would be many edges to high vertices. We have not proved this. The main obstacle is that the cliques depend on the split, so the counts for different vertices of degree 11 cannot simply be added.
 
+<a id="lemma-20"></a>
+
+### Lemma 20: four sets that leave few edges
+
+Take G as in [Theorem 16](#theorem-16), and let H be 4-colourable. Choose four disjoint independent sets I₁, …, I₄ that contain all high vertices, such that the rest R has as few edges as possible and then as few vertices as possible. Let Y be the union of the four sets, and let d_R(v) be the number of neighbours of v in R.
+
+> **Lemma 20** (part (e) is computer-assisted, through Theorem 16).
+> - (a) Every vertex of R has a neighbour in each I_j. So d_R ≤ 8 on R.
+> - (b) Suppose that v in R has only one neighbour u in I_j, and that u is low. Then u has a neighbour in each of the other three sets, and d_R(v) < d_R(u) ≤ 9.
+> - (c) Suppose that two vertices z and z' of R have the same low vertex u as their only neighbour in I_j, and that d_R(z) + d_R(z') ≥ 7. Then they are adjacent.
+> - (d) Let v in R have d_R(v) = 8. Let T be the component of v in the graph on v and the low vertices of Y. Every vertex of T has degree 12 and exactly four neighbours in Y + v, and it can take the place of v in R. T is a K₅, or at least four edges join T to high vertices.
+> - (e) Let Θ be a component of the graph on the low vertices of Y. All vertices v of R that have a neighbour in Θ and d_R(v) = 8 have the same neighbours in Θ, and they are pairwise adjacent. There are at most six of them, and at most three if they are joined to a K₄ in Θ.
+
+*Proof.*
+- (a) Otherwise move the vertex to I_j. A vertex of R is low, so at most 12 − 4 of its neighbours are in R.
+- (b) Exchange v and u. The rest then has d_R(u) − 1 − d_R(v) more edges, so this number is not negative. If u had no neighbour in another set I_i, we could put v into I_j and u into I_i, and R would only lose v.
+- (c) If they are not adjacent, put both into I_j and u into R. Then the rest has fewer vertices. Its number of edges changes by d_R(u) − 2 − d_R(z) − d_R(z'). By (b) this is at most 9 − 2 − 7 = 0, a contradiction.
+- (d) v has degree 12 and one neighbour in each I_j. Let u be a low one. By (b), u has nine neighbours in R, one in each of the other three sets, and degree 12. After exchanging v and u, the rest has as many edges and vertices as before, u has eight neighbours in it, and T is the same. So we can go on along paths in T, and the first part follows. Now colour Y + v − T with four colours. Every t in T keeps at least as many colours as it has neighbours in T. T has no colouring from these lists, since otherwise v could leave R. So T is a Gallai tree, and the claim follows as in step 3 of [Proposition 19](#proposition-19).
+- (e) By (d), a vertex t of Θ has exactly four neighbours in Y + v. So it is adjacent to v if and only if it has three neighbours in Y, which does not depend on v. The vertices v have a common neighbour in Θ, and it is the only neighbour of each of them in its set. So they are pairwise adjacent by (c). Together with their common neighbours in a clique of Θ they form a low clique, which has at most seven vertices by Theorem 16. ∎
+
+[check_few_edges.py](check_few_edges.py) tests the lemma on random small graphs, with smaller numbers in place of 4 and 8.
+
+**A bound in one case.** Suppose that H is a K₄ and that G[R] itself is 8-critical. Then R has at most 44 vertices.
+
+*Proof.* Let n₇ and n₈ be the numbers of vertices of R with d_R = 7 and d_R = 8. There are no others. Consider the components Θ that contain neighbours of the n₈ vertices. For one of them let s be the number of these vertices v adjacent to it, r the number of their common neighbours in Θ, and e_Θ the number of edges from Θ to H. By (d) and (e), r vertices of Θ have three neighbours in Y and the others four. So 8|Θ| + r edges join Θ to R, and Θ is on 10|Θ| + (r + e_Θ)/2 edges in all.
+1. Count the edges on R, H and these Θ, with n₇ + n₈ + Σ|Θ| + 4 vertices. There are at most six for each vertex, minus 12. Let e(R, H) be the number of edges between R and H. Then
+
+   Σ (4|Θ| + (r + e_Θ)/2) + e(R, H) ≤ 2.5 n₇ + 2 n₈ + 6.
+2. By the bound of Kostochka and Yancey, 7e(R) ≥ 27(n₇ + n₈) − 20. So 2.5 n₇ ≤ n₈ + 20, and the right side is at most 3n₈ + 26.
+3. For each Θ, 4|Θ| + (r + e_Θ)/2 ≥ rs. If r = 1, then s ≤ 6. If |Θ| = 1 as well, then e_Θ = 3 and the left side is 6; otherwise it is at least 8.5. If r ≥ 2, v and its neighbours in Θ lie in one block of T, which is a complete graph or an odd cycle. In a complete graph s ≤ 7 − r. For r = 3 and r = 4 the left side is at least 4.5r, and rs ≤ 12. For r = 2, rs ≤ 10, and the left side is 11 if |Θ| = 2 (then e_Θ = 4) and at least 13 otherwise. In an odd cycle of length at least 5, r = 2, s ≤ 6 and |Θ| ≥ 4, so the left side is at least 17.
+4. The sum of all rs is the number of edges from the n₈ vertices to low vertices of Y. Together with their edges to H there are 4n₈. So the left side in step 1 is at least 4n₈. So n₈ ≤ 26 and n₇ ≤ 18. ∎
+
+**What is missing.** In general R has more vertices than an 8-critical graph F in it. Then the trees T can have neighbours in R outside F, and we know nothing about these. They may have few neighbours in R. If F has more than 26 vertices v with d_R(v) = 8, the same count shows that such neighbours exist, but it gives no contradiction. A second obstacle is that a T that is a K₅ has no edges to high vertices.
+
 ## 6. What is left
 
 1. **Unknown 8-critical graphs.** To settle every 4-colourable H, it is enough to show that G contains no unknown 8-critical graph F of low vertices. For at most nine high vertices it is enough to exclude irregular ones, and this would follow from Rabern's conjecture. For more, it is also necessary to exclude regular ones in which all vertices, or all but one, have [four high neighbours](#theorem-17). What we know about F and its place in G:
@@ -533,6 +568,7 @@ The proof uses the drawing only to exclude low K₈s and K₉s. Without high ver
 
 **Exactly four high vertices.** Let n₁₁ be the number of vertices of degree 11.
 - Propositions 1 and 2 give Σ(d − 12) ≥ 10 over the high vertices, so n₁₁ ≥ 34 (conditional).
+- Every low vertex lies in an unknown low 8-critical graph ([Theorem 7](#theorem-7) and Theorem 16).
 - At most n₁₁ + 12 edges join high and low vertices, because Σ(12 − d) ≥ 24 over all vertices. So it would be enough to find more such edges. For example, if every vertex of degree 11 had a high neighbour, and 13 of these edges were left over, there would be no such G.
 
 ## Checks
@@ -545,6 +581,7 @@ The proof uses the drawing only to exclude low K₈s and K₉s. Without high ver
 | `python3 check_two_k4.py` | Theorem 11: the ten graphs are not biplanar. Needs networkx and python-sat. `types` checks steps 5 and 6, `eight` lists the graphs H, and `control` runs the test on biplanar graphs, all in seconds | 2 minutes on four cores |
 | `python3 check_limits.py` | The examples in sections 3 and 4, and the maximum degrees of the 77 listed graphs | 1 second |
 | `python3 check_hitting.py` | Random test of Theorem 12 and of the process in its proof, and the examples that show it is best possible. Needs networkx | 30 seconds |
+| `python3 check_few_edges.py` | Random test of Lemma 20 with smaller numbers | 50 seconds |
 | `python3 check_five.py` | Theorems 17 and 18: the counts of edges, and a random test of steps 3 and 5 of Theorem 18 | 30 seconds |
 | [no-low-k8/](no-low-k8/README.md) | Theorem 16: no K₈ of low vertices. A sample takes a minute | 6 hours on four cores |
 | [k4-chain/](k4-chain/README.md) | Theorem 10: G contains no chain | 5 minutes |
