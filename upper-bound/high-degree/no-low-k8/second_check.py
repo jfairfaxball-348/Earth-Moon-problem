@@ -1,7 +1,8 @@
 """A second check of reductions found by search_k8.cpp, written from README.md and sharing no code with check_k8.cpp.
 
-    python3 second_check.py drawings.txt < records
-    python3 second_check.py -t placements.txt           the facts must accept true placements from real graphs
+    python3 second_check.py FOLDER 20                   20 random drawings among those done by "run_k8.py all FOLDER --keep"
+    python3 second_check.py drawings.txt < records      all drawings in an output of search_k8
+    python3 second_check.py -t placements.txt.gz        the facts must accept true placements from real graphs
 
 It is slow (about a minute for each drawing) and meant for samples.  Differences from check_k8.cpp:
   - what the premises of a reduction imply (two vertices are different, a vertex is not joined to another, no neighbour is
@@ -11,7 +12,12 @@ It is slow (about a minute for each drawing) and meant for samples.  Differences
   - planarity is tested by networkx, and another SAT solver refutes the clauses (without a proof).
 Needs networkx and python-sat.  The format of the drawings and records is explained in check_k8.cpp.
 """
+import glob
+import gzip
 import itertools
+import multiprocessing
+import os
+import random
 import sys
 import time
 
@@ -673,7 +679,7 @@ class Reduction:
 
 
 def control(name):
-    with open(name) as f:
+    with gzip.open(name, 'rt') as f:
         lines = f.read().splitlines()
     good = 0
     for i in range(0, len(lines), 2):
@@ -691,46 +697,68 @@ def control(name):
     return 2 * good != len(lines)
 
 
+def check(line, records):
+    """None if all reductions are correct and the drawing is refuted, otherwise what is wrong"""
+    D = Drawing(line)
+    F = Facts(D, any(t in 'PpBbCc' for r in records for t in r.split('|')[0].split() if t.isalpha()))
+    with Solver(name='glucose4', bootstrap_with=F.clauses) as solver, Solver(name='minisat22', bootstrap_with=F.clauses) as last:
+        assert solver.solve(), 'the facts contradict each other without any reduction'
+        for r in records:
+            R = Reduction(D, F, solver, r)
+            why = R.fault()
+            if why:
+                return f'REFUSED: {why}: {r.strip()}'
+            last.add_clause([-x for x in R.premises])
+        return 'NOT REFUTED' if last.solve() else None
+
+
+def one(job):
+    number, line, records = job
+    start = time.time()
+    why = check(line, records)
+    print(f'drawing {number}:', why or f'{len(records)} reductions checked, refuted, {time.time() - start:.0f} s', flush=True)
+    return why is None, len(records)
+
+
+def blocks(lines):
+    """the drawings that are refuted in an output of search_k8, with their reductions"""
+    for line in lines:
+        word = line.split()
+        if word and word[0] == 'D':
+            records = []
+            for line in lines:
+                if '|' not in line:
+                    break
+                records.append(line)
+            if line.strip() == 'PROVED':
+                yield int(word[1]), records
+
+
+def sample(folder, count):
+    place = {}
+    for name in glob.glob(os.path.join(folder, 'pieces', '*.txt')):
+        with open(name) as f:
+            place.update({int(w[0]): name[:-3] + 'gz' for w in map(str.split, f) if w[1:2] == ['ok']})
+    for number in random.sample(sorted(place), count):
+        with gzip.open(place[number], 'rt') as f:
+            yield next(b for b in blocks(f) if b[0] == number)
+
+
 def main():
     if sys.argv[1] == '-t':
         return control(sys.argv[2])
-    with open(sys.argv[1]) as f:
+    if os.path.isdir(sys.argv[1]):
+        name, found = os.path.join(sys.argv[1], 'drawings.txt'), sample(sys.argv[1], int(sys.argv[2]))
+    else:
+        name, found = sys.argv[1], blocks(sys.stdin)
+    with open(name) as f:
         drawings = f.read().splitlines()
-    lines = iter(sys.stdin)
-    done = total = 0
     begin = time.time()
-    for line in lines:
-        word = line.split()
-        if not word or word[0] != 'D':
-            continue
-        records = []
-        for line in lines:
-            if '|' not in line:
-                break
-            records.append(line)
-        if line.strip() != 'PROVED':
-            print('drawing', word[1], 'left open by the search')
-            continue
-        start = time.time()
-        D = Drawing(drawings[int(word[1])])
-        F = Facts(D, any(t in 'PpBbCc' for r in records for t in r.split('|')[0].split() if t.isalpha()))
-        with Solver(name='glucose4', bootstrap_with=F.clauses) as solver, Solver(name='minisat22', bootstrap_with=F.clauses) as last:
-            assert solver.solve(), 'the facts contradict each other without any reduction'
-            for r in records:
-                R = Reduction(D, F, solver, r)
-                why = R.fault()
-                if why:
-                    print('drawing', word[1], 'REFUSED:', why, '\n  ', r)
-                    return 1
-                last.add_clause([-x for x in R.premises])
-            if last.solve():
-                print('drawing', word[1], 'NOT REFUTED')
-                return 1
-        done += 1
-        total += len(records)
-        print(f'drawing {word[1]}: {len(records)} reductions checked, refuted, {time.time() - start:.0f} s', flush=True)
-    print(f'{done} drawings refuted again, {total} reductions, {time.time() - begin:.0f} s')
-    return 0
+    with multiprocessing.Pool() as pool:
+        results = list(pool.imap_unordered(one, ((n, drawings[n], r) for n, r in found)))
+    good = [n for fine, n in results if fine]
+    print(f'{len(good)} of {len(results)} drawings refuted again, {sum(good)} reductions, {time.time() - begin:.0f} s')
+    return len(good) != len(results)
 
 
 if __name__ == '__main__':
