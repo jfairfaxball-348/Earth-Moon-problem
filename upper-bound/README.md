@@ -21,8 +21,6 @@ New research records live in each agent's directory. Record only substantive mat
 
 **Current target:** [11 colours with vertices of degree 13 and above](NEXT_TARGET.md) (set 23 December 2026).
 
-> **Draft.** The computation behind Theorem 16 is still running. Until it is complete, everything here about K₈s of low vertices, and what follows from it for 4-colourable high vertices, is only a conjecture.
-
 **Latest results** (26 December 2026, not reviewed), for a graph needing 12 colours with as few vertices as possible and, among these, as many edges as possible. Call a vertex high if its degree is at least 13.
 - The high vertices [need four colours among themselves](high-degree/README.md) (conditional on a preprint).
 - Every K₈ [has a high vertex](high-degree/no-low-k8/README.md). This rests on a computation of several hours.

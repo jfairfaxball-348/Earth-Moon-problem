@@ -1156,8 +1156,6 @@ Proposition 14 of the same note, unreviewed. It is K2 v C5[3,2,3,3,2] with two e
 
 Let G be a biplanar graph that is not 11-colourable, with as few vertices as possible and, among these, as many edges as possible. Then every K8 in G has a vertex of degree at least 13.
 
-> **Draft.** The computation behind Theorem 16 is still running. Until it is complete, everything here about K₈s of low vertices, and what follows from it for 4-colourable high vertices, is only a conjecture.
-
 Theorem 16 in upper-bound/high-degree/no-low-k8, unreviewed, not using SRC-0075. Deleting the K8 and drawing new edges among its outside neighbours, in both layers, gives a smaller biplanar graph whose 11-colourings extend to the K8. The facts about the layers and the rules for new edges are proved by hand. search_k8.cpp finds enough reductions for each of the 27,560 ways to draw K8 in two layers. check_k8.cpp checks every reduction by the rules, builds the clauses itself and checks every step of the refutations by CaDiCaL. The reductions are not stored; run_k8.py makes and checks them again. The list of drawings was made by two scripts. The method, for nine colours, is in the papers of SRC-0080. The bounds 9<=chi_2<=12 do not change.
 
 ## CLM-0180 — PROGRAMME_PROVED (computer-assisted)

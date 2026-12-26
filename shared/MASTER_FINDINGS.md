@@ -2,8 +2,6 @@
 
 Concise cross-workstream index. Update only for substantive mathematically useful findings, with a source link and exact scope/evidence status. Detailed research and certificates stay in their own paths. This is not a duplicate of the full [claim catalogue](../catalogue/CLAIMS.md). Baseline at reorganisation: **9 ≤ χ₂ ≤ 12**.
 
-> **Draft.** The computation behind Theorem 16 is still running. Until it is complete, everything here about K₈s of low vertices, and what follows from it for 4-colourable high vertices, is only a conjecture.
-
 | Finding | Scope / evidence | Source |
 | --- | --- | --- |
 | 12 colours suffice by planar edge counts and greedy reinsertion | Classical universal theorem | [S002](../research/S002_UPPER_BOUND_ATTACK.md), [sources](../catalogue/SOURCES.md) |

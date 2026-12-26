@@ -2,8 +2,6 @@
 
 *Written 23 December 2026, updated 26 December. It replaces the October prompt in [authoritative/](../authoritative/README.md). Update it, or replace it, at the end of each session.*
 
-> **Draft.** The computation behind Theorem 16 is still running. Until it is complete, everything here about K₈s of low vertices, and what follows from it for 4-colourable high vertices, is only a conjecture.
-
 ```text
 Work on the upper bound of the Earth–Moon problem in this repository. Do not run a search for a 10-colour graph: that runs separately on my laptop. Leave the branches moulding-windows-launch and claude/clever-gates-bd0d20 alone.
 
@@ -29,7 +27,7 @@ If H consists of five mutually adjacent vertices, G contains for each of them, w
 A. Check the proof of Theorem 16 in upper-bound/high-degree/no-low-k8/README.md, as a referee would: Lemmas 1 to 6, facts F1 to F16, rules 1 to 4, and whether check_k8.cpp does what they say. Nobody has reviewed it. Then check Theorems 17 and 18 in FOUR_HIGH_VERTICES.md.
 B. Exclude F inside G. This would settle every 4-colourable H. Start with four high vertices: then every vertex of degree 11 lies in an irregular F, and G has two different graphs F that overlap (Theorem 17). Two ways in, only begun, are in FOUR_HIGH_VERTICES.md. Proposition 19: exchanges of the one uncoloured vertex get stuck only at vertices of degree 12 with high neighbours. Lemma 20: if the four sets leave as few edges as possible, every vertex with eight neighbours in the rest lies in a K5 or in a tree with at least four edges to high vertices. For four high vertices it would be enough to show that there are many such edges.
 C. Take five mutually adjacent high vertices, one of degree 15 or more. This is the smallest H that is not 4-colourable. By Theorem 18 it is enough to exclude, for one of them, the graphs F1 described there. Start with the known ones that contain w: K1 v C5[3,2,3,3,2], and C5[K3] with one high vertex.
-D. If this resists, take the next H that are not 4-colourable: six mutually adjacent high vertices, seven with a K5 among them, and the join of K2 and a five-cycle. With seven the count in the proof of Theorem 18 is too weak. One tool may be a version of Theorem 16 for a K8 with one high vertex, where this vertex is kept and only the other seven are deleted.
+D. If this resists, take the next H that are not 4-colourable: six mutually adjacent high vertices, seven with a K5 among them, and the join of K2 and a five-cycle. With seven the count in the proof of Theorem 18 is too weak. One tool may be a version of Theorem 16 for a K8 with one high vertex, where this vertex is kept and only the other seven are deleted. A start is in item 4 of NEXT_TARGET.md.
 
 Known dead ends:
 - Edge counting with "no K9" cannot prove even 10 colours (upper-bound/routes-to-nine/README.md).

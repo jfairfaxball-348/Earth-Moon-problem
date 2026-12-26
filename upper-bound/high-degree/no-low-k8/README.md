@@ -2,8 +2,6 @@
 
 *26 December 2026. The rules and facts are proved here by hand. A computer search goes through all drawings of K₈ in two layers, and a second program checks every step of it. It does not use the preprint. **Not independently reviewed.***
 
-> **Unfinished.** The complete run is still going. So far no drawing has failed, but until all 27,560 are done, the theorem below is only a conjecture.
-
 Let G be a biplanar graph that needs 12 colours, with as few vertices as possible and, among these, with as **many** edges as possible. So every degree is at least 11, and every biplanar graph with fewer vertices has an 11-colouring. A vertex is *low* if its degree is at most 12, and *high* otherwise.
 
 > **Theorem.** Every K₈ in G has a high vertex.
@@ -180,32 +178,46 @@ It does no harm if two points of the model stand for the same vertex. A corner t
 
 The two programs share only a [planarity test](../../../tools/native/earth_moon_planar.cpp).
 
-*(The totals of the complete run will stand here when it is finished.)*
+**Result of the complete run.** All drawings are refuted.
+
+| | |
+| --- | --- |
+| drawings | 27,560 |
+| reductions, all of them verified | 112,376,525 |
+| most reductions for one drawing | 99,122 |
+| steps of the refutations, all of them verified | 1,180,253,944 |
+
+Facts F15 and F16 were needed for one drawing only, number 26347 in the list, counted from 0.
 
 ## Check it
 
 ```
 python3 run_k8.py                  # 30 drawings from all over the list: about a minute
 python3 run_k8.py control          # true placements from real graphs: 15 seconds
-python3 run_k8.py all FOLDER       # all drawings: about 6 hours on four cores; can be interrupted and started again
+python3 run_k8.py all FOLDER       # all drawings: about 6.5 hours on four cores; can be interrupted and started again
 python3 run_k8.py report FOLDER    # totals of what has been done
+python3 second_check.py -t placements.txt.gz    # the same control with the second checker: 15 seconds
+python3 second_check.py FOLDER 20               # 20 random drawings with the second checker, after "all FOLDER --keep"
 ```
 
-It needs Linux, g++, networkx, and CaDiCaL 1.7.4 or later as a library (Debian and Ubuntu: `libcadical-dev`). The reductions of the complete run take 4 GB and are not stored here. `all --keep` stores them, and `check FOLDER` checks the stored ones again.
+It needs Linux, g++, networkx, and CaDiCaL 1.7.4 or later as a library (Debian and Ubuntu: `libcadical-dev`). The second checker also needs python-sat. The reductions of the complete run take 4.7 GB and are not stored here. `all --keep` stores them, and `check FOLDER` checks the stored ones again.
 
 **What has to be trusted:** sections 1 to 3, the list of drawings, and the checker with its planarity test. The search and CaDiCaL need not be trusted.
 
-**Controls.** Only the first of them can be repeated from the files here.
+**A second checker.** [second_check.py](second_check.py) was written from the text above in another language. It shares no code with check_k8.cpp and decides by another method what the premises imply. It takes a minute or two for each drawing, so it was used on a sample: 80 random drawings with 242,593 reductions. It accepted all of these and refuted the drawings again. Of 24,000 reductions, most of them damaged on purpose, it accepted all 3,922 that the main checker accepts, and 2,379 more. On 60 real biplanar graphs it accepted 2,973 reductions whose premises hold there, 348 of them damaged, and none gave a wrong result. Both checkers were written in the same session, so this is not an independent review.
+
+**Controls.** The first of them can be repeated from the files here, with both checkers.
 - *True placements.* We made random biplanar graphs on up to 19 vertices that contain a K₈ and have two maximal planar layers with the properties in section 2, and we read off the true values of all unknowns. The facts must accept them, except F14 and F16, which use that G is a counterexample. All 7,744 placements were accepted. [placements.txt.gz](placements.txt.gz) has 300 of them.
 - *Reductions in real graphs.* We ran the search on the drawings of such graphs. In 8,076 cases all premises of a reduction were true in the graph. Each time we drew the new edges and tested planarity and Rule 4 directly. No reduction was wrong. This control found an error in an earlier version of the rules.
 - *Damaged reductions.* We changed or removed random parts of reductions. The checker refused nine out of ten. The others were also tested on real graphs, as above (they are among the 8,076), and none was wrong: for example, a premise had been dropped that was not needed.
 - *The list.* An earlier script that builds the drawings in another way gave the same 27,560 classes.
+- *The refutations.* For 60 drawings two other SAT solvers, MiniSat and Glucose, also found the clauses contradictory.
 - *The planarity test* agreed with networkx on 48,000 graphs. 18,000 of them came from the run, and the others were random graphs with about as many edges as a planar graph can have.
 
 ## What it does not show
 
 - The theorem is about a smallest counterexample with as many edges as possible. K₈s of vertices of degree at most 12 do exist in biplanar graphs.
-- K₈s with a high vertex remain possible.
+- K₈s with a high vertex remain possible. A first step towards those with only one: at most two vertices of a biplanar graph are adjacent to all seven vertices of a K₇ ([check_common_neighbours.py](check_common_neighbours.py), a complete enumeration). So if w is the only high vertex of the K₈, at most one vertex outside is adjacent to the other seven.
 - It says nothing about the unknown 8-critical graph in the corollary.
 - If the high vertices are not 4-colourable among themselves, the corollary does not apply.
 

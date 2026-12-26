@@ -10,8 +10,6 @@
 
 ## Where that leaves the problem
 
-> **Draft.** The computation behind Theorem 16 is still running. Until it is complete, everything here about K₈s of low vertices, and what follows from it for 4-colourable high vertices, is only a conjecture.
-
 Under assumption 2, **maximum degree 12 is closed**: every biplanar graph with maximum degree at most 12 is 11-colourable ([derivation](delta-twelve/BK_PREPRINT.md)).
 
 **What remains is degree 13 and above.** Let G be a biplanar graph that is not 11-colourable, with as few vertices as possible and, among these, with as **many** edges as possible. Call a vertex high if its degree is at least 13 and low otherwise. Let H be the graph on the high vertices. Then:
@@ -46,7 +44,7 @@ So every 4-colourable H is reduced to one colouring question, but none is settle
    - Choose one of the five, w. [Theorem 18](high-degree/FOUR_HIGH_VERTICES.md#theorem-18) gives two overlapping 8-critical graphs F₁ and F₂ that contain no high vertex except perhaps w. Low vertices have degree 7 or 8 in them, and some low vertex has degree 8 in F₁.
    - It is enough to exclude such an F₁ for one w. If F₁ contains w, it need not be unknown: K₁ ∨ C₅[3,2,3,3,2] and C₅[K₃] are examples. K₈s that contain w are no obstacle, and neither are the infinitely many known graphs built from them.
    - If one of the five has degree 13, there is [another restriction](high-degree/FOUR_HIGH_VERTICES.md#proposition-8).
-4. **H that is not 4-colourable, in general.** Nothing is known beyond item 3. The first cases are a K₆, seven high vertices with a K₅, and the join of K₂ and a five-cycle. With seven vertices the count in the proof of Theorem 18 is too weak. A version of Theorem 16 for a K₈ with one high vertex would help: keep this vertex and delete only the other seven. Use the two planar layers, since H can be any biplanar graph as far as we know.
+4. **H that is not 4-colourable, in general.** Nothing is known beyond item 3. The first cases are a K₆, seven high vertices with a K₅, and the join of K₂ and a five-cycle. With seven vertices the count in the proof of Theorem 18 is too weak. A version of Theorem 16 for a K₈ with one high vertex w would help: keep w and delete only the other seven. By Hall's theorem an 11-colouring of the rest extends to them, unless some four colours occur outside the K₈ next to each of the seven, or some five next to six of them, all different from the colour of w. As in Theorem 16, new edges can exclude this if every vertex outside misses one of the seven. [At most one does not](high-degree/no-low-k8/README.md#what-it-does-not-show). Use the two planar layers, since H can be any biplanar graph as far as we know.
 
 **Answered on 25 December: no.** The question whether every biplanar graph is 8-colourable if its vertices of degree 10 or more are pairwise nonadjacent stood first on this list. A graph with [23 vertices](high-degree/FOUR_HIGH_VERTICES.md#proposition-14) shows that it is not. So the removed sets must be chosen with care. With only one such vertex the question is open, but a counterexample contains an unknown F.
 

@@ -403,8 +403,6 @@ In this section G has as many edges as possible among the biplanar graphs that n
 >
 > **Corollary.** If H is 4-colourable, then G contains an unknown low 8-critical graph.
 
-**Unfinished:** the computation is still running. Until it is complete, Theorem 16, its corollary and Theorems 17 and 18 are only conjectures.
-
 The [proof](no-low-k8/README.md) deletes a K₈ of low vertices and draws new edges between its outside neighbours, in both layers. The new graph is smaller, so it has an 11-colouring. The new edges are chosen so that this colouring extends to the K₈, which is a contradiction. A computer search finds enough such choices for each of the 27,560 ways to draw K₈ in two layers, and a second program checks them. The number of edges matters because G then consists of two triangulated layers.
 
 *Proof of the corollary.* Enlarge the four colour classes of H, one after another, to maximal independent sets. What is left consists of low vertices, has maximum degree at most 8 and is not 7-colourable. So it contains an 8-critical graph F, which is a K₈ or has maximum degree 8 by Brooks' theorem. Theorem 16 excludes K₈, and Proposition 5 excludes C₅[K₃]. ∎
@@ -583,7 +581,7 @@ Take G as in [Theorem 16](#theorem-16), and let H be 4-colourable. Choose four d
 | `python3 check_hitting.py` | Random test of Theorem 12 and of the process in its proof, and the examples that show it is best possible. Needs networkx | 30 seconds |
 | `python3 check_few_edges.py` | Random test of Lemma 20 with smaller numbers | 50 seconds |
 | `python3 check_five.py` | Theorems 17 and 18: the counts of edges, and a random test of steps 3 and 5 of Theorem 18 | 30 seconds |
-| [no-low-k8/](no-low-k8/README.md) | Theorem 16: no K₈ of low vertices. A sample takes a minute | 6 hours on four cores |
+| [no-low-k8/](no-low-k8/README.md) | Theorem 16: no K₈ of low vertices. A sample takes a minute | 6.5 hours on four cores |
 | [k4-chain/](k4-chain/README.md) | Theorem 10: G contains no chain | 5 minutes |
 | [catlin-cone/](catlin-cone/README.md) | K₁ ∨ C₅[K₃] is not biplanar. Used in Proposition 5, Theorem 6, the addition to Theorem 4 and section 4 | 3 hours on four cores |
 

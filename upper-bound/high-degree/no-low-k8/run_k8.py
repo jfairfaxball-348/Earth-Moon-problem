@@ -3,13 +3,13 @@
 
     python3 run_k8.py                  30 drawings from all over the list (about a minute)
     python3 run_k8.py control          the facts must accept true placements from real graphs (15 seconds)
-    python3 run_k8.py all FOLDER       all drawings (about 6 hours with 4 processors); start it again to go on after a break
+    python3 run_k8.py all FOLDER       all drawings (about 6.5 hours with 4 processors); start it again to go on after a break
     python3 run_k8.py report FOLDER    what has been done so far
 
 Needs Linux, g++, networkx and CaDiCaL 1.7.4 or later (Debian, Ubuntu: libcadical-dev).
 
 FOLDER gets drawings.txt, the two programs and a result file for every piece of 20 drawings.  With --keep also the reductions
-(4 GB), so that they can be checked again with "check".  -p N: number of processes.
+(4.7 GB), so that they can be checked again with "check".  -p N: number of processes.
 """
 import argparse
 import collections
