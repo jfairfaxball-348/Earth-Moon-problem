@@ -1165,3 +1165,9 @@ Theorem 16 in upper-bound/high-degree/no-low-k8, unreviewed, not using SRC-0075.
 Let G be as in CLM-0179, and suppose that its vertices of degree at least 13 induce a 4-colourable graph H. Then G has an unknown induced 8-critical subgraph, in the sense of CLM-0176, on vertices of degree at most 12. If H has at most seven vertices, G has one that is not regular, and it has two different unknown ones that share at least three vertices. If H has at most four vertices, every vertex of degree 11 has degree 7 in one that is not regular.
 
 Corollary and Theorem 17 in upper-bound/high-degree/FOUR_HIGH_VERTICES.md, hand proofs from CLM-0179, unreviewed. They also rest on CLM-0172, the search of CLM-0168, SRC-0077, SRC-0079 and SRC-0011. So Conjecture 4.5 of SRC-0078 would imply that H contains K5 or K2 v C5 or has at least eight vertices. The bounds 9<=chi_2<=12 do not change.
+
+## CLM-0181 — PROGRAMME_PROVED (computer-assisted)
+
+Let G be as in CLM-0179, and suppose that it has exactly five vertices of degree at least 13 and that these are mutually adjacent. Let w be one of them. Then G has two different induced 8-critical subgraphs F1 and F2 that contain none of the other four and have at least three common vertices, one of them different from w. All vertices other than w have degree 7 or 8 in F1 and in F2, and at least one has degree 8 in F1.
+
+Theorem 18 in upper-bound/high-degree/FOUR_HIGH_VERTICES.md, a hand proof from CLM-0179, unreviewed. It also rests on SRC-0011 and SRC-0079. The idea of combining a lemma of Hajnal with Haxell's theorem is in SRC-0081. check_five.py tests its combinatorial steps on random graphs. F1 may be a known graph if it contains w. The bounds 9<=chi_2<=12 do not change.

@@ -21,7 +21,10 @@ vertex v outside it. It is enough to test maximal independent sets, as larger se
    degree 14, and all others have degree at most 9.
 5. A biplanar graph on 23 vertices that needs nine colours, although its vertices of degree at least 10 are
    not adjacent.  It comes from example 4: a K8 takes over two edges of one of the two extra vertices.
-6. None of the 8-critical graphs with a K7 on 15 vertices (at most 60 edges) or 16 vertices (at most
+6. K5 joined to 12 independent vertices is biplanar. So five mutually adjacent vertices of high degree can have
+   12 common neighbours. This is the largest number: K5,13 has 65 edges, and two planar bipartite layers on
+   18 vertices have at most 64.
+7. None of the 8-critical graphs with a K7 on 15 vertices (at most 60 edges) or 16 vertices (at most
    64 edges) listed in validation/lower-bound/m1-below-19 has maximum degree at most 8.
 """
 
@@ -230,6 +233,19 @@ def nonadjacent_large_vertices():
           f"19 and 14, all others at most 9")
 
 
+FIVE = """0-3 0-6 0-7 0-9 1-3 1-5 1-13 1-14 1-15 1-16 2-3 2-4 2-10 2-11 2-12 3-4 3-6 3-7 3-8 3-9 3-10 3-11 3-12 3-13 3-15
+3-16 4-5 4-7 4-8 4-9 4-10 4-12 4-13 4-14 4-15
+| 0-1 0-2 0-4 0-5 0-8 0-10 0-11 0-12 0-13 0-14 0-15 0-16 1-2 1-4 1-6 1-7 1-8 1-9 1-10 1-11 1-12 2-5 2-6 2-7 2-8 2-9
+2-13 2-14 2-15 2-16 3-5 3-14 4-6 4-11 4-16"""
+
+
+def common_neighbours():
+    layers = read_layers(FIVE)
+    edges = [(u, v) for u, v in itertools.combinations(range(17), 2) if u < 5]
+    assert sorted(layers[0] + layers[1]) == edges
+    print(f"6. K5 joined to 12 independent vertices: 17 vertices, {len(edges)} edges, {planar(layers)}")
+
+
 def small_critical_graphs():
     folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "validation", "lower-bound",
                           "m1-below-19", "one-missing-edge")
@@ -245,7 +261,7 @@ def small_critical_graphs():
             lowest = min(lowest, max(near.bit_count() for near in neighbourhoods(n, edges)))
         assert len(graphs) == count and lowest >= 9
         out.append(f"{count} graphs on {n} vertices, maximum degree at least {lowest}")
-    print("6. listed 8-critical graphs with a K7: " + "; ".join(out))
+    print("7. listed 8-critical graphs with a K7: " + "; ".join(out))
 
 
 if __name__ == "__main__":
@@ -254,4 +270,5 @@ if __name__ == "__main__":
     chain_example()
     two_large_vertices()
     nonadjacent_large_vertices()
+    common_neighbours()
     small_critical_graphs()

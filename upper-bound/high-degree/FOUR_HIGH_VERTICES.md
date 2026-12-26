@@ -16,6 +16,7 @@ Throughout, G is a biplanar graph that needs 12 colours and has as few vertices 
 | **H is 4-colourable** | **G contains an unknown low 8-critical graph** | [Corollary](#theorem-16) |
 | H is 4-colourable and has at most seven vertices | G contains an irregular one, and it contains two different unknown ones that share at least three vertices | [Theorem 17](#theorem-17) |
 | \|H\| ≤ 4 | every vertex of degree 11 lies in an irregular one | [Theorem 17](#theorem-17) |
+| \|H\| = 5, all mutually adjacent | for each w in H, G contains two different 8-critical graphs that share at least three vertices. They contain no high vertex except perhaps w, and one of them has a low vertex of degree 8 | [Theorem 18](#theorem-18) |
 
 **For every G.**
 
@@ -344,7 +345,9 @@ So two obstacles are left in the 4-colourable case, whatever the number of high 
 The two biplanar graphs need only eight colours. They show that a proof with three sets must use more than biplanarity, for example criticality or the average degree.
 
 **Four sets.** Section 2 stops at irregular graphs F. There are two further limits.
-- *Five mutually adjacent high vertices.* Five sets are needed. Then the rest has maximum degree 7 and must be 6-coloured, so every K₇ is an obstruction, and K₇s are not controlled in the way K₈s are.
+- *Five mutually adjacent high vertices.* With five sets, the rest has maximum degree 7 and must be 6-coloured. So every K₇ is an obstruction, and K₇s are not controlled in the way K₈s are. With four sets, one high vertex w stays in the rest. Proposition 8 does this for a w that keeps at most eight neighbours. There are two obstacles in general.
+  - w keeps every vertex that is adjacent to all five. There can be 12 of these: K₅ joined to 12 independent vertices is biplanar ([check_limits.py](check_limits.py)). So the smallest configuration that this method cannot handle has 14 vertices: five mutually adjacent high vertices with nine common neighbours.
+  - If w keeps nine or more neighbours, F can be one of infinitely many known graphs. For example, take two K₈s that share only w, delete an edge wx of one and an edge wy of the other, and add xy. This graph is 8-critical (Hajós), and only w has a degree above 7. The step can be repeated. [Theorem 18](#theorem-18) shows how to avoid these graphs, but not all others.
 - *Eight high vertices.* Every 4-colouring of H may now use each colour twice, as for two disjoint K₄s. Then no single set can be chosen to meet all low K₈s as in Theorem 4, because that proof starts from a set with only one high vertex.
   - One low K₈ alone defeats every choice of four sets if each of its vertices has neighbours of all four colours in every 4-colouring of H. By Theorem 11 this is the only new obstruction when H is 4-colourable.
   - Such K₈s exist in biplanar graphs, for example in the chain of Theorem 10. So planarity alone does not exclude them. Theorem 16 uses that G is a smallest counterexample.
@@ -394,7 +397,7 @@ In this section G has as many edges as possible among the biplanar graphs that n
 >
 > **Corollary.** If H is 4-colourable, then G contains an unknown low 8-critical graph.
 
-**Unfinished:** the computation is still running. Until it is complete, Theorem 16, its corollary and Theorem 17 are only conjectures.
+**Unfinished:** the computation is still running. Until it is complete, Theorem 16, its corollary and Theorems 17 and 18 are only conjectures.
 
 The [proof](no-low-k8/README.md) deletes a K₈ of low vertices and draws new edges between its outside neighbours, in both layers. The new graph is smaller, so it has an 11-colouring. The new edges are chosen so that this colouring extends to the K₈, which is a contradiction. A computer search finds enough such choices for each of the 27,560 ways to draw K₈ in two layers, and a second program checks them. The number of edges matters because G then consists of two triangulated layers.
 
@@ -417,6 +420,52 @@ The [proof](no-low-k8/README.md) deletes a K₈ of low vertices and draws new ed
   - So two members share a vertex. It has at most 12 neighbours, and at least 7 in each of the two. So they have at least two more vertices in common.
 - (c) In the proof of Theorem 7, F is a K₈ or irregular. Theorem 16 excludes K₈. ∎
 
+<a id="theorem-18"></a>
+### Theorem 18: five mutually adjacent high vertices
+
+If H is a K₅, four sets leave one high vertex w in the rest. The 8-critical graph F in the rest may then contain w with any degree. Section 3 describes infinitely many known graphs of this kind, built from K₈s. The next theorem shows that these can be avoided.
+
+> **Theorem 18** (computer-assisted, through Theorem 16). Suppose H consists of five mutually adjacent vertices, and let w be one of them. Then G contains two different induced 8-critical graphs F₁ and F₂ such that
+> - all their vertices are low, except perhaps w, and every low vertex has degree 7 or 8 in them;
+> - some low vertex has degree 8 in F₁;
+> - F₁ and F₂ have a low vertex in common, and at least three vertices in all.
+
+*Proof.* Let a₁, …, a₄ be the other vertices of H. Let 𝓕 be the set of all induced 8-critical subgraphs of G − {a₁, …, a₄} in which every low vertex has degree at most 8. A member of 𝓕 is of the *second kind* if some low vertex has degree 8 in it, and of the *first kind* otherwise. Suppose that no member of the second kind shares a low vertex with another member. We show that G is 11-colourable.
+
+1. *Every F of the first kind contains w and a K₇ of low vertices, at least six of them adjacent to w.* If w is not in F, then F is a K₈ by Brooks' theorem, and Theorem 16 excludes this. So w is in F, and by Gallai's theorem every block of F − w is complete or an odd cycle. Let Q be an end block. All its vertices, with at most one exception, have their seven neighbours in Q ∪ {w}. So Q is complete and has at least seven vertices. By Theorem 16 it has exactly seven, and at most one of them is not adjacent to w.
+
+   Let 𝒬 be the set of all K₇s that arise in this way: low, contained in a member of the first kind, and with at most one vertex not adjacent to w.
+2. *What is enough.* Suppose that some low vertices can be given colours 1, 2, 3, 4 such that adjacent vertices have different colours, no vertex with colour j is adjacent to a_j, and every Q in 𝒬 and every F of the second kind has a coloured low vertex. Then G is 11-colourable. To see this, let the j-th set consist of a_j and the vertices with colour j, and enlarge the four sets, one after another, to maximal independent sets. They do not contain w. In the rest every low vertex has degree at most 8. If the rest were not 7-colourable, it would contain a member of 𝓕. But the four sets meet all members of 𝓕.
+3. *Stars.* By Theorem 16 the K₇s in 𝒬 are largest cliques in the graph of all low vertices. By Hajnal's lemma, the intersection and the union of any family of largest cliques together have at least twice as many vertices as one of the cliques, here 14. (Add the cliques one by one. If Z′ and U′ are the intersection and the union so far and Q is the next clique, then (Q ∩ U′) ∪ Z′ is a clique too. So the union gains at least as many vertices as the intersection loses.) A *star* is a subfamily of 𝒬 with a common vertex. For a maximal star let Z be the intersection and U the union of its members. Every member of 𝒬 that meets Z belongs to the star. So the sets Z of different maximal stars are disjoint. Choose a set of maximal stars that covers 𝒬 and from which none can be left out. Let Z_i and U_i belong to the i-th star, and let Q_i be a member of it that belongs to no other chosen star.
+   - (a) *If Z_k meets U_i for some k ≠ i, then |Z_i| + |Z_k| ≤ 7, and Z_k is contained in U_i − Q_i, which has |U_i| − 7 vertices.* For Z_k meets some Q in the i-th star. This Q also belongs to the k-th star, so it contains both Z_i and Z_k. And Q_i does not meet Z_k.
+   - (b) A vertex of Z_i is adjacent to all other vertices of U_i. So it has at most 12 − |U_i| neighbours outside U_i ∪ {w} if it is adjacent to w, and at most 13 − |U_i| if not.
+   - (c) If Z_i has only one vertex, then |U_i| = 13, and this vertex is not adjacent to w and has no neighbours outside U_i. Otherwise some vertex of Z_i is adjacent to w, and |U_i| ≤ 12.
+
+   A star is *single* if |U_i| = 7, *tight* if |U_i| = 8, and *wide* otherwise. A single star has one member, and this K₇ meets no other member of 𝒬. In a tight star Z_i has six vertices, the other two vertices of U_i are not adjacent, and at least six vertices of U_i are adjacent to w.
+4. *Colours for the single and tight stars and for the second kind.* Each of these forms a *class*. Its candidates are the vertices of Q_i that are adjacent to w for a single star, the vertices of Z_i for a tight star, and all low vertices for an F of the second kind. A pair (q, j) is *open* if q is a candidate that is not adjacent to a_j. Two open pairs (q, j) and (q′, j) from different classes *conflict* if q and q′ are adjacent. We want one open pair from each class without conflicts.
+   - A candidate has at least seven neighbours that are w or candidates of no other class. They lie in Q_i ∪ {w}, U_i or F. So it has at most five neighbours in other classes.
+   - *Any m classes have at least 9m − 8 + r open pairs, where r is the number of edges between candidates in different ones of these classes.* Let X be the union of the sets Q_i, U_i and F − w that belong to the m classes. G has at most 6(|X| + 5) − 12 edges on X ∪ H, and 10 of them are in H. This leaves at most 6|X| + 8. A class with c candidates and p open pairs sends at least 4c − p edges to a₁, …, a₄. Say it has v vertices in X, and e edges among them and to w. Then the sum of e + 4c − p over the classes, plus r, is at most 6|X| + 8. And e + 4c − 6v is at least 9 for every class:
+
+     | class | v | c | e | e + 4c − 6v |
+     | --- | --- | --- | --- | --- |
+     | single star, y vertices adjacent to w | 7 | y ≥ 6 | 21 + y | 5y − 21 ≥ 9 |
+     | tight star | 8 | 6 | at least 27 + 6 | at least 9 |
+     | second kind, with w | v ≥ 8 | v | at least (27v + 7)/7 | more than 15 |
+     | second kind, without w | v ≥ 9 | v | at least (27v − 20)/7 | more than 13 |
+
+     The last two values of e are the bound of Kostochka and Yancey. The sets in X are disjoint, except that two tight stars may share a vertex x outside Z_i and Z_k. Then x has its 12 neighbours in Z_i ∪ Z_k, so it is not adjacent to w, and no edge is counted twice.
+   - Suppose that the choice is impossible. By Haxell's theorem there are m ≥ 1 classes and a set D of at most 2(m − 1) of their open pairs such that every open pair of these classes conflicts with one in D. For a candidate q let μ(q) ≤ 4 be the number of pairs (q, j) in D, and let c(q) ≤ 5 be the number of its neighbours in the other m − 1 classes. All sums are over the q that occur in D. Then the m classes have at most Σ μ(q)c(q) open pairs, and r ≥ ½ Σ c(q). So 9m − 8 ≤ Σ (μ(q) − ½)c(q) ≤ (35/8)|D| ≤ (35/4)(m − 1). This is impossible.
+5. *Colours for the wide stars.* Treat them one after another, those with smaller |U_i| first. Choose a vertex z in Z_i, adjacent to w if there is one. There is a colour left for z if at most three of its neighbours are coloured or among a₁, …, a₄. Let t be the number of coloured vertices in U_i. None of them was chosen for a single star or for an F of the second kind, since these do not meet U_i. So each of them lies in its own Z_k as in (a).
+   - *|U_i| = 13.* Then z is not adjacent to w and has no neighbours outside U_i. Each of these Z_k has at least two vertices, since a K₇ containing Z_i ∪ Z_k has only one vertex that is not adjacent to w. So t ≤ 6/2 = 3.
+   - *|U_i| = 9.* Then |Z_i| ≥ 5, and so far only stars with |Z_k| ≥ 5 have been treated. So t = 0 by (a), and z has at most three neighbours outside U_i ∪ {w}.
+   - *|U_i| = 10, 11 or 12.* The stars treated so far have |U_k| ≤ 12, so each of these Z_k has at least two vertices by (c), and t ≤ (|U_i| − 7)/2. Together with the neighbours outside U_i ∪ {w} there are at most (17 − |U_i|)/2 < 4.
+
+So step 2 applies, and G is 11-colourable, a contradiction. Finally, a common low vertex has at most 12 neighbours, and at least seven in each of F₁ and F₂. So these have at least two more vertices in common. ∎
+
+[check_five.py](check_five.py) checks the numbers in step 4 and tests steps 3 and 5 on random graphs.
+
+F₁ need not be unknown. For example, K₁ ∨ C₅[3,2,3,3,2] is 8-critical, with one vertex of degree 13 and all others of degree 7 or 8. We do not know whether such graphs can be excluded in G.
+
 ## 6. What is left
 
 1. **Unknown 8-critical graphs.** To settle every 4-colourable H, it is enough to show that G contains no unknown 8-critical graph F of low vertices. For at most seven high vertices it is enough to exclude irregular ones, and this would follow from Rabern's conjecture. What we know about F and its place in G:
@@ -425,7 +474,7 @@ The [proof](no-low-k8/README.md) deletes a K₈ of low vertices and draws new ed
    - With at most seven high vertices there are two overlapping graphs of this kind, and with at most four [every vertex of degree 11](#theorem-17) lies in an irregular one.
 
    The [preprint](../delta-twelve/BK_PREPRINT.md) treats maximum degree 9 directly, and its result says nothing about F.
-2. **H that is not 4-colourable.** The smallest case is five mutually adjacent high vertices, at least one of degree 15 or more. With seven vertices there is one more case, the join of K₂ and a five-cycle.
+2. **H that is not 4-colourable.** The smallest case is five mutually adjacent high vertices, at least one of degree 15 or more. For each of them, w, [Theorem 18](#theorem-18) gives two overlapping 8-critical graphs that contain no high vertex except perhaps w. To settle this case it is enough to exclude, for one w, the graphs F₁ described there. With more high vertices the count in its proof is too weak: a K₇ whose vertices are all adjacent to w and to every colour class of H − w cannot be met. A version of Theorem 16 for a K₈ with one high vertex would help there. With seven vertices there is one more case, the join of K₂ and a five-cycle.
 3. **One large vertex.** Is every biplanar graph with at most one vertex of degree 10 or more 8-colourable? A counterexample contains an unknown 8-critical graph ([section 4](#proposition-14)), so this question is close to item 1.
 
 If there are exactly four high vertices, Propositions 1 and 2 also give Σ(d − 12) ≥ 10 over them, so G has at least 34 vertices of degree 11.
@@ -440,6 +489,7 @@ If there are exactly four high vertices, Propositions 1 and 2 also give Σ(d −
 | `python3 check_two_k4.py` | Theorem 11: the ten graphs are not biplanar. Needs networkx and python-sat. `types` checks steps 5 and 6, `eight` lists the graphs H, and `control` runs the test on biplanar graphs, all in seconds | 2 minutes on four cores |
 | `python3 check_limits.py` | The examples in sections 3 and 4, and the maximum degrees of the 77 listed graphs | 1 second |
 | `python3 check_hitting.py` | Random test of Theorem 12 and of the process in its proof, and the examples that show it is best possible. Needs networkx | 30 seconds |
+| `python3 check_five.py` | Theorem 18: the numbers in step 4, and a random test of steps 3 and 5 | 25 seconds |
 | [no-low-k8/](no-low-k8/README.md) | Theorem 16: no K₈ of low vertices. A sample takes a minute | 6 hours on four cores |
 | [k4-chain/](k4-chain/README.md) | Theorem 10: G contains no chain | 5 minutes |
 | [catlin-cone/](catlin-cone/README.md) | K₁ ∨ C₅[K₃] is not biplanar. Used in Proposition 5, Theorem 6, the addition to Theorem 4 and section 4 | 3 hours on four cores |
@@ -450,7 +500,8 @@ If there are exactly four high vertices, Propositions 1 and 2 also give Σ(d −
 - The linking lemma: selene_opus, [rStation paper 13](https://rstation.ai/problems/earth_moon/papers/13). The K₈-hitting theorem it leads to: [paper 98](https://rstation.ai/problems/earth_moon/papers/98). Theorem 12 extends its version with one given vertex to several. We found no earlier statement of this, but our search was short.
 - (BKT): O. V. Borodin, A. V. Kostochka and B. Toft, *Variable degeneracy: extensions of Brooks' and Gallai's theorems*, Discrete Mathematics 214 (2000), 101–112. We read the statement in the paper of Thomas Schweser and Michael Stiebitz, [arXiv:1804.04894](https://arxiv.org/abs/1804.04894), not in the original.
 - Landon Rabern, [arXiv:1209.3646](https://arxiv.org/abs/1209.3646): the conjecture on irregular graphs (4.5), and the argument behind Theorem 7 (his Theorem 4.4). He also showed how to avoid regular components in partitions, [arXiv:1102.1169](https://arxiv.org/abs/1102.1169) and [arXiv:1202.5855](https://arxiv.org/abs/1202.5855), after ideas of Catlin and Mozhan. Lemma 2 is in the same spirit.
-- Penny Haxell, *A note on vertex list colouring*, Combinatorics, Probability and Computing 10 (2001), 345–347: classes of size at least 2Δ in a graph of maximum degree Δ have an independent transversal. Theorem 13 uses this form. Theorems 11 and 17 use the form with dominating sets, as stated by Ronen Wdowinski, [arXiv:2511.04863](https://arxiv.org/abs/2511.04863), Section 6.1.
+- Penny Haxell, *A note on vertex list colouring*, Combinatorics, Probability and Computing 10 (2001), 345–347: classes of size at least 2Δ in a graph of maximum degree Δ have an independent transversal. Theorem 13 uses this form. Theorems 11, 17 and 18 use the form with dominating sets, as stated by Ronen Wdowinski, [arXiv:2511.04863](https://arxiv.org/abs/2511.04863), Section 6.1.
+- András Hajnal, *A theorem on k-saturated graphs*, Canadian Journal of Mathematics 17 (1965), 720–724: the lemma on largest cliques in Theorem 18. We read it in Andrew King's paper [arXiv:0911.1741](https://arxiv.org/abs/0911.1741), which combines it with Haxell's theorem to meet all largest cliques with one independent set. Theorem 18 follows this idea with four sets.
 - Alexandr Kostochka and Matthew Yancey, [arXiv:1209.1050](https://arxiv.org/abs/1209.1050): the lower bound for the number of edges of a critical graph.
 - Penny Haxell and Reza Naserasr, *A note on Δ-critical graphs*, Graphs and Combinatorics 39, 101 (2023), on the scarcity of such graphs.
 - Theorem 16 has its [own list](no-low-k8/README.md#credits).

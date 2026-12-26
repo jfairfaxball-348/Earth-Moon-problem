@@ -28,6 +28,7 @@ New research records live in each agent's directory. Record only substantive mat
 - Every K₈ [has a high vertex](high-degree/no-low-k8/README.md). This rests on a computation of several hours.
 - So if four colours are enough for the high vertices, the graph [contains an unknown 8-critical graph with maximum degree 8](high-degree/FOUR_HIGH_VERTICES.md#theorem-16).
 - If there are also at most seven high vertices, it contains an irregular one. Rabern conjectured in 2012 that no irregular one exists.
+- The smallest case that needs five colours is five mutually adjacent high vertices. It is [reduced to pairs of overlapping 8-critical graphs](high-degree/FOUR_HIGH_VERTICES.md#theorem-18), but not settled.
 
 For a comparison of the routes 12 → 11 → 10 → 9 and a direct proof of 9, read [routes to nine](routes-to-nine/README.md) (23 December 2026).
 

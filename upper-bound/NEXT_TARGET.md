@@ -20,7 +20,8 @@ Under assumption 2, **maximum degree 12 is closed**: every biplanar graph with m
 - H is not 3-colourable ([proof](high-degree/README.md), conditional on the preprint);
 - if H has exactly four vertices, they are mutually adjacent and one has degree at least 16. If H has exactly five, one has degree at least 15 ([second note](high-degree/FOUR_HIGH_VERTICES.md), conditional on the preprint);
 - G has no K₈ of low vertices ([Theorem 16](high-degree/no-low-k8/README.md), computer-assisted, not using the preprint);
-- **if H is 4-colourable, G contains an unknown 8-critical graph F** ([corollary](high-degree/FOUR_HIGH_VERTICES.md#theorem-16), not using the preprint).
+- **if H is 4-colourable, G contains an unknown 8-critical graph F** ([corollary](high-degree/FOUR_HIGH_VERTICES.md#theorem-16), not using the preprint);
+- if H consists of five mutually adjacent vertices, G contains for each of them, w, two overlapping 8-critical graphs with no high vertex except perhaps w ([Theorem 18](high-degree/FOUR_HIGH_VERTICES.md#theorem-18), not using the preprint).
 
 **The unknown graph F.** It is an 8-critical graph of low vertices with maximum degree 8, other than C₅[K₃]. It has at least 17 vertices. No such graph is known.
 - If H has at most seven vertices, G contains an irregular F: its degrees 7 and 8 both occur ([Theorem 17](high-degree/FOUR_HIGH_VERTICES.md#theorem-17)). Rabern conjectured in 2012 that there is no irregular one ([arXiv:1209.3646](https://arxiv.org/abs/1209.3646), Conjecture 4.5).
@@ -38,8 +39,11 @@ So every 4-colourable H is reduced to one colouring question, but none is settle
    - With at most seven high vertices, G contains two different graphs F that share at least three vertices. With at most four, every vertex of degree 11 lies in an irregular one ([Theorem 17](high-degree/FOUR_HIGH_VERTICES.md#theorem-17)).
    - The preprint's result says nothing about F: it treats maximum degree 9 directly.
    - The method of Theorem 16 needs a dense part of F to delete. So far we only know that F contains a triangle of vertices of degree 8.
-3. **Five mutually adjacent high vertices**, one of degree at least 15. This is the smallest case where H is not 4-colourable. If one of them has degree 13 and there is no irregular F, its nine other neighbours are [adjacent to all five](high-degree/FOUR_HIGH_VERTICES.md#proposition-8). Theorem 16 does not cover a K₈ that contains a high vertex. Its method might extend to a K₈ with one high vertex, if that vertex is kept.
-4. **H that is not 4-colourable, in general.** Nothing is known beyond item 3. Use the two planar layers, since H can be any biplanar graph as far as we know.
+3. **Five mutually adjacent high vertices**, one of degree at least 15. This is the smallest case where H is not 4-colourable.
+   - Choose one of them, w. [Theorem 18](high-degree/FOUR_HIGH_VERTICES.md#theorem-18) gives two overlapping 8-critical graphs F₁ and F₂ that contain no high vertex except perhaps w. Low vertices have degree 7 or 8 in them, and some low vertex has degree 8 in F₁.
+   - It is enough to exclude such an F₁ for one w. If F₁ contains w, it need not be unknown: K₁ ∨ C₅[3,2,3,3,2] and C₅[K₃] are examples. K₈s that contain w are no obstacle, and neither are the infinitely many known graphs built from them.
+   - If one of the five has degree 13, there is [another restriction](high-degree/FOUR_HIGH_VERTICES.md#proposition-8).
+4. **H that is not 4-colourable, in general.** Nothing is known beyond item 3. The first cases are five mutually adjacent high vertices with one or two others, and the join of K₂ and a five-cycle. There the count in the proof of Theorem 18 is too weak. A version of Theorem 16 for a K₈ with one high vertex would help: keep this vertex and delete only the other seven. Use the two planar layers, since H can be any biplanar graph as far as we know.
 
 **Answered on 25 December: no.** The question whether every biplanar graph is 8-colourable if its vertices of degree 10 or more are pairwise nonadjacent stood first on this list. A graph with [23 vertices](high-degree/FOUR_HIGH_VERTICES.md#proposition-14) shows that it is not. So the removed sets must be chosen with care. With only one such vertex the question is open, but a counterexample contains an unknown F.
 

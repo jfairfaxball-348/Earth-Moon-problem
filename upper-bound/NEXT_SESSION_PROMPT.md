@@ -24,10 +24,12 @@ What remains: a biplanar graph G that needs 12 colours, with as few vertices as 
 
 What the last session found, not using the preprint: G has no K8 of low vertices (Theorem 16, a hand proof with a computation of several hours). So if H is 4-colourable, however large, G contains an unknown 8-critical graph F. F consists of low vertices, has maximum degree 8 and at least 17 vertices, and is not C5[K3]. Nobody knows such a graph. If H has at most seven vertices, G contains an irregular F (degrees 7 and 8 both occur), and Rabern conjectured in 2012 that no irregular one exists (arXiv:1209.3646, Conjecture 4.5).
 
-A. Check the proof of Theorem 16 in upper-bound/high-degree/no-low-k8/README.md, as a referee would: Lemmas 1 to 6, facts F1 to F16, rules 1 to 4, and whether check_k8.cpp does what they say. Nobody has reviewed it. Then check Theorem 17 in FOUR_HIGH_VERTICES.md. If you can, write a second checker from the README alone.
+If H consists of five mutually adjacent vertices, G contains for each of them, w, two overlapping 8-critical graphs with no high vertex except perhaps w, and one of these graphs has a low vertex of degree 8 (Theorem 18).
+
+A. Check the proof of Theorem 16 in upper-bound/high-degree/no-low-k8/README.md, as a referee would: Lemmas 1 to 6, facts F1 to F16, rules 1 to 4, and whether check_k8.cpp does what they say. Nobody has reviewed it. Then check Theorems 17 and 18 in FOUR_HIGH_VERTICES.md.
 B. Exclude F inside G. This would settle every 4-colourable H. Start with four high vertices: then every vertex of degree 11 lies in an irregular F, and G has two different graphs F that overlap (Theorem 17).
-C. Take five mutually adjacent high vertices, one of degree 15 or more. This is the smallest H that is not 4-colourable. Proposition 8 shows how four sets can leave one of them in place. One tool may be a version of Theorem 16 for a K8 with one high vertex, where this vertex is kept and only the other seven are deleted.
-D. If this resists, describe the smallest configuration with five mutually adjacent high vertices that no known argument excludes.
+C. Take five mutually adjacent high vertices, one of degree 15 or more. This is the smallest H that is not 4-colourable. By Theorem 18 it is enough to exclude, for one of them, the graphs F1 described there. Start with the known ones that contain w: K1 v C5[3,2,3,3,2], and C5[K3] with one high vertex.
+D. If this resists, take the next H that are not 4-colourable: five mutually adjacent high vertices with one or two others, and the join of K2 and a five-cycle. The count in the proof of Theorem 18 is too weak there. One tool may be a version of Theorem 16 for a K8 with one high vertex, where this vertex is kept and only the other seven are deleted.
 
 Known dead ends:
 - Edge counting with "no K9" cannot prove even 10 colours (upper-bound/routes-to-nine/README.md).
