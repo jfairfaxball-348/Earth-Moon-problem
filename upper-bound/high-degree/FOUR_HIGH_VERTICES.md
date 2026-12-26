@@ -1,32 +1,39 @@
 # Few vertices of high degree
 
-*24 December 2026. Continues [the first note](README.md). **Not independently reviewed.** The proved interval stays 9 ≤ χ₂ ≤ 12.*
+*24 December 2026, extended on 26 December. Continues [the first note](README.md). **Not independently reviewed.** The proved interval stays 9 ≤ χ₂ ≤ 12.*
 
-Throughout, G is a smallest biplanar graph that needs 12 colours: fewest vertices, then fewest edges. So G is 12-critical, every degree is at least 11, and at least 24 vertices have degree 11. A vertex is **high** if its degree is at least 13 and **low** otherwise. H is the set of high vertices, and "low" graphs consist of low vertices of G.
+Throughout, G is a biplanar graph that needs 12 colours and has as few vertices as possible. So G is 12-critical, every degree is at least 11, and at least 24 vertices have degree 11. A vertex is **high** if its degree is at least 13 and **low** otherwise. H is the set of high vertices, and "low" graphs consist of low vertices of G.
 
-"8-critical" means that the chromatic number is 8 and that deleting any vertex lowers it. A graph is **irregular** if its degrees are not all equal. "Conditional" means conditional on the [preprint](../delta-twelve/BK_PREPRINT.md), used only through (BK9): a graph with maximum degree at most 9 and no K₉ is 8-colourable.
+"8-critical" means that the chromatic number is 8 and that deleting any vertex lowers it. An 8-critical graph of low vertices is **unknown** if it has maximum degree 8 and is not C₅[K₃]. It then has at least 17 vertices ([proof](#order-of-f)), and nobody knows such a graph. A graph is **irregular** if its degrees are not all equal. "Conditional" means conditional on the [preprint](../delta-twelve/BK_PREPRINT.md), used only through (BK9): a graph with maximum degree at most 9 and no K₉ is 8-colourable.
 
 ## Results
 
+**If G also has as many edges as possible** among the graphs with the same number of vertices. These results do not use the preprint, but they rest on a [large computation](no-low-k8/README.md).
+
+| If | then | Proof |
+| --- | --- | --- |
+| *no assumption on H* | G has no K₈ of low vertices | [Theorem 16](#theorem-16) |
+| **H is 4-colourable** | **G contains an unknown low 8-critical graph** | [Corollary](#theorem-16) |
+| H is 4-colourable and has at most seven vertices | G contains an irregular one, and it contains two different unknown ones that share at least three vertices | [Theorem 17](#theorem-17) |
+| \|H\| ≤ 4 | every vertex of degree 11 lies in an irregular one | [Theorem 17](#theorem-17) |
+
+**For every G.**
+
 | If | then | Status |
 | --- | --- | --- |
-| \|H\| ≤ 6 and no five vertices of H are mutually adjacent | G contains an **irregular** low 8-critical graph F with maximum degree 8 | Not using the preprint. Hand proof for \|H\| ≤ 5 ([Theorem 4](#theorem-4)); for \|H\| = 6 it needs two computer proofs as well ([addition](#addition)) |
-| \|H\| ≤ 4 | G contains two different low 8-critical graphs with maximum degree 8 that share at least four vertices. Neither is a known graph | Not using the preprint. Computer-assisted ([Theorem 6](#theorem-6)) |
+| \|H\| ≤ 6 and no five vertices of H are mutually adjacent | G contains an irregular low 8-critical graph with maximum degree 8 | Not using the preprint. Hand proof for \|H\| ≤ 5 ([Theorem 4](#theorem-4)); for \|H\| = 6 it needs two computer proofs as well ([addition](#addition)) |
+| \|H\| ≤ 4 | G contains two different unknown low 8-critical graphs that share at least four vertices | Not using the preprint. Computer-assisted ([Theorem 6](#theorem-6)) |
 | \|H\| = 5, all mutually adjacent, and one of them, w, has degree 13 | the conclusion of the first row holds, but w may be a vertex of F; or all nine neighbours of w outside H are adjacent to all of H | Not using the preprint. Hand proof ([Proposition 8](#proposition-8)) |
 | \|H\| = 4 | some vertex of H has degree at least 16 | Conditional. Computer check ([Proposition 2](#proposition-2)), with a hand proof up to degree 14 |
 | \|H\| = 4 and one of them has degree 13 | the other three have degrees at least 14, 15 and 16 | Conditional. Hand proof ([Proposition 1](#proposition-1)) |
 | \|H\| = 5 | some vertex of H has degree at least 15 | Conditional. Hand proof ([Proposition 3](#proposition-3)) |
-| H − w is 3-colourable for some w, for example \|H\| ≤ 7 and H is 4-colourable | G contains an **unknown** low 8-critical graph: maximum degree 8, at least 17 vertices, not C₅[K₃] | Not using the preprint. Computer-assisted ([Theorem 4](#theorem-4) with Proposition 5) |
-| \|H\| = 8 and H is 4-colourable | the same, or some low K₈ sees all four colours at each of its vertices in every 4-colouring of H. The second is excluded if H is two disjoint K₄s with at most one edge between them | Not using the preprint. Computer-assisted ([Theorem 11](#theorem-11)) |
-| H is 4-colourable, with any number of vertices | G contains an unknown low 8-critical graph, or for every 4-colouring of H some low K₈ sends at least 23 edges to H, out of at most 40 that leave it. The second is excluded if H has at least 6\|H\| − 23 edges | Not using the preprint. Computer-assisted, through Proposition 5 ([Theorem 13](#theorem-13)) |
+| H is 4-colourable | G contains an unknown low 8-critical graph, or for every 4-colouring of H some low K₈ sends at least 23 edges to H. The second is excluded if H − w is 3-colourable for some w, and in some other cases | Not using the preprint. Computer-assisted, but without the large computation ([Theorems 4, 11 and 13](#theorem-13)) |
 | *no assumption on H* | G has no low C₅[K₃], Catlin's graph | Not using the preprint. Computer-assisted ([Proposition 5](#no-low-catlin-graph)) |
 | *no assumption on H* | G has no four disjoint K₄s, each joined completely to the next, with the middle two low | Not using the preprint. Computer-assisted ([Theorem 10](#theorem-10)) |
 
-**Why F matters.** Nobody knows an irregular 8-critical graph with maximum degree 8, and [Rabern conjectured in 2012](https://arxiv.org/abs/1209.3646) (Conjecture 4.5) that there is none. If he is right, then H contains five mutually adjacent vertices, or it has at least seven vertices.
+**Why this matters.** Four independent sets that contain all high vertices leave a graph that needs eight colours and has maximum degree at most 8. Only two such critical graphs are known, K₈ and C₅[K₃], and neither occurs on low vertices of G. So if there are no others, H is not 4-colourable. [Rabern conjectured in 2012](https://arxiv.org/abs/1209.3646) (Conjecture 4.5) that there is no irregular one. If he is right, then H contains five mutually adjacent vertices or the join of K₂ and a five-cycle, or it has at least eight vertices.
 
-So four high vertices are not settled. They are reduced to a conjecture about colouring that does not mention planarity.
-
-**Any number of high vertices.** If they are 4-colourable among themselves, two obstacles are left ([Theorem 13](#theorem-13)): an unknown 8-critical graph, and a K₈ of low vertices that sends more than half of its outside edges to high vertices.
+So the case of a 4-colourable H, however large, is not settled. It is reduced to a question about colouring that does not mention planarity.
 
 **A shortcut that fails.** If H is 4-colourable, three maximal sets can be removed so that all remaining vertices of degree 10 or more are pairwise nonadjacent. That does not give an 8-colouring of the rest: [Proposition 14](#proposition-14) is a biplanar graph on 23 vertices where it fails.
 
@@ -159,12 +166,12 @@ C₅[K₃] is regular, and it is the only 8-critical graph with maximum degree 8
 - *So the three neighbours in H − I₁ of a vertex v of F − z have different colours in every 3-colouring of H − I₁.* Suppose that one of them is d, not in the triangle. It has at most one neighbour in H − I₁, so it is not adjacent to one of the other two, say p. Identify d and p. The result has four vertices and at most four edges, so it is 3-colourable. Contradiction.
 - So all vertices of F − z are adjacent to a, b and c. Then (1) holds with A = {a, b, c}, and n ≤ 6. Contradiction. ∎
 
-**With seven high vertices** a regular F is not excluded in this way. If it exists, (1) gives n ≤ 24, so it is an unknown graph on 17 to 24 vertices. If K₈ and C₅[K₃] are the only 8-critical graphs with maximum degree at most 8, then H contains K₅ or the join of K₂ and a five-cycle, or it has at least eight vertices.
+**With seven high vertices** a regular F is not excluded in this way. If it exists, (1) gives n ≤ 24, so it is an unknown graph on 17 to 24 vertices. [Theorem 17](#theorem-17) excludes it by another choice of the sets.
 
 <a id="cone-or-overlap"></a>
 ### Theorem 6: two unknown graphs that overlap
 
-Call a low 8-critical graph with maximum degree 8 **unknown** if it is not C₅[K₃]. It then has at least 17 vertices. By Proposition 5, all of them in G are unknown.
+By Proposition 5, every low 8-critical graph with maximum degree 8 in G is unknown, so it has at least 17 vertices.
 
 <a id="theorem-6"></a>
 > **Theorem 6** (computer-assisted, through Proposition 5). If G has at most four high vertices, then G contains two different induced 8-critical graphs of low vertices with maximum degree 8 that share at least four vertices.
@@ -284,7 +291,7 @@ By (2), the sum of h(q) − 4 over q in T₁ ∪ T₂, plus the number of edges 
 
 So |Y_i| is 4 or 5 and |T_i| is 1 or 2. Up to isomorphism this describes ten graphs on the 24 vertices of A, B, Q₁ and Q₂, and G contains one of them. They have 131 or 132 edges. A biplanar graph on 24 vertices has at most 132, so the two layers would be triangulations of the sphere with at most one edge missing. An exact search in [check_two_k4.py](check_two_k4.py) shows that none of the ten graphs is biplanar. ∎
 
-The second alternative is open for the other 186 graphs H. By Theorem 10 the K₈ cannot be the middle of a chain.
+For the other 186 graphs H the count does not exclude the K₈. [Theorem 16](#theorem-16) does.
 
 <a id="theorem-12"></a>
 ### Theorem 12: one set for several high vertices
@@ -320,7 +327,7 @@ At most 40 edges leave a low K₈.
 
 For the second part, repeat the count of steps 2 and 3 there. In place of (2) we have 20m + 6h − 12 − e(H). If D is not empty, then m ≥ 2, and the number of edges is at least 22m + 10 + 5k − e(K) ≥ 22m + 19. So e(H) ≤ 6h − 31 − 2m ≤ 6h − 35. If D is empty, some K₈ is blocked and sends at least 32 edges to H. So e(H) ≤ 6h − 24. ∎
 
-So the 4-colourable case comes down to two local questions, whatever the number of high vertices: an unknown 8-critical graph, and a low K₈ that sends more than half of its outside edges to high vertices.
+So two obstacles are left in the 4-colourable case, whatever the number of high vertices: an unknown 8-critical graph, and a low K₈ that sends more than half of its outside edges to high vertices. [Theorem 16](#theorem-16) removes the second one.
 
 ## 3. Where the methods stop
 
@@ -338,7 +345,7 @@ The two biplanar graphs need only eight colours. They show that a proof with thr
 - *Five mutually adjacent high vertices.* Five sets are needed. Then the rest has maximum degree 7 and must be 6-coloured, so every K₇ is an obstruction, and K₇s are not controlled in the way K₈s are.
 - *Eight high vertices.* Every 4-colouring of H may now use each colour twice, as for two disjoint K₄s. Then no single set can be chosen to meet all low K₈s as in Theorem 4, because that proof starts from a set with only one high vertex.
   - One low K₈ alone defeats every choice of four sets if each of its vertices has neighbours of all four colours in every 4-colouring of H. By Theorem 11 this is the only new obstruction when H is 4-colourable.
-  - If H is two disjoint K₄s with at most one edge between them, such a K₈ is the middle of a chain, which Theorem 10 excludes. If H has more edges there are many other possibilities, and we have not worked through them.
+  - Such K₈s exist in biplanar graphs, for example in the chain of Theorem 10. So planarity alone does not exclude them. Theorem 16 uses that G is a smallest counterexample.
 
 <a id="proposition-14"></a>
 ## 4. Degrees alone are not enough
@@ -353,7 +360,7 @@ K₂ ∨ C₅[3,2,3,3,2] has 15 vertices and needs nine colours. The five-cycle 
 
 [check_limits.py](check_limits.py) has the two planar layers, with 59 and 47 edges, and checks each step. ∎
 
-So the sets have to be chosen with care. In the example, y is the only vertex of Q that is not adjacent to b, and y is adjacent to v. So no independent set that contains b and v meets Q. This is a small version of the K₈ in Theorem 13, which is why that K₈ cannot be ignored.
+So the sets have to be chosen with care. In the example, y is the only vertex of Q that is not adjacent to b, and y is adjacent to v. So no independent set that contains b and v meets Q. This is a small version of the K₈ in Theorem 13. It shows that some argument against low K₈s, such as Theorem 16, is needed.
 
 **One large vertex.** With one vertex of degree 10 or more the question is open.
 
@@ -374,17 +381,50 @@ The assumption contains (BK9) for biplanar graphs, which is the case with no ver
   - Two K₈s without w that meet share seven vertices, or six vertices with no neighbours outside the two. So the K₈-hitting proof gives an independent set that contains w and meets every K₈ of R. Extend it to a maximal independent set I. Then R − I has maximum degree at most 8 and no K₈, and it needs eight colours. So it contains an 8-critical graph F with maximum degree 8.
   - F is not C₅[K₃]. Otherwise each vertex of F has exactly one neighbour outside F, and the proof of Proposition 5 applies with 8 colours. The identification step raises no degree here, so the smaller graph again has at most one vertex of degree 10 or more.
 
-## 5. What is left
+## 5. No K₈ of low vertices
 
-1. **Irregular F.** To settle four high vertices it is enough to show that G contains no irregular 8-critical graph F of low vertices with maximum degree 8. This would follow from Rabern's conjecture. What we know about F and its place in G:
+In this section G has as many edges as possible among the biplanar graphs that need 12 colours and have as few vertices as possible. If there is a counterexample at all, there is one like this, and everything above holds for it.
+
+<a id="theorem-16"></a>
+### Theorem 16
+
+> **Theorem 16** (computer-assisted). Every K₈ in G has a high vertex.
+>
+> **Corollary.** If H is 4-colourable, then G contains an unknown low 8-critical graph.
+
+**Unfinished:** the computation is still running. Until it is complete, Theorem 16, its corollary and Theorem 17 are only conjectures.
+
+The [proof](no-low-k8/README.md) deletes a K₈ of low vertices and draws new edges between its outside neighbours, in both layers. The new graph is smaller, so it has an 11-colouring. The new edges are chosen so that this colouring extends to the K₈, which is a contradiction. A computer search finds enough such choices for each of the 27,560 ways to draw K₈ in two layers, and a second program checks them. The number of edges matters because G then consists of two triangulated layers.
+
+*Proof of the corollary.* Enlarge the four colour classes of H, one after another, to maximal independent sets. What is left consists of low vertices, has maximum degree at most 8 and is not 7-colourable. So it contains an 8-critical graph F, which is a K₈ or has maximum degree 8 by Brooks' theorem. Theorem 16 excludes K₈, and Proposition 5 excludes C₅[K₃]. ∎
+
+<a id="theorem-17"></a>
+### Theorem 17: few high vertices
+
+> **Theorem 17** (computer-assisted, through Theorem 16). Let H be 4-colourable with h vertices.
+> - (a) If h ≤ 7, G contains an irregular low 8-critical graph with maximum degree 8. The same holds if h = 8 and some 4-colouring of H uses a colour at least three times.
+> - (b) If h ≤ 7, or if H has at least 6h − 40 edges, G contains two different unknown low 8-critical graphs that share at least three vertices.
+> - (c) If h ≤ 4, every vertex of degree 11 has degree 7 in some irregular low 8-critical graph with maximum degree 8.
+
+*Proof.*
+- (a) Take a 4-colouring of H and a maximal independent set I₁ that contains a largest colour class. So H − I₁ has at most five vertices. Let A₂, A₃, A₄ be the classes of a colouring of H − I₁ with as few colours as possible. L consists of low vertices and has no K₈, so Lemma 2 applies. Suppose that F is regular. Then no A_j is empty, so H − I₁ is not 2-colourable and has at least three edges. As n ≥ 17, (1) shows that H − I₁ has five vertices and at most four edges. This case is excluded in the [addition to Theorem 4](#addition).
+- (b) Let 𝓕 be the set of all induced low 8-critical subgraphs of G with maximum degree 8. Suppose that no two of them share a vertex. Fix a colouring of H with classes A₁, …, A₄, where A₄ is empty if H is 3-colourable. As before, a pair (v, j) is open if v is a vertex of a member of 𝓕 and has no neighbour in A_j. Two open pairs (v, j) and (v′, j) conflict if v and v′ are adjacent and lie in different members. A vertex has at least 7 neighbours in its own member, so an open pair has at most five conflicts.
+  - *There is no choice of one open pair from every member without conflicts.* Otherwise add v to A_j for every chosen pair (v, j), and enlarge the four sets to maximal independent sets. The rest contains no member of 𝓕, no K₈ and no high vertex, and has maximum degree at most 8. So it is 7-colourable, and G is 11-colourable.
+  - By Haxell's theorem there are m ≥ 1 members of 𝓕 and a set D of at most 2(m − 1) of their open pairs, such that every open pair of these members conflicts with a member of D. So together they have at most 10(m − 1) open pairs. If H is 3-colourable, this is impossible, since every vertex is in an open pair with A₄.
+  - Otherwise H has at least six edges, so in both cases of (b) it has at least 6h − 40. Let the m members have N ≥ 17m vertices together. At least 4N − 10(m − 1) edges run from them to H. By Kostochka and Yancey they have at least (27N − 20m)/7 edges themselves. All these edges and the edges of H number at most 6(N + h) − 12. This gives 13N ≤ 7(6h − e(H) − 22) + 90m. With N ≥ 17m we get 131m ≤ 7(6h − e(H) − 22) ≤ 126, a contradiction.
+  - So two members share a vertex. It has at most 12 neighbours, and at least 7 in each of the two. So they have at least two more vertices in common.
+- (c) In the proof of Theorem 7, F is a K₈ or irregular. Theorem 16 excludes K₈. ∎
+
+## 6. What is left
+
+1. **Unknown 8-critical graphs.** To settle every 4-colourable H, it is enough to show that G contains no unknown 8-critical graph F of low vertices. For at most seven high vertices it is enough to exclude irregular ones, and this would follow from Rabern's conjecture. What we know about F and its place in G:
    - It has at least 17 vertices, and it contains a triangle of vertices of degree 8 (Cranston and Rabern, [arXiv:1305.3526](https://arxiv.org/abs/1305.3526), Theorem 2).
    - A vertex with eight neighbours in F has degree 12 in G and exactly one neighbour in each of the four sets. It can change places with any of these that is low, and the new rest is again not 7-colourable. A vertex with seven neighbours in F has at most five others.
-   - There are [two overlapping graphs of this kind](#theorem-6), and [every vertex of degree 11](#theorem-7) lies in a low K₈ or in an irregular F.
+   - With at most seven high vertices there are two overlapping graphs of this kind, and with at most four [every vertex of degree 11](#theorem-17) lies in an irregular one.
 
    The [preprint](../delta-twelve/BK_PREPRINT.md) treats maximum degree 9 directly, and its result says nothing about F.
-2. **Five mutually adjacent high vertices**, at least one of degree 15 or more.
-3. **Seven or more high vertices.** If H is 4-colourable, [Theorem 13](#theorem-13) leaves two possibilities: an unknown graph, which may now be regular, and a low K₈ that sends at least 23 edges to H. For eight high vertices the K₈ sends at least 32 ([Theorem 11](#theorem-11)). [Theorem 12](#theorem-12) shows that only few K₈s can be in the way.
-4. **One large vertex.** Is every biplanar graph with at most one vertex of degree 10 or more 8-colourable? A counterexample contains an unknown 8-critical graph ([section 4](#proposition-14)), so this question is close to item 1.
+2. **H that is not 4-colourable.** The smallest case is five mutually adjacent high vertices, at least one of degree 15 or more. With seven vertices there is one more case, the join of K₂ and a five-cycle.
+3. **One large vertex.** Is every biplanar graph with at most one vertex of degree 10 or more 8-colourable? A counterexample contains an unknown 8-critical graph ([section 4](#proposition-14)), so this question is close to item 1.
 
 If there are exactly four high vertices, Propositions 1 and 2 also give Σ(d − 12) ≥ 10 over them, so G has at least 34 vertices of degree 11.
 
@@ -398,6 +438,7 @@ If there are exactly four high vertices, Propositions 1 and 2 also give Σ(d −
 | `python3 check_two_k4.py` | Theorem 11: the ten graphs are not biplanar. Needs networkx and python-sat. `types` checks steps 5 and 6, `eight` lists the graphs H, and `control` runs the test on biplanar graphs, all in seconds | 2 minutes on four cores |
 | `python3 check_limits.py` | The examples in sections 3 and 4, and the maximum degrees of the 77 listed graphs | 1 second |
 | `python3 check_hitting.py` | Random test of Theorem 12 and of the process in its proof, and the examples that show it is best possible. Needs networkx | 30 seconds |
+| [no-low-k8/](no-low-k8/README.md) | Theorem 16: no K₈ of low vertices. A sample takes a minute | 6 hours on four cores |
 | [k4-chain/](k4-chain/README.md) | Theorem 10: G contains no chain | 5 minutes |
 | [catlin-cone/](catlin-cone/README.md) | K₁ ∨ C₅[K₃] is not biplanar. Used in Proposition 5, Theorem 6, the addition to Theorem 4 and section 4 | 3 hours on four cores |
 
@@ -407,9 +448,10 @@ If there are exactly four high vertices, Propositions 1 and 2 also give Σ(d −
 - The linking lemma: selene_opus, [rStation paper 13](https://rstation.ai/problems/earth_moon/papers/13). The K₈-hitting theorem it leads to: [paper 98](https://rstation.ai/problems/earth_moon/papers/98). Theorem 12 extends its version with one given vertex to several. We found no earlier statement of this, but our search was short.
 - (BKT): O. V. Borodin, A. V. Kostochka and B. Toft, *Variable degeneracy: extensions of Brooks' and Gallai's theorems*, Discrete Mathematics 214 (2000), 101–112. We read the statement in the paper of Thomas Schweser and Michael Stiebitz, [arXiv:1804.04894](https://arxiv.org/abs/1804.04894), not in the original.
 - Landon Rabern, [arXiv:1209.3646](https://arxiv.org/abs/1209.3646): the conjecture on irregular graphs (4.5), and the argument behind Theorem 7 (his Theorem 4.4). He also showed how to avoid regular components in partitions, [arXiv:1102.1169](https://arxiv.org/abs/1102.1169) and [arXiv:1202.5855](https://arxiv.org/abs/1202.5855), after ideas of Catlin and Mozhan. Lemma 2 is in the same spirit.
-- Penny Haxell, *A note on vertex list colouring*, Combinatorics, Probability and Computing 10 (2001), 345–347: classes of size at least 2Δ in a graph of maximum degree Δ have an independent transversal. Theorem 13 uses this form. Theorem 11 uses the form with dominating sets, as stated by Ronen Wdowinski, [arXiv:2511.04863](https://arxiv.org/abs/2511.04863), Section 6.1.
+- Penny Haxell, *A note on vertex list colouring*, Combinatorics, Probability and Computing 10 (2001), 345–347: classes of size at least 2Δ in a graph of maximum degree Δ have an independent transversal. Theorem 13 uses this form. Theorems 11 and 17 use the form with dominating sets, as stated by Ronen Wdowinski, [arXiv:2511.04863](https://arxiv.org/abs/2511.04863), Section 6.1.
 - Alexandr Kostochka and Matthew Yancey, [arXiv:1209.1050](https://arxiv.org/abs/1209.1050): the lower bound for the number of edges of a critical graph.
 - Penny Haxell and Reza Naserasr, *A note on Δ-critical graphs*, Graphs and Combinatorics 39, 101 (2023), on the scarcity of such graphs.
+- Theorem 16 has its [own list](no-low-k8/README.md#credits).
 - The identification step in Propositions 5 and 9 is Stefan Szeider's ([Zenodo 25481162](https://zenodo.org/records/25481162)). Theorem 10 extends it: different vertices are contracted in the two layers.
 - Theorems of Brooks, Gallai, Hall, and Alon and Tarsi. rStation paper 98 uses the Alon–Tarsi method on C₅[K₃] with one more vertex, for a different purpose.
 - C₅[K₃] is Paul Catlin's example (1979).

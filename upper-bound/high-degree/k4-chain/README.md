@@ -2,7 +2,7 @@
 
 *24 December 2026. Hand reduction to three cases, each closed by a computer proof with a stored certificate and a separate checker. It does not use the preprint. **Not independently reviewed.***
 
-Let G be a smallest biplanar graph that needs 12 colours: fewest vertices, then fewest edges.
+Let G be a biplanar graph that needs 12 colours and has as few vertices as possible.
 
 > **Theorem.** G does not contain four disjoint K₄s A, Q₁, Q₂, B, each joined completely to the next, in which all vertices of Q₁ and Q₂ have degree at most 12.
 
