@@ -506,7 +506,9 @@ F₁ need not be unknown. For example, K₁ ∨ C₅[3,2,3,3,2] is 8-critical, w
 2. **H that is not 4-colourable.** The smallest case is five mutually adjacent high vertices, at least one of degree 15 or more. For each of them, w, [Theorem 18](#theorem-18) gives two overlapping 8-critical graphs that contain no high vertex except perhaps w. To settle this case it is enough to exclude, for one w, the graphs F₁ described there. The same holds for six high vertices with a K₅, unless they form a K₆. Or one could use [five sets](#five-sets): every vertex of degree 11 lies in a low K₇ or in an irregular low 7-critical graph with maximum degree 7. With seven or more high vertices the count in the proof of Theorem 18 is too weak: a K₇ whose vertices are all adjacent to w and to every colour class of H − w cannot be met. A version of Theorem 16 for a K₈ with one high vertex would help there. With seven vertices there is one more case, the join of K₂ and a five-cycle.
 3. **One large vertex.** Is every biplanar graph with at most one vertex of degree 10 or more 8-colourable? A counterexample contains an unknown 8-critical graph ([section 4](#proposition-14)), so this question is close to item 1.
 
-If there are exactly four high vertices, Propositions 1 and 2 also give Σ(d − 12) ≥ 10 over them, so G has at least 34 vertices of degree 11.
+**Exactly four high vertices.** Let n₁₁ be the number of vertices of degree 11.
+- Propositions 1 and 2 give Σ(d − 12) ≥ 10 over the high vertices, so n₁₁ ≥ 34 (conditional).
+- At most n₁₁ + 12 edges join high and low vertices, because Σ(12 − d) ≥ 24 over all vertices. So it would be enough to find more such edges. For example, if every vertex of degree 11 had a high neighbour, and 13 of these edges were left over, there would be no such G.
 
 ## Checks
 
