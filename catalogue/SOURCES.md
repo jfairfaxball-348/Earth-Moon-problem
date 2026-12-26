@@ -560,7 +560,7 @@ Landon Rabern (2012), *Coloring graphs with dense neighborhoods*, https://arxiv.
 
 ## SRC-0079 — STATEMENT_INSPECTED
 
-Penny Haxell (2001), *A note on vertex list colouring*, Combinatorics, Probability and Computing 10, 345-347: in a graph of maximum degree D with vertex classes of size at least 2D there is an independent set with one vertex from each class. The original was not opened. The stronger form with dominating sets was read in Ronen Wdowinski, https://arxiv.org/abs/2511.04863, section 6.1 (accessed 2026-12-24), which credits Haxell (1995, 2001); its proof was not checked. Used by CLM-0173 and CLM-0176.
+Penny Haxell (2001), *A note on vertex list colouring*, Combinatorics, Probability and Computing 10, 345-347: in a graph of maximum degree D with vertex classes of size at least 2D there is an independent set with one vertex from each class. The original was not opened. The stronger form with dominating sets was read in Ronen Wdowinski, https://arxiv.org/abs/2511.04863, section 6.1 (accessed 2026-12-24), which credits Haxell (1995, 2001); its proof was not checked. Used by CLM-0173 and CLM-0176. A more precise form, in which the dominating set is a "constellation" with leaves in all classes but one, was read in Alessandra Graf and Penny Haxell, https://arxiv.org/abs/1811.02687, after Theorem 2 (accessed 2026-12-26). Used by CLM-0181.
 
 ## SRC-0080 — STATEMENT_INSPECTED
 

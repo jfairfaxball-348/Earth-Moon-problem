@@ -1,4 +1,4 @@
-"""Theorems 17 and 18 of FOUR_HIGH_VERTICES.md: at most nine high vertices, and five mutually adjacent ones.
+"""Theorems 17 and 18 of FOUR_HIGH_VERTICES.md: at most nine high vertices, and five mutually adjacent ones with at most one more.
 
     python3 check_five.py
 
@@ -7,7 +7,7 @@ Standard library only.  About half a minute.
 1. The counts of edges in Theorem 17(a) and (b), for all orders and all possible numbers of edges of H.
 2. The numbers in step 4 of the proof of Theorem 18.
 3. A random test of steps 3 and 5 of that proof.  It builds graphs of low vertices with many overlapping K7s, no K8 and degrees at most 12
-   (counting w and a1, ..., a4), takes some of the K7s that have at most one vertex not adjacent to w, and forms the stars.
+   (counting w and the other high vertices), takes some of the K7s that have at most one vertex not adjacent to w, and forms the stars.
    Then it tests the statements (a), (b), (c), gives arbitrary colours to vertices of the single and tight stars and to
    vertices that belong to no star, and checks that a colour is left for every wide star in the order of the proof.
 """
@@ -51,14 +51,22 @@ def few_high_vertices():
 
 
 def numbers():
+    """v: vertices of a class in X, and in the second kind also its candidates.  bound(n): edges of an 8-critical graph on n vertices"""
+    def bound(n):
+        return Fraction(27 * n - 20, 7)
     single = [21 + y + 4 * y - 6 * 7 for y in (6, 7)]
     tight = 27 + 6 + 4 * 6 - 6 * 8
-    with_w = min(Fraction(27 * x + 7, 7) + 4 * x - 6 * x for x in range(8, 200))
-    without_w = min(Fraction(27 * x - 20, 7) + 4 * x - 6 * x for x in range(9, 200))
+    with_w = min(bound(v + 1) + 4 * v - 6 * v for v in range(8, 200))
+    without_w = min(bound(v) + 4 * v - 6 * v for v in range(9, 200))
     assert min(single + [tight, with_w, without_w]) >= 9
-    # at most 5 (mu - 1/2) for a vertex that occurs in mu <= 4 pairs of D, and |D| <= 2(m - 1)
-    share = max(5 * (mu - Fraction(1, 2)) / mu for mu in range(1, 5))
-    assert share == Fraction(35, 8) and all(2 * (m - 1) * share < 9 * m - 8 for m in range(1, 1000))
+    # no F of the second kind has all its low vertices adjacent to a2, a3, a4
+    assert all(bound(v + 1) + 3 * v + 6 > 6 * (v + 4) - 12 for v in range(8, 200))
+    assert all(bound(v) + 3 * v + 3 > 6 * (v + 3) - 12 for v in range(9, 200))
+    # H has h = 5 or 6 vertices and at least 10 edges, so that 6|X| + 14 edges are left at most
+    assert max(6 * h - 12 - 10 for h in (5, 6)) == 14
+    for m in range(2, 1000):                     # D has at most 2(m - 1) pairs with N different vertices
+        right = max(5 * (2 * (m - 1) - N) + min(Fraction(5 * N, 2), N * (N - 1) // 2) for N in range(max(2, m - 1), 2 * m - 1))
+        assert right < 9 * m - 14 and (m > 4 or right == (1, 11, 18)[m - 2]) and (m < 5 or right <= Fraction(15 * (m - 1), 2))
     print(f"Theorem 18: open pairs of a class, before the edges to other classes: single {single}, tight {tight}, "
           f"second kind at least {float(with_w):.1f} (with w) and {float(without_w):.1f} (without w)")
 
