@@ -202,6 +202,9 @@ This is close to the proof of Theorem 4.4 in [Rabern's paper](https://arxiv.org/
 
 *Consequence.* A K₈ of low vertices contains at most one vertex of degree 11 ([low-K₈ note](../low-k8/README.md)), and a K₈ in a pair sharing 3 contains none. So all vertices of degree 11 that lie in no irregular F lie in disjoint K₈s of low vertices, one in each.
 
+<a id="five-sets"></a>
+*Five sets.* The proof also works with five sets instead of four. If G has at most five high vertices, every vertex of degree 11 lies in an induced 7-critical graph of low vertices with maximum degree at most 7, and has degree 6 in it. So this graph is a K₇ or irregular. This includes five mutually adjacent high vertices. But neither kind is excluded: irregular 7-critical graphs with maximum degree 7 exist, for example C₅[3,2,3,3,2].
+
 ### Proposition 8
 
 Five mutually adjacent high vertices need five sets. With four sets one of them, w, has to stay in the rest. This is possible if w loses enough neighbours.
@@ -493,7 +496,7 @@ F₁ need not be unknown. For example, K₁ ∨ C₅[3,2,3,3,2] is 8-critical, w
    - With at most eight high vertices there are two overlapping graphs of this kind, and with at most four [every vertex of degree 11](#theorem-17) lies in an irregular one.
 
    The [preprint](../delta-twelve/BK_PREPRINT.md) treats maximum degree 9 directly, and its result says nothing about F.
-2. **H that is not 4-colourable.** The smallest case is five mutually adjacent high vertices, at least one of degree 15 or more. For each of them, w, [Theorem 18](#theorem-18) gives two overlapping 8-critical graphs that contain no high vertex except perhaps w. To settle this case it is enough to exclude, for one w, the graphs F₁ described there. With more high vertices the count in its proof is too weak: a K₇ whose vertices are all adjacent to w and to every colour class of H − w cannot be met. A version of Theorem 16 for a K₈ with one high vertex would help there. With seven vertices there is one more case, the join of K₂ and a five-cycle.
+2. **H that is not 4-colourable.** The smallest case is five mutually adjacent high vertices, at least one of degree 15 or more. For each of them, w, [Theorem 18](#theorem-18) gives two overlapping 8-critical graphs that contain no high vertex except perhaps w. To settle this case it is enough to exclude, for one w, the graphs F₁ described there. Or one could use [five sets](#five-sets): every vertex of degree 11 lies in a low K₇ or in an irregular low 7-critical graph with maximum degree 7. With more high vertices the count in its proof is too weak: a K₇ whose vertices are all adjacent to w and to every colour class of H − w cannot be met. A version of Theorem 16 for a K₈ with one high vertex would help there. With seven vertices there is one more case, the join of K₂ and a five-cycle.
 3. **One large vertex.** Is every biplanar graph with at most one vertex of degree 10 or more 8-colourable? A counterexample contains an unknown 8-critical graph ([section 4](#proposition-14)), so this question is close to item 1.
 
 If there are exactly four high vertices, Propositions 1 and 2 also give Σ(d − 12) ≥ 10 over them, so G has at least 34 vertices of degree 11.
