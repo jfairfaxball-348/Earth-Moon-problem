@@ -17,6 +17,7 @@ Throughout, G is a biplanar graph that needs 12 colours and has as few vertices 
 | H is 4-colourable and has at most nine vertices | G contains an irregular one | [Theorem 17](#theorem-17) |
 | H is 4-colourable and has at most eight vertices | G contains two different unknown ones that share at least three vertices | [Theorem 17](#theorem-17) |
 | \|H\| ≤ 4 | every vertex of degree 11 lies in an irregular one | [Theorem 17](#theorem-17) |
+| H is 4-colourable | in a suitable split of G, exchanges of one uncoloured vertex get stuck only next to high vertices | [Proposition 19](#proposition-19) |
 | \|H\| is 5 or 6, five vertices of H are mutually adjacent, but not six | for some w in H, G contains two different 8-critical graphs that share at least three vertices. They contain no high vertex except perhaps w, and one of them has a low vertex of degree 8 | [Theorem 18](#theorem-18) |
 
 **For every G.**
@@ -495,6 +496,30 @@ If H is a K₆, two adjacent high vertices are left in the rest, and we have no 
 
 F₁ need not be unknown. For example, K₁ ∨ C₅[3,2,3,3,2] is 8-critical, with one vertex of degree 13 and all others of degree 7 or 8. We do not know whether such graphs can be excluded in G.
 
+<a id="proposition-19"></a>
+
+### Proposition 19: where exchanges get stuck
+
+Take G as in [Theorem 16](#theorem-16), and let H be 4-colourable. Cranston and Rabern show that a graph with chromatic number 12 and maximum degree 12 contains a K₈ ([arXiv:1305.3526](https://arxiv.org/abs/1305.3526), Theorem 3). After an idea of Mozhan, they put the colours into groups of three or four and move the uncoloured vertex between the groups. Here we do this with all high vertices in one group.
+
+**Setup.** Split the vertices of G into a 4-colourable set Y that contains all high vertices, a 3-colourable set X₁, a 4-colourable set X₂ and a set of *leftover* vertices. Choose as few leftover vertices as possible, then as few edges inside the three parts as possible, and then as few edges between high vertices and the rest of Y as possible. G needs 12 colours, so there is a leftover vertex. Keep one and ignore the others.
+
+> **Proposition 19** (computer-assisted, through Theorem 16). There is such a split with a leftover vertex u that has degree 12, at least one high neighbour, and exactly four neighbours in Y. Let T be the component of u in the graph on u and the low vertices of Y. Then every vertex of T has exactly four neighbours in Y + u, no vertex of T has more high neighbours than u, and at least four edges join T to high vertices.
+
+*Proof.*
+1. *Leftover vertices.* A leftover vertex x has at least 4, 3 and 4 neighbours in Y, X₁ and X₂, or it could be added to one of them. It is low. So at most one of the three numbers is larger, and only by one. Call x *exact* in a part if its number there is not larger.
+2. *Cliques.* Let x be exact in X₁. Then its component in G[X₁ + x] is a K₄. Otherwise, by Brooks's theorem, some vertex has more than three neighbours in this component. Let y be the nearest such vertex to x. Shift the colours along a shortest path from x to y, so that x is coloured and y is leftover. Now there are fewer edges inside the parts, a contradiction. In the same way the component is a K₅ if x is exact in X₂, or exact in Y with no high vertex in the component.
+3. *Components with a high vertex.* Let x be exact in Y with a high vertex in its component in G[Y + x], and let T be as above, with x in place of u. By the argument of step 2 along paths in T, and by step 1, every vertex of T has exactly four neighbours in Y + x, and each can become the leftover vertex. A 4-colouring of Y − T leaves every vertex t of T at least as many colours as t has neighbours in T, and T has no colouring from these lists. So T is a Gallai tree (Borodin; Erdős, Rubin and Taylor): its blocks are complete graphs and odd cycles. It has a high neighbour, so it is not a K₅. Adding the blocks one by one gives Σ(4 − d_T(t)) ≥ 4, and this is the number of edges between T and the high vertices.
+4. *Exchanges.* Let x be exact in a part, and let its component there be a clique R. We say that R is *active*. Any vertex of R can become the leftover vertex instead of x, and move on to another part in which it is exact. This changes none of the three numbers that we made small. An active clique is never completely joined to a clique of this kind in another part, since together they would be a low K₈ or K₉. Lemmas 5 to 7 and 9 of Cranston and Rabern use only vertices of these cliques, and all of them are low. So, as long as no vertex moves twice, each clique is active at most three times.
+5. *The end.* A leftover vertex is exact in X₁ or X₂, so the exchanges can start. Take a longest sequence in which no vertex moves twice. At the end some vertex u of the active clique R has not moved. Make it the leftover vertex. By step 1 it is exact in at least one of the two parts that do not contain R. If its component there were a clique, the sequence could go on. So this part is Y, and the component contains a high vertex. In the third part u is not exact, so it has degree 12. Finally, a vertex of T with more high neighbours than u could take its place as leftover vertex, and fewer edges would join high vertices to the rest of Y. So u has the most high neighbours in T, and by step 3 at least one. ∎
+
+The proof uses the drawing only to exclude low K₈s and K₉s. Without high vertices it is the case of maximum degree 12 of Cranston and Rabern's theorem.
+
+**What this does not give.** It finds one place where the exchanges stop, next to high vertices, but does not say how many there are.
+- For exactly four high vertices, 13 more edges between high and low vertices than there are vertices of degree 11 would be a contradiction ([section 6](#6-what-is-left)).
+- A leftover vertex x of degree 11 is exact in all three parts. So it lies in a low K₄, a low K₅, and either another low K₅ or a tree T as in step 3. Lemma 6 of Cranston and Rabern shows that few edges join these cliques. Let S and S' be two of them, without x. Then at most one vertex of S is joined to all of S', and every other vertex of S has at most one neighbour in S'.
+- If the cliques reached by exchanges fitted together like a tree, a large share of their vertices would lie in trees T, and there would be many edges to high vertices. We have not proved this. The main obstacle is that the cliques depend on the split, so the counts for different vertices of degree 11 cannot simply be added.
+
 ## 6. What is left
 
 1. **Unknown 8-critical graphs.** To settle every 4-colourable H, it is enough to show that G contains no unknown 8-critical graph F of low vertices. For at most nine high vertices it is enough to exclude irregular ones, and this would follow from Rabern's conjecture. For more, it is also necessary to exclude regular ones in which all vertices, or all but one, have [four high neighbours](#theorem-17). What we know about F and its place in G:
@@ -533,6 +558,7 @@ F₁ need not be unknown. For example, K₁ ∨ C₅[3,2,3,3,2] is 8-critical, w
 - Landon Rabern, [arXiv:1209.3646](https://arxiv.org/abs/1209.3646): the conjecture on irregular graphs (4.5), and the argument behind Theorem 7 (his Theorem 4.4). He also showed how to avoid regular components in partitions, [arXiv:1102.1169](https://arxiv.org/abs/1102.1169) and [arXiv:1202.5855](https://arxiv.org/abs/1202.5855), after ideas of Catlin and Mozhan. Lemma 2 and the sequence of moves in Theorem 17(a) are in the same spirit.
 - Penny Haxell, *A note on vertex list colouring*, Combinatorics, Probability and Computing 10 (2001), 345–347: classes of size at least 2Δ in a graph of maximum degree Δ have an independent transversal. Theorem 13 uses this form. Theorems 11 and 17 use the form with dominating sets, as stated by Ronen Wdowinski, [arXiv:2511.04863](https://arxiv.org/abs/2511.04863), Section 6.1. Theorem 18 uses the more precise form of Alessandra Graf and Penny Haxell, [arXiv:1811.02687](https://arxiv.org/abs/1811.02687), after their Theorem 2.
 - András Hajnal, *A theorem on k-saturated graphs*, Canadian Journal of Mathematics 17 (1965), 720–724: the lemma on largest cliques in Theorem 18. We read it in Andrew King's paper [arXiv:0911.1741](https://arxiv.org/abs/0911.1741), which combines it with Haxell's theorem to meet all largest cliques with one independent set. Theorem 18 follows this idea with four sets.
+- N. N. Mozhan, and Daniel Cranston and Landon Rabern, [arXiv:1305.3526](https://arxiv.org/abs/1305.3526): the exchanges in Proposition 19. We read Mozhan's idea only in their paper.
 - Alexandr Kostochka and Matthew Yancey, [arXiv:1209.1050](https://arxiv.org/abs/1209.1050): the lower bound for the number of edges of a critical graph.
 - Penny Haxell and Reza Naserasr, *A note on Δ-critical graphs*, Graphs and Combinatorics 39, 101 (2023), on the scarcity of such graphs.
 - Theorem 16 has its [own list](no-low-k8/README.md#credits).
