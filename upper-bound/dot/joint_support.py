@@ -54,7 +54,9 @@ if __name__=='__main__':
  for line in sys.stdin:
   g=line.split()[0]
   n,e,adj,m4,m5=support(g)
-  print(g,'m4',m4,'minimal5',m5,flush=True)
+  cliques=[s for s in m4 if sum((adj[i]&s).bit_count() for i in range(n) if s>>i&1)==12]
+  assert cliques==m4 and not m5, (g,'unexpected nonclique support')
+  print(g,'m4',m4,'minimal5',m5,'all m4 are K4s',flush=True)
   for p in line.split('profiles=')[1].strip().strip(',').split(','):
    nf,n8=map(int,p.split(':'))
    print(nf,n8,joint(g,nf,n8),flush=True)
