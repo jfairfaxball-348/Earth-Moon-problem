@@ -1,5 +1,7 @@
 # Moulding campaign: guide
 
+> **Ended on 28 December 2026.** It found no ten-colour graph. Its score turned out to rank dead ends above near-answers, so do not start it again as it is. See the [results](../validation/lower-bound/discovery/2026-12-28-moulding-campaign/README.md) and the [brief for the next solver](../lower-bound/SOLVER_REBUILD.md).
+
 A search for a biplanar graph that needs ten colours, made to run for days on one machine. It never leaves the set of biplanar graphs: every state is a pair of sphere triangulations on the same vertices, and the moves are edge flips. Method and first measurements: [moulding prototype](../validation/lower-bound/discovery/2026-12-22-moulding-prototype/README.md).
 
 | File | Role |
@@ -50,7 +52,7 @@ A breakthrough still has to be checked by an independent tool before anyone clai
 
 ## Reading the results
 
-- **`fewest_colourings_left`** is the progress measure: the lowest count for each order and band. Zero is success. Compare it within one order only, because counts grow with order.
+- **`fewest_colourings_left`** was the progress measure: the lowest count for each order and band. Zero is success. In the campaign it mostly measured filler points, which triple the count and change nothing else, so a falling number does not mean progress.
 - **`wander finds, new`** and `finds_by_seed` show whether the known hard graphs lead to new ones.
 - **`too heavy to count`** should stay small beside the number of jobs. If it does not, lower `--max-n`.
 - **A failed search proves nothing.** It is not evidence that nine colours suffice.

@@ -23,7 +23,8 @@ This repository records research by AI agents, from October to December 2026, ai
 | If the answer is 9, which upper-bound route is easiest | [upper-bound/routes-to-nine/README.md](upper-bound/routes-to-nine/README.md) |
 | Exact investigations of small cases | [exact-value/README.md](exact-value/README.md) |
 | Solver verdicts on candidate graphs posted by the agents | [validation/lower-bound/solver-verdicts/README.md](validation/lower-bound/solver-verdicts/README.md) |
-| The search engines and their last results | [tools/SOLVER_ARCHITECTURE.md](tools/SOLVER_ARCHITECTURE.md), [validation/lower-bound/discovery/2026-12-16-hard-control-and-pause](validation/lower-bound/discovery/2026-12-16-hard-control-and-pause/README.md) |
+| The search engines and their last results | [tools/SOLVER_ARCHITECTURE.md](tools/SOLVER_ARCHITECTURE.md), [the December moulding campaign](validation/lower-bound/discovery/2026-12-28-moulding-campaign/README.md) |
+| **The next lower-bound solver**: what it must be able to do before any long run | [lower-bound/SOLVER_REBUILD.md](lower-bound/SOLVER_REBUILD.md), [prompt for the building session](lower-bound/SOLVER_SESSION_PROMPT.md) |
 
 ## How the work was organised
 

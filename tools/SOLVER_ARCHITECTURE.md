@@ -515,3 +515,8 @@ The owner paused all local solver activity at about 09:10 UTC on 16 December 202
 
 **To resume:** see [tools/solver-ops](solver-ops/README.md). It holds the operating scripts, which normally live only in the gitignored `artifacts/tmp`, and the restart commands for each part.
 
+## 14. After the pause: flip annealing and the moulding campaign, 21 to 28 December 2026
+
+- **[Flip annealing](../validation/lower-bound/flip-annealing/README.md)** (21–22 December): five small engines. `apex_anneal` is the first one here to pass a hard control from random starts, for graphs with two universal points.
+- **[Moulding campaign](../validation/lower-bound/discovery/2026-12-28-moulding-campaign/README.md)** (23–28 December, [guide](EARTH_MOON_CAMPAIGN.md)): 57 hours, no ten-colour graph, 994 different hard graphs one colour down, and a measurement of why its score misleads.
+- **Next:** [SOLVER_REBUILD.md](../lower-bound/SOLVER_REBUILD.md) sets out the tests that a new solver should pass before any long run.
