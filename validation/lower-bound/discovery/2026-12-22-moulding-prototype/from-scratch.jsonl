@@ -1,0 +1,4 @@
+{"kind":"end","n":20,"k":8,"seconds":540.0,"moves":13867105,"evals":8172991,"accepted":378792,"starts":38,"hits":0,"easy_refused":2544,"best_count":16,"mean_log10_best":1.34}
+{"kind":"end","n":20,"k":8,"seconds":540.0,"moves":6932310,"evals":3848041,"accepted":486818,"starts":21,"hits":0,"easy_refused":1980,"best_count":16,"mean_log10_best":1.31}
+{"kind":"end","n":20,"k":8,"seconds":540.0,"moves":11922005,"evals":6945941,"accepted":304165,"starts":145,"hits":0,"easy_refused":815,"best_count":16,"mean_log10_best":1.68}
+{"kind":"end","n":21,"k":8,"seconds":540.0,"moves":5066221,"evals":2903442,"accepted":169643,"starts":12,"hits":0,"easy_refused":434,"best_count":32,"mean_log10_best":1.60}

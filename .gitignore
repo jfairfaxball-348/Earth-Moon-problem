@@ -14,3 +14,6 @@ validation/S035/pause/*.part
 # Optional planarity library, built locally by tools/native/build.bat.
 tools/native/*.dll
 tools/native/*.so
+# Moulding engine, built by tools/earth_moon_campaign.py build.
+tools/native/earth_moon_mould
+tools/native/*.exe
