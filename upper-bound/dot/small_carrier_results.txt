@@ -9,28 +9,28 @@ ICOccdkZG e=17 support4=3 support5=18 profiles=17:9,17:11,
 ICOccdkzG e=18 support4=3 support5=18 profiles=17:9,
 ICOcbZQZO e=18 support4=3 support5=18 profiles=17:9,
 ICQRChiYg e=18 support4=5 support5=26 profiles=17:9,
-HCdcrHd m4 [89, 418, 420] minimal5 []
+HCdcrHd m4 [89, 418, 420] minimal5 [] literal K4 masks [89, 418, 420] implicit masks []
 15 7 ((5, 2, 8), (), [5, 2, 8, 5, 5, 10, 5, 10, 10])
 15 9 ((5, 3, 7), (), [5, 3, 7, 5, 5, 10, 5, 10, 10])
-HCdcrJd m4 [89, 418, 420] minimal5 []
+HCdcrJd m4 [89, 418, 420] minimal5 [] literal K4 masks [89, 418, 420] implicit masks []
 15 7 ((5, 3, 7), (), [5, 3, 7, 5, 5, 10, 5, 10, 10])
-HQhTQjg m4 [85, 277, 170] minimal5 []
+HQhTQjg m4 [85, 277, 170] minimal5 [] literal K4 masks [85, 277, 170] implicit masks []
 15 7 ((3, 2, 10), (), [5, 10, 5, 10, 5, 10, 3, 10, 2])
-I?aKZ`p[W m4 [113, 898, 900, 904] minimal5 []
+I?aKZ`p[W m4 [113, 898, 900, 904] minimal5 [] literal K4 masks [113, 898, 900, 904] implicit masks []
 17 9 ((5, 3, 3, 6), (), [5, 3, 3, 6, 5, 5, 5, 12, 12, 12])
-I?ouPjILO m4 [337, 338, 676, 680] minimal5 []
+I?ouPjILO m4 [337, 338, 676, 680] minimal5 [] literal K4 masks [337, 338, 676, 680] implicit masks []
 17 9 ((3, 3, 3, 8), (), [3, 3, 3, 8, 6, 11, 6, 11, 6, 11])
-ICOcaOc~w m4 [585, 658, 804] minimal5 []
+ICOcaOc~w m4 [585, 658, 804] minimal5 [] literal K4 masks [585, 658, 804] implicit masks []
 17 9 ((4, 4, 9), (), [4, 4, 9, 4, 4, 9, 4, 4, 9, 17])
-ICOcaQuZW m4 [329, 658, 804] minimal5 []
+ICOcaQuZW m4 [329, 658, 804] minimal5 [] literal K4 masks [329, 658, 804] implicit masks []
 17 9 ((4, 4, 9), (), [4, 4, 9, 4, 4, 9, 4, 4, 13, 13])
-ICOccdkZG m4 [201, 786, 804] minimal5 []
+ICOccdkZG m4 [201, 786, 804] minimal5 [] literal K4 masks [201, 786, 804] implicit masks []
 17 9 ((5, 3, 9), (), [5, 3, 9, 5, 3, 9, 5, 5, 12, 12])
 17 11 ((5, 4, 8), (), [5, 4, 8, 5, 4, 8, 5, 5, 12, 12])
-ICOccdkzG m4 [201, 786, 804] minimal5 []
+ICOccdkzG m4 [201, 786, 804] minimal5 [] literal K4 masks [201, 786, 804] implicit masks []
 17 9 ((5, 4, 8), (), [5, 4, 8, 5, 4, 8, 5, 5, 12, 12])
-ICOcbZQZO m4 [329, 658, 676] minimal5 []
+ICOcbZQZO m4 [329, 658, 676] minimal5 [] literal K4 masks [329, 658, 676] implicit masks []
 17 9 ((5, 3, 9), (), [5, 3, 9, 5, 3, 9, 5, 12, 5, 12])
-ICQRChiYg m4 [169, 786, 834, 788, 836] minimal5 []
+ICQRChiYg m4 [169, 786, 834, 788, 836] minimal5 [] literal K4 masks [169, 786, 834, 836] implicit masks [788]
 17 9 ((5, 0, 2, 4, 6), (), [5, 2, 10, 5, 4, 5, 8, 5, 12, 12])
 c97ab42bf48796a86a598bce3e9269047ca2b32c14fc23e07208a244fe52c4ee  /tmp/nauty.tar.gz
