@@ -53,3 +53,28 @@ A new regime example, not claimed novel in the literature: H is the disjoint uni
 - [Graf and Haxell, Finding Independent Transversals Efficiently](https://arxiv.org/abs/1811.02687), Theorem 2, verified in their manuscript.
 - [Kostochka and Yancey, Ore's Conjecture on Color-critical Graphs is Almost True](https://arxiv.org/abs/1209.1050); exact general formula restated in [A Brooks-type result for sparse critical graphs](https://arxiv.org/abs/1408.0846).
 - Repository `../high-degree/no-low-k8/README.md`, which remains unreviewed as of this session. No new general bound claimed.
+
+## Sharpening: 6h−e ≤ 70 (62 even without the order-15/16 exclusion)
+
+The initial threshold 59 can be improved by including the edges between members of ℱ in the count (as in the existing Theorem 18(4)) and using the full [Kostochka–Yancey non-Ore bound, Theorem 6](https://arxiv.org/abs/1408.0846). For every F as above, the edge-critical spanning subgraph F' is not an 8-Ore graph: all 8-Ore graphs have minimum degree at least 7 by induction on Ore compositions; in a nontrivial last composition the edge-side endpoints have at least six neighbours after the deleted edge, and one of the split parts contributes at least four more distinct neighbours to one endpoint, giving degree at least ten. Since Δ(F')≤8 it cannot be nontrivial 8-Ore; K8 was excluded. The non-Ore bound with y8=26 gives
+```
+e(F) ≥ e(F') ≥ (27n−13)/7.
+```
+
+Fix the H colouring. If no class is empty, take a Graf–Haxell constellation for m≥2 of the classes, whose vertices D are a total dominating set of their open-pair graph. It has exactly m−1 leaves in distinct classes, and at most m−1 centres. Let T be the distinct underlying G-vertices of its pairs (t=|T|); t≥m−1 and t≥2 because a leaf conflicts with a centre in a different class. For q∈T let c(q)≤5 be the number of its G-neighbours in other selected member graphs (whether open or not), and μ(q) the number of pairs of D using q. Let P be the total number of open pairs of the m classes, r count the G-edges between the m member graphs, and s count such edges with both endpoints in T.
+
+Each pair in a class is dominated by some pair of D, hence P≤Σ μ(q)c(q). Intermember edges incident to T are counted once or twice in Σ c(q), so r≥Σ c(q)−s. Hence
+```
+P−r ≤ Σ (μ(q)−1)c(q)+s ≤ 5(2(m−1)−t)+s.
+```
+If m=2 then t=2, s≤1 and P−r≤1. If m≥3, s≤5t/2 and P−r≤(15/2)(m−1). Applying the non-Ore edge bound, and counting r edges too, gives
+```
+e + (27N−13m)/7 + 4N − P + r ≤ 6(N+h)−12,
+13N − 13m − 7(P−r) ≤ 7(6h−e−12).
+```
+With N≥17m, the left side is at least 409 when m=2, and at least (311m+105)/2 ≥519 when m≥3. (The expression is 208m−52.5(m−1).) If 6h−e≤70 the right side is ≤406, impossible. Thus there is an empty class. Two distinct fully supported F graphs would give 13(34)−26=416≤7(6h−e−12), also impossible. The same fixed F and corollaries therefore hold under the strengthened threshold **6h−e≤70**.
+
+For a version not depending on the finite order-15/16 exclusion, use the elementary Gallai join theorem/proof in the order-of-F note to obtain N≥15m, requiring only no low K8 (Catlin may be included). Now m=2 gives 390−26−7=357 and m≥3 gives (259m+105)/2≥441. With 6h−e≤62, the right side is at most 350. Two fully supported F yield 390−26=364>350. Thus the fixed F and the two overlap corollaries hold with **6h−e≤62** using only Theorem 16 and imported published results (the F graphs in this version are not necessarily unknown unless Proposition 5 and order exclusions are also applied). The elementary lower bound 15 suffices for the singleton contradiction.
+
+## Executable H controls
+`python3 forced_rainbow.py` enumerates canonical colour partitions of two odd wheels (600 partitions, D=H, no forced rainbow 4-set or singleton) and K4 plus five isolates (1024 partitions, every K4 vertex can be a singleton). Both controls passed in Python 3.12. For any small input H, pass a JSON file with n and edges. These are checks on the stated example and a reusable finite test, not an exhaustive search of H or a proof of the end goal.
