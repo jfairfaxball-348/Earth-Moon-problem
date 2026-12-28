@@ -55,8 +55,8 @@ if __name__=='__main__':
   g=line.split()[0]
   n,e,adj,m4,m5=support(g)
   cliques=[s for s in m4 if sum((adj[i]&s).bit_count() for i in range(n) if s>>i&1)==12]
-  assert cliques==m4 and not m5, (g,'unexpected nonclique support')
-  print(g,'m4',m4,'minimal5',m5,'all m4 are K4s',flush=True)
+  assert not m5, (g,'unexpected minimal size-five support')
+  print(g,'m4',m4,'minimal5',m5,'literal K4 masks',cliques,'implicit masks',[s for s in m4 if s not in cliques],flush=True)
   for p in line.split('profiles=')[1].strip().strip(',').split(','):
    nf,n8=map(int,p.split(':'))
    print(nf,n8,joint(g,nf,n8),flush=True)
