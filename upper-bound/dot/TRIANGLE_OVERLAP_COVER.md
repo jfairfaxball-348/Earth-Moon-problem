@@ -22,3 +22,32 @@ Consequences:
 - This does not exclude the case of large overlaps (nor a high graph with χ≥5). A follow-on target is to handle components whose overlaps are size four: common vertices can still have at most one outside neighbour, but degrees and shared neighbours are no longer forced exactly. Seek an edge-cover construction or a local extension lemma exploiting those bounded external degrees.
 
 Sources: original repository Theorem 17(b) and its cited [Graf–Haxell independent transversal theorem](https://arxiv.org/abs/1811.02687); proof of the new edge-cover step is elementary. Not a claim of literature novelty or a proof of 11.
+
+## Strengthening: overlap sizes 3, 4 AND 5 if memberships are pairwise
+
+The same reduction works whenever every pair of distinct members meets in at most five vertices and **no vertex belongs to more than two members**. Now choose the transversal of the isolated members *first*, if one exists; their coloured vertices, together with H, are treated as precoloured seeds.
+
+Take a minimal edge cover as above. A chosen edge with intersection Q=F∩F' of size k∈{3,4,5} gives a class with one candidate per (v,j), v∈Q, j an unblocked colour with respect to the precoloured seeds. No candidate belongs to a different overlap class, by the no-third-membership assumption. For a candidate v, write d1=d_F(v), d2=d_F'(v), and s=|N_F(v)∩N_F'(v)|≤k−1. It has at most
+```
+b = 12−d1−d2+s ≤ k−3
+```
+neighbours outside F∪F'. All high vertices and the isolated member selections lie outside the union, so v has ≥4−b≥7−k available colours. Therefore the class has at least k(7−k) pairs: respectively 12,12,10 for k=3,4,5.
+
+Again a selected edge FF' has a leaf endpoint F' in the chosen edge cover. Because no vertex belongs to three members, candidates of other chosen edges have no occurrence in F' (except within F∩F', which is not another class). A neighbour in another candidate class is either in F outside Q or outside F∪F'. Their total number is at most
+```
+(d1−s) + b ≤ 12−d2 ≤5.
+```
+Thus the maximum conflict degree on all candidate classes is ≤5, irrespective of k, and every candidate class has size ≥10. Haxell gives the independent transversal, by the same strict inequality 10(m−1)<10m. It colours a vertex in every nonisolated member. Combined with the isolated-member selection, this hits all ℱ and gives the 11-colouring contradiction.
+
+Consequently if every pair intersection is ≤5 and memberships are pairwise, an independent transversal of the isolated members is impossible for every 4-colouring H. The fixed-obstruction lemma again applies in the specified numerical regime. Under either of its two high-graph conditions, G must have EITHER a pair of members overlapping in at least six vertices OR a vertex belonging to at least three members. No independent-transversal claim is made if this latter case occurs.
+
+### Structure of triple membership when every overlap is at most four
+Suppose x belongs to three distinct members F1,F2,F3 and every pair intersection size ≤4. Put Ai=N_Fi(x) for i=1,2,3. Each size ≥7 and each pair intersection size ≤3. All lie inside N_G(x) of size ≤12. Inclusion-exclusion gives
+```
+12 ≥ |A1∪A2∪A3| ≥ 21−9+|A1∩A2∩A3| ≥12.
+```
+Every inequality must be tight: the Ai all have size 7, every pair intersects in exactly 3, the triple intersection is empty, and x has G-degree 12 with no neighbours outside F1∪F2∪F3. In particular all three pairs of F graphs overlap on four vertices, each such four-set contains x and three of these common neighbours, and F1∩F2∩F3={x} (a further vertex of the triple intersection could not be adjacent to x, but all three vertices shared with either F in each pair are adjacent to x).
+
+Four distinct memberships at x are impossible under the same overlap bound: for four sets Ai⊆N_G(x), total incidence ≥28 on ≤12 elements. Their total pairwise intersection sizes are at least 20, by balancing the incidence counts (at least four elements have incidence three if the other eight have incidence two; convexity of binomial(t,2)). But at most 6·3=18 is possible. Contradiction.
+
+This identifies a specific triple-overlap pattern to attack rather than an unrestricted family. If all overlaps are ≤4, then either memberships are pairwise or there are vertices in exactly three members with this tight neighbourhood partition. Work on a covering construction for the latter using these saturated vertices.
