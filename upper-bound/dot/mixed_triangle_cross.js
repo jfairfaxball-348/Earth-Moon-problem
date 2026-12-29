@@ -4,7 +4,7 @@ function C(n,k){if(k<0||k>n)return 0;let v=1;for(let j=1;j<=k;j++)v=v*(n-j+1)/j;
 function gcd(a,b){while(b){let t=a%b;a=b;b=t}return a}
 let SCALE=1n;
 for(let b=0;b<=11;b++)for(let x=0;x<=2;x++){const n=BigInt(C(11,b)*(x+1));SCALE=SCALE/gcd(SCALE,n)*n}
-function rate(a,b,d){let r=0n;for(let x=0;x<=d;x++)r+=BigInt(11*C(11-a,x)*C(a,11-b-x))*(SCALE/BigInt((x+1)*C(11,b)));return r}
+function rate(a,b,d){a=Math.min(11,a);b=Math.min(11,b);let r=0n;for(let x=0;x<=d;x++)r+=BigInt(11*C(11-a,x)*C(a,11-b-x))*(SCALE/BigInt((x+1)*C(11,b)));return r}
 function add(u,v){return [u[0]*v[1]+v[0]*u[1],u[1]*v[1]]}
 function less(u,v){return u[0]*v[1]<v[0]*u[1]}
 function big(x){return x.map(BigInt)}
