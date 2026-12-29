@@ -1,0 +1,27 @@
+# Five-palette flexibility on max-degree-two B; b8 low K5 excluded
+
+29 Dec 2026, 15:10 UTC. **New hand lemma and target consequence.** Under earlier context let B have max degree2, seven available palette colours from K7 C, each C colour forbidden on at most two exterior vertices, total C incidence on B <=14, each row weight<=5 and at most one5. Suppose P is a row-good four-palette (every B row allows >=2 of its colours). Then:
+
+1. Every permitted colour at any prescribed B vertex can be assigned to it in a proper colouring using <=5 colours.
+2. Two nonadjacent B vertices with a common permitted colour p can both receive p in a proper B colouring using <=5 colours.
+
+## Proof (single or double preassignment)
+If p∉P, delete the preassigned vertices and properly colour the remainder from P: all surviving lists size>=2, path/even-cycle components extend; an odd cycle cannot have uniform size-two lists because either common forbidden P colour would occur on >=3 B vertices. Preassigned vertices cause no conflict as their colour lies outside P.
+
+If p∈P, preassign one vertex or two nonadjacent vertices p. Delete them; remove p from lists of their neighbours. Remaining cycles unaffected; isolated vertices have nonempty lists. A bad nontrivial path component requires both its endpoints adjacent to preassigned vertices, lists originally exactly2 at every vertex of path and containing p at both endpoints. Otherwise a list is larger than its degree in the path; greedy ordering toward that vertex extends. There are at most two bad paths, as each consumes at least two edges from the preassigned vertices and each fixed vertex has degree <=2.
+
+Add one colour r outside P. A bad path extends whenever at least one of its vertices allows r: that vertex gets list slack without changing the preassigned colours. Let T_D be the set of those three outside colours all vertices of a bad path D forbid. Each D has ≥2 vertices. T_D cannot contain all three, for each vertex already forbids exactly2 P colours and two weight5 rows impossible. If one bad path, choose r outside T_D. If two, T_D sets disjoint by at-most-two occurrences per colour. If their union were all three outside colours, total B incidences would be >=8 inside P (four vertices each forbidding2), plus >=6 outside (each of three occurs on both vertices of a bad path), exhausting14. Equality forces each bad path to have exactly two vertices. For a two-vertex path to fail after p removed from both lists, their original two-lists must be identical {p,q}. Hence both path vertices forbid same complementary P pair. For two bad paths, these two forbidden pairs must be disjoint (each colour occurs twice already), so their allowed pairs are complementary within P. They cannot both contain p. Contradiction. Choose r outside union, all components extend. Thus either preassignment is possible with at most five colours.
+
+## Apply to b8,l8 (E88,h_C7) when L has K5
+
+Here e(L)=c_B−11+e(B)≤c_B−3, so K5 implies c_B>=13,c_L<=1 and e(L)<=11. No K6. We already have hand exclusion in exceptional no-row-good-four cases (ORDER23_B8_HEAVY_EXCEPTION). Assume row-good P.
+
+Using P, any possible bad low component is a single K5 Q or a single K4; latter cannot coexist with K5 (10+6>11). If K5 belongs to a multiblock or other components only smaller blocks, all extend from four colours: c_L<=1 cannot fund K2/K3 leaf (cost≥2), two K4/K5 end blocks require ≥12 edges, and single smaller blocks or singleton cannot fail. Thus it suffices to consider Q isolated as a component, with remaining three low vertices inducing at most one edge. Under a five-colour B assignment all these other low components extend: each singleton has at most 5+1 forbidden colours, and if an edge both rows have list size≥1, at least one size≥2 (at most one C incidence globally).
+
+If a vertex v∈Q has a C neighbour of colour r, then v has two B neighbours; at most one of them forbids r since r already forbidden at v. Preassign the other B neighbour r by lemma 1. Strict degree-list slack at v extends Q, all else extends.
+
+Otherwise every v∈Q has three B neighbours, no C. Call a B row light if weight≤2. At least two light rows exist (otherwise seven or eight weights>=3 exceed c_B<=14). Any light row x has >=8−2−2=4 L neighbours and therefore at least one in Q (only three vertices outside Q). If it does not meet all five Q vertices, select a permitted colour p outside P (it permits at least five colours). Colour x p, all other B vertices from P. This is proper by row-good two-list property on B−x. A Q vertex adjacent to x has p forbidden, a Q vertex not adjacent to x does not (no C incidences to Q, no other B uses p). Thus these lists differ. Since a K5 with lists of size≥4 fails only with all lists exactly the same four-set, Q extends.
+
+Consequently in a putative counterexample every light row meets all five Q vertices. Two distinct light rows cannot be adjacent, or those rows and Q form a second K7. If nonadjacent, their combined forbidden weights<=4, so they share a permitted colour. Tie them by lemma 2, giving repeated exterior colour and strict slack at any Q vertex. Again Q extends. Contradiction.
+
+**Conclusion:** all b8 Δ(B)<=2 target cases with a low K5 block are excluded, regardless of row-good versus exceptional heavy palettes. No computation needed for this proof. Remaining b8 cases L without K5, in particular low K4 or many C incidences, and other Δ(B) profiles remain. Universal upper bound12.
