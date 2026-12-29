@@ -1,6 +1,12 @@
 # Dot research checkpoint
 
-Last updated 29 Dec 2026, 20:58 UTC. User's sole goal is a rigorous universal upper bound 11 for biplanar graphs. No lower-bound search is requested. All Dot research on `dot/upper-bound-11`; never alter another research agent's branch or main without separate direction. This is a research log, not an assertion that the interval changed.
+Last updated 29 Dec 2026, 21:00 UTC. User's sole goal is a rigorous universal upper bound 11 for biplanar graphs. No lower-bound search is requested. All Dot research on `dot/upper-bound-11`; never alter another research agent's branch or main without separate direction. This is a research log, not an assertion that the interval changed.
+
+## 21:00 handoff to next hourly wake (ALL-ORDER PRIORITY)
+
+[LOW_LOW_DEFECT_IDENTIFICATION.md](LOW_LOW_DEFECT_IDENTIFICATION.md) gives a precise **bounded local induction target** following arbitrary-H weighted optimum sole defect low-low: delete x,y, outside-neighbour sets each ≤11, identify independent groups drawable in both layers (different tree per layer allowed) then colour smaller biplanar quotient. If identity reductions r_x,r_y yield lists l=12−d_hub+r≥1 with sum≥3, extends. Degree patterns (11,11) needs one reduction, (11,12) one at deg12 and total≥2, (12,12) both ≥1 and total≥3. For either11 endpoint, ONE jointly cofacial nonadjacent common neighbour pair suffices. Cross-layer common-neighbour sets then must be cliques; 11/11 additionally Hall nonedge matching between private neighbour sets can be destroyed using drawable additions after deleting hubs. No claim that these certificates always exist. A targeted local geometry theorem here would solve arbitrary order by induction, unlike further graph-order enumeration. Compare prior identification and rStation two-fan work. Use local counterexamples to refine criterion, not an expanding order frontier.
+
+User latest instruction confirmed saved automation contextVersion 14189d878ad9513cb3e8811a265fc95ebb0bef0e618325cbd327fc82db2b4888, next hourly21:03. No generic finite jobs left running. Main next route weighted defect local repair for arbitrary H, alternate arbitrary-size critical cut/exchange analysis. Recent general cut lemma full proof local 11-boundary double replay saved; cannot assume actual residual F smallest abstract. Reports next 08:00 UK Dec30. Universal upper bound12 unchanged.
 
 ## 20:58 checkpoint — all-order first (per John's 20:27 direction)
 
