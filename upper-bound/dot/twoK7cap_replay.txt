@@ -1,0 +1,22 @@
+/tmp/twoK7cap_runs
+FINAL graphs 893 configs 281963 leaves 167283379 early 30813250 safe 167283379 bad 0 cache 1236994
+FINAL graphs 2300 configs 554711 leaves 229281711 early 82220493 safe 229281711 bad 0 cache 994733
+FINAL graphs 1393 configs 155749 leaves 27710006 early 24857625 safe 27710004 bad 2 cache 237681
+FINAL graphs 96 configs 1286 leaves 0 early 564387 safe 0 bad 0 cache 0
+FINAL graphs 1370 configs 190955 leaves 31672672 early 29939365 safe 31672672 bad 0 cache 361895
+FINAL graphs 492 configs 20564 leaves 691896 early 3795379 safe 691896 bad 0 cache 15447
+FINAL graphs 329 configs 9612 leaves 19344 early 1744778 safe 19344 bad 0 cache 1160
+FINAL graphs 122 configs 9605 leaves 832250 early 1316496 safe 832250 bad 0 cache 19872
+G?ouPg 88 7 7 255 0 0 0 0:3 0:3 3:0 3:0 0:4 4:0 0:4 4:0
+G?ouPg 88 7 7 255 0 0 0 3:0 3:0 0:3 0:3 4:0 0:4 4:0 0:4
+/tmp/twoK7capalt_runs
+FINAL graphs 893 configs 281963 leaves 167283379 early 30813250 safe 167283379 bad 0 cache 1236994
+FINAL graphs 2300 configs 554711 leaves 229281711 early 82220493 safe 229281711 bad 0 cache 994733
+FINAL graphs 1393 configs 155749 leaves 27710006 early 24857625 safe 27710004 bad 2 cache 237681
+FINAL graphs 96 configs 1286 leaves 0 early 564387 safe 0 bad 0 cache 0
+FINAL graphs 1370 configs 190955 leaves 31672672 early 29939365 safe 31672672 bad 0 cache 361895
+FINAL graphs 492 configs 20564 leaves 691896 early 3795379 safe 691896 bad 0 cache 15447
+FINAL graphs 329 configs 9612 leaves 19344 early 1744778 safe 19344 bad 0 cache 1160
+FINAL graphs 122 configs 9605 leaves 832250 early 1316496 safe 832250 bad 0 cache 19872
+G?ouPg 88 7 7 255 0 0 0 0:3 0:3 3:0 3:0 0:4 4:0 0:4 4:0
+G?ouPg 88 7 7 255 0 0 0 3:0 3:0 0:3 0:3 4:0 0:4 4:0 0:4
