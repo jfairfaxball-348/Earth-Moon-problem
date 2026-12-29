@@ -8,8 +8,8 @@ Motivation: Grzesik, Kopfová, Kucheriya, Li, Prorok, [Proof of the mad conjectu
 Let G be any finite graph with mad(G)<12. For connected nontrivial G choose q with mad(G)/2<q<6. A flow from edges (unit per edge) to endpoints with vertex capacity mad(G)/2 is feasible: min-cut corresponding to X⊆V has capacity at least |E|−e(X)+(mad/2)|X|≥|E|. Perturb the resulting shares toward 1/2 so they are strictly between zero and one, preserving total allocation to each vertex <q. Write allocated amount to v on uv as p_{uv}∈(0,1), p_{uv}+p_{vu}=1, ℓ_v=Σ_{u~v}p_{uv}<q.
 
 To realize those vertex totals by positive weights, set c_v=exp(s_v) and minimize
-    F(s)=Σ_{uv∈E} [log(exp(s_u)+exp(s_v))−p_{vu}s_u−p_{uv}s_v]
-with allocation convention chosen so desired incoming load at v corresponds to derivative complement: equivalently use coefficients (1−allocated_to_u) on s_u, (1−allocated_to_v) on s_v, i.e. p_{uv}s_u+p_{vu}s_v when p_{uv} is allocated to v. **Use this latter coefficient convention**. The convex function is invariant under translation of all s. On Σs_v=0 it is coercive for connected G: each summand ≥min(p_{uv},p_{vu})|s_u−s_v|, so bounded objective bounds all edge differences, hence all s via connectivity and normalization. A minimizer exists. Gradient zero (sum of derivatives zero, Lagrange multiplier zero) yields Σ_{u~v} c_v/(c_u+c_v)=d(v)−ℓ_v, or
+    F(s)=Σ_{uv∈E} [log(exp(s_u)+exp(s_v))−p_{uv}s_u−p_{vu}s_v].
+Here p_{uv} is allocated to v, so the coefficient of s_v is p_{vu}=1−p_{uv}; this realizes the desired incoming load as the derivative complement. The convex function is invariant under translation of all s. On Σs_v=0 it is coercive for connected G: each summand ≥min(p_{uv},p_{vu})|s_u−s_v|, so bounded objective bounds all edge differences, hence all s via connectivity and normalization. A minimizer exists. Gradient zero (sum of derivatives zero, Lagrange multiplier zero) yields Σ_{u~v} c_v/(c_u+c_v)=d(v)−ℓ_v, or
     L(v):=Σ_{u~v} c_u/(c_u+c_v)=ℓ_v<6.
 Do per connected component; isolated trivial. Define symmetric positive edge weight w(uv)=c_uc_v/(c_u+c_v).
 
