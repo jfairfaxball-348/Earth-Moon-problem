@@ -1,6 +1,10 @@
 # Dot research checkpoint
 
-Last updated 29 Dec 2026, 14:16 UTC. User's sole goal is a rigorous universal upper bound 11 for biplanar graphs. No lower-bound search is requested. All Dot research on `dot/upper-bound-11`; never alter another research agent's branch or main without separate direction. This is a research log, not an assertion that the interval changed.
+Last updated 29 Dec 2026, 14:23 UTC. User's sole goal is a rigorous universal upper bound 11 for biplanar graphs. No lower-bound search is requested. All Dot research on `dot/upper-bound-11`; never alter another research agent's branch or main without separate direction. This is a research log, not an assertion that the interval changed.
+
+## 14:20 background finding independently checked
+
+[ORDER23_B8_HEAVY_EXCEPTION.md](ORDER23_B8_HEAVY_EXCEPTION.md): hand proof eliminates the exceptional no-row-good-four-palette profile (three heavy B weights4,4,5 and others zero/one) in E88,h_C7 b8 with Δ(B)<=2. Corrected degree-one endpoint gap: when a zero row lies outside triangle, its two heavy neighbours forced degree1 in c_B14 case, so P3 plus C5; C5 necessarily has zero rows with only one heavy available, contradiction. All other row-good b8 cases remain. Next priority prove degree-two B exclusion for remaining row-good b8 profiles, then b7/b6. No interim user report; scheduled 20:00 UK.
 
 ## 14:03-cycle advance (29 Dec 2026, 14:09 UTC)
 
