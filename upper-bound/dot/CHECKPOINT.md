@@ -1,6 +1,12 @@
 # Dot research checkpoint
 
-Last updated 29 Dec 2026, 13:16 UTC. User's sole goal is a rigorous universal upper bound 11 for biplanar graphs. No lower-bound search is requested. All Dot research on `dot/upper-bound-11`; never alter another research agent's branch or main without separate direction. This is a research log, not an assertion that the interval changed.
+Last updated 29 Dec 2026, 14:09 UTC. User's sole goal is a rigorous universal upper bound 11 for biplanar graphs. No lower-bound search is requested. All Dot research on `dot/upper-bound-11`; never alter another research agent's branch or main without separate direction. This is a research log, not an assertion that the interval changed.
+
+## 14:03-cycle advance (29 Dec 2026, 14:09 UTC)
+
+14:00 progress report delivered via chat (verified in message history); next 20:00 UK, no overnight report.
+
+[ORDER23_MATCHING_K6_TYPE.md](ORDER23_MATCHING_K6_TYPE.md): **all remaining K6-containing low Gallai cases excluded** when six high exterior B vertices form a matching plus isolates. New end-block neighbour-type capacity partition: each of five K6 leaf noncuts has two outside neighbours, all must yield identical forbidden pair for each proper B assignment, so refine equivalence classes by actual assignments and discard classes unable to pack five types under degree incidence bounds. Two independent generators/capacity checks EXACT match 3,147,461 profiles and 3,415,836 singleton-specific tests across 18 (m,cB) cases. Only 58/102 triple residuals at cB14 m2/3, all resolved within four colours, 2/6 no-triple exceptions handled analytically including simultaneous K6+K4. Code u23k6types.cpp, u23k6types4.cpp, u23k6small.cpp, u23k6typesalt.cpp. Thus b6 matching remaining K5 blocks or exceptional K4 components without K6. All nonmatching B and larger orders still open. No universal proof; do not overstate.
 
 ## 13:03-cycle advances (29 Dec 2026, 13:16 UTC)
 
