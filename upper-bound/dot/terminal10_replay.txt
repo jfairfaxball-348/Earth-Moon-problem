@@ -1,0 +1,16 @@
+shard 0 primary: FINAL graphs 6134 K8 1 heavy 10 nopair 3627 closed 2496 remaining 0 relevantflags 114394 quickflags 114394 remainflags 0 paircount 915363 remainpairs 0
+shard 0 independent: FINAL graphs 6134 K8 1 heavy 10 nopair 3627 closed 2496 remaining 0 relevantflags 114394 quickflags 114394 remainflags 0 paircount 915363 remainpairs 0
+shard 1 primary: FINAL graphs 22345 K8 0 heavy 0 nopair 11194 closed 11151 remaining 0 relevantflags 221511 quickflags 221511 remainflags 0 paircount 831349 remainpairs 0
+shard 1 independent: FINAL graphs 22345 K8 0 heavy 0 nopair 11194 closed 11151 remaining 0 relevantflags 221511 quickflags 221511 remainflags 0 paircount 831349 remainpairs 0
+shard 2 primary: FINAL graphs 10871 K8 0 heavy 0 nopair 4890 closed 5981 remaining 0 relevantflags 126377 quickflags 126377 remainflags 0 paircount 568783 remainpairs 0
+shard 2 independent: FINAL graphs 10871 K8 0 heavy 0 nopair 4890 closed 5981 remaining 0 relevantflags 126377 quickflags 126377 remainflags 0 paircount 568783 remainpairs 0
+shard 3 primary: FINAL graphs 7742 K8 0 heavy 0 nopair 5293 closed 2449 remaining 0 relevantflags 61303 quickflags 61303 remainflags 0 paircount 494938 remainpairs 0
+shard 3 independent: FINAL graphs 7742 K8 0 heavy 0 nopair 5293 closed 2449 remaining 0 relevantflags 61303 quickflags 61303 remainflags 0 paircount 494938 remainpairs 0
+shard 4 primary: FINAL graphs 6902 K8 0 heavy 0 nopair 5871 closed 1031 remaining 0 relevantflags 25321 quickflags 25321 remainflags 0 paircount 89474 remainpairs 0
+shard 4 independent: FINAL graphs 6902 K8 0 heavy 0 nopair 5871 closed 1031 remaining 0 relevantflags 25321 quickflags 25321 remainflags 0 paircount 89474 remainpairs 0
+shard 5 primary: FINAL graphs 13985 K8 0 heavy 0 nopair 8123 closed 5862 remaining 0 relevantflags 134643 quickflags 134643 remainflags 0 paircount 919409 remainpairs 0
+shard 5 independent: FINAL graphs 13985 K8 0 heavy 0 nopair 8123 closed 5862 remaining 0 relevantflags 134643 quickflags 134643 remainflags 0 paircount 919409 remainpairs 0
+shard 6 primary: FINAL graphs 7478 K8 0 heavy 0 nopair 4771 closed 2707 remaining 0 relevantflags 96195 quickflags 96195 remainflags 0 paircount 770641 remainpairs 0
+shard 6 independent: FINAL graphs 7478 K8 0 heavy 0 nopair 4771 closed 2707 remaining 0 relevantflags 96195 quickflags 96195 remainflags 0 paircount 770641 remainpairs 0
+shard 7 primary: FINAL graphs 17448 K8 0 heavy 0 nopair 5946 closed 11502 remaining 0 relevantflags 361617 quickflags 361617 remainflags 0 paircount 2418652 remainpairs 0
+shard 7 independent: FINAL graphs 17448 K8 0 heavy 0 nopair 5946 closed 11502 remaining 0 relevantflags 361617 quickflags 361617 remainflags 0 paircount 2418652 remainpairs 0
