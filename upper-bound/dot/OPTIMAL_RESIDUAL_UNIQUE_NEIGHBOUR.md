@@ -55,3 +55,20 @@ where w(8)=−4,w(7)=3,w(6)=16/3,w(d≤5)=12−d.
 For H=K4 this is ≥2n−38+7s. In particular |R−F|≥ceil((2n−38+7s)/12); if R minimum degree7 then ≥ceil((2n−38+7s)/3). If F overlaps another critical member in same R, slack s≥7 by RESIDUAL_FIRST_RETURN_CUT, so ≥ceil((2n+11)/12), or ≥ceil((2n+11)/3) if min degree7. At n23 that is at least5 or19, respectively. The actual difficulty remains controlling these surplus R vertices; (2) gives a quantitative necessary condition rather than assuming R=F.
 
 Scope: this strictly strengthens main Lemma20's limited critical-R bound into a contradiction, for q≤21. Other components and noncritical residuals, larger H, and universal bound all open. No new upper bound claimed.
+
+## Local version on one critical member, mandatory exchange-tree boundary
+
+19:13 UTC. Fix an induced 8-critical F⊆R with a intrinsic degree7 and b intrinsic degree8 vertices, n=a+b. Let Θ be only low-Y components attached to intrinsic F8. Crucially **every R8 vertex attached to one of these Θ belongs to F**: by Lemma20(e) it is adjacent to each intrinsic F8 vertex attached there; any such intrinsic F8 already has all eight R neighbours INSIDE F. Thus Σrs+h8=4b as before, where h8 counts F8→H. Also every outside R neighbour of these Θ has d_R≤7. For each common Θ neighbour u of intrinsic F8, any R−F vertex adjacent to u cannot have u unique in its I_j: Lemma20(c) would force adjacency to intrinsic F8, impossible. In particular a degree11 ambient R7 outside F cannot be such a neighbour (has exactly four Y neighbours, all unique).
+
+Let X_F=F∪H∪Θ. Write z_Θ=e(Θ,R−F) summed over these components. Same edge count, now dropping exactly these outside edges, gives
+    D_F+σ+h7 = q−12+2.5a−2b+z_Θ,     D_F=6|X_F|−12−e(X_F).
+Here h7 counts intrinsic F7→H (includes F7 slack in R). Bound Θ unique-neighbour incidences of F7 ≤6t−rs≤2σ_Θ by same clique rule. Each intrinsic F7 has d_R≥7 and at least3 unique colours in Y (if slack, four). Let Z be set of low-Y vertices NOT in counted Θ that are unique at some intrinsic F7. Each d_R(z)≥8 by Lemma20(b), so if z_Z=e(Z,R−F), then adding Z to X_F gives 8|Z|−z_Z ≤6|Z|+D_F, i.e. 2|Z|≤D_F+z_Z. Their unique incidences toward F7 at most6 per vertex. Thus
+    3a ≤ h7+2σ+3(D_F+z_Z)
+       ≤3(q−12+2.5a−2b+z_Θ+z_Z).
+Rearrange and use 2.5a≤b+13 ⇒ 3.5a≤n+13:
+    e(Θ∪Z,R−F) ≥ 2b−1.5a−q+12
+                 = 2n−3.5a−q+12
+                 ≥ **n−q−1**.
+In particular H=K4 q18 gives at least n−19 (≥4) edges from these *specific attached exchange-tree / sole-neighbour low vertices* to the surplus residual R−F. This is a cut condition independent of all other R vertices' degrees. If instead every vertex in F7 is tight (d_R7) then no R8 outside F can meet Z either: each such z∈Z has a tight unique F7 neighbour and outside R8 adjacency would also be unique at that high residue, Lemma20(c) forcing a forbidden F-to-outside tight edge. So in the all-tight case the entire charged boundary lands on R-degree≤7 vertices. If F also has no edges to outside, all-tight holds automatically.
+
+This sharpens the main Lemma20 gap statement (which only addressed n8>26) even when F has 13..19 intrinsic high vertices. It does not close outside-neighbour cases; next combine mandatory boundary with first-return constraints and possible exchange partner selection. All estimates are hand derived.
