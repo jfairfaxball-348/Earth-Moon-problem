@@ -1,0 +1,174 @@
+PRUNE n=1 calls=1 matched=0 K8S=0
+PRUNE n=2 calls=1 matched=0 K8S=0
+PRUNE n=3 calls=1 matched=0 K8S=0
+PRUNE n=4 calls=2 matched=0 K8S=0
+PRUNE n=5 calls=7 matched=0 K8S=0
+PRUNE n=6 calls=29 matched=0 K8S=0
+PRUNE n=7 calls=165 matched=0 K8S=0
+PRUNE n=8 calls=565 matched=0 K8S=0
+PRUNE n=9 calls=4076 matched=0 K8S=1
+PRUNE n=10 calls=131250 matched=19500 K8S=0
+PRUNE n=11 calls=4421202 matched=4125231 K8S=0
+PRUNE n=12 calls=5793332 matched=5340736 K8S=0
+PRUNE n=1 calls=1 matched=0 K8S=0
+PRUNE n=2 calls=1 matched=0 K8S=0
+PRUNE n=3 calls=1 matched=0 K8S=0
+PRUNE n=4 calls=2 matched=0 K8S=0
+PRUNE n=5 calls=7 matched=0 K8S=0
+PRUNE n=6 calls=29 matched=0 K8S=0
+PRUNE n=7 calls=165 matched=0 K8S=0
+PRUNE n=8 calls=559 matched=0 K8S=0
+PRUNE n=9 calls=3752 matched=0 K8S=1
+PRUNE n=10 calls=131545 matched=25704 K8S=0
+PRUNE n=11 calls=4516587 matched=4226205 K8S=0
+PRUNE n=12 calls=5083289 matched=4606179 K8S=0
+PRUNE n=1 calls=1 matched=0 K8S=0
+PRUNE n=2 calls=1 matched=0 K8S=0
+PRUNE n=3 calls=1 matched=0 K8S=0
+PRUNE n=4 calls=2 matched=0 K8S=0
+PRUNE n=5 calls=7 matched=0 K8S=0
+PRUNE n=6 calls=29 matched=0 K8S=0
+PRUNE n=7 calls=165 matched=0 K8S=0
+PRUNE n=8 calls=562 matched=0 K8S=0
+PRUNE n=9 calls=4243 matched=0 K8S=1
+PRUNE n=10 calls=160508 matched=28515 K8S=0
+PRUNE n=11 calls=5910538 matched=5554064 K8S=0
+PRUNE n=12 calls=6245564 matched=5742434 K8S=0
+PRUNE n=1 calls=1 matched=0 K8S=0
+PRUNE n=2 calls=1 matched=0 K8S=0
+PRUNE n=3 calls=1 matched=0 K8S=0
+PRUNE n=4 calls=2 matched=0 K8S=0
+PRUNE n=5 calls=7 matched=0 K8S=0
+PRUNE n=6 calls=29 matched=0 K8S=0
+PRUNE n=7 calls=165 matched=0 K8S=0
+PRUNE n=8 calls=568 matched=0 K8S=0
+PRUNE n=9 calls=4031 matched=0 K8S=1
+PRUNE n=10 calls=141254 matched=23303 K8S=0
+PRUNE n=11 calls=4675056 matched=4373114 K8S=0
+PRUNE n=12 calls=6436509 matched=6032342 K8S=0
+PRUNE n=1 calls=1 matched=0 K8S=0
+PRUNE n=2 calls=1 matched=0 K8S=0
+PRUNE n=3 calls=1 matched=0 K8S=0
+PRUNE n=4 calls=2 matched=0 K8S=0
+PRUNE n=5 calls=7 matched=0 K8S=0
+PRUNE n=6 calls=29 matched=0 K8S=0
+PRUNE n=7 calls=165 matched=0 K8S=0
+PRUNE n=8 calls=575 matched=0 K8S=0
+PRUNE n=9 calls=3868 matched=0 K8S=1
+PRUNE n=10 calls=128845 matched=21191 K8S=0
+PRUNE n=11 calls=4314411 matched=4037688 K8S=0
+PRUNE n=12 calls=5249646 matched=4885391 K8S=0
+PRUNE n=1 calls=1 matched=0 K8S=0
+PRUNE n=2 calls=1 matched=0 K8S=0
+PRUNE n=3 calls=1 matched=0 K8S=0
+PRUNE n=4 calls=2 matched=0 K8S=0
+PRUNE n=5 calls=7 matched=0 K8S=0
+PRUNE n=6 calls=29 matched=0 K8S=0
+PRUNE n=7 calls=165 matched=0 K8S=0
+PRUNE n=8 calls=573 matched=0 K8S=0
+PRUNE n=9 calls=4387 matched=0 K8S=1
+PRUNE n=10 calls=163248 matched=29237 K8S=0
+PRUNE n=11 calls=6044224 matched=5705556 K8S=0
+PRUNE n=12 calls=6791524 matched=6431136 K8S=0
+PRUNE n=1 calls=1 matched=0 K8S=0
+PRUNE n=2 calls=1 matched=0 K8S=0
+PRUNE n=3 calls=1 matched=0 K8S=0
+PRUNE n=4 calls=2 matched=0 K8S=0
+PRUNE n=5 calls=7 matched=0 K8S=0
+PRUNE n=6 calls=29 matched=0 K8S=0
+PRUNE n=7 calls=165 matched=0 K8S=0
+PRUNE n=8 calls=576 matched=0 K8S=0
+PRUNE n=9 calls=3997 matched=0 K8S=1
+PRUNE n=10 calls=137549 matched=24295 K8S=0
+PRUNE n=11 calls=5018051 matched=4690948 K8S=0
+PRUNE n=12 calls=5890996 matched=5494836 K8S=0
+PRUNE n=1 calls=1 matched=0 K8S=0
+PRUNE n=2 calls=1 matched=0 K8S=0
+PRUNE n=3 calls=1 matched=0 K8S=0
+PRUNE n=4 calls=2 matched=0 K8S=0
+PRUNE n=5 calls=7 matched=0 K8S=0
+PRUNE n=6 calls=29 matched=0 K8S=0
+PRUNE n=7 calls=165 matched=0 K8S=0
+PRUNE n=8 calls=573 matched=0 K8S=0
+PRUNE n=9 calls=4292 matched=0 K8S=1
+PRUNE n=10 calls=142672 matched=22649 K8S=0
+PRUNE n=11 calls=4380185 matched=4095067 K8S=0
+PRUNE n=12 calls=5822800 matched=5267213 K8S=0
+graphs=452596 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=7868342 gallai_excluded=6228072 hall_safe=1596823 unresolved_profiles=43447 unresolved_graphs=11909
+graphs=477110 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=7144399 gallai_excluded=5247164 hall_safe=1829960 unresolved_profiles=67275 unresolved_graphs=17443
+graphs=503130 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=7800852 gallai_excluded=5850842 hall_safe=1906441 unresolved_profiles=43569 unresolved_graphs=13707
+graphs=404167 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=8297841 gallai_excluded=6556374 hall_safe=1694020 unresolved_profiles=47447 unresolved_graphs=14021
+graphs=364255 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=8810417 gallai_excluded=7346908 hall_safe=1431702 unresolved_profiles=31807 unresolved_graphs=9709
+graphs=360388 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=6419747 gallai_excluded=4846993 hall_safe=1523311 unresolved_profiles=49443 unresolved_graphs=14013
+graphs=396160 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=7298550 gallai_excluded=5756977 hall_safe=1510874 unresolved_profiles=30699 unresolved_graphs=9954
+graphs=555587 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=8308054 gallai_excluded=6568327 hall_safe=1707795 unresolved_profiles=31932 unresolved_graphs=9926
+profiles=43447 attachments=121933 colored=120582 K8_excluded=1351 unresolved=0
+profiles=67275 attachments=189453 colored=188016 K8_excluded=1437 unresolved=0
+profiles=43569 attachments=120437 colored=119832 K8_excluded=605 unresolved=0
+profiles=47447 attachments=130661 colored=129270 K8_excluded=1391 unresolved=0
+profiles=31807 attachments=86907 colored=85772 K8_excluded=1135 unresolved=0
+profiles=49443 attachments=136245 colored=134557 K8_excluded=1688 unresolved=0
+profiles=30699 attachments=82157 colored=80819 K8_excluded=1338 unresolved=0
+profiles=31932 attachments=86354 colored=84594 K8_excluded=1760 unresolved=0
+CHECK_PRUNE n=11 calls=7561890 matched=7265918 K8S=0
+CHECK_PRUNE n=12 calls=5793334 matched=5340736 K8S=0
+CHECK_PRUNE n=11 calls=8608925 matched=8318536 K8S=0
+CHECK_PRUNE n=12 calls=5083303 matched=4606179 K8S=0
+CHECK_PRUNE n=11 calls=11067013 matched=10710514 K8S=0
+CHECK_PRUNE n=12 calls=6245651 matched=5742434 K8S=0
+CHECK_PRUNE n=11 calls=8503756 matched=8201776 K8S=0
+CHECK_PRUNE n=12 calls=6436711 matched=6032342 K8S=0
+CHECK_PRUNE n=11 calls=8075023 matched=7798249 K8S=0
+CHECK_PRUNE n=12 calls=5249965 matched=4885391 K8S=0
+CHECK_PRUNE n=11 calls=11382216 matched=11043508 K8S=0
+CHECK_PRUNE n=12 calls=6791824 matched=6431136 K8S=0
+CHECK_PRUNE n=11 calls=9399858 matched=9072741 K8S=0
+CHECK_PRUNE n=12 calls=5891086 matched=5494836 K8S=0
+CHECK_PRUNE n=11 calls=7968527 matched=7683408 K8S=0
+CHECK_PRUNE n=12 calls=5822805 matched=5267213 K8S=0
+graphs=452598 uniform_safe_graphs=0 K8_in_S_graphs=2 degree_profiles=7868342 gallai_excluded=6228072 hall_safe=1596823 unresolved_profiles=43447 unresolved_graphs=11909
+graphs=477124 uniform_safe_graphs=0 K8_in_S_graphs=14 degree_profiles=7144399 gallai_excluded=5247164 hall_safe=1829960 unresolved_profiles=67275 unresolved_graphs=17443
+graphs=503217 uniform_safe_graphs=0 K8_in_S_graphs=87 degree_profiles=7800852 gallai_excluded=5850842 hall_safe=1906441 unresolved_profiles=43569 unresolved_graphs=13707
+graphs=404369 uniform_safe_graphs=0 K8_in_S_graphs=202 degree_profiles=8297841 gallai_excluded=6556374 hall_safe=1694020 unresolved_profiles=47447 unresolved_graphs=14021
+graphs=364574 uniform_safe_graphs=0 K8_in_S_graphs=319 degree_profiles=8810417 gallai_excluded=7346908 hall_safe=1431702 unresolved_profiles=31807 unresolved_graphs=9709
+graphs=360688 uniform_safe_graphs=0 K8_in_S_graphs=300 degree_profiles=6419747 gallai_excluded=4846993 hall_safe=1523311 unresolved_profiles=49443 unresolved_graphs=14013
+graphs=396250 uniform_safe_graphs=0 K8_in_S_graphs=90 degree_profiles=7298550 gallai_excluded=5756977 hall_safe=1510874 unresolved_profiles=30699 unresolved_graphs=9954
+graphs=555592 uniform_safe_graphs=0 K8_in_S_graphs=5 degree_profiles=8308054 gallai_excluded=6568327 hall_safe=1707795 unresolved_profiles=31932 unresolved_graphs=9926
+profiles=43447 attachments=121933 colored=120582 K8_excluded=1351 unresolved=0
+profiles=67275 attachments=189453 colored=188016 K8_excluded=1437 unresolved=0
+profiles=43569 attachments=120437 colored=119832 K8_excluded=605 unresolved=0
+profiles=47447 attachments=130661 colored=129270 K8_excluded=1391 unresolved=0
+profiles=31807 attachments=86907 colored=85772 K8_excluded=1135 unresolved=0
+profiles=49443 attachments=136245 colored=134557 K8_excluded=1688 unresolved=0
+profiles=30699 attachments=82157 colored=80819 K8_excluded=1338 unresolved=0
+profiles=31932 attachments=86354 colored=84594 K8_excluded=1760 unresolved=0
+a888faad070c9f4cb71b50eaa7a90ca6c8114fd9b3665698f528dc60a205d476  /tmp/prune19/s0.txt
+70b3418c6d23f4e86b32e5b267b43955dc7460256284d8e0605745104747275c  /tmp/prune19/s1.txt
+0d2b5b6ecc24f8e3ab2872590fed7b961e12dafde3a5336eb3c9f789cdcf6f85  /tmp/prune19/s2.txt
+b6fafc6170734a2417a0f01de2829a5d604bd5faff50785752b0d67b0104fa93  /tmp/prune19/s3.txt
+15594e6efea265e15823d03ef0178153db0a855adbc001d645d2715cc00e87ea  /tmp/prune19/s4.txt
+0595d0e6365cbfa4e9db991798ea3accaf4f08194dc55db6dbeb9c9d71b25ea7  /tmp/prune19/s5.txt
+b2dd58d30207d339e025cbe9a38cd2165b750cb0a8b79cfaee19587dca5ec5a6  /tmp/prune19/s6.txt
+70d6bb2e121750ab78925aadeff02d544e2594abd80c03a244c7f564eec2c855  /tmp/prune19/s7.txt
+0af6028d707c146629ef2f53a86c68412c3f1ea7fa337454fbacec81b3d469cf  /tmp/prune19/survivors.txt
+8acb50b3da0e2bf6ad6cb0b376c74335a39b28edb50d32d0fec026f585a03a30  /tmp/prune19alt/survivors.txt
+f8cced9d7f06325688dbf088c69b38d0819decc1a6e2163707bc6caaa1d311e8  -
+f8cced9d7f06325688dbf088c69b38d0819decc1a6e2163707bc6caaa1d311e8  -
+0 /tmp/prune19/unresolved0.txt
+0 /tmp/prune19/unresolved1.txt
+0 /tmp/prune19/unresolved2.txt
+0 /tmp/prune19/unresolved3.txt
+0 /tmp/prune19/unresolved4.txt
+0 /tmp/prune19/unresolved5.txt
+0 /tmp/prune19/unresolved6.txt
+0 /tmp/prune19/unresolved7.txt
+0 /tmp/prune19/independent_unresolved0.txt
+0 /tmp/prune19/independent_unresolved1.txt
+0 /tmp/prune19/independent_unresolved2.txt
+0 /tmp/prune19/independent_unresolved3.txt
+0 /tmp/prune19/independent_unresolved4.txt
+0 /tmp/prune19/independent_unresolved5.txt
+0 /tmp/prune19/independent_unresolved6.txt
+0 /tmp/prune19/independent_unresolved7.txt
+0 total
+a6f32e73a6211238c71c88f39f05026052cbac04628c65d69445ff728c9a1545  -
