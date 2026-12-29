@@ -1,0 +1,22 @@
+# Order23 J13, e(J)=41: balanced Ore extension
+
+29 Dec 2026, 04:14 UTC. Hand proof for the E=87,88 carrier-12 profiles. This eliminates e(J)=41 in the no-K7, independent-four-set branch, not the other J13 cases.
+
+F is vertex-8-critical, maxdegree 8, order23, E=87 or88, with no K7. Choose independent T4 maximizing its number g of degree-eight vertices; g>=1 by ORDER23_NO_K7_REDUCTION (the g=0 proof there only needs the exterior size). Let J13 edge/vertex 7-critical in F−T, j=41. By the KY equality case J is balanced 7-Ore, with split endpoints x,y degree8 (hence saturated), plus cliques A=K5, B=K6. Put U6=V(F)−(J∪T). Exterior is K6 join I4 minus r edges, z=e(F[J])−41. Write h=g+h_U for its high count. Then r+z+h=E−72=15 or16. For each u in U, m_u counts missing exterior edges, and d_J(u) within F is h_u+m_u−2, where h_u∈{0,1}. Each U vertex therefore misses >=2−h_u exterior edges.
+
+For g<=2 maximal T implies:
+    2r_UU+M_lo+2z <= 8+3g (E87), or <=6+3g (E88).
+Here M_lo sums missing T−U incidences at low T, r_UU counts missing U−U edges. Indeed H_J=E−89+r+z high F vertices in J. At most 2g+M_hi are reached by high T, and each of the rest needs >=2 low T neighbors (or replace a low T vertex to improve g). Low T has 4−g+M_lo J incidences. Substitute r=r_UU+M_hi+M_lo.
+
+Every extra J edge joins A to B. Each vertex of A or B has at most two extra edges because its original J degree is six. Colour x,y p and B with the six remaining colours. Hall permits A distinct colours: each row forbids <=2 colours, each column forbids <=2; no Hall deficit of any size on five rows versus six columns (k<=4 each list >=4, k=5 union cannot omit two colours). Give all T p.
+
+Each U non-p list has size >=8−h_u−m_u. We first ensure all six lists nonempty. A potentially empty list requires m_u>=8−h_u. Two such vertices would require r+1>=16−h_u−h_v, so r+h_u+h_v>=15. Since g>=1 and r+h+z<=16, only E88, g=1, z=0, all other U low, equality r+h_u+h_v=15 is possible. Both vertices have their mutual edge missing and every missing exterior edge touches one of them (to attain r+1). All four other U vertices are low and need >=2 missing edges; both pair incident edges missing at each. Hence r_UU>=9, contradicting 2r_UU+M_lo+2z<=9. Thus at most one potentially empty list, say u. Since no K7, u misses a vertex b in B. Assign b colour q; use all five other non-p colours on A. The 5-by-5 incidence matrix for A's forbidden colours has every row and column forbidden degree <=2, so Hall again holds (each list >=3; four or five rows cannot all omit respectively two or one colour since each column is forbidden on <=2 rows). This makes q available for u. All other U lists are nonempty independent of the J colouring.
+
+Now suppose the non-p lists on U are not colourable. Take a minimally induced uncolourable subset S⊆U, k=|S|>=2, h_S=number high in S. Every v in S has at least its list size in neighbours within S, otherwise greedily extend a colouring of S−v. Let m_in(v) be the missing edges from v to other S vertices, and m_out(v)=m_v−m_in(v). Then
+    8−h_v−m_v <= k−1−m_in(v)
+    m_out(v) >= 9−k−h_v.
+Summing, all m_out edges count once, hence r+h_S>=k(9−k). But r+h_S<=16−g<=15, ruling out k=3,4,5,6. Thus k=2, with missing edges from S to exterior−S counting at least 14−h_S. Let a be the number of missing exterior edges not in that boundary, and h_other=h_U−h_S. Then a+h_other+g+z<=E−86. Consequently E87 has g=1, a=h_other=z=0; E88 has g<=2 and a+h_other<=1 (indeed 0 if g=2). Each of the other four U vertices misses >=2−h_v edges; their total missing incidences in all exterior edges is >=8−h_other. Missing T−U edges of these other U and missing edges among these other U are confined to the a edges outside the S-boundary; any such edge can contribute at most two incidences. In particular r_UU>=8−h_other−a: every boundary incidence at one of the other four U is U−U, each nonboundary U−U edge can count twice but contributes one to r_UU, and each missing T−U edge contributes one but zero to r_UU. Thus r_UU>=8 (E87) or >=7 (E88). This contradicts the maximal-T budget above in every g<=2 case (11,9,12 upper bounds on 2r_UU+M_lo+2z).
+
+Therefore U is non-p-list-colourable, T all p, a proper seven-colouring of F. The j41 branch is impossible. This proof avoids any exterior graph enumeration.
+
+Status: J13 j>=42, K7-containing cases, other E and other graph orders remain unresolved. No all-order closure.
