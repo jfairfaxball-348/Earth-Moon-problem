@@ -1,0 +1,230 @@
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 5, "f": [0, 0, 0, 0, 0, 2], "i": 0, "r": 0, "R": 0}
+{"status": "ALL_COLOURABLE", "parts": [[0, 0, 1, 2, 3, 4]], "fixedrow": 5, "f": [1, 1, 0, 0, 0, 2], "i": 1, "r": 1, "R": 1}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 5, "f": [1, 0, 0, 0, 0, 3], "i": 2, "r": 1, "R": 16}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 5, "f": [1, 0, 0, 0, 0, 2], "i": 3, "r": 1, "R": 32}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 0, 2, 3, 4]], "fixedrow": 0, "f": [2, 1, 1, 0, 0, 2], "i": 4, "r": 2, "R": 3}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 5, "f": [2, 1, 0, 0, 0, 3], "i": 5, "r": 2, "R": 17}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [2, 1, 0, 0, 0, 2], "i": 6, "r": 2, "R": 33}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 5, "f": [2, 0, 0, 0, 0, 3], "i": 7, "r": 2, "R": 48}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [2, 0, 0, 0, 0, 2], "i": 8, "r": 2, "R": 96}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 1, 0, 2, 3]], "fixedrow": 5, "f": [1, 1, 1, 1, 0, 2], "i": 9, "r": 2, "R": 260}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 1, 2, 3, 4]], "fixedrow": 5, "f": [1, 1, 1, 0, 0, 3], "i": 10, "r": 2, "R": 272}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 1, 2, 3, 4]], "fixedrow": 5, "f": [1, 1, 1, 0, 0, 2], "i": 11, "r": 2, "R": 288}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 5, "f": [1, 1, 0, 0, 0, 4], "i": 12, "r": 2, "R": 2064}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 5, "f": [1, 1, 0, 0, 0, 3], "i": 13, "r": 2, "R": 2080}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 5, "f": [1, 1, 0, 0, 0, 2], "i": 14, "r": 2, "R": 4128}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 5, "f": [1, 1, 0, 0, 0, 2], "i": 15, "r": 2, "R": 4160}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 0, 2, 3, 4]], "fixedrow": 0, "f": [3, 1, 1, 1, 0, 2], "i": 16, "r": 3, "R": 7}
+{"status": "ALL_COLOURABLE", "parts": [[0, 0, 1, 2, 3, 4], [0, 1, 2, 3, 4, 0]], "fixedrow": 0, "f": [3, 1, 1, 0, 0, 3], "i": 17, "r": 3, "R": 19}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 0, 2, 3, 4]], "fixedrow": 0, "f": [3, 1, 1, 0, 0, 2], "i": 18, "r": 3, "R": 35}
+{"status": "ALL_COLOURABLE", "parts": [[0, 0, 1, 2, 3, 4], [0, 1, 2, 3, 4, 0]], "fixedrow": 0, "f": [3, 1, 0, 0, 0, 3], "i": 19, "r": 3, "R": 49}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [3, 1, 0, 0, 0, 2], "i": 20, "r": 3, "R": 97}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 0], [0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [3, 0, 0, 0, 0, 3], "i": 21, "r": 3, "R": 112}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [3, 0, 0, 0, 0, 2], "i": 22, "r": 3, "R": 224}
+{"status": "ALL_COLOURABLE", "parts": [[0, 0, 0, 1, 2, 3], [0, 1, 1, 2, 3, 4]], "fixedrow": 0, "f": [2, 2, 2, 0, 0, 2], "i": 23, "r": 3, "R": 259}
+{"status": "ALL_COLOURABLE", "parts": [[0, 0, 1, 2, 3, 4]], "fixedrow": 0, "f": [2, 2, 1, 1, 0, 2], "i": 24, "r": 3, "R": 261}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 1, 0, 2, 3]], "fixedrow": 0, "f": [2, 1, 1, 1, 1, 2], "i": 25, "r": 3, "R": 268}
+{"status": "ALL_COLOURABLE", "parts": [[0, 0, 1, 2, 3, 4]], "fixedrow": 5, "f": [2, 2, 1, 0, 0, 3], "i": 26, "r": 3, "R": 273}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 1, 0, 2, 3]], "fixedrow": 5, "f": [2, 1, 1, 1, 0, 3], "i": 27, "r": 3, "R": 276}
+{"status": "ALL_COLOURABLE", "parts": [[0, 0, 1, 2, 3, 4]], "fixedrow": 0, "f": [2, 2, 1, 0, 0, 2], "i": 28, "r": 3, "R": 289}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 1, 0, 2, 3]], "fixedrow": 0, "f": [2, 1, 1, 1, 0, 2], "i": 29, "r": 3, "R": 292}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 1, 2, 3, 4]], "fixedrow": 5, "f": [2, 1, 1, 0, 0, 3], "i": 30, "r": 3, "R": 304}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 1, 2, 3, 4]], "fixedrow": 0, "f": [2, 1, 1, 0, 0, 2], "i": 31, "r": 3, "R": 352}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 1, 2, 3, 4]], "fixedrow": 5, "f": [1, 2, 1, 1, 0, 3], "i": 32, "r": 3, "R": 784}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 1, 2, 3, 4]], "fixedrow": 1, "f": [1, 2, 1, 1, 0, 2], "i": 33, "r": 3, "R": 800}
+{"status": "ALL_COLOURABLE", "parts": [[0, 0, 1, 2, 3, 4]], "fixedrow": 0, "f": [2, 2, 0, 0, 0, 4], "i": 34, "r": 3, "R": 2065}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 0, 2, 3, 4]], "fixedrow": 0, "f": [2, 1, 1, 0, 0, 4], "i": 35, "r": 3, "R": 2066}
+{"status": "ALL_COLOURABLE", "parts": [[0, 0, 1, 2, 3, 4]], "fixedrow": 5, "f": [2, 2, 0, 0, 0, 3], "i": 36, "r": 3, "R": 2081}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 0, 2, 3, 4]], "fixedrow": 5, "f": [2, 1, 1, 0, 0, 3], "i": 37, "r": 3, "R": 2082}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [2, 1, 0, 0, 0, 4], "i": 38, "r": 3, "R": 2096}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 5, "f": [2, 1, 0, 0, 0, 3], "i": 39, "r": 3, "R": 2144}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 1, 2, 3, 4]], "fixedrow": 5, "f": [1, 2, 1, 0, 0, 3], "i": 40, "r": 3, "R": 2336}
+{"status": "ALL_COLOURABLE", "parts": [[0, 0, 1, 2, 3, 4]], "fixedrow": 0, "f": [2, 2, 0, 0, 0, 2], "i": 41, "r": 3, "R": 4129}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 0, 2, 3, 4]], "fixedrow": 0, "f": [2, 1, 1, 0, 0, 2], "i": 42, "r": 3, "R": 4130}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 5, "f": [2, 1, 0, 0, 0, 3], "i": 43, "r": 3, "R": 4144}
+{"status": "ALL_COLOURABLE", "parts": [[0, 0, 1, 2, 3, 4]], "fixedrow": 0, "f": [2, 2, 0, 0, 0, 2], "i": 44, "r": 3, "R": 4161}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 0, 2, 3, 4]], "fixedrow": 0, "f": [2, 1, 1, 0, 0, 2], "i": 45, "r": 3, "R": 4162}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 5, "f": [2, 1, 0, 0, 0, 3], "i": 46, "r": 3, "R": 4176}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [2, 1, 0, 0, 0, 2], "i": 47, "r": 3, "R": 4192}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [2, 1, 0, 0, 0, 2], "i": 48, "r": 3, "R": 4288}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 2, 1, 0]], "fixedrow": 5, "f": [1, 1, 1, 1, 1, 3], "i": 49, "r": 3, "R": 33808}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 2, 1, 3]], "fixedrow": 5, "f": [1, 1, 1, 1, 1, 2], "i": 50, "r": 3, "R": 33824}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 2, 3, 4]], "fixedrow": 5, "f": [1, 1, 1, 1, 0, 4], "i": 51, "r": 3, "R": 34832}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 2, 3, 1]], "fixedrow": 5, "f": [1, 1, 1, 1, 0, 3], "i": 52, "r": 3, "R": 34848}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 2, 3, 4]], "fixedrow": 5, "f": [1, 1, 1, 1, 0, 2], "i": 53, "r": 3, "R": 36896}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 2, 3, 4]], "fixedrow": 5, "f": [1, 1, 1, 1, 0, 2], "i": 54, "r": 3, "R": 36928}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [1, 1, 1, 0, 0, 5], "i": 55, "r": 3, "R": 133136}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 5, "f": [1, 1, 1, 0, 0, 4], "i": 56, "r": 3, "R": 133152}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 2]], "fixedrow": 5, "f": [1, 1, 1, 0, 0, 3], "i": 57, "r": 3, "R": 135200}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 2]], "fixedrow": 5, "f": [1, 1, 1, 0, 0, 3], "i": 58, "r": 3, "R": 135232}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 5, "f": [1, 1, 1, 0, 0, 2], "i": 59, "r": 3, "R": 266272}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 5, "f": [1, 1, 1, 0, 0, 2], "i": 60, "r": 3, "R": 266304}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 5, "f": [1, 1, 1, 0, 0, 2], "i": 61, "r": 3, "R": 270464}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 0, 3, 4]], "fixedrow": 0, "f": [4, 1, 1, 1, 1, 2], "i": 62, "r": 4, "R": 15}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 0, 3, 4]], "fixedrow": 5, "f": [4, 1, 1, 1, 0, 3], "i": 63, "r": 4, "R": 23}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 0, 3, 4]], "fixedrow": 0, "f": [4, 1, 1, 1, 0, 2], "i": 64, "r": 4, "R": 39}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 5, "f": [4, 1, 1, 0, 0, 3], "i": 65, "r": 4, "R": 51}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [4, 1, 1, 0, 0, 2], "i": 66, "r": 4, "R": 99}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 5, "f": [4, 1, 0, 0, 0, 3], "i": 67, "r": 4, "R": 113}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [4, 1, 0, 0, 0, 2], "i": 68, "r": 4, "R": 225}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 5, "f": [4, 0, 0, 0, 0, 3], "i": 69, "r": 4, "R": 240}
+{"status": "ALL_COLOURABLE", "parts": [[0, 0, 0, 1, 2, 3], [0, 1, 2, 0, 3, 4]], "fixedrow": 0, "f": [3, 2, 2, 1, 0, 2], "i": 70, "r": 4, "R": 263}
+{"status": "ALL_COLOURABLE", "parts": [[0, 0, 1, 2, 3, 4]], "fixedrow": 0, "f": [3, 2, 1, 1, 1, 2], "i": 71, "r": 4, "R": 269}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 0, 2, 3, 4], [0, 1, 1, 2, 3, 0]], "fixedrow": 0, "f": [3, 2, 2, 0, 0, 3], "i": 72, "r": 4, "R": 275}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 1, 0, 2, 3], [0, 1, 1, 2, 3, 0]], "fixedrow": 0, "f": [3, 2, 1, 1, 0, 3], "i": 73, "r": 4, "R": 277}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 1, 0, 2, 3], [0, 1, 1, 2, 3, 0]], "fixedrow": 0, "f": [3, 1, 1, 1, 1, 3], "i": 74, "r": 4, "R": 284}
+{"status": "ALL_COLOURABLE", "parts": [[0, 0, 0, 1, 2, 3], [0, 1, 1, 2, 3, 4]], "fixedrow": 0, "f": [3, 2, 2, 0, 0, 2], "i": 75, "r": 4, "R": 291}
+{"status": "ALL_COLOURABLE", "parts": [[0, 0, 1, 2, 3, 4]], "fixedrow": 0, "f": [3, 2, 1, 1, 0, 2], "i": 76, "r": 4, "R": 293}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 1, 0, 2, 3]], "fixedrow": 0, "f": [3, 1, 1, 1, 1, 2], "i": 77, "r": 4, "R": 300}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 1, 2, 3, 4], [0, 1, 2, 3, 4, 0]], "fixedrow": 0, "f": [3, 2, 1, 0, 0, 3], "i": 78, "r": 4, "R": 305}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 1, 0, 2, 3], [0, 1, 1, 2, 3, 0]], "fixedrow": 0, "f": [3, 1, 1, 1, 0, 3], "i": 79, "r": 4, "R": 308}
+{"status": "ALL_COLOURABLE", "parts": [[0, 0, 1, 2, 3, 4]], "fixedrow": 0, "f": [3, 2, 1, 0, 0, 2], "i": 80, "r": 4, "R": 353}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 1, 0, 2, 3]], "fixedrow": 0, "f": [3, 1, 1, 1, 0, 2], "i": 81, "r": 4, "R": 356}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 1, 2, 3, 0], [0, 1, 1, 2, 3, 4]], "fixedrow": 0, "f": [3, 1, 1, 0, 0, 3], "i": 82, "r": 4, "R": 368}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 1, 2, 3, 4]], "fixedrow": 0, "f": [3, 1, 1, 0, 0, 2], "i": 83, "r": 4, "R": 480}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 0, 1, 2, 3]], "fixedrow": 0, "f": [2, 2, 2, 2, 0, 2], "i": 84, "r": 4, "R": 774}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 0, 1, 2, 3]], "fixedrow": 0, "f": [2, 2, 2, 1, 1, 2], "i": 85, "r": 4, "R": 778}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 1, 3, 4]], "fixedrow": 1, "f": [2, 3, 1, 1, 0, 3], "i": 86, "r": 4, "R": 785}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 1, 2, 3, 0]], "fixedrow": 5, "f": [2, 2, 2, 1, 0, 3], "i": 87, "r": 4, "R": 786}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 1, 2, 3, 0]], "fixedrow": 5, "f": [2, 2, 1, 1, 1, 3], "i": 88, "r": 4, "R": 792}
+{"status": "ALL_COLOURABLE", "parts": [[0, 0, 1, 2, 3, 4]], "fixedrow": 1, "f": [2, 3, 1, 1, 0, 2], "i": 89, "r": 4, "R": 801}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 0, 2, 3, 4]], "fixedrow": 0, "f": [2, 2, 2, 1, 0, 2], "i": 90, "r": 4, "R": 802}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 1, 0, 3]], "fixedrow": 0, "f": [2, 2, 1, 1, 1, 2], "i": 91, "r": 4, "R": 808}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 1, 3, 0]], "fixedrow": 5, "f": [2, 2, 1, 1, 0, 3], "i": 92, "r": 4, "R": 816}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 1, 3, 4]], "fixedrow": 0, "f": [2, 2, 1, 1, 0, 2], "i": 93, "r": 4, "R": 864}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 1, 3, 4]], "fixedrow": 1, "f": [1, 3, 1, 1, 1, 3], "i": 94, "r": 4, "R": 1808}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 1, 2, 3, 4]], "fixedrow": 1, "f": [1, 3, 1, 1, 1, 2], "i": 95, "r": 4, "R": 1824}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [3, 2, 1, 0, 0, 4], "i": 96, "r": 4, "R": 2067}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 0, 3, 4]], "fixedrow": 0, "f": [3, 1, 1, 1, 0, 4], "i": 97, "r": 4, "R": 2070}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [3, 2, 1, 0, 0, 3], "i": 98, "r": 4, "R": 2083}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 0, 3, 4]], "fixedrow": 0, "f": [3, 1, 1, 1, 0, 3], "i": 99, "r": 4, "R": 2086}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [3, 2, 0, 0, 0, 4], "i": 100, "r": 4, "R": 2097}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [3, 1, 1, 0, 0, 4], "i": 101, "r": 4, "R": 2098}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [3, 2, 0, 0, 0, 3], "i": 102, "r": 4, "R": 2145}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [3, 1, 1, 0, 0, 3], "i": 103, "r": 4, "R": 2146}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [3, 1, 0, 0, 0, 4], "i": 104, "r": 4, "R": 2160}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [3, 1, 0, 0, 0, 3], "i": 105, "r": 4, "R": 2272}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 0, 2, 3, 4]], "fixedrow": 0, "f": [2, 2, 2, 0, 0, 4], "i": 106, "r": 4, "R": 2322}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 0, 3, 4]], "fixedrow": 0, "f": [2, 2, 1, 1, 0, 4], "i": 107, "r": 4, "R": 2324}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 1, 2, 3, 4], [0, 1, 2, 3, 4, 1]], "fixedrow": 1, "f": [2, 3, 1, 0, 0, 3], "i": 108, "r": 4, "R": 2337}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 0, 2, 3, 1]], "fixedrow": 5, "f": [2, 2, 2, 0, 0, 3], "i": 109, "r": 4, "R": 2338}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 0, 3, 1]], "fixedrow": 5, "f": [2, 2, 1, 1, 0, 3], "i": 110, "r": 4, "R": 2340}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [2, 2, 1, 0, 0, 4], "i": 111, "r": 4, "R": 2352}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 1]], "fixedrow": 5, "f": [2, 2, 1, 0, 0, 3], "i": 112, "r": 4, "R": 2400}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 1, 2, 3, 4], [0, 1, 2, 3, 4, 1]], "fixedrow": 1, "f": [1, 3, 1, 1, 0, 3], "i": 113, "r": 4, "R": 2848}
+{"status": "ALL_COLOURABLE", "parts": [[0, 0, 1, 2, 3, 4]], "fixedrow": 0, "f": [3, 2, 1, 0, 0, 2], "i": 114, "r": 4, "R": 4131}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 0, 2, 3, 4]], "fixedrow": 0, "f": [3, 1, 1, 1, 0, 2], "i": 115, "r": 4, "R": 4134}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 0], [0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [3, 2, 0, 0, 0, 3], "i": 116, "r": 4, "R": 4145}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 0, 2, 3, 4], [0, 1, 2, 3, 4, 0]], "fixedrow": 0, "f": [3, 1, 1, 0, 0, 3], "i": 117, "r": 4, "R": 4146}
+{"status": "ALL_COLOURABLE", "parts": [[0, 0, 1, 2, 3, 4]], "fixedrow": 0, "f": [3, 2, 1, 0, 0, 2], "i": 118, "r": 4, "R": 4163}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 0, 2, 3, 4]], "fixedrow": 0, "f": [3, 1, 1, 1, 0, 2], "i": 119, "r": 4, "R": 4166}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 0], [0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [3, 2, 0, 0, 0, 3], "i": 120, "r": 4, "R": 4177}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 0, 2, 3, 4], [0, 1, 2, 3, 4, 0]], "fixedrow": 0, "f": [3, 1, 1, 0, 0, 3], "i": 121, "r": 4, "R": 4178}
+{"status": "ALL_COLOURABLE", "parts": [[0, 0, 1, 2, 3, 4]], "fixedrow": 0, "f": [3, 2, 0, 0, 0, 2], "i": 122, "r": 4, "R": 4193}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 0, 2, 3, 4]], "fixedrow": 0, "f": [3, 1, 1, 0, 0, 2], "i": 123, "r": 4, "R": 4194}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 0], [0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [3, 1, 0, 0, 0, 3], "i": 124, "r": 4, "R": 4208}
+{"status": "ALL_COLOURABLE", "parts": [[0, 0, 1, 2, 3, 4]], "fixedrow": 0, "f": [3, 2, 0, 0, 0, 2], "i": 125, "r": 4, "R": 4289}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 0, 2, 3, 4]], "fixedrow": 0, "f": [3, 1, 1, 0, 0, 2], "i": 126, "r": 4, "R": 4290}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 0], [0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [3, 1, 0, 0, 0, 3], "i": 127, "r": 4, "R": 4304}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [3, 1, 0, 0, 0, 2], "i": 128, "r": 4, "R": 4320}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 0, 2, 3, 4]], "fixedrow": 0, "f": [2, 2, 2, 0, 0, 2], "i": 129, "r": 4, "R": 4386}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 0, 3, 4]], "fixedrow": 0, "f": [2, 2, 1, 1, 0, 2], "i": 130, "r": 4, "R": 4388}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 0]], "fixedrow": 5, "f": [2, 2, 1, 0, 0, 3], "i": 131, "r": 4, "R": 4400}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 0, 2, 3, 4]], "fixedrow": 0, "f": [2, 2, 2, 0, 0, 2], "i": 132, "r": 4, "R": 4418}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 0, 3, 4]], "fixedrow": 0, "f": [2, 2, 1, 1, 0, 2], "i": 133, "r": 4, "R": 4420}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 0]], "fixedrow": 5, "f": [2, 2, 1, 0, 0, 3], "i": 134, "r": 4, "R": 4432}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [2, 2, 1, 0, 0, 2], "i": 135, "r": 4, "R": 4448}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [2, 2, 1, 0, 0, 2], "i": 136, "r": 4, "R": 4544}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [2, 2, 0, 0, 0, 4], "i": 137, "r": 4, "R": 6192}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [2, 2, 0, 0, 0, 4], "i": 138, "r": 4, "R": 6224}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 1]], "fixedrow": 5, "f": [2, 2, 0, 0, 0, 3], "i": 139, "r": 4, "R": 6240}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 1]], "fixedrow": 5, "f": [2, 2, 0, 0, 0, 3], "i": 140, "r": 4, "R": 6336}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [2, 2, 0, 0, 0, 2], "i": 141, "r": 4, "R": 12384}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [2, 2, 0, 0, 0, 2], "i": 142, "r": 4, "R": 12448}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 1, 1, 0, 2], [0, 1, 2, 2, 0, 3]], "fixedrow": 1, "f": [1, 2, 2, 2, 1, 2], "i": 143, "r": 4, "R": 33544}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 1, 1, 2, 3], [0, 1, 2, 2, 3, 0]], "fixedrow": 5, "f": [1, 2, 2, 2, 0, 3], "i": 144, "r": 4, "R": 33552}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 1, 1, 2, 3], [0, 1, 2, 2, 3, 4]], "fixedrow": 1, "f": [1, 2, 2, 2, 0, 2], "i": 145, "r": 4, "R": 33568}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 2, 1, 0]], "fixedrow": 5, "f": [2, 2, 1, 1, 1, 3], "i": 146, "r": 4, "R": 33809}
+{"status": "ALL_COLOURABLE", "parts": [[0, 0, 1, 1, 2, 3]], "fixedrow": 0, "f": [2, 2, 1, 1, 1, 2], "i": 147, "r": 4, "R": 33825}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 2, 1, 3]], "fixedrow": 5, "f": [2, 1, 1, 1, 1, 3], "i": 148, "r": 4, "R": 33840}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 2, 1, 3]], "fixedrow": 0, "f": [2, 1, 1, 1, 1, 2], "i": 149, "r": 4, "R": 33888}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 1, 2, 3, 0]], "fixedrow": 5, "f": [1, 2, 2, 1, 1, 3], "i": 150, "r": 4, "R": 34064}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 2, 1, 3]], "fixedrow": 1, "f": [1, 2, 2, 1, 1, 2], "i": 151, "r": 4, "R": 34080}
+{"status": "ALL_COLOURABLE", "parts": [[0, 0, 1, 1, 2, 3]], "fixedrow": 0, "f": [2, 2, 1, 1, 0, 4], "i": 152, "r": 4, "R": 34833}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 0, 2, 3, 4]], "fixedrow": 0, "f": [2, 1, 2, 1, 0, 4], "i": 153, "r": 4, "R": 34834}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 2, 0, 3]], "fixedrow": 0, "f": [2, 1, 1, 1, 1, 4], "i": 154, "r": 4, "R": 34840}
+{"status": "ALL_COLOURABLE", "parts": [[0, 0, 1, 1, 2, 3]], "fixedrow": 5, "f": [2, 2, 1, 1, 0, 3], "i": 155, "r": 4, "R": 34849}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 0, 2, 3, 1]], "fixedrow": 5, "f": [2, 1, 2, 1, 0, 3], "i": 156, "r": 4, "R": 34850}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 2, 0, 1]], "fixedrow": 5, "f": [2, 1, 1, 1, 1, 3], "i": 157, "r": 4, "R": 34856}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 2, 3, 4]], "fixedrow": 0, "f": [2, 1, 1, 1, 0, 4], "i": 158, "r": 4, "R": 34864}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 2, 3, 1]], "fixedrow": 5, "f": [2, 1, 1, 1, 0, 3], "i": 159, "r": 4, "R": 34912}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 2, 3, 1]], "fixedrow": 5, "f": [1, 2, 2, 1, 0, 3], "i": 160, "r": 4, "R": 35104}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 2, 3, 1]], "fixedrow": 5, "f": [1, 2, 1, 1, 1, 3], "i": 161, "r": 4, "R": 35872}
+{"status": "ALL_COLOURABLE", "parts": [[0, 0, 1, 1, 2, 3]], "fixedrow": 0, "f": [2, 2, 1, 1, 0, 2], "i": 162, "r": 4, "R": 36897}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 0, 2, 3, 4]], "fixedrow": 0, "f": [2, 1, 2, 1, 0, 2], "i": 163, "r": 4, "R": 36898}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 2, 0, 3]], "fixedrow": 0, "f": [2, 1, 1, 1, 1, 2], "i": 164, "r": 4, "R": 36904}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 2, 3, 4]], "fixedrow": 5, "f": [2, 1, 1, 1, 0, 3], "i": 165, "r": 4, "R": 36912}
+{"status": "ALL_COLOURABLE", "parts": [[0, 0, 1, 1, 2, 3]], "fixedrow": 0, "f": [2, 2, 1, 1, 0, 2], "i": 166, "r": 4, "R": 36929}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 0, 2, 3, 4]], "fixedrow": 0, "f": [2, 1, 2, 1, 0, 2], "i": 167, "r": 4, "R": 36930}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 2, 0, 3]], "fixedrow": 0, "f": [2, 1, 1, 1, 1, 2], "i": 168, "r": 4, "R": 36936}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 2, 3, 4]], "fixedrow": 5, "f": [2, 1, 1, 1, 0, 3], "i": 169, "r": 4, "R": 36944}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 2, 3, 4]], "fixedrow": 0, "f": [2, 1, 1, 1, 0, 2], "i": 170, "r": 4, "R": 36960}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 2, 3, 4]], "fixedrow": 0, "f": [2, 1, 1, 1, 0, 2], "i": 171, "r": 4, "R": 37056}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 2, 3, 4]], "fixedrow": 2, "f": [1, 1, 2, 1, 1, 4], "i": 172, "r": 4, "R": 100368}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 2, 3, 1]], "fixedrow": 5, "f": [1, 1, 2, 1, 1, 3], "i": 173, "r": 4, "R": 100384}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 2, 3, 4]], "fixedrow": 2, "f": [1, 1, 2, 1, 1, 2], "i": 174, "r": 4, "R": 102432}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 2, 3, 4]], "fixedrow": 2, "f": [1, 1, 2, 1, 1, 2], "i": 175, "r": 4, "R": 102464}
+{"status": "ALL_COLOURABLE", "parts": [[0, 0, 1, 2, 3, 4]], "fixedrow": 0, "f": [2, 2, 1, 0, 0, 5], "i": 176, "r": 4, "R": 133137}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 0, 3, 4]], "fixedrow": 0, "f": [2, 1, 1, 1, 0, 5], "i": 177, "r": 4, "R": 133140}
+{"status": "ALL_COLOURABLE", "parts": [[0, 0, 1, 2, 3, 4]], "fixedrow": 0, "f": [2, 2, 1, 0, 0, 4], "i": 178, "r": 4, "R": 133153}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 0, 3, 4]], "fixedrow": 0, "f": [2, 1, 1, 1, 0, 4], "i": 179, "r": 4, "R": 133156}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [2, 1, 1, 0, 0, 5], "i": 180, "r": 4, "R": 133168}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [2, 1, 1, 0, 0, 4], "i": 181, "r": 4, "R": 133216}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 1, 2, 3, 4]], "fixedrow": 1, "f": [1, 2, 2, 0, 0, 4], "i": 182, "r": 4, "R": 133408}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 1, 3, 4]], "fixedrow": 1, "f": [1, 2, 1, 1, 0, 4], "i": 183, "r": 4, "R": 133664}
+{"status": "ALL_COLOURABLE", "parts": [[0, 0, 1, 2, 3, 4]], "fixedrow": 5, "f": [2, 2, 1, 0, 0, 3], "i": 184, "r": 4, "R": 135201}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 0, 2, 3, 4]], "fixedrow": 5, "f": [2, 1, 2, 0, 0, 3], "i": 185, "r": 4, "R": 135202}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 0, 3, 2]], "fixedrow": 5, "f": [2, 1, 1, 1, 0, 3], "i": 186, "r": 4, "R": 135204}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [2, 1, 1, 0, 0, 4], "i": 187, "r": 4, "R": 135216}
+{"status": "ALL_COLOURABLE", "parts": [[0, 0, 1, 2, 3, 4]], "fixedrow": 5, "f": [2, 2, 1, 0, 0, 3], "i": 188, "r": 4, "R": 135233}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 0, 2, 3, 4]], "fixedrow": 5, "f": [2, 1, 2, 0, 0, 3], "i": 189, "r": 4, "R": 135234}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 0, 3, 2]], "fixedrow": 5, "f": [2, 1, 1, 1, 0, 3], "i": 190, "r": 4, "R": 135236}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [2, 1, 1, 0, 0, 4], "i": 191, "r": 4, "R": 135248}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 2]], "fixedrow": 5, "f": [2, 1, 1, 0, 0, 3], "i": 192, "r": 4, "R": 135264}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 2]], "fixedrow": 5, "f": [2, 1, 1, 0, 0, 3], "i": 193, "r": 4, "R": 135360}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 2]], "fixedrow": 5, "f": [1, 1, 2, 1, 0, 3], "i": 194, "r": 4, "R": 167968}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 2]], "fixedrow": 5, "f": [1, 1, 2, 1, 0, 3], "i": 195, "r": 4, "R": 168000}
+{"status": "ALL_COLOURABLE", "parts": [[0, 0, 1, 2, 3, 4]], "fixedrow": 0, "f": [2, 2, 1, 0, 0, 2], "i": 196, "r": 4, "R": 266273}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 0, 3, 4]], "fixedrow": 0, "f": [2, 1, 1, 1, 0, 2], "i": 197, "r": 4, "R": 266276}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 5, "f": [2, 1, 1, 0, 0, 3], "i": 198, "r": 4, "R": 266288}
+{"status": "ALL_COLOURABLE", "parts": [[0, 0, 1, 2, 3, 4]], "fixedrow": 0, "f": [2, 2, 1, 0, 0, 2], "i": 199, "r": 4, "R": 266305}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 0, 3, 4]], "fixedrow": 0, "f": [2, 1, 1, 1, 0, 2], "i": 200, "r": 4, "R": 266308}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 5, "f": [2, 1, 1, 0, 0, 3], "i": 201, "r": 4, "R": 266320}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [2, 1, 1, 0, 0, 2], "i": 202, "r": 4, "R": 266336}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [2, 1, 1, 0, 0, 2], "i": 203, "r": 4, "R": 266432}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 1, 2, 3, 4]], "fixedrow": 1, "f": [1, 2, 2, 0, 0, 2], "i": 204, "r": 4, "R": 266560}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 1, 3, 4]], "fixedrow": 1, "f": [1, 2, 1, 1, 0, 2], "i": 205, "r": 4, "R": 266816}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 1]], "fixedrow": 5, "f": [1, 2, 1, 0, 0, 3], "i": 206, "r": 4, "R": 268352}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [2, 1, 1, 0, 0, 2], "i": 207, "r": 4, "R": 270432}
+{"status": "ALL_COLOURABLE", "parts": [[0, 0, 1, 2, 3, 4]], "fixedrow": 0, "f": [2, 2, 1, 0, 0, 2], "i": 208, "r": 4, "R": 270465}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 0, 3, 4]], "fixedrow": 0, "f": [2, 1, 1, 1, 0, 2], "i": 209, "r": 4, "R": 270468}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 5, "f": [2, 1, 1, 0, 0, 3], "i": 210, "r": 4, "R": 270480}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [2, 1, 1, 0, 0, 2], "i": 211, "r": 4, "R": 270496}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 3, 4]], "fixedrow": 0, "f": [1, 1, 1, 1, 1, 5], "i": 212, "r": 4, "R": 2230288}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 3, 2]], "fixedrow": 5, "f": [1, 1, 1, 1, 1, 4], "i": 213, "r": 4, "R": 2230304}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 3, 2]], "fixedrow": 5, "f": [1, 1, 1, 1, 1, 3], "i": 214, "r": 4, "R": 2232352}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 3, 2]], "fixedrow": 5, "f": [1, 1, 1, 1, 1, 3], "i": 215, "r": 4, "R": 2232384}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 3, 4]], "fixedrow": 5, "f": [1, 1, 1, 1, 1, 2], "i": 216, "r": 4, "R": 2363424}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 3, 4]], "fixedrow": 5, "f": [1, 1, 1, 1, 1, 2], "i": 217, "r": 4, "R": 2363456}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 3, 4]], "fixedrow": 5, "f": [1, 1, 1, 1, 1, 2], "i": 218, "r": 4, "R": 2367616}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [1, 1, 1, 1, 0, 5], "i": 219, "r": 4, "R": 4327440}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 0, "f": [1, 1, 1, 1, 0, 5], "i": 220, "r": 4, "R": 4327456}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 3]], "fixedrow": 5, "f": [1, 1, 1, 1, 0, 4], "i": 221, "r": 4, "R": 4329504}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 3]], "fixedrow": 5, "f": [1, 1, 1, 1, 0, 4], "i": 222, "r": 4, "R": 4329536}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 3]], "fixedrow": 5, "f": [1, 1, 1, 1, 0, 3], "i": 223, "r": 4, "R": 4460576}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 3]], "fixedrow": 5, "f": [1, 1, 1, 1, 0, 3], "i": 224, "r": 4, "R": 4460608}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 3]], "fixedrow": 5, "f": [1, 1, 1, 1, 0, 3], "i": 225, "r": 4, "R": 4464768}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 5, "f": [1, 1, 1, 1, 0, 2], "i": 226, "r": 4, "R": 8654880}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 5, "f": [1, 1, 1, 1, 0, 2], "i": 227, "r": 4, "R": 8654912}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 5, "f": [1, 1, 1, 1, 0, 2], "i": 228, "r": 4, "R": 8659008}
+{"status": "ALL_COLOURABLE", "parts": [[0, 1, 2, 3, 4, 5]], "fixedrow": 5, "f": [1, 1, 1, 1, 0, 2], "i": 229, "r": 4, "R": 8659072}
