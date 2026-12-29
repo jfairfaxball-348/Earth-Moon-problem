@@ -3,7 +3,7 @@
 29 Dec 2026 18:18 UTC. Target E87,h_C6,B7,L9, unique K7 C, every B component e−v≤2. **Single isolated K4 with other components all small excluded. Every sole large connected component containing K4 with cheap K2/K3 end or automatically repairable small end excluded** (also connected K4+K5). Expensive end and multiple large components not covered here. Universal12.
 
 ## Exact K4 type packs
-A persistently bad K4 end/isolated clique over a fixed row-good unsaturated P4 needs respectively three/four noncut types, each outside four identities rainbow for every proper B P assignment. C outside P cannot occur (would need common missing colour on ≥3 rows, cap2). As in b6, impose exact clique3 cap3 and clique4 cap2 on repeated outside cliques because otherwise second K7. [b7sparsek4types.cpp](b7sparsek4types.cpp) sorted cols/all proper colourings/DP and [b7sparsek4types_alt.cpp](b7sparsek4types_alt.cpp) row prefix/MRV pair matching/multiset extra recursion. All320 higher-degree sparse shapes ×18,089 unsat P profiles =5,788,480, exact per-graph primary and alt record match. Caps on B row weights and true D_L within observed witness counts plus remaining L rows, C capacity and c_B16-edge-budget range (9≤c_B+e_B≤18) as code.
+A persistently bad K4 end/isolated clique over a fixed row-good unsaturated P4 needs respectively three/four noncut types, each outside four identities rainbow for every proper B P assignment. C outside P cannot occur (would need common missing colour on ≥3 rows, cap2). As in b6, impose exact clique3 cap3 and clique4 cap2 on repeated outside cliques because otherwise second K7. [b7sparsek4types.cpp](b7sparsek4types.cpp) sorted cols/all proper colourings/DP and [b7sparsek4types_alt.cpp](b7sparsek4types_alt.cpp) row prefix/MRV pair matching/multiset extra recursion. All320 higher-degree sparse shapes ×18,089 unsat P profiles =5,788,480, exact per-graph primary and alt record match. Caps on B row weights and true D_L within observed witness counts plus remaining L rows, C capacity and edge-budget range (9≤c_B+e_B≤18) as code.
 
 A single isolated K4 leaves five other vertices with only small blocks; those have at most six edges, so e_L≤12, c_B+e_B≤15. The **only thirteen** possible four-pack risk flags in that range:
 ```
@@ -50,3 +50,22 @@ Total **60,547,177 profiles**,68,212 coarse signatures,3,626 enhanced actual-pro
 For c_B≥9 cheap ends: c_L≤4, include one/two selected C forbiddens as in K5 multiblock proof (c−1 leaf weight2/3, all smaller K3 noncut colours). Its own end then slack; other components C≤2, automatic with P4. Since such a selected colour consumes C incidence on a low row, B column support≤1 and P necessarily unsaturated. Thus all cheap high cb excluded.
 
 Next expensive leaves, connected two-large ends, separate K4+K4 and separate K4+K5. No universal claim.
+
+## 18:36 completion of expensive leaves
+
+At cb≤8 [b7sparsek4_exp.cpp](b7sparsek4_exp.cpp) and independent [b7sparsek4_exp_alt.cpp](b7sparsek4_exp_alt.cpp) use the K5 expensive repair-palette proof with e_rem=c_B+e_B−10, outside component vertex budget4. Both literal 2,152 graph/cB records match exactly:
+|cb|jobs|profiles|tests|min repair|exact cover calls|failures|
+|---:|---:|---:|---:|---:|---:|---:|
+|1|108|756|666,792|35|666,792|0|
+|2|203|9,947|6,535,179|34|5,520,585|0|
+|3|266|61,446|33,666,822|28|0|0|
+|4|301|309,729|126,723,408|16|0|0|
+|5|315|1,210,545|383,451,705|10|0|0|
+|6|319|4,327,554|1,000,649,727|10|0|0|
+|7|320|13,800,960|2,340,757,440|9|0|0|
+|8|320|40,826,240|4,213,984,320|6|0|0|
+Total **60,547,177 profiles and 8,106,435,393 tests**. For high residual C budgets keep conservative max35, use exact group cover; all 6,187,377 cover calls zero. At C≤6 elementary bounds used as in prior K5 test, e.g. single weight3 mask≤1 palette, at C4 ≤5, C5 ≤10, C6 ≤13 (on ≤4 small vertices). No ordinary two-K3-end group possible. Every actual expensive leaf has a proper P4 slack assignment protecting all outside components.
+
+For cb≥9 expensive only cb9,C4 leaf, c_L=4 all consumed there, outside ≤4 L vertices have c0. Use one-tie/prescribed colour Hall lemma of ORDER23_SPARSE_B7_K5_MULTIBLOCK. Select T≥5 B-neighbour set to guarantee all outside comps repair from one tie: singleton automatic with six colours; connected small nontrivial comp choose degree1/2 noncut witness (six/five B neighbours), or if two disjoint edges choose one endpoint each and intersect their six-sets (≥5 common). No more than two nontrivial comps on four vertices. The hand lemma picks good nonedge in T and makes expensive c4 leaf slack, while using exactly six B colours. Thus all high expensive cases closed.
+
+All sole large connected component cases containing K4 with any small end now eliminated, including K4+K5 with small end; all isolated single K4 as above. Remaining sparse B7 two-large-end connected (no small end) and separate K4+K4/K4+K5. Archive [b7k4_evidence.tar.gz.b64](b7k4_evidence.tar.gz.b64), decoded SHA256 672048c15794c7ea1f6bd0e47231602820311d29bd4cdc8d19b84f1fe085492b. Contains 320 primary/alternate type summaries, thirteen isolated risk flags, corrected complete cheap shards and expensive shards. Exact code reproduces full counts. Universal12.
