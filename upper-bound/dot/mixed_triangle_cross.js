@@ -13,16 +13,17 @@ const pop=Array(2048).fill(0),by=Array.from({length:12},()=>[]);
 for(let m=0;m<2048;m++){pop[m]=pop[m>>1]+(m&1);by[pop[m]].push(m)}
 const cache=new Map;
 function pair(ab,cd){let key=[ab.join(","),cd.join(",")].sort().join(":");if(cache.has(key))return cache.get(key);
- const p=11-ab[0],r=11-ab[1],q=11-cd[0],s=11-cd[1];let max1=[0,1],max2=[0,1];
+ const p=11-ab[0],r=11-ab[1],q=11-cd[0],s=11-cd[1];let max1=[0,1],max2=[0,1],diff1=[0,1],diff2=[0,1];
  for(let x=Math.max(0,p+q-11);x<=Math.min(p,q);x++){
   const A=(1<<p)-1,D=((1<<x)-1)|(((1<<(q-x))-1)<<p);
   const den=Array(12).fill(0),one=Array(12).fill(0),two=Array(12).fill(0);
   for(const B of by[r])for(const E of by[s]){const j=pop[B&E],X=A&B,Y=D&E;den[j]++;if(X===Y&&pop[X]===1)one[j]++;if(X&&Y&&pop[X|Y]<=2)two[j]++}
   for(let j=0;j<=11;j++)if(den[j]){
    if(one[j]*max1[1]>max1[0]*den[j])max1=[one[j],den[j]];
-   if(two[j]*max2[1]>max2[0]*den[j])max2=[two[j],den[j]]
+   if(two[j]*max2[1]>max2[0]*den[j])max2=[two[j],den[j]];
+   if(x!==p||x!==q||j!==r||j!==s){if(one[j]*diff1[1]>diff1[0]*den[j])diff1=[one[j],den[j]];if(two[j]*diff2[1]>diff2[0]*den[j])diff2=[two[j],den[j]]}
   }
- }let res={max1,max2};cache.set(key,res);return res
+ }let res={max1,max2,diff1,diff2};cache.set(key,res);return res
 }
 const out=[];
 for(let W=0;W<=10;W++){let cnt=0,surv=[],max=0;
@@ -40,4 +41,4 @@ for(let W=0;W<=10;W++){let cnt=0,surv=[],max=0;
     if(!less(bd,[BigInt(11-W),11n]))surv.push({p,bd:decimal})
   }
  }out.push({W,cnt,max,survivors:surv.length,examples:surv})
-}console.log(JSON.stringify(out));
+}console.log(JSON.stringify({out,uniform:[3,4,5,6,7].map(a=>({a,...pair([a,10-a],[a,10-a])}))}));
