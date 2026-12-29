@@ -1,6 +1,12 @@
 # Dot research checkpoint
 
-Last updated 29 Dec 2026, 19:52 UTC. User's sole goal is a rigorous universal upper bound 11 for biplanar graphs. No lower-bound search is requested. All Dot research on `dot/upper-bound-11`; never alter another research agent's branch or main without separate direction. This is a research log, not an assertion that the interval changed.
+Last updated 29 Dec 2026, 19:56 UTC. User's sole goal is a rigorous universal upper bound 11 for biplanar graphs. No lower-bound search is requested. All Dot research on `dot/upper-bound-11`; never alter another research agent's branch or main without separate direction. This is a research log, not an assertion that the interval changed.
+
+## 19:56 checkpoint before 20:00 report
+
+**Sparse B8 pure isolated single K4 excluded** [ORDER23_SPARSE_B8_K4_PURE_ISOLATED.md](ORDER23_SPARSE_B8_K4_PURE_ISOLATED.md), c_B14,c_L0,e_B3..7, 211 shapes ×17465 palette profiles=3,685,115 independent exact counts, only 5 no4 +1 risk key; 24,324 full profiles,228 residual jobs, no proper ≤5 failure or bad Q4 pack. Isolated triangle beside Q4 at eB6: all38 joint jobs Q4-first vs triangle-first exact pack zero using actual ≤6 colour assignments to keep singleton safe. No-rowgood heavy 531,720 profiles (33,705 impossible degrees), zero no4/bad both engines. Archive b8k4pure_complete.tar.gz.b64 decoded sha256 1f5aae9ba3f2d6e842e0751cc8f682fc062cd5671f6f7766e6c8ab163e27615b. Remaining sparse B8: c_B<14 single K4 isolated/ended, pure multiblock K4 with uncolourable saturated P, isolated and connected double K4. All sparse B6/B7/B9 closed; B8 K5/K6 closed. No universal change 9≤χ₂≤12.
+
+**Next report 20:00 UK today**. Give exact verified summary of finite work (not universal result), general residual/core support theorem; link checkpoint. Continue after report with B8 K4 and dense B6 e8..11, all-order H and general critical support. No 02:00. 
 
 ## 19:52 further verified advances, Dec 29
 
