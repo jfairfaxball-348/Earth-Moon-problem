@@ -40,3 +40,30 @@ This comes from the same density count on their union and X, charging internal c
 Now perform the general greedy pair-seed selection on the full family, avoiding j as before, until unhit members are disjoint. Every unhit R has >=7 j-open vertices (it was not dangerous, and no low coloured vertex uses j). Any domination witness of m<=3 has too many pairs: 7m>10(m−1). For m>=4, global neighbour budget would require T>=m(22−10)+10>=58, impossible. Thus independent transversal of j-open classes, complete four independent sets and 7-colour residual. Contradiction.
 
 This excludes the entire pair-overlap<=5 regime for H=K4 with any vertex full degree <=60, even with all triple/quadruple overlap complexities and without fixed-obstruction arguments. Still no restriction on high degrees beyond this range and no result for overlap>=6. This is all-order conditional only on the earlier low critical-member classification/Theorem16/Catlin exclusions, not BK9.
+
+## 4. Pair-density preselection, now T<=74 at n0=23 for H=K4
+
+29 Dec 2026, after complete order22 classification. Strengthens Section3 substantially. Assume q(H)<=18 (includes H=K4), all member pair overlaps<=5, n0=23, e(F)−2|F|>=41. Then reserved neighbour budget T<=74 suffices, arbitrary dangerous overlap multiplicities. For H=K4 this forces every high degree>=78 in the small-overlap regime.
+
+Call dangerous if <=7 reserved j-open vertices. Each has >=16 vertices in N_j. Membership<=6 at every N_j vertex as in Section3, so at most floor(6*74/16)=27 dangerous members. Greedily choose at most FIVE seeds in N_j shared by >=2 unhit dangerous members, at each step maximizing memberships, using non-j colours. Chosen seeds no longer available in any unhit member. Worst upper counts (T<=74, m0<=27) by the same averaging recurrence:
+    27 -> 21 -> 16 -> 12 -> 9 -> 6.
+If no shared N_j vertex sooner, at most floor(74/16)=4 remain. Stop even if there are overlapping remaining dangerous members (unlike Section3). Let X be H plus these seeds, q(X)<=18+5*5=43, with j preserved. At most six dangerous members remain, each having at least 53−q(X)−7>=3 non-j open pairs by one-member density. We show all six can be prehit; no need to continue high-multiplicity N_j seed process.
+
+**Pair density.** For two unhit dangerous members A,B of orders n_a,n_b, intersection size k=0 or3..5, let P_A,P_B count ALL four open colours relative to X. F-members induced; count edges in X+union of A,B. Sum their internal edges subtract e(intersection); sum at least 4(n_a+n_b)−P_A−P_B edges to X subtract edges from intersection to X. Each intersection vertex has <=k−3 neighbours outside A∪B, so for k>=3 at most k(k−3) such X edges. Thus
+    P_A+P_B >=12+41+41−q(X)+6k−binom(k,2)−k(k−3)
+when k>=3, with the added term zero for k=0. For k3,4,5 added term is 15,14,10. Subtract <=14 total reserved open pairs, unchanged because X avoids j on all selected low vertices. If p_A,p_B are non-j open counts, then
+    p_A+p_B >=80−q(X), and >=90−q(X) when they overlap.
+No double counting beyond explicitly subtracted edges. This works with ANY properly precoloured X containing H, disjoint from unhit members.
+
+**Prehit up to six.** While >3 dangerous members remain, choose one with minimum non-j open pair count, choose any such pair, precolour its vertex, mark ALL members containing it. This adds <=6 to q(X), blocks at most12 open pairs of any other part (one colour per neighbour, low degree<=12), and all remaining were not hit, so X still disjoint. At most3 individual choices. At initial q<=43, pair sum>=37 implies each other part has >=19 non-j pairs; after first choice >=7, q<=49. Next pair sum>=31 gives each other >=16, after choice >=4, q<=55. Next pair sum>=25 gives each other >=13, after choice >=1, q<=61. Each chosen part nonempty, and initial <=6 means <=3 now remain. If any choice hits several, stop earlier; all bounds only improve.
+
+For at most3 remaining, each nonempty, pair sum>=19 (>=29 if overlapping). Handle intersection graph explicitly:
+- All disjoint: Haxell witness on <=3 parts impossible (nonempty; pair sum>=19>10; triple total>=ceil(3*19/2)=29>20). Covers one/two disjoint too.
+- One overlapping pair and isolated third (or simply one pair): if isolated member exists choose any representative of it first, then choose shared vertex of pair with non-j colour (at most two already-coloured exterior neighbours; isolated rep outside union). All hit.
+- Path A-B-C: A,C disjoint. First choose representative of whichever endpoint has smaller non-j count. If it does not hit B, choose shared seed of other endpoint and B, with previous rep outside both. If it hits B, other endpoint remains with >=ceil(19/2)=10 pairs before choice, loses <=5 because precoloured vertex is in disjoint endpoint (>=7 internal neighbours), so nonempty.
+- Triangle of intersections: choose representative of minimum-count member. If it hits neither other member, pair seed hits both (earlier rep outside both). If hits one, remaining member had >=ceil(29/2)=15 non-j pairs, loses <=12, nonempty. If hits both already done.
+Thus properly prehit all dangerous members avoiding j. Mark all other members containing selected vertices also.
+
+Now do full-family pair seeds avoiding j until remaining members disjoint. Each unhit member non-dangerous, with >=8 j-open vertices untouched by low colours. Haxell witness of m<=4 impossible since 8m>10(m−1). m>=5 needs T>=m(n0−10)+10>=75, contradicts T<=74. Complete 11-colouring as before.
+
+This is an all-order reduction conditional only on previous low critical-member exclusions, not BK9; it does not settle overlap>=6 or arbitrarily large high degrees. It uses the new finite classification through22 (n0=23) but the witness/pair-density technique is generalizable.
