@@ -27,7 +27,7 @@ We test several sufficient packing patterns: six disjoint edges; triangle plus f
     n=13 calls=7,016,189 matched=7,016,189
     all per-residue Q output files empty
 
-This excludes K7 cases with Csum≤12 at the target order/edge count via hereditary generation plus the hand Hall criterion, subject to the finite program. Full packing-witness audit replay is in progress as of 01:40; do not call it independently completed until verified. The audit sample residue 0/1024 reproduced the exact primary counts with no assertion failure.
+This excludes K7 cases with Csum≤12 at the target order/edge count via hereditary generation plus the hand Hall criterion, subject to the finite program. The audit sample residue 0/1024 reproduced the exact primary counts with no assertion failure. The full packing-witness audit was stopped to redirect compute to the strict range (not a completed replay). More importantly [K7_AT_MOST_ONE_LOW.md](K7_AT_MOST_ONE_LOW.md) gives an independent HAND proof that every K7 in any unknown F of order≤26 has at most one degree-seven vertex. Thus Csum≥13 is now established without the low-range generation, so the incomplete audit is not needed for that exclusion.
 
 ## 3. High range q=36..37, partial
 
