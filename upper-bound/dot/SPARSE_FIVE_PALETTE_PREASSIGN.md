@@ -27,3 +27,20 @@ Only canonical core: adjacent pair x,y, both adjacent to some fixed p row, both 
 For any unsuccessful r a minimal bad pair must have the above form. The two core rows each forbid two P colours from the SAME three-colour set P−p; any two such two-sets intersect. As P column occurrence≤2 globally, any bad core for another r' must be exactly same vertex pair (otherwise common forbidden column would hit ≥3 rows). Hence blocking all three outside colours would require both of the same two rows to forbid ALL three outside colours in addition to two P labels, giving TWO weight5 rows, impossible. At least one extra r succeeds. This proves the lemma.
 
 Important limitation: guaranteed for unsaturated row-good P, and p may be any allowed label, but cannot always forbid a particular extra r or prescribe multiple different colours; exact upper bound says ≥1 extra succeeds. Nonetheless this enables inexpensive direct repair of expensive K2 leaves and mixed K5/Q4 low rows in B8/B9 sparse where previously five-colour flexibility only known for maximum degree2. All-order in |B|, not a universal 11-colouring proof.
+
+## Saturated extension: any extra with at most one B-forbidden incidence works
+
+29 Dec 19:36. The same result admits a useful stronger version even when s_P=8, provided one uses an extra r with B support≤1 and the prescribed colour p is in P. This version does **not** require P itself to be colourable. As before, for p∈P and one/two independent fixed rows, a minimal bad core satisfies 3n≤8+2+2+4=16, hence n≤5. Replace s_P≤7 by s_P≤8 in both exact enumerations ([primary](sparse_five_preassign_cores_sat.cpp), [independent](sparse_five_preassign_cores_sat_alt.cpp)). Both exact counts:
+|n|profiles|minimal bad|
+|---:|---:|---:|
+|2|9|3|
+|3|1,374|0|
+|4|268,104|0|
+|5|2,140,170|270|
+All bad profiles have TWO r-forbiddens, including all 270 new n5 cores. New canonical records `CORE 5 207 13 0 19 12 12 19`, `CORE 5 207 14 1 18 12 12 19` (bit graph207 is two triangles sharing vertex0, with opposite pairs1,4 and2,3). These are saturated s_P8 and |J|=3; thus cannot arise if only one fixed row (then e(U)+|J|≤n+3=8, but 6+3=9). No universal saturated guarantee for arbitrary r; these are genuine minimal reduced-list bad cores in the safe overrelaxation.
+
+Consequences:
+- **Any row-good P4, even saturated and not itself colourable**, any allowed fixed p∈P at one row or tied nonadjacent pair, any extra r outside P with at most one B incidence: proper five-colour completion guaranteed. This follows directly from all minimal cases, independent of full graph order.
+- If P is saturated and c_B≤13, some extra r has B support≤1 by 7−4=3 extra labels, remaining incidence≤5. Thus all ties/prescriptions with p∈P extend in ≤5. If P itself is proper and p∉P, delete prescribed rows, colour remaining from P, reinsert p. Hence the original five-palette preassignment theorem also holds for any saturated, colourable row-good P when c_B≤13.
+- For a single prescribed row with p∈P, even c_B14 and saturated P are allowed if choice of r free. No new five-vertex core is possible as just noted; adjacent-pair obstruction then blocks at most2 extras by the original unique-weight5 proof.
+- At c_B14 and an arbitrary tie of two nonadjacent rows, these arguments alone do not guarantee some extra r works. A saturated P may also be uncolourable, so prescribing p outside P requires additional analysis.
