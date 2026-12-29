@@ -44,3 +44,25 @@ Standard degree-choosability implies the subgraph induced by the tight vertices 
 Thus the boundary vertices with exactly two exterior neighbors join all original degree11 vertices in a genuine Gallai forest.
 
 If m(v) is the number of reachable singleton states with vacancy v in this finite connected state component, each original J-edge gives a partial bijection between the two fibers (shift and its reverse). For tight v, every state has a shift along each J-edge, hence m(v)≤m(u) for every neighbor u, with equality on tight-tight edges. The reachable region has frozen exterior, and state counts cannot be replaced by uniform vertex counts without proving additional balance. This may be useful for a charge on the state graph itself.
+
+## Reverse all-order deficit charge
+
+Suppose G is completed to two triangulations, with b shared edges, so total deficit sum(12−d)=24+2b. Let S be a reachable vacancy region and T its nonempty complement. Assume |S|≥2 (automatic from a degree-11 root). Put a_S=#original degree-11 vertices in S, E_S=sum_{high h in S}(d(h)−12), E_touch the part of E_S from highs with a T-neighbor, E_notouch=E_S−E_touch, and w=e_G(S_low,T). Denote by C the total number of components of T across both layers, q the total number of occupied faces of the two restricted T-layer drawings (faces containing at least one S vertex). Let c_H count saturated exterior links in the original triangulations from high vertices of S (all their layer neighbors in T). Write s_T for shared internal T edges and s_cut,H for shared cut edges from S highs to T.
+
+Then
+    w ≤ a_S + E_touch − E_notouch + 6(C−2) + 2c_H−6q
+                       −2(b−s_T−s_cut,H).                       (R)
+
+In particular, if T is connected in BOTH layers,
+    w + 12 ≤ a_S + E_touch − E_notouch.                         (R2)
+
+Proof: Count M facial triangles with exactly two T vertices, over both layers. Each S apex must be high (Lemma 1). Euler/occupied-face counting on the T restrictions gives
+    2M ≥ delta_T + e_G(S,T)−2s_T−6C−12+6q,
+where delta_T=sum_T(12−d). For a high apex h, the number of consecutive T-T pairs in each original cyclic link is at most its number of T-neighbors there minus one if nonempty, plus one if fully saturated. Thus
+    M ≤ e_G(S_high,T)+s_cut,H−r_H+c_H,
+where r_H counts (high h, layer) contacts into T. Combining,
+    delta_T+w ≤ e_G(S_high,T)−2r_H+2c_H+6C+12−6q
+                  +2(s_T+s_cut,H).
+For each touching high h, e(h,T)≤2(d(h)−11) and r(h)≥1, giving e(h,T)−2r(h)≤2(d(h)−12); nontouching highs contribute zero. Substitute delta_T=24+2b−a_S+E_S and rearrange to (R). In each layer a saturated S vertex occupies an individual face of the T restriction (its full cyclic star). Hence c_H≤q, and 6q_i−2c_H,i≥6: for q_i=1 there cannot be saturation since S has ≥2 vertices, while q_i≥2 gives ≥8. This proves R2.
+
+This is the reverse counterpart to the deleted-region charge, with different degree coefficients because reachable highs may have TWO blocked incidences per duplicate extra. It does not assume S is deleted or connected. If its complement is connected in both layers, the reachable region must be globally large in the original degree-11/high-excess measure, and must have at least that many units beyond low boundary contacts. To force a contradiction need control reachable highs, complement layer components, or connect this to the identification closure. No proof that R2's connectivity condition is unavoidable.
