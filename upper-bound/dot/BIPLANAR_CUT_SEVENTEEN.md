@@ -1,0 +1,62 @@
+# Biplanar minimum counterexample excludes nontrivial cut size seventeen
+
+29 Dec 2026 21:36 UTC. **All-order extension** of [BIPLANAR_CUT_INTERFACES.md](BIPLANAR_CUT_INTERFACES.md). Minimum-order edge-maximal biplanar non11-colourable G has no nontrivial r=17 cut. Independent of deficit and high graph. This is an induction through the fixed Hall palette on the two shores, not an order enumeration. It leaves r18/19 and unavoidability open. A resolution of r18 would combine with main's seven-low-separator→cut≤18 draft to exclude that separator independent of deficit.
+
+## Setup and drawing conventions
+
+Assume r17 with A dominant, B rainbow in every pair of proper shore colourings (Hall), both shores≥11. For either completed planar layer T, m(T)≤6 by disjoint-token augmentation (7 pairs would give ≥7 missing tokens and forbid the ≥11-token colour). Use the layer component tree, big/small A-component conventions and interface size bounds in BIPLANAR_CUT_INTERFACES.
+
+At an interface cycle, consecutive cut tokens on the A side have either identical endpoint or adjacent endpoints (the two consecutive dual cut edges belong to a mixed triangle). If A-component L has ≥3 vertices and no other B-component neighbour, its interface has ≥3 distinct A endpoint labels by 3-connectivity. Thus any nonconstant consecutive run of tokens all of one colour is impossible.
+
+If T[B] connected and T[A] has exactly two components, the B-side interface region is an annulus. After deleting B, we can draw noncrossing cross-interface arcs with any cyclic offset between the two boundary circles, using opposite cyclic directions as appropriate. More concretely, choose any starting stubs on the two circles, cut the annulus along a corridor between them, draw nested monotone arcs in the resulting disk, and reconnect to the original cut-edge stubs, then suppress duplicates. For a cyclic ladder use disjoint radial arcs joining equally ordered stub pairs around the annulus and add one diagonal between each consecutive pair of radial arcs within its sector, including the wraparound sector. These arcs lie in the deleted B region, so preserve planarity of T[A]. For stars when T[B] may have multiple components, contracting an individual B-component to disk as in prior note suffices. In one disk, stubs from disjoint A-components cannot alternate, since disjoint connected outside attachments to alternating boundary points would cross. Thus with distinct component intervals we can draw stars from two chosen source stubs to nested target intervals sharing ONE target stub (two parallel short arcs along that stub to its endpoint).
+
+## 1. Layer with at least two big A-components: impossible by cyclic ladder
+
+If there are two big A-components, on the component-tree path between them some B-component U joined to two big A nodes by interfaces of ≥6 tokens each, hence m_U≥6. Thus U is the only B-component and m_U=6. Largest A label multiplicity is≤t_U−7: all six or more tokens on the other big component are different labels, and if label is on a big component there is at least one additional label there (indeed≥3 distinct labels from that component because T[B] connected and the component has≥3 vertices). If the label belongs to a different component, both big interfaces are outside that label. Therefore t_U≥14 would imply m_U≥7 from floor(t_U/2) and t_U−max, contradiction. Hence total T cut is12 or13, precisely two big A-components, no small components (any additional leaf needs≥3). Their interface lengths are6+6 or6+7.
+
+Draw cyclic ladder across the two interfaces, pairing six tokens of each (skip one arbitrary token on longer side if needed) in corresponding cyclic order. Denote pairs a_i,b_i for i mod6. Add the six matching edges and six diagonal edges a_i b_{i+1}, distinct A components so labels differ across. If a proper colouring of this augmented A has dominant colour p on ≥11 of the r17 union tokens, it must have exactly one p endpoint in EACH matched pair (at least six exclusions, at most six allowed); all unpaired tokens p. The diagonals imply if a_i is p then a_{i+1} is p. Around the cycle either every a_i is p or every b_i is p. On that interface the selected six tokens form whole cycle or circle minus one token; since interface has≥3 distinct labels, consecutive selected tokens contain distinct adjacent endpoints, impossible. Therefore no dominant colouring of augmented A, contradiction by smaller order. Such layer need not considered further.
+
+## 2. Unique big A-component L per layer, minor shapes
+
+A big component exists because both shores≥11 and if all A comp sizes1/2 then cut≥(5/2)|A|>17. As above all small A-components are leaves in the tree, each B-component U attaches to L, and U with any small leaves has a main-interface to L of size a≥6 (U itself contains≥3 B vertices, L size≥3). Let b be total tokens on U's small attached A-leaves. m_U≥min(a,b) and m_U≥3 if such a leaf exists.
+
+At most two small leaves across a layer. If split between distinct B-components, two leaves in one U require m_U≥6, plus another≥3 impossible; three separate U also impossible. If ≥3 leaves in one U, b≥9 and m_U≥6, so U is the sole B-component. Every main label uses ≤a−2 (≥3 distinct main boundary labels), every small label uses ≤b−6 (two other leaves each≥3); t_U=a+b≥15, so m_U≥7, contradiction.
+
+Two small leaves on distinct B-components: both m_U=3 (total6), each b=3 (if b≥4 m_U≥4), both leaves singleton and each a≥6; t_U≥9 forces largest multiplicity≥t_U−3=a, hence all main-interface cut edges of that U at one L vertex. Those two vertices (at most two distinct) cover every cut edge from L to B (no other B components, each m≥1). Deleting them disconnects L's other vertices from the rest in T, impossible. Thus if two leaves, same U, sole B-component (m_U≥6). Then a≥6,b≥6. If a+b≥14, largest label multiplicity≤max(a−2,b−3), because main ≥3 distinct labels and each minor label misses the other minor leaf's ≥3 tokens. So m_U≥7, contradiction. Hence a+b≤13; small leaves both singleton of degrees3 and3 or3 and4, main interface a=6 or7. We handle below.
+
+If one small leaf, singleton or pair, apply the appropriate augmentation below. If none choose L=A for eventual component cover.
+
+## 3. Two small singleton leaves (same B-component U)
+
+Let v,w be the singleton labels, with token weights b_v,b_w. Add edge vw through U's disk (they are nonadjacent in layer; if already adjacent in G[A], no addition needed). Draw nested stars from v,w to intervals of main-interface stubs, can share exactly one stub (edge vw is drawn near the boundary between the two singleton stub intervals, away from star arcs). Need ensure each possible dominant p has at least seven tokens absent from p.
+
+- If a=7, b_v=b_w=3, draw both stars covering four main tokens, overlapping one. If p at v or w, other singleton tokens3 plus4 target tokens excluded.
+- If a=6, weights3+4, draw stars with target sizes 7−b_w and 7−b_v (3 and4), overlap one. Again seven tokens excluded.
+- If a=6, weights3+3, draw one star with four targets and other with three, overlap one. Four-target star excludes seven including other singleton; short star excludes six, so if p there, ALL three remaining main-interface tokens would have to be p. At least one end segment of length3 within main stub interval is nonconstant (otherwise at most two main labels; there are≥3). Choose short-star side so those three remaining tokens are such a nonconstant consecutive segment. Two of them have distinct adjacent endpoints, contradiction. This choice is possible whichever cyclic ordering of the two singleton source intervals, since both weights are3.
+Thus minor vertices cannot carry dominant p in the augmented A.
+
+## 4. One small singleton leaf v
+
+Draw star from v to all main-interface A endpoint labels via U. If a≥7, p cannot occur at v. If a=6 and another B-component U' exists, add one edge between distinct A endpoint labels through its independent disk (boundary≥3), enforcing one extra exception outside the six main U tokens, again p not at v. If a=6 and U sole B-component, p may occur at v but then NONE of L's layer cut tokens can be p (star to all main endpoints). In every case, whatever the dominant class after augmentation, all this layer's p tokens are covered by a SINGLE A-component: L if v not p, or {v} in sole-B case.
+
+## 5. One small adjacent pair x,y
+
+Write b_x,b_y≥2 for pair's interface token weights, b=b_x+b_y≥5 and a≥6 main-interface size. Since xy adjacent, if p at x then b_y tokens already excluded, and conversely. Draw nested stars from x,y to main token intervals. Desired target counts
+    c_x=max(0,7−b_y), c_y=max(0,7−b_x).
+If these counts sum≤a+1 (and each≤a, as true since≤5), can choose intervals with at most one shared stub; then both possible dominant endpoints excluded. In particular this works whenever b≥7 or a≥8, and also b6,a≥7.
+
+Remaining only b5,a6 or7, and b6,a6.
+
+If another B-component U' exists, m_U≤5. For b6,a6 we have m_U≥6 impossible. For b5,a7 (t_U=12) m_U≤5 forces all seven main stubs to same endpoint u (largest multiplicity≥7; pair label ≤3). Add edges from both x,y to u via U; both now exclude all seven main tokens if p, done. For b5,a6, use exact r16 two-star thresholds (3 and4 depending on other endpoint's initial multiplicity3 or2), overlap one, giving six absent tokens; another B-component U' provides a drawable edge enforcing seventh absent token on disjoint tokens.
+
+If U is sole B-component, the two A-components are L and pair, so annulus and free cyclic starting offset available. Main interface has≥3 distinct labels.
+* b5,a7: pair weights2,3, desired counts4,5. Draw both stars size4 overlapping one. The short-star's complement of three consecutive main tokens choose nonconstant by appropriate cyclic offset. If p there exactly six excluded, remaining three must all p, contradiction since some consecutive distinct endpoints adjacent.
+* b6,a6: pair weights either2+4 or3+3. Desired counts sum8, reduce one by1 to fit total7 with overlap one. The short-star's complement has size2 or3 (choose reduction of 5 to4 if 2+4). Rotate main interface so that complementary segment contains consecutive distinct endpoints; same six-exception contradiction.
+* b5,a6: pair weights2,3, desired counts4 and5. Draw stars size3 and4 respectively, sharing one boundary token, so each is short by one. Complements have lengths3 and2 at opposite ends of the main six-token linear interval. Can choose cyclic offset so BOTH are nonconstant. Proof: cyclic sequence with≥3 distinct labels has≥3 transition edges. Among these are two nonadjacent transition edges (cycle length6). Their circular distance is2,3,or4. Orient the choice/order so one is first edge (positions1−2) and the other lies at positions4−5 or5−6 (relative distance3 or4; distance2 can reverse roles). The length2 and length3 at respective ends thus each have a transition. Give short-complement (length2) to four-target star, length3 to three-target star. In either p case six excluded, complementary segment all p impossible.
+The star directions/source order can be accommodated by the free choice of which main stubs start the annular strip (and which transition edge used for which end). Therefore p cannot be on either pair vertex.
+
+## 6. Component-cover contradiction
+
+Augment A in each layer as just specified; planarity of the layers maintained independently, all added edges on same vertex set A. Smaller-order minimality provides proper 11-colouring of augmented A; by Hall its dominant p on≥11 tokens must still exist. In each layer above, either all p tokens occur in L or (the sole-B singleton case) all occur at the singleton. Thus one A-component in each layer covers ALL p tokens of that layer. By component-cover apex operation, B+z is biplanar smaller and z adjacent to B endpoints of all original p tokens, which meet all eleven B colours in every proper B colouring. Contradiction. No r17 cut.
+
+The proof remains valid for overlapping completed layers because every forced exclusion is among distinct original union cut edges within ONE layer, and component-cover may use either copy of a shared edge. No summing duplicated tokens across layers. The mechanism is geometric minimality on arbitrary shores. Next r18 has m≤7, new shapes with more minor components or core interfaces. A bounded local interface analysis is justified by the general reduction, but do not mistake no-small-cut property for a solution without unavoidability. Universal 9..12.
