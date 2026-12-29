@@ -1,0 +1,24 @@
+graphs=7656535 uniform_safe_graphs=7643416 K8_in_S_graphs=196 degree_profiles=361924 gallai_excluded=297966 hall_safe=63678 unresolved_profiles=280 unresolved_graphs=94
+graphs=7895255 uniform_safe_graphs=7888264 K8_in_S_graphs=0 degree_profiles=224358 gallai_excluded=121750 hall_safe=101741 unresolved_profiles=867 unresolved_graphs=261
+graphs=4869279 uniform_safe_graphs=4858980 K8_in_S_graphs=0 degree_profiles=310602 gallai_excluded=136824 hall_safe=172954 unresolved_profiles=824 unresolved_graphs=260
+graphs=4918542 uniform_safe_graphs=4907669 K8_in_S_graphs=0 degree_profiles=338444 gallai_excluded=194308 hall_safe=144135 unresolved_profiles=1 unresolved_graphs=1
+graphs=6966401 uniform_safe_graphs=6960202 K8_in_S_graphs=0 degree_profiles=199600 gallai_excluded=168467 hall_safe=31133 unresolved_profiles=0 unresolved_graphs=0
+graphs=5941159 uniform_safe_graphs=5933400 K8_in_S_graphs=0 degree_profiles=321554 gallai_excluded=287542 hall_safe=33740 unresolved_profiles=272 unresolved_graphs=66
+graphs=7303160 uniform_safe_graphs=7299239 K8_in_S_graphs=0 degree_profiles=82712 gallai_excluded=49746 hall_safe=31773 unresolved_profiles=1193 unresolved_graphs=303
+graphs=6800440 uniform_safe_graphs=6791911 K8_in_S_graphs=0 degree_profiles=229851 gallai_excluded=190281 hall_safe=39313 unresolved_profiles=257 unresolved_graphs=98
+graphs=7656535 uniform_safe_graphs=7643416 K8_in_S_graphs=196 degree_profiles=361924 gallai_excluded=297966 hall_safe=63678 unresolved_profiles=280 unresolved_graphs=94
+graphs=7895255 uniform_safe_graphs=7888264 K8_in_S_graphs=0 degree_profiles=224358 gallai_excluded=121750 hall_safe=101741 unresolved_profiles=867 unresolved_graphs=261
+graphs=4869279 uniform_safe_graphs=4858980 K8_in_S_graphs=0 degree_profiles=310602 gallai_excluded=136824 hall_safe=172954 unresolved_profiles=824 unresolved_graphs=260
+graphs=4918542 uniform_safe_graphs=4907669 K8_in_S_graphs=0 degree_profiles=338444 gallai_excluded=194308 hall_safe=144135 unresolved_profiles=1 unresolved_graphs=1
+graphs=6966401 uniform_safe_graphs=6960202 K8_in_S_graphs=0 degree_profiles=199600 gallai_excluded=168467 hall_safe=31133 unresolved_profiles=0 unresolved_graphs=0
+graphs=5941159 uniform_safe_graphs=5933400 K8_in_S_graphs=0 degree_profiles=321554 gallai_excluded=287542 hall_safe=33740 unresolved_profiles=272 unresolved_graphs=66
+graphs=7303160 uniform_safe_graphs=7299239 K8_in_S_graphs=0 degree_profiles=82712 gallai_excluded=49746 hall_safe=31773 unresolved_profiles=1193 unresolved_graphs=303
+graphs=6800440 uniform_safe_graphs=6791911 K8_in_S_graphs=0 degree_profiles=229851 gallai_excluded=190281 hall_safe=39313 unresolved_profiles=257 unresolved_graphs=98
+ 3694 /tmp/order18/survivors.txt
+    0 /tmp/order18/unresolved.txt
+ 3694 total
+a6f32e73a6211238c71c88f39f05026052cbac04628c65d69445ff728c9a1545  -
+a6f32e73a6211238c71c88f39f05026052cbac04628c65d69445ff728c9a1545  -
+
+Final primary: profiles=3694 attachments=10222 colored=9986 K8_excluded=236 unresolved=0
+Independent Python: {'profiles': 3694, 'row_multisets': 10222, '7_colored': 9986, 'K8': 236}
