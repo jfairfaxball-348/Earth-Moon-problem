@@ -34,3 +34,22 @@ Every vertex of degree≥12 has at least d(v)−11 strictly lower-weight neighbo
 ## Next all-size target
 
 Apply the earlier globally lightest-edge repair to these canonical weights. If P has edges, a minimum edge lies in the degree11 Gallai forest. If P is independent, all its vertices are minimum weight and there are ≥24+2b such vertices; try a common independent group or propagate from one root to swallow the rest. The lower sublevel deficit inequality could be combined with [BOOTSTRAP_DEFICIT_BARRIER.md](BOOTSTRAP_DEFICIT_BARRIER.md), but automatic peeling of a sublevel is not established: weight descent supplies d−11 earlier neighbors rather than d−10. No universal 11-coloring theorem yet.
+
+## Canonical-source charge on a terminal bootstrap
+
+Use the same weights sigma as above. In the one-pair bootstrap of [BOOTSTRAP_DEFICIT_BARRIER.md](BOOTSTRAP_DEFICIT_BARRIER.md), let D be deleted originals; B surviving high vertices plus the two original ports; R surviving ordinary lows. Put W_R=sum_{uv,u∈D,v∈R} c_v/(c_u+c_v), I_B=sum_{uv,u∈D,v∈B} c_u/(c_u+c_v), and r=number of (outside barrier vertex, layer) contacts from B to D. Keep the previous C,q,saturated-link c, and shared-edge notation. Let sigma_out=sum_{v∉D}sigma_v, supported only on minimum-weight degree11 vertices.
+
+The weighted facial charge becomes stronger with the canonical weights:
+    W_R ≤ I_B − r + c + 3C−6−3q
+            −(b−s_D−s_B) + epsilon(n−|D|) + sigma_out/2.   (CW)
+
+Indeed exact load sum over D is (6−epsilon)|D|−sigma_D/2, with sigma_D=24+2b−2epsilon*n−sigma_out. Therefore
+    6|D|−e(D) = W_R+e(D,B)−I_B +12+b−epsilon(n−|D|)−sigma_out/2.
+Insert this into the same lower bound on mixed faces (two D vertices), and compare the link upper bound e(D,B)+s_B−r+c. This yields CW by cancellation, without assuming D is a sublevel set. If D is connected in both layers, 3q−c≥6 as before and C=2, so
+    W_R ≤ I_B−r−6 + epsilon(n−|D|) + sigma_out/2.         (CW2)
+
+**Useful conditional reducibility criterion, arbitrary H and order.** Suppose one-pair D is connected in both layers, contains all minimum-weight vertices, every barrier vertex outside D has weight at least every weight in D, and the two original ports are low. Suppose also each touching high h satisfies sum_{u∈D∩N(h)} c_u/(c_u+c_h)≤r(h), where r(h) is its one or two layer contacts. This last condition holds automatically for original degree13 highs at the weight separation: at most d(h)−11=2 deleted neighbors, each contributes ≤1/2, while r(h)≥1. More generally a high touching both layers satisfies it at degree≤15, or it can hold for very high weights by their ratios.
+
+In a minimum-degree-11 terminal quotient the total original port incidence into D is ≤d(a)+d(b)−11≤13. Thus the two ports contribute I_ports−r_ports≤13/2−2=4.5 (both ports contact D). High contributions are nonpositive. Then CW2 forces W_R≤4.5−6+epsilon*n<0, impossible. The quotient therefore reduces (if merged port is low, restore it from a proper original subgraph). We can even omit up to two minimum-weight degree11 sources, since each sigma_v≤1 and epsilon*n<1/2; the same strict contradiction follows. This replaces the previous all-but-two **original** degree11 root condition by a minimum-source condition under explicit barrier-weight hypotheses.
+
+More generally surplus high contribution at weight separation is bounded by sum over touching highs max(0,(d(h)−11)/2−r(h)); explicit weight ratios can be better. The criterion is not a proof that a suitable D always exists. In particular greedy peeling can jump to heavier vertices; one must justify the separation or directly bound the weighted boundary sums, not assume it from canonical ordering.
