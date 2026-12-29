@@ -1,6 +1,12 @@
 # Dot research checkpoint
 
-Last updated 29 Dec 2026, 12:12 UTC. User's sole goal is a rigorous universal upper bound 11 for biplanar graphs. No lower-bound search is requested. All Dot research on `dot/upper-bound-11`; never alter another research agent's branch or main without separate direction. This is a research log, not an assertion that the interval changed.
+Last updated 29 Dec 2026, 13:16 UTC. User's sole goal is a rigorous universal upper bound 11 for biplanar graphs. No lower-bound search is requested. All Dot research on `dot/upper-bound-11`; never alter another research agent's branch or main without separate direction. This is a research log, not an assertion that the interval changed.
+
+## 13:03-cycle advances (29 Dec 2026, 13:16 UTC)
+
+[ORDER23_MATCHING_HIGH.md](ORDER23_MATCHING_HIGH.md) excludes ALL matching plus isolate high-exterior B cases in three of four unique-K7 target E87/88 profiles: b7,l9 (E87,h_C6) and b8,l8 (E88,h_C7) via 2/3/4-palette extension, b9,l7 (E88,h_C6) by degree count. Small cB<=6 eliminated across all target matching profiles, cB7/8 by previous two-palette unless large K6 block. Exact component weight DP and independent sorted-multiset recursion isolate sole possible 3-palette failure at matching pairs (4,4),(3,3), solved for b8 with zero-incidence rows. The b7 low K5 leftover covered by 12,935,503 profiles across nine m,cB cases, two independent C++ enumerations EXACT matching counts, zero admissible-triple/universal-good-row failures; all 96 mandatory partial-capacity profiles have strong row. Scripts matching_triple_count.py, u23matchtrip.cpp, u23matchtripalt.cpp. b6 matching with c_B>=8, large low blocks or exceptional palette structure remains.
+
+[ORDER23_B9_DEGREE_TWO.md](ORDER23_B9_DEGREE_TWO.md) strengthens b9,l7 result: high exterior B now MUST have maximum internal degree >=3. Two exact independent heavy-row four-palette enumerations agree on minima by weight sum0..14; only s13 can fail with exact three row weights(4,4,5), and that special graph admits proper B 3-colouring (other rows zero, greedy maxdeg2). Extra low-weight4 singleton palette test also passed in both. Degree-bound e(L)<=4 and list-extension close all B maxdegree<=2. Scripts fourpalette2.cpp, fourpalettealt.cpp. Remaining target cases require higher-degree B or b6 matching exceptions; no new universal result. Next work b6 large low blocks, extend B four-palette to paths and cycles for b7/b8, or fixed-Gallai list search. Next report 14:00 UK time.
 
 ## 12:03-cycle advance (29 Dec 2026, 12:10 UTC)
 
