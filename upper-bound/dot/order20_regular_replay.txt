@@ -1,0 +1,24 @@
+f6b392d850c19eea01ee11ff4c6b8befca17212551273ef0efe5d553a1845c27  322.cnf
+7893fdd9435ef4cae4d62f283127485d693d333d02f544ba0c16d04cdc251b65  331.cnf
+3b7a9e310ea1d72a394ca72fd748f9c34ddea80c9a0c49c5226a675c35a1e65b  421.cnf
+f5332f881c2a3213b7d168ffaf0bfc815f1db6af2d66c26ec3543edff9cf751c  430.cnf
+aff7e967888a02d907177979833ff7b62b08bf027e619177d4c05d2f419cdf42  322.drat
+a772732eef3283a47ffb374e3eb78a2309fe061ad4b04b529ee16f615c128fba  331.drat
+0beeb3f2ed1be667733b0a36129cb621b69ff01776b29425cbfdf5fb83a1549c  421.drat
+57d26fe81dfb843ed672f7ef6b7889e8cd1cdb38f8795ef108a127465efd866b  430.drat
+322.check.log:s VERIFIED
+322.check.log:c verification time: 1.179 seconds
+322.solve.log:s UNSATISFIABLE
+331.check.log:s VERIFIED
+331.check.log:c verification time: 1.602 seconds
+331.solve.log:s UNSATISFIABLE
+421.check.log:s VERIFIED
+421.check.log:c verification time: 1.485 seconds
+421.solve.log:s UNSATISFIABLE
+430.check.log:s VERIFIED
+430.check.log:c verification time: 2.122 seconds
+430.solve.log:s UNSATISFIABLE
+322 UNSAT (uncertified) 0 Gallai cuts 0 color cuts 0 time 1.0
+331 UNSAT (uncertified) 0 Gallai cuts 0 color cuts 0 time 0.9
+421 UNSAT (uncertified) 0 Gallai cuts 0 color cuts 0 time 0.8
+430 UNSAT (uncertified) 0 Gallai cuts 0 color cuts 0 time 1.6
