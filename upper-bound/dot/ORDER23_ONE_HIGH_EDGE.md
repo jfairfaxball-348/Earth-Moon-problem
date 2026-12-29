@@ -1,6 +1,6 @@
 # Order23 unique K7: exactly one high-exterior edge, two-palette reduction
 
-29 Dec 2026 12:14 UTC. Partial analytic extension of ORDER23_INDEPENDENT_HIGH_COMPLETE. No all-order proof.
+29 Dec 2026 12:12 UTC. Partial analytic extension of ORDER23_INDEPENDENT_HIGH_COMPLETE. No all-order proof.
 
 Let B consist of degree-eight exterior vertices of target order23 E87/88 F with unique K7 C. Assume F[B] has exactly one edge xy. Let L be low exterior, c_B+c_L=7+h_C=13 or14. Sum degrees gives 2e(L)=15l−128−(7+h_C)+2c_B+2. K6 in L is impossible except E87,h_C7 and c_B>=10 (e(L)=5+c_B).
 
