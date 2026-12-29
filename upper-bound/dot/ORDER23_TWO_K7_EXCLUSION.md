@@ -1,6 +1,6 @@
 # Order23 E87/88: two K7s excluded by complete primary capacity sweep
 
-29 Dec 2026, 04:44 UTC. **Complete primary exact enumeration, independent replay partially complete (125/128 matching shards at time of writing).** Three K7s were already excluded in ORDER23_THREE_K7. This result is only for the two E87/88 profiles remaining for carrier12, not all order23 edge counts.
+29 Dec 2026, 04:44 UTC. **Complete primary exact enumeration and complete independent replay, 128/128 exact matching shards.** Three K7s were already excluded in ORDER23_THREE_K7. This result is only for the two E87/88 profiles remaining for carrier12, not all order23 edge counts.
 
 Let C,D be two different K7s in vertex-8-critical F, order23, maxdegree8. Earlier disjointness theorem (through30) and at-most-one-low (through29) apply. Let R=F−(C union D), |R|=9. Let Q=complement F[R], q=e(Q), h_C,h_D in{6,7}, h_R=2E−161−h_C−h_D. Let r=e(C,D). Counting gives
     e(F[R])=105−E+h_R+r,
@@ -28,6 +28,6 @@ Complete primary totals:
     Hall-safe completed splits 101,286,113
     residual splits 0
     early-pruned PARTIAL branches 611,339,429
-Thus no two-K7 member in the target profiles by primary finite proof. The independent replay has 125/128 complete shards exactly matching primary counts and zero residuals; 3 long shards currently still underway. [twoK7o23replay.txt](twoK7o23replay.txt) has every primary final line and independent checkpoint lines. No claim of independent FULL completion yet, and no lower-bound search or construction.
+Thus no two-K7 member in the target profiles by primary finite proof. The independent replay completed ALL128/128 shards at 04:53 UTC, exactly matching every primary count per shard and zero residuals. [twoK7o23replay.txt](twoK7o23replay.txt) contains every final line; no lower-bound search or construction.
 
 Combined with three-K7 hand proof and no-K7 J-order computations, remaining target carrier profiles require **exactly one K7** (subject to independent audit of the primary finite computations). Order23 at other edge counts and all-order problem remain open.
