@@ -1,0 +1,45 @@
+# Order23 J13 j42 extension: all E87/88 cases
+
+29 Dec 2026, 04:33 UTC. **Hand list-extension proof with independently checked structural SAT sublemmas.** With ORDER23_NO_K7_REDUCTION and ORDER23_J41_EXCLUSION, only j>=43 remains in the no-K7 branch of the last carrier12 profiles. This excludes j42 for both E87/88; not order23 in general.
+
+Set J as classified in ORDER19_NO_K7_REDUCTION: outer cliques A,B of size4, middle clique M4 joined in associated pairs to A,B, apex w joined to A∪B. Put T4 independent max-high as before, U6 other exterior, E∈{87,88}, g>=1 high T, h=g+h_U, r missing edges from full K6 join I4 exterior, z additional J edges. Then
+    r+h+z=E−73=14 or15.
+Maximal g: H_J=E−88+r+z high J vertices, high T has 2+m_t J neighbours and low T has 1+m_t. For g<=2,
+    2r_UU+M_lo+2z <= 6+3g (E87) or 4+3g (E88).
+For g=3 require H_J<=6+M_hi. Same necessary structural conditions as the prior notes.
+
+## 1. J colourings and basic empty-list repair
+
+Any m∈M can share colour p with w; middle vertices take distinct colours p,a,b,c. Let A denote outer clique whose associated pair contains m (partner colour a), and B the other. A has five base non-p colours {b,c,q,r,s}, B has four {a,q,r,s}, where q,r,s are unused middle colours. w degree8 saturated; each middle vertex has at most one additional incidence, each outer vertex at most two. Extra edges cannot go within cliques or to w. Colour B with its four base colours: the sole possible forbidden colour from extra middle edges is a, forbidden at most one vertex, so possible. Colour A with five base choices avoiding actual B cross and extra middle edges. Each row and each colour column has at most two forbidden incidences (B vertex at most2 extra edges, other-middle vertex at most1). EVEN IF we omit any one selected base colour from A, its 4×4 allowed incidence matrix has every row and column at least2, hence Hall (deficit on >=3 rows would omit a colour on >=3 rows). Thus choosing any omitted A colour is always feasible.
+
+Every T except possibly one t* adjacent to m takes p. U non-p lists have length >=8−h_u−m_u. t* has p as a J neighbour, hence its non-p list length >=6−h_t−m_t. We can repair any one potentially empty list (U or t*) in this chosen orientation without affecting p placements: if the vertex v misses either of the two B-associated middle vertices, choose that vertex's colour b or c and omit it from A (B lacks both). Otherwise v sees both B middle vertices. Since no K7 it must miss a B vertex (B4 plus associated pair is K6); put unused colour q on that missing B vertex, omit q from A. This colouring of B must respect its sole possible extra middle forbidden colour a, which can be assigned to one of the other3 B vertices since at most one forbids it. Thus the repaired colour is absent from every J-neighbour of v.
+
+At most one potentially empty U: two require m_u+m_v>=16−h_u−h_v yet <=r+1<=16−h, where h includes g>=1, contradiction (in fact r+h<=15). The structural certificate below excludes coexistence of a potentially empty U and a potentially empty t*. Thus a choice of m can always be coloured to make ALL U and t* lists nonempty.
+
+## 2. Exact structural sublemmas for possible singleton collision
+
+Use only necessary constraints: 0<=H_J<=13, r+h+z=E−73, each U missing degree>=2−h_u, maximal-T incidence inequalities above, no more-high exterior independent four-set, no exterior K7, no induced low C4 or diamond (Gallai). No actual J attachments or realization is presumed. [o23structverify.py](o23structverify.py) builds these direct CNFs with a transparent exact unary threshold recurrence (no external SAT encoder). It verifies all E∈{87,88}, g=1..4, h_U=0..6, with highs normalized within each interchangeable U/T block.
+
+- mode empty/double42: impossible to have any U with m_u>=8−h_u AND any T with m_t>=6−h_t. All56 DRAT VERIFIED (four properties,224 total, the other three used by j>=43).
+- A *potential collision pair* (u,t) requires actual U−T edge, m_u>=7−h_u, m_t>=5−h_t. Three pair42 modes prove: (i) any such pair has E88,g3,t high, m_u=7−h_u (ii) z=0, since jtotal>=43 with a pair impossible (iii) at most one such pair in the entire exterior. All168 DRAT VERIFIED. Here t high and adjacent u so m_t in{4,5}; u has exactly five J neighbours in either high flag. The proof uses selectors for forced adjacency/threshold, an exact count or a disjunction over pair choices; all auxiliary cardinality gates are fully defined Boolean equivalences.
+
+The primary SAT enumerator o23j42pair.py independently found only four class profiles (E88,g3,hu0|1|2), all z0, unique pair; exact independent DRAT tests prove the necessary statements above without trusting that enumeration.
+
+If no potential pair, any nonempty-list J colouring is sufficient. If the unique pair (u,t) exists, choose m not adjacent to t if any such m exists, so that t* cannot equal dangerous t. Repair any potentially empty list as in section1. Otherwise all four middle vertices use their only exterior incidence on t. Then u's five J neighbours are all outer (u distinct from t); t has four M neighbours and at most three outer neighbours. z=0. Orient m's associated pair so that the four-palette outer clique B contains at least three of u's five outer neighbours, therefore A contains at least one. Put unused middle colour q on a B vertex missing t (exists because <=3 t-outer neighbours), omit q in A. Choose a DIFFERENT B vertex adjacent u (exists because >=3), assign it colour r and also assign r to an A vertex adjacent u. With z0 both cliques can use their remaining palette arbitrarily. Thus t's non-p list contains q, u sees at most four distinct non-p colours on five neighbours, so has >=2 available. There is no other potentially empty U: if one existed together with potential pair's u, their missing-degree sum would imply r+h_u+h_v>=14, whereas g3 and r+h<=15 imply r+h_u+h_v<=12. t* is t and repaired. Hence all lists nonempty and NO adjacent U/t* pair has identical singleton lists, as required below.
+
+## 3. All nonempty lists with no singleton collision extend
+
+If no t* exists, add a fictitious one of the T vertices with a full six-colour list; colouring this enlarged graph suffices for U. In each case consider U plus this t*, at most seven vertices, with the degree-based list lower bounds above. Suppose not colourable. Take minimally induced uncolourable S, k=|S|>=2. Each list length <=degree in S. For u∈U∩S, writing m_out(v) as missing exterior incidence to vertices outside S (counts only eligible U-U/U-T edges), this forces
+    m_out(u)>=9−k−h_u.
+For t*∈S, its list bound analogously gives m_out(t*)>=7−k−h_t.
+The sum over S counts each boundary missing edge once. Therefore r+h_S>=k(9−k) if t* not in S, and >=k(9−k)−2 otherwise. Since r+h<=15, k=3,4,5,6 impossible in either case.
+
+If k=2 and both are U, r+h_S>=14, combined with g>=1 gives E88,g1,z0, all other U low, and every missing edge in boundary of S. Four other U low each miss>=2 edges all incident to the two S vertices; hence r_UU>=8. Contradicts maximal-g bound 2r_UU+M_lo+2z<=7. If k=2 includes t*, both must be adjacent with identical singleton lists, already repaired.
+
+Finally k=7 means S=all U+t*. For all six U, the missing incidences to the OTHER T3 have sum >=12−h_U. Let x be their excess above that bound (sum of six nonnegative excesses), let q0=r_UU+m_t count missing internal edges of U+t*. Then
+    q0+x+g+z<= E−85 =2 or3.
+No K7 implies q0>=1. Thus q0=1 with x<=1, or q0=2 with x=0. The list lower bounds for U are degree in S minus own excess (sum x); for t* degree in S minus h_t (at most one). Merge one missing pair into one independent colour class; if the two missing edges share an endpoint, choose an edge containing it (so degree-four vertex is merged). The paired common list then has >=2 colours: for q0=1 the endpoints have internal degree5 and total losses at most2; for q0=2, the worst adjacent-edge merged degrees4/5 and at most one loss, hence common list>=2. The other five singleton classes all have at least4 colours, and at least two are full six-lists (q0=1 leaves five untouched vertices, at most two deficits; q0=2 disjoint leaves three untouched vertices, at most one high-t deficit; q0=2 adjacent leaves four untouched). Hall across six classes: size1/2 pair >=2, size3/4 includes singleton>=4, size5/6 includes full list. Contradiction.
+
+Thus all lists extend, with all other T p. The j42 branch is excluded, with no need for complete exterior list enumeration. As corroboration the separate exact arbitrary-list CEGAR pilot found 93 UNSAT,2 structurally impossible DIRECT,3 bad singleton collision patterns among98 (E,g,hu,t* high flag) profiles; repaired singleton proofs in progress and unnecessary for this hand list-extension argument.
+
+Reproduce structural proofs: python o23structverify.py empty and python o23structverify.py pair42; per-CNF hashes in o23emptyverify_fixed.log and o23pairverify.log. Pinned solver/checker paths as earlier notes. No claim of global success.
