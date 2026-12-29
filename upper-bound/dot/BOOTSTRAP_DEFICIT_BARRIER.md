@@ -76,3 +76,15 @@ If D is connected in both layers, 3q−c≥6 (as above), giving W_R < I_B−r+6+
 ## Fixed-control algebra audit
 
 `probe_deficit_barrier.py` independently checks simplified (3) on every single-pair ordinary threshold closure of the six existing adversarial inputs. For tbA and p78bar, 1056 terminal minimum-degree-11 quotients each, of which 792 each have D connected both layers; smallest computed margin 9 in both. In adv_s11, 1540 low-port terminals, 7 min-degree-11 terminals (all connected in both), min margin25; adv_s17 1522 low-port, 11 min-degree-11 (all connected in both), min margin23; m89c 2244 low-port terminals, no min-degree-11; m89d 2151 low-port, no min-degree-11. Every tested applicable inequality agreed. This checks the algebra on the fixed controls, not the occurrence theorem or arbitrary-order proof.
+
+## Critical core density version (one group)
+
+Instead of the entire terminal quotient, take an induced vertex-minimal non-11-colorable subgraph F of it, and update D to be ALL original vertices omitted from F (excluding the two ports if merged port p belongs to F). In a minimum counterexample p must belong to F; otherwise proper original subgraph colorable. Thus F is 12-chromatic (F−p is original biplanar and 11-colorable). One may take a spanning edge-critical subgraph to apply critical density. Let W=V(G)−D be its ordinary vertices plus both original ports, N=|F|, rho(W)=6|W|−e_G(W), w=cut(D,R) as above, r=number of outside barrier vertex/layer contacts, and u=b−s_D−s_B≥0. This is only a counting argument, so the enlarged D need not have a restoration order for the following inequality.
+
+The same mixed-face count before using degree-excess cancellation gives
+    w+r ≤ rho(W)+3C−6−3q+c−u.
+Indeed rho(D)+rho(W)=12+b+cut(D,W), substitute in (4)/(5).
+
+For C=2, 3q−c≥6, hence w+r+6≤rho(W). A 12-Ore graph contains K11 avoiding any prescribed vertex (standard Ore induction, see [rStation paper57](https://rstation.ai/problems/earth_moon/papers/57/v1)); impossible for an edge-critical spanning F' of F, since F'−p is an original biplanar graph and K9-free. Thus by the [Kostochka–Yancey non-Ore bound](https://arxiv.org/abs/1408.0846), e(F')≥(65N−43)/11. If dupl denotes the number of duplicated original incidences when a,b are merged within G[W], e_G(W)=e(F)+dupl≥e(F')+dupl and |W|=N+1. Therefore when D is connected in both layers,
+    w + r + dupl ≤ (N+43)/11.
+Equivalently N≥11(w+r+dupl)−43. This constrains a robust core's low boundary relative to its order (and preserves arbitrary high vertices). It is not by itself a small-cut or expansion contradiction; the next step may use it in a shrinking sequence of abstract cores with tracked ports.
