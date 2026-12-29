@@ -1,6 +1,10 @@
 # Dot research checkpoint
 
-Last updated 29 Dec 2026, 16:38 UTC. User's sole goal is a rigorous universal upper bound 11 for biplanar graphs. No lower-bound search is requested. All Dot research on `dot/upper-bound-11`; never alter another research agent's branch or main without separate direction. This is a research log, not an assertion that the interval changed.
+Last updated 29 Dec 2026, 16:40 UTC. User's sole goal is a rigorous universal upper bound 11 for biplanar graphs. No lower-bound search is requested. All Dot research on `dot/upper-bound-11`; never alter another research agent's branch or main without separate direction. This is a research log, not an assertion that the interval changed.
+
+## 16:40 major finite advance
+
+[ORDER23_B6_K45_COMPLETE.md](ORDER23_B6_K45_COMPLETE.md) completes final b6 internal-degree-two profile. Conditional isolated K5 + isolated/end K4 joint proof both independent implementations (K4-first class refinement / K5-first cross relation + exact pack/extra DP) finish all17×6218=105706 profiles, seven abstract solo-risk profiles, zero BADSOLO and zero joint residual after correctly excluding only actual dangerous C pair selected via independent unsaturated cover (2,894 signatures zero). Expensive K5 leaf full-palette repair 502,735,000 F4 and37,304,280 F5 tests independently match; 99 initial pure T triangle residuals resolved by Hall plus 180 exact fallback cases. Cheap leaf and connected joint hand proofs. **ALL FOUR carrier12 order23 E87/88 target unique-K7 profiles now require internal B degree at least3; all matching/path/cycle high-exterior configurations excluded.** Not all F23, larger orders and universal question still open. Next priority generalize list palette results from Δ(B)<=2 to pseudoforest B (tree/unicyclic comps list-colour from row-good 4 palette; edge counts e_B<=b still valid), especially b9/l7 entire pseudoforest branch (no large low blocks), plus b8/b7/b6 no large low blocks. Then arbitrary B higher degree and all-order overlap/H4/χ(H)>=5. User report next20:00, universal12.
 
 ## Further 16:03-cycle advances (29 Dec 2026, 16:38 UTC)
 
