@@ -1,0 +1,179 @@
+PRUNE n=9 calls=4591 matched=0 K8S=8
+PRUNE n=10 calls=159660 matched=618 K8S=0
+PRUNE n=11 calls=9711429 matched=6930082 K8S=0
+PRUNE n=12 calls=116886314 matched=116841267 K8S=0
+PRUNE n=13 calls=989825 matched=989825 K8S=0
+PRUNE n=9 calls=4380 matched=1 K8S=8
+PRUNE n=10 calls=140529 matched=936 K8S=0
+PRUNE n=11 calls=7369139 matched=5230057 K8S=0
+PRUNE n=12 calls=92203670 matched=92164691 K8S=0
+PRUNE n=13 calls=875088 matched=875088 K8S=0
+PRUNE n=9 calls=4218 matched=0 K8S=8
+PRUNE n=10 calls=128385 matched=1292 K8S=0
+PRUNE n=11 calls=6843649 matched=4728886 K8S=0
+PRUNE n=12 calls=95696395 matched=95655723 K8S=0
+PRUNE n=13 calls=933479 matched=933479 K8S=0
+PRUNE n=9 calls=4737 matched=0 K8S=8
+PRUNE n=10 calls=162596 matched=464 K8S=0
+PRUNE n=11 calls=10168914 matched=6992071 K8S=0
+PRUNE n=12 calls=140658093 matched=140617825 K8S=0
+PRUNE n=13 calls=925027 matched=925027 K8S=0
+PRUNE n=9 calls=4347 matched=0 K8S=8
+PRUNE n=10 calls=136837 matched=777 K8S=0
+PRUNE n=11 calls=8076646 matched=5890083 K8S=0
+PRUNE n=12 calls=94232688 matched=94193621 K8S=0
+PRUNE n=13 calls=835706 matched=835706 K8S=0
+PRUNE n=9 calls=4642 matched=0 K8S=8
+PRUNE n=10 calls=141888 matched=779 K8S=0
+PRUNE n=11 calls=6981297 matched=4921405 K8S=0
+PRUNE n=12 calls=84554908 matched=84515175 K8S=0
+PRUNE n=13 calls=856558 matched=856558 K8S=0
+PRUNE n=9 calls=4426 matched=0 K8S=8
+PRUNE n=10 calls=130568 matched=789 K8S=0
+PRUNE n=11 calls=6667365 matched=4506039 K8S=0
+PRUNE n=12 calls=93953532 matched=93914957 K8S=0
+PRUNE n=13 calls=825764 matched=825764 K8S=0
+PRUNE n=9 calls=4103 matched=0 K8S=8
+PRUNE n=10 calls=130984 matched=60 K8S=0
+PRUNE n=11 calls=7631865 matched=5093809 K8S=0
+PRUNE n=12 calls=112000756 matched=111963278 K8S=0
+PRUNE n=13 calls=774742 matched=774742 K8S=0
+graphs=87924 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=4198138 gallai_excluded=4148536 hall_safe=49509 unresolved_profiles=93 unresolved_graphs=83
+graphs=122364 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=4759492 gallai_excluded=4623378 hall_safe=136021 unresolved_profiles=93 unresolved_graphs=67
+graphs=70286 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=3404911 gallai_excluded=3334540 hall_safe=70336 unresolved_profiles=35 unresolved_graphs=34
+graphs=129112 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=5007669 gallai_excluded=4860829 hall_safe=146840 unresolved_profiles=0 unresolved_graphs=0
+graphs=59332 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=2322891 gallai_excluded=2257411 hall_safe=65474 unresolved_profiles=6 unresolved_graphs=4
+graphs=48539 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=1843565 gallai_excluded=1799540 hall_safe=43998 unresolved_profiles=27 unresolved_graphs=27
+graphs=87967 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=3628971 gallai_excluded=3552617 hall_safe=76354 unresolved_profiles=0 unresolved_graphs=0
+graphs=43746 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=2137476 gallai_excluded=2109950 hall_safe=27526 unresolved_profiles=0 unresolved_graphs=0
+graphs=62067 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=2791693 gallai_excluded=2747352 hall_safe=44332 unresolved_profiles=9 unresolved_graphs=9
+graphs=97952 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=4196821 gallai_excluded=4089226 hall_safe=107594 unresolved_profiles=1 unresolved_graphs=1
+graphs=151730 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=6972190 gallai_excluded=6811761 hall_safe=160341 unresolved_profiles=88 unresolved_graphs=61
+graphs=149165 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=6229413 gallai_excluded=6080240 hall_safe=149145 unresolved_profiles=28 unresolved_graphs=23
+graphs=87952 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=2930638 gallai_excluded=2833413 hall_safe=97079 unresolved_profiles=146 unresolved_graphs=110
+graphs=92948 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=3653631 gallai_excluded=3553271 hall_safe=100358 unresolved_profiles=2 unresolved_graphs=2
+graphs=107862 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=3769055 gallai_excluded=3636391 hall_safe=132327 unresolved_profiles=337 unresolved_graphs=277
+graphs=79895 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=3194697 gallai_excluded=3118185 hall_safe=76510 unresolved_profiles=2 unresolved_graphs=2
+graphs=53334 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=1991607 gallai_excluded=1935102 hall_safe=56497 unresolved_profiles=8 unresolved_graphs=8
+graphs=94838 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=3926649 gallai_excluded=3862264 hall_safe=64179 unresolved_profiles=206 unresolved_graphs=170
+graphs=91798 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=3611291 gallai_excluded=3525003 hall_safe=86284 unresolved_profiles=4 unresolved_graphs=4
+graphs=60792 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=2328207 gallai_excluded=2269005 hall_safe=59194 unresolved_profiles=8 unresolved_graphs=8
+graphs=83360 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=3736797 gallai_excluded=3660891 hall_safe=75770 unresolved_profiles=136 unresolved_graphs=96
+graphs=84860 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=4061513 gallai_excluded=4001873 hall_safe=59599 unresolved_profiles=41 unresolved_graphs=39
+graphs=44427 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=1760400 gallai_excluded=1721257 hall_safe=39064 unresolved_profiles=79 unresolved_graphs=75
+graphs=250441 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=8122856 gallai_excluded=7788968 hall_safe=333600 unresolved_profiles=288 unresolved_graphs=230
+graphs=82730 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=2920158 gallai_excluded=2822389 hall_safe=96540 unresolved_profiles=1229 unresolved_graphs=868
+graphs=54547 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=2170779 gallai_excluded=2108759 hall_safe=62002 unresolved_profiles=18 unresolved_graphs=14
+graphs=71738 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=2933396 gallai_excluded=2842253 hall_safe=91051 unresolved_profiles=92 unresolved_graphs=88
+graphs=91247 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=3789335 gallai_excluded=3665794 hall_safe=123415 unresolved_profiles=126 unresolved_graphs=109
+graphs=119599 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=4040207 gallai_excluded=3894420 hall_safe=145645 unresolved_profiles=142 unresolved_graphs=124
+graphs=105687 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=3897222 gallai_excluded=3774853 hall_safe=122139 unresolved_profiles=230 unresolved_graphs=195
+graphs=222255 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=9812669 gallai_excluded=9561426 hall_safe=251059 unresolved_profiles=184 unresolved_graphs=154
+graphs=135667 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=5940657 gallai_excluded=5796359 hall_safe=144036 unresolved_profiles=262 unresolved_graphs=220
+graphs=58750 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=2635649 gallai_excluded=2590161 hall_safe=45287 unresolved_profiles=201 unresolved_graphs=166
+graphs=118194 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=3653646 gallai_excluded=3512733 hall_safe=140454 unresolved_profiles=459 unresolved_graphs=349
+graphs=89860 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=2582228 gallai_excluded=2485679 hall_safe=96385 unresolved_profiles=164 unresolved_graphs=139
+graphs=138610 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=5037322 gallai_excluded=4899980 hall_safe=137133 unresolved_profiles=209 unresolved_graphs=157
+graphs=137326 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=5056691 gallai_excluded=4912231 hall_safe=144138 unresolved_profiles=322 unresolved_graphs=290
+graphs=81266 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=2985687 gallai_excluded=2915706 hall_safe=69722 unresolved_profiles=259 unresolved_graphs=202
+graphs=167927 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=6504423 gallai_excluded=6306675 hall_safe=196850 unresolved_profiles=898 unresolved_graphs=700
+graphs=102914 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=4180294 gallai_excluded=4103897 hall_safe=75741 unresolved_profiles=656 unresolved_graphs=512
+graphs=112785 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=4191599 gallai_excluded=4071295 hall_safe=120231 unresolved_profiles=73 unresolved_graphs=64
+graphs=145433 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=5216364 gallai_excluded=5031358 hall_safe=184590 unresolved_profiles=416 unresolved_graphs=358
+graphs=110893 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=3151018 gallai_excluded=3013306 hall_safe=136922 unresolved_profiles=790 unresolved_graphs=600
+graphs=117673 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=4073967 gallai_excluded=3932019 hall_safe=140808 unresolved_profiles=1140 unresolved_graphs=789
+graphs=98769 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=2903209 gallai_excluded=2793900 hall_safe=109090 unresolved_profiles=219 unresolved_graphs=187
+graphs=92453 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=2576608 gallai_excluded=2470317 hall_safe=106206 unresolved_profiles=85 unresolved_graphs=80
+graphs=117904 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=2960088 gallai_excluded=2811201 hall_safe=148261 unresolved_profiles=626 unresolved_graphs=493
+graphs=79487 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=2213941 gallai_excluded=2119184 hall_safe=94582 unresolved_profiles=175 unresolved_graphs=143
+graphs=77056 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=2364214 gallai_excluded=2275194 hall_safe=88791 unresolved_profiles=229 unresolved_graphs=204
+graphs=163332 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=3670660 gallai_excluded=3444604 hall_safe=225189 unresolved_profiles=867 unresolved_graphs=720
+graphs=117917 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=3012795 gallai_excluded=2859927 hall_safe=152555 unresolved_profiles=313 unresolved_graphs=267
+graphs=79831 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=2305298 gallai_excluded=2215860 hall_safe=89366 unresolved_profiles=72 unresolved_graphs=63
+graphs=132686 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=3361227 gallai_excluded=3202203 hall_safe=157922 unresolved_profiles=1102 unresolved_graphs=792
+graphs=125574 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=3266116 gallai_excluded=3097675 hall_safe=168129 unresolved_profiles=312 unresolved_graphs=271
+graphs=103483 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=3188055 gallai_excluded=3044927 hall_safe=142653 unresolved_profiles=475 unresolved_graphs=400
+graphs=179509 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=4381136 gallai_excluded=4107288 hall_safe=273487 unresolved_profiles=361 unresolved_graphs=330
+graphs=76543 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=3044409 gallai_excluded=2980529 hall_safe=63841 unresolved_profiles=39 unresolved_graphs=37
+graphs=80830 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=2084245 gallai_excluded=1995443 hall_safe=88747 unresolved_profiles=55 unresolved_graphs=46
+graphs=123039 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=5176357 gallai_excluded=5051326 hall_safe=124890 unresolved_profiles=141 unresolved_graphs=121
+graphs=125515 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=2993344 gallai_excluded=2811017 hall_safe=182152 unresolved_profiles=175 unresolved_graphs=169
+graphs=78077 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=2695130 gallai_excluded=2615284 hall_safe=79766 unresolved_profiles=80 unresolved_graphs=80
+graphs=57269 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=2064450 gallai_excluded=2008328 hall_safe=56061 unresolved_profiles=61 unresolved_graphs=59
+graphs=114680 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=4375054 gallai_excluded=4230399 hall_safe=144524 unresolved_profiles=131 unresolved_graphs=110
+graphs=48386 uniform_safe_graphs=0 K8_in_S_graphs=0 degree_profiles=1815947 gallai_excluded=1764957 hall_safe=50990 unresolved_profiles=0 unresolved_graphs=0
+profiles=93 attachments=271 colored=271 K8_excluded=0 unresolved=0
+profiles=93 attachments=279 colored=279 K8_excluded=0 unresolved=0
+profiles=35 attachments=105 colored=105 K8_excluded=0 unresolved=0
+profiles=0 attachments=0 colored=0 K8_excluded=0 unresolved=0
+profiles=6 attachments=18 colored=18 K8_excluded=0 unresolved=0
+profiles=27 attachments=79 colored=79 K8_excluded=0 unresolved=0
+profiles=0 attachments=0 colored=0 K8_excluded=0 unresolved=0
+profiles=0 attachments=0 colored=0 K8_excluded=0 unresolved=0
+profiles=9 attachments=25 colored=25 K8_excluded=0 unresolved=0
+profiles=1 attachments=3 colored=3 K8_excluded=0 unresolved=0
+profiles=88 attachments=262 colored=260 K8_excluded=2 unresolved=0
+profiles=28 attachments=84 colored=84 K8_excluded=0 unresolved=0
+profiles=146 attachments=430 colored=428 K8_excluded=2 unresolved=0
+profiles=2 attachments=6 colored=6 K8_excluded=0 unresolved=0
+profiles=337 attachments=1007 colored=1007 K8_excluded=0 unresolved=0
+profiles=2 attachments=6 colored=6 K8_excluded=0 unresolved=0
+profiles=8 attachments=22 colored=22 K8_excluded=0 unresolved=0
+profiles=206 attachments=596 colored=596 K8_excluded=0 unresolved=0
+profiles=4 attachments=12 colored=12 K8_excluded=0 unresolved=0
+profiles=8 attachments=24 colored=24 K8_excluded=0 unresolved=0
+profiles=136 attachments=388 colored=379 K8_excluded=9 unresolved=0
+profiles=41 attachments=121 colored=121 K8_excluded=0 unresolved=0
+profiles=79 attachments=231 colored=229 K8_excluded=2 unresolved=0
+profiles=288 attachments=854 colored=854 K8_excluded=0 unresolved=0
+profiles=1229 attachments=3547 colored=3503 K8_excluded=44 unresolved=0
+profiles=18 attachments=54 colored=53 K8_excluded=1 unresolved=0
+profiles=92 attachments=274 colored=274 K8_excluded=0 unresolved=0
+profiles=126 attachments=366 colored=364 K8_excluded=2 unresolved=0
+profiles=142 attachments=422 colored=420 K8_excluded=2 unresolved=0
+profiles=230 attachments=664 colored=659 K8_excluded=5 unresolved=0
+profiles=184 attachments=542 colored=541 K8_excluded=1 unresolved=0
+profiles=262 attachments=754 colored=748 K8_excluded=6 unresolved=0
+profiles=201 attachments=575 colored=569 K8_excluded=6 unresolved=0
+profiles=459 attachments=1345 colored=1321 K8_excluded=24 unresolved=0
+profiles=164 attachments=488 colored=488 K8_excluded=0 unresolved=0
+profiles=209 attachments=613 colored=605 K8_excluded=8 unresolved=0
+profiles=322 attachments=942 colored=942 K8_excluded=0 unresolved=0
+profiles=259 attachments=747 colored=741 K8_excluded=6 unresolved=0
+profiles=898 attachments=2602 colored=2583 K8_excluded=19 unresolved=0
+profiles=656 attachments=1916 colored=1894 K8_excluded=22 unresolved=0
+profiles=73 attachments=211 colored=211 K8_excluded=0 unresolved=0
+profiles=416 attachments=1238 colored=1230 K8_excluded=8 unresolved=0
+profiles=790 attachments=2270 colored=2260 K8_excluded=10 unresolved=0
+profiles=1140 attachments=3272 colored=3236 K8_excluded=36 unresolved=0
+profiles=219 attachments=615 colored=613 K8_excluded=2 unresolved=0
+profiles=85 attachments=253 colored=253 K8_excluded=0 unresolved=0
+profiles=626 attachments=1850 colored=1848 K8_excluded=2 unresolved=0
+profiles=175 attachments=519 colored=510 K8_excluded=9 unresolved=0
+profiles=229 attachments=679 colored=673 K8_excluded=6 unresolved=0
+profiles=867 attachments=2569 colored=2558 K8_excluded=11 unresolved=0
+profiles=313 attachments=913 colored=910 K8_excluded=3 unresolved=0
+profiles=72 attachments=210 colored=208 K8_excluded=2 unresolved=0
+profiles=1102 attachments=3250 colored=3228 K8_excluded=22 unresolved=0
+profiles=312 attachments=916 colored=912 K8_excluded=4 unresolved=0
+profiles=475 attachments=1399 colored=1387 K8_excluded=12 unresolved=0
+profiles=361 attachments=1073 colored=1073 K8_excluded=0 unresolved=0
+profiles=39 attachments=115 colored=115 K8_excluded=0 unresolved=0
+profiles=55 attachments=163 colored=163 K8_excluded=0 unresolved=0
+profiles=141 attachments=413 colored=413 K8_excluded=0 unresolved=0
+profiles=175 attachments=519 colored=519 K8_excluded=0 unresolved=0
+profiles=80 attachments=232 colored=232 K8_excluded=0 unresolved=0
+profiles=61 attachments=181 colored=181 K8_excluded=0 unresolved=0
+profiles=131 attachments=389 colored=389 K8_excluded=0 unresolved=0
+profiles=0 attachments=0 colored=0 K8_excluded=0 unresolved=0
+0 /tmp/prune20lo/q0.txt
+0 /tmp/prune20lo/q1.txt
+0 /tmp/prune20lo/q2.txt
+0 /tmp/prune20lo/q3.txt
+0 /tmp/prune20lo/q4.txt
+0 /tmp/prune20lo/q5.txt
+0 /tmp/prune20lo/q6.txt
+0 /tmp/prune20lo/q7.txt
+0 total
+404205a6cc52efd48f81cc6835722be188c21215a38c1fa74e3e7e0f1fb62b67  -
+c97ab42bf48796a86a598bce3e9269047ca2b32c14fc23e07208a244fe52c4ee  /tmp/nauty.tar.gz
