@@ -1,0 +1,33 @@
+# Terminal overlap seven: only K7, and reduction unless two large members share seven
+
+29 Dec 2026, 04:22 UTC. **New all-order structural result**, using the greedy reserved-colour process from [OVERLAP_SIX_RESERVED.md](OVERLAP_SIX_RESERVED.md). Assume theoretical minimum biplanar counterexample and the low 8-critical members as in that note, with all pair intersections <=7. Call an unknown member small here if its order<=29. Our finite classification through22 extends K7_AT_MOST_ONE_LOW to order<=29 and DISJOINT_K7_SMALL_F to order<=30 (the respective augmented exterior graphs have <=22 vertices). This is conditional on those earlier exact/hand proofs. All claims about terminal structure below are elementary except when explicitly using smallness.
+
+## 1. Terminal pair overlap of size seven is a K7
+
+At a terminal vertex v of any shared overlap S, all three non-j colours seen among the already coloured vertices outside the pair union. Thus d_{A union B}(v)<=9, and d_S(v)>=d_A(v)+d_B(v)−9>=5. Intersections of size<=6 are precisely the rigid K6 case already proved. If |S|=7, the complement on S is a matching, and every endpoint of a missing edge is degree7 in both members (since d_S=5 and each member degree>=7). There cannot be two missing edges: their four endpoints induce a C4 on degree7 vertices, contrary to Gallai's forest theorem in either member. Therefore S is K7 or K7 minus an edge.
+
+**General auxiliary lemma:** in any vertex-8-critical graph of maximum degree8 containing induced K5 join I2, the five core vertices all have degree8. To see this, colour the exterior with seven colours. Each of the nonadjacent pair has at most three exterior neighbours, so both can take a shared available colour p. The K5 vertices each have at most two external neighbours and hence at least four available colours after removing p. If any core vertex has degree7, it has at least five available colours. Hall extends the colouring across K5, contradiction.
+
+The K7-minus-edge terminal alternative is therefore impossible: all five core vertices would have degree8 in BOTH members, yielding union degree>=8+8−6=10. This cannot coexist with three precoloured exterior neighbours.
+
+For a terminal K7 pair, every vertex has degree7 in at least one member (two degree-eight memberships require union degree>=10). If one member is small, at least six overlap vertices have degree8 in it, degree7 in the other. These six vertices each have union degree9, exactly three already coloured exterior neighbours (all distinct non-j colours), so each is j-open and has no uncoloured neighbour outside the pair's union. Such an edge is called safe; every K6 overlap is safe as before.
+
+In particular a terminal K7 edge cannot have two small endpoints. It has at least one member of order>=30, and if its other endpoint is small, the large member has >=6 degree-seven vertices on the shared K7.
+
+## 2. Triple membership cannot involve a small member
+
+Suppose x in small A and in distinct unhit B,C. Inspect S1=A intersect B and S2=A intersect C, each a terminal K6 or K7.
+
+* Both K7: distinct K7s in small A are disjoint, so the two sets must coincide. Then B intersect C has exactly the same seven-set. Pick any vertex v in S1 of degree8 in A (at least six exist). It has two neighbours in A outside the common K7, and at least one each in B,C outside it. All these exterior sets are mutually disjoint because all pair intersections equal S1. Its union degree is >=6+2+1+1=10, leaving at most two neighbours outside the three-member union. Terminal condition requires three distinct precoloured neighbours outside that union, contradiction.
+* One K6 and one K7: at x the 5 and6 neighbours inside the two cliques must share >=4 because d_A(x)=7 (K6 overlap). Thus the cliques intersect in >=5 vertices. But all K6 vertices are low in A and at most one K7 vertex is low in small A, contradiction.
+* Both K6: their intersection has t>=4 from degree7 at x. Both cliques consist entirely of degree-seven vertices in A, hence their union is itself a clique by the Gallai block theorem. t4 gives K8 impossible, t5 gives K7 all degree-seven impossible in small A. t6 means the pair intersections coincide. Then at x all three member degrees7; common neighbour counts A/B and A/C=5, B/C<=6, triple=5, so union size>=21−5−5−6+5=10, against three precoloured exterior neighbours.
+
+Thus no terminal vertex of any small member belongs to three or more unhit members.
+
+## 3. Complete hitting reduction under an explicit large-overlap exception
+
+Assume every pair of original members sharing seven vertices includes at least one small member (equivalently, every pair of members of order>=30 overlaps in at most6). At terminal stage every overlap is safe. No triple contains a small member by section2. A triple of only large members has all pair overlaps<=6, impossible by the previous overlap-six proof. Therefore memberships are pairwise. Choose inclusion-minimal edge cover in each nontrivial terminal member component. For each selected K6 edge use all6 shared vertices, and for each K7 edge use >=6 degree-eight shared vertices of its small member. These candidate sets are pairwise disjoint; each candidate has union degree9, exactly three already coloured exterior neighbours and no uncoloured exterior neighbour. Within each of its two members it has at most two neighbours outside the overlap. Since each chosen edge has a leaf endpoint and memberships pairwise, candidate conflict degree across classes is <=2. Haxell gives independent reserved-j transversal. There is no adjacency to any isolated terminal member, as before.
+
+Hence OVERLAP_SIX_RESERVED sections1–3 extend verbatim to max overlap seven under this new restricted large-large hypothesis: H three-colourable is excluded; for H four-colourable a reserved class with T_j<n0 suffices, or T_j<2n0−10 with no fully H-supported member in that colouring (q(H)<53 suffices at n0=23). For the latter prehit step, at most one j-closed member since any two have union size>=2n0−7=39>35. For H=K4 these conditions imply every high degree>=39 unless a pair overlaps>=8 or two members of order>=30 share7. The stronger dangerous-family budget in Section4 of the older note does NOT yet transfer: a vertex in a seven-overlap can have four exterior neighbours, so a high j-neighbour does not by itself ensure a non-j choice.
+
+For arbitrary pair overlaps<=7 with no size restriction, section1 still applies, so the **only novel terminal overlap shape is literal K7**, with no shared degree-eight vertex from both members. This isolates a concrete new large-member obstacle. No universal upper-bound closure.
