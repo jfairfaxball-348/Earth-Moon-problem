@@ -1,0 +1,7 @@
+# J13 e43 stronger list flexibility
+
+29 Dec 2026, 02:48 UTC. The classified e43 graph J from ORDER19_NO_K7_REDUCTION is A=K4, B=K3, C=K3, D=K2, w apex; joins A-D,A-w,B-C,B-w,C-D. Any outside vertex of K7-free F has a J-neighbourhood containing no K6. Exact enumeration of all 1728 canonical seven-colour partitions of J (two K6s) gives the minimum number of distinct colours attainable on EVERY K6-free neighbour subset of size6,7,8:
+- size6: 839 sets can be coloured using 3 distinct colours, 777 using 4, 98 using 5; none require 6.
+- size7: 1405 sets can use 4, 297 use 5; none require 6.
+- size8: 746 sets can use4, 498 use5, exactly one requires6 (A union B union {w}, label set 0..7).
+Thus if a single exterior vertex with six or seven J neighbours causes a too-short list, choose the J colouring so it has at least TWO available colours (not merely one); if eight J neighbours choose at least one. This does not choose such a colouring simultaneously for multiple problematic exterior vertices. Independent graph6/networkx computation first gave these counts; standalone bitset j43sets.py reconstructs J from its stated shape and gives the identical exact counts. It can also be extended to simultaneous constraints. Relevant to E87,j43,r4 next J13 branch. No full exclusion claimed.
