@@ -33,3 +33,15 @@ In particular connectors touching only rims give strictly negative weights, no c
 ## Actual remaining unavoidability
 
 Need force a suitable family, enough capacitated connectors and the aggregate sign condition (or a nonzero weighted coefficient without signs) in actual critical graphs. Agent 4's stationary-region packing charges duplicate contacts, but does not automatically guarantee matching slack; degree constraints can distribute contacts on many vertices with only one or two each. The general interface theorem permits connector-connector edges with signed orientation constraints, which may handle those cases. No universal occurrence or 11-color theorem is claimed.
+
+## Aggregate density criterion without first finding a matching
+
+In the bipartite patch/connector setting, assume **every adjacent pair (region,connector) has nonzero aggregate weight**, and each region's weights have common sign. If the total number E of original interface edges (count multiplicity) satisfies
+    E ≥ r + sum_{z∈B}(d_G(z)−10),
+then some nonempty induced subfamily of regions and connectors is reducible. To see this, put demand 1 on each region node, d_G(z)−10 on each connector. Take a minimal nonempty induced subfamily X with E(X)≥sum demands(X). For every Y⊆X the edges incident to Y within X are at least sum demands(Y), because its complement X−Y has strict negative edge surplus if nonempty (and trivial if empty). This is Hall's condition for an orientation with at least the prescribed indegree (match each node's demand slots to distinct incident edges). Orient extra edges into connectors if needed: equivalently choose exactly one incoming edge per region from any such orientation and direct all other interface edges toward connectors. This only increases connector indegrees. Now the preceding capacitated theorem applies to the subfamily, as sign and aggregate weights on retained pairs are unchanged when dropping whole regions and connectors. Valid for any number of degree11 roots.
+
+Specialize to singleton independent original degree11 roots L and an independent set B among the other vertices H0=G−L. Here p=1, sign trivial, and the inequality becomes
+    sum_{z∈B} (10−d_{H0}(z)) ≥ |L|.
+Thus a min counterexample with independent L must have weighted independent number less than |L| in H0 for positive weights 10−d_H0. A further numerical necessary condition follows from weighted Caro–Wei (random smallest-priority independent set):
+    sum_{z:d_H0(z)≤9} (10−d_H0(z))/(d_H0(z)+1) < |L|.
+A root patch may also be a larger free region; then the same weights are 10−d_{G−A}(z) and the demand is the number of disjoint free regions, with the sign/nonzero conditions. This can be useful when collective forced closure substantially reduces degrees of shared exterior connectors. Not an assertion that the density condition is unavoidable.
