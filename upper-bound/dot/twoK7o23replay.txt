@@ -1,11 +1,11 @@
-0 primary FINAL graphs 2091 configs 28643 leaves 15144624 early 14290221 safe 15144624 bad 0 cache 322132 | independent INCOMPLETE at 2000 configs 25148 leaves 14063541 early 9628924 safe 14063541 bad 0 cache 309916
+0 primary FINAL graphs 2091 configs 28643 leaves 15144624 early 14290221 safe 15144624 bad 0 cache 322132 | independent FINAL graphs 2091 configs 28643 leaves 15144624 early 14290221 safe 15144624 bad 0 cache 322132
 1 primary FINAL graphs 9305 configs 68591 leaves 31045902 early 71430204 safe 31045902 bad 0 cache 369452 | independent FINAL graphs 9305 configs 68591 leaves 31045902 early 71430204 safe 31045902 bad 0 cache 369452
-2 primary FINAL graphs 13162 configs 95471 leaves 22153139 early 126767247 safe 22153139 bad 0 cache 279242 | independent INCOMPLETE at 4500 configs 25105 leaves 11889406 early 26664117 safe 11889406 bad 0 cache 219579
+2 primary FINAL graphs 13162 configs 95471 leaves 22153139 early 126767247 safe 22153139 bad 0 cache 279242 | independent FINAL graphs 13162 configs 95471 leaves 22153139 early 126767247 safe 22153139 bad 0 cache 279242
 3 primary FINAL graphs 2972 configs 23439 leaves 1882343 early 31344912 safe 1882343 bad 0 cache 102771 | independent FINAL graphs 2972 configs 23439 leaves 1882343 early 31344912 safe 1882343 bad 0 cache 102771
 4 primary FINAL graphs 129 configs 288 leaves 60 early 600621 safe 60 bad 0 cache 42 | independent FINAL graphs 129 configs 288 leaves 60 early 600621 safe 60 bad 0 cache 42
 5 primary FINAL graphs 14388 configs 49847 leaves 13639236 early 59988333 safe 13639236 bad 0 cache 149324 | independent FINAL graphs 14388 configs 49847 leaves 13639236 early 59988333 safe 13639236 bad 0 cache 149324
 6 primary FINAL graphs 16177 configs 66521 leaves 5682463 early 80913435 safe 5682463 bad 0 cache 88775 | independent FINAL graphs 16177 configs 66521 leaves 5682463 early 80913435 safe 5682463 bad 0 cache 88775
-7 primary FINAL graphs 26519 configs 97733 leaves 8202457 early 108590772 safe 8202457 bad 0 cache 110001 | independent INCOMPLETE at 14100 configs 56709 leaves 5750520 early 62026018 safe 5750520 bad 0 cache 108059
+7 primary FINAL graphs 26519 configs 97733 leaves 8202457 early 108590772 safe 8202457 bad 0 cache 110001 | independent FINAL graphs 26519 configs 97733 leaves 8202457 early 108590772 safe 8202457 bad 0 cache 110001
 8 primary FINAL graphs 2568 configs 7678 leaves 1329341 early 8497874 safe 1329341 bad 0 cache 89116 | independent FINAL graphs 2568 configs 7678 leaves 1329341 early 8497874 safe 1329341 bad 0 cache 89116
 9 primary FINAL graphs 6736 configs 12693 leaves 49690 early 12983152 safe 49690 bad 0 cache 9030 | independent FINAL graphs 6736 configs 12693 leaves 49690 early 12983152 safe 49690 bad 0 cache 9030
 10 primary FINAL graphs 3673 configs 10295 leaves 194136 early 10690535 safe 194136 bad 0 cache 13527 | independent FINAL graphs 3673 configs 10295 leaves 194136 early 10690535 safe 194136 bad 0 cache 13527
@@ -126,4 +126,4 @@
 125 primary FINAL graphs 0 configs 0 leaves 0 early 0 safe 0 bad 0 cache 0 | independent FINAL graphs 0 configs 0 leaves 0 early 0 safe 0 bad 0 cache 0
 126 primary FINAL graphs 0 configs 0 leaves 0 early 0 safe 0 bad 0 cache 0 | independent FINAL graphs 0 configs 0 leaves 0 early 0 safe 0 bad 0 cache 0
 127 primary FINAL graphs 0 configs 0 leaves 0 early 0 safe 0 bad 0 cache 0 | independent FINAL graphs 0 configs 0 leaves 0 early 0 safe 0 bad 0 cache 0
-primary totals {'graphs': 186753, 'configs': 555708, 'leaves': 101286113, 'early': 611339429, 'safe': 101286113, 'bad': 0}; independent completed matching shards 125
+BOTH COMPLETE totals {'graphs': 186753, 'configs': 555708, 'leaves': 101286113, 'early': 611339429, 'safe': 101286113, 'bad': 0}; 128/128 independent exact match
