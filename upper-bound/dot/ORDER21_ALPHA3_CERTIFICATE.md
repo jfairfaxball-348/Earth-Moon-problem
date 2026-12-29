@@ -1,0 +1,28 @@
+# Order21: exact near-triangle-factor exclusion (alpha=3)
+
+29 Dec 2026, 02:19 UTC. **Computer-assisted finite theorem, independently replayed; external review still needed.** An order21 vertex-8-critical graph F with maximum degree8, no K7, and independence number at most3 is impossible. In particular, ORDER21_ALPHA_HIGH_EDGES.md plus this theorem excludes all 82..84 edge cases, and ORDER21_K7_EXCLUSION excludes the K7-containing cases at all edge counts. Only K7-free e80,81 with alpha>=4 remain at order21.
+
+## Partition and finite exhaustion
+
+Let Q be complement F. Since F is vertex-critical with min degree7, Q degrees are 12 or13. Q is K4-free by independence restriction and has no independent7 by the no-K7 hypothesis. For any v, F−v has a seven-colouring, and all classes have size<=3. Twenty vertices therefore partition into six triples and a pair. In Q these are six disjoint triangles B1..B6 and an edge. Adding v to the pair gives a leftover triple R containing an edge. It is not a triangle (otherwise Q has a triangle factor, i.e. F is 7-colourable). Up to symmetry R is either edge plus isolate (kind1), or path of length2 (kind2).
+
+For each original triangle B, encode its three columns as 3-bit incidence masks to R, sorted within the triangle. Each R vertex has at most two neighbours in B (K4-free). Forbid a K4 inside R+B and forbid two disjoint triangles covering R+B, which would extend to a triangle factor by the other five B's. Each type's deficit D_i =2−#neighbours of residual vertex i in B. Since degree_Q(i)>=12, sum of deficits over the six blocks is at most d_R(i) (there are at most12 block incidences). These budget vectors are (1,1,0) for kind1 and (1,2,1) for kind2 under the labelling in code. Sorting types among the six triangles is legitimate since each triangle can be permuted independently and the triangle block order is immaterial. Code q21types.py enumerates 62 and 55 local types (including those exceeding combined budget), 159 and 314 sorted six-type multisets obeying budget. Independently q21cert.py enumerates row masks, canonically sorts columns, checks the two local exclusions using bitset clique tests, and obtains the exact same type lists and multiset lists including order. The 14 kind2 multisets with center deficit zero already give the center degree14, impossible; retain them in primary as a harmless superset, reject directly in certificate.
+
+Each type fixes all edges within original triangles and within/from R. Only the 135 edges among distinct B blocks remain unknown. The necessary Boolean constraints used are:
+1. Every original triangle vertex has degree in [12,13].
+2. No four vertices form K4, and no seven are mutually independent. The latter candidates contain at most one vertex from each B and at most two residual vertices.
+3. For every two of the six original triangles, their nine vertices together with R have no partition into three triangles. Each such partition would extend to a full factor using the four untouched original triangles. Thus each partition gets one clause forbidding all of its variable edges from simultaneously being present (unless already impossible by a fixed nonedge).
+
+No Gallai forests, critical-edge or general chromatic constraints, and no dynamic cuts were needed. The primary q21satrange.py uses PySAT CaDiCaL195 with cardinality encodings. ALL 473 type multiset formulas UNSAT, zero dynamic factor cuts; this includes the 14 residual-degree14 cases. Results q21range_results.jsonl. A weaker min-degree-only relaxation (without degree upper bound) did have three non-factor graphs, each with 15 vertices of degree12 and six of degree15. So the degree upper constraint is meaningful.
+
+The independent q21cert.py uses no PySAT, no imports from any first implementation. It generates the local types as above, uses an elementary unary prefix counter for both degree bounds on signed edge literals, independently enumerates seven-independent candidates and exact covers of each nine-set by possible triangles. The counter uses implications: a prefix reaching j true literals forces its indicator S(i,j), either by the previous prefix or by adding the current true literal. Forbid S(n,capacity+1). The reverse implications are unnecessary: the constraints are satisfiable precisely when the real count respects the capacity (take actual prefix counts as witnesses). The exact-cover clauses enumerate only triangles not containing a fixed nonedge. Each degree14-center case is rejected directly. For ALL other 459 cases, the pinned CaDiCaL 1.7.4 produced UNSAT DRAT, drat-trim returned VERIFIED. The earlier direct-rejection cases had empty clauses; do not interpret their drat-trim status as a failed substantive proof. The final code skips them by explicit fixed-degree arithmetic. Replay hashes of CNF and ASCII DRAT in q21cert_results.txt. No downloaded data, no oracle, no random assumptions.
+
+Reproduction:
+    # q21types.py, q21pair.py, q21satrange.py in same directory
+    python q21satrange.py 1 0 159 2   # PySAT with Cadical195
+    python q21satrange.py 2 0 314 2
+    # independently, after building pinned CaDiCaL and drat-trim at paths
+    # in earlier ORDER19_REGULAR_CERTIFICATE / ORDER20_REGULAR_CERTIFICATE
+    python q21cert.py 1 0 159
+    python q21cert.py 2 0 314
+All 159+314 case indices cover exact lists. The certificate code can shard by start/end. This is finite upper-bound progress, not a universal theorem.
