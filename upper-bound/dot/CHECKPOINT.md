@@ -1,6 +1,14 @@
 # Dot research checkpoint
 
-Last updated 29 Dec 2026, 19:46 UTC. User's sole goal is a rigorous universal upper bound 11 for biplanar graphs. No lower-bound search is requested. All Dot research on `dot/upper-bound-11`; never alter another research agent's branch or main without separate direction. This is a research log, not an assertion that the interval changed.
+Last updated 29 Dec 2026, 19:52 UTC. User's sole goal is a rigorous universal upper bound 11 for biplanar graphs. No lower-bound search is requested. All Dot research on `dot/upper-bound-11`; never alter another research agent's branch or main without separate direction. This is a research log, not an assertion that the interval changed.
+
+## 19:52 further verified advances, Dec 29
+
+**All sparse B9 now excluded** [ORDER23_SPARSE_B9_COMPLETE.md](ORDER23_SPARSE_B9_COMPLETE.md). Order23 E88,h_C6,B9,L7 c_B+c_L13, e_L=c_B+e_B−18≤8, only isolated K4 remains after small-end extension. Hand proof: c_L≤2 protect other comps within P+extra; mixed Q4 preassign; pure partial B row gives separation or allsee≥3; if 2 partial block all extra colours, available common extra tie among triangle-free allsee; if four allsee, weight/degree constraints and total13 force nonadjacent common permitted pair. Exceptional heavy cb13 no rowgood: 6 zero rows, at most3 miss Q (four d≥5 would imply at least14 B edges, exceeds13), no partial implies ≥3 allsee zero; tie nonadjacent zero pair via five palette, if minimal bad U only two rows adjacent all 3 heavy+fixed zero pair, rank constraint forces heavy independent, combine two common heavy colours and complete. Thus all sparse B6, B7, B9 eliminated, sparse B8 only K4. Dense/non-sparse branches unresolved.
+
+**All-order improvement** [FIXED_BOARD_CRITICAL_SUPPORT.md](FIXED_BOARD_CRITICAL_SUPPORT.md): minimum critical-support union guarantees every vertex t in entire Lemma20(d) exchange tree enters SOME critical member on fixed residual R−v+t, even if intermediate states have larger support. Fixed board R−v means no t-member would reduce support. For isolated F or any F with ≤2 slack vertices, entire tree has contact gap k=d_{F−v}(t)∈{0,1,8}; full returns k8 exact by critical-edge support potential, escapes k≤1 and ≥7 outside contacts. More generally crossing return requires 7−s≤k≤s+1 for slack s (hence s≥3), s3 forces k4 and both edge cuts exactly7, all three original boundary edges and all 8 t contacts in new member. For common Θ escape neighbour, ≥7 outside residual vertices original degree6/7 and duplicated Y colour (R7 must ambient12). This gives all-order persistence without assuming a unique critical member or repeatedly attaining lex support optimum.
+
+Next report **20:00 UK**, only scheduled chat/update. Universal9≤χ₂≤12 unchanged.
 
 ## 19:46 further verified advances, Dec 29
 
