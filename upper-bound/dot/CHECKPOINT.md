@@ -1,6 +1,12 @@
 # Dot research checkpoint
 
-Last updated 29 Dec 2026, 19:58 UTC. User's sole goal is a rigorous universal upper bound 11 for biplanar graphs. No lower-bound search is requested. All Dot research on `dot/upper-bound-11`; never alter another research agent's branch or main without separate direction. This is a research log, not an assertion that the interval changed.
+Last updated 29 Dec 2026, 20:02 UTC. User's sole goal is a rigorous universal upper bound 11 for biplanar graphs. No lower-bound search is requested. All Dot research on `dot/upper-bound-11`; never alter another research agent's branch or main without separate direction. This is a research log, not an assertion that the interval changed.
+
+## 20:02 checkpoint after report
+
+[ORDER23_SPARSE_B8_K4_HIGH_C.md](ORDER23_SPARSE_B8_K4_HIGH_C.md) hand closes all ordinary row-good cB11..13 isolated single K4 without an outside isolated triangle (protect small components, five-palette tie or partial unique extra, identical four allsee weight sum contradiction at cb≤13, singleton extra from low label for K3+pendant c3 leaf). Exceptional cB13 heavy isolated K4 INCLUDING outside triangle closed by [b8k4heavy13.cpp](b8k4heavy13.cpp)/alt dual full pattern exact 425 graph shapes×504=214,200 (20,295 infeasible row degree; zero no4/bad). Archive b8k4heavy13.tar.gz.b64 decoded SHA cafa6b816fd60dfdcf0edbe333d0754251b8b56b47c5cb7c979c870fd824e065. Thus isolated single K4 remaining ordinary cB11..13 with outside triangle, all cB≤10; multiblock and double K4.
+
+Exploratory separate isolated double K4 engines b8k4double{,_alt}.cpp clean two graph baseline exact match, then session71800 launched 4+4 shards in /tmp/b8k4double.shard.00..03.{primary,alt}.log. Partial only as of 20:01. Do not use earlier corrupted overlapping tests. Compare finished graph chunks and preserve/relaunch incomplete graph sets. cB14 sP8, cB≤13 unsat P, conservative solo case + joint. Need complete risk search, profile export, full packs. No universality claim. 20:00 report delivered and verified, next 08:00 Dec30, no overnight report.
 
 ## 20:00 report delivered, continued research
 
