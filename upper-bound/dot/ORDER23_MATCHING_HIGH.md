@@ -1,0 +1,54 @@
+# Order23 unique K7: matching-high cases fully excluded in three of four profiles
+
+29 Dec 2026 13:15 UTC. **New restricted analytic and independently verified finite result.** For target order23 E87/88 unknown F with unique K7 C, B is degree-eight exterior, L degree-seven exterior. Exclude all cases where B induces a matching plus isolates, except E87,h_C7 (b6,l10) with high incidence c_B>=8 and certain large low blocks. Universal bound is still12. Conditional on the previously established finite critical graph lemmas, not the BK preprint.
+
+Use c_B+c_L=7+h_C, each colour has <=2 forbidden exterior rows, exterior weights <=5, at most one5. If m=e(B) is a matching, b+l=16, then 2e(L)=15l−128−(7+h_C)+2c_B+2m. In (E,h_C)=(87,6),(87,7),(88,6),(88,7) we have (b,l)=(7,9),(6,10),(9,7),(8,8), respectively. Hence e(L)=c_B−3+m,4+c_B+m,c_B−18+m,c_B−11+m, respectively. Last two bounds imply b9 matching impossible outright, b8 matching has c_B>=7 and e(L)<=7.
+
+## Three-colour palette bound on a matching
+
+Choose three of seven palette colours. Row weight a forbids C(a,3) triples. For a matched pair of rows with weights a>=b and t common forbidden colours, a triple is bad for its proper colouring if an endpoint allows none, or both allow only the same one. Exact number of bad triples for the edge is
+    C(a,3)+C(b,3)−C(t,3)+C(t,2)*(7−a−b+t).
+It increases with t on the feasible range (successive difference t*(7−a−b+t+1)>=0). Thus <=C(a,3)+C(b,2)*(7−a), taking t=b. Sum these bounds over edges and isolated rows. For total weight s<=14, allowing unlimited components (a safe relaxation) and at most one row weight5, maximum union bound for bad triples is
+    s:   0 1 2 3 4  5  6  7  8  9 10 11 12 13 14
+    max: 0 0 0 1 5 10 13 13 22 22 22 23 27 32 35
+Integer dynamic programming on s and count of weight5 rows verifies this elementary table; independent sorted component-multiset recursion in [matching_triple_count.py](matching_triple_count.py) confirms every entry. At s14 equality35 only weights (4,4),(3,3), all remaining zero; to attain 35, both pairs must be fully shared (strict increase of term). Their four and three common forbidden colours disjoint by global two-incidence bound, hence partition palette. This is the sole possible failure of a proper B assignment using <=3 chosen colours. In all other cases at least one palette exists; for s9/10 >=13 palettes exist.
+
+If c_L<=5 and L has no K5 or K6 block, use a three-palette assignment. In a bad exact-list component, K4 leaf has 4 missing colours, at least one must be C-forbidden at all three noncuts (impossible); odd-cycle same. K2 leaf costs >=3 C-incidences, K3 costs >=4. Hence >=2 end blocks cost>=6>c_L. Single K2 or K3 likewise impossible, larger allowed single blocks ruled out by shared C colour. Singleton with empty lists needs c_v>=4 and all its available colours inside the triple. At most one such low vertex; if c_L>=4 then c_B<=10; there are >=13 proper B palettes for c_B9/10, but at most five triples containing this vertex's available colours (two or three). Choose a different one. Consequently if c_B>=9, c_L<=5, no K5/K6, and not the exceptional (4,4),(3,3) pair profile, F extends. The earlier two-palette argument handles 7+h_C−7<=c_B<=8 when no K6.
+
+## Small c_B (<=6) for the target matching profiles
+
+There is a common available colour p on B. For c_B<=6, all target matching profiles have e(L)<=13, so no K6 block. A proper two-colour B assignment with palette {p,q} exists whenever q≠p is not forbidden at both endpoints of a matched edge. We will use q to duplicate an exterior colour at one low vertex.
+
+Any potentially bad nontrivial L component must be a single K2 or a multi-block component whose end blocks are K2/K3 only: K4/K5 and odd cycle uniform end palettes would need a common C-forbidden colour on >=3 noncuts. Single odd cycles and cliques of order>=3 fail by same global column bound (single K3 requires five missing colours and at most two come from B). Every end K2 leaf has c>=4, every end K3 pair of noncuts c>=3 each and shares >=3 C-forbidden colours, because their identical degree-two list misses five colours of which at most two supplied by B. A single K2 costs >=8, and >=2 end blocks also cost>=8. These necessary structural tests are independent of choice of p,q, so at most ONE candidate nontrivial component (c_L<=14). Any potentially bad singleton must have c=5, unique. If both types coexist their disjoint C-incidence cost >=13, hence c_B<=1.
+
+For a candidate with K2 end, pick the noncut v (for single K2 pick one of weight4; at most one weight5). If c_v=4 it has d_B=2. Any forbidden C colour r≠p at v is allowed by at least one of its two B neighbours x, by global <=2 incidence. Set q=r, colour x q and each of the other matched edges with p,q; q cannot be forbidden at both ends because it already occurs at v. Strict slack at v follows. If c_v=5 and d_B=1, its sole B neighbour x cannot forbid all five (unique weight5). If some available C-forbidden r differs from p repair as above. Otherwise x allows only p among these five and has weight4; give x p and choose q≠p avoiding the forbidden set of x's mate, if any, and all colours jointly forbidden at the other matched edges. Remaining total B weight <=2, so this is possible. If candidate has only K3 ends, the noncuts share at least three C-forbidden colours; all are available to every B vertex. Some noncut v has c_v<5 and hence a B neighbour. Choose q among these shared colours different from p and colour that neighbour q; slack follows. If no candidate exists no nontrivial component can fail.
+
+For solitary potentially bad singleton choose any proper pair not equal its two available colours, possible since c_B<=6: at most3 jointly forbidden colours, hence at least3 choices of q with fixed p. If combined candidate and singleton, c_B<=1 gives >=6 common B colours, and in the preceding duplication repairs choose p different from q so the pair is not the singleton's available pair (the exceptional weight4 B neighbour case cannot occur). In all cases both kinds of components extend. Thus c_B<=6 with matching B excluded. This proof relies only on no K6, global incidence bound, and total C-incidences<=14.
+
+## Complete b8 case (E88,h_C7)
+
+Here e(L)<=7, so no K5/K6. c_B>=7. The previous two-palette and new three-palette arguments exclude all except c_B14 and two matched pairs with complementary common forbidden sets of weight4 and3. Then c_L=0. Colour both edges with two distinct allowed colours each; the palettes are disjoint, using four colours total. Remaining B vertices have zero C weight; they are isolates or paired among themselves and can use these four colours freely. Under a proper four-palette assignment the only possible bad L component is a single K4 (all noncut K2/K3/odd cycles have >4 missing colours, K5/K6 impossible, and two K4 blocks require >=12 edges>7). If no K4 done. Otherwise one weight4 matched endpoint has exactly three L neighbours and misses some v of that K4. v has four B neighbours since c_L=0. At least one of them is zero-weight x, as only three or fewer special endpoints see v. Since B is a matching, some other B neighbour y of v is not matched to x. Choose zero-weight x to share y's colour (choose y first if zero-weight), and extend over its mate, also zero-weight. All other zero-weight vertices can be assigned properly. Strict slack at v excludes the sole possible bad K4. Thus entire b8 matching case closed.
+
+## Complete b7 case (E87,h_C6): residual K5 block
+
+Here e(L)<=13, so no K6. Small c_B, two-palette, and three-palette arguments cover all except c_B>=9 and low K5. A K5 requires e(L)>=10, so c_B>=13−m, m=1..3 (independent case already closed). This implies c_L<=3. When c_L=3, necessarily c_B10,m3,e(L)=10, and K5 is an isolated component. Otherwise c_L<=2 prevents any K2/K3 end; there can be at most one K5 block (two need >=20 edges). Thus for any admissible triple, bad component can only be a single K5 V, with all lists identical and exactly the three palette colours missing. Indeed if another missing colour occurred on all five it would have to be C-forbidden on all five, impossible. No bad singleton at c_L<=3.
+
+Two independent exact palette enumerations now suffice. For each m, fix labelled matched edges (0,1),(2,3),... Seven columns are subsets of size<=2 of seven B rows, empty allowed, row weights<=5, at most one5. Enumerate sorted column multiset, c_B=13−m..13. A nonmatched pair x,y is good if some admissible triple admits a proper B assignment with both same colour. In a matching, one first computes each row's possible colours in each admissible triple; the two nonmatched rows have disjoint components, so intersection means simultaneous extension. A universal-good row x (good with every nonmatched y≠x) with w_x+d_B^internal(x)<=3 is forced to see at least one vertex of V because there are only four L vertices outside V. A strong row additionally sees >c_L vertices of V, so at least one has no C incidence. Any low-neighbour palette colour r in V with occurrence count<2 on B must NOT be mandatory (in every admissible triple), else test strong row.
+
+[Primary u23matchtrip.cpp](u23matchtrip.cpp) enumerates column multisets directly and computes feasible row colours by deleting the matched mate's singleton. [Independent u23matchtripalt.cpp](u23matchtripalt.cpp) enumerates rows by prefix groups and explicitly lists all proper assignments to each matched pair in each triple. Exact matching counts:
+| m | c_B | profiles | mandatory remaining-capacity colour profiles |
+|---|---|---:|---:|
+|1|12|1685635|0|
+|1|13|1553944|0|
+|2|11|1250046|0|
+|2|12|1685635|3|
+|2|13|1553944|21|
+|3|10|716674|0|
+|3|11|1250046|0|
+|3|12|1685635|9|
+|3|13|1553944|63|
+Total 12,935,503; zero unavailable-triple or universal-good-row failures, 96 mandatory partial-capacity profiles all have strong row. C++17 g++ -O3, run each executable 1,2,3; all counts exact.
+
+If V has a C-forbidden colour which is not mandatory, select a triple omitting it and the only bad component cannot have exactly palette triple missing. Otherwise if V has C-incidence, the corresponding mandatory colour has remaining capacity on B (column size<2). Take strong row, forcing a neighbour v∈V with c_v=0. When V has no C incidence, ordinary universal-good row likewise forces v with c_v=0. Then v has three B neighbours including x, at least one other y not matched to x. A proper B assignment within an admissible triple with x,y same colour gives strict slack at v, eliminating the sole bad component. Thus b7 matching fully closed.
+
+**Remaining target matching case** E87,h_C7 b6,l10 with c_B>=8 (and appropriate K5/K6 low structure, or exceptional two-heavy-pair triple obstruction). Everything with nonmatching B also remains. No universal claim. Continue with b6 large low blocks or high-exterior paths/triangles and exact fixed-Gallai enumeration.
