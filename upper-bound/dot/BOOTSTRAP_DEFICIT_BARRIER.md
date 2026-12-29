@@ -64,3 +64,15 @@ Finally delta_D=24+2b+E_H−l−delta_P. Substitution and cancellation gives (1)
 ## Scope and next target
 
 The charge is the main new payoff of unbounded bootstrap: it cancels **all** surviving high excess and all shared-edge budget, rather than making a fixed-high or fixed-order assumption. Need prove an appropriate grouping and deletion region D exists in a genuine minimal counterexample. Connectivity in both layers is essential to the strongest form; if it fails, (1) retains an explicit price of six per additional layer component. A possible next approach is to combine many seed roots without multiplying the number of original ports, or prove the terminal low Gallai boundary forces C or l down. No universal occurrence theorem yet. The earlier fixed controls all swallow essentially the whole graph and are calibration, not evidence of global unavoidability by themselves.
+
+## Weighted version: link to globally lightest defect
+
+Use positive weights c_v with normalized load sum_{u in N(v)} c_u/(c_u+c_v)<6, as in [WEIGHTED_DEFECT_DEGREE11.md](WEIGHTED_DEFECT_DEGREE11.md). Define W_R=sum_{uv, u∈D,v∈R} c_v/(c_u+c_v) and I_B=sum_{uv,u∈D,v∈B} c_u/(c_u+c_v). Summing loads over D, internal edges contribute one and B cut edges contribute e_G(D,B)−I_B. Hence 6|D|−e_G(D)>W_R+e_G(D,B)−I_B. Insert this strict bound into the same facial inequality (before multiplying by 2) and combine the upper bound (5):
+
+    W_R < I_B + s_D+s_B − r + c + 3C+6−3q.
+
+If D is connected in both layers, 3q−c≥6 (as above), giving W_R < I_B−r+6+s_D+s_B. This bounds each contacted high's contribution I_h−r(h) by less than 5 irrespective of its degree, rather than d(h)−13. It may strengthen the raw deficit inequality for very high hubs. If D is a weight sublevel set, W_R≥e_G(D,R)/2. No assertion that an activation necessarily forms a sublevel set.
+
+## Fixed-control algebra audit
+
+`probe_deficit_barrier.py` independently checks simplified (3) on every single-pair ordinary threshold closure of the six existing adversarial inputs. For tbA and p78bar, 1056 terminal minimum-degree-11 quotients each, of which 792 each have D connected both layers; smallest computed margin 9 in both. In adv_s11, 1540 low-port terminals, 7 min-degree-11 terminals (all connected in both), min margin25; adv_s17 1522 low-port, 11 min-degree-11 (all connected in both), min margin23; m89c 2244 low-port terminals, no min-degree-11; m89d 2151 low-port, no min-degree-11. Every tested applicable inequality agreed. This checks the algebra on the fixed controls, not the occurrence theorem or arbitrary-order proof.
