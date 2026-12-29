@@ -1,6 +1,6 @@
 # Dense B6: every connected low Gallai forest excluded by full-colour injection
 
-29 Dec 2026 18:20 UTC. **Restricted finite structural theorem.** Target order23 E87,h_C7, unique K7 C, B6,L10 with e_B≥9 and L connected. Impossible for every internal B graph (not merely sparse). New proof by unrestricted injective B palette and at most one tie; no computation. Universal12. Disconnected L remains.
+29 Dec 2026 18:14 UTC. **Restricted finite structural theorem.** Target order23 E87,h_C7, unique K7 C, B6,L10 with e_B≥9 and L connected. Impossible for every internal B graph (not merely sparse). New proof by unrestricted injective B palette and at most one tie; no computation. Universal12. Disconnected L remains.
 
 Here c_B+c_L=14, e_L=4+c_B+e_B, B each degree8 in F, L each degree7. C colour forbidden on at most two exterior rows, individual exterior C weight≤5 and at most one5. L is a Gallai tree, no K7/K8. Its blocks are K2..K6 or odd cycles. Maximum e_L≤22: sum over block increments |block|−1 is9. K6+K5 cannot coexist (increments5+4 consume all, would share a cut vertex of degree≥9), so highest possible sum of block edges is K6+K4+bridge =22. Without K6 highest two K5+bridge =21; without two K5 next K5+K4+K3 =19. Long odd block gives no greater count than corresponding clique bound. Therefore c_B≤18−e_B≤9; B=K6 implies c_B≤3.
 
@@ -34,3 +34,14 @@ Otherwise K6 has ≥3 distinct cut vertices. There are only four vertices outsid
 Thus complete B also impossible with connected L.
 
 **Scope:** all dense B6 e_B≥9 with connected L excluded. This does not exclude disconnected L; next use same injection/identity lemma for simultaneous repair of large components and low exterior components. In particular B=K6 gives c_B≤3, e_L≥19 so disconnected cases highly restricted (K6+K4; K5+K5; K6 plus small clique components or attached small blocks). No universal upper-bound claim.
+
+## Extension to e_B=8: all nonsparse connected B6 profiles
+
+At e_B8 we have c_B≤10. The bad-pair global bound ≤2 still holds (two disjoint bad pairs need14). All K2/K5/K6 end arguments unchanged. For K4 common pure X size4, a bad nonedge xy has dsum≤3. Removing pair leaves ≤6 edges, hence dsum≥2.
+- If isolated endpoint, its three X nonedges cannot all be bad.
+- If dsum2, both degree1 and other four B vertices form K4. At least one missing cross edge from x/y to the two other X vertices has degree sum≥1+3=4, so good.
+- If dsum3, degrees1+2 and other four form diamond (five edges). Let u,v be the other X vertices. If u,v nonadjacent, there are ≥3 nonedges in X (xy,uv, at least one cross), some good. If adjacent, at least one is degree≥3 in diamond. A missing cross to such high vertex is good. A missing cross to lower-degree tip from degree2 endpoint is also good. The only potentially bad cross is thus from degree1 endpoint x to a degree2 tip. If all cross missing edges are of this form, y adjacent both u,v, x adjacent the high one, so the tip's full degree≥3 (edge from y), making x-tip good too. Hence K4 end repair.
+
+For pure-B K3/odd end X size5, if X has ≥3 nonedges good; with one nonedge or two disjoint good as earlier. With two missing edges sharing a centre, both bad forces centre weight≥4, tips≥3, so c_B=10, centre degree2 and tips degree3 exactly (they already have ≥2 L neighbours, d_B+c≤6). X induces eight edges, all B edges; sixth B vertex isolated. In this sole obstruction all three bad-pair vertices have D_L=2, both L neighbours already used by the chosen two noncuts. It cannot occur at a long odd end (≥4 noncuts), nor can a second K3 end have the same obstruction: every bad nonedge is one of these two, so that end would also have all three rows in its X, but their D_L exhausted. Pure-C K3 end impossible simultaneously, c_L=4. Therefore if one end of L is an exceptional pure-B K3, another end is repairable. With no exceptional pure-B K3, at most one pure-C K3 as before. Thus all connected L with e_B8 excluded.
+
+Every nonsparse B6 graph has e_B≥8: a component with e−v≥3 needs ≥5 vertices (K4 max6 edges gives excess2), hence ≥8 edges. Combined with all sparse B6 theorem, **ALL B6 target profiles with connected L are now excluded**, regardless of internal B topology. Disconnected L remains; only nonsparse B6 shapes need attention.
