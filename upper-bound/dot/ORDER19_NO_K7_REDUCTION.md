@@ -1,0 +1,55 @@
+# Order nineteen: reduction of the K7-free cases
+
+29 December 2026, 01:10 UTC. **Partial reduction, not an order-19 exclusion.** Treats K7-free graphs, not the K7-containing search (separate Hall pruned generation). Hand proof plus a small exact classification of 7-critical subgraphs. No BK9 or biplanarity assumption needed. The known order bound from ORDER_18_EXCLUSION remains n≥19 until both remaining alternatives are excluded.
+
+## 1. A small 7-critical classification at order 13
+
+A 7-critical J of order 13, max degree≤8 and e(J)∈{42,43} contains K6. To see this assume no K6. If α(J)≤2 the complement is triangle-free and its neighbour sets have ≤5 vertices (cliques of J), hence d_J≥7, contrary to e(J)≤43. Otherwise remove an independent triple U. J−U contains a 6-critical subgraph L with ≤10 vertices, necessarily a join by Gallai unless complete K6. Decompose into join-indecomposable critical factors. If none is complete, total chromatic number six means two noncomplete 3-critical factors; each has order≥5 and |L|≤10, hence C5∨C5 with 35 edges, too many (U has ≥18 incident edges). If a complete factor exists, L has a universal vertex and order≤9; excess order over six is at most three. Exactly one noncomplete factor (each excess≥2); if excess=2 it is C5 by join indecomposability and Gallai, giving K3∨C5 of order 8 and 23 edges. If excess=3 the noncomplete factor has chromatic number≤4 by Gallai; cannot be 3-critical of order six, so it is 4-critical of order seven, giving K2∨(4-critical on seven), order 9, at least 26 edges by original KY bound for 4-critical graphs. In the order-8 case J−L has five vertices including U, at most seven internal edges and sum degrees≥30, so e(J)≥23+30−7=46. In the order-9 case the four exterior vertices include U, at most three internal edges and degree sum≥24, giving e(J)≥26+24−3=47. Contradiction.
+
+We can therefore classify J with a fixed K6, using an analogous exact Hall capacity/row enumeration (now six rows of size one to three, seven complement vertices). Let Q be the complement of the remaining 7-vertex induced graph, q its edges, and e=e(J) in {42,43}. Each residual vertex has missing-clique capacity c_i=d_Q(i)+j_i, j_i=d_J(i)−6∈{0,1,2}. Then total Csum=e−36+q and sum j_i=e−36−q. Each c_i≤5 (else creates K7), and 6≤Csum≤18. Thus Q has d_max≤5, q≤12 (safe inclusive range). The graph of vertices with j_i=0 must be a Gallai forest on the residual part. For a six-part colouring of seven vertices use one Q pair and five singletons. Hall obstruction requires one part of capacity≥6, two parts each≥5 and Csum≥11, or three parts each≥4 and Csum≥14 (four rows each use three cells, remaining two at least one). More than three parts cannot be met by a single row. Reject profiles with a Hall-safe partition; enumerate every remaining sorted multiset of six nonempty row masks of size≤3 respecting c_i; test exact 6-colouring with fixed clique, K7, and edge-criticality (each edge deletion must allow six colours; for a clique edge deletion its endpoints must share a colour leaving one colour unused on the clique).
+
+[j13_enum.cpp](j13_enum.cpp) replay results:
+
+    graphs=747 profiles=5566 gallai_bad=2657 hall_safe=2031
+    survivors=878 attachments=19795 colorable=15707 K7=3948
+    notcritical=137 critical=3
+
+After nauty shortg removes isomorphic copies, there are precisely the two graph6 graphs:
+
+    L~?GW^o{G^`~~o   e=42
+    L~?G^{MBg\}F{N   e=43
+
+This agrees exactly with the two non-Ore cases in the repository's earlier [cores-13.g6](../../validation/lower-bound/m1-below-19/one-missing-edge/cores-13.g6), which used a different general attachment search. Replay:
+
+    g++ -O3 -std=c++17 j13_enum.cpp -o /tmp/j13_enum
+    geng -q -D5 7 0:12 | /tmp/j13_enum > /tmp/j13_all.g6
+    shortg -q /tmp/j13_all.g6 /tmp/j13_unique.g6
+
+The e42 graph has concrete shape: two outer K4s A={0,1,2,3}, B={4,5,6,7}; middle K4 P∪R with P={8,9}, R={10,11}; join A to P, B to R, and apex w=12 to A∪B. No other edges. The apex has degree eight, middle vertices degree seven, outer vertices degree six. The graph6 was decoded and verified against these edge sets.
+
+## 2. Reduction when F has no K7 and e≤75
+
+Suppose F is edge- and vertex-8-critical on 19 vertices, max degree≤8, no K7 (also no K8), 72≤e≤76 by the non-Ore KY bound. Choose an independent triple T as follows:
+
+- e=72 or 73: choose a degree-eight vertex v (there are at least 11), which has ten non-neighbours; they cannot form a K7, so choose any nonadjacent pair among them. Then T has degree sum≥22.
+- e=74: there are 15 degree-eight vertices and four degree-seven vertices. A degree-seven vertex v has ≥8 degree-eight non-neighbours, not a clique; choose two nonadjacent ones. Degree sum≥23.
+- e=75: the degree-eight set has order 17. If it has no independent triple, its complement is triangle-free with neighbourhoods of size≤6, as no K7 exists. But its minimum complement degree≥16−8=8, contradiction. Thus T consists of degree-eight vertices and degree sum=24.
+- e=76: every vertex has degree eight; any independent triple (exists by vertex-criticality) works.
+
+Let J be an edge- and vertex-7-critical subgraph of F−T. Then |J|≤16. Use e(J) bounds, maxdegree8 slack, and exterior min degree7.
+
+* |J|=16: not 7-Ore, so e(J)≥ceil((40*16−16)/12)=52. Adding T's incident edges excludes e≤75 using the chosen triple. For e76 it forces e(J)=52, and all its vertices are saturated in F, with F[J]=J.
+* |J|=15: e(J)≥49, exterior four vertices include independent triple T and have ≤3 edges, requiring ≥22 cross edges. This already forces e(F)≥49+28−3=74. For e74 or above, T has ≥2 degree-eight vertices, so cross≥24 > slack 120−98=22.
+* |J|=14: exterior five vertices contain T and have ≤7 edges, so ≥35−14=21 cross edges; e(J)≥46 gives slack≤20. Impossible.
+* |J|=13: exterior six vertices contain T and have ≤12 internal edges. Cross≥42−24=18, and e(J)≥41, with slack≤104−2e(J), so e(J)≤43. The chosen T contains at least one degree-eight vertex, strengthening cross≥19; e(J)=43 impossible.
+  - e(J)=41 is a 7-Ore graph, balanced 3+3 split by max degree eight. Endpoints x,y saturated. Exterior has e≥10 (cross≤22). F[J] can have at most one additional edge (cross≥19), and none incident with x or y. The two other cliques of the Ore graph have sizes 5 and 6; extra edges can only go between them. 7-colour J with x,y sharing p: colour the K6 with other six colours; colour the K5 with five distinct colours among six avoiding at most one forbidden incidence. Give T colour p. Let U be the other three exterior vertices. S=F−J differs from K3∨I3 with T independent by at most two missing edges. For u∈U its list of non-p colours avoiding J neighbours has length at least d_U(u)+d_T(u)−2 = d_U(u)+1−r(u), where r counts missing edges to T. If no T-U edges missing, greedy. If one vertex loses two T-edges, U is K3, lists≥1,3,3; if two each lose one, U is K3 with lists≥2,2,3. Hall colours both. If exactly one T-edge missing, U has at most one missing internal edge, the special vertex has list≥1 and can be coloured first, then the others greedily (each has list≥d_U+1). These exhaust at most two missing edges and colour U without p. Contradiction.
+  - e(J)=42: cross≤20 and exterior degree sum≥43 forces e(F−J)=12, full K3∨I3, and no extra F[J] edge (slack would drop to 18). At most two of six exterior vertices are degree eight, so at least one of the U3 clique vertices is degree seven. By the classification above J has the explicit two-outer-K4 shape. Colour the apex w with p and the middle K4 with four distinct colours including p. Colour each outer K4 with four colours avoiding p and its associated middle pair (at least four available). Only w and one middle vertex m have p. The apex is saturated, m has at most one outside neighbour. All T can take p except possibly one t* adjacent to m. The three U vertices have at least 3 available non-p colours each (at most three J neighbours), and at least one has ≥4 (degree seven, at most two J neighbours). If no t*, colour U by Hall. If t* exists, it has at most five J neighbours and hence ≥1 non-p colour; the four vertices U∪{t*} form a clique with list sizes ≥3,3,4,1, satisfying Hall. Thus F is 7-colourable. Contradiction.
+* |J|≤12: by the join argument J=K4∨C5, apexes saturated, exterior R has ten vertices. If R is 6-colourable, use earlier two-old-colour extension. Otherwise a 7-critical J' in R of order≤10 must be K4∨C5 by the same join argument. F induces J'; apexes saturated. Two disjoint such joins cover 18 of the 19 vertices. Colour their cycles with disjoint triples of colours among seven and apexes in their complementary four-colour palettes. The single remaining vertex z is adjacent to no apex (all saturated) so it can take the unused seventh colour of the cycle palettes. This colours F.
+
+Therefore, conditional on the small J classification just reproduced, **every 8-critical graph of order 19 and maximum degree≤8 with no K7 must be 8-regular, and deleting ANY independent triple leaves a spanning 7-critical graph of order 16 with 52 edges**. Indeed for e=76 all independent triples meet the same conditions used above, and only the J16 case remains. In particular F is claw-free: a centre adjacent to an independent triple would have degree five in F−T, impossible for a 7-critical graph of minimum degree six. Furthermore α(F)=3, since an independent four-set could delete a triple leaving an independent vertex whose colour is not directly an issue but the J16 restriction can be strengthened as follows: if α≥4, delete an independent four-set and choose J7-critical of order≤15. For J15 exterior four independent implies cross≥32>22; J14 exterior five including four independent ⇒ e_out≤4, cross≥40−8=32>20; J13 exterior six includes independent four ⇒ e_out≤9, cross≥48−18=30>22; J≤12 handled by the two-join extension as above. Thus α=3.
+
+## 3. Next
+
+In the remaining no-K7 case the complement is 10-regular on 19 vertices, K4-free (α(F)=3) and has no induced triangle plus isolated vertex (F claw-free). Relative to any triangle in the complement, every external vertex sees one or two triangle vertices; exactly eight are of each kind by degree count. Pair the type of vertices adjacent only to i with those adjacent to the opposite pair jk. Their sizes are equal (each triangle vertex has eight external neighbours). Moreover the two opposite types are completely joined in the complement: otherwise the single-type vertex would be a claw centre in F with leaves the two triangle vertices it sees in F and an opposite-double-type vertex. This is a concrete constrained regular graph problem, potentially suitable for SAT or a structural triangle-packing argument, not yet excluded. The other remaining order-19 possibility is K7-containing F, for which pruned Hall generation is running separately.
+
+Sources: Gallai, Kostochka–Yancey Theorem 6 [arXiv:1408.0846](https://arxiv.org/abs/1408.0846), existing finite J13 lists and independent restricted replay here. No novelty claim and no universal upper-bound closure.
