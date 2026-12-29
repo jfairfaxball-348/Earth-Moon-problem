@@ -28,3 +28,19 @@ If the layers are edge-disjoint, distinct nontrivial T-components in each layer 
 ## Next structural obligation
 
 Use the global reachable-region triangle barrier together with the deficit/occupied-face charge from [BOOTSTRAP_DEFICIT_BARRIER.md](BOOTSTRAP_DEFICIT_BARRIER.md), and actual Kempe information to control high witnesses. Unlike the bootstrap D-set, S is a set of possible vacancies (not a set greedily deleted and simultaneously uncolored). The constraint is on a reachable low vertex's *outside* neighbors, so the direction of triangles in the charge is reversed; do not conflate the reductions. No universal eleven-color theorem yet.
+
+## Singleton-only closure as an actual list-critical region
+
+For this section use singleton vacancy shifts only (no Kempe swaps changing the colors outside S). Every vertex in T keeps its initial color, since it never becomes the vacancy. Let J=G[S], and for v∈S let L(v) be the eleven colors excluding those on its fixed T-neighbors. Every reachable vacancy state at v gives a proper L-coloring of J−v. J itself is not L-colorable, or the fixed exterior would color G. Thus J is **vertex-minimal non-L-colorable for these fixed lists**, not merely a set of reachable roots.
+
+Write t_v=d_T(v), c_v=number of distinct fixed colors on T-neighbors, and
+    epsilon_v = d_J(v)−|L(v)| = d_G(v)−11−(t_v−c_v) ≥0.
+At a vacancy state, all colors of L(v) occur among its J-neighbors. If w_v counts J-neighbors whose colors are forbidden by the exterior, the number of blocked moves along J-edges is ≤2 epsilon_v−w_v: a repeated allowed color appearing m≥2 times contributes m blocked moves and m−1 excess, while each forbidden-color occurrence contributes one of each. In particular all J-edges from v are always available iff epsilon_v=0.
+
+Standard degree-choosability implies the subgraph induced by the tight vertices {v:epsilon_v=0} is a Gallai forest (delete any non-Gallai block, color its proper complement from the lists, and restore with enough residual colors). For original degree 11, t=0 and epsilon=0. For original degree12:
+* t=0: epsilon=1, two same-color blocked J-neighbors;
+* t=1: epsilon=1, one forbidden-color J-neighbor and all J-neighbors mutually distinct in color. Exactly one J-edge blocked;
+* t=2: its two exterior neighbors must share a color, epsilon=0, all J-neighbor colors are the ten allowed colors exactly once.
+Thus the boundary vertices with exactly two exterior neighbors join all original degree11 vertices in a genuine Gallai forest.
+
+If m(v) is the number of reachable singleton states with vacancy v in this finite connected state component, each original J-edge gives a partial bijection between the two fibers (shift and its reverse). For tight v, every state has a shift along each J-edge, hence m(v)≤m(u) for every neighbor u, with equality on tight-tight edges. The reachable region has frozen exterior, and state counts cannot be replaced by uniform vertex counts without proving additional balance. This may be useful for a charge on the state graph itself.
