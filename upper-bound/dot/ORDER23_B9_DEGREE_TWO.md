@@ -1,6 +1,6 @@
 # Order23 E88,h_C6: degree-two high exterior excluded via four-palette lemma
 
-29 Dec 2026, 13:17 UTC. **New restricted finite/analytic theorem:** in unique-K7 order23 E88,h_C6 profile (b9 high exterior vertices, l7 low exterior), induced F[B] must have maximum degree >=3. Supersedes only-matching exclusion of that profile. No all-order proof.
+29 Dec 2026, 13:16 UTC. **New restricted finite/analytic theorem:** in unique-K7 order23 E88,h_C6 profile (b9 high exterior vertices, l7 low exterior), induced F[B] must have maximum degree >=3. Supersedes only-matching exclusion of that profile. No all-order proof.
 
 Let B graph have maximum degree<=2. A four-colour subset P is row-good if every B vertex forbids at most two of its colours, hence has list size>=2. Any component of maxdegree2 is path or cycle. Paths and even cycles extend by degree-list colouring. An odd cycle could fail only if all its lists identical to same two-element set; then each of the other two palette colours would be forbidden at >=3 vertices, impossible by global incidence bound. Thus every row-good P permits a proper B list-colouring (no assumptions on actual path/cycle pattern).
 
