@@ -6,7 +6,7 @@
 [sparse_B_shapes.cpp](sparse_B_shapes.cpp) enumerates all nonisomorphic B graphs for b6..9 whose connected components have cyclomatic number <=3, using canonical code minimizing over all vertex permutations within degree blocks. Two independent exhaustive connected-generation constructions:
 - default: generate all trees by attaching a leaf to every smaller tree; for each next cycle rank add a missing edge to a connected graph of previous rank (every connected rank>0 graph has a nonbridge edge whose deletion reduces rank by1);
 - argument `vertex`: add a vertex with a nonempty set of incident edges to any smaller connected graph, keeping rank<=3. Every connected graph has a noncut vertex and removal cannot increase rank.
-Combine each connected atlas by all multisets of components with desired total vertices. Both runs produce identical sorted codes, SHA256 `9cc9013f0279f0e63ad722c65d6e9eb1edd34be323f7ceace6757f7050b90d81`. All counts b6/7/8/9 =100/349/1308/4942, respectively 81/320/1266/4881 with Δ>=3 (counts from differencing known degree-two shapes, b9 count can independently verify). b6 higher-degree by edges3..8 counts1,4,11,19,24,22. b9 higher-degree by edges11/12/13 counts2116,10,4. Run:
+Combine each connected atlas by all multisets of components with desired total vertices. Both runs produce identical sorted codes, SHA256 `9cc9013f0279f0e63ad722c65d6e9eb1edd34be323f7ceace6757f7050b90d81`. All counts b6/7/8/9 =100/349/1308/4942, respectively 81/320/1262/4872 with Δ>=3 (degree-two counts19/29/46/70, verified by decoding every graph). b6 higher-degree by edges3..8 counts1,4,11,19,24,22. b9 higher-degree by edges11/12/13 counts2116,10,4. Run:
 ```
 g++ -O3 -std=c++17 sparse_B_shapes.cpp -o sparse_B_shapes
 ./sparse_B_shapes > shapes-edge.txt
