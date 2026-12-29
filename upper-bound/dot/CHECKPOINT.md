@@ -1,6 +1,14 @@
 # Dot research checkpoint
 
-Last updated 29 Dec 2026, 19:56 UTC. User's sole goal is a rigorous universal upper bound 11 for biplanar graphs. No lower-bound search is requested. All Dot research on `dot/upper-bound-11`; never alter another research agent's branch or main without separate direction. This is a research log, not an assertion that the interval changed.
+Last updated 29 Dec 2026, 19:58 UTC. User's sole goal is a rigorous universal upper bound 11 for biplanar graphs. No lower-bound search is requested. All Dot research on `dot/upper-bound-11`; never alter another research agent's branch or main without separate direction. This is a research log, not an assertion that the interval changed.
+
+## 20:00 report delivered, continued research
+
+Report automation for 20:00 UK Dec29 triggered and verified message delivered at 19:57:43 UTC, message Sentinel_4ea892ce08b481918054f0ece617cc20. Do NOT duplicate. Next report 08:00 UK Dec30 (no 02:00). Continued hourly research as scheduled.
+
+New all-order [NEAR_OPTIMAL_RESIDUAL_WINDOW.md](NEAR_OPTIMAL_RESIDUAL_WINDOW.md): retain Δ≤8 and high-degree unique-neighbour clique charge for all residuals within six edges of optimum E0. Unique-low exchange of intrinsic F7 costs≤1, F8≤0. Define S_t minimum union critical-support size in t-edge window; if S_t=S_{t+1}, EVERY unique exchange from support member at t≤5 (including cost-one F7) forces new member containing incoming row. Otherwise one such failure forces strict S_t decrease. No general plateau, no assertion full exchange-tree characterization near-optimal. Useful strategy for handling d_R9 nonexchangeable unique F7.
+
+Next hourly cycle start: all sparse B6/B7/B9 closed, B8 only K4, pure isolated single K4 closed. For pure multiblock K4 with cb14 an actual proper ≤4 palette repairs any small end; only saturated uncolourable core (all C columns on four outer rows) needs 5-colour small-end repair. For cB<14, single K4 and separate small comps, or connected/double K4 remain. Can adapt b7sparsek4double_fast/alt for B8 N8 L8, separate Q4+Q4 e_L12 -> cb+eB23, connected shared-cut Q4+Q4+singleton e_L12 -> cb+eB23 (3+3 noncuts, singleton independent mask), bridge joined Q4+Q4 e_L13 -> sum24 (3+3 noncuts, SAMEcomponent both must fail); shared cut plus leaf small end automatically repair when c_L≤1, cL2 protect one C colour. For cb14 all P supports2, need distinguish NO4, use full profile exporter & joint actual palette packs. For all-order pursue near-optimal residual cost moves and low-slack fixed-board constraints rather than exclusively finite enumeration. Universal interval9..12.
 
 ## 19:56 checkpoint before 20:00 report
 
