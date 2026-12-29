@@ -1,0 +1,25 @@
+# Order23: three disjoint K7s reducible
+
+29 Dec 2026, 03:46 UTC. **Hand result.** Any vertex-8-critical graph F with max degree8 and three disjoint K7s on order23 is impossible. From disjoint-K7 lemma (now through30), this excludes three-K7 branch at order23. One/two K7 and no-K7 branches remain.
+
+Let three cliques P,Q,R, leftover vertices x,y. We will give x colour p and y colour q, distinct regardless their adjacency, and choose in each clique a p representative missing x and a q representative missing y, the two distinct, with no equal-colour adjacencies between cliques. Each candidate set for either colour has size>=2 by no overlapping K7; total across three cliques >=13 (x,y degree<=8). Each clique vertex has <=2 exterior neighbours.
+
+## 1. Simultaneous p and q representatives
+A p transversal alone always exists: sort candidate sizes a<=b<=c; b>=3 (otherwise x sees >=10), c>=5 (total>=13); greedy avoids at most2 then4 cross neighbours. For q after removing chosen p representatives, each class nonempty (initial >=2), total>=10. Conflict graph across q classes maximum degree2. A Graf-Haxell no-transversal witness on all three parts could dominate at most 4*2=8 pairs; impossible. Single part nonempty. Two-part witness requires no independent choice between those two classes, i.e. complete bipartite cross adjacency, hence sizes<=2. If one size1 then original y-missing candidate size<=2, and other original size<=3, giving y>=5+4=9 neighbours impossible. Both remaining sizes2 must have originally size3 each (an original size2 similarly costs5+4), requiring y exactly4 neighbours in each of these two cliques and none in third. In particular there is at most one pair of cliques where two-part failure can occur.
+
+In those possible two cliques A,B, let their original y-missing three-sets be A_q,B_q. A K2,2 cross trap on two vertices of each is necessary for failure. Such trap unique if present (each participating vertex uses both exterior edges to other two trap vertices, so no overlap with another trap; 3+3 too small for disjoint traps). All four trap vertices miss x as well as y, and have no edges outside their own clique except their two trap neighbours. Failure would occur only if p selection removes the third vertex outside trap from both A_q and B_q.
+
+Choose p transversal avoiding this: take a p-available vertex u outside trap in A or B which misses some p-available vertex z of third clique. Such pair exists. Writing A',B' for p candidates in A/B minus their two trap vertices, C_p for p candidates in third, we have |A'|+|B'|+|C_p|>=9 since full p total>=13. Thus A'∪B' nonempty (C_p<=7). If every vertex of A'∪B' adjacent all of C_p, each has exterior degree<=2 so |C_p|<=2, and each C_p vertex exterior degree<=2 gives |A'|+|B'|<=2, contradiction. Choose u,z nonadjacent and a trap vertex in opposite clique of u (p-available and all its exterior edges only to opposite trap vertices, so misses u,z). These three p representatives independent; removes a trap vertex so prevents unique two-part q failure. If no trap, use any original p transversal. Hence q transversal exists after p. All six representatives meet requirements.
+
+## 2. Colour remaining five vertices in each clique
+Total edges from x,y to three cliques >=12 (each degree>=7, possible one x-y edge). Total clique exterior incidence <=42; hence <=15 interclique edges, sum of their incidence over three cliques<=30. Some clique C has <=10 interclique incidences. Choose C last, others A then B. Each clique now has p,q assigned, and five other colours remaining. In A/B call an uncoloured vertex heavy if it has two neighbours in C; such vertex has NO other exterior neighbours. Let a,b be heavy counts in A,B. Since C has <=10 interclique incidences, 2(a+b)<=10 so a+b<=5.
+
+Colour A's five uncoloured vertices distinctly with five colours (p/q reps already excluded elsewhere; no non-p/q neighbour precoloured). In B require any heavy row to use colour not assigned to heavy A vertices. Its basic palette is all five (heavy B has no A neighbours), so list of size5−a>=b. Each nonheavy B row has basic list>=3, and contains every heavy-A colour (heavy A has no B neighbours). Hall B:
+- subset only heavy B: union size5−a>=b;
+- subset mixed: union has all5 (heavy B contributes all nonheavy-A colours; nonheavy B all heavy-A colours);
+- subset only nonheavy B: lists>=3, every colour forbidden on<=2 rows by its A vertex's exterior degree, so union all5 for >=3 rows, Hall.
+Thus properly colour B without matching heavy colours across A,B.
+
+For C remaining five rows, each list>=3 from five colours. Each colour appears on A and B vertices with total <=3 C neighbours because they cannot both be heavy. So any set of four or five C rows has full five-colour union; Hall gives colouring. Representatives avoid x/y colours and same-colour cross adjacency by construction. F now 7-colourable, contradiction.
+
+This argument uses no finite enumeration and no BK9. It exploits exactly two leftover vertices and three seven-cliques, not an all-order exclusion.
