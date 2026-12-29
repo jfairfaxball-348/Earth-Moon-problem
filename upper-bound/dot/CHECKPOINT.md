@@ -1,6 +1,14 @@
 # Dot research checkpoint
 
-Last updated 29 Dec 2026, 19:37 UTC. User's sole goal is a rigorous universal upper bound 11 for biplanar graphs. No lower-bound search is requested. All Dot research on `dot/upper-bound-11`; never alter another research agent's branch or main without separate direction. This is a research log, not an assertion that the interval changed.
+Last updated 29 Dec 2026, 19:46 UTC. User's sole goal is a rigorous universal upper bound 11 for biplanar graphs. No lower-bound search is requested. All Dot research on `dot/upper-bound-11`; never alter another research agent's branch or main without separate direction. This is a research log, not an assertion that the interval changed.
+
+## 19:46 further verified advances, Dec 29
+
+**All sparse B8 K5 and K6 branches now excluded** [ORDER23_SPARSE_B8_K5_COMPLETE.md](ORDER23_SPARSE_B8_K5_COMPLETE.md). Saturated rowgood/possibly uncolourable P hand proof [ORDER23_SPARSE_B8_K5_SATURATED.md](ORDER23_SPARSE_B8_K5_SATURATED.md): full contact/nonedge repair using five-core distinct colours and 3 noncore zero rows; covers isolated Q5 and multiblock (K5 end four noncuts, or internal with two small ends). Triangle beside isolated K5: eB10/11/12, 495 shapes, 8,706,187 P profiles dual exact, 72 rainbow risk flags+137 no4; 705,023 full incidence profiles dual exact, 4,715 final pure residual jobs, zero after exact Q5-first and triangle-first multiset packs based on different actual proper assignments. No-rowgood heavy branch independently 2298 graph/cB pairs with 3,589,488 full profiles (677,871 infeasible degree, remaining all no4=0, bad=0). Archive b8k5_complete.b64.aa..ac decoded SHA256 acad57c948a9757d3e8f4226bd6bfc6ad41316df0f68df08310d67bdf97981fd. B8 now only K4-containing among sparse B, B9 K4 high-e_B, nonsparse cases remain. Source and logs committed.
+
+**All-order** [CRITICAL_SUPPORT_OPTIMALITY.md](CRITICAL_SUPPORT_OPTIMALITY.md): refine optimum four-set residual by minimum union of all induced 8-critical member vertices, then union of their edges. Every equal-objective exchange out of a critical-support vertex v MUST introduce u into a NEW induced critical member, even if R−v contains unrelated critical members. Isolated critical component return/escape now does not require other components 7-colourable. On return, new members cannot cross old F−v plus u by 2-connectivity; minimal support edges forces full-contact (k9 for F8, k8 for F7). If also minimum member order across the lex optimum, full replacement retains objective and persistence. General overlapping members still open. Combined with prior unique-neighbour charge, useful all-order obstacle to arbitrary R.
+
+Next scheduled chat report **20:00 UK**, no 02:00. Universal 9≤χ₂≤12 unchanged.
 
 ## 19:37 checkpoint, Dec 29
 
