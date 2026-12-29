@@ -1,0 +1,21 @@
+# Connected K5+K4 sparse B7 without small end, completely excluded
+
+29 Dec 2026 18:56 UTC. Target E87,h_C6,B7,L9, every B component e−v≤2. A K5 and K4 occur in same connected L component with no small end. Either share cutoff vertex (component8, outside one singleton e_L16), or are joined by bridge (component9 e_L17); attaching extra leaf is earlier small-end proof. Hence c_B+e_B=19/20, c_B≥10,c_L≤3. **Entire connected mixed case eliminated, hence every sparse B7 K5-containing configuration now closed**, including separate result ORDER23_SPARSE_B7_K45_DISJOINT_PARTIAL. Universal12.
+
+## Ordinary unsaturated P4
+Under persistent degree-list obstruction, four K5 noncuts must have same rainbow forbidden triple under every proper B P4 assignment; three K4 noncuts each need rainbow forbidden quadruple under all assignments. C outside P cannot occur in either witness group due cap2. Combined pack of 4 triple types plus 3 quadruple types, capacity exact degrees and extra full C incidence c_B−sP, pair/triangle/clique caps per block. 
+[b7sparsek45samefast.cpp](b7sparsek45samefast.cpp) and [b7sparsek45samefast_alt.cpp](b7sparsek45samefast_alt.cpp) independent sorted columns/forward actual colouring and K4-first packing vs row prefix/reverse assignment, K5-first multiset + K4 pack, exact DP. Incremental refinement after each proper assignment, drop any K4 types with duplicate and any K5 class unable to pack 4, stop soundly if either side empty. Only shapes e_B≥6 needed (cb≤13). Both **301 shapes ×18,089 unsat P profiles =5,444,789**,10,372 raw profiles surviving necessary independent-side refinement, all per-shape final flags match. Exactly four combined residual flags on same B graph code1426544,e_B9:
+```
+cb10 cols 1 6 6 33
+cb11 cols 1 6 6 33
+cb10 cols 1 24 24 65
+cb11 cols 1 24 24 65
+```
+Each sP=7, with support degrees1,2,2,2, the singleton support row also touches one double, the other double duplicated. Choose unsaturated row-good P4 protecting any outside singleton by general small-component palette proof (if singleton C≤2 automatic). For every nonrisk P some proper B assignment repairs large comp with singleton protected.
+
+If selected P is risk, outside three C columns have total B incidence3/4 (cb10/11). At least one outside column of support size≤1 (at cb10 at least TWO, since total3 across3). Swap it into P, removing one of current double columns. If its row is saturated in P, it has at least one double column there, remove that one; otherwise remove any double. Result remains row-good, and sP≤6, hence no listed risk. At cb11 there is no outside singleton, done. At cb10 there are at least two distinct such candidate palettes (use different incoming columns). The singleton can be bad under four B colours only if c=3 and its four-element full C-allowed set equals P. At most ONE of two distinct palettes fails this, so choose other. Thus all ordinary residuals closed by swap.
+
+## Exceptional no-row-good cb13,cL0
+Both ends have pure B neighbour sets size3 (K5 four noncuts) or4 (K4 three noncuts). At most two bad-available pairs in B (disjoint bad pairs would need c_B≥14, triangle violates allowed sizes, star degree>2 violates cap2); B sparse at most9 edges, so ≥12 nonedges, ≥10 good. If either end nonuniform, tie any good nonedge avoiding at most one dangerous pair that could make its differing types equal; prescribe common colour and assign remaining five B rows injectively (Hall). If both uniform, common sets X3,Y4 each not clique (noncuts+common clique second K7). Any row in X∩Y sees all seven noncuts, thus w+d_B≤1, hence cannot be endpoint of bad pair within either (other X row weight≤4, Y≤5). If both common sets lacked good nonedge, choose one bad nonedge in each; both contained outside their intersection, so disjoint, contradiction. Tie good pair inside one end, gives slack. Any outside pure singleton sees ≤6 distinct B colours, so extends. (The same argument also handles ordinary cL0.)
+
+All connected mixed larger-end configurations excluded. Separate mixed hand proof previously updated to complete all c_L. Thus ALL sparse B7 K5/K6 cases closed, as well as connected two K4 ends and isolated K4/sole large comp small-end cases. Only remaining sparse B7 separate Q4+Q4 (both isolated with singleton, or one with K2 leaf) target profiles. No universal result.
