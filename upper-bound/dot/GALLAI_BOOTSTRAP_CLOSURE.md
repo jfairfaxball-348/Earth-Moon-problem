@@ -1,6 +1,6 @@
 # Degree-list bootstrap closure
 
-29 Dec 2026. Builds on the [threshold quotient repair](BOOTSTRAP_QUOTIENT_REPAIR.md). The key additional operation is **not another fixed-size configuration**.
+29 Dec 2026. Builds on the [threshold quotient repair](BOOTSTRAP_QUOTIENT_REPAIR.md). The key additional operation is **not another fixed-size configuration**. Prior repo credit: Agent 4's [BATCH_CLOSURE_AND_TRIANGLE_PROPAGATION](../agent-4/BATCH_CLOSURE_AND_TRIANGLE_PROPAGATION.md) and [GLOBAL_CLOSURE_PACKING](../agent-4/GLOBAL_CLOSURE_PACKING.md) already establish canonical greedy/Gallai batch closure with terminals and an overlap-safe packing theorem; the core operation is not new here. The present findings are the independently checked full single-pair avalanches on the two published 492-vertex barriers, the global terminal deficit/weighted inequalities, and the signed interaction/transfer extensions.
 
 ## Lemma
 
