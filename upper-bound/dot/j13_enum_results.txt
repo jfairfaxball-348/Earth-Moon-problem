@@ -1,0 +1,7 @@
+L~~}ECB?wF_^NN
+L~~~FCB?wF_^FN
+L~~}EFB?wF_^NF
+L~?GW^o{G^`~~o
+L~?G^{MBg\}F{N
+
+graphs=747 profiles=5566 gallai_bad=2657 hall_safe=2031 survivors=878 attachments=19795 colorable=15707 K7=3948 notcritical=137 critical=3
