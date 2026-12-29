@@ -1,0 +1,38 @@
+95d93759b87804400fd51705fc14cba546cc0bb943ba3403405933d87f32fa43  332.cnf
+d74ac3d1baf1490976dab405586b8be06fddf7dee74b0e57f62992956d349a5e  422.cnf
+8d74e8acaeed928aaa0447c41d9f45d28515eefc2c08f9a1523536c784eb4086  431.cnf
+2f2f7034b8a6e3bc357f57649b55ad2531216a3df1d6530d9fdcf7c8178b5e68  440.cnf
+28e499944d5875921bff88df31b0ed38bfb72a922f0d189304adf11b1f5f79f0  521.cnf
+a460d6d93f404afefed28845a1b333193189f36d7274951bf98b38059aac404b  530.cnf
+c28548688fd0a82113b178324096705e5275a6505e4e6c66d9ce4a975ece2b8a  332.drat
+7807cd6d4ba617fe7ab8aa3b23c090e07854c3740cf701333622f3dea95b7f7d  422.drat
+dc9a26af2ce25e6f2c0f46fd5e156783fabb3b3a74e79cc9af7131def861074e  431.drat
+623f12c800c0abed8b742bca85c72a9c5239a3636581e5edf2ab9a441ba9fc14  440.drat
+2e62122440aaed9a0ea859aa9e3c8c7f80b59510859898030c0f1d5fb70ab760  521.drat
+906903cb76c7b8f94d39c8a3a900075e737cf97ce18766a6be2c3285485fe1fc  530.drat
+332.check.log:s VERIFIED
+332.check.log:c verification time: 1.481 seconds
+332.solve.log:s UNSATISFIABLE
+422.check.log:s VERIFIED
+422.check.log:c verification time: 1.670 seconds
+422.solve.log:s UNSATISFIABLE
+431.check.log:s VERIFIED
+431.check.log:c verification time: 1.886 seconds
+431.solve.log:s UNSATISFIABLE
+440.check.log:s VERIFIED
+440.check.log:c verification time: 4.208 seconds
+440.solve.log:s UNSATISFIABLE
+521.check.log:s VERIFIED
+521.check.log:c verification time: 1.387 seconds
+521.solve.log:s UNSATISFIABLE
+530.check.log:s VERIFIED
+530.check.log:c verification time: 1.396 seconds
+530.solve.log:s UNSATISFIABLE
+866c8a1332ff1ad5dc7ad403bdef3164420f3f947816b5c9509aad1d18ada7a1  /tmp/cadical.tar.gz
+334099b54c2ac9c5a38a6509c705b4fca1f98ebfcba99c2f49366281a16d6186  /tmp/drat-trim.tar.gz
+332 UNSAT (uncertified) 153 Gallai cuts 153 color cuts 0 time 2.9
+422 UNSAT (uncertified) 242 Gallai cuts 242 color cuts 0 time 1.8
+431 UNSAT (uncertified) 138 Gallai cuts 138 color cuts 0 time 3.0
+440 UNSAT (uncertified) 254 Gallai cuts 254 color cuts 0 time 6.5
+521 UNSAT (uncertified) 19 Gallai cuts 19 color cuts 0 time 1.4
+530 UNSAT (uncertified) 63 Gallai cuts 63 color cuts 0 time 1.9
