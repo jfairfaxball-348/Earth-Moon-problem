@@ -1,6 +1,6 @@
 # Order23 E87/88 unique K7: independent high exterior completely excluded
 
-29 Dec 2026, 12:15 UTC. **Restricted finite/analytic elimination, two independent exact palette enumerations.** Completes the residual K6-block exception in UNIQUE_K7_INDEPENDENT_HIGH. No claim for high exterior with edges or universal 11.
+29 Dec 2026, 12:10 UTC. **Restricted finite/analytic elimination, two independent exact palette enumerations.** Completes the residual K6-block exception in UNIQUE_K7_INDEPENDENT_HIGH. No claim for high exterior with edges or universal 11.
 
 Let C be the unique K7 of target F, |F|=23, e=87 or 88. Let h_C∈{6,7} and let B be the degree-eight exterior vertices, L the degree-seven exterior. Assume B is independent. Write b=|B|, l=|L|=16−b, c_B,c_L total incidences to C. c_B+c_L=7+h_C. Standard earlier lemmas give each palette colour forbidden on <=2 exterior vertices, each exterior vertex forbids <=5, at most one forbids5. Then 8b=e(B,L)+c_B and 7l=2e(L)+e(B,L)+c_L, hence
     2e(L)=15l−128−(7+h_C)+2c_B.
