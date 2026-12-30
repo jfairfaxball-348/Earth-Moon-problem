@@ -1,0 +1,9 @@
+{
+  "totalCases": 1540,
+  "totalPermutations": 79200,
+  "mixedCases": 1406,
+  "allBad": 95,
+  "partialBad": 303,
+  "maxBadFraction": 0.5,
+  "passed": true
+}
