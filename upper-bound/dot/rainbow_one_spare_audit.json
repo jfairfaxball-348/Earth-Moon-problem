@@ -1,0 +1,112 @@
+{
+  "results": [
+    {
+      "name": "P3",
+      "type": "shared",
+      "checked": 36,
+      "locks": 8,
+      "withSurplus": 2
+    },
+    {
+      "name": "P4",
+      "type": "bridge",
+      "checked": 144,
+      "locks": 3,
+      "withSurplus": 0
+    },
+    {
+      "name": "P5",
+      "type": "forbidden",
+      "checked": 576,
+      "locks": 0,
+      "withSurplus": 0
+    },
+    {
+      "name": "claw",
+      "type": "forbidden",
+      "checked": 135,
+      "locks": 0,
+      "withSurplus": 0
+    },
+    {
+      "name": "2P3",
+      "type": "forbidden",
+      "checked": 1296,
+      "locks": 0,
+      "withSurplus": 0
+    },
+    {
+      "name": "C4",
+      "type": "forbidden",
+      "checked": 256,
+      "locks": 0,
+      "withSurplus": 0
+    },
+    {
+      "name": "C5",
+      "type": "forbidden",
+      "checked": 1024,
+      "locks": 0,
+      "withSurplus": 0
+    },
+    {
+      "name": "diamond",
+      "type": "forbidden",
+      "checked": 400,
+      "locks": 0,
+      "withSurplus": 0
+    },
+    {
+      "name": "K4",
+      "type": "cliques",
+      "checked": 625,
+      "locks": 625,
+      "withSurplus": 369
+    },
+    {
+      "name": "two triangles bridge",
+      "type": "bridge",
+      "checked": 6400,
+      "locks": 3,
+      "withSurplus": 0
+    },
+    {
+      "name": "two triangles shared",
+      "type": "shared",
+      "checked": 1536,
+      "locks": 12,
+      "withSurplus": 2
+    },
+    {
+      "name": "triangular prism",
+      "type": "forbidden",
+      "checked": 15625,
+      "locks": 0,
+      "withSurplus": 0
+    },
+    {
+      "name": "K2,3",
+      "type": "forbidden",
+      "checked": 1600,
+      "locks": 0,
+      "withSurplus": 0
+    },
+    {
+      "name": "triangle+P3",
+      "type": "shared",
+      "checked": 2304,
+      "locks": 8,
+      "withSurplus": 2
+    },
+    {
+      "name": "two K4 joined",
+      "type": "bridge",
+      "checked": 30000,
+      "locks": 0,
+      "withSurplus": 0
+    }
+  ],
+  "total": 61957,
+  "locks": 659,
+  "status": "passed"
+}
