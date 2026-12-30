@@ -61,3 +61,30 @@ Hence endpoint alpha always allowed, all others when chord endpoints opposite pa
 ## Actual occurrence target
 
 Previous free-closure algebra propagated signed payment coefficients through arbitrary non-Gallai batches but actual full-payment affine closure was only available for special wheels/tight singleton gateways. This theorem transfers ACTUAL profile identities through every degree-AT batch and makes full payment a finite-dimensional row-activity condition. At each free-closure step, choose induced even cycle or one-chord cycle from a non-Gallai block (Rubin), compute its exact transfer of existing profile space, test all row functionals, preserve/augment profile ranks, and continue if all active. Need show a global strategy can always find such batch or repair zero rows; no such occurrence theorem yet. An entire connected B of degree-list-colorable non-Gallai type does have degree-AT theorem (Hladký–Král–Schauz), so existence of alpha is not the main barrier, but choose it to ensure row activity. Do not infer all rows active solely from rank of internal profiles. Universal bound unchanged.
+
+## Extra linear annihilator constraint from surplus total degree
+
+Let t_i=f_i−1, B polynomial P_B degree e. If sum t_i>=e+1, then every actual invariant aggregate w obeys
+
+    [X^gamma] ( (sum_u w_u X_u) P_B ) = 0
+      for EVERY gamma<=t with |gamma|=e+1.          (A)
+
+Proof: choose beta=t−gamma, so degree(X^beta P_B)=sum t−1, hence Phi(X^beta P_B)=0. The fixed-value identity gives Phi(X^beta L_w P_B)=0. Its degree=sum t, coefficient identity is (A). This is a local linear annihilator condition in truncated polynomial ring, independent of actual labels. If a chosen batch has no nonzero annihilator compatible with aggregate profile space, region pays directly. More generally each competing alpha-transfer must yield the SAME actual fixed vector on tight B lists; subtracting gives supported-on-B affine profiles. No claim generic multiplication by L_w injective at this high degree (usually it is not).
+
+## Opposite-parity one-chord cycle: uniform aggregate fully pays all positions
+
+B is an even cycle length n plus chord between 0 and b (2<=b<=n−2), degree lists f_i=d_B(i), t_i=f_i−1. Let s_i=(-1)^i and chord orientation X_0−X_b. If b odd, then for **every nonendpoint s** alpha=t−e_s has coefficient c_s=−2s_s. Under uniform aggregate w_u=a nonzero, transfer from this alpha is:
+
+    T_i = a/2 for ALL i≠s,     T_s=0.
+
+Since at least two nonendpoint vertices, every position i has nonzero transfer for some alpha. By general theorem, B absorbs full-payment A through this degree-list block, not just partial payment, at any even length. Different s transfers of the same p0 differ by ±(a/2)(e_s−e_t) profiles supported on nonendpoint positions, so all nonendpoint lists EQUAL as indicator vectors in any lock. (They have degree-list size2.) This gives arbitrary-length affine profile dimension growth, beyond clean wheel.
+ 
+Hand coefficient proof: cycle polynomial oriented cyclically has central all1 coefficient2 and coefficient at 1+e_i−e_j (i!=j) equal (-1)^(i−j) (unique flipped arc). More generally two distinct plus and two distinct minus indices give nonzero iff plus/minus alternate cyclically, and sign (-1)^(sum plus−sum minus); this follows binary edge choices r_i∈{0,1}, exponent diff=r_(i−1)−r_i. For nonendpoint s, i!=s, and j!=s put
+  
+    F(j,i,s)=[X^(1+e_j+e_i−e_s)] ((sum_u X_u) P_cycle).
+
+If i=j, only u=i contributes, F=(-1)^(i−s). If i≠j, terms u=i,j contribute (-1)^(j−s)+(-1)^(i−s). Other nonzero terms correspond precisely u in open arc between i,j NOT containing s, by cyclic alternation, with sign (-1)^(i+j−s−u). If i,j opposite parity, their first terms cancel and open arc has even number alternating entries, sum0. If same parity, first terms double and open arc alternating sum=−(-1)^i, total F=(-1)^(i−s). Therefore chorded coefficient of (sum X)P_B at t+e_i−e_s is F(b,i,s)−F(0,i,s)=−s_s when b odd, i!=s. For i=s, coefficient at t exactly sum_u c_(t−e_u)=0 by translation invariance or (A) with uniform w. Divide by c_s=−2s_s gives asserted half transfer. All lengths valid.
+
+### Same-parity chord
+
+If b even, allowed alpha at chord endpoints only (c_0=−1,c_b=1). Annihilator (A) says w_0=w_b in ANY lock. For opposite parity general compatibility is 2 sum_i s_i w_i + w_0−w_b=0 (c_0=-3,c_b=3,c_s=-2s_s other). Thus if some profile violates this even before transfer, region pays. Same-parity chord uniform contact can have zero transfer rows (exact example all vertices same parity as chord get zero); use partial-payment propagation in PARTIAL_PAYMENT_AFFINE_BOOTSTRAP rather than falsely claiming full payment. 
