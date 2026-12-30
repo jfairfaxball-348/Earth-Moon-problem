@@ -1,0 +1,445 @@
+{
+  "localLists": [
+    {
+      "name": "P2",
+      "n": 2,
+      "palette": 3,
+      "predicted": 2,
+      "observed": 2,
+      "assignments": 9,
+      "badTests": 27,
+      "witness": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "P3",
+      "n": 3,
+      "palette": 4,
+      "predicted": 1,
+      "observed": 1,
+      "assignments": 144,
+      "badTests": 576,
+      "witness": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "name": "P4",
+      "n": 4,
+      "palette": 4,
+      "predicted": 2,
+      "observed": 2,
+      "assignments": 576,
+      "badTests": 2304,
+      "witness": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "P5",
+      "n": 5,
+      "palette": 4,
+      "predicted": 1,
+      "observed": 1,
+      "assignments": 2304,
+      "badTests": 9216,
+      "witness": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "name": "P6",
+      "n": 6,
+      "palette": 4,
+      "predicted": 2,
+      "observed": 2,
+      "assignments": 9216,
+      "badTests": 36864,
+      "witness": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "K3",
+      "n": 3,
+      "palette": 4,
+      "predicted": 3,
+      "observed": 3,
+      "assignments": 64,
+      "badTests": 256,
+      "witness": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "name": "C5",
+      "n": 5,
+      "palette": 4,
+      "predicted": 3,
+      "observed": 3,
+      "assignments": 1024,
+      "badTests": 4096,
+      "witness": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "name": "K3+pendant",
+      "n": 4,
+      "palette": 4,
+      "predicted": 1,
+      "observed": 1,
+      "assignments": 96,
+      "badTests": 384,
+      "witness": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "name": "two triangles sharing cut",
+      "n": 5,
+      "palette": 5,
+      "predicted": 1,
+      "observed": 1,
+      "assignments": 10000,
+      "badTests": 50000,
+      "witness": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          0,
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "name": "two triangles joined by bridge",
+      "n": 6,
+      "palette": 5,
+      "predicted": 3,
+      "observed": 3,
+      "assignments": 250000,
+      "badTests": 1250000,
+      "witness": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ]
+    }
+  ],
+  "random": {
+    "N": 12000,
+    "partitioned": 3950,
+    "nonpartitionZero": 2,
+    "trimTests": 3981,
+    "cliqueTrims": 2646,
+    "cycleTrims": 1335,
+    "zeroTotalNoPartExamples": [
+      {
+        "n": 19,
+        "blocks": [
+          {
+            "kind": "clique",
+            "v": [
+              0,
+              1
+            ]
+          },
+          {
+            "kind": "clique",
+            "v": [
+              0,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "kind": "clique",
+            "v": [
+              1,
+              6
+            ]
+          },
+          {
+            "kind": "cycle",
+            "v": [
+              0,
+              7,
+              8,
+              9,
+              10
+            ]
+          },
+          {
+            "kind": "cycle",
+            "v": [
+              1,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          }
+        ]
+      },
+      {
+        "n": 25,
+        "blocks": [
+          {
+            "kind": "clique",
+            "v": [
+              0,
+              1
+            ]
+          },
+          {
+            "kind": "clique",
+            "v": [
+              0,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "kind": "cycle",
+            "v": [
+              1,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ]
+          },
+          {
+            "kind": "clique",
+            "v": [
+              0,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          },
+          {
+            "kind": "clique",
+            "v": [
+              1,
+              20,
+              21,
+              22,
+              23,
+              24
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
