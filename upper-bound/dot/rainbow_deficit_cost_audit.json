@@ -1,0 +1,78 @@
+{
+  "results": [
+    {
+      "name": "C4",
+      "checks": 20000,
+      "locks": 18211,
+      "defLocks": 17507,
+      "edgesAbovePalette": 0
+    },
+    {
+      "name": "C5",
+      "checks": 20000,
+      "locks": 16659,
+      "defLocks": 16458,
+      "edgesAbovePalette": 0
+    },
+    {
+      "name": "K23",
+      "checks": 20000,
+      "locks": 15017,
+      "defLocks": 14982,
+      "edgesAbovePalette": 3044
+    },
+    {
+      "name": "K33",
+      "checks": 20000,
+      "locks": 9172,
+      "defLocks": 9172,
+      "edgesAbovePalette": 9172
+    },
+    {
+      "name": "theta odd",
+      "checks": 20000,
+      "locks": 10023,
+      "defLocks": 10023,
+      "edgesAbovePalette": 1319
+    },
+    {
+      "name": "diamond",
+      "checks": 20000,
+      "locks": 18996,
+      "defLocks": 18550,
+      "edgesAbovePalette": 4314
+    },
+    {
+      "name": "C6 same parity chord",
+      "checks": 20000,
+      "locks": 14019,
+      "defLocks": 14007,
+      "edgesAbovePalette": 2387
+    },
+    {
+      "name": "K4",
+      "checks": 20000,
+      "locks": 20000,
+      "defLocks": 19738,
+      "edgesAbovePalette": 13234
+    },
+    {
+      "name": "wheel4",
+      "checks": 20000,
+      "locks": 14540,
+      "defLocks": 14534,
+      "edgesAbovePalette": 14540
+    },
+    {
+      "name": "C4 leaf",
+      "checks": 20000,
+      "locks": 17684,
+      "defLocks": 17312,
+      "edgesAbovePalette": 0
+    }
+  ],
+  "checks": 200000,
+  "locks": 154321,
+  "defLocks": 152283,
+  "status": "passed"
+}
