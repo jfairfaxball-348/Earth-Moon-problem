@@ -1,0 +1,27 @@
+# Integral harmonic source routing at arbitrary high degrees
+
+30 Dec 2026. New all-order combinatorial consequence of EXACT_HARMONIC_PLATEAU_MOBILITY. Bridges harmonic current to actual edge-disjoint source-to-high paths; not a claim all such paths can be greedily/AT deleted.
+
+Take exact canonical weights c>=1, load L<=6, equality away from minimum plateau M. Orient each edge of different weights strictly uphill, omit equal-weight edges. Put I(v,w)=(c_w−c_v)/(c_w+c_v) on uphill arcs; EACH current lies strictly between0 and1. Exact divergence
+
+    out_I(v)−in_I(v) = 12−d_G(v)−sigma_v,
+
+sigma supported on minimum original degree11 roots, sum sigma=24+2b. Thus d12 are neutral, original high h sink with demand q_h=d_G(h)−12, nonmin original degree11 root supply EXACTLY1, min root supply 1−sigma_v in [0,1]. Total sink Q=sum q_h=n11−24−2b.
+
+## 1. Integral routing with ALL unused roots inside min plateau
+
+Add source node s with arc cap1 to each original degree11 root, lower bound1 for every nonmin root and lower bound0 for min roots. Add sink t with arc h→t exact capacity and lower bound q_h for each high. Every uphill arc cap1 integer. The harmonic currents plus source supplies and high sink values give feasible fractional flow with these lower/upper bounds. Add return t→s of fixed value Q, obtain integral-capacity circulation with integer lower bounds; standard flow integrality gives integral feasible circulation. Equivalently solve maxflow with satisfied lower bounds. Because original uphill digraph acyclic, decompose integer flow into Q edge-disjoint directed paths, one distinct degree11 source root at start and one high at end. Some high h may be internal to path (flow passes through) but each h has exactly q_h path terminations. Each nonmin root starts exactly1 path; exactly 24+2b roots unused and ALL unused roots are in M.
+
+This is an unconditional global combinatorial supply structure for arbitrary number/degrees of highs, no graph-order restriction. Degree12 neutral vertices may host multiple different paths, edge-disjoint not necessarily vertex-disjoint. It is stronger than raw Euler root-count: every high surplus unit has an explicit distinct source, routed monotonically by harmonic weight, and unused sources can be concentrated at plateau. No claim these integer paths are uniquely determined by fractional equilibrium.
+
+## 2. One extra high loss can be supplied wherever a slack min root reaches
+
+Let h be any high reachable along strictly uphill arcs from min root r with sigma_r>0. Change sink demand at h to q_h+1, other highs stay exact q. Keep nonmin source arcs lower bound1, min source arcs cap1. On the harmonic fractional flow, take the strictly uphill r-to-h path; each arc has POSITIVE residual cap1−I, root source has slack sigma_r>0. Increase flow by small positive amount delta along path, so old sinks still saturated, h additional delta. To conclude integer +1 use network with h→t upper q_h+1 and lower q_h, all other h' exact q_h'; return t→s with integer bounds Q to Q+1. Fractional feasible value Q+delta; maximize value (integral min-cost circulation / max-flow with lower bounds). Integral optimum strictly >Q, so equals Q+1. Therefore there exist Q+1 edge-disjoint uphill paths with q_h+1 terminations at chosen high, preserving all other demands, all nonmin roots used, and exactly 23+2b unused min roots.
+
+This is an exact integer statement, NOT assertion that any number of highs can all receive +1 simultaneously: fractional small augmentation to multiple different highs does NOT imply each can be rounded up jointly. For a chosen set of extra high demands, feasibility is a concrete integral cut condition in this uphill network. Also reachability from slack plateau root is an explicit hypothesis, not automatic for every high. If the high lies in another basin not uphill reachable from plateau, source flow may instead start at nonmin roots.
+
+## 3. Relation to actual coloring closure
+
+To lower original high h to current degree11 requires precisely q_h+1 deleted original neighbors. Endpoints of its q_h+1 edge-disjoint paths approach via DISTINCT last-edge neighbors. If an actual free/quotient deletion could be made to cover those neighbor vertices, h becomes greedy-eligible at further one deletion (current11 degree-list eligible already), and if cover q_h only current<=12. This identifies a concrete all-order target for source pairing, high lowering and region packing. Sending one flow unit along a path is NOT a valid deletion by itself: a degree12 vertex typically needs two earlier deleted neighbors (current<=10) for greedy, or inclusion in a nonGallai eligible AT batch, whereas one path contact supplies only one. The flow is a structural requisite, not proof of occurrence. Need exploit triangular faces/paired paths, exact plateau mobility, or root Gallai batches to activate these last neighbors.
+
+Potential systematic use: compute such routing on actual existing fixed controls as calibration for which high neighbors a free history must reach, but no generic graph-order exploration. For proof, target integral routed high's last q_h+1 neighbors using disjoint source group and arbitrary-length flow/path algebra. Earlier TWO_SOURCE_DEFECT_FLOW exact coefficients count signed paths for already valid deletion order; here routing addresses the separate global supply/occurrence side. Combining them remains open. Universal bound remains12.
