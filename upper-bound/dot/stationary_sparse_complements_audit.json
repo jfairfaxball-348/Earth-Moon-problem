@@ -1,0 +1,129 @@
+{
+  "primary": [
+    {
+      "n": 10,
+      "e": 8,
+      "layouts": 12,
+      "initial": 0,
+      "nodes": 20,
+      "sol": null,
+      "byR": {
+        "4": {
+          "layouts": 0,
+          "nodes": 0
+        },
+        "5": {
+          "layouts": 0,
+          "nodes": 0
+        },
+        "6": {
+          "layouts": 12,
+          "nodes": 20
+        }
+      }
+    },
+    {
+      "n": 11,
+      "e": 12,
+      "layouts": 125,
+      "initial": 0,
+      "nodes": 313,
+      "sol": null,
+      "byR": {
+        "4": {
+          "layouts": 0,
+          "nodes": 0
+        },
+        "5": {
+          "layouts": 11,
+          "nodes": 19
+        },
+        "6": {
+          "layouts": 114,
+          "nodes": 294
+        }
+      }
+    },
+    {
+      "n": 12,
+      "e": 17,
+      "layouts": 2343,
+      "initial": 0,
+      "nodes": 9206,
+      "sol": null,
+      "byR": {
+        "4": {
+          "layouts": 375,
+          "nodes": 841
+        },
+        "5": {
+          "layouts": 216,
+          "nodes": 879
+        },
+        "6": {
+          "layouts": 1752,
+          "nodes": 7486
+        }
+      }
+    }
+  ],
+  "alternate": [
+    {
+      "n": 10,
+      "B": 8,
+      "counts": {
+        "4": {
+          "rows": 0,
+          "graphs": 0
+        },
+        "5": {
+          "rows": 0,
+          "graphs": 0
+        },
+        "6": {
+          "rows": 12,
+          "graphs": 28
+        }
+      },
+      "found": null
+    },
+    {
+      "n": 11,
+      "B": 12,
+      "counts": {
+        "4": {
+          "rows": 0,
+          "graphs": 0
+        },
+        "5": {
+          "rows": 11,
+          "graphs": 54
+        },
+        "6": {
+          "rows": 114,
+          "graphs": 988
+        }
+      },
+      "found": null
+    },
+    {
+      "n": 12,
+      "B": 17,
+      "counts": {
+        "4": {
+          "rows": 375,
+          "graphs": 5656
+        },
+        "5": {
+          "rows": 216,
+          "graphs": 34916
+        },
+        "6": {
+          "rows": 1752,
+          "graphs": 96303
+        }
+      },
+      "found": null
+    }
+  ]
+}
