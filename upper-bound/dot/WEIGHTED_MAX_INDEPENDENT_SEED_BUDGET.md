@@ -27,7 +27,7 @@ Take w(v)=1+q(v), low weight1. Then
     sum_{h in removed original-high neighbors of v} q(h)
         >= (s−1)q(v)+1                     (B1)
 
-for every surviving bad high. In particular S=3 residual Delta<=9 is guaranteed if EVERY original high v satisfies sum_{h∈N_H(v)} q(h) <= 2q(v). (Includes arbitrarily high original degrees and H degrees/size; may hold even if H not 3-colorable, e.g. high-excess center surrounded by low-excess highs subject to reciprocal condition below.) S=2 condition <= q(v) guarantees Delta<=10. S=1 any high with no high neighbors must be adequate; its rejection implies one max-weight independent set contains >=q(v)+1 low neighbors, lowering to<=11.
+for every surviving bad high. In particular S=3 residual Delta<=9 is guaranteed if EVERY original high v satisfies sum_{h∈N_H(v)} q(h) <= 2q(v). (Includes arbitrarily high original degrees and arbitrary H size, but the uniform condition implies H is 3-colorable as explained below.) S=2 condition <= q(v) guarantees Delta<=10. S=1 any high with no high neighbors must be adequate; its rejection implies one max-weight independent set contains >=q(v)+1 low neighbors, lowering to<=11.
 
 More importantly (B1) involves ONLY removed high neighbors. If bad v has surviving high neighbors C, their q weights SUBTRACT from total available at v, so
 
