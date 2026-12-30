@@ -1,0 +1,292 @@
+{
+  "cases": [
+    {
+      "type": "diamond",
+      "c": 1,
+      "T": [
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "type": "even_cycle_through_gate",
+      "n": 4,
+      "c": 2
+    },
+    {
+      "type": "even_cycle_external_gate",
+      "n": 4,
+      "count": 14
+    },
+    {
+      "type": "same_parity_chord",
+      "n": 4,
+      "b": 2,
+      "c": -1
+    },
+    {
+      "type": "even_cycle_through_gate",
+      "n": 6,
+      "c": 2
+    },
+    {
+      "type": "even_cycle_external_gate",
+      "n": 6,
+      "count": 41
+    },
+    {
+      "type": "same_parity_chord",
+      "n": 6,
+      "b": 2,
+      "c": -1
+    },
+    {
+      "type": "same_parity_chord",
+      "n": 6,
+      "b": 4,
+      "c": -1
+    },
+    {
+      "type": "paired_odd_path_theta",
+      "n": 6,
+      "b": 3,
+      "c": -1
+    },
+    {
+      "type": "even_cycle_through_gate",
+      "n": 8,
+      "c": 2
+    },
+    {
+      "type": "even_cycle_external_gate",
+      "n": 8,
+      "count": 92
+    },
+    {
+      "type": "same_parity_chord",
+      "n": 8,
+      "b": 2,
+      "c": -1
+    },
+    {
+      "type": "same_parity_chord",
+      "n": 8,
+      "b": 4,
+      "c": -1
+    },
+    {
+      "type": "same_parity_chord",
+      "n": 8,
+      "b": 6,
+      "c": -1
+    },
+    {
+      "type": "paired_odd_path_theta",
+      "n": 8,
+      "b": 3,
+      "c": -1
+    },
+    {
+      "type": "paired_odd_path_theta",
+      "n": 8,
+      "b": 5,
+      "c": -1
+    },
+    {
+      "type": "even_cycle_through_gate",
+      "n": 10,
+      "c": 2
+    },
+    {
+      "type": "even_cycle_external_gate",
+      "n": 10,
+      "count": 175
+    },
+    {
+      "type": "same_parity_chord",
+      "n": 10,
+      "b": 2,
+      "c": -1
+    },
+    {
+      "type": "same_parity_chord",
+      "n": 10,
+      "b": 4,
+      "c": -1
+    },
+    {
+      "type": "same_parity_chord",
+      "n": 10,
+      "b": 6,
+      "c": -1
+    },
+    {
+      "type": "same_parity_chord",
+      "n": 10,
+      "b": 8,
+      "c": -1
+    },
+    {
+      "type": "paired_odd_path_theta",
+      "n": 10,
+      "b": 3,
+      "c": -1
+    },
+    {
+      "type": "paired_odd_path_theta",
+      "n": 10,
+      "b": 5,
+      "c": -1
+    },
+    {
+      "type": "paired_odd_path_theta",
+      "n": 10,
+      "b": 7,
+      "c": -1
+    },
+    {
+      "type": "even_cycle_through_gate",
+      "n": 12,
+      "c": 2
+    },
+    {
+      "type": "even_cycle_external_gate",
+      "n": 12,
+      "count": 298
+    },
+    {
+      "type": "same_parity_chord",
+      "n": 12,
+      "b": 2,
+      "c": -1
+    },
+    {
+      "type": "same_parity_chord",
+      "n": 12,
+      "b": 4,
+      "c": -1
+    },
+    {
+      "type": "same_parity_chord",
+      "n": 12,
+      "b": 6,
+      "c": -1
+    },
+    {
+      "type": "same_parity_chord",
+      "n": 12,
+      "b": 8,
+      "c": -1
+    },
+    {
+      "type": "same_parity_chord",
+      "n": 12,
+      "b": 10,
+      "c": -1
+    },
+    {
+      "type": "paired_odd_path_theta",
+      "n": 12,
+      "b": 3,
+      "c": -1
+    },
+    {
+      "type": "paired_odd_path_theta",
+      "n": 12,
+      "b": 5,
+      "c": -1
+    },
+    {
+      "type": "paired_odd_path_theta",
+      "n": 12,
+      "b": 7,
+      "c": -1
+    },
+    {
+      "type": "paired_odd_path_theta",
+      "n": 12,
+      "b": 9,
+      "c": -1
+    },
+    {
+      "type": "even_cycle_through_gate",
+      "n": 14,
+      "c": 2
+    },
+    {
+      "type": "even_cycle_external_gate",
+      "n": 14,
+      "count": 469
+    },
+    {
+      "type": "same_parity_chord",
+      "n": 14,
+      "b": 2,
+      "c": -1
+    },
+    {
+      "type": "same_parity_chord",
+      "n": 14,
+      "b": 4,
+      "c": -1
+    },
+    {
+      "type": "same_parity_chord",
+      "n": 14,
+      "b": 6,
+      "c": -1
+    },
+    {
+      "type": "same_parity_chord",
+      "n": 14,
+      "b": 8,
+      "c": -1
+    },
+    {
+      "type": "same_parity_chord",
+      "n": 14,
+      "b": 10,
+      "c": -1
+    },
+    {
+      "type": "same_parity_chord",
+      "n": 14,
+      "b": 12,
+      "c": -1
+    },
+    {
+      "type": "paired_odd_path_theta",
+      "n": 14,
+      "b": 3,
+      "c": -1
+    },
+    {
+      "type": "paired_odd_path_theta",
+      "n": 14,
+      "b": 5,
+      "c": -1
+    },
+    {
+      "type": "paired_odd_path_theta",
+      "n": 14,
+      "b": 7,
+      "c": -1
+    },
+    {
+      "type": "paired_odd_path_theta",
+      "n": 14,
+      "b": 9,
+      "c": -1
+    },
+    {
+      "type": "paired_odd_path_theta",
+      "n": 14,
+      "b": 11,
+      "c": -1
+    }
+  ],
+  "identityChecks": 1132,
+  "status": "passed"
+}
