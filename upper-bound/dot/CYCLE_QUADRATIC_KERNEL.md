@@ -22,3 +22,20 @@ Therefore a Lorentzian Q survives this projected transfer if n≡2 mod4 or rank�
 If exterior H has polynomial invariant with homogeneous top quadratic Q supported ONLY on an induced even cycle of current degree11 vertices, batch residue at exponent10 has degree shift0 (internal n edges + 9n external contacts). If each cycle vertex has ≥2 PRIVATE external neighbors (unique to that cycle vertex), restrict top output to two such designated private variables per vertex, all other exterior coordinates zero. Every |β|=2 is attainable; coefficient of chosen private squarefree monomial is exactly projected T(Q) because each private edge selected uniquely and other cross factors supply X_v. Thus Q outside exact kernel gives nonzero degree2 invariant on H−C. Not guaranteed Earth–Moon has private neighbors or Q only cycle supported; shared boundaries/mixed supports can cancel. More general injectivity requires a separate proof.
 
 Targeted modular ranks confirm quadratic singularity: n4 dim10 rank8, n6 dim21 rank19, n8 dim36 rank32, n10 dim55 rank51, n12 dim78 rank72. Degree1 full rank; degree3/4 also singular in examples. The exact theorem, not finite computations, governs arbitrary length. Next use profile polynomial topology/shared connector incidence to force nonzero descendants; no universal proof.
+
+
+## Shared exterior incidence: a clean injectivity criterion for quadratic output
+
+Keep Q top supported only on cycle C as above, but allow arbitrary shared external neighbors. Let T coefficients τ_vv (double exponent), τ_vw (one at each). Let B be 0/1 incidence matrix of C rows vs outside-neighbor columns, S_v=sum_{z∈N_ext(v)}X_z. Actual top batch output is
+
+    sum_v τ_vv e_2(X_{N_ext(v)}) + sum_{v<w} τ_vw S_v S_w
+
+(up to nonzero total sign; use ordinary signed P_C, so its T differs from positive convention only by alternate sign transforms in Q and outputs). This follows by choosing the two extra cross incidences; a doubled use at v requires two DISTINCT edges, hence e2. If M' symmetric has diag τ_vv/2, offdiag τ_vw/2, output matrix is
+
+    B^T M' B − diag(B^T diag(M')).
+
+In particular zero output forces b_y^T M' b_z=0 for all DISTINCT outside columns. If every column of B lies in span of its other columns (no coloop), then its self-pairing also vanishes by linear combination. If moreover B has full row rank, M'=0, so the ONLY possible cancellation is exact kernel classified above. More generally under no-coloop, M' vanishes on column span, rank(M')≤2·corank(B). Thus enough incidence diversity avoids hidden cancellation without private neighbors.
+
+Simpler sufficient criterion: ONE private outside neighbor per cycle vertex suffices (not two). Cross coefficients between these distinct private labels force τ_vw=0 for all v≠w. Then for each v choose ANY other outside neighbor (nine available), coefficient between its private label and this other label equals τ_vv after offdiagonals vanish, forcing τ_vv=0. Thus projection injective at output for one-private-neighbor condition. Still assumes input top quadratic depends only on cycle variables; if polynomial contains outside variables, additional terms can mix and need separate argument.
+
+These are structural incidence rank criteria at arbitrary order, not assuming all low-root cycles have private neighbors. They may be particularly useful with multiple-source profile spaces (a nonzero invariant supported entirely on a cycle can arise from eliminating a shared low connector whose active neighbors all in that cycle).
