@@ -1,0 +1,11 @@
+{
+  "cases": 12600,
+  "checks": 260218,
+  "initialGood": 11306,
+  "initialBad": 1294,
+  "goodToBad": 701,
+  "mixedOutcome": 1516,
+  "alwaysGood": 10605,
+  "alwaysBad": 479,
+  "passed": true
+}
