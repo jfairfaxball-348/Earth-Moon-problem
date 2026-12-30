@@ -1,6 +1,10 @@
 # Dot research checkpoint
 
-Last updated 30 Dec 2026, 07:54 UTC. Universal biplanar upper bound remains 12 (no full proof). **8am report due at 08:00 UK**. Report automation active; ensure direct send or fallback, no duplicate. Dedicated branch only. 
+Last updated 30 Dec 2026, 07:56 UTC. Universal biplanar upper bound remains 12 (no full proof). **8am report due at 08:00 UK**. Report automation active; ensure direct send or fallback, no duplicate. Dedicated branch only. 
+
+## 07:56 latest addition
+
+[RAINBOW_CORRESPONDENCE_CHANNELS.md](RAINBOW_CORRESPONDENCE_CHANNELS.md): one-spare degree+1 rainbow classification also for DP/binary matching constraints: nonadjacent same-list pair precolored then greedy degree+1, hence all label supports clique directly; same one-spare graph classification, no parallel edge in nonclique component. Compress arbitrary-length eligible Gallai channel K with exactly two terminals and one physical contact at each into binary forbidden matching (fixed a leaves K surplus at b, b forbidden at most one forced label; symmetric), terminal lists degree+1 in compressed multigraph, rainbow palette <=n+1. Thus any such family of channels on eligible annihilation neighbors has underlying effective graph cliques except at most one bridge/shared-two-clique component, forbids arbitrary cluster cycles. Do not compress multiple terminal contacts without proof. Still actual occurrence open.
 
 ## 07:54 handoff — alternate AT annihilation bypass and global signed macro structure
 
