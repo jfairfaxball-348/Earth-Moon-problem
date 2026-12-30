@@ -1,3 +1,15 @@
+# Priority correction — 30 December 2026 22:24 UK
+
+John explicitly corrected the research direction again: the previously stated outstanding problem ("proving one of these repairs must exist in every biplanar counterexample") is **100% of the target**. Do not spend further runs polishing conditional repairs, enumerating cases, testing known colorable graphs, or expanding restricted-family results. Work on a direct contradiction for arbitrary minimum counterexample G with arbitrary high-induced graph H, using the existing results as tools. Research automation prompt updated and verified; reporting schedule unchanged.
+
+## Explicit proof obligation for next run
+
+Let G be arbitrary vertex-minimal, edge-maximal biplanar with chi(G)=12. Establish a contradiction from its global constraints (both planar layers, Euler deficit, low-root Gallai structure, arbitrary high vertices). If using a previously proved sufficient repair criterion R, the new work must prove that at least one R occurs in every such G, not improve R. A useful first exact bridge: choose the minimum rank Gallai forest X and U=G-X; use actual criticality to choose a coloring of U with one bad component C0. Prove existence of a coloring and color pair whose global signed-XOR constraint system is satisfiable, or a different global argument that bypasses that mechanism. In particular attack the necessary selected-edge connectivity and all-pair rank coverage conditions globally; they are exact but not yet shown impossible by biplanarity. If this precise route cannot hold (for example a robust multi-pair lock), identify the obstruction to the *global* proposition and shift directly to another universal contradiction. Do not describe additional local repair criteria as progress. The next report must plainly state whether the universal bridge has advanced.
+
+Universal bound remains12. 20:00 report delivered late at22:22; next08:00, backup08:10.
+
+---
+
 # Dot research checkpoint
 
 Last updated 30 Dec 2026 22:23 UTC. **Universal Earth–Moon upper bound remains 12.** 20:00 UK scheduled report was missed; user asked at22:21; catch-up report sent and verified at22:22:27, message Sentinel_7fd9723115e88191b68dc0f5fbc8e5ff. Do NOT send duplicate. Next report08:00 UK, no02:00. Separate silent backup checks at08:10,14:10,20:10 now configured; only send if primary was absent. Research automation active; latest trigger22:05, next23:03. No verified research checkpoint after16:17 before catch-up, despite scheduled triggers; do not claim uninterrupted work.
