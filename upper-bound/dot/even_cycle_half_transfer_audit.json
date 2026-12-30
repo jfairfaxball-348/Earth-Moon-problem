@@ -1,0 +1,49 @@
+{
+  "exhaustive": [
+    {
+      "n": 4,
+      "palette": 4,
+      "count": 1296,
+      "solutions": 6804
+    },
+    {
+      "n": 6,
+      "palette": 4,
+      "count": 46656,
+      "solutions": 533628
+    },
+    {
+      "n": 8,
+      "palette": 3,
+      "count": 6561,
+      "solutions": 66048
+    }
+  ],
+  "random": [
+    {
+      "n": 8,
+      "palette": 4,
+      "count": 250,
+      "solutions": 2047
+    },
+    {
+      "n": 10,
+      "palette": 4,
+      "count": 250,
+      "solutions": 2478
+    },
+    {
+      "n": 12,
+      "palette": 4,
+      "count": 250,
+      "solutions": 2827
+    },
+    {
+      "n": 14,
+      "palette": 4,
+      "count": 250,
+      "solutions": 3149
+    }
+  ],
+  "allPassed": true
+}
