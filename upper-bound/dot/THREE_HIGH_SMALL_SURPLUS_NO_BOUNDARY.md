@@ -41,3 +41,44 @@ Note zero-total part actually shows no nonzero profile whenever |C|<=10 and S<25
 * The statement is about **actual exterior boundary profile**, not internal profile rank. An equality cone whose every retained total is zero can still have nontrivial internal profile kernel, and must be handled structurally, not declared reducible just because weight map zero.
 
 The remaining hard occurrence question is forcing a full-payment region to absorb h (or lowering a high via common-color root batches), especially when many roots high-free or the original high graph is not K4. No universal proof.
+
+## Strengthening: conclusion valid for S<=24 (y<=12+2b)
+
+The preceding proof covers |C|<=10 even when S<25. It remains to treat |C|=11 or12; larger impossible by (1). Use hereditary biplanar Euler on C plus the exterior high K3:
+
+    e(C)+3|C|+3 <= 6(|C|+3)−12,
+    e(C) <= 3|C|+3.                            (E)
+
+If |C|=11, at most two are original degree12. If |C|=12, ALL vertices C original11. Active u always current H degree10 or11 (otherwise residual degree<=6); d_H=10 implies all seven ordinary neighbors in C. Call these tight. Only original low12 with exactly1 D contact can be slack (d_H=11).
+
+For |C|=11, EVERY slack active u has at most ONE incomplete ordinary neighbor (outside C). Otherwise second-neighbor lemma says two or more incomplete all miss exactly one high and form clique, so each has two high contacts and costs at least1 surplus OUTSIDE C. But existence of slack already costs one extra in C, leaving S−2|C|−(#degree12 in C)<=1. Thus each active has d_C(u)=7 (tight or slack with one incomplete) or8 (slack no incomplete). For d_C=7, choose seeded sets giving residual degree7 (if slack seed its sole incomplete neighbor with a missed high). For d_C=8 residual degree8 always. All seeded colorings restrict to same invariant and all active survive.
+
+### Nonzero-total profiles
+
+By BK_AUGMENTED_BOUNDARY_RANK active support n_A>=11; if n_A=11 its weights are ten s and one -2s and exceptional vertex b needs >=5 nonneighbors in A when residual degree7, >=4 when residual degree8 (star augmentation). For C11 all active, b has d_C>=7; if d_C=7 its actual A-nonneighbors only3, if d_C=8 only2, contradiction. For C12,A11 all tight, d_C=7 and at most one inactive C vertex, so d_A>=6 and nonneighbors<=4<5, contradiction. If C12,A12, all active tight, e(C)>=42>39 by (E). Thus no s!=0.
+
+### Zero-total profiles, C11
+
+Each active vertex u has at least 10−d_R opposite-sign nonneighbors in C by star augmentation. The above choice gives d_R=d_C=7 or8; number of ALL C-nonneighbors is exactly 10−d_C. Hence every active u is adjacent to every inactive C vertex and to every other active vertex of SAME sign. Sign groups form cliques. In any proper8coloring R with zero class weights, each color containing active must contain exactly one positive and one negative (since same sign vertices adjacent). Thus sign group sizes equal r, and r>=3 because there is a tight active (at most2 slack and support>=4), requiring three opposite nonneighbors. Also total2r<=11 -> r<=5.
+
+All active C degrees at least7, same-sign edges total r(r−1), and edges to 11−2r inactive total 2r(11−2r). Sum active degrees at least14r gives
+
+    e(C) >= (14r + 2r(11−2r))/2 = 18r−2r^2.
+
+For r=4,5 this is40>36. Hence r=3; same-sign+inactive edges alone already 6+30=36, yielding by (E) **no cross-sign edges, inactive independent, every active d_C=7**. At least one sign group has two tight vertices a,b (at most2 slack overall). Choose any two opposite vertices c,d with residual spare2: if >=2 tight use them; if opposite group has two slack, choose one tight and one slack, seed the latter's sole incomplete neighbor so its residual degree7 (its existence follows d_C7,d_H11). Both a,b tight always residual degree7.
+
+Append four edges a-c,a-d,b-c,b-d. Maxdegree<=9. Any new K9 would include a or b, whose original ALL residual neighbors lie in C (tight), and new edges in C, so whole K9 contained in C. But new induced C clique number<=7 (six active total plus at most1 inactive), hence no K9. BK9 gives 8-coloring. Now both a,b must share their color with the same third opposite vertex (all other opposite forbidden by added edges), impossible since a,b adjacent. QED C11.
+
+### Zero-total profiles, C12
+
+All C original degree11, hence active tight, each has7 ordinary neighbors all in C, and requires>=3 opposite-sign nonneighbors by star. Since each has 11−7=4 C-nonneighbors, at most ONE non-opposite nonneighbor (within its sign or inactive). Both sign groups >=3, support size n_A=r>=6. For inactive count k=12−r>=1, each active has at least k−1 inactive neighbors, so
+
+    e(C) >= [7r + r(k−1)]/2 = r(18−r)/2.
+
+This excludes r=8,9,10 by (E) e(C)<=39. If r=12 all active degree7 -> e>=42 impossible. If r=11, sum active degree77; e(C)<=39 implies at most1 active-inactive edge and hence at least38 edges inside A, whereas (E) on A (adjoin high K3) bounds e(A)<=36. Impossible. Thus r=6 or7.
+
+If r=7 sign sizes3,4. Every vertex of larger group requires all3 opposite vertices nonadjacent; no cross-sign edges. Hence at most 3+6=9 edges within A, and from sum active degree49, e(C)>=49−e(A)>=40>39. Impossible.
+
+If r=6 signs3,3, again no cross-sign edges. Each sign group misses at most1 non-opposite neighbor, hence each vertex has same-sign degree>=1, so choose an adjacent pair a,b on one sign. All six active degree_R7. Add four edges from a,b to two opposite vertices c,d, leaving third opposite not joined. Maxdeg<=9. Any new K9 lies in C by tight centers' neighbors. Before addition, e(A)<=6, sum active degree42, so edges among inactive <=39−(42−e(A))<=3, clique number inactive<=3. Added edges yield clique number on A<=4 (within signs at most3, cross edges only selected K2,2), thus maximum entire C<=7, no K9. BK9 colors, both adjacent a,b forced same remaining opposite color, impossible.
+
+All cases done. Hence **no nonzero boundary profile at S<=24**. This includes y<=12+2b, appreciably more than all-roots-high-adjacent case. The argument uses finite small numbers of common-high-neighbor vertices forced by the GLOBAL incidence budget, not any finite bound on G or D. Still need force a full-payment region with high absorption and active profile; universal Earth–Moon bound remains unchanged.
