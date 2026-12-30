@@ -1,0 +1,46 @@
+# Global unavoidability audit: all-pair lock survives the actual discrete minimum tier
+
+30 Dec 2026, 23:14 UK. **Negative result on a proposed proof route, not a new repair, not a lower-bound search, not a proof of 11.** John's 22:24 instruction makes unavoidability 100% of the target.
+
+## Precise universal obligation
+
+For arbitrary vertex-minimal, edge-maximal biplanar non-11-colourable G (arbitrary order and high-induced H), choose the canonical discrete minimum tier X, let U=G-X, and choose an actual proper colouring of G-x with x in X. Can we force a pair of labels for which the unique bad component C0 of X can be repaired by a simultaneous subset of Kempe swaps in U, with no new bad component?
+
+The existing exact signed-XOR and all-pair transfer bounds only help if there is a nonzero rank for at least one pair. A tempting first bridge was that min degree11, actual rank X, d_U<=11 at the anchors, two-page planarity, and triangular root links should themselves rule out rank zero on ALL55 pairs. **That stronger structural bridge is false.** The following exact construction, parametrically extensible, includes the actual max-sum optimal discrete tier rather than merely inventing an abstract list interface. It is a known-colourable example by construction, not a new candidate for the Earth–Moon lower bound. It shows precisely what this line of argument must use that it has not yet used.
+
+## Construction of a rank-zero lock
+
+Use the existing tbA in gallai_bootstrap_controls.json as a source of one biplanar gadget J, already verified and colourable (see weak_deg10_controls_audit.json, not a new trial). In zero-based vertex IDs, J has 492 vertices, all degrees11/12, 24 degree11 vertices independent. Vertex0 has degree11, all its neighbours have degree12. Vertex1 is its neighbour of degree12; edge 1-2 is in layer0 and both ends have degree12. Thus J' = J minus edge1-2 also has min degree11; vertex1 is now degree11 and still adjacent to original degree11 vertex0. These exact degree/edge facts checked directly from the two sparse6 page records, not by a graph search.
+
+1. Take root x and 11 anchors r_i (i=0..10). Partition anchors into sets of sizes5 and6. In page0 put the wheel with hub x on the first rim; in page1 put the wheel on the second rim. Thus the 11 radial edges each occur in two facial triangles in its page, and N(x) has exactly the displayed cycle edges among anchors.
+2. For every remaining unordered anchor pair i,j (44 pairs), replace its edge by a length-three private path r_i-a_ij-b_ij-r_j. The 88 internal vertices are distinct. Assign the endpoint stubs to pages as desired (e.g. four per page at each anchor, in ascending order of its eight remaining partners). Assign each middle edge to a page different from at least one of its stubs. In a page no complete subdivided path joins distinct anchors; it is a wheel plus pendant paths and unconnected trees, hence planar. x and each anchor have original degree11 exactly. The two links at x are actual cycles, not merely isolated stars.
+3. For each anchor choose one of its eight adjacent internal path vertices as designated. Eleven designated vertices are distinct (each internal vertex adjacent to exactly one anchor). At each designated internal vertex identify it with vertex0 of a private copy of J. At each other internal vertex identify it with vertex1 of a private copy of J'. A one-vertex sum in each plane layer preserves planarity. Each internal vertex becomes degree13; all remaining gadget vertices have degree11/12. The graph is connected. It has no clique9 and minimum degree11 (biplanarity, and explicit degrees). It is NOT edge-maximal or vertex-critical.
+
+## Verify the actual canonical discrete rank
+
+Use the zero-mark discrete potential Psi(z) of DISCRETE_RANK_FLOW_DUAL_TARGETS.md:
+    b_v=12-d(v);
+    Psi(z)=sum b_v z_v + sum_uv max(0, |z_u-z_v|-1).
+The only negative b vertices are the 88 internal path vertices, each b=-1. Give each designated vertex one flow arc from its own anchor (degree11, b=1). Give every other internal vertex one flow arc from its copy of vertex0 of J' (also b=1). Distinct roots supply all sinks, every arc costs1 and there are 88. Every feasible flow must have at least 88 arcs counted with multiplicity, since all negative demands are at distinct sinks, so this cost is optimal. In particular x is an UNUSED source in an optimal flow.
+
+Explicit optimal integer dual z:
+- z(x)=0; all anchors z=1.
+- designated internal vertices z=2; others z=1.
+- within designated copies of J, other original degree12 vertices z=1, other original degree11 vertices z=0.
+- all other vertices in J' copies z=0.
+
+No edge has gap>=2: the attachment in a designated copy was degree11 with exclusively degree12 neighbours; the core edges have gaps at most1. Node term is 11 - 2*11 - 77 = -88; all extra vertices at positive level have b=0. Hence Psi=-88, certifiably optimal by the flow above.
+
+The potential is submodular on the product lattice of integer levels: a convex function f(z_u-z_v) is submodular, here f(t)=max(0,|t|-1); if the two coordinate comparisons disagree the inequality follows from nondecreasing discrete increments of f, otherwise equality. Node terms are modular. Therefore for any two optima their coordinatewise max and min are optimal (submodularity, both terms bounded below by optimal value). The max-sum canonical minimizer z* dominates the displayed minimizer pointwise, because otherwise coordinatewise max strictly raises sum. Existence of max-sum follows from coercivity as in the earlier rank note (hereditary biplanar strict deficit). Each anchor and all internal vertices consequently have positive level in z*. Complementary slackness for the explicit optimal flow forces z*_x=0 (strict slack b_x-div(x)=1). Thus x belongs to the actual min tier X, is a singleton component of G[X], and all its anchors and all path interiors lie in U. Every anchor r_i has d_U=10, exactly.
+
+## Unique bad component, but rank zero for all label pairs
+
+In G-x give anchor r_i colour i. Direct rim edges are proper, and for each subdivided pair assign along the path i,j,i,j. Independently permute colours in each already-colourable private gadget so its attachment agrees; the proper colouring of J remains proper on J'. This is a proper 11-label colouring of G-x. Restriction to U extends to ALL components of X except x (using the same colouring); x has all eleven colours on its neighbours, so it is uniquely bad. For EVERY pair i,j its two anchors are in the SAME bichromatic component of U: either the direct rim edge or the private alternating path entirely in U. Thus arbitrary subsets of i,j Kempe-component swaps always preserve the rainbow at x. The exact signed-XOR rank of its bad-event constraint is zero for every pair. All the selected-edge connectivity obligations and the all-55-rank budget inequality at this x hold vacuously.
+
+The graph itself is 11-colourable: colour the two rim cycles with at most 3 labels, give x a fourth, extend the length-three paths from any endpoint colours (at most 3 labels suffice), then the private gadgets. So the lock can be broken by changing the global colouring, but not by any single-pair swap from this one. Arbitrarily many copies can be connected in a chain by adding bridge edges between distinct unused degree11 vertices of private gadgets (at z=0 in the displayed optimum). Each consumes one unit b at a zero-level vertex unused by the explicit flow, so its min-degree, flow certificate and dual equality survive; colour the bridges by independent label permutations of subsequent copies, colouring their roots properly. No claim is made that these bridges or the original vertex sums satisfy criticality separator restrictions.
+
+## Consequence for the actual global proof
+
+Do not infer that the actual minimum counterexample has a rank-zero lock in every colouring. This construction is not a minimum counterexample and is not edge-maximal. It only falsifies the proposed route that the *single-colouring* structural data (including actual canonical tier, anchor degree, min-degree, biplanarity, root triangular links and one unique bad component) force some nonzero pair rank. It is not useful to sharpen the selected-edge budget alone: with zero rank, all such inequalities see no obstruction. The direct proof must use full criticality (in particular EVERY proper colouring of G-x has the rainbow) and/or global edge-maximal geometry, not merely the local ranked interface of a chosen colouring.
+
+No actual proof of universal unavoidability this cycle. **Upper bound remains12.** Next prioritize a global contradiction that survives this barrier: for arbitrary G, use the stronger universal rainbow requirement over ALL proper G-x colourings, or attack the existing unavoidable weighted low-low edge/two-source repair via a global charge/critical deletion argument using both complete triangulations. Explicitly prove occurrence, not further conditional repair models. Do not spend subsequent cycles enlarging this counterexample construction or calibrating code.
