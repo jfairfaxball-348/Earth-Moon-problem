@@ -1,6 +1,6 @@
 // Independent literal cycle-polynomial versus 2x2 transfer check.
 // Exact integer arithmetic. node verify_plateau_double_wheel.js
-const M={'0':[1,-1,0,-1],'1':[1,0,1,-1],'-1':[0,-1,0,0]};
+const M={'0':[1,-1,0,-1],'1':[1,0,1,-1],'2':[0,0,1,0],'-1':[0,-1,0,0]};
 function mul(a,b){return [a[0]*b[0]+a[1]*b[2],a[0]*b[1]+a[1]*b[3],a[2]*b[0]+a[3]*b[2],a[2]*b[1]+a[3]*b[3]]}
 function tr(word){let a=[1,0,0,1];for(const w of word)a=mul(a,M[w]);return a[0]+a[3]}
 function direct(word){
@@ -45,4 +45,23 @@ for(let n=3;n<=12;n++){
   }
  }
 }
-console.log(JSON.stringify({tests,evenNoZero,oddNoZero,oddOneMark,oddTwoMarksNonadj},null,2));
+let cross=0,chord=0;
+for(let n of [4,6,8])for(let m of [4,6,8]) {
+ for(let a=0;a<n;a++)for(let b=0;b<m;b++)for(let x=0;x<n;x++){
+  const A1=Array(n).fill(0),B1=Array(m).fill(0),A2=Array(n).fill(0),B2=Array(m).fill(0);
+  A1[x]++;B1[b]++;A2[x]++;A2[a]++;
+  const c=direct(A1)*direct(B1)-direct(A2)*direct(B2);
+  if(c!==tr(A1)*tr(B1)-tr(A2)*tr(B2)||Math.abs(c)!==3)throw Error('cross coefficient');
+  cross++;
+ }
+ for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)if(b-a!==1&&b-a!==n-1)for(let x=0;x<n;x++){
+  const A1=Array(n).fill(0),A2=Array(n).fill(0),B=Array(m).fill(0);
+  A1[x]++;A1[b]++;A2[x]++;A2[a]++;
+  const c=(direct(A1)-direct(A2))*direct(B);
+  if(c!==(tr(A1)-tr(A2))*tr(B))throw Error('chord trace');
+  if((b-a)%2===1&&Math.abs(c)!==6)throw Error('chord nonzero');
+  if((b-a)%2===0&&c!==0)throw Error('chord same parity');
+  chord++;
+ }
+}
+console.log(JSON.stringify({tests,evenNoZero,oddNoZero,oddOneMark,oddTwoMarksNonadj,cross,chord},null,2));
