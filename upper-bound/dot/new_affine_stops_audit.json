@@ -1,0 +1,40 @@
+{
+  "opus_adv_s11": {
+    "verified": 19,
+    "counts": {
+      "rainbow_port": 13,
+      "uniform_bicycle": 6
+    }
+  },
+  "opus_adv_s17": {
+    "verified": 12,
+    "counts": {
+      "rainbow_port": 10,
+      "uniform_bicycle": 2
+    }
+  },
+  "opus_m89c": {
+    "verified": 12,
+    "counts": {
+      "rainbow_port": 12
+    }
+  },
+  "opus_m89d": {
+    "verified": 11,
+    "counts": {
+      "rainbow_port": 11
+    }
+  },
+  "p78bar": {
+    "verified": 14,
+    "counts": {
+      "uniform_bicycle": 14
+    }
+  },
+  "tbA": {
+    "verified": 23,
+    "counts": {
+      "uniform_bicycle": 23
+    }
+  }
+}
