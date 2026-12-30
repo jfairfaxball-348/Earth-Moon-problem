@@ -49,7 +49,7 @@ The first two bullets are actual-coloring arguments eliminating local worst-case
 
 ## 3. Global packing, with interacting wheel regions
 
-Let the number of stationary clean wheels be r>=3 (already proved disjoint). Write D=6n−12−m for original total page deficit (edge-disjoint split), Q=sum_{high}(d−12). Independently contract each wheel in its wheel page to a vertex; in its other page its vertices remain singletons. These are purely counting contractions. Each wheel contributes F_i=3(|W_i|−1)−e(W_i)=l_i (rim length) to the sum of contraction charges. Across distinct wheels, at most one physical cross edge exists per pair, so no cross-wheel duplicate edge is lost in either page contraction. All duplicate losses counted in S arise at exterior u. Each contracted page has >=3 vertices since r>=3. Exactly as in Agent4's Euler subtraction identity,
+Let the number of stationary clean wheels be r>=1 (already proved disjoint); r=0 is trivial. Write D=6n−12−m for original total page deficit (edge-disjoint split), Q=sum_{high}(d−12). Independently contract each wheel in its wheel page to a vertex; in its other page its vertices remain singletons. These are purely counting contractions. Each wheel contributes F_i=3(|W_i|−1)−e(W_i)=l_i (rim length) to the sum of contraction charges. Across distinct wheels, at most one physical cross edge exists per pair, so no cross-wheel duplicate edge is lost in either page contraction. All duplicate losses counted in S arise at exterior u. Each contracted page has >=3 vertices. For r>=3 this is immediate. For r=2 each center has an exterior neighbor (even rim length<=10, center degree11) and no center touches another stationary wheel, so the contracted page retains at least two wheel representatives and one exterior vertex. For r=1, original rim degree12 forces n>=13, and contraction loses at most 10 vertices. Exactly as in Agent4's Euler subtraction identity,
 
     S = sum_i l_i − D + D',      D'>=0,
     S <= 4Q.
@@ -65,7 +65,7 @@ The original critical Euler identity is L=#degree11 vertices=24+Q+2D. Therefore 
 
     L−(Q+floor(D/4)) = 24+ceil(7D/4)
 
-degree-11 roots cannot be centered at stationary clean even wheels of the stated type (when fewer than three such wheels exist, the exact conclusion is at least L−2, also >=22; handle r<3 separately; the displayed bound requires r>=3 or Q+floor(D/4)>=2). In the exactly saturated all-low case Q=D=0, the theorem prohibits even 3 such wheels; it does not prohibit one or two.
+degree-11 roots cannot be centered at stationary clean even wheels of the stated type. In the exactly saturated all-low case Q=D=0, even a single stationary clean wheel is impossible by the same contraction count.
 
 This creates an all-order structural obligation: there must be many degree-11 roots with either no suitable clean even page wheel OR an outside vertex that becomes greedily eligible upon its deletion. In particular if all roots have clean even page wheels, there must be many activation gateways, not merely more excluded graph orders. To finish, use the nonzero-transfer overlap/affine payment mechanism on actual enlarged free regions, or derive impossibility of the nonclean/high-rim alternative. This is not yet a reducible-configuration unavoidability theorem.
 
