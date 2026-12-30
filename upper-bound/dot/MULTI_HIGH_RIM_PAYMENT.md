@@ -55,3 +55,42 @@ Consequently in a minimum counterexample there can be at most Q_B such multi-hub
 ## 4. Limits and next target
 
 The sign condition and exact private-contact geometry are substantial. A selected hub set need not be all high vertices; the theorem permits an arbitrary-high H elsewhere and arbitrary wheel lengths. We do NOT assume H itself independent, and if all H independent the earlier conditional BK result separately closes it. Mixed rim parities lead to mixed compressed coefficients; cross contacts between private regions or additional high hubs outside the corresponding wheel change the factorization. Need force one of the sign-compatible families, or extend the Hall peeling to actual mixed signed polynomial/affine constraints and overlaps without overcounting high degrees. The peeling inequality cap>=a−q is the crucial global mechanism; it is robust to adding any number of hubs or using q of any size. All proofs use only existing wheel compression, noncancellation by signs, and Hall. No universal 11-colour claim.
+
+
+## 5. Mixed-parity two-hub wheel pairs: unconditional sign-free square mechanism
+
+30 Dec 2026, 00:54 UTC. This removes both the same-parity AND sign-compatible hub graph conditions for a substantial paired-family alternative. It uses elementary reciprocal-polynomial positivity, not WP.
+
+Each chosen wheel now has exactly two high rim hubs U,V, **nonadjacent in its rim**, private rim degree12, center degree11. Keep the private-disjointness/no-extra-private-contact hypotheses from §2. The hub graph B itself can be ARBITRARY (among other hub pairs; an adjacent pair within a clean wheel would contradict inducedness, hence no hub edge is counted in these wheel factors). Compress each wheel as before. The resulting homogeneous cubic F_W, up to fixed nonzero sign, depends only on rim segment parity:
+
+    opposite parity hubs: (U+V)(U−V)^2,
+    same parity hubs:     (U+V)(U²+V²).
+
+Both are reciprocal in the two variables:
+    
+    U³ V³ F_W(1/U,1/V)=F_W(U,V).
+
+Allow arbitrary mixed parities, arbitrary hub degrees. Suppose we have a family of wheels that can be partitioned into pairs, each pair sharing exactly its same two hub labels and having the same parity type. The private portions of all wheels are disjoint as before. Let Q(X) be the product of one compressed cubic from each pair. After ignoring fixed signs, the whole compressed wheel product is Q². Let a_z count all selected wheel incidences at z (an even number), and put d_z=3a_z/2. Then
+
+    X^d Q(X^{-1})=Q(X).
+
+Let P=P_B be the arbitrary hub graph polynomial. We seek a coefficient in Q² P. The following exact identity proves the desired noncancellation:
+
+    sum_alpha [X^alpha]P * [X^{d+alpha}](Q² P)
+      = CT( X^{-d} Q(X)^2 P(X) P(X^{-1}) )
+      = CT( Q(X)P(X) Q(X^{-1})P(X^{-1}) )
+      = sum_gamma ([X^gamma](QP))² > 0.
+
+All polynomials are real and QP nonzero; CT is just finite Laurent constant-term coefficient. The last equality is an ordinary sum of squares of coefficients, no positivity assumption on individual factors. Thus at least one nonzero coefficient at d+alpha occurs with alpha from the support of P. Automatically alpha_z<=d_B(z).
+
+Therefore the paired family is reducible whenever for every touched hub
+
+    d_z=3 a_z/2 <= 3a_z−t_z,   or equivalently  3a_z/2 >= q_z+2.
+
+Indeed target d+alpha fits caps 3a_z+d_B(z)−t_z. Every private exponent was fixed to its actual list cap. This is robust to all extra hub-hub edges among different hub pairs and all sign cancellations. No BP/DP assumption.
+
+**All-order high-excess peeling.** If the total number of paired wheels exceeds Q_B, some nonempty induced paired subfamily meets the above condition. Repeatedly delete a failing hub z and every incident wheel pair. Since a_z is even, if 3a_z/2<q_z+2 then a_z<=q_z: q=1 forces a_z=0; q=2 allows at most2; q=3 at most2; q>=4 follows 2(q+2)/3<=q. Each removed hub charged once. Cannot delete >Q_B wheels, so a nonempty paired family survives. Apply the square identity to remaining arbitrary B. This conclusion is unconditional and has no graph-order bound, no sign compatibility, no cap on high degrees. The only extra requirement versus the original multi-hub theorem is that each wheel has two nonadjacent high hubs and there are sufficient matching support/parity pairs. For example, if every low root had such a clean private-separated two-hub wheel and at most 23 were left unpaired, L>=Q+24 ensures a reduction even when the hub graph is non-3-colorable. No claim the arbitrary critical graph admits this family.
+
+**Local corollary:** two private-separated wheels with the same two nonadjacent degree13 hubs and same parity type are reducible even if their hubs are opposite parity. More generally any even multiplicity k of the same wheel type on these two high hubs pays if 3k/2>=max(q_u+2,q_v+2). This is a consequence of the exact reciprocal identity, not a graph-order enumeration.
+
+Next: attempt a partial pairing with leftover unpaired cycles / forests, use the positive constant-term identity to absorb extra graph factors, and seek a universal structural source of such pairs from two-page geometry and criticality. The neutral gateway and stationary packing conclusions give a parallel route through arbitrary large free regions without relying on clean high-rim family occurrence.
