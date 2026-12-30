@@ -1,0 +1,33 @@
+# New arbitrary-order Δ14 closure: K4-free H, acyclic top-degree tier
+
+30 Dec 2026 ~12:57 UTC. Conditional on owner BK9 only; no no-low-K8. Extends the Δ13 theorem beyond fixed maximum degree13 for the first time on this cycle. High graph can have arbitrary order/chromatic number, subject to K4-free and condition on maximum-degree tier. This is a restricted arbitrary-order result, not whole Earth–Moon problem.
+
+## 1. Optimize an additional actual degree tie-break
+
+Let G arbitrary, H=vertices of original degree>=13, H K4-free. Choose proper induced 3-colorable S with uniform high positive weight M>2 and ordinary weight1, globally maximize selected weight, then minimize e(G[S]), then MAXIMIZE sum of original degrees of selected vertices. First two criteria as SATURATED_SEED_CLIQUE_ORBIT. Every residual vertex sees each seed class; any residual high has at least FOUR selected neighbors at every optimum of first two criteria: exactly3 would force all-high K4 orbit. This remains true in all tertiary-optimal states.
+
+Suppose an unselected high v loses exactly FOUR neighbors. Its three label multiplicities (2,1,1); there are two singleton blockers u. Each singleton blocker must be original high by weight exchange, hence equal weight. From near-saturation lemma, swapping v with either such u:
+- preserves maximal selected weight;
+- Δe(S)=3−m>=0, where m is number of u's selected neighbors in other two labels;
+- new residual u high must lose >=4, that is m+1>=4; hence m=3 exactly and Δe=0.
+Thus swap preserves first two optima and remains a 4-loss vacancy. Tertiary optimum implies d_G(u)>=d_G(v), since otherwise replacing u by v would increase selected original degree sum.
+
+In particular if v has maximum original degree D, both singleton blockers have same original degree D. They are valid swaps preserving ALL THREE optima. Its complete 4-loss orbit O contains only degree-D vertices, and every vertex of O when vacant has two distinct singleton blockers, both movable and thus within O. O is connected with MINIMUM internal degree>=2. Hence the top-degree induced graph G[D] contains a cycle if such a top-tier near-saturated vacancy exists.
+
+This holds for arbitrary D>=13, arbitrary size, still only using H K4-free for uniform minimum four-loss. No assertion of high graph max degree beyond D.
+
+## 2. Consequence at Δ14
+
+Suppose G biplanar Δ<=14, H=degree>=13 graph K4-free, and degree14-induced graph is a FOREST. If Δ<=13 previous theorem suffices. Otherwise by §1, no surviving original degree14 vertex can lose exactly4; all lose >=5. Every original degree13 survivor loses >=4; every low loses >=3. Thus all residual degrees<=9, no K9, BK9 gives8 plus three selected labels. **11 colors for arbitrarily large graphs in this family**, even if H has χ>3 and there are arbitrarily many degree14 vertices.
+
+More generally if D-tier forest and D>14, chosen residual maxdegree <=max(9,D−5) (all lower highs lose>=4); still does not automatically reach9 for D>=15. This is exact elimination of two successive top degree-loss cases with no arbitrary graph-order bound.
+
+## 3. Extend top tier forest to disjoint even cycles and paths
+
+We can also allow G[D] maximumdegree<=2 and bipartite (disjoint paths/even cycles). If 4-loss top vacancy exists, its orbit O above has min internal degree2 and maxdegree2, so connected cycle, necessarily even. Each x has 4 selected neighbors when vacant, of which exactly its two O neighbors selected within orbit. Thus exactly two fixed exterior selected neighbors, both in the double label (if either singleton it would belong O by same-degree minimum-loss swap; singleton of lower degree also impossible tertiary). They have fixed common label c(x), so available list on the cycle is [3]−{c(x)} size2. All O colorings relative to fixed exterior preserve selected color feasibility. An even cycle is 2-choosable for arbitrary such lists (degree-choosability or elementary path coloring), hence can insert all O into seed S, increasing weight, contradiction. No 4-loss top vacancy.
+
+Thus **Δ14 and H K4-free, degree14 graph with Δ<=2 and no odd cycle** suffices (and arbitrary forests separately via previous argument). Can state unified condition: every top-tier component either acyclic or even cycle (or has no induced connected min-degree2 obstruction consistent with near-orbit list structure). The proof of the even-cycle case uses fixed exterior colors: only singleton swaps considered, every movable top vertex originally selected except initial v, all external selected membership and labels fixed. No claim arbitrary bipartite subcubic top graph has same property (2-list critical subgraphs may exist).
+
+## Next
+
+This is a true all-order advancement from K4-free Δ13, but still imposes structure on H and top degree. For top tier with cycles and branches, near-saturated orbit d2..4 with list2/3 must be analyzed; an even cycle is not the only possible obstruction. For D>=15, loss5 has multiplicities (3,1,1) or (2,2,1); singleton swap may lower loss to4 and strictly increase e(S), so equality chain does not automatically extend. Need new potential or direct list repair. Universal bound remains12.
