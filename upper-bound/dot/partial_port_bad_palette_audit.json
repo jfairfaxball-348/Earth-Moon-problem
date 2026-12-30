@@ -1,0 +1,118 @@
+{
+  "results": [
+    {
+      "name": "edge",
+      "checks": 6000,
+      "locks": 1826,
+      "multi": 183,
+      "bad3": 0
+    },
+    {
+      "name": "path4",
+      "checks": 6000,
+      "locks": 313,
+      "multi": 38,
+      "bad3": 0
+    },
+    {
+      "name": "path5",
+      "checks": 6000,
+      "locks": 94,
+      "multi": 10,
+      "bad3": 0
+    },
+    {
+      "name": "star4",
+      "checks": 6000,
+      "locks": 393,
+      "multi": 66,
+      "bad3": 0
+    },
+    {
+      "name": "triangle",
+      "checks": 6000,
+      "locks": 190,
+      "multi": 8,
+      "bad3": 8
+    },
+    {
+      "name": "K4",
+      "checks": 6000,
+      "locks": 64,
+      "multi": 2,
+      "bad3": 2
+    },
+    {
+      "name": "triangle+edge",
+      "checks": 6000,
+      "locks": 90,
+      "multi": 5,
+      "bad3": 3
+    },
+    {
+      "name": "two triangle bridge",
+      "checks": 6000,
+      "locks": 3,
+      "multi": 0,
+      "bad3": 0
+    },
+    {
+      "name": "two triangle shared",
+      "checks": 6000,
+      "locks": 6,
+      "multi": 0,
+      "bad3": 0
+    },
+    {
+      "name": "C5",
+      "checks": 6000,
+      "locks": 3,
+      "multi": 0,
+      "bad3": 0
+    },
+    {
+      "name": "C5+edge",
+      "checks": 6000,
+      "locks": 1,
+      "multi": 0,
+      "bad3": 0
+    },
+    {
+      "name": "three triangle chain",
+      "checks": 6000,
+      "locks": 0,
+      "multi": 0,
+      "bad3": 0
+    }
+  ],
+  "positive": [
+    {
+      "name": "odd bridge path endpoints",
+      "bad": 2,
+      "gamma": [
+        1,
+        -1,
+        1
+      ]
+    },
+    {
+      "name": "K4 all ports",
+      "bad": 4,
+      "gamma": [
+        1
+      ]
+    },
+    {
+      "name": "two triangles negative bridge",
+      "bad": 3,
+      "gamma": [
+        1,
+        -1,
+        1
+      ]
+    }
+  ],
+  "total": 72000,
+  "multi": 312,
+  "status": "passed"
+}
