@@ -1,0 +1,12 @@
+{
+  "bounds": {
+    "10": 6,
+    "11": 5,
+    "12": 3,
+    "13": 2,
+    "14": 1
+  },
+  "feasibleArithmeticTriples": 68,
+  "matchingHallProfiles": 22,
+  "verified": true
+}
