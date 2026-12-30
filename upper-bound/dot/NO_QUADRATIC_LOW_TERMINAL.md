@@ -1,0 +1,26 @@
+# No quadratic extra-color invariants on K8-free maximum-degree-12 graphs
+
+30 Dec 2026, 02:18 UTC. New unconditional all-order theorem, using the actual ordered-witness and diagonal constraints in [SPARE_COLOR_INVARIANT_HIERARCHY.md](SPARE_COLOR_INVARIANT_HIERARCHY.md). This theorem is independent of BK and of graph planarity. It excludes a whole possible terminal obstruction for the invariant descent, not just a finite graph size.
+
+**Theorem.** For r≥6, let H be an r-colorable graph with maximum degree≤r+2 and no K_(r−2). Then there is no nonzero polynomial of total degree≤2 vanishing on every proper (r+1)-coloring of H. Specially, a 10-colorable K8-free graph of maximum degree≤12 has no nonzero quadratic invariant on 11 colors.
+
+Proof. Linear invariants absent because H has a spare color. Suppose quadratic P nonzero. In a fixed r-coloring, write α_u diagonal coefficients and β_uv symmetric off-diagonal coefficients. Nonzero β only on edges (spare label finite differences on nonadjacent pair). Each row w^u (own α, incident β) belongs to I_r, hence sum β to each other color class=α_u. A nonzero β_uv requires (i) for each other color i a nonempty common neighbor color class C_i=N_i(u)∩N_i(v); (ii) for distinct other colors i,j, an edge from N_i(u) to N_j(v). These were proved by spare-color recolorings; no degree assumptions in those two assertions.
+
+1. If α_u≠0 then at least r−1 colors in N(u), with at least 2(r−1)−(r+2)=r−4 singleton-color neighbors. Every singleton is a nonzero support neighbor, hence adjacent to all other singleton-color neighbors by (i). Every other color class has a support neighbor, complete to the singleton set by (i). If at least r−3 singleton colors, u and those form K_(r−2). Otherwise there are exactly r−4 singletons and some nonsingleton class; add one support neighbor of that class, giving K_(r−2) with u and the singletons. Thus every α_u=0.
+
+2. If β_uv≠0 then since α_u=α_v=0, each endpoint has at least TWO neighbors of the other's color (to cancel its nonzero row coefficient). There are r−2 other colors, each with ≥1 common neighbor by (i). Maximum degree r+2 therefore permits at most TWO extra neighbors at each endpoint in those r−2 colors beyond one per class. Let i be clean if both endpoint sets N_i(u),N_i(v) consist of exactly the same single common vertex w_i. At most four colors spoiled, hence c=#clean≥r−6. Every two clean vertices adjacent by (ii). Any nonclean color with at least one singleton side has a unique common representative w_j adjacent to all clean vertices (apply the appropriate orientation of (ii) with each clean color).
+   * If c≥r−4, the clean clique plus u,v is K_(r−2).
+   * If c=r−5, exactly three spoiled colors. At most one of them can have both sides multiple because only four extras total, so at least two have a singleton side. One common representative together with clean clique and u,v gives K_(r−2).
+   * If c=r−6, exactly four spoiled colors, requiring two extras on each side, in four DISTINCT color classes. Two colors spoiled only on u side, two only on v side. Select i spoiled only on u side and j spoiled only on v side. The common representatives w_i,w_j are adjacent by (ii) directed from singleton N_j(u) to singleton N_i(v). Both complete to clean set. The clean clique + these two + u,v gives K_(r−2).
+
+Contradiction in every case. All β=0, then P has degree≤1 and must vanish identically.
+
+## Application to the minimum Earth–Moon graph
+
+Let G be the hypothetical minimum counterexample, original lows degree≤12. The repo's no-low-K8 theorem implies every induced low-only subgraph H is K8-free. If such H is 10-colorable, no nonzero quadratic 11-color invariant can survive on it. This is stricter than merely knowing H is 11-colorable or that all linear 11-color invariants vanish. It uses neither BK nor limits on the number of original highs; those highs need not be absent from G, just from this terminal exterior.
+
+For a 10-colorable exterior H still containing highs, the same proof gives local high-contact requirements.
+- At every original low vertex u with nonzero diagonal, the singleton-clique argument produces a K8 whose vertices are u and support neighbors. Since no all-low K8 in G, at least one of these support neighbors must be original high.
+- For nonzero β_uv between original low vertices with α_u=α_v=0, if EVERY other color has at least one original-low common neighbor, choose these in the clean/singleton-side constructions above. The same proof produces an all-low K8, impossible. Therefore at least one of the eight common colors has ONLY original-high common neighbors, in EVERY proper 10-coloring. (There may be other low common neighbors in other colors.) No restriction on high degrees is used.
+
+Thus every purely low signed support cycle needs high common-neighbor color witnesses along each edge. This offers a new global high-excess charge target for an arbitrary-size terminal invariant, rather than finite-order checks. The remaining gap is producing a nonzero quadratic invariant at a suitable 10-colorable exterior through descent, or showing all such high-witness cycles impossible by critical/topological constraints. No universal upper bound yet.
