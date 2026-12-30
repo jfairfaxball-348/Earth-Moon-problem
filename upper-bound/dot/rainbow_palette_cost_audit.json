@@ -1,0 +1,907 @@
+{
+  "cases": [
+    {
+      "name": "C4",
+      "n": 4,
+      "checks": 256,
+      "locks": 144,
+      "tight": 4,
+      "nonfreeLocks": 36,
+      "mode": "exhaustive",
+      "example": {
+        "lists": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "z": {
+          "q": 4,
+          "e": 4,
+          "s": 0,
+          "tri": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhs2": 8,
+          "free": 0,
+          "nonfree": 4
+        }
+      }
+    },
+    {
+      "name": "C5",
+      "n": 5,
+      "checks": 1024,
+      "locks": 342,
+      "tight": 2,
+      "nonfreeLocks": 112,
+      "mode": "exhaustive",
+      "example": {
+        "lists": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "z": {
+          "q": 6,
+          "e": 5,
+          "s": 1,
+          "tri": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhs2": 12,
+          "free": 1,
+          "nonfree": 4
+        }
+      }
+    },
+    {
+      "name": "C6",
+      "n": 6,
+      "checks": 4096,
+      "locks": 754,
+      "tight": 4,
+      "nonfreeLocks": 322,
+      "mode": "exhaustive",
+      "example": {
+        "lists": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            4
+          ]
+        ],
+        "z": {
+          "q": 6,
+          "e": 6,
+          "s": 0,
+          "tri": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhs2": 12,
+          "free": 0,
+          "nonfree": 6
+        }
+      }
+    },
+    {
+      "name": "K2,3",
+      "n": 5,
+      "checks": 6400,
+      "locks": 720,
+      "tight": 72,
+      "nonfreeLocks": 0,
+      "mode": "exhaustive",
+      "example": {
+        "lists": [
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            1,
+            4,
+            5
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "z": {
+          "q": 6,
+          "e": 6,
+          "s": 1,
+          "tri": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhs2": 12,
+          "free": 5,
+          "nonfree": 0
+        }
+      }
+    },
+    {
+      "name": "theta 1/3/3",
+      "n": 6,
+      "checks": 5000,
+      "locks": 249,
+      "tight": 23,
+      "nonfreeLocks": 51,
+      "mode": "random",
+      "example": {
+        "lists": [
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            1,
+            3,
+            7
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        "z": {
+          "q": 7,
+          "e": 7,
+          "s": 1,
+          "tri": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhs2": 14,
+          "free": 6,
+          "nonfree": 0
+        }
+      }
+    },
+    {
+      "name": "theta odd-girth 2/3/4",
+      "n": 8,
+      "checks": 5000,
+      "locks": 26,
+      "tight": 0,
+      "nonfreeLocks": 6,
+      "mode": "random",
+      "example": {
+        "lists": [
+          [
+            0,
+            2,
+            8
+          ],
+          [
+            1,
+            7,
+            9
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            7,
+            9
+          ]
+        ],
+        "z": {
+          "q": 10,
+          "e": 9,
+          "s": 2,
+          "tri": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhs2": 20,
+          "free": 6,
+          "nonfree": 2
+        }
+      }
+    },
+    {
+      "name": "K3,3",
+      "n": 6,
+      "checks": 5000,
+      "locks": 0,
+      "tight": 0,
+      "nonfreeLocks": 0,
+      "mode": "random",
+      "example": null
+    },
+    {
+      "name": "diamond",
+      "n": 4,
+      "checks": 1600,
+      "locks": 1200,
+      "tight": 396,
+      "nonfreeLocks": 26,
+      "mode": "exhaustive",
+      "example": {
+        "lists": [
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "z": {
+          "q": 4,
+          "e": 5,
+          "s": 0,
+          "tri": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "rhs2": 14,
+          "free": 0,
+          "nonfree": 4
+        }
+      }
+    },
+    {
+      "name": "C6 same-parity chord",
+      "n": 6,
+      "checks": 5000,
+      "locks": 538,
+      "tight": 66,
+      "nonfreeLocks": 100,
+      "mode": "random",
+      "example": {
+        "lists": [
+          [
+            0,
+            5,
+            7
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0,
+            7
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "z": {
+          "q": 8,
+          "e": 7,
+          "s": 2,
+          "tri": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "rhs2": 21,
+          "free": 6,
+          "nonfree": 0
+        }
+      }
+    },
+    {
+      "name": "K4",
+      "n": 4,
+      "checks": 10000,
+      "locks": 10000,
+      "tight": 7489,
+      "nonfreeLocks": 109,
+      "mode": "exhaustive",
+      "example": {
+        "lists": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            2,
+            0,
+            1
+          ],
+          [
+            3,
+            0,
+            1
+          ]
+        ],
+        "z": {
+          "q": 4,
+          "e": 6,
+          "s": 0,
+          "tri": [
+            4,
+            0,
+            0,
+            0
+          ],
+          "rhs2": 20,
+          "free": 0,
+          "nonfree": 4
+        }
+      }
+    },
+    {
+      "name": "wheel C4",
+      "n": 5,
+      "checks": 5000,
+      "locks": 483,
+      "tight": 0,
+      "nonfreeLocks": 0,
+      "mode": "random",
+      "example": {
+        "lists": [
+          [
+            0,
+            1,
+            6
+          ],
+          [
+            1,
+            2,
+            6
+          ],
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            3,
+            0,
+            4
+          ],
+          [
+            4,
+            0,
+            2,
+            5
+          ]
+        ],
+        "z": {
+          "q": 7,
+          "e": 8,
+          "s": 2,
+          "tri": [
+            0,
+            0,
+            0,
+            4
+          ],
+          "rhs2": 28,
+          "free": 5,
+          "nonfree": 0
+        }
+      }
+    },
+    {
+      "name": "C5+C4 figure8",
+      "n": 8,
+      "checks": 5000,
+      "locks": 32,
+      "tight": 3,
+      "nonfreeLocks": 15,
+      "mode": "random",
+      "example": {
+        "lists": [
+          [
+            0,
+            1,
+            8,
+            9
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            9
+          ]
+        ],
+        "z": {
+          "q": 10,
+          "e": 9,
+          "s": 2,
+          "tri": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhs2": 20,
+          "free": 8,
+          "nonfree": 0
+        }
+      }
+    },
+    {
+      "name": "C4+C4 dumbbell",
+      "n": 8,
+      "checks": 5000,
+      "locks": 30,
+      "tight": 1,
+      "nonfreeLocks": 13,
+      "mode": "random",
+      "example": {
+        "lists": [
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            5,
+            9
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            9
+          ]
+        ],
+        "z": {
+          "q": 10,
+          "e": 9,
+          "s": 2,
+          "tri": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rhs2": 20,
+          "free": 8,
+          "nonfree": 0
+        }
+      }
+    },
+    {
+      "name": "two C3 join edge",
+      "n": 6,
+      "checks": 5000,
+      "locks": 948,
+      "tight": 195,
+      "nonfreeLocks": 384,
+      "mode": "random",
+      "example": {
+        "lists": [
+          [
+            0,
+            1,
+            6
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            5,
+            0
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            5,
+            4
+          ]
+        ],
+        "z": {
+          "q": 8,
+          "e": 7,
+          "s": 2,
+          "tri": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "rhs2": 23,
+          "free": 4,
+          "nonfree": 2
+        }
+      }
+    }
+  ],
+  "edgeLabels": [
+    {
+      "name": "C4",
+      "q": 4,
+      "e": 4,
+      "s": 0,
+      "tri": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rhs2": 8,
+      "free": 0,
+      "nonfree": 4
+    },
+    {
+      "name": "C5",
+      "q": 5,
+      "e": 5,
+      "s": 0,
+      "tri": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rhs2": 10,
+      "free": 0,
+      "nonfree": 5
+    },
+    {
+      "name": "C6",
+      "q": 6,
+      "e": 6,
+      "s": 0,
+      "tri": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rhs2": 12,
+      "free": 0,
+      "nonfree": 6
+    },
+    {
+      "name": "K2,3",
+      "q": 6,
+      "e": 6,
+      "s": 1,
+      "tri": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rhs2": 12,
+      "free": 5,
+      "nonfree": 0
+    },
+    {
+      "name": "theta 1/3/3",
+      "q": 7,
+      "e": 7,
+      "s": 1,
+      "tri": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rhs2": 14,
+      "free": 6,
+      "nonfree": 0
+    },
+    {
+      "name": "theta odd-girth 2/3/4",
+      "q": 9,
+      "e": 9,
+      "s": 1,
+      "tri": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rhs2": 18,
+      "free": 8,
+      "nonfree": 0
+    },
+    {
+      "name": "K3,3",
+      "q": 9,
+      "e": 9,
+      "s": 3,
+      "tri": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rhs2": 18,
+      "free": 6,
+      "nonfree": 0
+    },
+    {
+      "name": "diamond",
+      "q": 5,
+      "e": 5,
+      "s": 1,
+      "tri": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "rhs2": 17,
+      "free": 4,
+      "nonfree": 0
+    },
+    {
+      "name": "C6 same-parity chord",
+      "q": 7,
+      "e": 7,
+      "s": 1,
+      "tri": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "rhs2": 18,
+      "free": 6,
+      "nonfree": 0
+    },
+    {
+      "name": "K4",
+      "q": 6,
+      "e": 6,
+      "s": 2,
+      "tri": [
+        0,
+        0,
+        0,
+        4
+      ],
+      "rhs2": 28,
+      "free": 4,
+      "nonfree": 0
+    },
+    {
+      "name": "wheel C4",
+      "q": 8,
+      "e": 8,
+      "s": 3,
+      "tri": [
+        0,
+        0,
+        0,
+        4
+      ],
+      "rhs2": 31,
+      "free": 5,
+      "nonfree": 0
+    },
+    {
+      "name": "C5+C4 figure8",
+      "q": 9,
+      "e": 9,
+      "s": 1,
+      "tri": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rhs2": 18,
+      "free": 8,
+      "nonfree": 0
+    },
+    {
+      "name": "C4+C4 dumbbell",
+      "q": 9,
+      "e": 9,
+      "s": 1,
+      "tri": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rhs2": 18,
+      "free": 8,
+      "nonfree": 0
+    },
+    {
+      "name": "two C3 join edge",
+      "q": 7,
+      "e": 7,
+      "s": 1,
+      "tri": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "rhs2": 21,
+      "free": 6,
+      "nonfree": 0
+    }
+  ],
+  "totalCases": 63376,
+  "totalLocks": 15466,
+  "totalNonfree": 1174,
+  "status": "passed"
+}
