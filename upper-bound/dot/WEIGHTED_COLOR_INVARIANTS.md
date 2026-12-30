@@ -65,3 +65,21 @@ This theorem allows arbitrary long alternating singleton/batch reductions, and d
 ## 4. Why this is a new global target
 
 The actual coloring invariant substitutes for "there exists a nonzero coefficient" and brings in all proper exterior colorings, including Kempe changes, maximal independent set exchanges, and nonplanar quotient flexibilities. To close 11, one possible path is prove every biplanar 11-colorable exterior arising here has I_11=0 (not known in general; a K11 would give a nonzero invariant but forbidden by biplanarity). A weaker goal: show some batch/singleton elimination path forces a contradiction or an impossible kernel as above. If the terminal graph is 10-colorable, transferred invariant must vanish and all original boundary weights satisfy profile-specific equations. Do not claim arbitrary biplanar 11-colorable graphs have no invariant, or that every elimination ends 10-colorable. The next research is to combine profile freedom + arbitrary-size deletion and topology, not to expand the order frontier.
+
+
+## 5. Quotients, weight-range obstruction, and conditional flexibility
+
+Any identification of disjoint independent vertex groups in H to make a quotient Q preserves the invariant: each proper k-coloring of Q lifts to H, so assign each port the sum of original weights of its group, keep other weights. The total s remains EXACTLY unchanged. In particular if s≠0, ANY such quotient being (k−1)-colorable contradicts the original invariant. This needs no biplanarity of quotient if its actual coloring is otherwise proved.
+
+More generally if an independent set I in H can be forced monochromatic in some k-coloring (e.g. by a smaller biplanar quotient or high/core technique), write R=V(H)−(I∪N(I)). The color class containing I lies in I∪R. Every invariant w,s must therefore satisfy
+
+    w(I)+min_{A independent in H[R]} w(A) <= s
+      <= w(I)+max_{A independent in H[R]} w(A).
+
+The cruder bounds using sum of all eligible negative / positive weights suffice in many cases. Apply simultaneously to every invariant obtained by batch-profile choices or multiple affine identities. This is a new test for a jointly drawable identification even when quotient not yet (k−1)-colorable: overloading a weighted color class is itself impossible. For singleton original degree-k root w=1 on its neighbors, s=1, this recovers the standard pair-equality reduction. For signed free regions an overload needs control of compensating opposite-weight vertices; don't assume all weights positive.
+
+**Conditional BK flexibility, arbitrary order.** If H has maximum degree<=12 and no K9, then I_11(H)=0 conditional on BK9. Indeed every family of at most THREE disjoint independent groups of such H can be made monochromatic in an 11-coloring by quotient high/port core (QUOTIENT_HIGH_CORE_BK). Let v have nonzero invariant weight. Its degree d>=10. For d=10,11,12, choose d−9 disjoint nonedges among N_H(v): a maximum matching of fewer than d−9 nonedges would leave at least d−2(d−10)=20−d>=8 unmatched vertices forming a clique, which with v is K9 or larger. Enforce equality on these at most three pairs; v then sees <=9 different colors, hence can be singly recolored, contradiction. (For d<=9 immediate.) No invariant can survive in a terminal max-12 quotient with ordinary vertices no K9 if this flexibility applies. This is stronger than 11-colorability alone, but conditional and does not handle arbitrary high H.
+
+## 6. Higher algebraic necessary identities
+
+For a rational invariant vector w,s and palette of distinct k-th roots of unity, sum all palette jth powers is zero for 1<=j<=k−1. Thus product P_H times each power-sum linear combination L_j=Σ_v w_v X_v^j vanishes on the full k-ary grid (improper assignments vanish via graph polynomial; proper ones via invariant). Equivalently it is in the ideal (X_v^k−1), and its highest homogeneous part is zero in the truncated quotient (X_v^k). This gives all k−1 homogeneous annihilation equations, not just linear L_1. If P_H has some bounded AT monomial, joint annihilation could yield degree/rank constraints on nonzero w. Simple Lefschetz injection for L_1 only forces degree on its support >=(k−1)|supp|/2 in the truncated ring, not yet enough versus biplanar average degree. No assertion that the full invariant subspace is always zero without extra hypotheses.
