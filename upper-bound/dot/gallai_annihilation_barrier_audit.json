@@ -1,0 +1,12 @@
+{
+  "moments": {
+    "cases": 1336,
+    "checks": 1964
+  },
+  "patches": {
+    "tested": 63003,
+    "locks": 7098,
+    "unaryComponentsInLocks": 170,
+    "saturatedUnaryComponents": 170
+  }
+}
