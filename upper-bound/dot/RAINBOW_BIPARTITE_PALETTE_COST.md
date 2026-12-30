@@ -88,3 +88,40 @@ All-order occurrence target: find an active position v with a sufficiently rich 
 ## 4. Audit plan
 
 The proof is direct and only uses list colorability + reachability/arc counts. Independent targeted exhaustive/random local list-coloring checks to follow. No finite graph-order exclusions claimed.
+
+## 5. IMPORTANT strengthening: triangle-free, not merely bipartite
+
+Every step in §1 uses only absence of triangles: cliques of free-label supports have size<=2, two neighbors of a vertex are nonadjacent, and the two vertices z,w both adjacent to v cannot be adjacent. Thus **(R) holds for ALL triangle-free graphs**, even those with odd cycles and arbitrary odd-girth. In §2 one may use any triangle-free degree-choosable batch (non-Gallai components); no bipartiteness required. This avoids the need to select an induced bipartite subgraph of an otherwise triangle-free frontier.
+
+The bound is sharp: for any triangle-free graph B with every connected component containing a cycle, give each edge a distinct label, and at each vertex give exactly the labels of its incident edges. A proper coloring exists (orient one cycle per component cyclically, direct tree branches toward it; choose one outgoing edge at each vertex, no edge chosen by both endpoints). Any proper coloring is injective since a label can repeat only at its adjacent endpoints. Here q=e. So no strict improvement of (R) across this class is possible without additional structure. If T empty and e=q, every free color must occur exactly twice on adjacent endpoints: the list system consists of edge labels, allowing multiple labels on some edges and none on others, with incident label multiplicities equal to original degrees.
+
+## 6. Quantitative triangle penalty for arbitrary graph
+
+The argument extends even beyond triangle-free B by charging the exact triangles that permit violations. Use exact degree lists, no isolates, and the same F,T,s, free-color definition. No assumption B is biplanar. Let t_i be number of triangles with EXACTLY i vertices in F, i=0,1,2,3. Put omega=max(2,clique number of B). We prove
+
+    e(B) <= q + (3/2)t_0 + t_1 + (3/2)t_3 + ((omega−2)/2)s.   (TR)
+
+In particular e<=q+(3/2)t(B)+((omega−2)/2)s, with the t_2 triangles imposing NO extra charge in refined TR. This is another order-free necessary condition, useful when a neighborhood has a rich sparse cycle structure but some triangles.
+
+Proof. The closure T, singleton recolor adjacency, and t_v<=1 facts in §1 did not use triangle-freeness. Every in-neighborhood of allowed arcs on T is a clique in B: a nonadjacent incoming pair would force both outgoing arcs missing as before, impossible. Write a_v for T-indegree, Z=#{v∈T:a_v=0}, and R=sum_v max(0,a_v−1). Each extra incoming arc is bounded by the number of incoming-neighbor pairs, each such pair forms a triangle, and at most three vertices can charge one triangle. Thus R<=3t_0. The exact arc count becomes
+
+    2e(T)+k−|T| = sum_v a_v = |T|−Z+R,
+    2e(T)+k = 2|T|−Z+R,
+
+where k=e(T,F).
+
+Let ell be the number of nonfree-label occurrences in F lists. Every such occurrence f(v)∈L(z), z∈F, requires a cross edge vz with v∈T. Since t_v<=1, each T vertex can supply at most one occurrence. If a_v=0, charge it to Z. If a_v>=1 then v has an incoming neighbor w in T; since v is a contact vertex it has full outgoing arcs, so v↔w. As §1, swap their palette labels. Unless z adjacent to w, recoloring z to f(v) after swap gives proper noninjective coloring. Thus triangle v,w,z exists, of type t_1. A triangle has at most two T vertices that can charge it, so ell<=Z+2t_1.
+
+For free labels used by f, their support is a clique contained in F. If its size r>=3 and assigned owner is v, excess r−2 above two list occurrences can be charged to distinct triangles within that clique containing v (there are binom(r−1,2)>=r−2). Across used colors each triangle charged at most three times since every used color has a distinct owner. For the s unused free colors each excess<=omega−2. Consequently total free label occurrences <=2(|F|+s)+3t_3+(omega−2)s. (Colors with support size1 only make the count stronger.) Sum F degree-list sizes:
+
+    2e(F)+k <= 2(|F|+s)+3t_3+(omega−2)s+ell.
+
+Add the exact 2e(T)+k equality; use ell≤Z+2t_1 and R≤3t_0, divide by2. This gives TR. For size>=degree lists preserve a proper coloring while trimming exact subsets as before; the coarser bound with all triangles and clique number of B then remains valid, since palette q and s can only increase. For isolated vertices, their available labels must be disjoint from every other list under rainbow lock (each listed color usable from f by an unused-color recolor, or already used; a shared label with another isolate or vertex produces a duplicate by choosing its color and holding remaining coloring fixed). Thus removing them cannot increase s and does not change e or triangles. The coarse bound remains valid with isolates as well. The refined t_i statement assumes exact degree lists no isolates so F,T are well-defined from that restricted system.
+
+## 7. Active-port payment even with triangles
+
+In §2 under an actual lock, B list palette belongs to L(v) with q<=n+f_A(v), s<=f_A(v). Every proper B list-coloring injective, and B is degree-choosable. Apply coarse TR:
+
+    e(B)−|B| <= (omega/2) f_A(v) + (3/2)t(B).
+
+Thus if 2(e(B)−|B|)>omega f_A(v)+3t(B), A∪B pays. For triangle-free B this is EXACTLY P (omega=2); for sparse triangles explicit triangle penalty. B is adjacent to v in a biplanar graph, so omega<=7 by no K9 (or <=6 all original low including v, conditional on no-low-K8). No BK needed for the bound itself. The refined partition permits a stronger check if actual list structure or impossible triangle types are known. This does not prove such a dense batch is unavoidable. 
