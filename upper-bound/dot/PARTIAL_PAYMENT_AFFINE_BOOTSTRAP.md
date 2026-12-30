@@ -52,3 +52,17 @@ For D=G, actual identity would force s=0 (no exterior). More generally all profi
 - use both-page contraction, exact high classes, or no-profile theorem after reaching enough highs.
 
 This establishes the missing propagation of actual (not just leading coefficient) invariants through **arbitrarily long degree-list/greedy bootstrap regardless of zero rows**. It does not establish unavoidability of nonzero terminal profile. Universal upper bound remains12.
+
+## Fixed-control direct free-cycle certificates (no identification required)
+
+We re-ran the deterministic free closure on ONLY the six previously supplied adversarial controls (`bootstrap_P29_controls.json`, `gallai_bootstrap_controls.json`). Unlike earlier pair-identification closure experiments on p78bar and tbA, this implementation starts with JUST a degree11 root, tracks exact signed transfer through ordinary greedy gates and degree-list cycle (possibly one-chord) batches, and detects active slack. For these particular fixed controls, the terminal certificates happen to be nonzero AT coefficients; no need for conditional BK to certify coloring.
+
+- Four 89-vertex high-degree adversarial controls: all 191 original degree11 roots immediately yield active slack by greedy signed path, as prior research found; some prefixes absorb highs before payment. Longest 9 steps. No disappearance.
+- Both 492-vertex all-low controls p78bar and tbA: **24/24 original roots EACH, all 48 total, pay directly by free-root closure, one even-cycle batch, then greedy active slack WITHOUT merging any outside pair**. Longest 12 and 13 steps respectively (a batch counts as one step). No disappearance. Earlier experiments demonstrated repair using a pair plus degree-list batch; these are simpler no-identification certificates on same supplied graphs.
+
+Saved [partial_bootstrap_probe.js](partial_bootstrap_probe.js), [partial_bootstrap_probe_results.json](partial_bootstrap_probe_results.json). Independent verifier [verify_partial_bootstrap_probe.js](verify_partial_bootstrap_probe.js) with [partial_bootstrap_probe_audit.json](partial_bootstrap_probe_audit.json) reconstructs root and each batch conditions, recomputes B's coefficient, then constructs FINAL monomial target (root exponent−1, slack exponent+1), checks actual list caps, and evaluates FINAL graph polynomial coefficient directly by vertex elimination (not using transfer recurrence). **All 239/239 direct certificates nonzero** including 48 cycle batches. Replays:
+```
+node partial_bootstrap_probe.js bootstrap_P29_controls.json gallai_bootstrap_controls.json > partial_bootstrap_probe_results.json
+node verify_partial_bootstrap_probe.js partial_bootstrap_probe_results.json bootstrap_P29_controls.json gallai_bootstrap_controls.json
+```
+This means static minimum-degree/geometry adversarial controls are NOT obstructions even to direct AT free-root payment with a degree-list cycle; it suggests targeting THIS unbounded process rather than looking for small pair identifications. It does not prove that every critical biplanar graph contains such a payment, and no new graph orders or lower-bound candidates searched. The general actual invariant transfer survives beyond polynomial certificate success and is stronger at a hypothetical stationary/cancelled boundary.
