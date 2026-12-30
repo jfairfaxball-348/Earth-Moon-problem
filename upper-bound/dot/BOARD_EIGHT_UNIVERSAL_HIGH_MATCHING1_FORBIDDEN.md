@@ -1,0 +1,43 @@
+# Eight common degree-eight candidates: star/triangle complement impossible
+
+30 Dec 2026. Completes m8 universal-candidate case, using all-order Gallai contact bounds and exact Hall check. Same board/setup as BOARD_EIGHT_UNIVERSAL_HIGH_MATCHING2_FORBIDDEN: K maxdegree8 chi8 no K8, J all common deletion candidates, eight degree8 positions M including universal v; L other degree7 J. Earlier matching3 excluded analytically, matching2 via two independent local verifiers. Here Q=complement M has matching number<=1. No generic graph order search. If L empty, earlier classification J=K8−e possible! Thus throughout this theorem ASSUME L NONEMPTY (the earlier m8 matching2/3 proofs also directly deal with L nonempty; m8 all-high separately classified). We freeze W colors from proper K−y coloring for y∈L, so M is actually 7-list-colorable under those frozen colors.
+
+## 1. Triangle Q
+
+Nontriangle five sites universal M, cap1 contact each in L. Triangle sites have cap3. Group triple common label (lists>=5, common>=1), other five singleton distinct (lists>=5, actually singleton d_M7 =>>=6, greedy for six groups). Any bad C has min internal degree>=2 (only six groups). Any leaf private t>=2 or single block s>=3 cannot use singleton cap1 (would need full). Thus only one exterior group available (triangle). Single clique s>=3 requires 8−s groups, possible only s7, but partial triple max6 and full site cap3. Odd cycles require5 groups. Multi leaf clique t>=2 requires7−t groups, only t6 possible; partial triple all doubles, exhausts their total C-contact allowance2, leaving another leaf no partial contact (always needed). Odd cycle leaf r5 impossible. Therefore no bad C. (Empty Q gives K8 impossible.)
+
+## 2. Star Q and matching feasibility (important: not every pair colorable a priori)
+
+Let star center z, f missing edges (1<=f<=6 because v universal). Noncenter SEVEN positions form clique; star leaves d_M6 → L-contact cap2 and lists>=5; non-star noncenter universal d_M7 → cap1 and lists>=6. Let w be chosen partner, pair {z,w} and six noncenter singletons, total7 groups. Pair common list>=3. Frozen W lists. Hall can fail only:
+- subset of SIX groups all with union exactly5. Necessarily pair plus FIVE leaf singletons (universals have >=6), so f=6, and these five leaf lists identical five-set (each has exactly2 forbidden distinct W labels). Then all five sites have NO L contacts (degree6 in M plus two W neighbors). This special failure handled below.
+- ALL seven groups have union<=6. Some common color d missing from all six noncenter singletons and from pair. Noncenter K7 itself IS 7-list-colorable (retain actual coloring K−y), so no label missing from all seven noncenter; hence d available at w but forbidden z. Each of at most TWO forbidden z labels can be available uniquely at at most one noncenter position. Thus this type makes at most TWO candidate partners unavailable.
+
+For f=6 special six-group failure, five noncenter leaf sites have no L contacts. Then each L vertex has at most3 M neighbors (z,w,v); any L component min internal degree>=4. In ANY FEASIBLE pair grouping (exists), all full/partial block arguments apply; leaf clique t>=4 cannot touch singleton v full, and only z,w remain for its exterior palette. For t4 it needs3 distinct colors but only two sites, impossible. For t5/6 all-full excluded, partial pair covers<=4, impossible. Single clique s>=5 similarly all-full excluded and partial impossible. Therefore no bad C in this exceptional availability case, contradiction. We can henceforth ignore it and have >=f−2 feasible partners; sometimes more below.
+
+## 3. Contact budget and local failing patterns
+
+b_total<=8+2f<=20. A failing leaf-private set must see exactly its required number exterior groups, all partial paired masks partition it, singleton contacts full, as previously.
+
+Single components:
+- K1 has seven M contacts, omits one position t. If t=z, its seven noncenter neighbors form K8 with it, impossible. Else it fails only if partner w=t (any other pair both contacts yields repeat; if t nonleaf no failure). cost7.
+- K2 r6. Full6 requires all full sites cap>=2; if no z, six noncenter clique+K2 gives K8. Else z plus five leaves (f>=5), at most1 failing partner. Partial pair splits two endpoint contacts, other5 full sites all leaves (f>=6); only this specified pair can fail. cost12.
+- K3 r5: full sites noncenter cap<=2 cannot cover3. Partial pair would require four other FULL noncenters, impossible. Larger single clique all-full excluded, partial pair can't cover>4 (s4 also needs noncenter full impossible). Long odd single cycle r5 cannot partial/full. Thus only K1/K2 risks.
+
+Multi-block: leaf clique t>=3 all-full excluded, partial pair cover<=4, t3/4 requires full other noncenter sites cap<=2 impossible. Longer odd leaf similarly full sites too small/partial impossible. Only two or more edge leaves t1 or triangle leaves t2. Budget base7+leaf contributions5/8<=20 permits either two t1 (min cost17) or mixed t1+t2 (cost20 with f6); two t2 or three leaves impossible.
+
+### Two edge leaves (t1)
+Leaf private vertex needs six distinct exterior colors. Its support is six M sites. Bad for partner w iff pair not contained in that support. Consider C=path length2 (two edges): both private endpoints see six M each. Their support intersection >=4. Each shared noncenter exhausts cap2 (or impossible cap1). Middle cut needs5 M contacts (d_C2), so intersection must be exactly4 containing z and three leaves (if >=5, or four all noncenter, <5 available sites). Both leaf supports contain z and their union is ALL eight M. Thus any chosen partner w is in at least one support along with z, gives repetition, repairs C.
+Other possibility (budget20): chain of zero-cost K7 blocks plus two leaf edges, no positive-cost intervening block because next positive contribution5 would exceed20. Two K7 blocks cannot meet at a degree7 low cutpoint. Thus only one K7 internal, edge leaves attached at distinct cutpoints. Five private K7 vertices each sees exactly ONE M site; in bad system same color at all. Partial pair can't cover five (partial sites cap2 by earlier local lemma), so full site t sees all five, must be center z (all noncenter cap<=2). K7 block palette is all OTHER six labels, forcing both edge block palettes to label(z) at their cutpoints. Then both leaf private vertices must have six exterior colors EXCLUDING label(z), so neither z nor paired w adjacent either. Each leaf contacts all OTHER six noncenter sites, including universal v cap1. Impossible both. Hence no multi two-edge-leaf failure.
+
+### Mixed edge and triangle leaf (cost20)
+No additional positive blocks, K7 can't attach triangle (cut degree6+2>7) and can't meet another K7, so they share cut. Triangle privates require five colors. If full five sites omit z, they are five leaves cap2 exhausted; cut needs4 M contacts, only3 other positions, impossible. If full includes z, other four leaves exhausted, edge private needs six distinct M contacts but at most4 positions remain available. If partial, four full leaves exhausted, same issue. Impossible. Therefore no multiblock failures.
+
+## 4. Select a feasible pair
+
+Contact budget20 means at most two K1 singles or one K2 plus one K1, or one K2; each can fail for at most one partner. For f>=5 at least f−2>=3 feasible (special Hall case already resolved), choose good.
+
+For f<=4 K2 cannot ever fail (requires >=5 leaves), only K1. If there is a K1 risk its 7 M neighbors include at least two nonstar universal positions (f<=4 leaves, one missing site); both have cap1 exhausted, hence FULL7 lists (no W contacts). At least one full list remains singleton for ANY partner; full7 list kills Hall failure of seven groups. f<=4 also excludes six-group Hall failure. Therefore ALL f partners feasible when K1 exists. If f>=3 avoid at most2 failing choices. f=2 budget12 permits at most1 K1, choose other. f=1 budget10 at most1 K1; its sole failure partner t would mean its seven neighbors contain z but omit unique nonneighbor w=t, i.e. form K7, giving K8 with C, impossible. If no relevant K1 and f<=4, any feasible pair (exists) works. Finished.
+
+## 5. Consequence
+
+For m=8 with universal v, L nonempty impossible (all Q matching sizes excluded). Thus J=M all-high. By BOARD_ALL_HIGH_INTERSECTION_SMALL_CLASSIFICATION the only such J is K8 minus one edge, with >=11 old overloads from exterior critical augmentation. All analytical here; matching2 proof elsewhere has independently replayed forced local leaf verification. Remaining m9 mixed/high cases and J containing old-overload candidates. Universal upper bound remains12.
