@@ -1,0 +1,86 @@
+{
+  "local": [
+    {
+      "name": "C4",
+      "n": 4,
+      "edges": 4,
+      "alphas": 1,
+      "listAssignments": 200,
+      "colorings": 1134,
+      "momentChecks": 800,
+      "annihilatorChecks": 0
+    },
+    {
+      "name": "C6",
+      "n": 6,
+      "edges": 6,
+      "alphas": 1,
+      "listAssignments": 200,
+      "colorings": 2860,
+      "momentChecks": 800,
+      "annihilatorChecks": 0
+    },
+    {
+      "name": "diamond",
+      "n": 4,
+      "edges": 5,
+      "alphas": 2,
+      "listAssignments": 200,
+      "colorings": 1310,
+      "momentChecks": 2000,
+      "annihilatorChecks": 200
+    },
+    {
+      "name": "C6+opposite chord",
+      "n": 6,
+      "edges": 7,
+      "alphas": 6,
+      "listAssignments": 200,
+      "colorings": 4093,
+      "momentChecks": 6000,
+      "annihilatorChecks": 200
+    },
+    {
+      "name": "C6+same chord",
+      "n": 6,
+      "edges": 7,
+      "alphas": 2,
+      "listAssignments": 200,
+      "colorings": 3268,
+      "momentChecks": 2000,
+      "annihilatorChecks": 200
+    },
+    {
+      "name": "K2,3",
+      "n": 5,
+      "edges": 6,
+      "alphas": 5,
+      "listAssignments": 200,
+      "colorings": 2837,
+      "momentChecks": 5000,
+      "annihilatorChecks": 200
+    },
+    {
+      "name": "clique+surplus",
+      "n": 4,
+      "edges": 6,
+      "alphas": 6,
+      "listAssignments": 200,
+      "colorings": 6312,
+      "momentChecks": 7200,
+      "annihilatorChecks": 2000
+    },
+    {
+      "name": "cycle-batch surplus",
+      "n": 6,
+      "edges": 6,
+      "alphas": 6,
+      "listAssignments": 200,
+      "colorings": 3266,
+      "momentChecks": 6000,
+      "annihilatorChecks": 200
+    }
+  ],
+  "chordFormulaChecks": 43680,
+  "allPassed": true
+}
