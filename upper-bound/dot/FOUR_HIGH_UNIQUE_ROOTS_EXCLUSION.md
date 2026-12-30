@@ -110,3 +110,11 @@ Dominance only removes a type if some OTHER type on same U has >=trim cost, <=co
 After canonical relabeling of reserved colors only FIVE enhanced budget tuples were required, each a=3,r=3,pool size4. Each has 317 retained harder types and 5,359,519 component triples; EVERY triple has a feasible trim/mask/star choice. [two_repeat_root_hub_masks_audit.json](two_repeat_root_hub_masks_audit.json) independently replayed, unresolved0. No graph order enumeration: finite private block size (<=7 by no-low-K8), finite pools from fixed global incidence, all actual T components arbitrary order.
 
 Thus **x=2,y=0 also excluded**. For four-high K4 with all roots touching some high, at least THREE repeated high incidences necessary. Cases x=1,y=1 and x=0,y=2 not yet claimed; general H remains open.
+
+## Extension: ALL cases x+y<=2
+
+The exact same private-pattern residual-star proof extends to x=1,y=1 and x=0,y=2, by separately enumerating their finite Euler incidence budgets. High-free roots are never in T_h, and are broad if used as asymmetric boundary representatives (so their count need not be tracked as pool vertices). Multiple-root pattern enumeration is unchanged.
+
+Combined reproducible script [verify_two_exception_root_hub_masks.js](verify_two_exception_root_hub_masks.js) and audit [two_exception_root_hub_masks_audit.json](two_exception_root_hub_masks_audit.json) cover all x+y=2. For x=1,y=1: 359,274 high-incidence multisets / 1,028,922 shared allocations, 204 simple-stage unresolved; enhanced local star check resolves ALL. For x=0,y=2: 186,397 multisets / 594,306 shared allocations, 207 simple-stage unresolved; enhanced check resolves ALL. Canonical local tuples reuse identical seed-label permutations; no change to mathematical abstraction. One r=4 tuple explicitly skipped (not declared solved); every global incidence allocation has ANOTHER robust hub. Results executed independently in stages, combined replay script contains same enumeration and solver.
+
+Hence **every hypothetical minimum four-high K4 counterexample has x+y>=3**, at arbitrary order and unrestricted high degrees. This is still a subcase, not a universal 11-coloring result. Further increases in exceptional-root count grow incidence budget; simple upper bound by degree11 sources alone is inadequate. Need genuine nonlocal closure/unavoidability.
