@@ -114,3 +114,44 @@ With rationally independent colors, if two distinct V labels d,d' are triple-blo
 * Same parity (epsilon=+1): if two such rows exist, their triples are T−{d} for a fixed four-element color set T, d∈T. This algebraic pattern can occur for the divided difference of the quartic with roots T, whose homogeneous cubic is U³+U²V+UV²+V³; then four exceptional rows exist (not a claim every polynomial of that type arises from the wheel lists).
 
 Thus opposite-parity wheel constraints have degree<=2 on each side except at most TWO special colors, unlike arbitrary cubic relations. If all wheels are opposite parity, one may pre-prune their at most two special row colors at an arbitrarily chosen endpoint and then (in an ordering that puts chosen endpoints first, for example an acyclic orientation) when coloring the other endpoint at most two colors are forbidden by the wheel. The reciprocal-square theorem above reaches a comparable sufficient capacity without caring about coloring order; this actual row description may support a sharper global charge by exploiting overlap of special colors or a smaller DP core. No proof of such a sharper bound yet.
+
+
+## 8. Mixed-parity high rims with private opposite-parity degree13 vertices
+
+30 Dec 2026, 00:57 UTC. Another unconditional extension of §§2–3. It no longer requires every original high rim vertex to lie in one parity, when the opposite-parity high vertices are private and degree13. This preserves the global charging mechanism exactly.
+
+For each wheel, designate a nonempty set H_i of SHARED/connector high rims, all in one parity. All remaining rim vertices are original degree12 except t_i marked **private degree13 vertices** in the opposite parity. Assume each cyclic segment between successive selected hubs contains at most one such private high vertex. All private vertices of all wheels are disjoint, have no extra private contacts or extra contacts to outside selected hubs in this induced patch, and the selected hub graph has the same sign compatibility as in §2 (independence suffices). Private high vertices are NOT hubs of any other included wheel; their excess units can therefore be charged once.
+
+Extract center exponent l−1, ordinary private rim exponents 1, private degree13 rim exponents 0 (the actual cap 11−13+3−1=0). For each even segment between selected hubs z,w:
+* If it has no omitted private high, its rim path compression is B_e=X_z+X_w as before ("ordinary segment").
+* If it has one omitted private high, its position j along the segment is odd. Extracting exponent zero there gives (−1)^{L−j} X_z X_w=−X_zX_w ("forced segment"), exactly the earlier wheel compression with a single zero internal exponent.
+
+The spoke extraction at center contributes −sum of all rim variables. A mark at a selected hub contributes −(sum X_z) times the segment product. Marks on private ordinary segments produce the usual +X_zX_w corrections. A mark at a private high is impossible (target exponent0); a mark at another private vertex in a forced segment creates TWO internal zero exponents and contributes zero: the path between these two zero positions has one more edge than its internal exponent sum, with neither zero endpoint able to take an exponent. Hence, after pulling out the fixed sign of all forced segments, the compressed polynomial is
+
+    F = −(sum X_z) product_e B_e
+        + sum_{ordinary segment e=zw} X_z X_w product_{f!=e} B_f,
+    B_e = X_z+X_w for ordinary, X_z X_w for forced.
+
+All its coefficients are nonpositive by the same base-occurrence pairing proof (each correction pairs to two base choices, each marked-choice base occurs in at most two corrections). It has degree h+t+1 for h=|H_i|, t=t_i.
+
+### Flexible nonzero monomial with t+1 extra tokens
+
+For t=0 use the earlier balanced monomial: one exponent per hub, plus one extra assigned to any hub. For t>=1, remove the t forced segments from the cyclic hub order. The t remaining path components include isolated vertices. Each has one "component token" assigned to either endpoint (only choice if isolated). Select one variable per ordinary segment by orienting each path toward its chosen endpoint. Every hub now has exponent1, plus one extra at each chosen component endpoint (isolated hub receives exponent2 from its two incident forced segments). The final "mark token" may be assigned to ANY endpoint of ANY component, including an isolated vertex. Multiply by that marked variable from the initial sum.
+
+The resulting monomial is nonzero: the chosen base-term occurrence is used at most ONCE in the above pairing (its marked vertex has at most one ordinary segment). Every other base occurrence is used at most twice, while each correction uses two. So #base occurrences strictly exceeds #correction occurrences for this monomial, giving negative nonzero coefficient. This also works if both extra tokens choose same endpoint (exponent3). Thus our guaranteed assignments are exactly modeled by token-slot matching, with t+1 tokens per wheel: component endpoint choices, plus one mark token choosing any endpoint. For t=0 there is just one all-hub token.
+
+As before, every selected hub z receives baseline a_z (one per wheel incidence), and has cap(z)=2a_z−q_z−2 available slots for extra tokens. If all capacities nonnegative and these tokens can be matched, sign coherence and any hub-hub graph factor from a compatible bipartition give a nonzero bounded monomial (all private caps satisfied, and hub caps a_z+cap(z)+d_B(z)). This proves extension.
+
+### Global peeling with omitted-high excess credits
+
+Let Q_H be the excess sum of the selected hubs. If the number of wheels with >=2 SELECTED hubs exceeds Q_H+sum_i t_i, there must be a reducible subfamily. Thus it suffices if this number exceeds total GLOBAL Q, since omitted degree13 high vertices are private/distinct and not selected hubs.
+
+Proof: use the same peeling as §3, removing whole wheels and their associated tokens when removing any touched hub. A negative hub capacity again removes <=q_z wheels and charge them to that hub once. When all capacities nonnegative and Hall fails for some token subset I, let H be its union of supports, and T the wheels touching H. Since cap(z)>=a_z−q_z,
+
+    E(H, surviving wheels) < sum_{z∈H} q_z + |I|.
+
+For a wheel i∈T let e_i=|H_i∩H|>=1 and j_i=#of its tokens in I. If j_i<=t_i, then e_i>=1+j_i−t_i. If j_i=t_i+1 (ALL of its tokens in I) and it has >=2 selected hubs, the mark support contains at least two hubs: for t=0 all hubs; for one ordinary path its two endpoints; for several components at least one endpoint each. Thus e_i>=2=1+j_i−t_i in this case also. For single-hub wheels allow an error of 1. Summing,
+
+    E(H, surviving wheels)>=|T_multi|+|I|−sum_{i∈T}t_i.
+
+Hence |T_multi|<sum_{z∈H}q_z+sum_{i∈T}t_i. Remove those hubs and all wheels T; charge each removed selected hub once and each removed private high once, never more. Since the initial number of multi-selected-hub wheels exceeds total available charge, the surviving family cannot become empty and must eventually satisfy Hall, proving the conditional structural theorem. This generalizes prior all-even family peeling with no graph-order bound, covers opposite-parity high positions that are private single-excess vertices, and connects the payment criterion directly to the global high excess. It does not yet treat mixed-parity SHARED hubs, private high degree14+, extra cross edges involving private portions, or multiple omitted highs in one segment.
