@@ -1,0 +1,97 @@
+{
+  "results": [
+    {
+      "x": 2,
+      "y": 0,
+      "multisets": 431225,
+      "allocations": 1078890,
+      "simpleUnresolved": 144,
+      "unresolved": 0
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "multisets": 359274,
+      "allocations": 1028922,
+      "simpleUnresolved": 204,
+      "unresolved": 0
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "multisets": 186397,
+      "allocations": 594306,
+      "simpleUnresolved": 207,
+      "unresolved": 0
+    }
+  ],
+  "enhancedTuples": [
+    {
+      "key": "3|3|[{\"label\":-1,\"low11\":false},{\"label\":-1,\"low11\":false},{\"label\":2,\"low11\":true},{\"label\":2,\"low11\":true}]",
+      "tried": 5359519,
+      "nTypes": 317,
+      "good": true
+    },
+    {
+      "key": "3|3|[{\"label\":-1,\"low11\":false},{\"label\":2,\"low11\":false},{\"label\":2,\"low11\":true},{\"label\":2,\"low11\":true}]",
+      "tried": 5359519,
+      "nTypes": 317,
+      "good": true
+    },
+    {
+      "key": "3|3|[{\"label\":-1,\"low11\":false},{\"label\":2,\"low11\":false},{\"label\":2,\"low11\":false},{\"label\":2,\"low11\":false}]",
+      "tried": 5359519,
+      "nTypes": 317,
+      "good": true
+    },
+    {
+      "key": "3|3|[{\"label\":-1,\"low11\":false},{\"label\":-1,\"low11\":false},{\"label\":2,\"low11\":false},{\"label\":2,\"low11\":true}]",
+      "tried": 5359519,
+      "nTypes": 317,
+      "good": true
+    },
+    {
+      "key": "3|3|[{\"label\":-1,\"low11\":false},{\"label\":2,\"low11\":false},{\"label\":2,\"low11\":false},{\"label\":2,\"low11\":true}]",
+      "tried": 5359519,
+      "nTypes": 317,
+      "good": true
+    },
+    {
+      "key": "3|3|[{\"label\":-1,\"low11\":false},{\"label\":-1,\"low11\":false},{\"label\":-1,\"low11\":false},{\"label\":2,\"low11\":true}]",
+      "tried": 5359519,
+      "nTypes": 317,
+      "good": true
+    },
+    {
+      "key": "3|3|[{\"label\":-1,\"low11\":false},{\"label\":-1,\"low11\":false},{\"label\":2,\"low11\":false},{\"label\":2,\"low11\":false}]",
+      "tried": 5359519,
+      "nTypes": 317,
+      "good": true
+    },
+    {
+      "key": "2|2|[{\"label\":-1,\"low11\":false},{\"label\":-1,\"low11\":false},{\"label\":-1,\"low11\":false},{\"label\":-1,\"low11\":false}]",
+      "tried": 50403,
+      "nTypes": 317,
+      "good": true
+    },
+    {
+      "key": "3|3|[{\"label\":-1,\"low11\":false},{\"label\":-1,\"low11\":false},{\"label\":-1,\"low11\":false},{\"label\":2,\"low11\":false}]",
+      "tried": 5359519,
+      "nTypes": 317,
+      "good": true
+    },
+    {
+      "key": "3|3|[{\"label\":-1,\"low11\":false},{\"label\":-1,\"low11\":false},{\"label\":-1,\"low11\":false}]",
+      "tried": 1771,
+      "nTypes": 21,
+      "good": true
+    },
+    {
+      "key": "3|4|[{\"label\":-1,\"low11\":false},{\"label\":-1,\"low11\":false},{\"label\":-1,\"low11\":false}]",
+      "good": false,
+      "skip": true
+    }
+  ],
+  "allPassed": true,
+  "note": "Combined results from independently executed stages using same solver and reused verified canonical tuples. Full combined replay script provided."
+}
