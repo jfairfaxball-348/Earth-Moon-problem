@@ -1,0 +1,50 @@
+# Arbitrary partial region plus root deletion: simultaneous exact-class invariant obstruction
+
+30 Dec 2026. **General all-order extension of HIGH_FREE_WHEEL_ROOT_SUBSIDY beyond fixed wheels.** Conditional BK9 for the seeded exterior coloring, no-low-K8 only for clique trim bound. Actual partial-payment profiles are from PARTIAL_PAYMENT_AFFINE_BOOTSTRAP. Does not assume full payment at all positions, fixed graph order, or a wheel palette. This directly addresses the remaining unavoidability of a suitable region.
+
+## 1. Arbitrary root-anticomplete deletion region subsidizes one high
+
+In a hypothetical minimum graph G with four original highs K4, let D be any nonempty induced actual partial-payment region containing NO original highs. Assume D is anticomplete to all original degree11 roots outside D (e.g. a stationary free closure; membership size/order unrestricted). Some original roots may be inside D. For each high h let T_h be its original degree11 neighbors UNIQUE to h that lie outside D. Define a'_h to count all its neighbors outside D other than T_h and the other three highs. (These are original degree12 or repeated-high roots.) Let b'_h count shared edges from h to these nonhigh ordinary separators.
+
+In each layer link of h, both other highs and vertices in D are **strong separators**: they cannot be consecutive to a T_h position, because T_h roots avoid other highs and D. By exactly the cyclic run proof of HIGH_FREE_WHEEL_ROOT_SUBSIDY §6, #T_h components<=a'_h+b'_h, except all-T/all-strong links with a'_h=0 and T_h connected. Let T⊆T_h be trimmed to leave all its induced components with no whole-block partition, deleting L original roots (counts relative to T_h). Then after deleting D∪T,
+
+    d_(G−D−T)(h) = 3+a'_h+L.
+
+Thus a'_h+b'_h<=1 suffices to lower h to current<=10 (trim at most6). More generally L<=8−a'_h lowers h to<=11; L<=9−a'_h lowers to<=12. This uses h's contacts into D of ANY type (unique-root neighbors inside D simply no longer in T_h), not just wheel rims. If D large and consumes enough actual surplus separators, a'_h+b'_h becomes small. There is no cap on h degree.
+
+## 2. Preserve root common-label payment WHILE testing any desired exterior class
+
+Let H=G−D−T, h lowered to current<=12, remaining other three original highs G[K3] seed three distinct colors. For every D-boundary vertex u write w_u(p)=sum_(v∈D adjacent u)p_v, s(p)=sum_D p. T anticomplete D, so these are exactly the original D boundary weights restricted to H (no loss at T). Let W be all ordinary support of profiles in H, where 'ordinary' includes h (lowered) but excludes seeded three highs.
+
+**Exact restricted class theorem.** Choose ANY of the three high seeds j. For ANY independent I⊆W with no adjacency to high j, there exists proper 11-coloring of H (and simultaneously T) whose color class of j intersects W exactly in I and includes j as its only remaining original-high seed. We explicitly require any vertex h in W not in I because h adjacent every seed. Moreover choose the common absent reserved color for T at a DIFFERENT seed z (one of other two highs).
+
+Proof: extend seeded z to maximal independent set excluding all ordinary neighbors of T (to reserve a common label), and all later specified seeds including I and remaining highs. Next extend j seeded with j∪I, excluding W−I and other still-reserved high seeds. Extend third singleton seed maximally. Every original low surviving ordinary vertex u misses at most one required maximal-neighbor loss per *distinct boundary exclusion*: exclusion from z class if T-neighbor, from j class if D-boundary support. If both exclusions apply, it has at least two deleted neighbors, one in D one in T. Thus it begins degree<=12−k_D−k_T, loses at least 3−[T-neighbor]−[D-support] neighbors (or more if actual seed adjacency). Final degree<=9. Lowered h sees all three seed highs so degree<=9 irrespective of exclusions. Remaining original graph induced biplanar, no K9; BK9 gives 8 colors. Common z color absent from entire T outside neighborhood: all T roots unique-h avoid z seed, all ordinary neighbors deliberately excluded. T components degree-list color via no whole-block partition, and anticomplete D. Exact class of j has the prescribed intersection I by construction. If the j class is extended second, the third high seed is preserved; if z first has any ordinary support not in I that's harmless.
+
+Note important flexibility: unlike fixing one reserved label permanently, ANY desired seed j can be tested by making a different one z the common label. Thus mask cost of T does NOT consume the exact-class comparisons for D. This is an actual compatible set of colorings, not an assumption all colorings of H extend T.
+
+## 3. Consequences: D boundary profiles forced to common-three support
+
+In minimum G EVERY such H coloring (with T restored) must leave D locked, so each profile w has sum s on each color class. Test I=empty for each j: its high row equals s. Test singleton I={u} whenever ordinary u misses seed j: comparison gives w_u=0. Hence
+
+* each of the three high weights equals s;
+* every active original low boundary u sees ALL THREE other highs;
+* lowered h automatically sees all three, and may have nonzero weight;
+* total remaining (ordinary incl h) weight=8s, since total over original boundary is 11s (partial-payment lock cardinalities).
+
+**Immediate arbitrary-order stopping criterion.** If such a trim exists and a profile of D has ANY nonzero ordinary boundary weight missing ANY one of the three remaining high vertices, G colors. Nor can high boundary weights differ from s. This does not require D to be stationary in every sense, uniform, wheel, or full-payment at inactive positions. Only actual profile and NO D–outside-root edges. It may be easier to keep a boundary ordinary non-common-high weight than force D to absorb an original high directly.
+
+## 4. Nonzero total impossible through small high surplus S<=19, if h lowered to<=11
+
+Assume d_H(h)<=11 after trimmed roots, and let S=m+x=12−2b+y be the original four-high incidence surplus. If D has any profile with s≠0, by §3 its ordinary active support is contained in common-neighbor set of the three high seeds, plus h. Every original low vertex seeing all three highs costs at least2 units of S (degree11 contributes repeat x at least2; degree12 contributes m at least3). Thus if S<=19 there are at most9 such original low positions plus at most one h, so active ordinary support n_A<=10.
+
+Now choose ANY compatible seeded three independent sets with the T common-label demand as in §2 (I=empty for one nonreserved seed; all active ordinary support sees all three highs and thus cannot enter any seed class). In residual R all original high seeds gone, h current<=11 loses all three so d_R(h)<=8; other active ordinary vertices lose >=3 seed neighbors and began at current degree<=11 after D removal, hence all active support degrees<=8. R has max degree<=9, no K9; residual ordinary weights have sum s per each of its 8 color classes in EVERY proper 8-coloring, since such coloring extends seed sets and T and cannot extend D. We do NOT need R K8-free: any active-support clique of size6 would join the original high triangle to give original K9, so among active support no K8.
+
+For any J subset of active support of size<=9, add apex vertex joined exactly to J. Maxdegree<=9; new K9 would contain apex and a K8 in J, impossible. BK9 applies, supplying an 8-coloring of R with one color class avoiding J (apex's color). If support size<=9 take all J, contradict s≠0. If size=10, take all but each individual u, forcing w_u=s for every u; total then 10s instead of 8s, contradiction. Therefore actual support needs >=11, incompatible S<=19.
+
+**Hence for S<=19, any arbitrary actual region D as above with NONZERO TOTAL profile and a root trim lowering one high to<=11 contradicts minimum criticality.** In particular if some a'_h+b'_h<=1, this condition holds even with arbitrary Gallai block sizes, and WITHOUT first absorbing a high. This is a major relaxation of the earlier no-profile theorem requiring removal of a high. Nonzero zero-total profiles not covered by this count alone (ordinary weight missing-seed criterion still applies). Nor do we claim existence of such D or trim in every graph.
+
+In four-high K4, S<=19 means y<=7+2b. Arbitrary D growth might consume many high separators: for a'_h+b'_h small, count only h contacts still OUTSIDE D, not original h degree. Seek a nonzero-total region consuming enough global high incidence yet retaining at least one profile; if it becomes stationary no outside roots adjacent, all conditions usable. The previous first-annihilation theorem and partial bootstrap are relevant. No graph-order restriction.
+
+## 5. Relation to preceding stationary-wheel results
+
+For clean stationary wheel D=W, its sum profile s=2−ell ≠0, so §4 can pay it without special palette/pair analysis whenever selected root trim lowers h to<=11 and S<=19. HIGH_FREE_WHEEL_ROOT_SUBSIDY remains stronger in its exact-mask/rim cases with h current12 and all Gallai sizes through x+y<=3. This new theorem works for arbitrary region D including long nonstationary growth that eventually acquires root-anticompleteness, even if inactive positions accumulated. It uses only actual invariant profile; no direct wheel characterization. Universal bound remains 12.
