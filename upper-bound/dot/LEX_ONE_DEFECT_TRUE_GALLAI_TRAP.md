@@ -1,0 +1,27 @@
+# In the lexicographic one-defect H4 board the true Gallai trap is UNAVOIDABLE
+
+30 Dec 2026. H=K4 full original highs (or any setup with q=1 and high-free S7/four singleton palettes). **Strengthens BIG_PALETTE_ORBIT_GALLAI_TRAPS: the large-side access alternative is impossible here**, by forced d_S=8 of every low singleton defect from ONE_DEFECT_CRITICAL_DELETION_BOARD §2. This provides a single true full residual Gallai lock with actual one defect, though S may have overloads. No finite order exclusion.
+
+## 1. Entire trap moves at zero cost
+
+Start at genuine q1/min-Phi partition with S proper7colorable maxdegree8 and one singleton bad edge (low-low or blocked low/high). EVERY low singleton endpoint v of a sole defect at ANY such optimum is original d12 with exactly8 S neighbors (forced by critical deletion intersection and swap proof). Hence each such v has its UNIQUE forbidden palette S, and each of four singleton label groups has exactly one neighbor.
+
+Hold S fixed; use zero-cost critical switches among four singleton labels. Any current defect endpoint can switch to any other singleton and keep q1/Phi optimum, making its other singleton LOW neighbor the new defect partner. Same-label other low endpoint already critical. Therefore entire connected component D of induced singleton LOW graph that contains the original low defect is reachable through such moves. Each vertex is attainable as sole defect endpoint in ANY chosen singleton label, and all vertices are original d12 with 8 S neighbors, full residual degree4. Each attained state has exactly1 neighbor per singleton, so its high residual neighbors all have distinct labels; high labels fixed. Actual four-palette lists on D have size exactly d_D(v). If D list-colorable, recolor all of it to repair sole defect; impossible. Thus D is a true canonical bad Gallai tree, with K5 pure isolated or smaller clique/odd blocks and boundary high contacts, exactly as previous min-Phi H4 locks but now ONLY ONE of them at q1. Other residual low components are list-colorable in current singleton assignment.
+
+All original S overloads O are anticomplete to ENTIRE D: for each v in D attainable critical, S fixed keeps overloads O unchanged, and critical/overload separation forbids adjacency. Thus every v in D gives board K_v=S+v of maxdegree8, non-7colorable, with no O neighbor of v. All degree8 vertices of K_v have four rainbow exterior contacts by BOARD_ALL_EIGHT_VERTICES_RAINBOW. This is a one-component arbitrary-order trap (instead of many bad components) but S can contain separated original degree8 vertices, not all cap7.
+
+## 2. Moving deletion-board candidates between true traps
+
+Choose any v in D as current defect, K_v=S+v, J_v common deletion set. For each degree8 x in J_v, common deletion-board swap gives S'=K_v−x and sole defect x in singleton. New residual low graph replaces v by x, and its defect component D' is again a true degree4 Gallai trap by §1.
+
+If x nonadjacent v, x is existing S overload, hence anticomplete to ALL D (not just v). Thus D' contains no vertex of D−v: there was no low adjacency from D to any other original singleton low component, and x has no contacts into D. Moving an actual transferable overload transports the one true Gallai defect to a DISJOINT new residual component.
+
+If x adjacent v, x originally S saturated. Any low neighbor w of x in D−v must be adjacent v because w becomes member of D' and must have full residual degree4: it gains x; if did not lose v would have degree5. Furthermore for every connected component B of D−v touched by x, ALL original v-neighbors within B must be adjacent x, else their full degree becomes3, contradict true D' degree4. Therefore x's contact to each B is either none or EXACTLY N_D(v)∩B. If v chosen noncut, either x misses D−v entirely, or N_D(x)∩D includes ALL N_D[v]. (No other D contacts.) This recovers pure-Phi Gallai contact locks in the exact q1 board method, for transferable degree8 candidates only.
+
+## 3. Cubic exterior low neighbors of degree8 candidates
+
+For any degree8 common deletion candidate x of board K and any low exterior neighbor z in R=G−K, choose board state with x sole defect and label matching z. Then z is also sole-defect endpoint, so by forced d_S=8 it is original12, exactly8 neighbors in S=K−x, and its four singleton contacts consist of x plus one each other label. Thus z has **exactly3 neighbors in R and exactly9 neighbors in K**, with its three R-neighbor colors distinct. This is stronger than generic Kempe rainbow demand (which only implied degree_R>=3). Replacing x by z as added board vertex preserves S but changes board/exterior by one exchange, both valid near-coloring boards. If candidate x has only high exterior neighbors no such low swap possible.
+
+## 4. Remaining gap
+
+We now have an actual single true Gallai lock at q1, mobile at any of its vertices, with overloads anticomplete to whole trap. A transferable original overload (common critical deletion candidate in board) moves the lock to an entirely different residual component, whereas transferable saturated neighbors have exact branch contacts. Need choose a global potential guaranteeing these disjoint lock shifts terminate, or prove board F cannot have separated overloads under these incidence/geometry conditions. Exact-penalty/lex optimum does not imply cap7 or saturated-neighbor clique, so previous pure-Phi single insertion proof cannot be invoked blindly. Universal bound remains12.
