@@ -67,3 +67,20 @@ For 3-colorable original high exterior K, restriction of every boundary invarian
 If there are at least FIVE critical high vertices, active ordinary u (current degree<=11) loses >=5 neighbors just by deleting all highs in three maximal sets, leaving degree<=6. But its nonzero restricted I_8 weight requires degree>=7. Contradiction. Hence all ordinary weights zero, and since their total is 8s, every boundary profile has s=0. This alone rules out any full-payment affine region carrying a nonzero-total profile with such a high exterior.
 
 In particular if K itself is an odd cycle of length>=5 (arbitrary high degrees, no order bound), every high vertex critical and I_3(K)=0 by vertex-critical nonclique lemma. Both ordinary and high weights zero, so NO nonzero boundary profile survives. Thus a full-payment region with any active boundary is reducible if remaining highs are bipartite OR a vertex-critical odd cycle of length>=5 (conditional BK9). K3 is the exceptional critical high graph where ordinary support can survive, forced into the common neighborhood as previously described. This suggests an enlarged high-removal target: leave a bipartite high graph or a single odd-cycle critical core without extra high obstructions; no claim such a closure is unavoidable.
+
+
+## Effective-high set and profile-rank transversal (stronger than original-high deletion)
+
+The exact-class proof never actually needs ORDINARY vertices to have original degree<=12. It only uses their CURRENT degree in H <=12, and specified support W current degree<=11. Thus for ANY weight invariant w on an 11-colorable biplanar H define effective exceptional set
+
+    K(w) = {v:d_H(v)>=13} ∪ {v:d_H(v)=12 AND w_v!=0}.
+
+All other vertices have degree<=12, and their nonzero support degree<=11. Apply the same three-set BK proof with K(w) as the exceptional vertices. If H[K(w)] is bipartite, the exact empty and singleton support classes force w=0. If K(w) 3-colorable, restrictions on its invariant and ordinary support coverage apply exactly as before. No condition on the ORIGINAL high induced graph needed for this version.
+
+For a full-payment region with many profiles, let W_space be the vector space of actual exterior weight vectors. Write K_13 for current degree>=13 vertices and K_12* for degree12 vertices with some possible nonzero weight. If one can choose T⊆K_12* such that H[K_13 ∪ (K_12*−T)] bipartite and
+
+    dim W_space > |T|,
+
+then impose w_v=0 for v∈T; a nonzero w survives by rank-nullity and has effective high graph bipartite, contradiction under BK9. More sharply just check the actual linear constraints w_T=0 for a nonzero boundary vector. Thus one need not absorb an entire original high odd-cycle transversal: it suffices to DECREASE its current degrees to <=11, or to 12 with enough independent boundary profiles to annihilate their weights. This is a precise global rank-vs-exceptional-transversal target for arbitrary merged/grown regions. In particular the dimension to use is ACTUAL BOUNDARY rank, not internal profile dimension.
+
+Example in four-high K4 with D containing one high: if any remaining original high has current degree<=11, or degree12 and some nonzero boundary profile with total s=0, then that high can be removed from effective set (ordinary profile equality at original K3 gives w_h=s), leaving at most two exceptional vertices, contradiction. Hence if one high remaining has residual degree12, exterior invariant space may not contain any nonzero zero-total vector, so its rank must be at most1 (s a linear functional); and if residual<=11 no profile survive. This is stronger than original-high K3 charge and directly guides which high degrees to decrease, even without absorbing the high.
