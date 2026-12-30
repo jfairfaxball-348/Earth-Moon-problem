@@ -129,3 +129,59 @@ Thus if 2(e(B)−|B|)>omega f_A(v)+3t(B), A∪B pays. For triangle-free B this i
 ## Independent audit
 
 [verify_rainbow_palette_cost.js](verify_rainbow_palette_cost.js) and [rainbow_palette_cost_audit.json](rainbow_palette_cost_audit.json) directly enumerate proper list-colorings for 63,376 exact degree-list assignments retaining a fixed injective baseline, on 14 fixed graph shapes (triangle-free and triangle-containing). Included exhaustive 6,400 K2,3, 4,096 C6, 1,024 C5, 10,000 K4 cases, plus random cases for longer shapes. Among them, 15,466 were actual rainbow locks, 1,174 with nonempty nonfree part. Independently checked refined triangle charge, triangle-free bound and incoming clique/free label support on every lock. All passed; explicit edge-label equality examples on all 14 shapes also checked. The DFS does not assume SDR reachability or palette charge to determine locks. All analytical statements above remain all-size; the checks are not a graph-order exclusion frontier.
+
+## 8. Major upgrade: criticality removes the degree-choosability requirement
+
+For a hypothetical MINIMUM non-11-colorable G, A is nonempty partial-payment region, H=G−A is proper-induced and hence 11-colorable. Fix ANY proper coloring of H, and take ANY induced B⊆N_H(v) of an active v∈A. Hold colors of H−B fixed. The lists on B (before A colored) admit at least the original coloring of B. In every proper B recoloring, A must remain uncolorable (otherwise G colors). Therefore its active v still forces all B colors distinct and contained in augmented L(v), and all B list labels are usable by the earlier unused-label recolor argument. **No requirement B itself degree-choosable, connected, or non-Gallai to derive a contradiction in minimum G.** A single compatible exterior coloring suffices; one need not prove extension from EVERY exterior coloring to contradict minimality. This allows arbitrary root-neighbor batches including odd Gallai cactus components, or mixtures of trees and cycles. The earlier stronger conclusion 'extends every exterior coloring' still requires B degree-choosable; do not conflate.
+
+## 9. Palette charge with arbitrary degree-list deficiencies
+
+Let B be any graph, proper colorings of lists all injective as in §1, now assume only
+
+    |L(v)| >= d_B(v) − delta_v,   delta_v>=0.
+
+Lists need not be degree-size; existence of at least one proper coloring still essential. Keep one injective baseline f and same free/nonfree partition F,T. Let Delta_T=sum_(v∈T)delta_v, Delta_F=sum_(v∈F)delta_v. Then with same triangles t_i and omega=max(2,clique number B), q=palette size, s=q−n,
+
+    2e(B) <= 2q + 2 Delta_T + Delta_F
+                 + 3t_0 + 2t_1 + 3t_3 + (omega−2)s.        (DEF)
+
+In particular for triangle-free B,
+
+    e(B) <= q + Delta_T + Delta_F/2 <= q + sum delta_v.
+
+No degree bound, no assumption of exact sizes, connectedness, uniform weights or even bipartiteness. This is a direct edge charge for deficiencies; on triangles-free shapes one unit of deficiency can buy at most one extra edge above palette size.
+
+Proof: all freeable-label support and singleton adjacency restrictions are unchanged. For v∈T write k_v=|N(v)∩F|, a_v its allowed incoming neighbor count, m_v the number of missing T-neighbor outgoing arcs. Since all lists at v are its own plus neighbor labels in T,
+
+    m_v = d_T(v)−(|L(v)|−1) <= 1+delta_v−k_v.
+
+Let ell_v be number of F list occurrences of f(v), so ell_v<=k_v. A nonadjacent incoming pair still cannot have any mutual arc to its center (same two-neighbor recolor proof). Now split:
+* If v has NO mutual incoming neighbor, then every incoming neighbor uses one missing outgoing arc; a_v<=m_v, hence a_v−1+ell_v<=delta_v.
+* If v has a mutual incoming neighbor w, then EVERY other incoming neighbor u is adjacent to w; otherwise recolor u,w to f(v), v to f(w). Thus a_v−1 counts distinct triangles at v with w and another T incoming neighbor. Also for each occurrence of f(v) in some F neighbor z, swapping f(v),f(w) then recoloring z would give a proper noninjective coloring unless zw adjacent. Thus ell_v counts distinct triangles at v,w,z, type t_1. Charges distinct per v and each all-T triangle charged at most3 times, each t_1 triangle at most2 times.
+
+Therefore
+
+    sum_(v∈T)(a_v−1+ell_v) <= Delta_T + 3t_0+2t_1.          (*)
+
+T arc totals: 2e(T)+k−Delta_T <= sum_T |L(v)| <= |T|+sum_T a_v, where k=e(T,F) and the second inequality actually equality since lists contain f(v) and exactly its chosen arc labels. F totals: 2e(F)+k−Delta_F <= sum_F |L(v)| <= 2(|F|+s)+3t_3+(omega−2)s+sum_T ell_v by free label charge from §6. Add, insert (*), obtain DEF. Works when lists larger than minima and with isolates (no trimming). If delta=0, recovers triangle-free and general palette costs. This proof gives the cleaner triangle-free charge without individual component classifications, though prior exact structural statements remain useful.
+
+## 10. All-order ACTIVE-port and original-root inequalities including surviving highs
+
+In §8, for any B⊆N_H(v), its actual lists after fixing a proper H coloring outside B have sizes >=11−d_H(u)+d_B(u). Set delta_u=max(0,d_H(u)−11), allowing arbitrarily high surviving vertices. The B palette size q<=|B|+f_A(v), s<=f_A(v). Therefore DEF yields in minimum G
+
+    e(B)−|B| <= (omega/2)f_A(v) + sum_(u∈B) (d_H(u)−11)_+
+                     + (3/2)t(B).
+
+For triangle-free B, omega=2, t=0. **No AT/degree-choosability hypothesis on B, no bound on its original vertex degrees, and A may have been grown to ANY order.** If the inequality is violated it contradicts criticality from this compatible H coloring. This is more flexible than §2 strict every-exterior payment.
+
+In particular original degree11 root x, take A={x}, f_A=0. For EVERY induced subset B of N_G(x), each original low neighbor has delta=0, each original high h has delta=d_G(h)−12 (=q_h). Thus
+
+    e(B)−|B| <= sum_(h∈B high) q_h + (3/2)t(B),
+
+and for triangle-free B no triangle term. In fact here q=|B| and F empty (no unused colors), so need only T arc proof. This gives a hereditary actual criticality charge for each root with high neighbors, not merely the no-high case.
+
+### Complete root-link structure when all neighbors low and union link triangle-free
+
+Suppose x degree11, all neighbors original low, N_G(x) induces triangle-free graph. Let its layer-link cycles have lengths l0,l1 and s common spokes (common link vertices), l0+l1=11+s. Let h number of shared LINK edges (present in both cyclic link walks, not just duplicated union edges). Counting union edges gives e(N(x))>=11+s−h. The all-low palette bound above gives e<=11, so h>=s.
+
+If s>=1 and either link has any nonshared vertex, the shared-link edges form a subgraph of the cycle on a proper vertex subset, hence a forest, h<=s−1. Contradiction. If all link vertices shared in BOTH layers, s=11. Among these shared neighbors some two are nonadjacent (triangle-free clique size<=2), and they can be identified after deleting x using paths through x separately in the two layers. Smaller quotient is biplanar; its coloring restores x with duplicated neighbor label, contradiction. Thus s=0. Then both cyclic links give exactly eleven distinct union edges and e<=11, so **no chords or cross edges anywhere in the root-neighbor union**. Both link lengths>=4 by triangle-free, hence 4+7 or5+6. This strengthens RAINBOW_LOCK_TWO_LINKS, which assumed no shared spokes and both links induced before deriving absence of cross edges; here they follow from triangle-free entire union. Works with arbitrary graph order/high vertices outside N(x). Need still handle roots with triangles, high neighbors, and the two separated link configurations. 
