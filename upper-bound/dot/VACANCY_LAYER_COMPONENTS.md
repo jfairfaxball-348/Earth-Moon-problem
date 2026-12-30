@@ -39,3 +39,23 @@ For exactly four highs any high outside R must have original degree >=19. In par
 ## Next
 
 Use universal blocked-neighbor layer capacity at high boundary to charge cross-component incidence to high excess and Euler defect; or exploit a single global movable component by tracking actual state-component size/count and singleton-color classes. The linked Kempe-path constraints apply in each vacancy state. No assertion that global reachability itself implies a repair.
+
+
+## Clique exterior improves cross-degree and gives an actual list-critical region
+
+Suppose original highs form a clique and R is movable component containing all connected lows. Set S=G−R, a clique of high vertices. For v∈R every neighbor in S is universally nonmovable, and they have distinct colors in EVERY coloring G−v because S clique. There are <=d_G(v)−11 repeated colors around vacancy v, so
+
+    d_S(v) <= d_G(v)−11.
+
+In particular original low12 vertices have at most ONE neighbor in S (not two), and low11 none. For a high in R, exterior high-clique contacts cost one actual excess unit per color, not half. If some v∈S sees a low12 in R on a page, both face-third neighbors are also R and the page has ≥3 cross contacts as before; on the R side the low boundary contact is unique even across both pages.
+
+Fix an arbitrary assignment of distinct labels to S. For each v∈R use list L(v) excluding exactly the colors of its S-neighbors. Then G[R] is genuine vertex-list-critical for these FIXED lists: every deletion v∈R admits a coloring of G−v, permute its S clique labels to the fixed assignment, obtaining list coloring of R−v; coloring all R would extend G. At ordinary low vertices, |L(v)| exactly 11 (no S contact) or 10 (one S contact), and d_R(v)−|L(v)| equals original d_G(v)−11. Thus the movable component has an explicit almost-uniform critical list structure with at most one forbidden high color per ordinary vertex. This may be exploited by list-density / palette propagation, rather than merely noting low boundary is sparse. No claim such list-critical region is impossible.
+
+## Actual state counts and symmetric flow (avoid aggregating arbitrary colorings)
+
+Take any connected component of the true state graph: states are proper colorings with one vacancy, edges legal singleton-neighbor shifts. Unlike global position graph, these are actual moves without resetting exterior coloring. Let n_v count states in the component with vacancy v (zero outside its positions), and m_uv count state transitions along original edge uv, counted from either endpoint (bijective because moves reversible). Then
+
+    m_uv=m_vu <= min(n_u,n_v),
+    sum_{u~v} m_uv >= (22−d_G(v)) n_v.
+
+For original degree11, every state allows every neighbor, so m_uv=n_v for every incident edge; n_u>=n_v, equal along low11–low11 edges. For degree12 exactly one color repeated twice, so sum m=10 n_v; each universally nonmovable neighbor contributes n_v to the blocked incidence budget 2n_v. These integer flow constraints hold within any true state component, not relying on all-coloring reset. They also hold if counting ALL proper vacancy colorings at each vertex. Moves preserve the entire 12-color class size multiset (vacancy interpreted as distinguished singleton 12th color); any other singleton color vertex must be adjacent every reachable vacancy, since singleton classes are a clique in a critical graph. This offers a separate constraint on real state components when choosing an extremal starting coloring. Not yet a contradiction for a single reachable component.
