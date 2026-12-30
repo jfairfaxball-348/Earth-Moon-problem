@@ -48,3 +48,39 @@ In four-high K4, S<=19 means y<=7+2b. Arbitrary D growth might consume many high
 ## 5. Relation to preceding stationary-wheel results
 
 For clean stationary wheel D=W, its sum profile s=2−ell ≠0, so §4 can pay it without special palette/pair analysis whenever selected root trim lowers h to<=11 and S<=19. HIGH_FREE_WHEEL_ROOT_SUBSIDY remains stronger in its exact-mask/rim cases with h current12 and all Gallai sizes through x+y<=3. This new theorem works for arbitrary region D including long nonstationary growth that eventually acquires root-anticompleteness, even if inactive positions accumulated. It uses only actual invariant profile; no direct wheel characterization. Universal bound remains 12.
+
+## 6. Substantial strengthening: m<=29, not merely S<=19
+
+Under the REQUIRED root-anticompleteness of D, every active ORIGINAL LOW boundary vertex is actually ORIGINAL DEGREE12: an outside degree11 root cannot contact D at all. This improves the budget in §4 from two surplus units per common-high low to THREE actual high→degree12 incidences m per such vertex. Consequently the exact same argument of §4 gives
+
+    if any nonzero-total profile survives a trim lowering h to<=11,
+    there must be >=10 original degree12 active boundary vertices,
+    all seeing the three remaining high seeds,
+    hence m>=30.
+
+In particular **m<=29 (equivalently 12−2b+y−x<=29) now suffices to exclude ANY arbitrary root-anticomplete partial region D without highs, with nonzero total, if one high can be lowered to<=11 by a root trim**. No restriction on x itself or graph order. The earlier S<=19 bound is superseded by this stronger and more natural original incidence budget. If h has zero weight, all >=11 active residual positions are original degree12, requiring m>=33.
+
+## 7. Two different lowerable hubs give all-four-high support
+
+If two distinct highs h1,h2 can each be lowered by their OWN trimmed unique-root batch (not necessarily simultaneously), apply §§2–3 separately with each. D and its actual exterior profiles stay the SAME across the two arguments because D anticomplete all remaining roots. Thus every nonzero original low row must see both triples of other original highs, i.e. **all four highs**. Similarly all FOUR original high weights must equal the same total s. If at least one of the two trims lowers to<=11, the apex support proof gives >=10 original degree12 active positions for nonzero s, each costing FOUR m incidences. Hence
+
+    two individually lowerable highs (to<=12, one to<=11)
+    plus nonzero-total actual D profile => m>=40.
+
+So m<=39 contradicts. The root batches can be different or overlap; this proof only compares separate colors of respective proper exterior induced subgraphs, never assumes simultaneous trimming or aggregates their palettes. If both lower to<=12 but neither <=11, §3 all-four support and high-row equalities still hold, just not the support-size apex bound with an active lowered hub of residual degree9.
+
+## 8. Arbitrary-order rank obstruction
+
+If chosen trim lowers h to<=10, its degree in residual R after the three seed sets is <=7. Every active support position (h plus original low12 common to high triangle) has degree<=8. The full BK_AUGMENTED_BOUNDARY_RANK proof applies to the residual profile space even though h may lie in a K8 of R. Check its two augmentations:
+* Apex joined to at most9 support positions: no new K9 containing apex because those positions all see common original high triangle and cannot contain even original K6. Original R K9-free.
+* Additionally force a pair of nonadjacent supported positions outside apex contact set distinct by adding their edge. Any new K9 not containing apex must contain this edge. If it avoids h, dropping one edge endpoint gives original all-low K8, impossible. If it contains h and h is not an edge endpoint, h still degree<=7, impossible. If h is endpoint, dropping h leaves original all-low K8, impossible. New K9 with apex still impossible because its own neighbor set not changed by this added edge.
+
+Thus precisely the two basic augmentations in BK_AUGMENTED_BOUNDARY_RANK valid. Restriction to residual preserves exterior profile rank r under §3 (seed high rows equal total s, and residual total=8s). If s-functional not identically zero, n_A>=11 for r=1, and n_A>=r+11 for r>=2 by its proof. At most one support vertex h not original low12. Hence
+
+    r=1: m>=30;   r>=2: m>=3(r+10).
+
+If two individually lowerable hubs as §7, and at least one to<=10, replace factors3 by4:
+
+    r=1: m>=40;   r>=2: m>=4(r+10).
+
+This is a rank-versus-incidence threshold independent of arbitrary D order/high degrees. It provides additional payoff for growing partial-payment multiple profiles, and substantially relaxes the earlier requirement that D itself absorb an original high. Still central need to force a root-anticomplete D with retained nonzero total and small effective separator budget, not assumed. Zero-total-only spaces not yet ruled out in general. 
