@@ -1,6 +1,10 @@
 # Dot research checkpoint
 
-Last updated 30 Dec 2026, 06:59 UTC. Universal biplanar upper bound remains 12 (no full proof). Next scheduled research wake 07:03; **next user report 08:00 UK**. No overnight message. Dedicated branch only. 
+Last updated 30 Dec 2026, 07:03 UTC. Universal biplanar upper bound remains 12 (no full proof). 07:03 research wake received; **next user report 08:00 UK**. No overnight message. Dedicated branch only. 
+
+## 07:03 additional note
+
+[HARMONIC_MAX_WEIGHT_CLASSES.md](HARMONIC_MAX_WEIGHT_CLASSES.md): arbitrary-high unconditional residual reduction by r successive MAXIMUM c-weight independent sets, harmonic load on residual <6−r/2, mad<12−r, independent-set weighted Hall expansion into each selected class. Thus any hypothetical G yields r=3 9-critical K9-free residual mad<9 or r=4 8-critical residual mad<8 regardless of high chromatic graph (not Δ<=8; doesn't settle). Need gain extra half unit in load or exploit equality/weighted exchange; no false conclusion from mad alone. Kelly–Postle density paper asymptotic hypotheses not applicable at these k. 
 
 ## 06:59 handoff — major all-order progress in arbitrary-region subsidy, new direct payment and stronger geometry
 
