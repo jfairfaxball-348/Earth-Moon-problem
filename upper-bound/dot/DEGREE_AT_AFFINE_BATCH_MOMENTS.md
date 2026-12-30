@@ -88,3 +88,7 @@ If i=j, only u=i contributes, F=(-1)^(i−s). If i≠j, terms u=i,j contribute (
 ### Same-parity chord
 
 If b even, allowed alpha at chord endpoints only (c_0=−1,c_b=1). Annihilator (A) says w_0=w_b in ANY lock. For opposite parity general compatibility is 2 sum_i s_i w_i + w_0−w_b=0 (c_0=-3,c_b=3,c_s=-2s_s other). Thus if some profile violates this even before transfer, region pays. Same-parity chord uniform contact can have zero transfer rows (exact example all vertices same parity as chord get zero); use partial-payment propagation in PARTIAL_PAYMENT_AFFINE_BOOTSTRAP rather than falsely claiming full payment. 
+
+## Independent local check
+
+[verify_batch_affine_moments.js](verify_batch_affine_moments.js) and [batch_affine_moments_audit.json](batch_affine_moments_audit.json) use direct graph-polynomial expansion and DFS enumeration of all proper colorings for 1,600 fixed random local list assignments on eight types of batches (cycles, chorded cycles, K2,3, clique with surplus, cycle surplus). Checked 29,800 transfer identities and 3,000 annihilator relations independently by rank of actual color-difference vectors. Separate binary-cycle orientation coefficient oracle checked 43,680 opposite-parity chord formula positions for even lengths up to30. All passed. General proofs above are not dependent on these bounded local tests; no assertion of global occurrence.
