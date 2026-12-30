@@ -25,3 +25,16 @@ Hold S fixed and move sole defect through the entire true Gallai trap D (LEX_ONE
 Thus every v in this D has its eight S-neighbors in a single S component of order22 containing ALL four original overloads. Since m=4 and every board must contain all four, **P_v is the SAME S connected component P for every v in D**. (This eliminates the potential map-to-different-components exception in this extreme regime.) All S contacts of D concentrate in this fixed 22-vertex P. Each K_v=P+v is itself 8critical with high-degree set13, its eight new saturation vertices are exactly N_S(v), and the four remaining high-degree vertices are the same fixed O. Other S components have no edge to D. For any v fixed, every low exterior neighbor z adjacent to K_v's degree8 set is a common-deletion-candidate neighbor (within K_v component), hence z cubic in original exterior R and has nine contacts in S+v (could include S components outside P unless z itself belongs D). For z in D−v, all S contacts ARE in P by the argument above.
 
 This is a substantial extremal regime narrowing: at min m=4 all choices of v in true Gallai defect give a fixed 22-vertex S core plus one low, with every v's neighbors saturated. The remaining m>=5 case is unrestricted order and likely harder. A future local proof can exploit the fixed 4 overloads, comparing neighborhoods of different D representatives in P; no need enumerate general F23 first. No bound lowered.
+
+### Extremal residual lock is very small, not K5
+
+At m=4, fixed S core P has 22 vertices: four overloads O degree8, and every other vertex degree EXACTLY7 within P. Indeed P+v 8critical min degree7, and any vertex of P with degree6 would have to be adjacent v, whereas all v-neighbors have degree7 in S (P is entire S-component). No lower degrees possible.
+
+All D contacts go to the 18 degree7 P vertices, each of which if contacting D is original d12 by the saturation/rainbow rule (at most5 outside P). Thus
+
+    8|D| = e(D,P) <= 5*18 =90,
+    |D|<=11.
+
+In particular D cannot be the isolated K5 with no same-residual high neighbors. By ONE_DEFECT_K5_RAINBOW_RESERVOIR, every saturated blocker of such D has exactly one or all five D contacts, and full blockers form clique of size<=2. If there are f<=2 full blockers, D requires at least f + 5(8−f) >=32 DISTINCT saturated S vertices, contradict the fixed core's only18 saturation positions. This is an actual exclusion for the m=4 K5 regime, derived from all-order structure, not graph-order enumeration.
+
+Therefore at the minimum possible overload m=4, the unique full residual Gallai trap is a non-K5 graph on at most11 low vertices, with canonical four lists and explicit 18-position carrier PO (4 overloads permanently anticomplete). Every v in this trap must form an 8critical P+v (23 vertices, e=87, 13 degree8), with P degree sequence 8^4 7^18 and all high support rainbow outside. This is a focused finite LOCAL interface mathematically forced at one extremum; larger m remains unrestricted and essential. No proof every m is small.
