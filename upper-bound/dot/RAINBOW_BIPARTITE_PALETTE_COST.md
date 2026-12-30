@@ -125,3 +125,7 @@ In §2 under an actual lock, B list palette belongs to L(v) with q<=n+f_A(v), s<
     e(B)−|B| <= (omega/2) f_A(v) + (3/2)t(B).
 
 Thus if 2(e(B)−|B|)>omega f_A(v)+3t(B), A∪B pays. For triangle-free B this is EXACTLY P (omega=2); for sparse triangles explicit triangle penalty. B is adjacent to v in a biplanar graph, so omega<=7 by no K9 (or <=6 all original low including v, conditional on no-low-K8). No BK needed for the bound itself. The refined partition permits a stronger check if actual list structure or impossible triangle types are known. This does not prove such a dense batch is unavoidable. 
+
+## Independent audit
+
+[verify_rainbow_palette_cost.js](verify_rainbow_palette_cost.js) and [rainbow_palette_cost_audit.json](rainbow_palette_cost_audit.json) directly enumerate proper list-colorings for 63,376 exact degree-list assignments retaining a fixed injective baseline, on 14 fixed graph shapes (triangle-free and triangle-containing). Included exhaustive 6,400 K2,3, 4,096 C6, 1,024 C5, 10,000 K4 cases, plus random cases for longer shapes. Among them, 15,466 were actual rainbow locks, 1,174 with nonempty nonfree part. Independently checked refined triangle charge, triangle-free bound and incoming clique/free label support on every lock. All passed; explicit edge-label equality examples on all 14 shapes also checked. The DFS does not assume SDR reachability or palette charge to determine locks. All analytical statements above remain all-size; the checks are not a graph-order exclusion frontier.
