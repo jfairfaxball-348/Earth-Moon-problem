@@ -84,3 +84,25 @@ If two individually lowerable hubs as §7, and at least one to<=10, replace fact
     r=1: m>=40;   r>=2: m>=4(r+10).
 
 This is a rank-versus-incidence threshold independent of arbitrary D order/high degrees. It provides additional payoff for growing partial-payment multiple profiles, and substantially relaxes the earlier requirement that D itself absorb an original high. Still central need to force a root-anticomplete D with retained nonzero total and small effective separator budget, not assumed. Zero-total-only spaces not yet ruled out in general. 
+
+## 9. Current degree12 lowered hub also suffices under S<=26
+
+Suppose a trim lowers h to CURRENT degree12 (not necessarily 11) in H=G−D−T, and total original high incidence surplus S=m+x<=26. It has exactly nine ordinary neighbors (the other three neighbors are the high seeds). Unless one ordinary neighbor u misses some high seed j, all nine see ALL FOUR original highs (including h), each costing >=3 surplus units (original degree11 contributes x>=3, degree12 m>=4). That would give S>=27. Hence an incomplete ordinary u exists.
+
+Choose common absent class for T at a high z≠j, and seed j together with u (compatible and no adjacency to another seed of same class). Use the three maximal classes as before, preserving later seeds. By §3 any original low boundary active row sees all three highs, so u is NOT active in any D profile. Thus all active support remains residual; h loses at least FOUR neighbors (the three high seeds and u), so d_R(h)<=8. Every active support original low degree12 also residual<=8. Apex proof of §§4,6 applies unchanged to this particular collection of seed classes; all proper residual colorings extend T. Since m<=S<=26<30, contradiction to s≠0.
+
+**Consequently whenever S<=26, any arbitrary root-anticomplete actual D excluding highs with nonzero total pays if one high can be lowered to CURRENT<=12 by a trimmed unique-root batch** (not just <=11). Also if h has zero exterior row, current12 is sufficient throughout m<=29, since h then not in apex support. This eliminates need for wheel-specific payment analysis whenever these root-anticompleteness/nonzero-total conditions hold and the trim budget fits 9−a'_h.
+
+## 10. Explicit global consumed-incidence stopping threshold
+
+Let K_sep count actual incidences from original highs to vertices in D that are nonunique-root separators, namely original degree12 or repeated-high degree11 vertices inside D. (Unique-high roots inside D are not counted here: deleting them lowers h AND reduces T_h supply equally.) Then
+
+    sum_h a'_h <= m+2x−K_sep = 12−2b+x+y−K_sep,
+    sum_h(a'_h+b'_h) <=12−b+x+y−K_sep.
+
+If K_sep>=x+y+5−b, at least one hub has a'_h+b'_h<=1, so after Gallai trim at most6 it is current<=10. If K_sep>=x+y+7−b, at least TWO hubs have a'_h+b'_h<=1 (otherwise three have >=2, contradict total<=5), each independently lowerable to<=10. Thus any actual root-anticomplete D with s≠0 and no highs in minimum G must satisfy:
+
+* m<=29 (or m below the rank threshold of §8): K_sep<=x+y+4−b.
+* m<=39 (or m below corresponding two-hub rank threshold): K_sep<=x+y+6−b.
+
+These are direct *upper bounds on how much global separator incidence a free region can consume while retaining a nonzero total profile*, independent of order and its interior high degrees (here D contains no original highs). They are stronger than just criterion 'absorb one high'. In addition if D is stationary (every outside current>=11) and has m<=29, no high can already have current11: with T empty it would be directly a lowered hub as in §6. Under S<=26 even current12 impossible via §9. Therefore in that small-surplus range every high h outside a nonzero-total stationary D loses at most q_h−1 original neighbors to D, where q_h=d_G(h)−12. Contrast ordinary stationarity allows q_h+1 lost. This reduces possible high-boundary barriers by TWO incidence units per high, potentially strengthening global closure packing. Need actually force such consuming or stationary region before all nonzero-s profiles cancel; no universal occurrence proof.
