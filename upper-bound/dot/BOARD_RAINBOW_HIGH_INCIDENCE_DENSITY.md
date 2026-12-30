@@ -16,7 +16,7 @@ In particular if EVERY degree8 F vertex is complete to the four highs (l=0), the
 
 ## 2. Stronger count if K-component itself 8critical
 
-Assume K is itself an 8vertex-critical graph (or relevant connected component with all P degree8 vertices common deletion candidates, and use that critical component). Then ALL degree8 vertices P are movable deletion candidates. Each original LOW R-vertex z adjacent P has d_K(z)=9, degree_R3, and P-neighbors form CLIQUE of size l_z<=6 (no-low-K8); by forced candidate transfer. Let Z be these active low exterior positions, m=|Z|, l=sum l_z. Add Z to K∪H. Each contributes exactly9 K contacts (including all l_z P contacts); distinct edges. H contributes 4q−l contacts to P and its six internal clique edges (other high contacts ignored). Biplanarity gives
+Assume the ENTIRE board K is itself an 8vertex-critical graph. (If only its relevant connected component is critical, the argument below needs the additional condition that every active R vertex's nine K contacts lie within that component; do not count contacts to other K-components.) Then ALL degree8 vertices P are movable deletion candidates. Each original LOW R-vertex z adjacent P has d_K(z)=9, degree_R3, and P-neighbors form CLIQUE of size l_z<=6 (no-low-K8); by forced candidate transfer. Let Z be these active low exterior positions, m=|Z|, l=sum l_z. Add Z to K∪H. Each contributes exactly9 K contacts (including all l_z P contacts); distinct edges. H contributes 4q−l contacts to P and its six internal clique edges (other high contacts ignored). Biplanarity gives
 
     e(K)+6+4q−l+9m <=6(n+4+m)−12,
     9q+6m−2l <=5n+12,
