@@ -1,0 +1,44 @@
+{
+  "bounds": {
+    "9": 10,
+    "10": 8,
+    "11": 7,
+    "12": 5,
+    "13": 4,
+    "14": 3,
+    "15": 2,
+    "16": 1,
+    "17": 0
+  },
+  "arithmeticTriples": 140,
+  "matchingHallProfiles": 37,
+  "exceptional": [
+    [
+      10,
+      7,
+      1
+    ],
+    [
+      10,
+      8,
+      1
+    ],
+    [
+      10,
+      8,
+      9
+    ],
+    [
+      11,
+      7,
+      1
+    ],
+    [
+      11,
+      7,
+      9
+    ]
+  ],
+  "exceptionTreatment": "empty pair and full Hall handled analytically; n17 E0 via Beyond Ohba; n9 K9",
+  "verified": true
+}
