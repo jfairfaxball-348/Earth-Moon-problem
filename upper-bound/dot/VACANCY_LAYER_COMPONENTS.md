@@ -59,3 +59,14 @@ Take any connected component of the true state graph: states are proper coloring
     sum_{u~v} m_uv >= (22−d_G(v)) n_v.
 
 For original degree11, every state allows every neighbor, so m_uv=n_v for every incident edge; n_u>=n_v, equal along low11–low11 edges. For degree12 exactly one color repeated twice, so sum m=10 n_v; each universally nonmovable neighbor contributes n_v to the blocked incidence budget 2n_v. These integer flow constraints hold within any true state component, not relying on all-coloring reset. They also hold if counting ALL proper vacancy colorings at each vertex. Moves preserve the entire 12-color class size multiset (vacancy interpreted as distinguished singleton 12th color); any other singleton color vertex must be adjacent every reachable vacancy, since singleton classes are a clique in a critical graph. This offers a separate constraint on real state components when choosing an extremal starting coloring. Not yet a contradiction for a single reachable component.
+
+
+## Global movable-component contraction charge
+
+Let components of the global movable graph be R_i. Every cross edge has at least one original high endpoint, and if an endpoint is ordinary low the other is degree>=14 (q>=2). Charge each high–high cross edge half to each end, and each low–high cross edge fully to its high end. Degree13 highs (q=1) touch only other highs across components and have <=2(q+1)=4 blocked neighbors, so charge<=2q. For higher highs full charge<=2(q+1)<=3q. Hence total actual cross edges <=3Q, where Q=sum original high excess.
+
+Independently in each completed triangulation contract all induced page components of all R_i. Write F=sum_[all components in both pages](3(|C|−1)−e(C)). Each nontrivial component of size>=3 contributes >=3, others nonnegative. If r_11 distinct movable components contain at least one original degree11 vertex, each such component has in EACH page an induced connected piece with >=4 vertices (that root and all its page neighbors, all edges movable). Hence F>=6r_11. Euler contraction identity (Agent4 GLOBAL_CLOSURE_PACKING) is S=F+D' for completed pages, where S duplicate cross-edge losses and D'>=0, provided each quotient has >=3 vertices. When r_11>=3 this condition automatic. S at most total cross contact occurrences across both pages, <=3Q+b where b number of shared completed edges. Thus
+
+    6 r_11 <= 3Q+b   when r_11>=3.
+
+For r_11<3 the conclusion is already constant-small. In original edge-disjoint triangulation case, at most max(2,floor(Q/2)) distinct global movable components contain roots. With |L|=24+Q+2b, many original low sources necessarily share these components. This is an all-order occurrence theorem about critical movable positions, not about free deletion regions and not about a true single-coloring-state component. Need bridge shared movable component to an actual repair; don't confuse this with guaranteed one sequence of legal moves.
