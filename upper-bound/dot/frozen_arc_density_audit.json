@@ -1,0 +1,157 @@
+{
+  "results": [
+    {
+      "name": "C4",
+      "checked": 1296,
+      "withColor": 1296,
+      "active": 90,
+      "uniform": 90,
+      "adds": 0,
+      "example": null
+    },
+    {
+      "name": "C6",
+      "checked": 46656,
+      "withColor": 46656,
+      "active": 1044,
+      "uniform": 954,
+      "adds": 128,
+      "example": {
+        "lists": [
+          3,
+          3,
+          3,
+          5,
+          5,
+          5
+        ],
+        "x": {
+          "solutions": 3,
+          "active": true,
+          "uniform": false,
+          "additives": 1,
+          "rank": 2,
+          "Z": 2
+        }
+      }
+    },
+    {
+      "name": "theta 2,2,3",
+      "checked": 20736,
+      "withColor": 20736,
+      "active": 96,
+      "uniform": 96,
+      "adds": 0,
+      "example": null
+    },
+    {
+      "name": "theta 2,3,4",
+      "checked": 15000,
+      "withColor": 15000,
+      "active": 6,
+      "uniform": 6,
+      "adds": 0,
+      "example": null
+    },
+    {
+      "name": "K2,3",
+      "checked": 3456,
+      "withColor": 3456,
+      "active": 0,
+      "uniform": 0,
+      "adds": 0,
+      "example": null
+    },
+    {
+      "name": "C6 opposite chord",
+      "checked": 20736,
+      "withColor": 20736,
+      "active": 0,
+      "uniform": 0,
+      "adds": 0,
+      "example": null
+    },
+    {
+      "name": "diamond",
+      "checked": 576,
+      "withColor": 576,
+      "active": 132,
+      "uniform": 120,
+      "adds": 12,
+      "example": {
+        "lists": [
+          7,
+          3,
+          7,
+          3
+        ],
+        "x": {
+          "solutions": 4,
+          "active": true,
+          "uniform": false,
+          "additives": 1,
+          "rank": 2,
+          "Z": 2
+        }
+      }
+    },
+    {
+      "name": "C6 same parity chord",
+      "checked": 20736,
+      "withColor": 20736,
+      "active": 540,
+      "uniform": 504,
+      "adds": 12,
+      "example": {
+        "lists": [
+          7,
+          3,
+          7,
+          10,
+          10,
+          10
+        ],
+        "x": {
+          "solutions": 6,
+          "active": true,
+          "uniform": false,
+          "additives": 1,
+          "rank": 3,
+          "Z": 1
+        }
+      }
+    },
+    {
+      "name": "K4",
+      "checked": 256,
+      "withColor": 252,
+      "active": 252,
+      "uniform": 252,
+      "adds": 0,
+      "example": null
+    },
+    {
+      "name": "wheel C4",
+      "checked": 256,
+      "withColor": 256,
+      "active": 0,
+      "uniform": 0,
+      "adds": 0,
+      "example": null
+    },
+    {
+      "name": "C4 leaf surplus",
+      "checked": 3456,
+      "withColor": 3456,
+      "active": 180,
+      "uniform": 180,
+      "adds": 0,
+      "example": null
+    }
+  ],
+  "total": 133160,
+  "allActive": 2340,
+  "uniform": 2202,
+  "additiveChecks": 152,
+  "status": "passed"
+}
