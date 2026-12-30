@@ -30,6 +30,22 @@ If D is L_D-colorable, §1 gives proper coloring with its c-class a maximum inde
 
 In particular, because D total residual degree4, any clique K5 is an isolated all-low component; all other blocks clique<=4 or odd cycles, with high contacts at every degree-deficit vertex. This proves singleton concentration is an exact variational representation of the same true 4-list lock, not an artifact of an unsuitable split into 3+1. The large S side remains degree7-capped and all-order single insertion repair still applies to every chosen singleton defect.
 
-## 4. Outstanding
+## 4. Exactly ONE defect per TRUE combined bad component
 
-Need show simultaneous repair across actual Gallai components, or show their placement adjacent to high/low partition impossible. The maximum-color-class proof works ONLY when some proper lists coloring exists; does not create one for true bad D. A further useful target is determine whether each true bad D can be made to contribute exactly ONE singleton defect at Phi minimum (then one selected rep per true Gallai component and the batch graph may be analyzed). No universal upper bound improvement yet.
+**Strengthened theorem:** In the min-Phi/min-b partition in §2, each combined true bad D contributes exactly ONE bad smaller-palette component. In particular selecting one vertex from each singleton-sink defect really does select one from each distinct full residual Gallai component, not several representatives of one lock.
+
+Proof. D non-list-colorable, connected, lists exact degrees. If it has a vertex v with some list color d!=c, color D−v from its original lists (strict surplus at its neighbors, each component has one), then give v d. In every such coloring the neighbors use every color of L_D(v) exactly once (if any missing, D colors); hence this is a list-labeling with precisely one bad edge, whose label is non-c. The c-class is independent.
+
+The augmenting recolor proof of §1 remains valid on any such one-defect labeling with an independent c-class. If that class is smaller than maximum in D[E], perform its A',B' recolor. It creates no new bad edge: A' independent and removes all their old c-neighbors from c-class; B' independent and uses available non-c labels. Existing unique non-c conflict might disappear if its endpoint is recolored, which would give a proper list-coloring of D, impossible. Thus it persists, independent c-class strictly increases, and repetition terminates at alpha(D[E]). The unique conflict remains in the non-c palette B.
+
+Now put c-class into C and all other vertices into B. Phi same by §3. C is properly colored; B actual labeling has only ONE bad edge, so at most one connected bad low component (any other component is properly colored by this labeling). Since D truly bad at least one. No other D' affected. Therefore if original D hosted >=2 bad small components this would decrease global b, contradiction.
+
+Exceptional D with no available non-c label anywhere: since |L_D(v)|=d_D(v) and only possible label c, connected D is either K2 with L={c} at both ends or singleton with empty list. In K2 put both vertices in C; bracket |J|−e(J)=1=max eligible independence, and exactly one bad edge. Singleton with empty list sees all four fixed high labels, so choose it in C: |J|−e(J,H_c)=0=max eligible independence, and exactly one blocked singleton. Again min Phi and one bad.
+
+Thus every true bad D contributes exactly one defect at min b. One can then concentrate all defects in C via §2 zero switches preserving b and A. True bad components D depend only on A and fixed high coloring, not the grouping B/C. This gives a concrete exact-one representative batch formulation for H4.
+
+**Additional all-order corollary:** a connected degree-list graph with nonempty lists and no proper L-coloring, containing a non-c available label, has a one-monochromatic-edge labeling with maximum possible independent c-class and defect outside c. This is a constructive near-coloring counterpart to §1, independent of H4.
+
+## 5. Outstanding
+
+Need show simultaneous repair across actual Gallai components, or show their placement adjacent to high/low partition impossible. Exact one-defect normalization removes a potential multiplicity gap, but does not automatically yield compatible repair representatives or impose forest/two-port conditions. No universal upper bound improvement yet.
