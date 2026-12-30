@@ -19,7 +19,7 @@ Proof: cycle factor second-term choices x_i∈{0,1} give exponent 1+x_(i-1)−x_
 
 M0,M1 both involutions, R=M0 M1 has trace1, det1 and order6, R^3=-I. Hence an EVEN-length product of M0/M1 is a power of R with trace in {2,1,-1,-2}, never0. An ODD-length product is a reflection, trace0. Thus on even cycle, place any number of +1 marks on roots and no zero-exponents, coefficient nonzero; on odd cycle, this no-zero scheme always cancels, independent of positions.
 
-One +1 mark a and one distinct −1 position z (odd cycle length>=3) gives t=0 and cycle coefficient [1+e_a−e_z]P_C equal ±1. This can also be seen from matrix product. Two NONADJACENT +1 root marks a,b and one zero z chosen in interior of their odd-length arc gives t=1 and nonzero. To see: cyclically start at M_-1. Remaining word is M0^k1 M1 M0^k2 M1 M0^k3 with k2 odd (a-to-b arc avoiding zero has even edge length), k1+k3 odd. Cancel even exponents. Product becomes nonidentity rotation (R or inverse up to equivalent word order; lower-left off-diagonal ±1). Trace with M_-1 is negative lower-left entry, nonzero. Choosing z exists because nonadjacent marks' odd arc has length>=3 and nonempty interior. Adjacent-pair case not claimed in this scheme.
+One +1 mark a and one distinct −1 position z (odd cycle length>=3) gives t=0 and cycle coefficient [1+e_a−e_z]P_C equal ±1. This can also be seen from matrix product. Two NONADJACENT +1 root marks a,b and one zero z chosen in interior of their odd-length arc gives t=1 and nonzero. To see: cyclically start at M_-1. Remaining word is M0^k1 M1 M0^k2 M1 M0^k3 with k2 odd (a-to-b arc avoiding zero has even edge length), k1+k3 odd. Cancel even exponents. Product becomes R^2 or R^(-2), whose lower-left off-diagonal entry is ±1. Trace with M_-1 is negative lower-left entry, nonzero. Choosing z exists because nonadjacent marks' odd arc has length>=3 and nonempty interior. Adjacent-pair case not claimed in this scheme.
 
 ## 3. All-order local occurrence exclusions
 
@@ -29,6 +29,15 @@ One +1 mark a and one distinct −1 position z (odd cycle length>=3) gives t=0 a
 * No assertion about chorded links or shared spokes; their true polynomial has additional factors/duplicate rim positions. Also if root count too small, sum exponent budget may preclude this particular coefficient scheme; not an actual non-list-colorability claim.
 
 The exact plateau forces all neighbors of every minimum degree12 vertex to be original low, so high obstacle removed at all such centers. These exclusions charge its clean two-page link geometry to placement of boundary/root sources. For example if an edge-disjoint degree12 min plateau vertex has disjoint even induced links it cannot meet more than one degree11 root. Still must prove some forbidden root-incidence/link pattern occurs or extend through unrestricted plateau.
+
+
+## 3a. One cross edge between two EVEN rims and just ONE root already pays
+
+Suppose y original degree12, two disjoint even layer links, all low, and their induced graph exactly two even cycles plus ONE cross edge ab (a on cycle A, b on cycle B), no other chord/cross. Let x be ANY original degree11 rim root; it may be a or b. Spoke cap center10, rim caps all1 plus one each at a,b from the cross edge, plus one at x from its degree11. Choose exactly these full caps: alpha_rim=1+e_a+e_b+e_x, alpha_y=10. Degree sum equals edge count. Coefficient is (up to orientation sign) the DIFFERENCE of the e_2 rim coefficients at targets 1+e_b+e_x and 1+e_a+e_x (from multiplying P_cycles by X_a−X_b).
+
+Assume x on A by symmetry. First target has one +1 on EACH even cycle, trace1 each, product1. Second has two +1 marks on A and none on B, product 2 times trace on A. Two distinct marks on an even cycle give trace2 if odd cyclic distance, −1 if even distance: reduce the M0/M1 involution word; intervening unmarked gaps both even or odd respectively. If x=a they coalesce to delta_a=2, transition matrix M2=[[0,0],[1,0]] (q=delta+x_new−x_old forces old1,new0), all other M0; odd number M0 gives trace −1 as well. Thus second product is 4 or −2, and difference 1−4=−3 or1−(−2)=3, ALWAYS nonzero. Same result x on B with overall sign possibly reversed. So **a high-free degree12 hub with two even clean links and exactly ONE cross edge is reducible if it has even a SINGLE degree11 neighbor.** This includes the minimum harmonic plateau defect mate adjacent to a root.
+
+For a single chord within an even rim (rather than cross edge), analogous calculation gives nonzero if root x is on that same rim and chord endpoints opposite bipartition parity (root may coincide endpoint, delta2 as above). If x on other rim, both terms identical; if endpoints same parity, difference zero. These are explicit coefficient statements for this single-edge augmentation only. Do NOT assume monotonicity on adding arbitrary further chords (degree-choosable even cycle can become non-degree-choosable clique). 
 
 ## 4. Verification and prior art
 
