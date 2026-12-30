@@ -1,0 +1,42 @@
+# Nine universal common high candidates: missing-pair matching at most two impossible
+
+30 Dec 2026. K board maxdegree8, chi8, no K8; J common deletion candidates; M=degree8(J), m=9, universal v∈M. L nonempty (J all-high already separately excluded). Q=complement on eight non-v positions (v isolate). Here matching number <=2. **All-order analytical proof**, no finite interface check needed. Uses same degree-list/private leaf lemmas as earlier m6–8 notes, and Tutte–Berge theorem.
+
+Freeze proper7coloring W=K−J from proper coloring K−y for some y∈L. Thus M has at least one proper list-coloring, uses7 labels total, of which v singleton one (v has d_M=8, no W or L contacts, full7-list). Non-v M sites have L-contact cap d_Q(x) (degree in M =8−d_Q), list size>=5 (d_J>=6); if d_Q<=1 lists>=6. Any size2 matching grouping non-v gives six non-v label groups (two pairs, four singletons). If at least ONE unmatched site has list>=6, color two pairs first (common>=3), other three singleton lists>=5, chosen high-list singleton last (sixth); then v unused seventh. We will exhibit suitable grouping or exploit existing actual M coloring.
+
+No Q matching: M clique9 impossible. Matching1: Q star implies M contains noncenter K8, impossible. Q triangle gives six universal M (incl v) cap0; other3 sites Qdeg2, total L contacts<=6 but any connected low component b(C)>=7 by block formula, contradiction L nonempty. Thus matching2.
+
+By Tutte–Berge there is X⊆V(Q) with at least4+|X| odd components of Q−X (n8, deficiency4), |X|<=2. Analyze.
+
+## 1. X empty
+
+At least4 odd components; nonisolated vertices at most6, contained in a K5 host (other isolates) or two K3 host comps (other isolates); elementary sizes sum8. In particular if exactly6 nonisolated, must be two 3-vertex comps, hence each active Qdegree<=2. There exist isolates of Q with full7 lists and no L contacts. Choose ANY size2 matching; effective number nonisolated color groups<=4 (savings2), all empty-degree singleton sites irrelevant to L. Thus any bad low component min internal degree>=3. Budget f<=10 (K5 host), b_total=2f<=20. Long odd leaves/single cycles impossible min3; multiblock leaf t3 or4 (all-full exclusions and partial pair max4) would cost>=23. Only possible single K4 needs4 exterior groups. If active sites<=5 there are <=3 groups, impossible. If exactly6 active sites, Qdegree cap2 at each; grouping has two unmatched active singletons, neither can be full on K4, so cannot use4 groups. Single larger cliques impossible by all-full/partial arguments. Done.
+
+## 2. |X|=1, center z
+
+Q−z on7 has at least5 odd comps; at most one nontrivial component C0 of size<=3, all other sites singleton (>=4). If no edge from z to a singleton site, nonisolated sites<=4, any size2 matching yields effective<=2 groups, ample isolated full-list positions, bad min internal>=6 and no partial pair can cover required private sets, all-full excluded.
+
+Otherwise choose a pair z-w to a singleton leaf w and another pair from edge of C0 (exists for matching2). There are at least THREE unmatched singleton leaves, Qdegree<=1, lists>=6, capacity<=1. Grouping feasible. Among other groups at most three (center+leaf pair, C0 pair, potential C0 singleton) can serve private sets of size>=2 (any other singleton cap1 cannot full). A private set t2/3 needs r5/4, impossible; t4 needs r3, but C0 singleton cap<=3 cannot full, so <=2; t>=5 partial pair can't cover and all-full excluded. Longer odd leaves likewise need5. Single K2/K3 needs6/5 groups impossible; larger cliques excluded. Thus any possible multi bad C would have ALL leaf-private sets t1. Each such leaf needs all six non-v groups, including same unmatched singleton leaves of Q cap1. At least two leaves would use those sites twice, impossible capacity. Done.
+
+## 3. |X|=2, two centers a,b; six Q-independent leaves outside
+
+Every matching2 uses both centers paired to distinct leaves. Q-leaf degree<=2, L cap<=2. Singleton leaves cannot be full on private size>=3; only TWO paired groups could serve such a set, so t3/4 (r4/3) impossible and t>=5 partial can't cover/all-full excluded. Single clique s>=3 same argument, s>=5 partial impossible. Long odd leaves/single cycles require5, impossible. Thus only single K2 or multiblock with leaves t1/t2 can fail under this kind of grouping.
+
+### If no high-list leaf can be left unmatched
+
+Q-isolate would have full list and be unmatched, so none. If <=3 degree2 leaves, at least3 degree1 leaves, one unmatched in any fixed matching2, list>=6, contradiction. Thus >=4 degree2 leaves (adjacent both centers), so every individual leaf can be avoided by some matching2. Absence of unmatched high-list leaf now means ALL SIX leaves have list exactly5, i.e. two distinct W-neighbors each. Hence all Q-leaf sites degree exactly2 and have no L contacts (two W-neighbors consume full cap2). Only the two centers contact L. Use actual M coloring from K−y. Any L component min internal degree>=5. Single clique size>=6 or leaf-private clique t>=5; all-full excluded; any partial group can use at most two sites (the two centers) and each partial<=2 contacts to private set, cannot cover >=5. No long odd cycle at min degree5. Hence color L, contradiction. (Actual M coloring avoids need to force pair grouping in this exceptional list regime.)
+
+### Otherwise fix some high-list leaf h that can be unmatched; use feasible matchings avoiding it
+
+All such pair groupings are proper list-colorings of M. If a single K2 fails for any such pairing, all FOUR singleton leaves must be FULL (r=6 uses all groups), so those four are degreeQ2. There is at least one nonfull leaf ell among six: otherwise K2 plus six Q-independent leaves (K-clique6) gives K8. Choose matched leaves from the four degree2 full leaves avoiding h and ell; enough remain (ell not full, h removes at most one). Then ell unmatched, its group cannot be full on K2, repairs. There cannot be TWO K2 components ever failing such a matching: each would need four full leaves, their sets overlap >=2, cap2 exceeded. Can a multiblock coexist with single? Erdős–Gallai f<=13 for Q matching2 on8 (max{10,2*6+1}), b_total<=26. Multi costs>=7+5+5=17 and K2=12, sum29>26. Hence it suffices to repair the sole relevant component if multi.
+
+For any bad multi under a feasible pairing:
+- leaf t1 needs r6, so all FOUR singleton leaves contact private vertex. Leaf t2 needs r5, so at least THREE of four singleton leaves FULL. Thus t1+t2 leaves share >=3 sites with total >=3 contacts>cap2; two t2 share >=2 sites with total4>cap2. Therefore ALL leaves t1 in any failure, and each leaf touches all unmatched singleton leaves, so those sites degreeQ2 whenever >=2 leaves.
+- Suppose a t1 leaf's support of six non-v sites omits some leaf ell (rather than both centers). At least four full-contact leaves from original failing matching degree2 (as they contact >=2 private leaf vertices, cap2). Match centers to any two such leaves excluding h and ell (at least2 remain). Then ell unmatched, so leaf cannot get all six group colors; repairs.
+- Otherwise every leaf private support omits both centers, sees ALL SIX leaves. They all degreeQ2 and budget2 exhausted on any two leaves; cannot have >2. Thus C exactly two leaves, both edge blocks, and every other low vertex in C contacts only centers (at most2), internal degree>=5. If leaves share cut, cut degree2<5 impossible. Adjacent block at either leaf's cut must clique K6 or K7: edge gives internal cut degree2, small clique/odd cycle has private vertices of degree<=4; block tree path with two leaves means each intermediate block has exactly2 cut vertices (others private). Such K6/K7 has >=4 private vertices. In any pair grouping, six leaf sites use six labels (centers paired to two of them), unused label c is v's (v no contacts). Both leaf endpoints see all six non-v group labels, singleton lists {c}; if C failed, incident K6/K7 block palette must exclude c at shared cut (distinct block palettes). But its private vertices' lists include c (no v neighbors anywhere), contradiction. Thus also repaired.
+
+This excludes matching2 in all Tutte–Berge cases by pure analytical argument. No dependency on fixed W list symmetry beyond explicit list bounds. All arbitrary order.
+
+## Result
+
+For m9 universal high, Q must have matching number>=3. Remaining matching3/4 cases addressed by separate local palette work. If no old overload in common set then m<=9; previous m6,7,8 cases done or confined to all-high K7/K8−e. Universal Earth–Moon bound remains12.
