@@ -59,3 +59,35 @@ More generally (W) permits arbitrary center contacts and signs whenever one coef
 ## 4. Verification and next target
 
 The coefficient formulas (W) independently checked by explicit expansion of every rim edge factor for lengths 4,6,8,10, 56 deterministic mixed-sign weight vectors, all doubled and two-position targets plus center-and-rim targets. All agree. The proof is at arbitrary l; tests only verify the algebra. Next: classify all neutral center-contact patterns with (W), actual wheel palette constraints and generic-label affine locking. Combine arbitrary rim-only interface payment with the global packing dichotomy, particularly attempt forcing two wheel regions to have >=2 rim-only interactions or a larger degree-feasible signed network. No universal upper-bound improvement yet.
+
+
+## 5. Stronger generic-label avoidance: all nonneutral multi-contact pairs
+
+30 Dec 2026, 00:33 UTC. This improves Sections 2–3 using actual lists. It does not require a new preprint.
+
+For any free region with b=a−e_root, translation invariance of its graph polynomial gives
+
+    sum_v (b(v)+1) p(v)=0.
+
+Indeed sum_v partial_v P=0 and take its coefficient at b (provided b nonnegative; wheels have this). In the affine interpolation constant C, the coefficient-vector sum on the independent color labels is therefore sum_v p(v)k(v)=sum_z h_z, where k(v) counts cross contacts. In particular for a clean wheel A with K cross edges and a_0 center contacts,
+
+    total coefficient-vector sum of C = 3 a_0−K.
+
+Call A **neutral for this interface** if 3a_0=K. If not neutral, C is nonzero for EVERY choice of exterior lists and color labels. Label the eleven colors by rationally independent real numbers as in AFFINE_CONNECTOR_CONSTRAINTS.
+
+**Deletion avoidance lemma (arbitrary free regions).** Suppose the other free region B has nonzero p_B at every contacted vertex. If any coefficient of a color c in the constant C is positive, delete c from all augmented B lists at vertices with h_z>0; if a coefficient is negative, delete c at all vertices with h_z<0 instead. Each deleted list color consumes at most one interface bonus there. After deletion the affine equality is impossible: its coefficient at c has the wrong sign or is zero. If ANY contact bonus remains, B is colorable by its one-extra-color transfer at that vertex, and A then extends. The argument also works with additional external list slack. In particular for C≠0, mixed positive and negative aggregate contacts always leave a bonus, as does any contact multiplicity causing K>number of nonzero h_z. This includes single-port interfaces with >=2 contacts and nonzero aggregate; no sign-cancellation calculation needed.
+
+For two disjoint clean even wheels, all B transfer entries are nonzero. Suppose A is nonneutral and K>=2. By deletion avoidance the only remaining case needing the coefficient test (W) is K=number of nonzero contact variables B and all aggregates have the same sign. Then every B contacted vertex has precisely ONE contact; hence every nonzero h_j is the same number h, either +2 (all A contacts from its center) or −1 (all from its rim).
+
+If B center is uncontacted, (W) immediately succeeds by choosing opposite rim parities if both present, otherwise any two contacts of the one parity. If B center has a contact and all other contacts are on rim, write n_+,n_- for the numbers of contacted rim vertices of each parity, so H_s=h(n_+−n_-). If n_+≠n_-, a center-and-rim coefficient h_v+s_v H_s−h_0=s_v H_s is nonzero. If n_+=n_-=q, then q>=1; when q>=2 choose two distinct contacted rim vertices of the same parity, with coefficient −h_0=−h≠0. This leaves just q=1, i.e. K=3 and B itself neutral (center and two opposite-parity rim contacts).
+
+We conclude:
+
+* **Every pair of disjoint clean even wheels with exactly TWO cross edges is reducible, including center contacts and mixed signs.**
+* If K=3 and both wheels are nonneutral, the union is reducible.
+* If K>=4 and at least one wheel is nonneutral, the union is reducible. In particular every pair with K>=2 not divisible by 3 is reducible.
+* In a minimum counterexample, ANY nonreducible pair with K>=4 must be neutral on both sides: exactly K/3 contacts at each center, and K must be a multiple of 3. Since each center has only 11−l exterior edges, the charge is K<=3 min(11−l_A,11−l_B). For K=3 a nonreducible pair must have at least one neutral wheel. The exceptional one-side-nonneutral pattern just above requires B's 3 contacts at center and opposite rim parities, with all A contacts from centers or all from rim, and the contacts at B distinct. Swapping the argument can eliminate further cases.
+
+This yields a precise degree-budget restriction for a large family of wheel regions: multi-contact interactions cannot be distributed only along rims; they require exact center participation, not merely an arbitrary unavailable sign. It still does not prove that the Euler packing produces disjoint clean wheels with a nonneutral interaction, nor that all neutral pairs are irreducible. The explicit list obstruction in Section 3 shows at least one neutral geometry really needs more than a local lists guarantee.
+
+For a neutral wheel, C=0 is much stronger than merely its total coefficient sum being zero: its enlarged lists chosen for interpolation must still have every center-palette color occurring exactly twice in the enlarged rim lists, and no other colors. With generic labels, failure of deletion avoidance in all exterior colorings hence imposes actual palette balance even BEFORE the neighboring wheel is assigned colors. This is a promising new criticality condition, distinct from the original single-wheel lock.
