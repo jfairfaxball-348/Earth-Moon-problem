@@ -1,0 +1,32 @@
+{
+  "opus_adv_s11": {
+    "roots": 40,
+    "nonzeroFinalCoefficients": 40,
+    "cycleBatches": 0
+  },
+  "opus_adv_s17": {
+    "roots": 38,
+    "nonzeroFinalCoefficients": 38,
+    "cycleBatches": 0
+  },
+  "opus_m89c": {
+    "roots": 58,
+    "nonzeroFinalCoefficients": 58,
+    "cycleBatches": 0
+  },
+  "opus_m89d": {
+    "roots": 55,
+    "nonzeroFinalCoefficients": 55,
+    "cycleBatches": 0
+  },
+  "p78bar": {
+    "roots": 24,
+    "nonzeroFinalCoefficients": 24,
+    "cycleBatches": 24
+  },
+  "tbA": {
+    "roots": 24,
+    "nonzeroFinalCoefficients": 24,
+    "cycleBatches": 24
+  }
+}
