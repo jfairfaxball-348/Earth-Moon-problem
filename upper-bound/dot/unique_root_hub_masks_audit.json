@@ -1,0 +1,68 @@
+{
+  "multisets": 59879,
+  "allocations": 158544,
+  "localBudgetTuples": 256,
+  "remainingIncidencePattern": {
+    "b": 0,
+    "counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "bs": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mh": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "p": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "single": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "allOtherPatterns": true,
+  "note": "Exceptional 3 four-high degree12 vertices eliminated analytically by 36>24 contact count."
+}
