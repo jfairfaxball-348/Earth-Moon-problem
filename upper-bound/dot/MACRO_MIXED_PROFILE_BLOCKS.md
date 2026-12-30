@@ -69,3 +69,7 @@ If one j has precisely ONE contact with nonzero row a, the intersection contains
 ### Neutral multiedge condition
 
 If common intersection zero, or otherwise C_i identically zero, let j be a neighbor such that M−{i,j} connected. Precolor region j using any proper augmented coloring. If sum of its contact rows into i nonzero, at least one color c has nonzero vector contribution b_j(c) (subset sum). For every other k, prune c at all i-ports of neighbors except j,k, then color M−{i,j} towards k. Locked C_i(c)=0 forces −b_j(c)∈S_ik. Thus nonzero total row sum from a nonseparating j at a neutral region requires sign-opposite subset sum available from EVERY other neighbor k. If S_ij ∩ (−S_ik)={0} for some such k, immediate contradiction. This extends the degree>=3 neutral impossibility to many multi-edge patterns, but does not prove it for all multiplicities (neutral tuples can cancel within one neighbor). No general multi-edge macro classification claimed.
+
+## Parity audit
+
+[verify_mixed_macro_cycles.js](verify_mixed_macro_cycles.js) and [mixed_macro_cycle_audit.json](mixed_macro_cycle_audit.json) exhaust all 32,760 uniform/neutral words of lengths 3–14, compose exact Boolean state-transition matrices, check nonzero trace iff number of uniform regions even. Every pattern passed. The parity proof itself applies arbitrary length (two-state permutation composition), no finite order frontier.
