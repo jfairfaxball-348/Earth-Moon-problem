@@ -1,0 +1,25 @@
+# Palette potential minimized over actual sole-defect colorings
+
+30 Dec 2026. Complementary arbitrary-order route: rather than minimizing potential over arbitrary partitions (then possibly many bad components), optimize it over actual 11-labelings with exactly one bad edge. Such assignments exist by deleting a degree11 vertex and using one neighbor color. No BK or no-low-K8 required. Unlike the unconstrained Lovász optimum, cannot automatically cap EVERY low vertex; document exact residual failure.
+
+Fix any split of the 11 labels into k>=2 nonempty palettes sizes r_i. A vertex belongs to its label's palette. Minimize Phi=sum_i(e(P_i)-r_i|P_i intersect L|) over actual sole-defect assignments (all highs may vary their labels; no bad edge high-high if desired, restrict to bad edge with a low endpoint). Choose a minimizing coloring.
+
+## 1. Low defect endpoints are saturated, and allowed destinations give real repairs
+
+A low endpoint v of the sole bad edge sees all11 colors (else recolor to obtain full coloring); if d11 it sees each exactly once; if d12 exactly one duplicated label. Its own color is singleton (otherwise more than one bad edge). Thus every palette has at least r_i neighbors, exactly r_i except the possible one with duplicated label. If its own palette is that extra one, changing v to a singleton color in any other palette moves the only bad edge, changes Phi by -1, and contradicts optimum. The new bad edge still has low endpoint v even if other endpoint high. Consequently every low defect endpoint has same-palette degree exactly r_i; original d12 has its one extra neighbor in a different palette. Recoloring to ANY singleton neighbor color in a palette without extra surplus moves the bad edge at cost0, and all low neighbors of v in such palettes become attainable endpoints in optimal assignments. Within same palette every neighbor color is singleton, and all low neighbors there also attainable. This works with actual proper-except-one colorings, not a collection of potentially incompatible list locks.
+
+If v moves to a low neighbor u's palette at zero cost, u becomes an endpoint of another optimal assignment and therefore has same-palette degree exactly r_j AFTER the move. Hence d_{P_j}(u)=r_j−1 before the move. Thus all such neighbors are unsaturated before activation (same as unconstrained degree-list mobility).
+
+## 2. Overloads elsewhere are sharply constrained
+
+If low nonendpoint w in part i has same-palette degree >=r_i+1, then any other part j with d_j(w)<r_j has a missing color; moving w there creates no bad edge, preserves the original unique one, and strictly decreases Phi, impossible. Thus all other part degrees >=r_j. Summing low degree<=12 forces original d12, own degree exactly r_i+1 and ALL other part degrees exactly r_j. Further each other part must be rainbow at w (if repeated, a missing color allows same strict potential decrease). In its own palette w is properly colored, so its r_i+1 neighbors use only r_i−1 available labels (two units of multiplicity excess). For r_i=1 this is impossible (it is a proper nonendpoint), and for r_i=2 all three own-palette neighbors use the other label.
+
+This proves max same-palette degree <=r_i+1 even in the sole-defect-constrained optimization. The only possible violations of the stronger global Lovasz cap are these original-d12 rainbow-exterior overloads. They can NEVER be attained as defect endpoints in the same palette/partition profile because endpoints are saturated.
+
+## 3. Why this may bridge the simultaneous-repair gap
+
+The unconstrained minimum Phi gives both low parts degree lists but potentially many bad components. Here one actual bad edge is guaranteed, but overloaded nonendpoints may destroy the degree-list property. To finish the H4 r7/p4 case one could prove there exists a sole-defect optimal partition with no overloaded S vertices (then S good Brooks and T single Gallai bad if its own cap holds), or more directly show all overloaded vertices avoid the one remaining 8-critical support after moving the bad endpoint. If BOTH parts satisfy caps and H fixed in 4-palette, previous single-defect repair applies only if it is also a global unconstrained Phi minimum; do not use the saturated opposite-clique claim absent that guarantee. This section is a research target rather than theorem of equivalence.
+
+Alternative move via Kempe components: overloaded w has rainbow exterior in every actual sole-defect optimum where it remains overloaded. Any palette-internal recoloring of some exterior part that makes a repeated color at w allows a potential-decreasing move, contradiction. Therefore its neighbor set in each other palette is forced rainbow in all such recolorings; at least one part has a good component away from the sole defect. This converts overloads into simultaneous actual rainbow constraints in small palettes, where Gallai/cone and critical augmentation methods may apply.
+
+No proof of global 11-colorability yet. This avoids the invalid inference that individually repairable bad components can be repaired simultaneously.
