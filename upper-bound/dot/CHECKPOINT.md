@@ -1,5 +1,19 @@
 # Dot research checkpoint
 
+Last updated 30 Dec 2026 14:34 UTC. **Universal Earth–Moon upper bound remains12.** 14:00 UK report delivered and verified at14:02:44; next 20:00 UK. Next research wake15:03. No generic graph-order enumeration or running compute jobs; research remains all-size first.
+
+## 14:26–14:34: stronger structural dense-core exclusion and arbitrary-order one-contact extension
+
+- [STRUCTURAL_DENSE_CORE_EXCLUSION.md](STRUCTURAL_DENSE_CORE_EXCLUSION.md): in an actual vertex-minimal bad G, no proper P with rho(P)<=22 twice-dominates a complement of >=3 vertices, **without any precolor compatibility assumption**. Minimum-degree inequality rho(P)-rho(G)>=5n-binomial(n,2) forbids complement3..8; if >=9, absorb exterior vertices touching >=10 P (each lowers rho>=4) while proper, color final core by minimality; each remaining exterior 2..9 contacts, invoke earlier rho22 extension. More generally dense cores expand by >=6 contact closure and leave some low-contact vertex; cut count r<=n+20. Arbitrary-order independent separator gluing: <=19 cut edges between properly11-colored sides can fail only if all11 forbidden color pairs of a single row/column occur (Hall rectangles); if both sides use <=10 boundary colors, always glue.
+- [ONE_CONTACT_DENSE_CORE_RHO14_EXTENSION.md](ONE_CONTACT_DENSE_CORE_RHO14_EXTENSION.md): **new unconditional all-order theorem** any proper fixed11-coloring of any induced core P with rho(P)<=14 extends whenever each exterior vertex has >=ONE P neighbor, with no restriction on colors seen. Actual minimal list obstruction X satisfies E+S<=4 for e_v=r_v-1, slack d_X-(10-e_v); T tight Gallai forest max clique8, g(t) bound forces n11..19 and E<=1 at n11/12, E0 for n>=13. Vizing complement matching n−10 after <=E edge deletions uses exact density, Hall on ten groups. Entire proof elementary, no BK/NWWZ/small-order graph result. Consequently all biplanar G with dominating set of <=2 vertices are 11-colorable; in minimal bad G no proper P of rho<=14 dominates even once. Further density-growing closure from rho<=14 cannot reach complement <=10 and ends with anticomplete exterior vertex. This is a real arbitrary-order sufficient family, not universal occurrence.
+- [ONE_CONTACT_RHO15_SLACK_CORE.md](ONE_CONTACT_RHO15_SLACK_CORE.md): at next deficit, actual list obstruction E+S<=6 forces 3..6 positive-slack vertices H and T Gallai forest. Every end block is K_b b>=5, has a regular noncut vertex (E<=3); regular end vertex needs >=3 H neighbors. If H bipartite, choose two common allowed labels (>=5 common), every T component has list surplus and greedily colors, contradiction. Thus H must be nonbipartite, and if H is 3-colorable every still-uncolorable T component has ONLY K8 end blocks. Strengthened scalar inequality retaining 2e(H) rules out n>=30 in forced one-contact local witness. Not a claim full rho15. Focus on actual tiny high-slack core interactions, not generic original graph orders.
+
+Next target: force dense one-dominating/rho14 or twice-dominating/rho22 core globally, or repair exact all-size Ore witness forests and discrete rank parity system. Prior checkpoint 14:27 below. No user report until20:00 unless valid universal proof.
+
+---
+
+# Dot research checkpoint
+
 Last updated 30 Dec 2026 14:27 UTC. **Universal Earth–Moon upper bound remains12.** 14:00 UK report delivered and verified 14:02:44 UTC; next 20:00 UK (08:00 delivered); no 02:00 report. Current 14:03 research wake focused on arbitrary original size. No generic graph-order search or lower-bound search. Next scheduled wake15:03.
 
 ## 14:03–14:26: discrete rank and exact Ore obstruction forests
