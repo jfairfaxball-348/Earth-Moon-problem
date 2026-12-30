@@ -7,9 +7,9 @@
 At a weighted optimum with the three quotas q3=13/8, q4=q4'=35/16, write sigma_v=12-2 L(v)>0. The assigned deficit delta(v) is the maximum of the three palette deficits, whose sum is sigma_v/2. Therefore
 
     delta(v)>=sigma_v/6,
-    sum_{v in W} sigma_v < 6 s(W)
+    sum_{v in W} sigma_v <= 6 s(W)
 
-for any witness W, with <= instead of < permissible if all exterior same-palette contacts vanish and own deficits equal sigma/6. More precisely sum sigma_v <=6s(W); a strict marked lower bound will suffice below. This follows from exact witness load conservation: sum delta(v)<=s(W).
+for any witness W. Equality could only occur if all exterior same-palette contacts vanish and all three palette deficits equal sigma_v/6 at every witness vertex. A strict marked lower bound will suffice below. This follows from exact witness load conservation: sum delta(v)<=s(W).
 
 Use the established harmonic marking theorem: for integer target m_v>=0, sum m_v<=23, every nonempty cut f(X)>m(X) (automatic under the cardinality/pair assumptions in AMPLIFIED_HARMONIC_SLACK_FORCED_RANK_SEEDS), weights can be chosen with L(v)<6-m_v/2. Then every actual witness necessarily satisfies
 
@@ -42,7 +42,7 @@ For independent X and Y, this is a weighted bipartite contact budget. In particu
 
 A useful scale-free consequence: if all selected endpoints have weights in [c,Rc] for some c>0,R>=1, then every edge has weight>=c/2 and the vertex cost is <3Rc delta(v). So the number of cross edges between independent X,Y is <3R sum(delta(v)), which in turn is <=3R times the sum of witness slacks if each selected endpoint lies in a distinct witness (sum of all selected deficits in a witness is <=s). No assumption on number of witnesses. If the chosen endpoints all have delta<=epsilon, the cross graph between them has hereditary average degree <6R epsilon, as every subset is again an independent pair. This gives an actual sparse cross-contact graph at bounded relative weights, not just an estimate on individual contacts.
 
-For all endpoints at equal weight, if delta<=1/6 the graph is a forest (strict e(V)<|V| for all subsets); if delta<=1/12 it is even a matching plus isolated vertices (three vertices incident to two edges would violate e<|V|/4, and indeed any edge impossible since two endpoints have sum delta<=1/6 and 1<3sum delta is necessary). For general bounded ratio R, delta<=1/(3R) suffices for a forest, and delta<=1/(6R) forbids any edge. These are conditional sufficient graph properties of independent representative choices, not assertions that ratios are globally bounded.
+For all endpoints at equal weight, if delta<=1/6 no selected cross edge is possible, since 1<3(delta(u)+delta(v)) is necessary. For general bounded ratio R, delta<=1/(3R) suffices for a forest, and delta<=1/(6R) forbids any edge. These are conditional sufficient graph properties of independent representative choices, not assertions that ratios are globally bounded.
 
 ## Alternative unbalanced quotas
 
