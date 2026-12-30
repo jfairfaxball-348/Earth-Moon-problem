@@ -1,6 +1,6 @@
 # Cost-one repair of any single four-palette Gallai obstruction
 
-30 Dec 2026. Uses TWO_SIDED_LOVASZ_GALLAI_REDUCTION and prior no-low-K8 / small-order 8-critical exclusions. Important link from finite evidence to an **all-order** step: a one-unit perturbation of the optimal part partition can only create a bounded-size potential 8-critical obstacle, even though G and its parts have unrestricted order.
+30 Dec 2026. Uses TWO_SIDED_LOVASZ_GALLAI_REDUCTION and prior no-low-K8. Important link from local structural evidence to an **all-order** step: a one-unit perturbation of the optimal part partition can only create a bounded-size potential 8-critical obstacle, even though G and its parts have unrestricted order. **Strengthened hand proof below removes the dependence on prior order15-17 computations** (still uses no-low-K8 itself).
 
 ## 1. Saturated opposite-side neighborhoods
 
@@ -12,14 +12,24 @@ These conclusions apply to every saturated d12 T-low, not just a bad component. 
 
 ## 2. S+v remains 7-colorable for a single bad low v
 
-After adding v to S, maxdegree<=8. The only possible degree8 vertices are v and its <=6 saturated S neighbors. Suppose it is not 7-colorable; take 8-critical F. Every vertex of F has degree7 or8, and q=#degree8(F)<=7. Kostochka–Yancey (Ore's conjecture on color-critical graphs is almost true, https://arxiv.org/abs/1209.1050 ; exact inequality also in https://arxiv.org/abs/1408.0482) gives
+After adding v to S, maxdegree<=8. The only possible degree8 vertices are v and its <=6 saturated S neighbors. Suppose it is not 7-colorable; take 8-critical F. Every vertex of F has degree7 or8, and q=#degree8(F)<=7. Apply the stronger non-Ore Kostochka–Yancey inequality (Theorem 6, [arXiv:1408.0846](https://arxiv.org/abs/1408.0846)). We can first pass to an edge-minimal 8-chromatic spanning subgraph of F, preserving vertex criticality, maxdegree and the bound on degree8 vertices. F cannot be K8 (all low), and any nontrivial 8-Ore graph has maximum degree >=10: in its last Ore composition the two edge-deleted endpoints start with degree >=6 and split at least7 neighbors of the split vertex, so some endpoint receives >=4. Thus
 
-    2e(F)>= (54 n -40)/7,
+    2e(F)>= (54n-26)/7,
     2e(F)=7n+q,
 
-so 5n<=40+7q<=89, hence n<=17. **This is a rigorous bounded local reduction in an arbitrary-order graph**, not merely assuming all G has small order. If q<=6 then n<=16. K8 excluded by Theorem16, Catlin excluded in original repository, and earlier Dot 8-critical maxdegree8 exclusions through order17 imply no such F. The earlier [ORDER_15_17_EXCLUSION.md](ORDER_15_17_EXCLUSION.md) includes independent algorithm replays of the order15/16/17 primary runs, including 621 order17 final row multisets, 597 colored and 24 K8, no unresolved. Its hand reductions/code still lack external review; this implication depends on that result. The Catlin exception is also excluded directly here because Catlin is 8-regular on15 vertices, whereas q<=7. In particular the q=7,n=17 endpoint uses the earlier order17 work; not a fresh enumeration. (The broader order18-22 work is not needed for this conclusion.)
+whence 5n<=26+7q<=75 and **n<=15**. (The weaker general KY inequality gives n<=17 and was the original version of this proof; prior ORDER_15_17_EXCLUSION independently excludes it, but is now unnecessary.)
 
-Thus (conditional on these finite exclusions and no-low-K8) **any one bad component of residual T can be removed at cost exactly 1 in Phi while still having a 7-colorable S+v**: remove any v in that bad component to S. All nonempty components of C-v gain strict degree-list surplus and are colorable. No T component outside C is changed. S+v is 7-colorable as above. If there was exactly one bad component at the chosen minimum, this gives full 11-coloring at arbitrary order. Consequently any hypothetical H4 counterexample has at least TWO bad T components at every minimum Phi/minimal-bad partition.
+For n<=14, Gallai's join theorem implies a noncomplete 8-critical graph is a nontrivial join of critical factors with chromatic numbers summing to8. Any noncomplete critical factor has at least two more vertices than its chromatic number (no critical graph on k+1 vertices); every vertex in another factor then has degree >=7+2=9, contradiction. Thus only K8, already excluded.
+
+The remaining n=15 forces q>=7, so q=7 exactly. All seven degree8 vertices must be v plus SIX saturated S-neighbors of v, a K7 P by §1; hence every vertex of F outside P has degree7. Each P vertex has exactly two outside neighbors, total14. The remaining eight vertices R therefore induce a Gallai forest with
+
+    2e(R)=7*8-14=42, e(R)=21.
+
+If no block is K7, every block has e(B)<=3(|B|-1), with equality ONLY for K6 (odd cycles and smaller cliques strict). Summing over blocks gives e(R)<=3(8-c)<=21, where c=#components including isolates. Equality would require c=1 and every block K6, impossible because the sum of (|B|-1) would have to be 7, not a multiple of5. So R contains K7. That block already contributes21 edges, hence the eighth vertex w is isolated in R. Its original degree in F is7, forcing it adjacent to ALL seven P vertices, giving K8 in F, contradiction.
+
+This is a completely analytical exclusion of the mandatory endpoint (except the prior no-low-K8 premise). We do not need any computer classification through order17, nor the no-low-Catlin theorem. The earlier finite work still independently corroborates the local bound.
+
+Thus (using no-low-K8 and published critical-graph theorems) **any one bad component of residual T can be removed at cost exactly 1 in Phi while still having a 7-colorable S+v**: remove any v in that bad component to S. All nonempty components of C-v gain strict degree-list surplus and are colorable. No T component outside C is changed. S+v is 7-colorable as above. If there was exactly one bad component at the chosen minimum, this gives full 11-coloring at arbitrary order. Consequently any hypothetical H4 counterexample has at least TWO bad T components at every minimum Phi/minimal-bad partition.
 
 This does NOT justify sequential repetition. After one move S may have degree8 at v and saturated S-neighbors, so the next move need not obey the original degree7 cap/saturated neighborhood argument. Nor does it prove S+I 7colorable when one vertex is selected per bad component.
 
