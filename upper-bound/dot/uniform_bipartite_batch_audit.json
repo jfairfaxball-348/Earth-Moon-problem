@@ -1,0 +1,109 @@
+{
+  "paths": [
+    {
+      "n": 2,
+      "checked": 36,
+      "constant": 6
+    },
+    {
+      "n": 3,
+      "checked": 216,
+      "constant": 6
+    },
+    {
+      "n": 4,
+      "checked": 1296,
+      "constant": 6
+    },
+    {
+      "n": 5,
+      "checked": 7776,
+      "constant": 6
+    },
+    {
+      "n": 6,
+      "checked": 46656,
+      "constant": 6
+    },
+    {
+      "n": 7,
+      "checked": 279936,
+      "constant": 6
+    }
+  ],
+  "graphs": [
+    {
+      "name": "K2,3",
+      "vertices": 5,
+      "checked": 100000,
+      "mode": "exhaustive",
+      "palette": 5
+    },
+    {
+      "name": "C6+opposite chord",
+      "vertices": 6,
+      "checked": 20736,
+      "mode": "exhaustive",
+      "palette": 4
+    },
+    {
+      "name": "even theta 2/2/4",
+      "vertices": 7,
+      "checked": 3000,
+      "mode": "random",
+      "palette": 4
+    },
+    {
+      "name": "odd theta 3/3/3",
+      "vertices": 8,
+      "checked": 6000,
+      "mode": "random",
+      "palette": 5
+    },
+    {
+      "name": "even theta 4/6/8",
+      "vertices": 17,
+      "checked": 3000,
+      "mode": "random",
+      "palette": 5
+    },
+    {
+      "name": "odd theta 3/5/9",
+      "vertices": 16,
+      "checked": 3000,
+      "mode": "random",
+      "palette": 5
+    },
+    {
+      "name": "dumbbell C4/C4 bridge1",
+      "vertices": 8,
+      "checked": 6000,
+      "mode": "random",
+      "palette": 4
+    },
+    {
+      "name": "dumbbell C4/C6 bridge5",
+      "vertices": 14,
+      "checked": 3000,
+      "mode": "random",
+      "palette": 5
+    },
+    {
+      "name": "figure8 C4/C4",
+      "vertices": 7,
+      "checked": 46656,
+      "mode": "exhaustive",
+      "palette": 4
+    },
+    {
+      "name": "figure8 C6/C8",
+      "vertices": 13,
+      "checked": 3000,
+      "mode": "random",
+      "palette": 5
+    }
+  ],
+  "pathTotal": 335916,
+  "graphTotal": 194392,
+  "status": "passed"
+}
