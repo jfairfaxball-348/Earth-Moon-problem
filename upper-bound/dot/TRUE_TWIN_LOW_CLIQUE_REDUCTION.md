@@ -1,6 +1,6 @@
 # True twin degree-eleven clique reduction, sizes five through seven
 
-30 Dec 2026. Unconditional geometric reduction in minimum-order biplanar counterexample, independent of number of high vertices. Uses only ordinary planar face constraints, K3,3/K5 nonplanarity, no K9 by hereditary Euler. (The preexisting no-low-K8 theorem separately excludes size8; do not use it in the proof for sizes5..7.)
+30 Dec 2026. Unconditional geometric reduction in minimum-order biplanar counterexample, independent of number of high vertices. Uses only ordinary planar face constraints, K3,3/K5 nonplanarity, classical K9 non-biplanarity (Battle–Harary–Kodama/Tutte, recalled by Beineke–Harary, [The thickness of the complete graph](https://doi.org/10.4153/CJM-1965-084-2)); Euler edge counting ALONE does not exclude K9. (The preexisting no-low-K8 theorem separately excludes size8; do not use it in the proof for sizes5..7.)
 
 **Theorem.** G cannot contain a clique D of t∈{5,6,7} original degree11 vertices having identical exterior neighborhood N (adjacent true twins). No assumption on original outside degrees or H.
 
