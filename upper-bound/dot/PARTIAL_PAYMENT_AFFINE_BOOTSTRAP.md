@@ -66,3 +66,11 @@ node partial_bootstrap_probe.js bootstrap_P29_controls.json gallai_bootstrap_con
 node verify_partial_bootstrap_probe.js partial_bootstrap_probe_results.json bootstrap_P29_controls.json gallai_bootstrap_controls.json
 ```
 This means static minimum-degree/geometry adversarial controls are NOT obstructions even to direct AT free-root payment with a degree-list cycle; it suggests targeting THIS unbounded process rather than looking for small pair identifications. It does not prove that every critical biplanar graph contains such a payment, and no new graph orders or lower-bound candidates searched. The general actual invariant transfer survives beyond polynomial certificate success and is stronger at a hypothetical stationary/cancelled boundary.
+
+## Terminal free closure without pinned ports: sharper deficit target
+
+The facial deficit proof in BOOTSTRAP_DEFICIT_BARRIER applies with NO ports/group variables, p0=t=0, whenever an ordinary free closure D stops with nonempty residual min degree>=11 (then exterior >=12 vertices, so the occupied-face estimate holds). In same notation C=sum page component counts of D, l=#remaining original degree11 roots, h_*=#remaining original highs touching D, w=cut edges to ordinary remaining lows, one obtains directly from its equation (1):
+
+    w+h_* <= l −12 + 6(C−2) −2(b−s_D−s_B).
+
+In particular if D connected in BOTH planar layers, any proper stationary closure needs at least 12+w+h_* untouched original degree11 roots, regardless of Q/order. So a free AT closure that captures all but eleven roots and is page-connected cannot stop nonempty; combined with partial profile propagation, further challenge is proving a nonzero active payment before/at full deletion (whole deletion itself not enough). Compare old single-port bound l>=3+w+h*: the absence of pinned ports is a substantial counting advantage. This is immediate from the existing facial count, not new claim of forcing connected coverage or colorability.
