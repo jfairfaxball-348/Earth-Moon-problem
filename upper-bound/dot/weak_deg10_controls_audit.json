@@ -1,0 +1,56 @@
+{
+  "tbA": {
+    "n": 492,
+    "m": 2940,
+    "maxDegree": 12,
+    "saves": 8,
+    "minBudget": 0,
+    "colorsUsed": 9,
+    "verified": true
+  },
+  "p78bar": {
+    "n": 492,
+    "m": 2940,
+    "maxDegree": 12,
+    "saves": 9,
+    "minBudget": 0,
+    "colorsUsed": 8,
+    "verified": true
+  },
+  "opus_adv_s11": {
+    "n": 89,
+    "m": 522,
+    "maxDegree": 13,
+    "saves": 1,
+    "minBudget": 0,
+    "colorsUsed": 7,
+    "verified": true
+  },
+  "opus_adv_s17": {
+    "n": 89,
+    "m": 522,
+    "maxDegree": 13,
+    "saves": 1,
+    "minBudget": 0,
+    "colorsUsed": 8,
+    "verified": true
+  },
+  "opus_m89c": {
+    "n": 89,
+    "m": 521,
+    "maxDegree": 15,
+    "saves": 1,
+    "minBudget": 0,
+    "colorsUsed": 7,
+    "verified": true
+  },
+  "opus_m89d": {
+    "n": 89,
+    "m": 522,
+    "maxDegree": 15,
+    "saves": 1,
+    "minBudget": 0,
+    "colorsUsed": 8,
+    "verified": true
+  }
+}
