@@ -72,3 +72,55 @@ This creates an all-order structural obligation: there must be many degree-11 ro
 ## 4. Scope and next work
 
 The nonzero signed aggregate at a hub used here is not assumed; it is exactly −2 or −3 because all repeated contacts in a wheel's own page are rim contacts. The stationary condition is used to forbid all center-center/center-rim inter-wheel interactions and limit per-wheel degree losses. Nonstationary wheels can still be paid by the earlier multi-contact or overlap lemmas, but cannot be counted under (P) without a new charging argument. A promising next step is to grow free wheel regions while retaining nonzero boundary transfer and use the hub cycle argument to prevent shared activation at multiple regions. No claim all roots have a clean wheel, or that (P) alone proves 11.
+
+
+## 5. Stronger all-order hub theorem: actual affine color-shift budget
+
+30 Dec 2026, 00:41 UTC. This supersedes the special cycle lemma for its applications in the packing proof, using a simpler argument that works on ANY finite wheel-interface graph.
+
+Take disjoint clean wheels, with all inter-wheel contacts rim-to-rim (no center inter-wheel contacts). If any pair has >=2 contacts, the earlier theorem already reduces it, so suppose interface graph M simple. Take outside hub u, with k_i>=1 contacts to each chosen wheel. Let r_i=d_M(i). Let w_i=2*[u adjacent center i]−#rim contacts, the aggregate transfer for u. In this lemma assume w_i<0 on the chosen wheels, and set m_i=−w_i>=1 (includes all rim-only u contacts, and center plus >=3 rim contacts). Fix any exterior coloring outside u plus the chosen wheels, and use generic rationally independent numerical labels for the 11 colors.
+
+Before u or any wheel is colored, choose subsets of each wheel's actual lists of exact baseline size plus all its u and inter-wheel contact counts. For any u color c, if a u-contact color c is missing from the chosen list at its endpoint, that wheel has a permanent extra color at that endpoint after all inter-wheel neighbors are colored. It can be colored LAST in its interface component, and greedily color all other wheels toward it (each has a rim bonus from a still-uncolored neighbor). Otherwise remove c at every u-contact of a chosen last wheel i. Its interpolation affine constant for remaining rim-only inter-wheel contacts is
+
+    C_i(c)=C_i^0 + m_i e_c,
+
+where e_c is the unit vector of the actual color label, and sum of all coefficients of C_i^0 equals −m_i−r_i (translation-invariance identity in WHEEL_AFFINE_INTERACTIONS §5). The remaining interface linear form is the NEGATIVE sum of r_i neighbor-contact labels. To be equal, C_i(c) must have ALL entries nonpositive. Thus if any c can be bad, C_i^0 itself has every entry nonpositive; bad colors must satisfy C_i^0(c)<=−m_i. There are at most
+
+    b_i = floor((m_i+r_i)/m_i) = 1+floor(r_i/m_i)
+
+such colors, independent of how other wheels are colored. For any other u color, i can be colored LAST: the affine interpolation equation is impossible regardless of the previous choices. (If c is missing from any u-contact list, it was already a safe choice.) This proves:
+
+**Hub color-shift theorem.** In each connected component J of the chosen wheel-interface graph choose one wheel i_J with negative w. If the hub has more allowed colors than sum_J b_{i_J}, the whole patch extends. In particular when every chosen wheel has negative w, b_i<=1+r_i<=|J| because M simple. Hence if u has degree d, K=sum_i k_i and the number of wheels is r, then
+
+    K−r >= d−10                                        (HS)
+
+suffices, since the hub has at least 11−d+K>r colors. This is not a graph-order bound, does not need wheels to be anticomplete or their interface a forest/cycle, and does not require their individual stationarity. It permits any mixture of high degrees and any wheel lengths. It improves the independent-region hub budget by allowing arbitrary single rim contacts among the wheels. The triangle/cycle theorem of §1 follows immediately for rim-only u contacts because one connected component has b<=1+floor(2/2)=2; no finite semigroup is actually needed for that application.
+
+A sharper component-weighted version can also include a neutral wheel (w_i=0, u contacts center+two rims) as last wheel: a chosen u color absent from even one of its two rim-contact lists pays it. There are at most 3+floor(r_i/2) colors present in both selected contact lists because the two rim contact vertices together see at most r_i inter-wheel incidences. Thus a neutral component has at most that many bad u colors by this separate bound. Not guaranteed useful on isolated neutral wheels; the explicit three-color neutral obstruction in WHEEL_AFFINE_INTERACTIONS is real.
+
+## 6. Improved duplicate charge and packing
+
+Revisit the stationary clean wheel packing setup of §§2–3. For outside high u, q=d−12>=1, each wheel touched has k_i<=q+1. Consider only wheel groups contributing a duplicate in their own page (>=2 own-page rim contacts). Such a group has negative aggregate w_i unless it consists of center contact plus exactly two rim contacts, i.e. NEUTRAL, k_i=3; there are no positive aggregate possibilities given two rim contacts. For all negative groups apply (HS). If they are nonempty, actual criticality implies
+
+    S_neg := sum_{negative groups}(k_i−1) <= q+1.
+
+Their own-page duplicate count is at most S_neg. Each neutral group uses exactly3 contacts and contributes at most one duplicate. For q=1 neutral groups are impossible by stationarity (k_i<=2), so s(u)<=2. For q>=2 we show s(u)<=q+4<=3q:
+
+* If S_neg=0, only neutral groups contribute, at most floor((12+q)/3)<=q+4.
+* If 1<=S_neg<=q, negative groups consume at least S_neg+1 contacts. Thus s<= S_neg+floor((11+q−S_neg)/3) <= q+3 (use S_neg=q to maximize).
+* If S_neg=q+1, at least TWO negative groups are needed because each k_i−1<=q, so they use at least q+3 contacts. At most floor((12+q−q−3)/3)=3 neutral groups remain; s<=q+4.
+
+Therefore every exterior high contributes at most 3q (and degree13 at most 2, not 4 as in §2). All exterior low12 still contribute zero by stationarity, centers of distinct wheels have no contacts, and all cross-wheel edge losses are zero as before. The same Euler identity now gives the improved unconditional global packing bound
+
+    sum_i l_i <= 3Q+D,
+    r <= floor((3Q+D)/4).                             (P+)
+
+Since L=24+Q+2D, in an actual minimum counterexample the number of degree-11 seeds WITHOUT a stationary clean even page wheel is at least
+
+    L−floor((3Q+D)/4) = 24+ceil((Q+7D)/4).
+
+This is linearly stronger in total high excess than §3 and the prior anticomplete closure packing: not just a fixed population of dormant seeds. If all roots have clean wheels, a substantial population must have activation gateways. Actual unavoidability of a complete repair still needs to eliminate the nonclean/active alternatives.
+
+## 7. Immediate application to nonstationary rim-only wheel families
+
+For pairwise disjoint clean wheels not assumed stationary but with only rim inter-wheel contacts, the very same (HS) bounds duplicated contacts at any outside vertex from the groups with negative transfer, provided they are rim-only at u (then all negative). In particular when u has original degree12 and touches TWO distinct wheels twice each, they reduce regardless of whether adjacent (as long as single rim contacts). More generally if two such wheels touch u with k_1=2,k_2=1, both rim-only and their interface has one edge, the connected-component bound lets the wheel with k=2 be last (b<=1+floor(1/2)=1). u has >=2 colors, so the union reduces. This is precisely an interaction of activated frontiers that the old stationary packing could not pay. One cannot yet apply the full packing identity to nonstationary families because the duplicate contribution of exterior low12 gateways can be positive, center interactions/overlaps may appear, and some u contacts are neutral. This is the next structural frontier, not a numerical graph-order target.
