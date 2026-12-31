@@ -63,3 +63,37 @@ Recall that the earlier explicit biplanar incidence graph was 2-colourable, with
 ## 5. Remaining universal bridge, not yet established
 
 This is a direct unavoidability step for an actual global algebraic obstruction: full criticality plus Euler force original degree11 roots free of the entire dense-overlap family (3), including the concrete filtered-sum failure. It does not prove that the filtered sum is additive on all collections of these roots; other types of nonadditivity may have much less common-neighbor overlap. Nor does it say that finding one root outside this barrier already gives an 11-colouring. Charging every possible cyclic/overlapping algebraic obstruction this way would require a new general statement about the support ideals or use of actual page geometry; one must not infer it from this one example. The next all-order target is to use the guaranteed omega<1 roots to force a valid global polynomial argument or an already-established repair, or pivot. No more finite classification of overlap patterns solely to extend the list of conditions. Bound unchanged.
+
+
+## 6. Simultaneous ordinary graph-polynomial restriction on ONE deletion polynomial
+
+The collective boundary also bypasses the failed filtered-SUM lifting in a different, exact way: use an intersection of single surjectivity ideals (whose associated graded inclusion is always valid), and the SAME actual vertex-deletion polynomial, not one polynomial for each collective set.
+
+Fix ANY original vertex x of the vertex-minimal counterexample. Let B_ring=C[x_v:v!=x]/(x_v^11-1) with canonical individual exponents <=10, and F_x the canonical representative of P_{G-x}. Criticality makes F_x nonzero. For EVERY independent set R containing x, every proper colouring of G-x restricts to a proper colouring of G-R, and Section1 forces B(R) to use all eleven labels. Since B(R) is disjoint from R, in particular it omits x. Thus F_x (as a function on all assignments of G-x) belongs to the surjectivity ideal K(B(R)) for **all** such R at once:
+
+    F_x in intersection_{R independent, x in R} K(B(R)).          (4)
+
+This is not a sum and does not assume disjoint B(R). On nonproper assignments F_x is zero, so there is no support exception. The exact filtered single-neighborhood theorem from GLOBAL_NEIGHBORHOOD_COINVARIANT_ANNIHILATOR applies to each of these ideals (their variable sets may have arbitrary size). Taking highest homogeneous parts always sends an intersection into the intersection of associated graded spaces; equality is unnecessary. Hence the nonzero highest degree part of the SAME F_x lies simultaneously in every extended truncated Vandermonde ideal for the sets B(R).
+
+In fact fix ANY global graded-lex priority order on the variables V-x, and let a be the leading exponent vector of F_x. Then
+
+    0<=a_v<=10,  sum_v a_v <= e(G)-d(x),
+    for EVERY independent R containing x, the restriction of a to B(R)
+      dominates a descending staircase (10,9,...,0) on eleven
+      distinct vertices of B(R) in the chosen priority order.       (5)
+
+Proof of the latter: fix the exterior monomial outside B(R) matching a. Its nonzero coefficient slice of the canonical F_x is a function in K(B(R)), because F_x vanishes for ALL exterior assignments whenever the B(R) assignment is nonsurjective, and exterior interpolation is unique. The restriction of a is its graded-lex leading monomial (a larger term in the same slice would exceed the global leading term). The exact filtered basis theorem gives the staircase property. Alternatively use the extended tensor basis for that single ideal. This is valid regardless of overlaps among different sets B(R). The degree upper bound follows because reduction x^11=1 can only lower degree from e(G-x).
+
+In particular put X_j={v!=x:a_v>=j}. Then for EVERY independent R containing x and each j=1,...,10,
+
+    |B(R) intersect X_j| >= 11-j,
+    sum_{v in B(R)} a_v >=55,
+    sum_{j=1}^{10}|X_j| <= e(G)-d(x).
+
+These are truly common-monomial inequalities across ALL the independent collective deletions R containing x; they do not incorrectly sum constraints from different deletion polynomials. They are a direct all-order necessary condition of original chromatic criticality, uniform in H, obtained without any additivity of filtered sums.
+
+### Example of how a global contradiction could now be formulated
+
+For any fixed independent S containing x and any set X_10 of the putative exponent-10 vertices, peel vertices from S while some u in X_10 has positive but insufficient contact count into the current S, i.e. 1<=t_S(u)<=d(u)-10, by deleting **all** of that u's current neighbors in S. The process terminates. If x survives, the residual independent R contains x and B(R) misses X_10, contrary to (5). Therefore every such peeling must eventually delete x. This is a structural global necessary condition; it holds for every independent S containing x with the same fixed X_10 (for a chosen leading vector a). A vertex u can be used as a peeling cause at most once and then deletes at most d(u)-10 vertices in that process. Analogously higher cardinality thresholds in (5) require more than one surviving bad neighbor. This hints at a capacity formulation involving the actual leading exponent vector and original degrees, rather than assigning unrelated monomials at each collective deletion.
+
+We have NOT derived a contradiction between (5) and the two-page embeddings or the edge budget. In particular the exponent-10 set need not contain only high-degree vertices and can be large, a single peeling only guarantees deletion of x, not all roots, and leading vectors for different initial x are not known to agree. It would be invalid to charge each of the many omega<1 roots to distinct peeling causes by treating all their leading vectors as one. The next direct unavoidability proposition is to show that for some original x and SOME priority order, no vector a satisfying (5) can occur (or to use actual polynomial structure to strengthen it), using the two-plane property or a different full-graph mechanism. This is not yet a proof of eleven colours.
