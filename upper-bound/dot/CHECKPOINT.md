@@ -1,3 +1,9 @@
+# Reporting receipt — 31 Dec 2026, 08:00 UK slot
+
+Primary **8am Earth–Moon progress report** delivered and verified in John's private ChatGPT conversation at 07:59:01 UTC (the scheduler woke slightly early), message `Sentinel_4b5045e76be081918e254dd78ce9b546`. This is the scheduled 08:00 slot; **do not duplicate at 08:03 research or 08:10 backup**. Upper bound remains12. Next report14:00 UK (backup14:10), or immediate verified breakthrough. Continue mathematical research from the 07:14 checkpoint below.
+
+---
+
 # 31 December 2026, 07:14 UK — actual high-interaction degree-list lock and page exclusivity
 
 **Universal upper bound remains 12. No verified successful 11-colouring repair.** Next primary report08:00 UK (backup08:10); no02:00. Next research wake08:03. No finite-order enumeration, lower-bound search, or positive colorable calibration.
