@@ -1,3 +1,11 @@
+# 1 January 2027, 08:38 UK — one-colouring monotone BFS vacancy flow
+
+**Upper bound still 12; no verified universal proof.** 8am report verified, next14:00. [GLOBAL_MONOTONE_BFS_VACANCY_FLOW.md](GLOBAL_MONOTONE_BFS_VACANCY_FLOW.md), commit 86b3b1df9b520c0bac2a0646a4dbe7383ee570a5. Third arbitrary-size route at this wake, actual vacancy paths in ONE f G−x, unconditional.
+
+- BFS layers relative to original G, monotone singleton vacancy paths strictly increasing distance are induced; at v layer>=2 only changed original neighbour is predecessor u, f(u)=a replaced by f(v). Criticality implies v originally sees all ten other labels, a repeated. For any forward z, singleton iff f(z)=a and original count m_a(v)=2, OR f(z)≠a and m_{f(z)}(v)=1. Thus exact static closure across all live predecessor labels, all compatible individual monotone paths without storing full states. Layer1 explicit after root transfer; all root edges live.
+- EVERY reached v layer>=2: live incoming edges plus dead forward edges have disjoint endpoint incidences in original repeated-label neighbours, so **in(v)+dead_out(v)≤2(d(v)−10)**. Low11 live predecessors same doubled label and ALL forward edges live. Low12 two doubled labels: both represented by live incoming⇒ALL forward live, else blocked forwards only other doubled label≤2. Triple repeated label⇒in+dead_out≤3. At layer1 dead_out≤2(d−11).
+- Any triangular face with one reached low and two next-layer tips cannot have BOTH tips unreached (blocked original labels same); later reached d11 cannot have two adjacent live predecessors; d12 two-colour incoming with distinct labels makes all forward live. All counts in SAME f. But backwards/horizontal boundary contacts NOT paid, exact monotone paths may fail to reach high despite unrestricted paths existing. Next charge those detours via completed pages or optimize f to enlarge live wave; no arbitrary-size contradiction.
+
 # 1 January 2027, 08:36 UK — common-state aggregate block-contact deficit and arbitrary high-vacancy palette forcing
 
 **Upper bound still 12; no verified universal proof.** 08:00 report visible verified Sentinel_fc17f3e09d048191956f461b571bfa03 (07:56:28), backup verified, no duplicate. Next report 14:00 UK, backup 14:10.
