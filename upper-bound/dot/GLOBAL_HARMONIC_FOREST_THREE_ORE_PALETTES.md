@@ -54,3 +54,29 @@ In particular <=2 forest neighbours of nonlower weight. Forest itself has at mos
 ## 5. Universal limit and next attack
 
 This different 2+3+3+3 quota is at EXACT critical-density boundary. Instead of bounding local witness order, we obtained a structural matching of all actual sparse critical witnesses in each palette, an outside incidence budget, a mandatory triangle, and explicit normalised-load constraints. Work on the arbitrary-number simultaneous move: choose one representative per witness, handle interactions across three parts and the forest's parity constraints, or find another global perturbation eliminating all bad witnesses. Do not infer a globally independent representative set merely from within-palette matching or bounded upward degree (stars can obstruct such transversals). Nor does a forest with two contacts automatically accept a 2-colour insertion. The global simultaneous repair remains open. Upper bound remains12.
+
+## 6. Split the forest quota into TWO independent palettes; exact swap capacity at a shared singleton port
+
+An alternative (and possibly more useful for simultaneous exchange) is FIVE palettes of quotas
+    q_a=q_b=1/2, q_1=q_2=q_3=5/3.
+They still sum to6; both half-quota parts I_a,I_b are independent because even a single induced edge would violate e(Q)<|Q|/2. All three 3-colour palettes have EXACTLY the same witness conclusions of Sections2-3, irrespective of order. This is an actual 1+1+3+3+3 model of the same 11 target with no need to assign parity flips to pre-existing forest components.
+
+Every vertex w in a singleton palette I has own load0 and deficit1/2. For any bad 3-colour palette J, its normalised contact load satisfies L_J(w)>=7/6 from optimality. The cross singleton load >=0 is unconstrained beyond global sum<6. For v in J write delta_v=5/3-L_J(v). If v in a witness is a minimum-weight witness vertex, delta_v<=1/6 as before; any other selected low-deficit representative with delta_v<=1/6 works. It has at least one neighbour in EACH singleton palette, since L_I(v)>=1/2-delta_v>0. In particular a direct move without removing neighbours cannot solve; this explains why simply targeting representative to a spare palette at weighted optimum fails.
+
+Suppose v has exactly ONE neighbour w in a singleton palette I. Swapping v into I and w into J preserves independence of I. Weighted potential change is exact sum of single move costs minus twice the cross-edge weight. As L_I(v)=c_w/(c_v+c_w), w(I-own)=0, we get
+    0 <= c_v(delta_v-1/2) + c_w(L_J(w)-7/6) - w(vw).
+Equivalently
+    L_J(w) >= 7/6 + (c_v/c_w)(1/2-delta_v) + c_v/(c_v+c_w).
+**If c_v>=c_w and delta_v<=1/6, then L_J(w)>=2.**
+Thus a singleton vertex w CANNOT serve as unique nonheavier singleton neighbour for low-deficit representatives from ALL THREE different 3-colour palettes: their three required loads would sum to at least6, contradict L(w)<6. This is an actual simultaneous cross-palette capacity on the same outside vertex, not adding independently feasible swaps.
+
+More generally fix one J and one I, any independent representative set X subset J, Y=N(X)∩I (independent, all cross contacts to I included). Simultaneously swap X,Y. Exact inequality after subtracting cross edges gives
+    sum_{w∈Y} c_w (L_J(w)-7/6)
+        >= sum_{v∈X} c_v(1/2-delta_v) + w(E(X,Y)).
+All original contact edges charged once, same Y vertex cannot pay separately for each representative. In the other direction, select independent representative sets X_i in each of the three 3-colour palettes (possible within any one by disjoint/matching witnesses). Cycle their assigned palette labels in each of the two nontrivial cyclic permutations; all cross-representative edges remain cross, correcting single-move overcounts. Summing the two inequalities,
+    2 w(all edges between distinct X_i) < 5 sum_{v in union X_i} c_v delta_v.
+Reason sum all four alternative single-move costs of v is c_v((L(v)-6)+5delta_v)<5c_vdelta_v; only two are used and costs nonnegative. This is a SINGLE cross-contact budget across the three palettes, valid for arbitrary numbers of witnesses. Bounded ratio can imply sparsity; no uniform weight ratio is known.
+
+Five-part marking bound becomes sum_{v∈F}m_v<10p(F)/3 (assigned delta>m_v/10), so 7 marks at one vertex exclude all potential1/2 witnesses containing it, 4 exclude potential1. No globally supplied transversal of marked vertices is claimed.
+
+Remaining all-size move in five-part form: select representatives from every actual witness; choose one of the two singleton palettes for each, transfer their original singleton neighbours back into regular palettes compatibly (or other recolouring). The unique-neighbour capacity is strongest where reps have one contact and are nonlighter, but arbitrary multi-contact/heavy singleton neighbors and later critical obstructions remain. No proof that weighted min partition can be repaired, and no claim that a swap necessarily leaves its 3-colour palette colourable.
