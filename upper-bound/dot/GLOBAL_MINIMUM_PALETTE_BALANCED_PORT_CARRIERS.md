@@ -58,3 +58,13 @@ For maximum-high-count then maximum-W tie selection, if the optimal A is high-fr
 ## 5. Limit and next direct target
 
 Need show the forced non-tight membership and exceptional-label payment itself violates Euler or make an actual optimal balanced move that removes the exception. The class size m can grow, and d12 ports may pay W without consuming original high Q; high ports may be reused in different roots. No globally bounded charge across all original L components has been established. The user wants a universal contradiction, so do not treat the positive W conclusion as completion. It is a rigorous obstruction to a whole all-tight minimum-palette route, and the nonsimple carriers give a sharper all-size target. Upper bound remains12.
+
+## 6. At least four root-neighbour labels need actual repeated A contacts
+
+For any actual ten-colouring of S from the minimum port system, call w in N(x)∩S clean if EVERY A neighbour of w sees f(w) exactly once among its S neighbours (vacuous if none). Every clean w must be adjacent to a0: otherwise the singleton exchange J={w} moves x and all touched A ports independently to f(w), assigns w label a, and leaves a0 at a, yielding a full proper 11-colouring. Thus clean w are common neighbours of x,a0, with singleton label at a0.
+
+Two distinct clean w,z cannot be nonadjacent in G. If so choose J={w,z}, independent, recolour both to a and move all touched ports to a captured singleton label. They have distinct initial labels because N(x) rainbow. Both x and a0 are touched by both w,z and can take DIFFERENT labels f(w),f(z), respectively; other A ports independent, can take whichever touched singleton label. This is a full colouring, contradiction. Therefore clean root neighbours are a clique in the common neighbourhood of adjacent x,a0; by no-K9 at most6.
+
+Consequently **in EVERY such actual colouring, at least 4 of the 10 root S-neighbours carry a repeated label at some A port.** Their four different labels require at least four repeated-label groups among ports, all in the simultaneous rooted A-B components (the neighbour itself is r_b). Each port has <=d_S(p)-10 such groups, so
+    4 <= sum_{p in A}(d_S(p)-10)=m-1+W(A),
+or m+W(A)>=5. This is stronger than counting only missing-a0 contacts; uses an actual two-vertex independent exchange and no-K9. In particular if m=1 the sole port a0 must have d_G>=15. More importantly combined with Section3 it forces at least four genuine duplicate-carrier labels even if the two endports nearly have identical neighborhoods. No fixed-order assertion: m grows with G, and upper W remains unresolved.
