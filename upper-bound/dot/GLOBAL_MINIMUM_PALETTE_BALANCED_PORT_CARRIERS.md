@@ -1,0 +1,60 @@
+# Global minimum-palette balanced port carriers, multiplicity charge, and unavoidable non-tight membership
+
+1 January 2027, 09:31 UK. **Universal upper bound remains 12.** Return to GLOBAL_MINIMUM_PALETTE_PORT_SYSTEM with a nonseparator, arbitrary-size all-colouring argument. No BK, no finite-order search. Here the choice of minimum class is over ALL original degree11 deletion roots, rather than one fixed root; the secondary extremum forces a genuine global consequence.
+
+## 1. One extremum and all colour-pair component inequalities
+
+Let G be arbitrary globally order-minimal biplanar non11, L its original degree11 vertices (nonempty by Euler). Among EVERY x∈L, EVERY proper 11-colouring f of G-x, and EVERY label class A, choose minimum cardinality m=|A|; subject to this maximize
+    W(A)=sum_{v∈A}(d_G(v)-11).
+We may use lexicographic maximum of original-high count first and W second when specified. Denote colour a of A, a0 its unique neighbour at x. P=A union {x} has exactly the edge xa0; S=G-P properly 10-coloured. For every proper 10-colouring of S, the same A with label a extends G-x and retains the global minimum m. Every p∈P sees all ten other labels: x by noncolourability/rainbow and other ports by minimality of m.
+
+For any other label b, B its colour class in S. In EVERY connected component C of the original bipartite A-B interaction graph, swapping the labels in C is legal in G-x. Hence
+    |B∩C| >= |A∩C|,
+or the global minimum class shrinks. If equality, the swapped class is also globally minimum, so by secondary choice
+    W(A∩C) >= W(B∩C)
+(and high count inequality if that was selected first). This is a simultaneous Kempe component inequality for every b and every colouring of S, not merely a singleton exchange.
+
+Let l_C=#A-vertices of degree1 into B in C, and r_C=sum_{p∈A∩C}(d_B(p)-2)_+. Connected edge bound and e(C)=2|A∩C|-l_C+r_C give
+    l_C <= 1+r_C-(|B∩C|-|A∩C|) <= 1+r_C.
+Components consisting of isolated B vertices satisfy this too; no isolated A. Thus in a component with no degree>=3 A port, at most ONE singleton A-contact in the entire component, not just per neighbour. If there is one, the component is a tree and balanced.
+
+## 2. Aggregate multiplicity rather than only number of overlapped neighbours
+
+For w in B, consider how many adjacent A ports have w's label singly vs multiply represented at that port. The overcount of singleton contacts beyond one at a vertex, summed over the vertices of C, is at most r_C: if l_C>0 there is at least one occupied singleton-neighbour position, so excess <=l_C-1<=r_C. Add all repeated contacts. Across ALL ten other labels in the same f,
+    sum_{w∈S} (|N(w)∩A|-1)_+
+       <= sum_{p∈A,b:m_b(p)>=2} m_b(p)
+          + sum_{p∈A,b}(m_b(p)-2)_+
+        = 2 sum_{p∈A}(d_S(p)-10).
+Here m_b(p)=number of b neighbours; every label occurs. This charges total excess multiplicity at ORIGINAL contact vertices, not simply their number. In particular
+    |N(A)∩S| >= 20m-e(A,S).
+Weights and contacts are not independently chosen per root. The upper bound on m and growing degree budget still prevent this alone implying contradiction.
+
+## 3. Actual rooted colour-pair carriers connect the two conflicting ports
+
+For every label b, form the bipartite P-B graph (IGNORE the sole internal edge xa0). Its component C_b containing x MUST contain a0: otherwise swap the pseudo-class a and b on that component, turning x to b, its a0 neighbour staying a, all other P-B adjacencies proper by component swapping. This would fully colour G (only initial conflict was xa0). Since x has just one b-neighbour r_b, removing x leaves the connected A-B component of G-x containing r_b and a0. Write A_b=A∩C_b, B_b=B∩C_b. The above size and balanced-weight inequalities apply to these sets.
+
+Call b simple if a0 has exactly one b-neighbour and NO A-vertex in C_b has three or more b-neighbours. In the A-B component all A degrees into B are 1 or 2 and at least a0 is singleton. Therefore C_b-x is balanced, its only singleton A vertex is a0, and it is a tree. In particular every other A vertex of this component repeats its b-label exactly twice. The unique path from x to a0 runs through duplicate A ports; if x's b-neighbour and a0's b-neighbour differ, at least one such port lies on the path. These are actual simultaneous ten rooted components, not independently chosen Kempe links.
+
+Every nonsimple label must be a repeated label at a0, or a label of multiplicity >=3 at some other A vertex. With δ_p=d_G(p)-11>=0, a0 has d_S-10=δ_{a0} repeat excess, and other ports have d_S-10=δ_p+1. Thus the number of nonsimple labels is at most
+    δ_{a0}+sum_{p in A-{a0}} floor((δ_p+1)/2)
+    with zero term when δ_p=0
+    <= W(A).
+Indeed each count of a label of multiplicity>=3 consumes at least two repeats; for δ>=1 floor((δ+1)/2)<=δ, for δ=0 no such label (floor(1/2)=0). This uses actual repeat incidence counts in the SAME fixed f.
+
+For each SIMPLE b, balanced swapping is available, so W(B_b)<=W(A_b). In particular every high r_b forces weight inside A_b. In the variant maximizing high count first, if A contains no original high, B_b cannot contain a high. Hence for every x with this globally extremal class high-free,
+    #original high neighbours of x <= #nonsimple labels <= number of d12 vertices of A
+(the a-labelled neighbour is in A, not high). This applies also to every new actual low-root colouring attained by low-only singleton moves preserving the class extremum.
+
+## 4. Universal unavoidable non-tight vertex in an extremal minimum class
+
+Suppose W(A)=0 in the globally maximum-excess minimum-cardinality class. Then ALL A vertices have original degree11. Every other port has exactly one duplicated label in S, a0 none. Hence EVERY b simple and balanced. W(A_b)=0 forces W(B_b)=0, in particular all ten r_b original degree11. The a-labelled neighbour a0 too. Thus N(x) entirely original degree11.
+
+Vacancy transfer along ANY original L-L edge preserves a proper deletion colouring, since an original degree11 vacancy sees all 11 colours exactly once. It preserves the cardinality of every colour class and the total W of A: if the transferred label is a, swap a low vertex into A and another low vertex out; otherwise A unchanged. Therefore at ANY root reached through the connected original L component of x, the transported A is still globally minimum and maximizes W=0. Reapply the simultaneous simple-carrier conclusion to that root: ALL its neighbours are original L. Consequently the whole original L component has NO exterior neighbour, so by connectedness it equals G. Then G has maximum degree11 and is non11-colourable, contrary to Brooks (would require K12, impossible biplanar).
+
+Thus **for EVERY globally minimal cardinality m there exists a proper original degree11-deletion colouring whose m-element class contains an original degree>=12 vertex**, and any maximum-W tie choice has W(A)>0. This is an actual all-order contradiction to the hypothesis that optimum classes were purely tight, derived via arbitrarily long compatible low vacancy moves. It does not establish a high vertex of degree>=13 in A and is not a bound on the total number of such classes.
+
+For maximum-high-count then maximum-W tie selection, if the optimal A is high-free, its d12 vertices must pay the nonsimple-label budget at EVERY root in the entire reachable original L component. Those non-L members of A are unchanged by low-only movement. More general high-containing A controls simple rooted carrier weights, and repeated port p≠a0 can occur in simple components only for its duplicated labels. Thus the simple root-neighbour weight is at most 10δ_{a0}+sum_{p≠a0} min(10,δ_p+1)δ_p (no cross-root summation). This keeps the obstruction as explicit class-wide degree-excess resource rather than unquantified port graph order.
+
+## 5. Limit and next direct target
+
+Need show the forced non-tight membership and exceptional-label payment itself violates Euler or make an actual optimal balanced move that removes the exception. The class size m can grow, and d12 ports may pay W without consuming original high Q; high ports may be reused in different roots. No globally bounded charge across all original L components has been established. The user wants a universal contradiction, so do not treat the positive W conclusion as completion. It is a rigorous obstruction to a whole all-tight minimum-palette route, and the nonsimple carriers give a sharper all-size target. Upper bound remains12.
