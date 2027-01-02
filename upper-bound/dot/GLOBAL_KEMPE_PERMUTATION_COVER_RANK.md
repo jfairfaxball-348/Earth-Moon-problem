@@ -35,7 +35,17 @@ For general group sizes, let ν_{r,K}=#distinct components of K containing the |
 
 There is also a private-witness formulation, independent of (1): fix any r's private witness (E_r true, all other C roots false). For each other root choose ANY one presently satisfied falsifying comparison. In the graph formed by these |C|-1 edges, both endpoints of EVERY edge of r lie in the same component. Otherwise apply a common permutation to one endpoint's component to falsify r, preserving all the chosen comparisons of the other roots, contradiction. Thus EACH actual choice of the other witnesses has enough compatible connections to lock r's entire edge family simultaneously. Unlike generic independent choices of Kempe paths, these comparisons are in one product point.
 
-## 4. Single original witness, EVERY one of the 55 pairs, disjoint connector resources
+## 4. Two spanning assertions and their precise compatibility gap
+
+Let h=rank(C) and fix ANY root x of a nontrivial minimal cover C.
+
+**A potential spanning forest with distinct original roots exists avoiding x.** Indeed let m=|C|-1 and d=m-h>=0. Add d independent dummy edges (on isolated vertex pairs), made available to every family of C-x. For every nonempty A⊂C-x, (1) gives rank(A)+d>=|A|. Apply the independent-transversal theorem to get a forest with one edge for every root of C-x. At most d dummy edges are possible, so it uses at least h actual edges, and at most h by definition of rank; exactly h. Discard the d dummy edges. The remaining actual labelled forest spans each connected component of Γ(C), uses at most one edge per original root, and uses no edge of x.
+
+**There also exists a private witness for x in which the union of ACTUALLY satisfied falsifying comparisons of C-x spans all Γ(C).** Start with any private witness. Let Γ_0 consist of all currently satisfied falsifying edges of every other root (each has at least one). Section3 shows every candidate edge of x is internal to Γ_0 components. If some other candidate edge e connects distinct Γ_0 components, apply a common permutation to one component to satisfy e. All already satisfied edges remain satisfied; x's event remains true because all its comparisons lie within Γ_0 components, so the new point is still private for x. Rank of the graph of satisfied edges strictly increases (no formerly satisfied comparison lost, e added). Iterating, at most rank(C) increases, gives the assertion. This is a single actual common product state with an equality-edge spanning forest available, without necessarily distinct original roots.
+
+These two spanning assertions are deliberately NOT conflated: the distinct-root forest from the first need not be realised as actual falsifying comparisons at the private witness of the second. The missing simultaneous property would allow a useful actual colour-path lift respecting one original root per connector, since a root with multiple missing colours cannot in general use several palette groups at once. This is an explicit compatibility obstacle rather than an assumption of compatible crossing assignments.
+
+## 5. Single original witness, EVERY one of the 55 pairs, disjoint connector resources
 
 Now specialize to an original degree11 root x∈R and f* an actual proper G-x colouring; restrict to S=G-R obtaining f. Every other r∈R has nonempty available set M_r of labels missing from its fixed S neighbours (R independent); |M_r| is exactly its total repeated-neighbour excess since d_G(r)=11 and all 11 neighbours lie in S. We may choose colours of R-x independently from these sets without changing f. Call r **simple** if |M_r|=1; then exactly one label a missing, exactly one label b doubled, every other colour occurs once. Associate r to the UNIQUE unordered pair {a,b}.
 
@@ -47,7 +57,7 @@ Equivalently, define D_x the graph on eleven labels with edge ab when u_ab≠v_a
 
 More generally for ANY palette group K⊂[11] (not just pair), reinsert r with a missing label outside K whenever possible. Only vertices with M_r⊂K can contribute to connections between the actual S[K] components. The x-neighbours in K must be in one connected component of that augmented K graph, else independently permute K colours on separate components to force a duplicate at x. Each forced r has at most |K| neighbours of colours in K (number missing in K is |M_r|, all 11-neighbour extra multiplicities total |M_r|), so provides at most |K|-1 independent links. For a partition into disjoint K groups every r is intrinsically forced in at most ONE group, giving a single common-resource inequality for all groups simultaneously.
 
-## 5. Exact minimum-original-defect count by component cuts, and true sole-root transport
+## 6. Exact minimum-original-defect count by component cuts, and true sole-root transport
 
 Fix any separated pair ab at x (u≠v). Flip the labels a,b in ANY subset of the actual S two-colour components, leaving the other labels unchanged. This remains a proper S-colouring. Check ALL original roots in R:
 * x is rainbow iff the two terminals have the SAME flip bit.
@@ -55,13 +65,13 @@ Fix any separated pair ab at x (u≠v). Flip the labels a,b in ANY subset of the
 * A simple r assigned a different pair cannot become rainbow either: if the missing label is outside ab it persists, otherwise the ab pair has count one rather than two because the duplicated label outside ab. A simple root of pair ab is rainbow iff its connector's two endpoints have DIFFERENT flip bits, since its original two opposite-coloured neighbours had the same label.
 Therefore if we require x unblocked, exactly the roots corresponding to a cut of J_ab separating u,v become blocked, and there are NO other blocked roots anywhere in R.
 
-Let λ_ab be u-v minimum edge-cut size in actual J_ab. **The minimum possible number of new blocked ORIGINAL roots in all of R when unblocking x by this single-pair product is EXACTLY λ_ab**, positive by Section4. By edge Menger (or max-flow), λ_ab edge-disjoint connector paths exist, using distinct original simple roots. In particular
+Let λ_ab be u-v minimum edge-cut size in actual J_ab. **The minimum possible number of new blocked ORIGINAL roots in all of R when unblocking x by this single-pair product is EXACTLY λ_ab**, positive by Section5. By edge Menger (or max-flow), λ_ab edge-disjoint connector paths exist, using distinct original simple roots. In particular
     **sum_{ab∈E(D_x)} λ_ab <= #simple roots in R-x.**        (2)
 This is a single actual original resource budget across all separated pairs, independent of arbitrary private witness choices. If a pair has λ=1, every u-v-separating bridge corresponds to a root r to which the sole obstruction can genuinely move: flip its cut, then fill every root except r with available labels, permitted by independence. This gives an actual proper G-r colouring. If NO distinct original root obtainable via any single-pair flip unblocking x, then every λ>=2 and #simple roots >=2|E(D_x)|. More exactly the possible sole roots along one pair are precisely its u-v-separating bridges (every u-v path must use that edge); conversely any sole-r result supplies that one-edge cut. Do not equate arbitrary product-private witness among a smaller C with a genuine original deletion colouring.
 
 This can be interpreted as a fixed-pair signed graph whose edge family is all simple ab-ready roots plus the currently blocked x edge. At a flip assignment, blocked roots are exactly unsatisfied equality/difference constraints, and a one-defect state can move to an edge only in the series class of the original defect (same set of cycles containing it). No assumption of small components or fixed graph order. The min-cut statement is exact even with many parallel connectors or cycles; it identifies where single-pair transport actually stalls rather than treating arbitrary Kempe paths as compatible.
 
-## 6. Scope and next all-order obligation
+## 7. Scope and next all-order obligation
 
 This extends the previous simultaneous private-rainbow cover forest theorem to nonlocal independent component-permutation variables with ANY palette partition. The strict rank-deficiency theorem (1) is a genuine global unavoidability restriction on the complete minimal-cover constraint graph, not just an existence criterion for a hoped-for local repair. The original connector min-cut identity (2) yields actual sole-root transport and one resource per separated pair across all pairs.
 
