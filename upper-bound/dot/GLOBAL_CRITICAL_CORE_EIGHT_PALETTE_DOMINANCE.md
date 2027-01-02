@@ -49,7 +49,7 @@ Since S is 3-colorable, R is not 8-colorable, so it has an induced vertex-minima
 
 This is unconditional and holds for every actual K and every v, irrespective of its order and the order or chromatic number of H. If K contains an original low vertex, take v low and the first sum includes ALL its original highs. If K consists entirely of highs, choose a minimum w root to minimize the missing weight, but do not assume any low must be present. For a high h in K which is tight to the residual (all its R neighbors in K) and q'>0, d_K=9+q', so f_h(d_K-8)=min(q,q'+1)+2q'>=3q'. Thus if v is low, each such h automatically consumes at least q+5q' over the eight trials, rather than just q+2q'. Other high deficits and contact terms are accounted in (3), not ignored. An exterior high with nine or more neighbors in K-v pays positive unless q=0 (impossible for original high). The actual critical core imposes these mandatory repeated-contact debits, without presuming global independent low dominators.
 
-Under BK9/no K9, EVERY such K contains h with q'>0, which by (3) consumes a positive part of the single original budget across the eight comparisons; it need not consume all of it. In particular (3) can still be feasible when Q-E is large or K has small high mass. It does NOT prove that a core is impossible.
+Under BK9/no K9, EVERY such K contains h with q'>0, and by choosing v different from h, (3) demands a positive part of the single original budget across the eight comparisons; it need not consume all of it. In particular (3) can still be feasible when Q-E is large or K has small high mass. It does NOT prove that a core is impossible.
 
 ## 4. Low-only alternative and exact limitations
 
